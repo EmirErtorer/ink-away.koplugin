@@ -10,7 +10,8 @@ layers in order without knowing about them, and merging layers or turning them
 off only relabels ops. An op's layer is op.layer, the layer's id (nil for the
 first layer, whose id is 1).
 
-  canvas.layers         nil, or { { id = n, name = <the reader's name, or nil> }, ... }
+  canvas.layers         nil, or { { id = n, name = <the reader's name, or nil>,
+                        opacity = <1..99, or nil for fully shown> }, ... }
                         bottom to top (see Layers.label for what one is called)
                         (kept in the undo history)
   canvas.active_layer   the id that new ops go into, the only one edited
@@ -46,7 +47,7 @@ Layers.of = of
 function Layers.copy(list)
     if not list then return nil end
     local out = {}
-    for i, l in ipairs(list) do out[i] = { id = l.id, name = l.name } end
+    for i, l in ipairs(list) do out[i] = { id = l.id, name = l.name, opacity = l.opacity } end
     return out
 end
 
@@ -146,15 +147,91 @@ function Layers.shown(c, id)
     return not (c.hidden_layers and c.hidden_layers[id])
 end
 
--- The ops to draw: all of them, or without the hidden layers' (a new list,
--- kept until the ops or the hidden set change).
+------------------------------------------------------------------------------
+-- Layer opacity
+------------------------------------------------------------------------------
+
+-- The kinds a layer's opacity fades. Erasing, smudging and text are drawn as
+-- they are (an erase is not a colour, a smudge mixes what is under it, and text
+-- has no opacity of its own).
+local FADES = { ink = true, shape = true, fill = true, image = true }
+
+-- Layer `id`'s opacity in percent (100 when it has none of its own).
+function Layers.opacity(c, id)
+    local l = Layers.get(c, id)
+    return l and l.opacity or 100
+end
+
+-- { [id] = percent } for the layers drawn see-through, or nil when none is.
+local function fades(c)
+    if not c.layers then return nil end
+    local out
+    for _i, l in ipairs(c.layers) do
+        if l.opacity and l.opacity < 100 then
+            out = out or {}
+            out[l.id] = l.opacity
+        end
+    end
+    return out
+end
+Layers.fades = fades
+
+-- `op` as a layer at `pct` percent draws it: a copy with its opacity (and its
+-- fill's) scaled, or the op itself when nothing changes. Ops are never changed
+-- in place, so the copy shares the points.
+function Layers.fadedOp(op, pct)
+    if not pct or pct >= 100 or not FADES[op.kind] then return op end
+    local copy = {}
+    for k, v in pairs(op) do copy[k] = v end
+    local f = pct / 100
+    copy.alpha = math.max(1, math.floor((op.alpha or 255) * f + 0.5))
+    if op.fill_color then copy.fill_alpha = math.max(1, math.floor((op.fill_alpha or 255) * f + 0.5)) end
+    copy._faded_from = op
+    return copy
+end
+
+-- `op` as it is drawn now (faded when its layer is see-through).
+function Layers.shownOp(c, op)
+    local f = fades(c)
+    return f and Layers.fadedOp(op, f[of(op)]) or op
+end
+
+-- A key for the opacities, for caches of what is drawn.
+local function fadeKey(f)
+    if not f then return "" end
+    local parts = {}
+    for id, pct in pairs(f) do parts[#parts + 1] = id .. "=" .. pct end
+    table.sort(parts)
+    return table.concat(parts, ",")
+end
+
+-- Set layer `id`'s opacity (1..100 percent), as one undo step. Returns whether
+-- it changed.
+function Layers.setOpacity(c, id, pct)
+    local p = Layers.pos(c, id)
+    pct = math.floor((tonumber(pct) or 100) + 0.5)
+    pct = math.max(1, math.min(100, pct))
+    if not p or Layers.opacity(c, id) == pct then return false end
+    touch(c)
+    c:pushHistory()
+    local layers = Layers.copy(c.layers)
+    layers[p].opacity = pct < 100 and pct or nil
+    c.layers = layers
+    return true
+end
+
+-- The ops to draw: all of them, or without the hidden layers', with the ops of
+-- a see-through layer faded (a new list, kept until the ops, the hidden set or
+-- the opacities change).
 function Layers.visible(c)
-    if not c.layers or not next(c.hidden_layers or {}) then return c.ops end
-    local key = c.rev .. ":" .. (c._hid or 0)
+    local f = fades(c)
+    if not c.layers or (not next(c.hidden_layers or {}) and not f) then return c.ops end
+    local key = c.rev .. ":" .. (c._hid or 0) .. ":" .. fadeKey(f)
     if c._vis_key == key and c._vis_ops == c.ops then return c._vis end
-    local out, hidden = {}, c.hidden_layers
+    local out, hidden = {}, c.hidden_layers or {}
     for _i, op in ipairs(c.ops) do
-        if not hidden[of(op)] then out[#out + 1] = op end
+        local id = of(op)
+        if not hidden[id] then out[#out + 1] = f and Layers.fadedOp(op, f[id]) or op end
     end
     c._vis, c._vis_key = out, key
     c._vis_ops = c.ops
@@ -168,19 +245,19 @@ function Layers.above(c)
     local p = Layers.pos(c, c.active_layer) or #c.layers
     local pos = {}
     for i, l in ipairs(c.layers) do pos[l.id] = i end
-    local out, hidden = {}, c.hidden_layers or {}
+    local out, hidden, f = {}, c.hidden_layers or {}, fades(c)
     for _i, op in ipairs(c.ops) do
         local id = of(op)
-        if (pos[id] or 1) > p and not hidden[id] then out[#out + 1] = op end
+        if (pos[id] or 1) > p and not hidden[id] then out[#out + 1] = f and Layers.fadedOp(op, f[id]) or op end
     end
     return out
 end
 function Layers.others(c)
     if not c.layers then return {} end
-    local out, hidden, act = {}, c.hidden_layers or {}, c.active_layer
+    local out, hidden, act, f = {}, c.hidden_layers or {}, c.active_layer, fades(c)
     for _i, op in ipairs(c.ops) do
         local id = of(op)
-        if id ~= act and not hidden[id] then out[#out + 1] = op end
+        if id ~= act and not hidden[id] then out[#out + 1] = f and Layers.fadedOp(op, f[id]) or op end
     end
     return out
 end
@@ -385,7 +462,9 @@ function Layers.load(c, saved)
             local id = type(l) == "table" and tonumber(l.id)
             if id and id >= 1 and id == math.floor(id) and not seen[id] and #list < Layers.MAX then
                 seen[id] = true
-                list[#list + 1] = { id = id, name = ownName(l.name) }
+                local pct = tonumber(l.opacity)
+                pct = pct and pct >= 1 and pct < 100 and math.floor(pct) or nil
+                list[#list + 1] = { id = id, name = ownName(l.name), opacity = pct }
             end
         end
         if #list > 0 then

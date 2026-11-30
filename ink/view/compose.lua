@@ -7,6 +7,7 @@ Part of InkAwayView (see ink/view.lua).
 local Blitbuffer = require("ffi/blitbuffer")
 local UIManager = require("ui/uimanager")
 local Canvas = require("ink/canvas")
+local Layers = require("ink/layers")
 local Export = require("ink/export")
 local Paint = require("ink/paint")
 local Palette = require("ink/palette")
@@ -396,6 +397,7 @@ end
 -- Stamp a committed op into the 1:1 master.
 function InkAwayView:stampOpIntoCanvas(op)
     if not self.canvas_bb then return end
+    if self.canvas.layers then op = Layers.shownOp(self.canvas, op) end   -- a see-through layer's
     if op.kind == "text" then
         self:stampTextInto(self.canvas_bb, op)
         -- glyph blits do not report a span bbox; resync the whole mirror (text is

@@ -104,6 +104,7 @@ function InkAwayView:freeImageCache()
         if bb and bb.free and not seen[bb] then seen[bb] = true; pcall(function() bb:free() end) end
     end
     if self._img_disp then drop(self._img_disp.bb); self._img_disp = nil end
+    if self._img_fade then for _, e in pairs(self._img_fade) do drop(e.bb) end; self._img_fade = nil end
     if self._img_render then for _, e in pairs(self._img_render) do drop(e.bb) end; self._img_render = nil end
     if self._img_scaled then for _, e in pairs(self._img_scaled) do drop(e.bb) end; self._img_scaled = nil end
     if self._img_bb then for _, bb in pairs(self._img_bb) do drop(bb) end; self._img_bb = nil end
@@ -204,6 +205,46 @@ end
 -- orientation it is the plain scaled buffer at op.x, op.y, so the common case
 -- allocates nothing extra.
 function InkAwayView:imageRendered(op)
+    local bb, x, y = self:imageOriented(op)
+    if not bb or (op.alpha or 255) >= 255 then return bb, x, y end
+    return self:imageFaded(op, bb), x, y
+end
+
+-- The picture at opacity op.alpha (a see-through layer's): a copy of the
+-- oriented bitmap with its alpha scaled, kept per path until the bitmap or the
+-- opacity changes.
+function InkAwayView:imageFaded(op, bb)
+    self._img_fade = self._img_fade or {}
+    local a = op.alpha
+    local e = self._img_fade[op.path]
+    if e and e.src == bb and e.a == a then return e.bb or bb end
+    if e and e.bb and e.bb.free then pcall(function() e.bb:free() end) end
+    local out
+    local ok = pcall(function()
+        local w, h = bb:getWidth(), bb:getHeight()
+        out = Blitbuffer.new(w, h, Blitbuffer.TYPE_BBRGB32)
+        out:fill(Blitbuffer.ColorRGB32(0, 0, 0, 0))
+        out:blitFrom(bb, 0, 0, 0, 0, w, h)
+        local opaque = bb:getType() ~= Blitbuffer.TYPE_BBRGB32
+        local k = a / 255
+        for py = 0, h - 1 do
+            for px = 0, w - 1 do
+                local c = out:getPixelP(px, py)[0]
+                c.alpha = math.floor((opaque and 255 or c.alpha) * k + 0.5)
+            end
+        end
+    end)
+    if not ok then
+        if out then out:free() end
+        out = nil
+    end
+    self._img_fade[op.path] = { src = bb, a = a, bb = out or false }
+    return out or bb
+end
+
+-- The flipped and rotated bitmap at on-page size, at full opacity (see
+-- imageRendered).
+function InkAwayView:imageOriented(op)
     local scaled = self:imageScaled(op)
     if not scaled then return nil end
     local cx, cy = op.x + op.w / 2, op.y + op.h / 2

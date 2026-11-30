@@ -303,6 +303,52 @@ do
     ok(tags(d.ops) == "x@1" and Layers.editable(d, d.ops[1]), "turning layers on takes a stray label into the first layer")
 end
 
+-- ---- opacity ---------------------------------------------------------------------------------
+do
+    local c = Canvas.new(100, 100)
+    c:addOp(stroke("a"))
+    Layers.enable(c)
+    local id2 = Layers.add(c)
+    c:addOp(stroke("b"))
+    c:addOp({ kind = "shape", shape = "rect", width = 2, alpha = 200, fill_color = { 255, 0, 0 }, fill_alpha = 100,
+        pts = { 0, 0, 5, 5 }, tag = "s" })
+    c:addOp({ kind = "text", x = 1, y = 1, w = 20, size = 10, tag = "t" })
+    ok(Layers.opacity(c, id2) == 100 and Layers.fades(c) == nil, "a layer starts fully shown")
+    ok(Layers.visible(c) == c.ops, "nothing hidden or faded: the ops themselves are drawn")
+    local before = #c.undo_stack
+    ok(Layers.setOpacity(c, id2, 50), "set layer 2 to 50%")
+    ok(#c.undo_stack == before + 1, "an opacity change is one undo step")
+    ok(not Layers.setOpacity(c, id2, 50), "the same opacity again changes nothing")
+    local vis = Layers.visible(c)
+    ok(vis ~= c.ops and #vis == 4, "a faded layer: a new list of every op")
+    ok(vis[1] == c.ops[1], "the layer under it is drawn as it is")
+    ok(vis[2] ~= c.ops[2] and vis[2].alpha == 128 and c.ops[2].alpha == 255, "its stroke at half opacity, the op unchanged")
+    ok(vis[2].pts == c.ops[2].pts and vis[2]._faded_from == c.ops[2], "the faded copy shares the points")
+    ok(vis[3].alpha == 100 and vis[3].fill_alpha == 50, "a shape's outline and fill both fade")
+    ok(vis[4] == c.ops[4], "text is drawn as it is")
+    ok(Layers.visible(c) == vis, "the faded list is kept until something changes")
+    ok(Layers.shownOp(c, c.ops[2]).alpha == 128 and Layers.shownOp(c, c.ops[1]) == c.ops[1], "shownOp fades only that layer's ops")
+    c.active_layer = 1
+    ok(#Layers.above(c) == 3 and Layers.above(c)[1].alpha == 128, "the cache above the active layer is faded too")
+    ok(Layers.others(c)[1].alpha == 128, "and the page without the active layer")
+    -- the file keeps it; an older or damaged value is ignored
+    local saved = Layers.save(c)
+    local d = Canvas.new(100, 100)
+    d.ops = { stroke("a"), (function() local o = stroke("b"); o.layer = id2; return o end)() }
+    Layers.load(d, saved)
+    ok(Layers.opacity(d, id2) == 50 and Layers.opacity(d, 1) == 100, "opacity is saved with the layers")
+    saved.list[2].opacity = "junk"
+    Layers.load(d, saved)
+    ok(Layers.opacity(d, id2) == 100, "a bad opacity in a file is ignored")
+    -- undo puts it back, 100% removes it
+    c:undo()
+    ok(Layers.opacity(c, id2) == 100, "undo brings back the old opacity")
+    c:redo()
+    ok(Layers.opacity(c, id2) == 50, "redo sets it again")
+    ok(Layers.setOpacity(c, id2, 100) and c.layers[2].opacity == nil, "100% is stored as no opacity of its own")
+    ok(Layers.setOpacity(c, id2, 0) and Layers.opacity(c, id2) == 1, "never fully invisible (hiding is for that)")
+end
+
 -- ---- loading resets ------------------------------------------------------------------------
 do
     local c = Canvas.new(100, 100)

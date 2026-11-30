@@ -465,6 +465,12 @@ function InkAwayView:layerDelete(id)
         ok_text = _("Delete"), ok_icon = "trash", on_ok = go }
 end
 
+-- Draw layer `id` at `pct` percent (see Layers.setOpacity).
+function InkAwayView:layerSetOpacity(id, pct)
+    self:flushPending()
+    if Layers.setOpacity(self.canvas, id, pct) then self:layersChanged(true) end
+end
+
 function InkAwayView:layerRename(id)
     local l = Layers.get(self.canvas, id)
     if not l then return end
@@ -488,14 +494,21 @@ function InkAwayView:openLayerMenu(id)
     local function row(a, b)
         return HorizontalGroup:new{ align = "center", a, HorizontalSpan:new{ width = gap }, b }
     end
-    local build = function()
+    local build = function(menu)
         local shown = Layers.shown(c, id)
         local pos = Layers.pos(c, id) or 1
+        local SliderRow = require("ink/ui/controls").SliderRow
+        -- (set on release: one undo step and one redraw for a whole drag)
+        local opacity = SliderRow:new{ label = _("Opacity"), value = Layers.opacity(c, id),
+            min = 5, max = 100, step = 5, width = content_w, parent = menu,
+            on_release = function(v) self:layerSetOpacity(id, v) end }
         return VerticalGroup:new{ align = "left",
             self:sheetTitle(Layers.label(c, id), content_w, _("Done"), closeSelf),
             VerticalSpan:new{ width = Screen:scaleBySize(6) },
             self:sheetHint(T(_("Layer %1 of %2. New drawing goes on this layer."), pos, #c.layers), content_w, 14),
-            VerticalSpan:new{ width = Screen:scaleBySize(14) },
+            VerticalSpan:new{ width = Screen:scaleBySize(10) },
+            opacity,
+            VerticalSpan:new{ width = Screen:scaleBySize(10) },
             row(act(shown and _("Hide") or _("Show"), function() self:layerToggleShown(id) end, "eye"),
                 act(_("Rename\u{2026}"), function() self:layerRename(id) end, "rename")),
             VerticalSpan:new{ width = gap },
