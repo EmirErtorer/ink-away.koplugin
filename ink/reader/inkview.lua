@@ -345,12 +345,19 @@ function ReaderInkView:clearHighlightPreview()
 end
 
 -- A thick black line under each box of the preview (black: the live refresh
--- shows only black and white).
+-- shows only black and white), kept to the page area: a line of text that runs
+-- under the toolbar is underlined only beside it, since only the area is
+-- blitted again when the preview changes or goes.
 function ReaderInkView:paintHighlightPreview(bb)
+    local v = self.view
     local t = math.max(2, Screen:scaleBySize(3))
+    local ax0, ay0, ax1, ay1 = v.area_x, v.area_y, v.area_x + v.area_w, v.area_y + v.area_h
     for _i, r in ipairs(self._hl_preview or {}) do
         local y = math.floor(r.y + r.h - t + 0.5)
-        if r.w > 2 then bb:paintRect(math.floor(r.x), y, math.ceil(r.w), t, Blitbuffer.COLOR_BLACK) end
+        local x0, x1 = math.max(ax0, math.floor(r.x)), math.min(ax1, math.floor(r.x) + math.ceil(r.w))
+        if r.w > 2 and x1 - x0 > 0 and y >= ay0 and y + t <= ay1 then
+            bb:paintRect(x0, y, x1 - x0, t, Blitbuffer.COLOR_BLACK)
+        end
     end
 end
 

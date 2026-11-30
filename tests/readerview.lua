@@ -179,6 +179,19 @@ for _, wh in ipairs({ { 1072, 1448 }, { 600, 800 }, { 800, 600 } }) do
     view:paintTo(Screen.bb, 0, 0)
     Screen.bb.paintRect = real
     ok(painted >= 1, tag .. ": drawn as a line under the words")
+    -- a line of text that runs under the toolbar: underlined only beside it
+    view._hl_preview = { { x = 0, y = 240, w = tw + 100, h = 20 } }
+    local lefts = {}
+    Screen.bb.paintRect = function(bb2, x, y2, w2, h2, c)
+        if c == BB.COLOR_BLACK and y2 > 250 and y2 <= 260 then lefts[#lefts + 1] = x end
+        return real(bb2, x, y2, w2, h2, c)
+    end
+    view:paintTo(Screen.bb, 0, 0)
+    Screen.bb.paintRect = real
+    local under = false
+    for _, x in ipairs(lefts) do if x < v.area_x then under = true end end
+    ok(#lefts >= 1 and not under, tag .. ": the underline never goes over the toolbar")
+    view._hl_preview = { b0 }
     clock = clock + 100
     view:onIaPan(nil, pos(tw + 200, 251))
     ok(asked >= 4, tag .. ": not asked again sooner than every 300 ms")
