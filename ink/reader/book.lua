@@ -1978,10 +1978,14 @@ function Book:setReaderArea(w, h)
 end
 
 -- Open the book's notes in a window over the page (once: a second call while
--- they are open does nothing); with `hl` (Book:highlightKey) on that highlight's
--- handwritten note.
-function Book:openNotes(hl)
-    if self._notes_view and shown(self._notes_view) then return end
+-- they are open puts them beside the book when `split` asks for that); with `hl`
+-- (Book:highlightKey) on that highlight's handwritten note; with `split` beside
+-- the book, laid out as last time (#98).
+function Book:openNotes(hl, split)
+    if self._notes_view and shown(self._notes_view) then
+        if split and not self._notes_view.split then self._notes_view:toggleSplit() end
+        return
+    end
     self._notes_view = nil
     local ok, NotesView = pcall(require, "ink/reader/notesview")
     if not ok then logger.warn("Ink Away: book notes unavailable:", NotesView); return end
@@ -2001,8 +2005,8 @@ function Book:openNotes(hl)
     local view = NotesView:new{ book = self, behind_bb = behind, highlight = hl, modal = viewer and true or nil }
     self._notes_view = view
     UIManager:show(view)
-    -- beside the book again, when they were there last (#98; not on a viewer's page)
-    if not viewer and (G_reader_settings and G_reader_settings:readSetting("inkaway_notes_split")) then
+    -- beside the book (#98; not on a viewer's page, which keeps the screen)
+    if split and not viewer then
         UIManager:nextTick(function()
             if self._notes_view == view and not view.closing then view:setSplit(view:splitSide()) end
         end)

@@ -55,6 +55,12 @@ function InkAway:onDispatcherRegisterActions()
         title = _("Ink Away: book notes (Ink Away outside a book)"),
         general = true,
     })
+    Dispatcher:registerAction("inkaway_booknotes_split", {
+        category = "none",
+        event = "InkAwayBookNotesSplit",
+        title = _("Ink Away: book notes beside the book"),
+        reader = true,
+    })
 end
 
 -- The Ink Away module of each KOReader screen (the file browser, each open book),
@@ -234,6 +240,8 @@ function InkAway:addToMainMenu(menu_items)
                   callback = function() self:onInkAwayCapture() end },
                 { text = _("Book notes"), keep_menu_open = false,
                   callback = function() self:onInkAwayBookNotes() end },
+                { text = _("Split screen: notes beside the book"), keep_menu_open = false,
+                  callback = function() self:onInkAwayBookNotesSplit() end },
                 { text = _("Export the book with its annotations\u{2026}"), keep_menu_open = false,
                   callback = function() self:onInkAwayExportBook() end },
                 { text = _("Open Ink Away"), keep_menu_open = false,
@@ -461,6 +469,15 @@ end
 function InkAway:onInkAwayBookNotes()
     if self.book and self.book.openNotes then
         self.book:openNotes()
+    else self:openCanvas() end
+    return true
+end
+
+-- The book's notes beside the book (#98), laid out as last time; outside a
+-- book, Ink Away as Book notes opens it.
+function InkAway:onInkAwayBookNotesSplit()
+    if self.book and self.book.openNotes then
+        self.book:openNotes(nil, true)
     else self:openCanvas() end
     return true
 end

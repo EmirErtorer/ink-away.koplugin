@@ -721,6 +721,10 @@ msgstr "Voltar ao livro original"
 msgid "Back to the usual"
 msgstr "Voltar ao normal"
 
+#: ink/reader/notesview.lua
+msgid "Back to the window"
+msgstr "Voltar à janela"
+
 #: ink/view/images.lua
 msgid "Background image"
 msgstr "Imagem de fundo"
@@ -830,6 +834,7 @@ msgid "Both are also in the reader menu: Tools, Ink Away."
 msgstr "Ambos também estão no menu do leitor: Ferramentas, Ink Away."
 
 #: ink/reader/inkview.lua
+#: ink/reader/notesview.lua
 msgid "Bottom"
 msgstr "Inferior"
 
@@ -1027,6 +1032,7 @@ msgid "Clips already on a page stay there."
 msgstr "Os recortes que já estão numa página ficam lá."
 
 #: ink/launcher.lua
+#: ink/reader/notesview.lua
 #: ink/reader/roomsui.lua
 #: ink/reader/roomtool.lua
 #: ink/ui/pentestscreen.lua
@@ -1842,6 +1848,10 @@ msgstr "Introduzir dados"
 msgid "Enter the code on your phone and tap Allow. This screen carries on by itself."
 msgstr "Introduza o código no seu telemóvel e toque em Permitir. Este ecrã continua sozinho."
 
+#: ink/reader/notesview.lua
+msgid "Equal halves"
+msgstr "Metades iguais"
+
 #: ink/view/toolbar.lua
 msgid "Erase"
 msgstr "Apagar"
@@ -2492,6 +2502,10 @@ msgstr "Mantenha premido dentro da caixa de texto em que escreve."
 msgid "Hold still to straighten"
 msgstr "Mantenha parado para endireitar"
 
+#: ink/reader/notesview.lua
+msgid "Hold the line between the book and the notes, then drag it to give either more room."
+msgstr "Mantenha premida a linha entre o livro e as notas e arraste-a para dar mais espaço a um ou ao outro."
+
 #: ink/guide.lua
 msgid "Hold the pen still at the end of a stroke: a rough line, box, ellipse or triangle snaps clean. Writing is left alone."
 msgstr "Mantenha a caneta parada no fim de um traço: uma linha, retângulo, elipse ou triângulo aproximado fica limpo. A escrita é deixada em paz."
@@ -2671,6 +2685,10 @@ msgstr "Ink Away: anotar o livro"
 #: main.lua
 msgid "Ink Away: book notes (Ink Away outside a book)"
 msgstr "Ink Away: notas do livro (Ink Away fora de um livro)"
+
+#: main.lua
+msgid "Ink Away: book notes beside the book"
+msgstr "Ink Away: notas do livro ao lado do livro"
 
 #: main.lua
 msgid "Ink Away: copy part of the screen"
@@ -2855,6 +2873,7 @@ msgstr "Etiqueta desta cor"
 msgid "Labels"
 msgstr "Etiquetas"
 
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Landscape"
 msgstr "Paisagem"
@@ -2901,11 +2920,16 @@ msgstr "Camada %1 de %2. O novo desenho vai para esta camada."
 msgid "Layers"
 msgstr "Camadas"
 
+#: ink/reader/notesview.lua
+msgid "Layout"
+msgstr "Disposição"
+
 #: ink/view/exportbook.lua
 msgid "Leave them out"
 msgstr "Deixá-los de fora"
 
 #: ink/reader/inkview.lua
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
 msgid "Left"
@@ -3679,6 +3703,10 @@ msgstr "Os cadernos deste leitor e da nuvem ficam como estão. Este leitor para 
 msgid "Notes"
 msgstr "Notas"
 
+#: ink/reader/notesview.lua
+msgid "Notes page"
+msgstr "Página de notas"
+
 #: ink/view/images.lua
 msgid "Notes, speech bubbles, marks and your own."
 msgstr "Notas, balões, marcas e os seus."
@@ -4256,6 +4284,7 @@ msgstr "Agenda"
 msgid "Plum"
 msgstr "Ameixa"
 
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Portrait"
 msgstr "Retrato"
@@ -4327,8 +4356,8 @@ msgid "Quick notes for the book you're reading, in a window over the page, with 
 msgstr "Notas rápidas do livro que está a ler, numa janela sobre a página, com uma página por capítulo."
 
 #: ink/guide.lua
-msgid "Quick notes for the book, in a window over the page, a page for each chapter. Its split button puts them beside the book; Fullscreen gives more room."
-msgstr "Notas rápidas do livro, numa janela sobre a página, uma página por capítulo. O botão de dividir coloca-as ao lado do livro; o ecrã inteiro dá mais espaço."
+msgid "Quick notes for the book, a page for each chapter. Split screen, under it in Ink Away's menu, puts them beside the book; hold the line between to resize."
+msgstr "Notas rápidas do livro, uma página por capítulo. Ecrã dividido, logo abaixo no menu do Ink Away, coloca-as ao lado do livro; mantenha a linha entre eles para redimensionar."
 
 #: ink/view/export.lua
 msgid "Range"
@@ -4500,6 +4529,7 @@ msgid "Restart KOReader to use %1"
 msgstr "Reinicie o KOReader para usar %1"
 
 #: ink/reader/inkview.lua
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
 msgid "Right"
@@ -4880,6 +4910,10 @@ msgstr "Mostra duas páginas lado a lado, como um livro impresso aberto, também
 msgid "Side button"
 msgstr "Botão lateral"
 
+#: ink/reader/notesview.lua
+msgid "Side by side"
+msgstr "Lado a lado"
+
 #: ink/sync/errors.lua
 msgid "Sign in again"
 msgstr "Entre de novo"
@@ -4982,6 +5016,15 @@ msgstr "Espaço à direita"
 msgid "Space on the right, beside the paragraphs the box covers."
 msgstr "Espaço à direita, ao lado dos parágrafos que a caixa cobre."
 
+#: ink/launcher.lua
+#: ink/reader/notesview.lua
+msgid "Split screen"
+msgstr "Ecrã dividido"
+
+#: main.lua
+msgid "Split screen: notes beside the book"
+msgstr "Ecrã dividido: notas ao lado do livro"
+
 #: ink/brushes.lua
 msgid "Spread"
 msgstr "Espalhamento"
@@ -4993,6 +5036,10 @@ msgstr "Quadrado"
 #: ink/view/pencase.lua
 msgid "Stabilizer"
 msgstr "Estabilizador"
+
+#: ink/reader/notesview.lua
+msgid "Stacked"
+msgstr "Empilhados"
 
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
@@ -5380,6 +5427,10 @@ msgstr ""
 #: ink/reader/roomsui.lua
 msgid "The book could not be put back."
 msgstr "Não foi possível repor o livro."
+
+#: ink/launcher.lua
+msgid "The book's notes beside the book"
+msgstr "As notas do livro ao lado dele"
 
 #: ink/reader/roomsui.lua
 msgid "The button keeps the one you pick. Hold it to switch again."
@@ -5854,6 +5905,7 @@ msgid "Toolbar"
 msgstr "Barra de ferramentas"
 
 #: ink/guide.lua
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Toolbar side"
 msgstr "Lado da barra de ferramentas"
@@ -5871,6 +5923,7 @@ msgid "Tooth"
 msgstr "Textura do papel"
 
 #: ink/reader/inkview.lua
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Top"
 msgstr "Superior"

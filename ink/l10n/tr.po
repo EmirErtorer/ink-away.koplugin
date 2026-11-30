@@ -721,6 +721,10 @@ msgstr "Özgün kitaba dön"
 msgid "Back to the usual"
 msgstr "Olağan haline dön"
 
+#: ink/reader/notesview.lua
+msgid "Back to the window"
+msgstr "Pencereye dön"
+
 #: ink/view/images.lua
 msgid "Background image"
 msgstr "Arka plan resmi"
@@ -830,6 +834,7 @@ msgid "Both are also in the reader menu: Tools, Ink Away."
 msgstr "İkisi de okuyucu menüsünde de var: Araçlar, Ink Away."
 
 #: ink/reader/inkview.lua
+#: ink/reader/notesview.lua
 msgid "Bottom"
 msgstr "Alt"
 
@@ -1027,6 +1032,7 @@ msgid "Clips already on a page stay there."
 msgstr "Zaten bir sayfada olan kırpıntılar orada kalır."
 
 #: ink/launcher.lua
+#: ink/reader/notesview.lua
 #: ink/reader/roomsui.lua
 #: ink/reader/roomtool.lua
 #: ink/ui/pentestscreen.lua
@@ -1842,6 +1848,10 @@ msgstr "Bilgileri gir"
 msgid "Enter the code on your phone and tap Allow. This screen carries on by itself."
 msgstr "Kodu telefonunuza yazın ve İzin ver'e dokunun. Bu ekran kendiliğinden devam eder."
 
+#: ink/reader/notesview.lua
+msgid "Equal halves"
+msgstr "Eşit yarılar"
+
 #: ink/view/toolbar.lua
 msgid "Erase"
 msgstr "Sil"
@@ -2492,6 +2502,10 @@ msgstr "Yazdığınız metin kutusunun içinde basılı tutun."
 msgid "Hold still to straighten"
 msgstr "Düzeltmek için sabit tutun"
 
+#: ink/reader/notesview.lua
+msgid "Hold the line between the book and the notes, then drag it to give either more room."
+msgstr "Kitapla notlar arasındaki çizgiye basılı tutun, sonra birine daha çok yer açmak için sürükleyin."
+
 #: ink/guide.lua
 msgid "Hold the pen still at the end of a stroke: a rough line, box, ellipse or triangle snaps clean. Writing is left alone."
 msgstr "Çizginin sonunda kalemi sabit tutun: kaba bir çizgi, kutu, elips veya üçgen düzelir. Yazıya dokunulmaz."
@@ -2671,6 +2685,10 @@ msgstr "Ink Away: kitabı not al"
 #: main.lua
 msgid "Ink Away: book notes (Ink Away outside a book)"
 msgstr "Ink Away: kitap notları (kitap dışında Ink Away)"
+
+#: main.lua
+msgid "Ink Away: book notes beside the book"
+msgstr "Ink Away: kitap notları kitabın yanında"
 
 #: main.lua
 msgid "Ink Away: copy part of the screen"
@@ -2855,6 +2873,7 @@ msgstr "Bu rengin etiketi"
 msgid "Labels"
 msgstr "Etiketler"
 
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Landscape"
 msgstr "Yatay"
@@ -2901,11 +2920,16 @@ msgstr "Katman %1 / %2. Yeni çizim bu katmana gider."
 msgid "Layers"
 msgstr "Katmanlar"
 
+#: ink/reader/notesview.lua
+msgid "Layout"
+msgstr "Düzen"
+
 #: ink/view/exportbook.lua
 msgid "Leave them out"
 msgstr "Dışarıda bırak"
 
 #: ink/reader/inkview.lua
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
 msgid "Left"
@@ -3679,6 +3703,10 @@ msgstr "Bu okuyucudaki ve buluttaki defterler olduğu gibi kalır. Bu okuyucu e�
 msgid "Notes"
 msgstr "Notlar"
 
+#: ink/reader/notesview.lua
+msgid "Notes page"
+msgstr "Not sayfası"
+
 #: ink/view/images.lua
 msgid "Notes, speech bubbles, marks and your own."
 msgstr "Notlar, konuşma balonları, işaretler ve kendi çıkartmalarınız."
@@ -4256,6 +4284,7 @@ msgstr "Ajanda"
 msgid "Plum"
 msgstr "Erik"
 
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Portrait"
 msgstr "Dikey"
@@ -4327,8 +4356,8 @@ msgid "Quick notes for the book you're reading, in a window over the page, with 
 msgstr "Okuduğunuz kitap için sayfanın üstünde bir pencerede hızlı notlar; her bölüm için bir sayfa."
 
 #: ink/guide.lua
-msgid "Quick notes for the book, in a window over the page, a page for each chapter. Its split button puts them beside the book; Fullscreen gives more room."
-msgstr "Kitap için hızlı notlar, sayfanın üstünde bir pencerede, her bölüm için bir sayfa. Bölme düğmesi onları kitabın yanına koyar; tam ekran daha fazla yer verir."
+msgid "Quick notes for the book, a page for each chapter. Split screen, under it in Ink Away's menu, puts them beside the book; hold the line between to resize."
+msgstr "Kitap için hızlı notlar, her bölüme bir sayfa. Ink Away menüsünde hemen altındaki Bölünmüş ekran onları kitabın yanına koyar; boyut için aradaki çizgiye basılı tutun."
 
 #: ink/view/export.lua
 msgid "Range"
@@ -4500,6 +4529,7 @@ msgid "Restart KOReader to use %1"
 msgstr "%1 kullanmak için KOReader'ı yeniden başlatın"
 
 #: ink/reader/inkview.lua
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
 msgid "Right"
@@ -4880,6 +4910,10 @@ msgstr "İki sayfayı, açık bir basılı kitap gibi yan yana gösterir; tüm s
 msgid "Side button"
 msgstr "Yan düğme"
 
+#: ink/reader/notesview.lua
+msgid "Side by side"
+msgstr "Yan yana"
+
 #: ink/sync/errors.lua
 msgid "Sign in again"
 msgstr "Yeniden giriş yapın"
@@ -4982,6 +5016,15 @@ msgstr "Sağda boşluk"
 msgid "Space on the right, beside the paragraphs the box covers."
 msgstr "Sağda boşluk, kutunun kapladığı paragrafların yanında."
 
+#: ink/launcher.lua
+#: ink/reader/notesview.lua
+msgid "Split screen"
+msgstr "Bölünmüş ekran"
+
+#: main.lua
+msgid "Split screen: notes beside the book"
+msgstr "Bölünmüş ekran: notlar kitabın yanında"
+
 #: ink/brushes.lua
 msgid "Spread"
 msgstr "Yayılma"
@@ -4993,6 +5036,10 @@ msgstr "Kare"
 #: ink/view/pencase.lua
 msgid "Stabilizer"
 msgstr "Sabitleyici"
+
+#: ink/reader/notesview.lua
+msgid "Stacked"
+msgstr "Üst üste"
 
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
@@ -5380,6 +5427,10 @@ msgstr ""
 #: ink/reader/roomsui.lua
 msgid "The book could not be put back."
 msgstr "Kitap eski haline getirilemedi."
+
+#: ink/launcher.lua
+msgid "The book's notes beside the book"
+msgstr "Kitabın notları yanında"
 
 #: ink/reader/roomsui.lua
 msgid "The button keeps the one you pick. Hold it to switch again."
@@ -5854,6 +5905,7 @@ msgid "Toolbar"
 msgstr "Araç çubuğu"
 
 #: ink/guide.lua
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Toolbar side"
 msgstr "Araç çubuğu tarafı"
@@ -5871,6 +5923,7 @@ msgid "Tooth"
 msgstr "Kâğıt dokusu"
 
 #: ink/reader/inkview.lua
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Top"
 msgstr "Üst"

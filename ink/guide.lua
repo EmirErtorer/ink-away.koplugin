@@ -154,7 +154,7 @@ Guide.TOPICS = {
         { glyph = "ges_tap", title = "Bookmark",
           text = "Tap the page's top right corner to add or remove its dog-ear, with the toolbar open. A long press on the page number does it too." },
         { gesture_of = "booknotes", icon = "booknotes", title = "Book notes",
-          text = "Quick notes for the book, in a window over the page, a page for each chapter. Its split button puts them beside the book; Fullscreen gives more room." },
+          text = "Quick notes for the book, a page for each chapter. Split screen, under it in Ink Away's menu, puts them beside the book; hold the line between to resize." },
         { icon = "menu", title = "Toolbar side", show = "book_ink",
           text = "Book ink, Toolbar: on the left, right, top or bottom." },
         { icon = "pen", title = "Reading without ink",

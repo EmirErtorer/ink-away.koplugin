@@ -720,6 +720,10 @@ msgstr ""
 msgid "Back to the usual"
 msgstr ""
 
+#: ink/reader/notesview.lua
+msgid "Back to the window"
+msgstr ""
+
 #: ink/view/images.lua
 msgid "Background image"
 msgstr ""
@@ -829,6 +833,7 @@ msgid "Both are also in the reader menu: Tools, Ink Away."
 msgstr ""
 
 #: ink/reader/inkview.lua
+#: ink/reader/notesview.lua
 msgid "Bottom"
 msgstr ""
 
@@ -1026,6 +1031,7 @@ msgid "Clips already on a page stay there."
 msgstr ""
 
 #: ink/launcher.lua
+#: ink/reader/notesview.lua
 #: ink/reader/roomsui.lua
 #: ink/reader/roomtool.lua
 #: ink/ui/pentestscreen.lua
@@ -1824,6 +1830,10 @@ msgstr ""
 msgid "Enter the code on your phone and tap Allow. This screen carries on by itself."
 msgstr ""
 
+#: ink/reader/notesview.lua
+msgid "Equal halves"
+msgstr ""
+
 #: ink/view/toolbar.lua
 msgid "Erase"
 msgstr ""
@@ -2467,6 +2477,10 @@ msgstr ""
 msgid "Hold still to straighten"
 msgstr ""
 
+#: ink/reader/notesview.lua
+msgid "Hold the line between the book and the notes, then drag it to give either more room."
+msgstr ""
+
 #: ink/guide.lua
 msgid "Hold the pen still at the end of a stroke: a rough line, box, ellipse or triangle snaps clean. Writing is left alone."
 msgstr ""
@@ -2645,6 +2659,10 @@ msgstr ""
 
 #: main.lua
 msgid "Ink Away: book notes (Ink Away outside a book)"
+msgstr ""
+
+#: main.lua
+msgid "Ink Away: book notes beside the book"
 msgstr ""
 
 #: main.lua
@@ -2830,6 +2848,7 @@ msgstr ""
 msgid "Labels"
 msgstr ""
 
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Landscape"
 msgstr ""
@@ -2876,11 +2895,16 @@ msgstr ""
 msgid "Layers"
 msgstr ""
 
+#: ink/reader/notesview.lua
+msgid "Layout"
+msgstr ""
+
 #: ink/view/exportbook.lua
 msgid "Leave them out"
 msgstr ""
 
 #: ink/reader/inkview.lua
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
 msgid "Left"
@@ -3649,6 +3673,10 @@ msgstr ""
 msgid "Notes"
 msgstr ""
 
+#: ink/reader/notesview.lua
+msgid "Notes page"
+msgstr ""
+
 #: ink/view/images.lua
 msgid "Notes, speech bubbles, marks and your own."
 msgstr ""
@@ -4220,6 +4248,7 @@ msgstr ""
 msgid "Plum"
 msgstr ""
 
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Portrait"
 msgstr ""
@@ -4291,7 +4320,7 @@ msgid "Quick notes for the book you're reading, in a window over the page, with 
 msgstr ""
 
 #: ink/guide.lua
-msgid "Quick notes for the book, in a window over the page, a page for each chapter. Its split button puts them beside the book; Fullscreen gives more room."
+msgid "Quick notes for the book, a page for each chapter. Split screen, under it in Ink Away's menu, puts them beside the book; hold the line between to resize."
 msgstr ""
 
 #: ink/view/export.lua
@@ -4464,6 +4493,7 @@ msgid "Restart KOReader to use %1"
 msgstr ""
 
 #: ink/reader/inkview.lua
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
 msgid "Right"
@@ -4834,6 +4864,10 @@ msgstr ""
 msgid "Side button"
 msgstr ""
 
+#: ink/reader/notesview.lua
+msgid "Side by side"
+msgstr ""
+
 #: ink/sync/errors.lua
 msgid "Sign in again"
 msgstr ""
@@ -4936,6 +4970,15 @@ msgstr ""
 msgid "Space on the right, beside the paragraphs the box covers."
 msgstr ""
 
+#: ink/launcher.lua
+#: ink/reader/notesview.lua
+msgid "Split screen"
+msgstr ""
+
+#: main.lua
+msgid "Split screen: notes beside the book"
+msgstr ""
+
 #: ink/brushes.lua
 msgid "Spread"
 msgstr ""
@@ -4946,6 +4989,10 @@ msgstr ""
 
 #: ink/view/pencase.lua
 msgid "Stabilizer"
+msgstr ""
+
+#: ink/reader/notesview.lua
+msgid "Stacked"
 msgstr ""
 
 #: ink/view/notebook.lua
@@ -5331,6 +5378,10 @@ msgstr ""
 
 #: ink/reader/roomsui.lua
 msgid "The book could not be put back."
+msgstr ""
+
+#: ink/launcher.lua
+msgid "The book's notes beside the book"
 msgstr ""
 
 #: ink/reader/roomsui.lua
@@ -5799,6 +5850,7 @@ msgid "Toolbar"
 msgstr ""
 
 #: ink/guide.lua
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Toolbar side"
 msgstr ""
@@ -5816,6 +5868,7 @@ msgid "Tooth"
 msgstr ""
 
 #: ink/reader/inkview.lua
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Top"
 msgstr ""

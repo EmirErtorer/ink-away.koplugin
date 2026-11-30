@@ -721,6 +721,10 @@ msgstr "Wróć do oryginalnej książki"
 msgid "Back to the usual"
 msgstr "Wróć do zwykłego"
 
+#: ink/reader/notesview.lua
+msgid "Back to the window"
+msgstr "Wróć do okna"
+
 #: ink/view/images.lua
 msgid "Background image"
 msgstr "Obraz tła"
@@ -830,6 +834,7 @@ msgid "Both are also in the reader menu: Tools, Ink Away."
 msgstr "Oba są też w menu czytnika: Narzędzia, Ink Away."
 
 #: ink/reader/inkview.lua
+#: ink/reader/notesview.lua
 msgid "Bottom"
 msgstr "Dół"
 
@@ -1027,6 +1032,7 @@ msgid "Clips already on a page stay there."
 msgstr "Wycinki, które już są na stronie, tam zostają."
 
 #: ink/launcher.lua
+#: ink/reader/notesview.lua
 #: ink/reader/roomsui.lua
 #: ink/reader/roomtool.lua
 #: ink/ui/pentestscreen.lua
@@ -1842,6 +1848,10 @@ msgstr "Wpisz dane"
 msgid "Enter the code on your phone and tap Allow. This screen carries on by itself."
 msgstr "Wpisz kod w telefonie i dotknij Zezwól. Ten ekran przejdzie dalej sam."
 
+#: ink/reader/notesview.lua
+msgid "Equal halves"
+msgstr "Równe połowy"
+
 #: ink/view/toolbar.lua
 msgid "Erase"
 msgstr "Wymaż"
@@ -2492,6 +2502,10 @@ msgstr "Przytrzymaj wewnątrz pola tekstowego, w którym piszesz."
 msgid "Hold still to straighten"
 msgstr "Przytrzymaj nieruchomo, aby wyprostować"
 
+#: ink/reader/notesview.lua
+msgid "Hold the line between the book and the notes, then drag it to give either more room."
+msgstr "Przytrzymaj linię między książką a notatkami i przeciągnij ją, aby dać więcej miejsca jednej ze stron."
+
 #: ink/guide.lua
 msgid "Hold the pen still at the end of a stroke: a rough line, box, ellipse or triangle snaps clean. Writing is left alone."
 msgstr "Przytrzymaj pióro nieruchomo na końcu kreski: nierówna linia, prostokąt, elipsa lub trójkąt stanie się czysty. Pismo zostaje bez zmian."
@@ -2671,6 +2685,10 @@ msgstr "Ink Away: dodaj adnotacje do książki"
 #: main.lua
 msgid "Ink Away: book notes (Ink Away outside a book)"
 msgstr "Ink Away: notatki do książki (Ink Away poza książką)"
+
+#: main.lua
+msgid "Ink Away: book notes beside the book"
+msgstr "Ink Away: notatki do książki obok książki"
 
 #: main.lua
 msgid "Ink Away: copy part of the screen"
@@ -2855,6 +2873,7 @@ msgstr "Etykieta tego koloru"
 msgid "Labels"
 msgstr "Etykiety"
 
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Landscape"
 msgstr "Poziomo"
@@ -2901,11 +2920,16 @@ msgstr "Warstwa %1 z %2. Nowy rysunek trafia na tę warstwę."
 msgid "Layers"
 msgstr "Warstwy"
 
+#: ink/reader/notesview.lua
+msgid "Layout"
+msgstr "Układ"
+
 #: ink/view/exportbook.lua
 msgid "Leave them out"
 msgstr "Pomiń je"
 
 #: ink/reader/inkview.lua
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
 msgid "Left"
@@ -3679,6 +3703,10 @@ msgstr "Notatniki na tym czytniku i w chmurze pozostają bez zmian. Ten czytnik 
 msgid "Notes"
 msgstr "Notatki"
 
+#: ink/reader/notesview.lua
+msgid "Notes page"
+msgstr "Strona notatek"
+
 #: ink/view/images.lua
 msgid "Notes, speech bubbles, marks and your own."
 msgstr "Notatki, dymki, znaczki i własne."
@@ -4256,6 +4284,7 @@ msgstr "Planer"
 msgid "Plum"
 msgstr "Śliwka"
 
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Portrait"
 msgstr "Pionowo"
@@ -4327,8 +4356,8 @@ msgid "Quick notes for the book you're reading, in a window over the page, with 
 msgstr "Szybkie notatki do czytanej książki, w oknie nad stroną, po jednej stronie na rozdział."
 
 #: ink/guide.lua
-msgid "Quick notes for the book, in a window over the page, a page for each chapter. Its split button puts them beside the book; Fullscreen gives more room."
-msgstr "Szybkie notatki do książki, w oknie nad stroną, po jednej stronie na rozdział. Przycisk podziału stawia je obok książki; pełny ekran daje więcej miejsca."
+msgid "Quick notes for the book, a page for each chapter. Split screen, under it in Ink Away's menu, puts them beside the book; hold the line between to resize."
+msgstr "Szybkie notatki do książki, strona na rozdział. Podzielony ekran, pod nimi w menu Ink Away, pokazuje je obok książki; przytrzymaj linię między nimi, by zmienić rozmiar."
 
 #: ink/view/export.lua
 msgid "Range"
@@ -4500,6 +4529,7 @@ msgid "Restart KOReader to use %1"
 msgstr "Uruchom KOReader ponownie, aby użyć: %1"
 
 #: ink/reader/inkview.lua
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
 msgid "Right"
@@ -4880,6 +4910,10 @@ msgstr "Pokazuje dwie strony obok siebie, jak otwarta drukowana książka, takż
 msgid "Side button"
 msgstr "Przycisk boczny"
 
+#: ink/reader/notesview.lua
+msgid "Side by side"
+msgstr "Obok siebie"
+
 #: ink/sync/errors.lua
 msgid "Sign in again"
 msgstr "Zaloguj się ponownie"
@@ -4982,6 +5016,15 @@ msgstr "Miejsce po prawej"
 msgid "Space on the right, beside the paragraphs the box covers."
 msgstr "Miejsce po prawej, obok akapitów, które obejmuje ramka."
 
+#: ink/launcher.lua
+#: ink/reader/notesview.lua
+msgid "Split screen"
+msgstr "Podzielony ekran"
+
+#: main.lua
+msgid "Split screen: notes beside the book"
+msgstr "Podzielony ekran: notatki obok książki"
+
 #: ink/brushes.lua
 msgid "Spread"
 msgstr "Rozlew"
@@ -4993,6 +5036,10 @@ msgstr "Kwadrat"
 #: ink/view/pencase.lua
 msgid "Stabilizer"
 msgstr "Stabilizator"
+
+#: ink/reader/notesview.lua
+msgid "Stacked"
+msgstr "Jedno nad drugim"
 
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
@@ -5380,6 +5427,10 @@ msgstr ""
 #: ink/reader/roomsui.lua
 msgid "The book could not be put back."
 msgstr "Nie udało się przywrócić książki."
+
+#: ink/launcher.lua
+msgid "The book's notes beside the book"
+msgstr "Notatki do książki obok niej"
 
 #: ink/reader/roomsui.lua
 msgid "The button keeps the one you pick. Hold it to switch again."
@@ -5854,6 +5905,7 @@ msgid "Toolbar"
 msgstr "Pasek narzędzi"
 
 #: ink/guide.lua
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Toolbar side"
 msgstr "Strona paska narzędzi"
@@ -5871,6 +5923,7 @@ msgid "Tooth"
 msgstr "Faktura papieru"
 
 #: ink/reader/inkview.lua
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Top"
 msgstr "Góra"

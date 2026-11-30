@@ -721,6 +721,10 @@ msgstr "回到原书"
 msgid "Back to the usual"
 msgstr "恢复默认"
 
+#: ink/reader/notesview.lua
+msgid "Back to the window"
+msgstr "回到窗口"
+
 #: ink/view/images.lua
 msgid "Background image"
 msgstr "背景图片"
@@ -830,6 +834,7 @@ msgid "Both are also in the reader menu: Tools, Ink Away."
 msgstr "这两项也可以在阅读器菜单找到：工具 → Ink Away。"
 
 #: ink/reader/inkview.lua
+#: ink/reader/notesview.lua
 msgid "Bottom"
 msgstr "底部"
 
@@ -1027,6 +1032,7 @@ msgid "Clips already on a page stay there."
 msgstr "已经粘贴到页面里的剪贴素材会保留。"
 
 #: ink/launcher.lua
+#: ink/reader/notesview.lua
 #: ink/reader/roomsui.lua
 #: ink/reader/roomtool.lua
 #: ink/ui/pentestscreen.lua
@@ -1842,6 +1848,10 @@ msgstr "填写信息"
 msgid "Enter the code on your phone and tap Allow. This screen carries on by itself."
 msgstr "在手机上输入验证码并点击允许，本页面会自动继续。"
 
+#: ink/reader/notesview.lua
+msgid "Equal halves"
+msgstr "两半相等"
+
 #: ink/view/toolbar.lua
 msgid "Erase"
 msgstr "擦除"
@@ -2492,6 +2502,10 @@ msgstr "在输入文本框内长按。"
 msgid "Hold still to straighten"
 msgstr "停笔自动规整图形"
 
+#: ink/reader/notesview.lua
+msgid "Hold the line between the book and the notes, then drag it to give either more room."
+msgstr "长按书与笔记之间的分隔线，然后拖动，为任一侧留出更多空间。"
+
 #: ink/guide.lua
 msgid "Hold the pen still at the end of a stroke: a rough line, box, ellipse or triangle snaps clean. Writing is left alone."
 msgstr "一笔画完后保持笔静止：手绘线条、矩形、椭圆、三角形会自动规整；手写文字不会改动。"
@@ -2671,6 +2685,10 @@ msgstr "Ink Away：给书籍批注"
 #: main.lua
 msgid "Ink Away: book notes (Ink Away outside a book)"
 msgstr "Ink Away：书籍笔记（不在书籍内打开Ink Away）"
+
+#: main.lua
+msgid "Ink Away: book notes beside the book"
+msgstr "Ink Away：在书旁显示书籍笔记"
 
 #: main.lua
 msgid "Ink Away: copy part of the screen"
@@ -2855,6 +2873,7 @@ msgstr "该颜色备注名"
 msgid "Labels"
 msgstr "标签"
 
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Landscape"
 msgstr "横向"
@@ -2901,11 +2920,16 @@ msgstr "图层 %1 / %2。新绘制内容放在此图层。"
 msgid "Layers"
 msgstr "图层"
 
+#: ink/reader/notesview.lua
+msgid "Layout"
+msgstr "布局"
+
 #: ink/view/exportbook.lua
 msgid "Leave them out"
 msgstr "不包含"
 
 #: ink/reader/inkview.lua
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
 msgid "Left"
@@ -3679,6 +3703,10 @@ msgstr "本机和云端的笔记本维持现状，同步暂停。你可以随时
 msgid "Notes"
 msgstr "便签贴纸"
 
+#: ink/reader/notesview.lua
+msgid "Notes page"
+msgstr "笔记页面"
+
 #: ink/view/images.lua
 msgid "Notes, speech bubbles, marks and your own."
 msgstr "便签、对话框、标记和自定义贴纸。"
@@ -4256,6 +4284,7 @@ msgstr "计划本"
 msgid "Plum"
 msgstr "梅子紫"
 
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Portrait"
 msgstr "纵向"
@@ -4327,8 +4356,8 @@ msgid "Quick notes for the book you're reading, in a window over the page, with 
 msgstr "悬浮窗口为当前书籍快速记笔记，每章独立一页。"
 
 #: ink/guide.lua
-msgid "Quick notes for the book, in a window over the page, a page for each chapter. Its split button puts them beside the book; Fullscreen gives more room."
-msgstr "悬浮窗读书速记，每章一页；分屏按钮可将其放在书旁，全屏模式获得更大编辑空间。"
+msgid "Quick notes for the book, a page for each chapter. Split screen, under it in Ink Away's menu, puts them beside the book; hold the line between to resize."
+msgstr "本书的快速笔记，每章一页。Ink Away 菜单中其下方的“分屏”可将笔记放在书旁；长按中间的分隔线可调整大小。"
 
 #: ink/view/export.lua
 msgid "Range"
@@ -4500,6 +4529,7 @@ msgid "Restart KOReader to use %1"
 msgstr "重启 KOReader 以启用 %1"
 
 #: ink/reader/inkview.lua
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
 msgid "Right"
@@ -4880,6 +4910,10 @@ msgstr "双页并排显示，如同实体书翻开；也适用于单页PDF。笔
 msgid "Side button"
 msgstr "侧键"
 
+#: ink/reader/notesview.lua
+msgid "Side by side"
+msgstr "左右并排"
+
 #: ink/sync/errors.lua
 msgid "Sign in again"
 msgstr "重新登录"
@@ -4982,6 +5016,15 @@ msgstr "右侧留白"
 msgid "Space on the right, beside the paragraphs the box covers."
 msgstr "在文本框覆盖段落的右侧留出空白。"
 
+#: ink/launcher.lua
+#: ink/reader/notesview.lua
+msgid "Split screen"
+msgstr "分屏"
+
+#: main.lua
+msgid "Split screen: notes beside the book"
+msgstr "分屏：在书旁显示笔记"
+
 #: ink/brushes.lua
 msgid "Spread"
 msgstr "扩散"
@@ -4993,6 +5036,10 @@ msgstr "正方形"
 #: ink/view/pencase.lua
 msgid "Stabilizer"
 msgstr "线条稳定器"
+
+#: ink/reader/notesview.lua
+msgid "Stacked"
+msgstr "上下排列"
 
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
@@ -5380,6 +5427,10 @@ msgstr ""
 #: ink/reader/roomsui.lua
 msgid "The book could not be put back."
 msgstr "无法恢复书籍。"
+
+#: ink/launcher.lua
+msgid "The book's notes beside the book"
+msgstr "书籍笔记显示在书旁"
 
 #: ink/reader/roomsui.lua
 msgid "The button keeps the one you pick. Hold it to switch again."
@@ -5854,6 +5905,7 @@ msgid "Toolbar"
 msgstr "工具栏"
 
 #: ink/guide.lua
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Toolbar side"
 msgstr "工具栏位置"
@@ -5871,6 +5923,7 @@ msgid "Tooth"
 msgstr "颗粒纹理"
 
 #: ink/reader/inkview.lua
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Top"
 msgstr "顶部"

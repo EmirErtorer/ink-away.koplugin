@@ -164,20 +164,22 @@ local plugin = { ui = { gestures = {
     book = {},
     onInkAwayAnnotate = function() ran.annotate = true end,
     onInkAwayBookNotes = function() ran.notes = true end,
+    onInkAwayBookNotesSplit = function() ran.split = true end,
     onInkAwayCapture = function() ran.capture = true end,
     openCanvas = function(_, lib) ran[lib and "library" or "canvas"] = true end,
 }
 local tiles = Launcher.tiles(plugin, id, T)
 local by = {}
 for _i, tile in ipairs(tiles) do by[tile.title] = tile end
-eq(#tiles, 5, "in a book: annotate, notes, copy, open, library")
+eq(#tiles, 6, "in a book: annotate, notes, split screen, copy, open, library")
+eq(tiles[3].title, "Split screen", "split screen comes right under book notes")
 eq(by["Annotate the book"].note, "Swipe down along the right edge", "annotate says the gesture the reader has")
 eq(by["Annotate the book"].glyph, "ges_edge_down", "and shows its picture")
 eq(by["Book notes"].note, "Tap: Top right", "notes say the gesture the reader set, named by KOReader")
 eq(by["Copy part of the screen"].note, "Copy part of the page as a picture", "with no gesture a tile says what it does")
 eq(by["Copy part of the screen"].glyph, nil, "and has no picture")
 for _i, tile in ipairs(tiles) do tile.run() end
-ok(ran.annotate and ran.notes and ran.capture and ran.canvas and ran.library, "each tile does its thing")
+ok(ran.annotate and ran.notes and ran.split and ran.capture and ran.canvas and ran.library, "each tile does its thing")
 
 plugin.book = nil
 tiles = Launcher.tiles(plugin, id, T)

@@ -114,6 +114,10 @@ function Launcher.tiles(plugin, _, T)
             { "gesture_reader" }, function() plugin:onInkAwayAnnotate() end)
         add("booknotes", _("Book notes"), _("Quick notes for the book you're reading"), "inkaway_booknotes",
             { "gesture_reader" }, function() plugin:onInkAwayBookNotes() end)
+        if plugin.onInkAwayBookNotesSplit then
+            add("split", _("Split screen"), _("The book's notes beside the book"), "inkaway_booknotes_split",
+                { "gesture_reader" }, function() plugin:onInkAwayBookNotesSplit() end)
+        end
         if require("device"):isTouchDevice() then
             add("clipboard", _("Copy part of the screen"), _("Copy part of the page as a picture"), "inkaway_capture",
                 { "gesture_reader" }, function() plugin:onInkAwayCapture() end)

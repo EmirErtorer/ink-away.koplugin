@@ -625,7 +625,8 @@ do
     UIManager:show(view)
     ok(view:splitSide() == "bottom", "split: on a portrait screen the notes go to the bottom")
     view:toggleSplit()
-    ok(view.split == "bottom" and book.areas[1] == W .. "x" .. (H / 2), "split: the book is laid out in the top half")
+    ok(view.split == "bottom" and book.areas[1] == W .. "x" .. math.floor((H - view:dividerSize()) / 2),
+        "split: the book is laid out in the top half")
     local v = view.view
     ok(v.area_y >= H / 2 and v.area_y + v.area_h <= H and v.area_x + v.area_w <= W and not view.covers_fullscreen,
         "split: the notes' page in the bottom half; the reader paints the book")
@@ -648,18 +649,83 @@ do
     -- page buttons turn the book
     view:onIaKeyFwd(); view:onIaKeyBack()
     ok(book.turns[1] == 1 and book.turns[2] == -1, "split: the page turn buttons turn the book's pages")
-    -- the other side, then the window again
-    view:switchSplitSide()
-    ok(view.split == "right" and book.areas[#book.areas] == (W / 2) .. "x" .. H, "split: a hold moves the notes to the right")
-    ok(view.view.area_x >= W / 2, "split: the notes' page in the right half")
+    -- under the book: the toolbar across the top of the notes, a landscape page
+    -- shown whole, zoom and pan buttons
+    local _bk, panel = view:splitRects()
+    ok(view._vb_side == "top" and view._bar_y == panel.y and view._bar_x == panel.x,
+        "split: under the book the toolbar runs across the top of the notes")
+    ok(v.canvas_w > v.canvas_h and view.notebook.w == H and view.notebook.h == W,
+        "split: a wide strip of notes gets a landscape page")
+    ok(math.abs(v.zoom - v.area_w / v.canvas_w) < 1e-6, "split: the page is as wide as the notes' room")
+    ok(math.abs(view.zoom_min - math.min(v.area_w / v.canvas_w, v.area_h / v.canvas_h)) < 1e-6,
+        "split: zoom out goes down to the whole page")
+    ok(view:vbarHas("zoomin") and view:vbarHas("zoomout") and view:vbarHas("pan"),
+        "split: zoom in, zoom out and pan are on the toolbar")
+    local z0 = v.zoom
+    view:zoomStep(1)
+    ok(view.view.zoom > z0, "split: zoom in zooms the notes page")
+    view:zoomStep(-1); view:zoomStep(-1); view:zoomStep(-1)
+    ok(math.abs(view.view.zoom - view.zoom_min) < 1e-6, "split: zoom out shows the page whole")
+    view:togglePan()
+    ok(view.tool == "pan", "split: the pan button moves round the page")
+    view:togglePan()
+    -- the line between them: a hold, a drag, the lift
+    local _b0, _p0, band = view:splitRects()
+    local areas = #book.areas
+    view:onGesture({ ges = "touch", pos = { x = 500, y = band.y + 2 } })
+    view:onGesture({ ges = "hold", pos = { x = 500, y = band.y + 2 } })
+    view.nowMs = function() return 1e9 end
+    view:onGesture({ ges = "hold_pan", pos = { x = 500, y = math.floor(H * 0.35) } })
+    ok(view._divider_frac ~= nil and view._divider_frac < 0.5, "split: dragging the line shows where it goes")
+    view:onGesture({ ges = "hold_release", pos = { x = 500, y = math.floor(H * 0.35) } })
+    local f = G_reader_settings.data.inkaway_notes_split_frac_bottom
+    ok(f and f > 0.3 and f < 0.4 and #book.areas == areas + 1, "split: the lift gives the book that share (" .. tostring(f) .. ")")
+    ok(#book.ui.got == 4, "split: the line's touches are not the reader's")
+    _b0, _p0, band = view:splitRects()
+    view:onGesture({ ges = "touch", pos = { x = 500, y = band.y + 2 } })
+    view:onGesture({ ges = "hold", pos = { x = 500, y = 5 } })
+    view:onGesture({ ges = "hold_release", pos = { x = 500, y = 5 } })
+    ok(G_reader_settings.data.inkaway_notes_split_frac_bottom == 0.25, "split: the book keeps a quarter at least")
+    -- its choices: a tap on the split button beside the book
     view:toggleSplit()
+    ok(view._split_sheet ~= nil and view.split == "bottom", "split: the split button beside the book opens its choices")
+    ok(findIn(view._split_sheet, "Stacked") and findIn(view._split_sheet, "Back to the window")
+        and findIn(view._split_sheet, "Landscape"), "split: layout, toolbar, page and the window are offered")
+    pressIn(view._split_sheet, "Equal halves")
+    ok(G_reader_settings.data.inkaway_notes_split_frac_bottom == nil
+        and book.areas[#book.areas] == W .. "x" .. math.floor((H - view:dividerSize()) / 2), "split: Equal halves")
+    view:toggleSplit()
+    pressIn(view._split_sheet, "Side by side")
+    local D = view:dividerSize()
+    ok(view.split == "right" and book.areas[#book.areas] == math.floor((W - D) / 2) .. "x" .. H,
+        "split: Book on the left lays the book out in the left half")
+    ok(view.view.area_x >= W / 2 and view._vb_side == "left", "split: the notes on the right, their toolbar down the left")
+    ok(view.view.canvas_w < view.view.canvas_h, "split: a tall half of notes gets a portrait page")
+    ok(view.view.canvas_w * view.view.zoom <= view.view.area_w + 1, "split: never wider than its room")
+    ok(G_reader_settings.data.inkaway_notes_split_frac_right == nil, "split: each layout keeps its own share")
+    view:toggleSplit()
+    pressIn(view._split_sheet, "Right")
+    ok(view._vb_side == "right" and view._bar_x + view._vb_thick == W, "split: the toolbar can go down the right")
+    view:toggleSplit()
+    pressIn(view._split_sheet, "Landscape")
+    ok(view.view.canvas_w > view.view.canvas_h, "split: the page can be turned landscape")
+    G_reader_settings.data.inkaway_notes_split_bar = nil
+    G_reader_settings.data.inkaway_notes_split_page = nil
+    -- back in the window: the page the size of the screen again
+    view:toggleSplit()
+    pressIn(view._split_sheet, "Back to the window")
     ok(view.split == nil and book.areas[#book.areas] == "full" and view.covers_fullscreen, "split: back in the window over the book")
-    ok(G_reader_settings.data.inkaway_notes_split == false, "split: and that is remembered too")
-    -- closing beside the book puts the book back
+    ok(view.view.canvas_w == W and view.view.canvas_h == H and view.notebook.w == W,
+        "split: the page is the size of the screen again")
+    ok(G_reader_settings.data.inkaway_notes_split == "right", "split: the layout is remembered for next time")
+    -- closing beside the book puts the book back, and the page is saved the screen's size
     view:setSplit("bottom")
+    ok(view.view.canvas_w > view.view.canvas_h, "split: landscape again under the book")
     view:closeCanvas()
     ok(book.areas[#book.areas] == "full", "split: closing lays the book out over the whole screen again")
+    ok(view.notebook == nil or view.notebook.w == W, "split: and keeps the page the screen's size")
     G_reader_settings.data.inkaway_notes_split = nil
+    G_reader_settings.data.inkaway_notes_split_frac_bottom = nil
     UIManager.reset()
 end
 
