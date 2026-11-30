@@ -149,5 +149,16 @@ do
     ok(Penset.display({ style = "user:Pencil" }, tr) == "Pencil", "display: a brush's own name does not, even if it matches a kind")
 end
 
+-- the mm helpers of a typed size (#93) are there as the module loads, before
+-- any pen is chosen
+do
+    package.loaded["ink/penset"] = nil
+    local P = require("ink/penset")
+    ok(type(P.mmEdit) == "function" and type(P.parseMm) == "function", "mm: the helpers load with the module")
+    ok(P.mmEdit(4, 11.8) == "0.3" and P.mmEdit(142, 11.8) == "12" and P.parseMm("0,3 mm", 11.8) == 4,
+        "mm: px to mm text and back")
+    ok(P.parseMm("abc", 11.8) == nil and P.parseMm("0.01", 11.8) == 1, "mm: no number, nothing; never under 1 px")
+end
+
 print(("penset: %d checks, %d failures"):format(checks, failures))
 os.exit(failures == 0 and 0 or 1)

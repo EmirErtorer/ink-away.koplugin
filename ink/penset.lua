@@ -197,21 +197,7 @@ end
 function Penset.choose(st, style)
     if st.cur.style == style then return st.cur end
     for i, f in ipairs(st.favs) do
-        if f.style == style then -- A width of `px` as mm to type in: "0.3", "12".
-function Penset.mmEdit(px, pxmm)
-    local mm = px / (pxmm or 11.8)
-    if mm < 10 then return (string.format("%.1f", mm):gsub("%.0$", "")) end
-    return tostring(math.floor(mm + 0.5))
-end
-
--- The width in pixels of a size typed in mm ("0.3", "0,3 mm"), or nil.
-function Penset.parseMm(text, pxmm)
-    local mm = tonumber(((text or ""):gsub(",", ".")):match("%d*%.?%d+"))
-    if not mm then return nil end
-    return math.max(1, math.floor(mm * (pxmm or 11.8) + 0.5))
-end
-
-return Penset.select(st, i) end
+        if f.style == style then return Penset.select(st, i) end
     end
     local p = copyPen(st.types[style] or Penset.default(style, st.opts))
     p.style = style
@@ -314,6 +300,20 @@ function Penset.mmText(px, pxmm)
     local mm = px / (pxmm or 11.8)
     if mm < 10 then return string.format("%.1f mm", mm) end
     return string.format("%d mm", math.floor(mm + 0.5))
+end
+
+-- A width of `px` as mm to type in: "0.3", "12".
+function Penset.mmEdit(px, pxmm)
+    local mm = px / (pxmm or 11.8)
+    if mm < 10 then return (string.format("%.1f", mm):gsub("%.0$", "")) end
+    return tostring(math.floor(mm + 0.5))
+end
+
+-- The width in pixels of a size typed in mm ("0.3", "0,3 mm"), or nil.
+function Penset.parseMm(text, pxmm)
+    local mm = tonumber(((text or ""):gsub(",", ".")):match("%d*%.?%d+"))
+    if not mm then return nil end
+    return math.max(1, math.floor(mm * (pxmm or 11.8) + 0.5))
 end
 
 return Penset
