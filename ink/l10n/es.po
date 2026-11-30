@@ -581,6 +581,10 @@ msgstr "Siempre"
 msgid "An editable PDF can't hold these as annotations:"
 msgstr "Un PDF editable no puede guardar esto como anotaciones:"
 
+#: ink/view/stickers.lua
+msgid "Animals"
+msgstr "Animales"
+
 #: ink/guide.lua
 #: ink/launcher.lua
 #: ink/welcome.lua
@@ -881,6 +885,7 @@ msgstr "Caligrafía"
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
 #: ink/view/share.lua
+#: ink/view/stickers.lua
 #: ink/view/sync.lua
 msgid "Cancel"
 msgstr "Cancelar"
@@ -1320,6 +1325,10 @@ msgstr "No se pudo añadir esa pegatina."
 msgid "Couldn't download that image."
 msgstr "No se pudo descargar esa imagen."
 
+#: ink/view/stickers.lua
+msgid "Couldn't move that sticker."
+msgstr "No se pudo mover esa pegatina."
+
 #: ink/view/receive.lua
 #, lua-format
 msgid "Couldn't open %s as a notebook"
@@ -1571,6 +1580,7 @@ msgstr "Lo eliminado, incluidas las anotaciones de un libro, puedes recuperarlas
 #: ink/view/layers.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Delete…"
 msgstr "Eliminar…"
 
@@ -2112,6 +2122,7 @@ msgstr "Marco flotante"
 #: ink/view/library.lua
 #: ink/view/links.lua
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Folder"
 msgstr "Carpeta"
 
@@ -2452,6 +2463,10 @@ msgstr "Mantén presionada una carpeta en la Biblioteca, Exportar como PDF."
 msgid "Hold a saved pen."
 msgstr "Mantén presionada una pluma guardada."
 
+#: ink/view/stickers.lua
+msgid "Hold a sticker to move it into a folder."
+msgstr "Mantén pulsada una pegatina para moverla a una carpeta."
+
 #: ink/guide.lua
 msgid "Hold inside the text box you are writing in."
 msgstr "Mantén presionado dentro del cuadro de texto en el que escribes."
@@ -2732,6 +2747,10 @@ msgstr "Cursiva"
 #: ink/reader/roomsui.lua
 msgid "Items pinned to later pages may now sit over other text."
 msgstr "Los elementos fijados en páginas posteriores pueden quedar ahora sobre otro texto."
+
+#: ink/view/stickers.lua
+msgid "Its stickers are kept: they move up to where the folder was."
+msgstr "Sus pegatinas se conservan: suben al lugar donde estaba la carpeta."
 
 #: ink/framecover.lua
 msgid "Ivory and silver"
@@ -3060,6 +3079,7 @@ msgid "Mahogany"
 msgstr "Caoba"
 
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Make"
 msgstr "Crear"
 
@@ -3252,6 +3272,10 @@ msgstr "Mover las páginas a"
 msgid "Move the pages to (1–%d)"
 msgstr "Mover las páginas a (1–%d)"
 
+#: ink/view/stickers.lua
+msgid "Move the sticker to"
+msgstr "Mover la pegatina a"
+
 #: ink/view/notebook.lua
 #, lua-format
 msgid "Move this page to (1–%d)"
@@ -3261,6 +3285,10 @@ msgstr "Mover esta página a (1–%d)"
 #, lua-format
 msgid "Move to %s"
 msgstr "Mover a %s"
+
+#: ink/view/stickers.lua
+msgid "Move to folder…"
+msgstr "Mover a carpeta…"
 
 #: ink/view/overview.lua
 msgid "Move to notebook…"
@@ -3345,8 +3373,13 @@ msgid "New drawing"
 msgstr "Nuevo dibujo"
 
 #: ink/view/library.lua
+#: ink/view/stickers.lua
 msgid "New folder"
 msgstr "Crear nueva carpeta"
+
+#: ink/view/stickers.lua
+msgid "New folder…"
+msgstr "Nueva carpeta…"
 
 #: ink/view/library.lua
 #, lua-format
@@ -3437,6 +3470,10 @@ msgstr "Aquí no hay carpetas."
 #: ink/view/dialogs.lua
 msgid "No folders in here."
 msgstr "No hay carpetas aquí dentro."
+
+#: ink/view/stickers.lua
+msgid "No folders yet."
+msgstr "Aún no hay carpetas."
 
 #: ink/view/library.lua
 msgid "No icon"
@@ -4332,12 +4369,17 @@ msgstr "Versión"
 
 #: ink/reader/inkview.lua
 #: ink/view/pencase.lua
+#: ink/view/stickers.lua
 msgid "Remove"
 msgstr "Eliminar"
 
 #: ink/view/selection.lua
 msgid "Remove background"
 msgstr "Quitar fondo"
+
+#: ink/view/stickers.lua
+msgid "Remove folder…"
+msgstr "Quitar carpeta…"
 
 #: ink/reader/hlcolour.lua
 msgid "Remove highlight"
@@ -4354,6 +4396,11 @@ msgstr "Quitar espacio"
 #: ink/view/images.lua
 msgid "Remove the background picture"
 msgstr "Quitar la imagen de fondo"
+
+#: ink/view/stickers.lua
+#, lua-format
+msgid "Remove the folder “%s”?"
+msgstr "¿Quitar la carpeta “%s”?"
 
 #: ink/reader/roomsui.lua
 msgid "Remove the rooms made on exact lines first (Rooms in this book), then go back to the original book."
@@ -4372,8 +4419,13 @@ msgstr "¿Eliminar este subrayado?"
 #: ink/view/library.lua
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Rename"
 msgstr "Renombrar"
+
+#: ink/view/stickers.lua
+msgid "Rename folder"
+msgstr "Renombrar carpeta"
 
 #: ink/view/layers.lua
 msgid "Rename layer"
@@ -4388,6 +4440,7 @@ msgstr "Cambia el nombre de una de ellas."
 #: ink/view/library.lua
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Rename…"
 msgstr "Renombrar…"
 
@@ -5590,6 +5643,10 @@ msgstr "No se pudo cargar la lista de palabras."
 msgid "Theme Color"
 msgstr "Color del tema"
 
+#: ink/view/stickers.lua
+msgid "There is a folder of that name already."
+msgstr "Ya hay una carpeta con ese nombre."
+
 #: ink/view/document.lua
 #, lua-format
 msgid "There is already a file called “%s” here."
@@ -6217,6 +6274,10 @@ msgstr "La dirección de API de tu servicio, de su documentación. Tiene que emp
 #: ink/guide.lua
 msgid "Your shortcuts"
 msgstr "Tus atajos"
+
+#: ink/view/stickers.lua
+msgid "Your sticker"
+msgstr "Tu pegatina"
 
 #: ink/guide.lua
 msgid "Zoom"

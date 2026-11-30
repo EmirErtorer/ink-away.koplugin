@@ -581,6 +581,10 @@ msgstr "Zawsze"
 msgid "An editable PDF can't hold these as annotations:"
 msgstr "Edytowalny PDF nie może zawierać ich jako adnotacji:"
 
+#: ink/view/stickers.lua
+msgid "Animals"
+msgstr "Zwierzęta"
+
 #: ink/guide.lua
 #: ink/launcher.lua
 #: ink/welcome.lua
@@ -881,6 +885,7 @@ msgstr "Kaligrafia"
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
 #: ink/view/share.lua
+#: ink/view/stickers.lua
 #: ink/view/sync.lua
 msgid "Cancel"
 msgstr "Anuluj"
@@ -1320,6 +1325,10 @@ msgstr "Nie udało się dodać naklejki."
 msgid "Couldn't download that image."
 msgstr "Nie udało się pobrać tego obrazu."
 
+#: ink/view/stickers.lua
+msgid "Couldn't move that sticker."
+msgstr "Nie udało się przenieść naklejki."
+
 #: ink/view/receive.lua
 #, lua-format
 msgid "Couldn't open %s as a notebook"
@@ -1571,6 +1580,7 @@ msgstr "Usunięte rzeczy, także adnotacje książki, czekają 30 dni i wracają
 #: ink/view/layers.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Delete…"
 msgstr "Usuń…"
 
@@ -2112,6 +2122,7 @@ msgstr "Pływająca ramka"
 #: ink/view/library.lua
 #: ink/view/links.lua
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Folder"
 msgstr "Folder"
 
@@ -2452,6 +2463,10 @@ msgstr "Przytrzymaj folder w Bibliotece, Eksportuj jako PDF."
 msgid "Hold a saved pen."
 msgstr "Przytrzymaj zapisane pióro."
 
+#: ink/view/stickers.lua
+msgid "Hold a sticker to move it into a folder."
+msgstr "Przytrzymaj naklejkę, aby przenieść ją do folderu."
+
 #: ink/guide.lua
 msgid "Hold inside the text box you are writing in."
 msgstr "Przytrzymaj wewnątrz pola tekstowego, w którym piszesz."
@@ -2732,6 +2747,10 @@ msgstr "Kursywa"
 #: ink/reader/roomsui.lua
 msgid "Items pinned to later pages may now sit over other text."
 msgstr "Elementy przypięte do dalszych stron mogą teraz leżeć na innym tekście."
+
+#: ink/view/stickers.lua
+msgid "Its stickers are kept: they move up to where the folder was."
+msgstr "Naklejki zostają: trafiają tam, gdzie był folder."
 
 #: ink/framecover.lua
 msgid "Ivory and silver"
@@ -3060,6 +3079,7 @@ msgid "Mahogany"
 msgstr "Mahoń"
 
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Make"
 msgstr "Utwórz"
 
@@ -3252,6 +3272,10 @@ msgstr "Przenieś strony do"
 msgid "Move the pages to (1–%d)"
 msgstr "Przenieś strony na miejsce (1–%d)"
 
+#: ink/view/stickers.lua
+msgid "Move the sticker to"
+msgstr "Przenieś naklejkę do"
+
 #: ink/view/notebook.lua
 #, lua-format
 msgid "Move this page to (1–%d)"
@@ -3261,6 +3285,10 @@ msgstr "Przenieś tę stronę na miejsce (1–%d)"
 #, lua-format
 msgid "Move to %s"
 msgstr "Przenieś do %s"
+
+#: ink/view/stickers.lua
+msgid "Move to folder…"
+msgstr "Przenieś do folderu…"
 
 #: ink/view/overview.lua
 msgid "Move to notebook…"
@@ -3345,8 +3373,13 @@ msgid "New drawing"
 msgstr "Nowy rysunek"
 
 #: ink/view/library.lua
+#: ink/view/stickers.lua
 msgid "New folder"
 msgstr "Nowy folder"
+
+#: ink/view/stickers.lua
+msgid "New folder…"
+msgstr "Nowy folder…"
 
 #: ink/view/library.lua
 #, lua-format
@@ -3437,6 +3470,10 @@ msgstr "Brak tu folderów."
 #: ink/view/dialogs.lua
 msgid "No folders in here."
 msgstr "Brak w środku folderów."
+
+#: ink/view/stickers.lua
+msgid "No folders yet."
+msgstr "Brak folderów."
 
 #: ink/view/library.lua
 msgid "No icon"
@@ -4332,12 +4369,17 @@ msgstr "Wydanie"
 
 #: ink/reader/inkview.lua
 #: ink/view/pencase.lua
+#: ink/view/stickers.lua
 msgid "Remove"
 msgstr "Usuń"
 
 #: ink/view/selection.lua
 msgid "Remove background"
 msgstr "Usuń tło"
+
+#: ink/view/stickers.lua
+msgid "Remove folder…"
+msgstr "Usuń folder…"
 
 #: ink/reader/hlcolour.lua
 msgid "Remove highlight"
@@ -4354,6 +4396,11 @@ msgstr "Usuń miejsce"
 #: ink/view/images.lua
 msgid "Remove the background picture"
 msgstr "Usuń obraz tła"
+
+#: ink/view/stickers.lua
+#, lua-format
+msgid "Remove the folder “%s”?"
+msgstr "Usunąć folder „%s”?"
 
 #: ink/reader/roomsui.lua
 msgid "Remove the rooms made on exact lines first (Rooms in this book), then go back to the original book."
@@ -4372,8 +4419,13 @@ msgstr "Usunąć to zakreślenie?"
 #: ink/view/library.lua
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Rename"
 msgstr "Zmień nazwę"
+
+#: ink/view/stickers.lua
+msgid "Rename folder"
+msgstr "Zmień nazwę folderu"
 
 #: ink/view/layers.lua
 msgid "Rename layer"
@@ -4388,6 +4440,7 @@ msgstr "Zmień nazwę jednego z nich."
 #: ink/view/library.lua
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Rename…"
 msgstr "Zmień nazwę…"
 
@@ -5590,6 +5643,10 @@ msgstr "Nie udało się wczytać listy słów."
 msgid "Theme Color"
 msgstr "Kolor motywu"
 
+#: ink/view/stickers.lua
+msgid "There is a folder of that name already."
+msgstr "Folder o tej nazwie już istnieje."
+
 #: ink/view/document.lua
 #, lua-format
 msgid "There is already a file called “%s” here."
@@ -6217,6 +6274,10 @@ msgstr "Adres API Twojej usługi, z jej dokumentacji. Musi zaczynać się od htt
 #: ink/guide.lua
 msgid "Your shortcuts"
 msgstr "Twoje skróty"
+
+#: ink/view/stickers.lua
+msgid "Your sticker"
+msgstr "Twoja naklejka"
 
 #: ink/guide.lua
 msgid "Zoom"

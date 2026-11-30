@@ -581,6 +581,10 @@ msgstr "Sempre"
 msgid "An editable PDF can't hold these as annotations:"
 msgstr "Um PDF editável não pode guardar isto como anotações:"
 
+#: ink/view/stickers.lua
+msgid "Animals"
+msgstr "Animais"
+
 #: ink/guide.lua
 #: ink/launcher.lua
 #: ink/welcome.lua
@@ -881,6 +885,7 @@ msgstr "Caligrafia"
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
 #: ink/view/share.lua
+#: ink/view/stickers.lua
 #: ink/view/sync.lua
 msgid "Cancel"
 msgstr "Cancelar"
@@ -1320,6 +1325,10 @@ msgstr "Não foi possível adicionar esse adesivo."
 msgid "Couldn't download that image."
 msgstr "Não foi possível baixar essa imagem."
 
+#: ink/view/stickers.lua
+msgid "Couldn't move that sticker."
+msgstr "Não foi possível mover esse adesivo."
+
 #: ink/view/receive.lua
 #, lua-format
 msgid "Couldn't open %s as a notebook"
@@ -1571,6 +1580,7 @@ msgstr "O que for apagado, inclusive as anotações de um livro, espera 30 dias 
 #: ink/view/layers.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Delete…"
 msgstr "Apagar…"
 
@@ -2112,6 +2122,7 @@ msgstr "Moldura flutuante"
 #: ink/view/library.lua
 #: ink/view/links.lua
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Folder"
 msgstr "Pasta"
 
@@ -2452,6 +2463,10 @@ msgstr "Mantenha pressionada uma pasta na Biblioteca, Exportar como PDF."
 msgid "Hold a saved pen."
 msgstr "Mantenha pressionada uma caneta salva."
 
+#: ink/view/stickers.lua
+msgid "Hold a sticker to move it into a folder."
+msgstr "Mantenha pressionado um adesivo para movê-lo para uma pasta."
+
 #: ink/guide.lua
 msgid "Hold inside the text box you are writing in."
 msgstr "Mantenha pressionado dentro da caixa de texto em que você escreve."
@@ -2732,6 +2747,10 @@ msgstr "Itálico"
 #: ink/reader/roomsui.lua
 msgid "Items pinned to later pages may now sit over other text."
 msgstr "Itens fixados em páginas seguintes agora podem ficar sobre outro texto."
+
+#: ink/view/stickers.lua
+msgid "Its stickers are kept: they move up to where the folder was."
+msgstr "Os adesivos dela ficam: sobem para onde a pasta estava."
 
 #: ink/framecover.lua
 msgid "Ivory and silver"
@@ -3060,6 +3079,7 @@ msgid "Mahogany"
 msgstr "Mogno"
 
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Make"
 msgstr "Criar"
 
@@ -3252,6 +3272,10 @@ msgstr "Mover as páginas para"
 msgid "Move the pages to (1–%d)"
 msgstr "Mover as páginas para (1–%d)"
 
+#: ink/view/stickers.lua
+msgid "Move the sticker to"
+msgstr "Mover o adesivo para"
+
 #: ink/view/notebook.lua
 #, lua-format
 msgid "Move this page to (1–%d)"
@@ -3261,6 +3285,10 @@ msgstr "Mover esta página para (1–%d)"
 #, lua-format
 msgid "Move to %s"
 msgstr "Mover para %s"
+
+#: ink/view/stickers.lua
+msgid "Move to folder…"
+msgstr "Mover para pasta…"
 
 #: ink/view/overview.lua
 msgid "Move to notebook…"
@@ -3345,8 +3373,13 @@ msgid "New drawing"
 msgstr "Novo desenho"
 
 #: ink/view/library.lua
+#: ink/view/stickers.lua
 msgid "New folder"
 msgstr "Nova pasta"
+
+#: ink/view/stickers.lua
+msgid "New folder…"
+msgstr "Nova pasta…"
 
 #: ink/view/library.lua
 #, lua-format
@@ -3437,6 +3470,10 @@ msgstr "Nenhuma pasta aqui."
 #: ink/view/dialogs.lua
 msgid "No folders in here."
 msgstr "Nenhuma pasta aqui dentro."
+
+#: ink/view/stickers.lua
+msgid "No folders yet."
+msgstr "Ainda não há pastas."
 
 #: ink/view/library.lua
 msgid "No icon"
@@ -4332,12 +4369,17 @@ msgstr "Versão"
 
 #: ink/reader/inkview.lua
 #: ink/view/pencase.lua
+#: ink/view/stickers.lua
 msgid "Remove"
 msgstr "Remover"
 
 #: ink/view/selection.lua
 msgid "Remove background"
 msgstr "Remover fundo"
+
+#: ink/view/stickers.lua
+msgid "Remove folder…"
+msgstr "Remover pasta…"
 
 #: ink/reader/hlcolour.lua
 msgid "Remove highlight"
@@ -4354,6 +4396,11 @@ msgstr "Remover espaço"
 #: ink/view/images.lua
 msgid "Remove the background picture"
 msgstr "Remover a imagem de fundo"
+
+#: ink/view/stickers.lua
+#, lua-format
+msgid "Remove the folder “%s”?"
+msgstr "Remover a pasta “%s”?"
 
 #: ink/reader/roomsui.lua
 msgid "Remove the rooms made on exact lines first (Rooms in this book), then go back to the original book."
@@ -4372,8 +4419,13 @@ msgstr "Remover este destaque?"
 #: ink/view/library.lua
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Rename"
 msgstr "Renomear"
+
+#: ink/view/stickers.lua
+msgid "Rename folder"
+msgstr "Renomear pasta"
 
 #: ink/view/layers.lua
 msgid "Rename layer"
@@ -4388,6 +4440,7 @@ msgstr "Renomeie um deles."
 #: ink/view/library.lua
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Rename…"
 msgstr "Renomear…"
 
@@ -5590,6 +5643,10 @@ msgstr "Não foi possível carregar a lista de palavras."
 msgid "Theme Color"
 msgstr "Cor do tema"
 
+#: ink/view/stickers.lua
+msgid "There is a folder of that name already."
+msgstr "Já existe uma pasta com esse nome."
+
 #: ink/view/document.lua
 #, lua-format
 msgid "There is already a file called “%s” here."
@@ -6217,6 +6274,10 @@ msgstr "O endereço de API do seu serviço, da documentação dele. Precisa come
 #: ink/guide.lua
 msgid "Your shortcuts"
 msgstr "Seus atalhos"
+
+#: ink/view/stickers.lua
+msgid "Your sticker"
+msgstr "Seu adesivo"
 
 #: ink/guide.lua
 msgid "Zoom"

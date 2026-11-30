@@ -581,6 +581,10 @@ msgstr "始终"
 msgid "An editable PDF can't hold these as annotations:"
 msgstr "这些内容无法作为批注保存在可编辑PDF中："
 
+#: ink/view/stickers.lua
+msgid "Animals"
+msgstr "动物"
+
 #: ink/guide.lua
 #: ink/launcher.lua
 #: ink/welcome.lua
@@ -881,6 +885,7 @@ msgstr "书法笔"
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
 #: ink/view/share.lua
+#: ink/view/stickers.lua
 #: ink/view/sync.lua
 msgid "Cancel"
 msgstr "取消"
@@ -1320,6 +1325,10 @@ msgstr "贴纸添加失败。"
 msgid "Couldn't download that image."
 msgstr "图片下载失败。"
 
+#: ink/view/stickers.lua
+msgid "Couldn't move that sticker."
+msgstr "无法移动该贴纸。"
+
 #: ink/view/receive.lua
 #, lua-format
 msgid "Couldn't open %s as a notebook"
@@ -1571,6 +1580,7 @@ msgstr "删除内容（包括书本批注）保留30天，可恢复。"
 #: ink/view/layers.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Delete…"
 msgstr "删除…"
 
@@ -2112,6 +2122,7 @@ msgstr "悬浮边框"
 #: ink/view/library.lua
 #: ink/view/links.lua
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Folder"
 msgstr "文件夹"
 
@@ -2452,6 +2463,10 @@ msgstr "在资料库长按文件夹，可导出为PDF。"
 msgid "Hold a saved pen."
 msgstr "长按预设画笔。"
 
+#: ink/view/stickers.lua
+msgid "Hold a sticker to move it into a folder."
+msgstr "长按贴纸可将其移入文件夹。"
+
 #: ink/guide.lua
 msgid "Hold inside the text box you are writing in."
 msgstr "在输入文本框内长按。"
@@ -2732,6 +2747,10 @@ msgstr "斜体"
 #: ink/reader/roomsui.lua
 msgid "Items pinned to later pages may now sit over other text."
 msgstr "固定到靠后页面的内容，现在可能叠在其他文字上方。"
+
+#: ink/view/stickers.lua
+msgid "Its stickers are kept: they move up to where the folder was."
+msgstr "其中的贴纸会保留：移到文件夹原来所在的位置。"
 
 #: ink/framecover.lua
 msgid "Ivory and silver"
@@ -3060,6 +3079,7 @@ msgid "Mahogany"
 msgstr "桃花心木"
 
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Make"
 msgstr "创建"
 
@@ -3252,6 +3272,10 @@ msgstr "将页面移至"
 msgid "Move the pages to (1–%d)"
 msgstr "将页面移至（1–%d）"
 
+#: ink/view/stickers.lua
+msgid "Move the sticker to"
+msgstr "将贴纸移至"
+
 #: ink/view/notebook.lua
 #, lua-format
 msgid "Move this page to (1–%d)"
@@ -3261,6 +3285,10 @@ msgstr "将本页移至（1–%d）"
 #, lua-format
 msgid "Move to %s"
 msgstr "移至 %s"
+
+#: ink/view/stickers.lua
+msgid "Move to folder…"
+msgstr "移到文件夹…"
 
 #: ink/view/overview.lua
 msgid "Move to notebook…"
@@ -3345,8 +3373,13 @@ msgid "New drawing"
 msgstr "新建涂鸦"
 
 #: ink/view/library.lua
+#: ink/view/stickers.lua
 msgid "New folder"
 msgstr "新建文件夹"
+
+#: ink/view/stickers.lua
+msgid "New folder…"
+msgstr "新建文件夹…"
 
 #: ink/view/library.lua
 #, lua-format
@@ -3437,6 +3470,10 @@ msgstr "这里没有文件夹。"
 #: ink/view/dialogs.lua
 msgid "No folders in here."
 msgstr "里面没有文件夹。"
+
+#: ink/view/stickers.lua
+msgid "No folders yet."
+msgstr "还没有文件夹。"
 
 #: ink/view/library.lua
 msgid "No icon"
@@ -4332,12 +4369,17 @@ msgstr "正式版"
 
 #: ink/reader/inkview.lua
 #: ink/view/pencase.lua
+#: ink/view/stickers.lua
 msgid "Remove"
 msgstr "删除"
 
 #: ink/view/selection.lua
 msgid "Remove background"
 msgstr "移除背景"
+
+#: ink/view/stickers.lua
+msgid "Remove folder…"
+msgstr "移除文件夹…"
 
 #: ink/reader/hlcolour.lua
 msgid "Remove highlight"
@@ -4354,6 +4396,11 @@ msgstr "删除文本分区"
 #: ink/view/images.lua
 msgid "Remove the background picture"
 msgstr "移除背景图"
+
+#: ink/view/stickers.lua
+#, lua-format
+msgid "Remove the folder “%s”?"
+msgstr "移除文件夹“%s”？"
 
 #: ink/reader/roomsui.lua
 msgid "Remove the rooms made on exact lines first (Rooms in this book), then go back to the original book."
@@ -4372,8 +4419,13 @@ msgstr "确定删除该高亮？"
 #: ink/view/library.lua
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Rename"
 msgstr "重命名"
+
+#: ink/view/stickers.lua
+msgid "Rename folder"
+msgstr "重命名文件夹"
 
 #: ink/view/layers.lua
 msgid "Rename layer"
@@ -4388,6 +4440,7 @@ msgstr "将其中一个重命名。"
 #: ink/view/library.lua
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Rename…"
 msgstr "重命名…"
 
@@ -5590,6 +5643,10 @@ msgstr "词库加载失败。"
 msgid "Theme Color"
 msgstr "主题色"
 
+#: ink/view/stickers.lua
+msgid "There is a folder of that name already."
+msgstr "已存在同名文件夹。"
+
 #: ink/view/document.lua
 #, lua-format
 msgid "There is already a file called “%s” here."
@@ -6217,6 +6274,10 @@ msgstr "服务的API地址，查阅对应文档获取。必须以 https:// 开�
 #: ink/guide.lua
 msgid "Your shortcuts"
 msgstr "快捷键"
+
+#: ink/view/stickers.lua
+msgid "Your sticker"
+msgstr "你的贴纸"
 
 #: ink/guide.lua
 msgid "Zoom"

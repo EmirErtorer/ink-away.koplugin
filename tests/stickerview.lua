@@ -236,16 +236,55 @@ local dir = view:userStickersDir()
 ok(dir ~= nil, "the reader's stickers have a folder")
 local f = io.open(dir .. "/1-1.png", "wb"); f:write("x"); f:close()
 local mine = view:stickerItems("mine")
-eq(#mine, 2, "an added tile and the one sticker")
+eq(#mine, 3, "an added tile, a new folder tile and the one sticker")
 view:closeSheet("_stickers"); view:openStickers("mine")
 local own
 for _, tl in ipairs(tiles(view._stickers)) do own = own or tl end
 ok(own ~= nil, "it is a tile of its own")
 own.hold_callback()
-ok(view._stk_ask and textIn(view._stk_ask):find("Delete this sticker?", 1, true), "a hold asks before deleting it")
+ok(view._stk_menu and findButton(view._stk_menu, "Move to folder\u{2026}"), "a hold offers to move it to a folder")
+findButton(view._stk_menu, "Delete\u{2026}").callback()
+ok(view._stk_ask and textIn(view._stk_ask):find("Delete this sticker?", 1, true), "and asks before deleting it")
 findButton(view._stk_ask, "Delete").callback()
-eq(#view:stickerItems("mine"), 1, "and then it is gone")
+eq(#view:stickerItems("mine"), 2, "and then it is gone")
 ok(io.open(dir .. "/1-1.png", "rb") == nil, "from the folder too")
+
+-- folders of one's own stickers (#91)
+local Folders = require("ink/stickerfolders")
+f = io.open(dir .. "/cat.png", "wb"); f:write("x"); f:close()
+view:closeSheet("_stickers"); view:openStickers("mine")
+local function itemOf(kind)
+    for _, it in ipairs(view:stickerItems("mine")) do if it.kind == kind then return it end end
+end
+view:newStickerFolder()
+local field = require("ui/widget/inputtext").last
+field.text = "Animals"; field.enter_callback()
+ok(require("ink/storage").isDir(dir .. "/Animals"), "+ Folder makes a folder among the stickers")
+local folder = itemOf("folder")
+ok(folder and folder.name == "Animals", "it shows as a tile in Mine")
+-- move the sticker into it
+view:moveStickerTo(itemOf("user"))
+ok(view._stk_folders and findButton(view._stk_folders, "Animals"), "Move to folder lists the folders")
+findButton(view._stk_folders, "Animals").callback()
+ok(io.open(dir .. "/Animals/cat.png", "rb") ~= nil and itemOf("user") == nil, "the sticker moves into it")
+-- go in, and back
+view._stk.folder = "Animals"
+local inside = view:stickerItems("mine")
+ok(inside[1].kind == "up" and inside[1].rel == "" and itemOf("user") and itemOf("user").name == "cat.png",
+    "inside: the way back first, then its stickers")
+view:closeSheet("_stickers"); view:openStickers("mine")
+ok(findButton(view._stickers, "\u{2039} Mine") ~= nil, "the way back is a tile named for where it goes")
+eq(Folders.label("Animals/Cats"), "Cats", "a folder is shown by its own name")
+-- the tab is the top of Mine again
+view._stk.folder = "Animals"
+view:closeSheet("_stickers"); view:openStickers("mine")
+findButton(view._stickers, "Mine").callback()
+ok(view._stk.folder == nil, "the Mine tab goes back to its top")
+-- removing the folder keeps its stickers
+ok(Folders.remove(dir, "Animals"), "a folder can be removed")
+ok(io.open(dir .. "/cat.png", "rb") ~= nil and not require("ink/storage").exists(dir .. "/Animals"),
+    "and its stickers move up to where it was")
+os.remove(dir .. "/cat.png")
 
 ------------------------------------------------------------------------------
 -- the options

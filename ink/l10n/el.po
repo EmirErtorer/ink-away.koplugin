@@ -581,6 +581,10 @@ msgstr "Πάντα"
 msgid "An editable PDF can't hold these as annotations:"
 msgstr "Ένα επεξεργάσιμο PDF δεν μπορεί να κρατήσει αυτά ως σχολιασμούς:"
 
+#: ink/view/stickers.lua
+msgid "Animals"
+msgstr "Ζώα"
+
 #: ink/guide.lua
 #: ink/launcher.lua
 #: ink/welcome.lua
@@ -881,6 +885,7 @@ msgstr "Καλλιγραφία"
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
 #: ink/view/share.lua
+#: ink/view/stickers.lua
 #: ink/view/sync.lua
 msgid "Cancel"
 msgstr "Άκυρο"
@@ -1320,6 +1325,10 @@ msgstr "Δεν ήταν δυνατή η προσθήκη του αυτοκόλλ
 msgid "Couldn't download that image."
 msgstr "Δεν ήταν δυνατή η λήψη αυτής της εικόνας."
 
+#: ink/view/stickers.lua
+msgid "Couldn't move that sticker."
+msgstr "Δεν ήταν δυνατή η μετακίνηση του αυτοκόλλητου."
+
 #: ink/view/receive.lua
 #, lua-format
 msgid "Couldn't open %s as a notebook"
@@ -1571,6 +1580,7 @@ msgstr "Τα διαγραμμένα, και οι σημειώσεις ενός �
 #: ink/view/layers.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Delete…"
 msgstr "Διαγραφή…"
 
@@ -2112,6 +2122,7 @@ msgstr "Πλωτό πλαίσιο"
 #: ink/view/library.lua
 #: ink/view/links.lua
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Folder"
 msgstr "Φάκελος"
 
@@ -2452,6 +2463,10 @@ msgstr "Κρατήστε πατημένο έναν φάκελο στη Βιβλ�
 msgid "Hold a saved pen."
 msgstr "Κρατήστε πατημένο ένα αποθηκευμένο στυλό."
 
+#: ink/view/stickers.lua
+msgid "Hold a sticker to move it into a folder."
+msgstr "Κρατήστε πατημένο ένα αυτοκόλλητο για να το μετακινήσετε σε φάκελο."
+
 #: ink/guide.lua
 msgid "Hold inside the text box you are writing in."
 msgstr "Κρατήστε πατημένο μέσα στο πλαίσιο κειμένου όπου γράφετε."
@@ -2732,6 +2747,10 @@ msgstr "Πλάγια"
 #: ink/reader/roomsui.lua
 msgid "Items pinned to later pages may now sit over other text."
 msgstr "Στοιχεία καρφιτσωμένα σε επόμενες σελίδες μπορεί τώρα να βρίσκονται πάνω από άλλο κείμενο."
+
+#: ink/view/stickers.lua
+msgid "Its stickers are kept: they move up to where the folder was."
+msgstr "Τα αυτοκόλλητά του κρατιούνται: μετακινούνται εκεί όπου ήταν ο φάκελος."
 
 #: ink/framecover.lua
 msgid "Ivory and silver"
@@ -3060,6 +3079,7 @@ msgid "Mahogany"
 msgstr "Μαόνι"
 
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Make"
 msgstr "Δημιουργία"
 
@@ -3252,6 +3272,10 @@ msgstr "Μετακίνηση των σελίδων σε"
 msgid "Move the pages to (1–%d)"
 msgstr "Μετακίνηση των σελίδων σε (1–%d)"
 
+#: ink/view/stickers.lua
+msgid "Move the sticker to"
+msgstr "Μετακίνηση του αυτοκόλλητου σε"
+
 #: ink/view/notebook.lua
 #, lua-format
 msgid "Move this page to (1–%d)"
@@ -3261,6 +3285,10 @@ msgstr "Μετακίνηση αυτής της σελίδας σε (1–%d)"
 #, lua-format
 msgid "Move to %s"
 msgstr "Μετακίνηση στο %s"
+
+#: ink/view/stickers.lua
+msgid "Move to folder…"
+msgstr "Μετακίνηση σε φάκελο…"
 
 #: ink/view/overview.lua
 msgid "Move to notebook…"
@@ -3345,8 +3373,13 @@ msgid "New drawing"
 msgstr "Νέο σχέδιο"
 
 #: ink/view/library.lua
+#: ink/view/stickers.lua
 msgid "New folder"
 msgstr "Νέος φάκελος"
+
+#: ink/view/stickers.lua
+msgid "New folder…"
+msgstr "Νέος φάκελος…"
 
 #: ink/view/library.lua
 #, lua-format
@@ -3437,6 +3470,10 @@ msgstr "Δεν υπάρχουν φάκελοι εδώ."
 #: ink/view/dialogs.lua
 msgid "No folders in here."
 msgstr "Δεν υπάρχουν φάκελοι εδώ μέσα."
+
+#: ink/view/stickers.lua
+msgid "No folders yet."
+msgstr "Δεν υπάρχουν ακόμη φάκελοι."
 
 #: ink/view/library.lua
 msgid "No icon"
@@ -4332,12 +4369,17 @@ msgstr "Έκδοση"
 
 #: ink/reader/inkview.lua
 #: ink/view/pencase.lua
+#: ink/view/stickers.lua
 msgid "Remove"
 msgstr "Διαγραφή"
 
 #: ink/view/selection.lua
 msgid "Remove background"
 msgstr "Αφαίρεση φόντου"
+
+#: ink/view/stickers.lua
+msgid "Remove folder…"
+msgstr "Αφαίρεση φακέλου…"
 
 #: ink/reader/hlcolour.lua
 msgid "Remove highlight"
@@ -4354,6 +4396,11 @@ msgstr "Αφαίρεση χώρου"
 #: ink/view/images.lua
 msgid "Remove the background picture"
 msgstr "Αφαίρεση της εικόνας φόντου"
+
+#: ink/view/stickers.lua
+#, lua-format
+msgid "Remove the folder “%s”?"
+msgstr "Αφαίρεση του φακέλου «%s»;"
 
 #: ink/reader/roomsui.lua
 msgid "Remove the rooms made on exact lines first (Rooms in this book), then go back to the original book."
@@ -4372,8 +4419,13 @@ msgstr "Να αφαιρεθεί αυτή η επισήμανση;"
 #: ink/view/library.lua
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Rename"
 msgstr "Μετονομασία"
+
+#: ink/view/stickers.lua
+msgid "Rename folder"
+msgstr "Μετονομασία φακέλου"
 
 #: ink/view/layers.lua
 msgid "Rename layer"
@@ -4388,6 +4440,7 @@ msgstr "Μετονομάστε το ένα από τα δύο."
 #: ink/view/library.lua
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Rename…"
 msgstr "Μετονομασία…"
 
@@ -5590,6 +5643,10 @@ msgstr "Δεν φορτώθηκε η λίστα λέξεων."
 msgid "Theme Color"
 msgstr "Χρώμα θέματος"
 
+#: ink/view/stickers.lua
+msgid "There is a folder of that name already."
+msgstr "Υπάρχει ήδη φάκελος με αυτό το όνομα."
+
 #: ink/view/document.lua
 #, lua-format
 msgid "There is already a file called “%s” here."
@@ -6217,6 +6274,10 @@ msgstr "Η διεύθυνση API της υπηρεσίας σας, από τη�
 #: ink/guide.lua
 msgid "Your shortcuts"
 msgstr "Οι συντομεύσεις σας"
+
+#: ink/view/stickers.lua
+msgid "Your sticker"
+msgstr "Το αυτοκόλλητό σας"
 
 #: ink/guide.lua
 msgid "Zoom"

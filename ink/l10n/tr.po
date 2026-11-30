@@ -581,6 +581,10 @@ msgstr "Her zaman"
 msgid "An editable PDF can't hold these as annotations:"
 msgstr "Düzenlenebilir bir PDF bunları ek açıklama olarak tutamaz:"
 
+#: ink/view/stickers.lua
+msgid "Animals"
+msgstr "Hayvanlar"
+
 #: ink/guide.lua
 #: ink/launcher.lua
 #: ink/welcome.lua
@@ -881,6 +885,7 @@ msgstr "Kaligrafi"
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
 #: ink/view/share.lua
+#: ink/view/stickers.lua
 #: ink/view/sync.lua
 msgid "Cancel"
 msgstr "İptal"
@@ -1320,6 +1325,10 @@ msgstr "Çıkartma eklenemedi."
 msgid "Couldn't download that image."
 msgstr "Bu resim indirilemedi."
 
+#: ink/view/stickers.lua
+msgid "Couldn't move that sticker."
+msgstr "Bu çıkartma taşınamadı."
+
 #: ink/view/receive.lua
 #, lua-format
 msgid "Couldn't open %s as a notebook"
@@ -1571,6 +1580,7 @@ msgstr "Silinenler, bir kitabın notları da, 30 gün bekler ve eski yerlerine g
 #: ink/view/layers.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Delete…"
 msgstr "Sil…"
 
@@ -2112,6 +2122,7 @@ msgstr "Yüzen Çerçeve"
 #: ink/view/library.lua
 #: ink/view/links.lua
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Folder"
 msgstr "Klasör"
 
@@ -2452,6 +2463,10 @@ msgstr "Kitaplık'ta bir klasörü basılı tutun, PDF olarak dışa aktar."
 msgid "Hold a saved pen."
 msgstr "Kayıtlı bir kalemi basılı tutun."
 
+#: ink/view/stickers.lua
+msgid "Hold a sticker to move it into a folder."
+msgstr "Bir klasöre taşımak için çıkartmaya basılı tutun."
+
 #: ink/guide.lua
 msgid "Hold inside the text box you are writing in."
 msgstr "Yazdığınız metin kutusunun içinde basılı tutun."
@@ -2732,6 +2747,10 @@ msgstr "Yatık"
 #: ink/reader/roomsui.lua
 msgid "Items pinned to later pages may now sit over other text."
 msgstr "Sonraki sayfalara sabitlenmiş öğeler artık başka metnin üstünde kalabilir."
+
+#: ink/view/stickers.lua
+msgid "Its stickers are kept: they move up to where the folder was."
+msgstr "Çıkartmaları kalır: klasörün olduğu yere taşınır."
 
 #: ink/framecover.lua
 msgid "Ivory and silver"
@@ -3060,6 +3079,7 @@ msgid "Mahogany"
 msgstr "Maun"
 
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Make"
 msgstr "Oluştur"
 
@@ -3252,6 +3272,10 @@ msgstr "Sayfaları şuraya taşı"
 msgid "Move the pages to (1–%d)"
 msgstr "Sayfaları şuraya taşı (1–%d)"
 
+#: ink/view/stickers.lua
+msgid "Move the sticker to"
+msgstr "Çıkartmayı şuraya taşı"
+
 #: ink/view/notebook.lua
 #, lua-format
 msgid "Move this page to (1–%d)"
@@ -3261,6 +3285,10 @@ msgstr "Bu sayfayı şuraya taşı (1–%d)"
 #, lua-format
 msgid "Move to %s"
 msgstr "%s içine taşı"
+
+#: ink/view/stickers.lua
+msgid "Move to folder…"
+msgstr "Klasöre taşı…"
 
 #: ink/view/overview.lua
 msgid "Move to notebook…"
@@ -3345,8 +3373,13 @@ msgid "New drawing"
 msgstr "Yeni çizim"
 
 #: ink/view/library.lua
+#: ink/view/stickers.lua
 msgid "New folder"
 msgstr "Yeni klasör"
+
+#: ink/view/stickers.lua
+msgid "New folder…"
+msgstr "Yeni klasör…"
 
 #: ink/view/library.lua
 #, lua-format
@@ -3437,6 +3470,10 @@ msgstr "Burada klasör yok."
 #: ink/view/dialogs.lua
 msgid "No folders in here."
 msgstr "Bunun içinde klasör yok."
+
+#: ink/view/stickers.lua
+msgid "No folders yet."
+msgstr "Henüz klasör yok."
 
 #: ink/view/library.lua
 msgid "No icon"
@@ -4332,12 +4369,17 @@ msgstr "Sürüm"
 
 #: ink/reader/inkview.lua
 #: ink/view/pencase.lua
+#: ink/view/stickers.lua
 msgid "Remove"
 msgstr "Kaldır"
 
 #: ink/view/selection.lua
 msgid "Remove background"
 msgstr "Arka planı kaldır"
+
+#: ink/view/stickers.lua
+msgid "Remove folder…"
+msgstr "Klasörü kaldır…"
 
 #: ink/reader/hlcolour.lua
 msgid "Remove highlight"
@@ -4354,6 +4396,11 @@ msgstr "Boşluğu kaldır"
 #: ink/view/images.lua
 msgid "Remove the background picture"
 msgstr "Arka plan resmini kaldır"
+
+#: ink/view/stickers.lua
+#, lua-format
+msgid "Remove the folder “%s”?"
+msgstr "“%s” klasörü kaldırılsın mı?"
 
 #: ink/reader/roomsui.lua
 msgid "Remove the rooms made on exact lines first (Rooms in this book), then go back to the original book."
@@ -4372,8 +4419,13 @@ msgstr "Bu vurgu kaldırılsın mı?"
 #: ink/view/library.lua
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Rename"
 msgstr "Yeniden adlandır"
+
+#: ink/view/stickers.lua
+msgid "Rename folder"
+msgstr "Klasörü yeniden adlandır"
 
 #: ink/view/layers.lua
 msgid "Rename layer"
@@ -4388,6 +4440,7 @@ msgstr "Birinin adını değiştirin."
 #: ink/view/library.lua
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
+#: ink/view/stickers.lua
 msgid "Rename…"
 msgstr "Yeniden adlandır…"
 
@@ -5590,6 +5643,10 @@ msgstr "Sözcük listesi yüklenemedi."
 msgid "Theme Color"
 msgstr "Tema rengi"
 
+#: ink/view/stickers.lua
+msgid "There is a folder of that name already."
+msgstr "Bu adda bir klasör zaten var."
+
 #: ink/view/document.lua
 #, lua-format
 msgid "There is already a file called “%s” here."
@@ -6217,6 +6274,10 @@ msgstr "Hizmetinizin API adresi, belgelerinden. https:// ile başlamalı, örne�
 #: ink/guide.lua
 msgid "Your shortcuts"
 msgstr "Kısayollarınız"
+
+#: ink/view/stickers.lua
+msgid "Your sticker"
+msgstr "Çıkartmanız"
 
 #: ink/guide.lua
 msgid "Zoom"

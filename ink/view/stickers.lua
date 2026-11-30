@@ -27,6 +27,7 @@ local _ = require("ink/l10n")
 local Paint = require("ink/paint")
 local Storage = require("ink/storage")
 local Stickers = require("ink/stickers")
+local Folders = require("ink/stickerfolders")
 local ToggleRow = require("ink/ui/controls").ToggleRow
 
 local Screen = Device.screen
@@ -40,7 +41,6 @@ local InkAwayView = {}
 local PER_PAGE = { [4] = { 2, 2 }, [6] = { 3, 2 }, [9] = { 3, 3 }, [12] = { 4, 3 } }
 local DEFAULT_PER_PAGE = 6
 local PALETTE = { notes = "pastel", tape = "pastel", marks = "strong" }
-local USER_EXT = { png = true, jpg = true, jpeg = true }
 
 ------------------------------------------------------------------------------
 -- What is remembered
@@ -179,24 +179,20 @@ function InkAwayView:userStickersDir()
     return Storage.appDir("stickers")
 end
 
--- The reader's own stickers, oldest first: { { kind = "user", path } }.
-function InkAwayView:userStickers()
-    local dir = self:userStickersDir()
-    local out = {}
-    if not dir then return out end
-    for _i, e in ipairs(Storage.list(dir)) do
-        local ext = e.name:match("%.(%w+)$")
-        if e.mode == "file" and ext and USER_EXT[ext:lower()] then out[#out + 1] = { kind = "user", path = e.path, name = e.name } end
-    end
-    table.sort(out, function(a, b) return a.name < b.name end)
-    return out
+-- The reader's own stickers in the folder at `rel` (the top by default), in
+-- name order: { { kind = "user", path, name } }.
+function InkAwayView:userStickers(rel)
+    local _folders, files = Folders.list(self:userStickersDir(), rel)
+    return files
 end
 
 -- Keep a picture as a sticker: shrunk to at most 480 px, as a PNG in the stickers
--- folder, so a photo does not take megabytes. Returns true, or false and a reason.
-function InkAwayView:importSticker(path)
-    local dir = self:userStickersDir()
-    if not dir then return false end
+-- folder (or its folder `rel`), named after the picture, so a photo does not take
+-- megabytes. Returns true, or false and a reason.
+function InkAwayView:importSticker(path, rel)
+    local root = self:userStickersDir()
+    if not root then return false end
+    local dir = Folders.path(root, rel)
     local ImageProc = require("ink/imageproc")
     local src = self:decodeCapped(path)
     if not src then return false end
@@ -211,8 +207,12 @@ function InkAwayView:importSticker(path)
     local rgba = ImageProc.bbToRGBA(img, nw, nh)
     local out
     if rgba then
-        self._stk_seq = (self._stk_seq or 0) + 1
-        out = string.format("%s/%d-%d.png", dir, os.time(), self._stk_seq)
+        local stem = Storage.stem(Storage.baseName(path)):gsub("[/\\]", "_")
+        if stem == "" then
+            self._stk_seq = (self._stk_seq or 0) + 1
+            stem = string.format("%d-%d", os.time(), self._stk_seq)
+        end
+        out = Storage.uniquePath(dir, stem, "png")
         local ok = pcall(function() require("ffi/png").encodeToFile(out, rgba, nw, nh, 4) end)
         if not ok then out = nil end
     end
@@ -282,7 +282,11 @@ end
 -- smaller than a photo would be.
 function InkAwayView:placeUserSticker(path)
     local dir = Storage.appDir("sticker pictures")
-    local name = path:match("([^/]+)$")
+    -- (named after its place among the stickers: two in different folders may
+    -- share a file name)
+    local root = self:userStickersDir()
+    local rel = root and Storage.within(path, root) and path:sub(#root + 2) or path:match("([^/]+)$")
+    local name = rel:gsub("/", "__")
     local dest = dir and (dir .. "/" .. name)
     local function exists(p) local f = io.open(p, "rb"); if f then f:close() end; return f ~= nil end
     if dest and not exists(dest) then
@@ -303,8 +307,14 @@ end
 function InkAwayView:stickerItems(cat)
     local out = {}
     if cat == "mine" then
-        out[1] = { kind = "add" }
-        for _i, u in ipairs(self:userStickers()) do out[#out + 1] = u end
+        -- in a folder: back up first; then adding (here) and, the folders, the stickers
+        local rel = self._stk and self._stk.folder or ""
+        local folders, files = Folders.list(self:userStickersDir(), rel)
+        if rel ~= "" then out[#out + 1] = { kind = "up", rel = Folders.up(rel) } end
+        out[#out + 1] = { kind = "add" }
+        out[#out + 1] = { kind = "newfolder" }
+        for _i, f in ipairs(folders) do out[#out + 1] = { kind = "folder", rel = f.rel, name = f.name } end
+        for _i, u in ipairs(files) do out[#out + 1] = u end
         return out
     end
     local hidden = self:stickerHidden()
@@ -324,14 +334,21 @@ end
 -- hide it (a built-in one) or delete it (the reader's own).
 function InkAwayView:stickerTile(item, body, w, h, chosen)
     local cb, hold
+    local st = self._stk or {}
     if item.kind == "add" then
         cb = function()
+            local rel = st.folder
             self:closeSheet("_stickers")
             self:pickImageFile(function(path)
-                if not self:importSticker(path) then self:tell(_("Couldn't add that sticker.")) end
+                if not self:importSticker(path, rel) then self:tell(_("Couldn't add that sticker.")) end
                 self:openStickers("mine")
             end)
         end
+    elseif item.kind == "newfolder" then
+        cb = function() self:newStickerFolder() end
+    elseif item.kind == "folder" or item.kind == "up" then
+        cb = function() st.folder, st.page = item.rel, 1; self:rebuildSheet("_stickers") end
+        if item.kind == "folder" then hold = function() self:stickerFolderMenu(item) end end
     else
         cb = function()
             self:closeSheet("_stickers")
@@ -347,6 +364,18 @@ function InkAwayView:stickerTile(item, body, w, h, chosen)
         local Font = require("ui/font")
         self:setButtonLabel(btn, TextWidget:new{ text = "+", face = Font:getFace("cfont", 54), bold = true,
             fgcolor = Blitbuffer.COLOR_BLACK })
+    elseif item.kind == "newfolder" or item.kind == "folder" or item.kind == "up" then
+        -- an icon over a name: a folder, the way back, or a new folder
+        local TextWidget = require("ui/widget/textwidget")
+        local Font = require("ui/font")
+        local isz = math.floor(math.min(w, h) * 0.42)
+        local label = item.kind == "folder" and item.name
+            or item.kind == "up" and ("\u{2039} " .. (item.rel == "" and _("Mine") or Folders.label(item.rel)))
+            or ("+ " .. _("Folder"))
+        local icon = item.kind ~= "up" and self:tileIcon("folder", isz) or nil
+        local text = TextWidget:new{ text = label, face = Font:getFace("cfont", 15), bold = true,
+            max_width = w - Screen:scaleBySize(12), fgcolor = Blitbuffer.COLOR_BLACK }
+        self:setButtonLabel(btn, icon and VerticalGroup:new{ align = "center", icon, vspan(4), text } or text)
     else
         local size = math.min(w, h) - Screen:scaleBySize(8)
         local bb = thumbFor(self, item, body, size)
@@ -372,13 +401,87 @@ function InkAwayView:askRemoveSticker(item)
                 self:rebuildSheet("_stickers")
             end }
     elseif item.kind == "user" then
-        self:ask{ field = "_stk_ask", title = _("Delete this sticker?"),
-            text = _("Pages that already use it keep their copy."),
-            ok_text = _("Delete"), on_ok = function()
-                self:deleteUserSticker(item.path)
-                self:rebuildSheet("_stickers")
-            end }
+        self:openActionSheet("_stk_menu", _("Your sticker"), nil, {
+            { { _("Move to folder\u{2026}"), function() self:moveStickerTo(item) end, icon = "move" },
+              { _("Delete\u{2026}"), function() self:askDeleteSticker(item) end, icon = "trash" } } })
     end
+end
+
+-- Ask before deleting one of the reader's own stickers.
+function InkAwayView:askDeleteSticker(item)
+    self:ask{ field = "_stk_ask", title = _("Delete this sticker?"),
+        text = _("Pages that already use it keep their copy."),
+        ok_text = _("Delete"), on_ok = function()
+            self:deleteUserSticker(item.path)
+            self:rebuildSheet("_stickers")
+        end }
+end
+
+-- Choose a folder for one of the reader's own stickers: Mine, or any folder,
+-- or a new one.
+function InkAwayView:moveStickerTo(item)
+    local root = self:userStickersDir()
+    if not root then return end
+    local here = Storage.dirName(item.path)
+    local function to(rel)
+        if not Folders.move(root, item.path, rel) then
+            self:tell(_("Couldn't move that sticker."))
+        end
+        self:rebuildSheet("_stickers")
+    end
+    local items = {}
+    if here ~= root then items[#items + 1] = { label = _("Mine"), icon = "sticker", cb = function() to("") end } end
+    for _i, f in ipairs(Folders.all(root)) do
+        if Folders.path(root, f.rel) ~= here then
+            items[#items + 1] = { label = f.rel:gsub("/", " \u{203A} "), icon = "folder", cb = function() to(f.rel) end }
+        end
+    end
+    self:chooseFromList{ field = "_stk_folders", title = _("Move the sticker to"), items = items, close_text = _("Cancel"),
+        empty = _("No folders yet."),
+        footer = { { label = "+ " .. _("New folder\u{2026}"), icon = "folder", cb = function()
+            self:newStickerFolder(function(rel) to(rel) end)
+        end } } }
+end
+
+-- Make a folder where Mine shows now, named as asked; done(rel) after, else
+-- Mine shows it.
+function InkAwayView:newStickerFolder(done)
+    local root = self:userStickersDir()
+    if not root then return end
+    local st = self._stk or {}
+    self:promptText{ field = "_stk_name", title = _("New folder"), hint = _("Animals"), ok_text = _("Make"),
+        on_ok = function(text)
+            local rel, why = Folders.make(root, st.folder, text)
+            if not rel then
+                if why == "exists" then self:showNotice(_("There is a folder of that name already."), 2) end
+                return
+            end
+            if done then return done(rel) end
+            self:rebuildSheet("_stickers")
+        end }
+end
+
+-- Hold on a folder of stickers: rename it, or take it away (its stickers kept).
+function InkAwayView:stickerFolderMenu(item)
+    local root = self:userStickersDir()
+    if not root then return end
+    self:openActionSheet("_stk_menu", item.name, nil, {
+        { { _("Rename\u{2026}"), function()
+              self:promptText{ field = "_stk_name", title = _("Rename folder"), input = item.name, ok_text = _("Rename"),
+                  on_ok = function(text)
+                      local rel, why = Folders.rename(root, item.rel, text)
+                      if not rel and why == "exists" then self:showNotice(_("There is a folder of that name already."), 2) end
+                      self:rebuildSheet("_stickers")
+                  end }
+          end, icon = "rename" },
+          { _("Remove folder\u{2026}"), function()
+              self:ask{ field = "_stk_ask", title = string.format(_("Remove the folder \u{201C}%s\u{201D}?"), item.name),
+                  text = _("Its stickers are kept: they move up to where the folder was."),
+                  ok_text = _("Remove"), on_ok = function()
+                      Folders.remove(root, item.rel)
+                      self:rebuildSheet("_stickers")
+                  end }
+          end, icon = "trash" } } })
 end
 
 -- The colour row for a palette: its colours, a colour of your own (kept as the
@@ -441,11 +544,19 @@ function InkAwayView:openStickers(cat)
         local tabs = HorizontalGroup:new{ align = "center" }
         for i, c in ipairs(order) do
             if i > 1 then tabs[#tabs + 1] = HorizontalSpan:new{ width = gap } end
-            tabs[#tabs + 1] = self:actionButton(names[c], tw, function() st.cat, st.page = c, 1; again() end, st.cat == c, "small")
+            tabs[#tabs + 1] = self:actionButton(names[c], tw, function()
+                st.cat, st.page = c, 1
+                if c == "mine" then st.folder = nil end   -- (the tab is the top of Mine)
+                again()
+            end, st.cat == c, "small")
         end
         local colours = palette and self:stickerColourRow(palette, content_w, gap, again) or nil
         local hint = (st.cat == "notes") and self:sheetHint(
             _("Write on a note with the pen or the Text tool, and it moves with the note."), content_w, 13) or nil
+        if st.cat == "mine" then
+            hint = self:sheetHint(st.folder and st.folder ~= "" and (_("Mine") .. " \u{203A} " .. st.folder:gsub("/", " \u{203A} "))
+                or _("Hold a sticker to move it into a folder."), content_w, 13)
+        end
         local items = self:stickerItems(st.cat)
         local cols, rows = unpack(PER_PAGE[self:stickersPerPage()])
         local cell_w = math.floor((content_w - (cols - 1) * gap) / cols)
