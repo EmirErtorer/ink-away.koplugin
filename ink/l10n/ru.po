@@ -2547,8 +2547,8 @@ msgid "In Browse, Select, then tap pages: move them together, to another noteboo
 msgstr "В «Обзоре» нажмите «Выбрать» и страницы: переместите их вместе, в другой или новый блокнот. Удерживайте вкладку блокнота, чтобы объединить его с другим."
 
 #: ink/view/settings.lua
-msgid "In KOReader's night mode, ink keeps its colour: blue stays blue, and dark ink turns light so it reads on the dark page."
-msgstr "В ночном режиме KOReader чернила сохраняют цвет: синий остаётся синим, а тёмные чернила светлеют, чтобы читаться на тёмной странице."
+msgid "In KOReader's night mode, ink, paper and pictures keep their colours: blue stays blue, a picture shows as itself, and dark ink turns light so it reads on the dark page."
+msgstr "В ночном режиме KOReader чернила, бумага и изображения сохраняют цвета: синий остаётся синим, изображение выглядит как есть, а тёмные чернила светлеют, чтобы читаться на тёмной странице."
 
 #: main.lua
 msgid "In landscape"

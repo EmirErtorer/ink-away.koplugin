@@ -5,6 +5,7 @@ Part of InkAwayView (see ink/view.lua).
 ]]
 
 local Blitbuffer = require("ffi/blitbuffer")
+local Theme = require("ink/ui/theme")
 local Device = require("device")
 local RenderImage = require("ui/renderimage")
 local UIManager = require("ui/uimanager")
@@ -105,6 +106,7 @@ function InkAwayView:freeImageCache()
     end
     if self._img_disp then drop(self._img_disp.bb); self._img_disp = nil end
     if self._img_fade then for _, e in pairs(self._img_fade) do drop(e.bb) end; self._img_fade = nil end
+    if self._img_night then for _, e in pairs(self._img_night) do drop(e.bb) end; self._img_night = nil end
     if self._img_render then for _, e in pairs(self._img_render) do drop(e.bb) end; self._img_render = nil end
     if self._img_scaled then for _, e in pairs(self._img_scaled) do drop(e.bb) end; self._img_scaled = nil end
     if self._img_bb then for _, bb in pairs(self._img_bb) do drop(bb) end; self._img_bb = nil end
@@ -279,6 +281,7 @@ end
 function InkAwayView:blitImageInto(dst, op, region)
     local bb, ox, oy = self:imageRendered(op)
     if not bb then return end
+    if self:nightPictures() then bb = self:imageNight(op, bb) end
     local r = region or { x0 = 0, y0 = 0, x1 = self.view.canvas_w, y1 = self.view.canvas_h }
     local dx, dy = math.floor(ox + 0.5), math.floor(oy + 0.5)
     local cx0, cy0 = math.max(r.x0, dx), math.max(r.y0, dy)
@@ -287,6 +290,43 @@ function InkAwayView:blitImageInto(dst, op, region)
     if cw > 0 and ch > 0 then
         pcall(function() dst:alphablitFrom(bb, cx0, cy0, cx0 - dx, cy0 - dy, cw, ch) end)
     end
+end
+
+-- Are pictures shown turned for KOReader's night mode (#89)? It inverts the
+-- whole screen, which showed a picture as its negative (a yellow sticker of
+-- one's own came out blue); KOReader shows its own images in their colours in
+-- night mode, and so do these, on any screen, unless Keep colours in night mode
+-- is off. Never for what is drawn to be kept (see trueColours).
+function InkAwayView:nightPictures()
+    return not self._true_colours and Theme.nightMode() and self:getSetting("inkaway_night_colours", true) ~= false
+end
+
+-- The picture as night mode must be given it to show as it is: a copy with its
+-- colours inverted and its alpha kept, per path until the bitmap changes.
+function InkAwayView:imageNight(op, bb)
+    self._img_night = self._img_night or {}
+    local e = self._img_night[op.path]
+    if e and e.src == bb then return e.bb or bb end
+    if e and e.bb and e.bb.free then pcall(function() e.bb:free() end) end
+    local out
+    local ok = pcall(function()
+        local w, h = bb:getWidth(), bb:getHeight()
+        out = Blitbuffer.new(w, h, Blitbuffer.TYPE_BBRGB32)
+        out:fill(Blitbuffer.ColorRGB32(0, 0, 0, 0))
+        out:blitFrom(bb, 0, 0, 0, 0, w, h)
+        for py = 0, h - 1 do
+            for px = 0, w - 1 do
+                local c = out:getPixelP(px, py)[0]
+                c.r, c.g, c.b = 255 - c.r, 255 - c.g, 255 - c.b
+            end
+        end
+    end)
+    if not ok then
+        if out then out:free() end
+        out = nil
+    end
+    self._img_night[op.path] = { src = bb, bb = out or false }
+    return out or bb
 end
 
 -- Pick the image under a canvas point (topmost first). Uses the rotated bounding

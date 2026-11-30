@@ -362,7 +362,7 @@ function InkAwayView:openSettings()
                     self:nightModeChanged(true)
                 end })
             add(vspan(4))
-            add(self:sheetHint(_("In KOReader's night mode, ink keeps its colour: blue stays blue, and dark ink turns light so it reads on the dark page."), content_w))
+            add(self:sheetHint(_("In KOReader's night mode, ink, paper and pictures keep their colours: blue stays blue, a picture shows as itself, and dark ink turns light so it reads on the dark page."), content_w))
             add(vspan(16))
         elseif tab == "page" then
             -- grid (canvas) or paper (notebook), and beside it the paper's colour

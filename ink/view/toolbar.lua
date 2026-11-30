@@ -766,6 +766,15 @@ function InkAwayView:drawFabs(bb, ox, oy, br)
     local function darken(r)
         if dark then Theme.invertRounded(bb, ox + r.x, oy + r.y, r.w, r.h, math.floor(math.min(r.w, r.h) / 2)) end
     end
+    -- a control in the theme colour keeps it, dark or in KOReader's night mode
+    -- (#89: the lit Pan button showed purple in night mode): inverted once more
+    -- after darken where the look is dark (see Theme.keepInverted)
+    local function keepColour(r)
+        darken(r)
+        if Theme.keepInverted() then
+            Theme.invertRounded(bb, ox + r.x, oy + r.y, r.w, r.h, math.floor(math.min(r.w, r.h) / 2))
+        end
+    end
     -- zoom pill (+ over -), stamped from the cached sprite
     if not self._zoom_hidden then
         local r = self:fabRect("zoom")
@@ -777,7 +786,7 @@ function InkAwayView:drawFabs(bb, ox, oy, br)
         if reached(r) then
             self._pan_fab_on = self.tool == "pan"
             self:drawPanFab(bb, ox + r.x, oy + r.y, r.w, self._pan_fab_on)
-            if not (self._pan_fab_on and Accent.get().custom) then darken(r) end
+            if self._pan_fab_on and Accent.get().custom then keepColour(r) else darken(r) end
         end
     end
     -- toolbar toggle: a bare chevron, up to collapse and down to expand; hidden
@@ -815,7 +824,7 @@ function InkAwayView:drawFabs(bb, ox, oy, br)
             local sz = t:getSize()
             t:paintTo(bb, ox + r.x + math.floor((r.w - sz.w) / 2), oy + r.y + math.floor((r.h - sz.h) / 2))
             t:free()
-            if not Accent.get().custom then darken(r) end
+            if Accent.get().custom then keepColour(r) else darken(r) end
         end
     end
 end

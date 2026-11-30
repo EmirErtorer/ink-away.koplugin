@@ -2547,8 +2547,8 @@ msgid "In Browse, Select, then tap pages: move them together, to another noteboo
 msgstr "在“浏览”中点“选择”，再点按页面：一起移动，移到另一本或新笔记本。长按笔记本标签可将其合并到另一本。"
 
 #: ink/view/settings.lua
-msgid "In KOReader's night mode, ink keeps its colour: blue stays blue, and dark ink turns light so it reads on the dark page."
-msgstr "KOReader夜间模式下墨迹保留色彩：蓝色保持蓝色；深色墨迹自动变浅，方便在深色页面阅读。"
+msgid "In KOReader's night mode, ink, paper and pictures keep their colours: blue stays blue, a picture shows as itself, and dark ink turns light so it reads on the dark page."
+msgstr "KOReader夜间模式下墨迹、纸张和图片保留色彩：蓝色保持蓝色，图片按原样显示；深色墨迹自动变浅，方便在深色页面阅读。"
 
 #: main.lua
 msgid "In landscape"

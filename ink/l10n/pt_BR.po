@@ -2547,8 +2547,8 @@ msgid "In Browse, Select, then tap pages: move them together, to another noteboo
 msgstr "Em Explorar, Selecionar e toque nas páginas: mova-as juntas, para outro caderno ou um novo. Mantenha pressionada a aba de um caderno para mesclá-lo com outro."
 
 #: ink/view/settings.lua
-msgid "In KOReader's night mode, ink keeps its colour: blue stays blue, and dark ink turns light so it reads on the dark page."
-msgstr "No modo noturno do KOReader, a tinta mantém a cor: o azul continua azul, e a tinta escura clareia para ser lida na página escura."
+msgid "In KOReader's night mode, ink, paper and pictures keep their colours: blue stays blue, a picture shows as itself, and dark ink turns light so it reads on the dark page."
+msgstr "No modo noturno do KOReader, a tinta, o papel e as imagens mantêm as cores: o azul continua azul, uma imagem aparece como é, e a tinta escura clareia para ser lida na página escura."
 
 #: main.lua
 msgid "In landscape"

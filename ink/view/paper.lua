@@ -68,7 +68,7 @@ end
 -- and what the eraser and the smudge reveal, as a notebook's paper is. nil on
 -- white paper (and in a notebook, which has its own), which needs none.
 function InkAwayView:plainPaperBB()
-    local p = not self.notebook and self:paperRGB()
+    local p = not self.notebook and self:shownPaper(self:paperRGB())
     if not (p and self.canvas_bb) then
         self:freePlainPaper()
         return nil

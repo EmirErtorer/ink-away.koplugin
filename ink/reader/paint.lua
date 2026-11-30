@@ -25,9 +25,22 @@ local function painter(book, W, H)
     return p
 end
 
+-- In KOReader's night mode on a colour screen the page is inverted with the
+-- book, so the ink is drawn with its colours turned to show in their own hue
+-- (#89), as the annotation mode draws it (see Paint.nightInk). Greys invert as
+-- the text does.
+local function turner()
+    local Theme = require("ink/ui/theme")
+    local Screen = require("device").screen
+    local colour = Screen and Screen.isColorEnabled and Screen:isColorEnabled()
+    if not (colour and Theme.nightPreview()) then return nil end
+    return Paint.nightInk
+end
+
 function PaintInk.ops(bb, ops, _x, _y, book)
     local W, H = bb:getWidth(), bb:getHeight()
     local refx, refy = Symmetry.canvasRefs(W, H)
+    local turn = turner()
     for _i, op in ipairs(ops) do
         local k = op.kind
         if k == "text" then
@@ -40,13 +53,16 @@ function PaintInk.ops(bb, ops, _x, _y, book)
             local wash, st = Wash.isWash(op)
             if wash then
                 local m = Wash.cachedMask(op, st, W, H)
-                if m then Wash.blendBB(bb, m, op, st) end
+                local shown = (turn and op.color) and setmetatable({ color = turn(op.color) }, { __index = op }) or op
+                if m then Wash.blendBB(bb, m, shown, st) end
             else
-                local put = Paint.spanWriter(bb, W, H, Paint.displayColor(op.color, op.alpha or 255), nil)
+                local color, fill = op.color, op.fill_color
+                if turn then color, fill = color and turn(color), fill and turn(fill) end
+                local put = Paint.spanWriter(bb, W, H, Paint.displayColor(color, op.alpha or 255), nil)
                 local fill_put
                 if k == "shape" and op.fill_color and not op.fill then
                     fill_put = Symmetry.wrap(Paint.spanWriter(bb, W, H,
-                        Paint.displayColor(op.fill_color, op.fill_alpha or 255), nil), op.sym, refx, refy)
+                        Paint.displayColor(fill, op.fill_alpha or 255), nil), op.sym, refx, refy)
                 end
                 Export.paintGeom(op, Symmetry.wrap(put, op.sym, refx, refy), fill_put)
             end

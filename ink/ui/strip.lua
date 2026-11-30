@@ -22,7 +22,9 @@ local Strip = InputContainer:extend{ w = 0, h = 0, bb = nil, on_tap = nil, note 
 
 function Strip:init()
     self.dimen = GeomUI:new{ x = 0, y = 0, w = self.w, h = self.h }
-    Theme.keep(self)   -- the tool at its size and colour, in dark too
+    -- the tool at its size and colour, in dark too; in night mode as the page
+    -- shows it there (its picture is drawn for that: Theme.nightPreview)
+    if not Theme.nightPreview() then Theme.keep(self) end
     if Device:isTouchDevice() then
         self.ges_events = { StripTap = { GestureRange:new{ ges = "tap", range = function() return self.dimen end } } }
     end

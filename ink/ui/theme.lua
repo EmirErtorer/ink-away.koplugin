@@ -51,6 +51,14 @@ function Theme.dark()
     return m == "dark"
 end
 
+-- Do previews of the page (a pen's sample, a sticker's picture) show it as
+-- KOReader's night mode shows the page (#89): dark, with the colours turned as
+-- the ink on it is (see Paint.nightInk)? By day, and with Keep colours in night
+-- mode off, they show the page as it is, kept light in dark.
+function Theme.nightPreview()
+    return Theme.nightMode() and setting("inkaway_night_colours") ~= false
+end
+
 -- Must the controls be inverted here to look as chosen? (KOReader's night mode
 -- inverts them already.)
 function Theme.invert()

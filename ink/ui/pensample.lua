@@ -35,7 +35,12 @@ end
 -- times the zoom for a true-size sample). `colour` says whether the screen
 -- shows colour (the smudge's sample colours), by default whether its buffer
 -- holds colour.
-function PenSample.render(pen, w, h, width, colour)
+function PenSample.render(pen, w, h, width, colour, night)
+    if night and pen.color then
+        -- to show as on the page in KOReader's night mode (see Theme.nightPreview)
+        local turned = require("ink/paint").nightInk(pen.color)
+        pen = setmetatable({ color = turned }, { __index = pen })
+    end
     local bb = Blitbuffer.new(w, h, Screen.bb:getType())
     bb:fill(WHITE)
     width = math.max(1, width or pen.width or 4)
@@ -53,6 +58,10 @@ function PenSample.render(pen, w, h, width, colour)
         local colours = colour
             and { { 220, 30, 40 }, { 245, 200, 30 }, { 30, 80, 220 } }
             or { { 40, 40, 40 }, { 140, 140, 140 }, { 80, 80, 80 } }
+        if night then
+            local nightInk = require("ink/paint").nightInk
+            for i, c in ipairs(colours) do colours[i] = nightInk(c) end
+        end
         local bw = math.max(4, math.floor(w / 10))
         local base = Blitbuffer.new(w, h, bb:getType())
         base:fill(WHITE)

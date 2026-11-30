@@ -50,12 +50,30 @@ function InkAwayView:shownInk(rgb, paper)
     return c
 end
 
+-- A paper colour as the screen shows it: turned for night mode as ink is
+-- (#89: a cream paper showed navy), else as it is. nil stays nil (white).
+function InkAwayView:shownPaper(rgb)
+    if not rgb or self._true_colours or not self:nightInk() then return rgb end
+    return Paint.nightInk(rgb)
+end
+
+-- A notebook page's template as the screen shows it: with its paper turned
+-- for night mode (a stand-in over the template), or the template itself.
+function InkAwayView:shownTemplate(template)
+    local paper = template and Palette.paperRGB(template.paper)
+    local shown = self:shownPaper(paper)
+    if shown == paper then return template end
+    return setmetatable({ paper = { shown[1], shown[2], shown[3] } }, { __index = template })
+end
+
 -- KOReader's night mode turned on or off (it inverts the screen on its own), or
 -- Keep colours in night mode (`setting`) turned on or off in night mode: on a
 -- colour screen the page is drawn again in the colours that now show right,
 -- once KOReader has made the change.
 function InkAwayView:nightModeChanged(setting)
-    if not self:colorScreen() then return end
+    -- (a grey screen shows ink right either way, but a picture would show as its
+    -- negative: see nightPictures)
+    if not self:colorScreen() and not (self.canvas and Canvas.scanOps(self.canvas.ops).image) then return end
     if not setting and self:getSetting("inkaway_night_colours", true) == false then return end
     if setting and not Theme.nightMode() then return end   -- (nothing shows differently by day)
     UIManager:nextTick(function()
@@ -132,14 +150,14 @@ function InkAwayView:composeInto(dst, ops, bg_bb, template, reveal_text, reveal_
     if region then
         local rw, rh = region.x1 - region.x0, region.y1 - region.y0
         -- (a lifted selection's card is drawn on the paper, with no bg_bb)
-        local fill = Paint.uiFill(paper or { 255, 255, 255 })
+        local fill = Paint.uiFill(self:shownPaper(paper) or { 255, 255, 255 })
         Paint.fillRect(dst, region.x0, region.y0, rw, rh, fill, Paint.isChromatic(fill))
         if bg_bb then dst:blitFrom(bg_bb, region.x0, region.y0, region.x0, region.y0, rw, rh) end
     elseif template then
         -- a notebook page composed on its own (a thumbnail): paper colour or the
         -- PDF page, then the ruling, as on the live page
         local pic = bg_bb
-        paintPaper(dst, W, H, template, pic)
+        paintPaper(dst, W, H, self:shownTemplate(template), pic)
         local function pageCopy()
             if not page_copy then
                 page_copy = Blitbuffer.new(W, H, dst:getType())
@@ -153,7 +171,7 @@ function InkAwayView:composeInto(dst, ops, bg_bb, template, reveal_text, reveal_
         if found.hard_erase and not bare then
             if pic then
                 bare = Blitbuffer.new(W, H, dst:getType())
-                paintPaper(bare, W, H, template, nil)
+                paintPaper(bare, W, H, self:shownTemplate(template), nil)
                 owns_bare = true
             else
                 bare = pageCopy()
@@ -313,13 +331,15 @@ function InkAwayView:barePaperBB()
     local W, H = self.view.canvas_w, self.view.canvas_h
     local bp = self._bare_paper_bb
     local template = self.notebook:pageTemplate()
-    if bp and (bp:getWidth() ~= W or bp:getHeight() ~= H or self._bare_paper_for ~= template) then
+    local night = self:nightInk()
+    if bp and (bp:getWidth() ~= W or bp:getHeight() ~= H or self._bare_paper_for ~= template
+            or self._bare_paper_night ~= night) then
         bp:free(); bp = nil
     end
     if not bp then
         bp = Blitbuffer.new(W, H, self.canvas_bb:getType())
-        paintPaper(bp, W, H, template, nil)
-        self._bare_paper_bb, self._bare_paper_for = bp, template
+        paintPaper(bp, W, H, self:shownTemplate(template), nil)
+        self._bare_paper_bb, self._bare_paper_for, self._bare_paper_night = bp, template, night
     end
     return bp
 end
@@ -338,7 +358,7 @@ function InkAwayView:buildNotebookPaper()
     if not self._paper_bb then
         self._paper_bb = Blitbuffer.new(W, H, self.canvas_bb:getType())
     end
-    paintPaper(self._paper_bb, W, H, self.notebook:pageTemplate(), self.bg_bb)
+    paintPaper(self._paper_bb, W, H, self:shownTemplate(self.notebook:pageTemplate()), self.bg_bb)
     -- a template or paper change rebuilds the bare paper on next use
     if self._bare_paper_bb then self._bare_paper_bb:free(); self._bare_paper_bb = nil end
 end

@@ -2547,8 +2547,8 @@ msgid "In Browse, Select, then tap pages: move them together, to another noteboo
 msgstr "Στην Περιήγηση, Επιλογή και πατήστε σελίδες: μετακινήστε τις μαζί, σε άλλο ή σε νέο σημειωματάριο. Κρατήστε μια καρτέλα για συγχώνευση σε άλλο."
 
 #: ink/view/settings.lua
-msgid "In KOReader's night mode, ink keeps its colour: blue stays blue, and dark ink turns light so it reads on the dark page."
-msgstr "Στη νυχτερινή λειτουργία του KOReader το μελάνι κρατά το χρώμα του: το μπλε μένει μπλε και το σκούρο μελάνι ανοίγει ώστε να διαβάζεται στη σκούρα σελίδα."
+msgid "In KOReader's night mode, ink, paper and pictures keep their colours: blue stays blue, a picture shows as itself, and dark ink turns light so it reads on the dark page."
+msgstr "Στη νυχτερινή λειτουργία του KOReader το μελάνι, το χαρτί και οι εικόνες κρατούν τα χρώματά τους: το μπλε μένει μπλε, μια εικόνα φαίνεται όπως είναι και το σκούρο μελάνι ανοίγει ώστε να διαβάζεται στη σκούρα σελίδα."
 
 #: main.lua
 msgid "In landscape"

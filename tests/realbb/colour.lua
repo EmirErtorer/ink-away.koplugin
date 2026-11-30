@@ -394,6 +394,42 @@ do
     UIManager.fireScheduled()
     r, g, b = rgb(view.canvas_bb, math.floor(cx), math.floor(cy))
     ok(r == n[1] and g == n[2] and b == n[3], "night: turning night mode on draws the page again in its night colours")
+    -- #89: a paper colour is turned as ink is, never what is kept as a file
+    local cream = { 245, 236, 210 }
+    local sp = view:shownPaper(cream)
+    local np = Paint.nightInk(cream)
+    ok(sp[1] == np[1] and sp[3] == np[3], "night: a paper colour is turned for night mode (cream shows warm, not navy)")
+    local kept
+    view:trueColours(function() kept = view:shownPaper(cream) end)
+    ok(kept == cream and view:shownPaper(nil) == nil, "night: a thumbnail keeps the paper's own colour; white stays white")
+    local tpl = { style = "lines", size = 40, paper = cream }
+    local shownT = view:shownTemplate(tpl)
+    ok(shownT ~= tpl and shownT.paper[1] == np[1] and shownT.style == "lines" and tpl.paper == cream,
+        "night: a notebook page's template is shown turned, the template itself unchanged")
+    -- #89: a picture is given to night mode inverted, so it shows in its own colours
+    local pic = BB.new(4, 3, BB.TYPE_BBRGB32)
+    for py = 0, 2 do for px = 0, 3 do pic:setPixel(px, py, BB.ColorRGB32(200, 180, 20, 128)) end end
+    ok(view:nightPictures(), "night: pictures are turned for night mode")
+    local inv = view:imageNight({ path = "/x.png" }, pic)
+    local c = inv:getPixel(1, 1):getColorRGB32()
+    ok(c.r == 55 and c.g == 75 and c.b == 235 and c.alpha == 128, ("night: the picture inverted, its alpha kept (%d,%d,%d,%d)")
+        :format(c.r, c.g, c.b, c.alpha))
+    ok(view:imageNight({ path = "/x.png" }, pic) == inv, "night: and kept until the picture changes")
+    G_reader_settings.data.inkaway_night_colours = false
+    ok(not view:nightPictures() and not require("ink/ui/theme").nightPreview(),
+        "night: Keep colours in night mode off: pictures and previews as before")
+    G_reader_settings.data.inkaway_night_colours = nil
+    ok(require("ink/ui/theme").nightPreview(), "night: previews show the page as night mode does")
+    -- the book's ink while reading is turned the same way
+    local PaintInk = require("ink/reader/paint")
+    local page = BB.new(40, 20, BB.TYPE_BBRGB32)
+    page:fill(BB.COLOR_WHITE)
+    local was = Device.screen.isColorEnabled
+    Device.screen.isColorEnabled = function() return true end
+    PaintInk.ops(page, { { kind = "ink", style = "solid", width = 6, alpha = 255, color = blue, pts = { 2, 10, 38, 10 } } }, 0, 0, {})
+    local pr, pg, pb = rgb(page, 20, 10)
+    ok(pr == n[1] and pg == n[2] and pb == n[3], ("night: ink shown while reading is turned too (%d,%d,%d)"):format(pr, pg, pb))
+    Device.screen.isColorEnabled = was
     Device.screen.night_mode = nil
     view:onCloseWidget(); done()
 end

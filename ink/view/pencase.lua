@@ -169,11 +169,12 @@ function InkAwayView:cachedPenSample(p, w, h, width)
     if not cache then cache = {}; self._wave_cache = cache end
     local c = p.color or { 0, 0, 0 }
     local colour = self:colorScreen()
+    local night = Theme.nightPreview() and colour
     local id = table.concat({ "pen", p.style, width, p.alpha or 255, c[1], c[2], c[3], w, h,
-        Screen.bb:getType(), tostring(colour) }, "|")
+        Screen.bb:getType(), tostring(colour), tostring(night) }, "|")
     local e = cache[id]
     if e then return e.bb end
-    local ok, bb = pcall(PenSample.render, p, w, h, width, colour)
+    local ok, bb = pcall(PenSample.render, p, w, h, width, colour, night)
     if not ok then return nil end
     cache[id] = { bb = bb }
     return bb
@@ -197,9 +198,12 @@ function InkAwayView:imageTile(bb, w, h, cb, hold_cb)
     if bb then
         local ok, round = pcall(self.roundedImage, self, bb, Screen:scaleBySize(10))
         self:setButtonLabel(b, ImageWidget:new{ image = ok and round or bb, width = w, height = h,
-            alpha = ok and round and true or nil, image_disposable = false, fgcolor = BLACK })
+            alpha = ok and round and true or nil, image_disposable = false, fgcolor = BLACK,
+            original_in_nightmode = false })
     end
-    return Theme.keep(b, Screen:scaleBySize(10))   -- a pen as it draws, in dark too
+    -- a pen as it draws, in dark too; in night mode as the page shows it there
+    if Theme.nightPreview() then return b end
+    return Theme.keep(b, Screen:scaleBySize(10))
 end
 
 -- A small label under a tile.
@@ -300,7 +304,8 @@ function InkAwayView:openPenSettings()
             local fit = math.max(1, math.floor(strip.h * 0.55))
             local shown = math.min(real, fit)
             strip.note = shown < real and string.format(_("shown at %d%%"), math.floor(shown / real * 100 + 0.5)) or nil
-            strip:setImage(PenSample.render(case.cur, strip.w, strip.h, shown, self:colorScreen()))
+            strip:setImage(PenSample.render(case.cur, strip.w, strip.h, shown, self:colorScreen(),
+                Theme.nightPreview() and self:colorScreen()))
         end
         preview()
         self._pen_strip = strip

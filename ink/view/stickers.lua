@@ -108,7 +108,10 @@ function InkAwayView:freeStickerThumbs()
 end
 
 -- A built-in sticker's preview, size x size, drawn by the same code as the page.
-local function renderThumb(s, body, size)
+-- With `night`, drawn to show as on the page in KOReader's night mode (see
+-- Theme.nightPreview): its colours turned as the page's are.
+local function renderThumb(s, body, size, night)
+    local turn = night and Paint.nightInk or function(c) return c end
     local bb = Blitbuffer.new(size, size, Screen.bb:getType())
     Paint.fillRect(bb, 0, 0, size, size, TILE_BG, false)
     local pad = math.floor(size * 0.13)
@@ -117,16 +120,17 @@ local function renderThumb(s, body, size)
     local w, h = s.w * k, s.h * k
     local ops = Stickers.build(s.id, body, pad + (avail - w) / 2, pad + (avail - h) / 2, w)
     for _i, op in ipairs(ops or {}) do
-        local put = Paint.spanWriter(bb, size, size, Paint.displayColor(op.color, op.alpha))
+        local put = Paint.spanWriter(bb, size, size, Paint.displayColor(turn(op.color), op.alpha))
         local fill_put = op.fill_color and Paint.spanWriter(bb, size, size,
-            Paint.displayColor(op.fill_color, op.fill_alpha)) or nil
+            Paint.displayColor(turn(op.fill_color), op.fill_alpha)) or nil
         Export.paintGeom(op, put, fill_put, nil)
     end
     return bb
 end
 
--- The preview of a picture of the reader's own.
-local function renderUserThumb(path, size)
+-- The preview of a picture of the reader's own; with `night`, its picture
+-- inverted so night mode shows it in its own colours, as on the page.
+local function renderUserThumb(path, size, night)
     local RenderImage = require("ui/renderimage")
     local img = RenderImage:renderImageFile(path, false)
     if not img then return nil end
@@ -143,6 +147,20 @@ local function renderUserThumb(path, size)
     local bb = Blitbuffer.new(size, size, Screen.bb:getType())
     Paint.fillRect(bb, 0, 0, size, size, TILE_BG, false)
     local dx, dy = math.floor((size - sw) / 2), math.floor((size - sh) / 2)
+    if night then
+        -- the picture alone turned: its own blitter-made copy, inverted, keeps its alpha
+        local copy = Blitbuffer.new(sw, sh, Blitbuffer.TYPE_BBRGB32)
+        copy:fill(Blitbuffer.ColorRGB32(0, 0, 0, 0))
+        copy:blitFrom(scaled, 0, 0, 0, 0, sw, sh)
+        for py = 0, sh - 1 do
+            for px = 0, sw - 1 do
+                local c = copy:getPixelP(px, py)[0]
+                c.r, c.g, c.b = 255 - c.r, 255 - c.g, 255 - c.b
+            end
+        end
+        if scaled ~= img and scaled.free then scaled:free() end
+        scaled = copy
+    end
     if not pcall(function() bb:alphablitFrom(scaled, dx, dy, 0, 0, sw, sh) end) then
         pcall(function() bb:blitFrom(scaled, dx, dy, 0, 0, sw, sh) end)
     end
@@ -153,17 +171,19 @@ end
 
 local function thumbFor(self, item, body, size)
     self._stk_thumbs = self._stk_thumbs or {}
+    local night = Theme.nightPreview()
     local key
     if item.kind == "built" then
-        key = table.concat({ item.s.id, body and (body[1] .. "," .. body[2] .. "," .. body[3]) or "", size }, "|")
+        key = table.concat({ item.s.id, body and (body[1] .. "," .. body[2] .. "," .. body[3]) or "", size,
+            tostring(night) }, "|")
     else
-        key = item.path .. "|" .. size
+        key = item.path .. "|" .. size .. "|" .. tostring(night)
     end
     local bb = self._stk_thumbs[key]
     if bb == nil then
         local ok, made = pcall(function()
-            if item.kind == "built" then return renderThumb(item.s, body, size) end
-            return renderUserThumb(item.path, size)
+            if item.kind == "built" then return renderThumb(item.s, body, size, night and self:colorScreen()) end
+            return renderUserThumb(item.path, size, night)
         end)
         bb = ok and made or false
         self._stk_thumbs[key] = bb
@@ -382,8 +402,10 @@ function InkAwayView:stickerTile(item, body, w, h, chosen)
         if bb then
             -- kept (see ink/ui/theme.lua): KOReader already turns a picture for its
             -- night mode, so a light sheet over it must not turn it back to blue
-            self:setButtonLabel(btn, Theme.keep(ImageWidget:new{ image = bb, width = size, height = size,
-                image_disposable = false, fgcolor = Blitbuffer.COLOR_BLACK }))
+            local img = ImageWidget:new{ image = bb, width = size, height = size,
+                image_disposable = false, fgcolor = Blitbuffer.COLOR_BLACK, original_in_nightmode = false }
+            -- in night mode as the page shows it there (drawn for that, see thumbFor)
+            self:setButtonLabel(btn, Theme.nightPreview() and img or Theme.keep(img))
         end
     end
     local edge = Screen:scaleBySize(chosen and 3 or 1)

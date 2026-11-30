@@ -2547,8 +2547,8 @@ msgid "In Browse, Select, then tap pages: move them together, to another noteboo
 msgstr "W Przeglądaj wybierz Zaznacz i dotknij stron: przenieś je razem, do innego lub nowego notatnika. Przytrzymaj kartę notatnika, aby scalić go z innym."
 
 #: ink/view/settings.lua
-msgid "In KOReader's night mode, ink keeps its colour: blue stays blue, and dark ink turns light so it reads on the dark page."
-msgstr "W trybie nocnym KOReadera tusz zachowuje kolor: niebieski zostaje niebieski, a ciemny tusz jaśnieje, aby było go widać na ciemnej stronie."
+msgid "In KOReader's night mode, ink, paper and pictures keep their colours: blue stays blue, a picture shows as itself, and dark ink turns light so it reads on the dark page."
+msgstr "W trybie nocnym KOReadera tusz, papier i obrazy zachowują kolory: niebieski zostaje niebieski, obraz wygląda jak zwykle, a ciemny tusz jaśnieje, aby było go widać na ciemnej stronie."
 
 #: main.lua
 msgid "In landscape"
