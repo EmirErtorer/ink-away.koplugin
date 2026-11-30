@@ -589,6 +589,67 @@ do
     ok(saved() == "3:1 -:1 7:0 -:1", "notes: an empty chapter page goes with the empty page added after it (" .. saved() .. ")")
 end
 
+-- Book notes beside the book (#98): the notes take one half, the book is laid
+-- out in the other and gets the touches there; back in the window, full screen
+-- and closing put the book over the whole screen again; the side is remembered.
+do
+    local W, H = 1072, 1448
+    Screen:setSize(W, H)
+    local book = { info = { title = "Split Notes Book", md5 = "split", key = 1, chapter = "One" }, areas = {}, turns = {} }
+    function book:notesInfo() return self.info end
+    function book:notesPath() return self.linked end
+    function book:setNotesPath(path) self.linked = path end
+    function book:snapshot(bb) bb:fill(BB.COLOR_WHITE) end
+    function book:setReaderArea(w, h) self.areas[#self.areas + 1] = w and (w .. "x" .. h) or "full"; return true end
+    function book:turn(dir) self.turns[#self.turns + 1] = dir end
+    book.ui = { got = {} }
+    function book.ui:handleEvent(ev) self.got[#self.got + 1] = ev.args and ev.args[1] and ev.args[1].ges or ev.handler end
+    G_reader_settings.data.inkaway_notes_split = nil
+    UIManager.reset()
+    package.loaded["ink/view"] = nil
+    package.loaded["ink/reader/notesview"] = nil
+    local view = require("ink/reader/notesview"):new{ book = book, behind_bb = BB.new(W, H, BB.TYPE_BB8) }
+    UIManager:show(view)
+    ok(view:splitSide() == "bottom", "split: on a portrait screen the notes go to the bottom")
+    view:toggleSplit()
+    ok(view.split == "bottom" and book.areas[1] == W .. "x" .. (H / 2), "split: the book is laid out in the top half")
+    local v = view.view
+    ok(v.area_y >= H / 2 and v.area_y + v.area_h <= H and v.area_x + v.area_w <= W and not view.covers_fullscreen,
+        "split: the notes' page in the bottom half; the reader paints the book")
+    ok(G_reader_settings.data.inkaway_notes_split == "bottom", "split: the side is remembered")
+    -- a touch on the book goes to the reader, to its end; one on the notes draws
+    view:onGesture({ ges = "touch", pos = { x = 300, y = 200 } })
+    view:onGesture({ ges = "tap", pos = { x = 300, y = 200 } })
+    ok(book.ui.got[1] == "touch" and book.ui.got[2] == "tap", "split: a tap on the book is the reader's")
+    view:onGesture({ ges = "touch", pos = { x = 300, y = 200 } })
+    view:onGesture({ ges = "pan", pos = { x = 300, y = H - 100 } })
+    ok(book.ui.got[4] == "pan", "split: a drag that starts on the book stays the book's over the notes")
+    local n = #view.canvas.ops
+    local x, y = v.area_x + 40, v.area_y + 60
+    view:onGesture({ ges = "touch", pos = { x = x, y = y } })
+    view:onIaTouch(nil, pos(x, y))
+    for i = 1, 5 do view:onIaPan(nil, pos(x + i * 20, y + i)) end
+    view:onIaPanRelease(nil, pos(x + 100, y + 5))
+    view:flushPending()
+    ok(#view.canvas.ops == n + 1 and #book.ui.got == 4, "split: a stroke on the notes draws there, the reader sees nothing")
+    -- page buttons turn the book
+    view:onIaKeyFwd(); view:onIaKeyBack()
+    ok(book.turns[1] == 1 and book.turns[2] == -1, "split: the page turn buttons turn the book's pages")
+    -- the other side, then the window again
+    view:switchSplitSide()
+    ok(view.split == "right" and book.areas[#book.areas] == (W / 2) .. "x" .. H, "split: a hold moves the notes to the right")
+    ok(view.view.area_x >= W / 2, "split: the notes' page in the right half")
+    view:toggleSplit()
+    ok(view.split == nil and book.areas[#book.areas] == "full" and view.covers_fullscreen, "split: back in the window over the book")
+    ok(G_reader_settings.data.inkaway_notes_split == false, "split: and that is remembered too")
+    -- closing beside the book puts the book back
+    view:setSplit("bottom")
+    view:closeCanvas()
+    ok(book.areas[#book.areas] == "full", "split: closing lays the book out over the whole screen again")
+    G_reader_settings.data.inkaway_notes_split = nil
+    UIManager.reset()
+end
+
 -- Book notes after their folder or notebook was renamed or moved in the library
 -- (#54): each book finds its own notes where they went, new books' notes go into
 -- the renamed folder, and nothing about the notes already there changes.

@@ -4297,8 +4297,8 @@ msgid "Quick notes for the book you're reading, in a window over the page, with 
 msgstr "Okuduğunuz kitap için sayfanın üstünde bir pencerede hızlı notlar; her bölüm için bir sayfa."
 
 #: ink/guide.lua
-msgid "Quick notes for the book, in a window over the page, a page for each chapter. Fullscreen gives more room."
-msgstr "Kitap için hızlı notlar, sayfanın üstünde bir pencerede, her bölüm için bir sayfa. Tam ekran daha fazla yer verir."
+msgid "Quick notes for the book, in a window over the page, a page for each chapter. Its split button puts them beside the book; Fullscreen gives more room."
+msgstr "Kitap için hızlı notlar, sayfanın üstünde bir pencerede, her bölüm için bir sayfa. Bölme düğmesi onları kitabın yanına koyar; tam ekran daha fazla yer verir."
 
 #: ink/view/export.lua
 msgid "Range"
@@ -5698,6 +5698,10 @@ msgstr "Sıraları korunur, ilki bu sayfaya gelir."
 #: ink/view/settings.lua
 msgid "Thirds"
 msgstr "Üçte bir"
+
+#: ink/reader/notesview.lua
+msgid "This book can't be shown beside its notes."
+msgstr "Bu kitap notlarının yanında gösterilemiyor."
 
 #: ink/reader/inkview.lua
 msgid "This book's annotations wait in Ink Away's trash for 30 days. To put them back: Ink Away's library, its menu, Trash."

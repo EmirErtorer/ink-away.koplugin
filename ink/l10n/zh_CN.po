@@ -4297,8 +4297,8 @@ msgid "Quick notes for the book you're reading, in a window over the page, with 
 msgstr "悬浮窗口为当前书籍快速记笔记，每章独立一页。"
 
 #: ink/guide.lua
-msgid "Quick notes for the book, in a window over the page, a page for each chapter. Fullscreen gives more room."
-msgstr "悬浮窗读书速记，每章一页；全屏模式获得更大编辑空间。"
+msgid "Quick notes for the book, in a window over the page, a page for each chapter. Its split button puts them beside the book; Fullscreen gives more room."
+msgstr "悬浮窗读书速记，每章一页；分屏按钮可将其放在书旁，全屏模式获得更大编辑空间。"
 
 #: ink/view/export.lua
 msgid "Range"
@@ -5698,6 +5698,10 @@ msgstr "它们保持原有顺序，第一页位于此页码。"
 #: ink/view/settings.lua
 msgid "Thirds"
 msgstr "三等分"
+
+#: ink/reader/notesview.lua
+msgid "This book can't be shown beside its notes."
+msgstr "无法将这本书与其笔记并排显示。"
 
 #: ink/reader/inkview.lua
 msgid "This book's annotations wait in Ink Away's trash for 30 days. To put them back: Ink Away's library, its menu, Trash."

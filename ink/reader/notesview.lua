@@ -46,7 +46,10 @@ local NotesView = InkAwayView:extend{
     book = nil,          -- ink/reader/book.lua
     behind_bb = nil,     -- the book's page as it was, shown around the window
     highlight = nil,     -- opened on a highlight's note: Book:highlightKey
+    split = nil,         -- beside the book (#98): "right" or "bottom", the book in the rest
 }
+
+local SPLIT_SETTING = "inkaway_notes_split"   -- the side last chosen, or false: the window
 
 -- The window uses the narrow toolbar; once full screen, the canvas's own.
 NotesView.buildVBar = VBar.buildVBar
@@ -61,6 +64,11 @@ for _i, k in ipairs({ "updateToolbarActive", "drawActiveToolPill", "drawToolbarI
 end
 
 local SCALE = 0.70        -- the page in the window, of its full size at most
+
+local function inRect(pos, r)
+    return pos and r and pos.x >= r.x and pos.x < r.x + r.w and pos.y >= r.y and pos.y < r.y + r.h
+end
+local inRectPos = inRect
 
 function NotesView:init()
     InkAwayView.init(self)
@@ -81,9 +89,49 @@ function NotesView:initLayout(W, H)
     self:layoutWindow()
 end
 
+-- Beside the book: the book's part of the screen and the notes' (the book at
+-- the top left, where the reader's tap zones start), for `side`.
+function NotesView:splitRects(side)
+    local W, H = self.screen_w, self.screen_h
+    if (side or self.split) == "bottom" then
+        local bh = math.floor(H / 2)
+        return { x = 0, y = 0, w = W, h = bh }, { x = 0, y = bh, w = W, h = H - bh }
+    end
+    local bw = math.floor(W / 2)
+    return { x = 0, y = 0, w = bw, h = H }, { x = bw, y = 0, w = W - bw, h = H }
+end
+
+-- Beside the book: the toolbar down the notes' side, the strip, and the page
+-- shown whole in what is left of it.
+function NotesView:layoutSplit()
+    local W, H = self.screen_w, self.screen_h
+    local strip = Screen:scaleBySize(30)
+    local _book, panel = self:splitRects()
+    self._panel_h = panel.h
+    self:buildToolbar()
+    local pad = Screen:scaleBySize(8)
+    local room_w = panel.w - self._bar_w - 2 * pad
+    local room_h = panel.h - strip - 2 * pad
+    local z = math.min(room_w / W, room_h / H)
+    local aw, ah = math.floor(W * z), math.floor(H * z)
+    self._panel = { x = panel.x, y = panel.y, w = panel.w, h = panel.h }
+    self._strip = { x = panel.x + self._bar_w, y = panel.y, w = panel.w - self._bar_w, h = strip }
+    self._bar_x, self._bar_y = panel.x, panel.y
+    self.view = {
+        area_x = panel.x + self._bar_w + math.floor((panel.w - self._bar_w - aw) / 2),
+        area_y = panel.y + strip + math.floor((panel.h - strip - ah) / 2),
+        area_w = aw, area_h = ah, canvas_w = W, canvas_h = H,
+        zoom = math.min(aw / W, ah / H), pan_x = 0, pan_y = 0,
+    }
+    self.zoom_min = self.view.zoom
+    InkGeom.clampPan(self.view)
+    self[1] = self.toolbar
+end
+
 -- The window: the toolbar, then the strip over the page shown whole, centred
 -- on the screen.
 function NotesView:layoutWindow()
+    if self.split then return self:layoutSplit() end
     local W, H = self.screen_w, self.screen_h
     local strip = Screen:scaleBySize(30)
     local z = math.min(SCALE, (H * 0.94 - strip) / H)
@@ -134,6 +182,10 @@ function NotesView:buildToolbar()
         { id = "prev", icon = "nav_prev", cb = function() self:nbGo(-1) end },
         { id = "next", icon = "nav_next", cb = function() self:nbGo(1) end },
         { id = "add", icon = "newpage", cb = function() self:nbAddPage() end },
+        -- beside the book (#98): a tap puts them there or back in the window, a
+        -- hold beside the book moves them to the other side
+        { id = "split", icon = "split", cb = function() self:toggleSplit() end,
+          hold = function() self:switchSplitSide() end },
         { id = "full", icon = "fullscreen", cb = function() self:expand() end },
         { id = "exit", icon = "exit", cb = function() self:closeCanvas() end },
     }
@@ -168,17 +220,18 @@ function NotesView:setNbBarHidden(hidden)
     if not self.floating then return InkAwayView.setNbBarHidden(self, hidden) end
 end
 
+-- (beside the book the page is small: there it zooms and pans as in the app)
 function NotesView:setZoom(...)
-    if self.floating then return false end
+    if self.floating and not self.split then return false end
     return InkAwayView.setZoom(self, ...)
 end
 
 function NotesView:pinchZoom(...)
-    if not self.floating then return InkAwayView.pinchZoom(self, ...) end
+    if not self.floating or self.split then return InkAwayView.pinchZoom(self, ...) end
 end
 
 function NotesView:panByScreen(...)
-    if not self.floating then return InkAwayView.panByScreen(self, ...) end
+    if not self.floating or self.split then return InkAwayView.panByScreen(self, ...) end
 end
 
 -- No floating buttons in the window.
@@ -210,12 +263,20 @@ end
 function NotesView:paintSurround(bb, x, y)
     if not self.floating then return InkAwayView.paintSurround(self, bb, x, y) end
     local W, H = self.screen_w, self.screen_h
-    if self.behind_bb then bb:blitFrom(self.behind_bb, x, y, 0, 0, W, H)
-    else bb:paintRect(x, y, W, H, Blitbuffer.COLOR_WHITE) end
     local p = self._panel
     local b = Screen:scaleBySize(2)
-    bb:paintRect(x + p.x - b, y + p.y - b, p.w + 2 * b, p.h + 2 * b, Blitbuffer.COLOR_BLACK)
-    bb:paintRect(x + p.x, y + p.y, p.w, p.h, Blitbuffer.COLOR_WHITE)
+    if self.split then
+        -- beside the book: only the notes' part, the reader paints the book's,
+        -- with a line between them
+        bb:paintRect(x + p.x, y + p.y, p.w, p.h, Blitbuffer.COLOR_WHITE)
+        if self.split == "bottom" then bb:paintRect(x + p.x, y + p.y, p.w, b, Blitbuffer.COLOR_BLACK)
+        else bb:paintRect(x + p.x, y + p.y, b, p.h, Blitbuffer.COLOR_BLACK) end
+    else
+        if self.behind_bb then bb:blitFrom(self.behind_bb, x, y, 0, 0, W, H)
+        else bb:paintRect(x, y, W, H, Blitbuffer.COLOR_WHITE) end
+        bb:paintRect(x + p.x - b, y + p.y - b, p.w + 2 * b, p.h + 2 * b, Blitbuffer.COLOR_BLACK)
+        bb:paintRect(x + p.x, y + p.y, p.w, p.h, Blitbuffer.COLOR_WHITE)
+    end
     local s = self._strip
     local menu = self:stripMenuButton()
     local tw = self:stripText(menu and menu.w + Screen:scaleBySize(8) or 0)
@@ -297,8 +358,86 @@ end
 -- Touch
 ------------------------------------------------------------------------------
 
-local function inRect(pos, r)
-    return pos and r and pos.x >= r.x and pos.x < r.x + r.w and pos.y >= r.y and pos.y < r.y + r.h
+
+
+------------------------------------------------------------------------------
+-- Beside the book (#98)
+------------------------------------------------------------------------------
+
+-- The side the notes go to beside the book: the one last chosen, else the
+-- right on a landscape screen and the bottom on a portrait one.
+function NotesView:splitSide()
+    local saved = self:getSetting(SPLIT_SETTING)
+    if saved == "right" or saved == "bottom" then return saved end
+    return self.screen_w > self.screen_h and "right" or "bottom"
+end
+
+-- Put the notes beside the book on `side` (nil: back in the window over it).
+-- The book is laid out in its part, and takes the touches there.
+function NotesView:setSplit(side)
+    if not self.floating or self.split == side then return end
+    if side and not (self.book and self.book.setReaderArea) then return end
+    self:flushPending()
+    self:resetLasso()
+    local book = self.book
+    if side then
+        local area = self:splitRects(side)
+        if not book:setReaderArea(area.w, area.h) then
+            self:showNotice(_("This book can't be shown beside its notes."), 2)
+            return
+        end
+    else
+        book:setReaderArea(nil)
+        -- the page the book shows now, around the window again
+        if self.behind_bb then pcall(book.snapshot, book, self.behind_bb, true) end
+    end
+    self.split = side
+    self.covers_fullscreen = side == nil   -- (beside it, the reader paints the book)
+    self:setSetting(SPLIT_SETTING, side or false)
+    self:relayout()
+    self._paint_all = true
+    UIManager:setDirty(side and "all" or self, "full")
+end
+
+function NotesView:toggleSplit()
+    if self.split then return self:setSplit(nil) end
+    self:setSplit(self:splitSide())
+end
+
+-- Beside the book, to the other side; in the window, beside the book on the
+-- side not chosen last.
+function NotesView:switchSplitSide()
+    local cur = self.split or self:splitSide()
+    local other = cur == "right" and "bottom" or "right"
+    if self.split then self:setSplit(nil) end
+    self:setSplit(other)
+end
+
+-- Beside the book, a touch that starts on the book's part is the book's, to
+-- its end: it goes to the reader (turning pages, its menus, selecting text).
+function NotesView:onGesture(ev)
+    if self.split and self.floating and ev and ev.pos and self.book and self.book.ui then
+        if ev.ges == "touch" or self._book_touch == nil then
+            self._book_touch = not inRectPos(ev.pos, self._panel)
+        end
+        if self._book_touch then
+            local Event = require("ui/event")
+            self.book.ui:handleEvent(Event:new("Gesture", ev))
+            return true
+        end
+    end
+    local base = InkAwayView.onGesture   -- (KOReader's InputContainer dispatching)
+    return base and base(self, ev)
+end
+
+-- Beside the book, the page turn buttons turn the book's pages.
+function NotesView:onIaKeyFwd()
+    if self.split then self.book:turn(1); return true end
+    return InkAwayView.onIaKeyFwd(self)
+end
+function NotesView:onIaKeyBack()
+    if self.split then self.book:turn(-1); return true end
+    return InkAwayView.onIaKeyBack(self)
 end
 
 -- A tap outside the window closes it; on a highlight's page, a tap on the strip
@@ -530,6 +669,11 @@ end
 -- bar and zoom, the same page.
 function NotesView:expand()
     if not self.floating then return end
+    if self.split then
+        -- (the book over the whole screen again first; full screen covers it)
+        self.book:setReaderArea(nil)
+        self.split, self.covers_fullscreen = nil, true
+    end
     self:flushPending()
     self:resetLasso()
     self.floating = false
@@ -549,6 +693,10 @@ end
 function NotesView:onCloseWidget()
     local book = self.book
     if book and book._notes_view == self then book._notes_view = nil end   -- first (see ReaderInkView)
+    if self.split and book then
+        self.split = nil
+        book:setReaderArea(nil)   -- the book over the whole screen again
+    end
     self:pruneFreshPage()
     if self.notebook then self:nbSyncOut() end
     local has = self.highlight and self:highlightNoteHasInk()

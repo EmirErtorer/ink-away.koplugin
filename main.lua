@@ -474,7 +474,8 @@ end
 -- The screen turned (or was resized) under the book: what Ink Away had open
 -- over it was laid out for the old size, so it closes, keeping everything.
 function InkAway:onSetDimensions()
-    if self.book then self.book:closeViews() end
+    -- (not when Ink Away lays the book out beside its notes itself: Book:setReaderArea)
+    if self.book and not self.book._setting_area then self.book:closeViews() end
 end
 
 -- Cloud sync, for a book: newer ink from the other readers (a few seconds at most,

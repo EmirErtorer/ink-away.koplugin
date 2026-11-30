@@ -4261,7 +4261,7 @@ msgid "Quick notes for the book you're reading, in a window over the page, with 
 msgstr ""
 
 #: ink/guide.lua
-msgid "Quick notes for the book, in a window over the page, a page for each chapter. Fullscreen gives more room."
+msgid "Quick notes for the book, in a window over the page, a page for each chapter. Its split button puts them beside the book; Fullscreen gives more room."
 msgstr ""
 
 #: ink/view/export.lua
@@ -5642,6 +5642,10 @@ msgstr ""
 
 #: ink/view/settings.lua
 msgid "Thirds"
+msgstr ""
+
+#: ink/reader/notesview.lua
+msgid "This book can't be shown beside its notes."
 msgstr ""
 
 #: ink/reader/inkview.lua

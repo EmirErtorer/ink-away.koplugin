@@ -1929,6 +1929,54 @@ function Book:setNotesPath(path)
     self:save()
 end
 
+-- Lay the book out in the screen's top left `w` x `h` (#98: the book's notes
+-- beside the book take the rest), or over the whole screen again with nil. A
+-- reflowing book is laid out again for that size, as at a turn of the screen;
+-- a fixed page is fitted to it. The reader's tap zones follow, so its taps
+-- (turning pages, its menus) work in the book's part as on the whole screen.
+-- Returns whether it was done.
+function Book:setReaderArea(w, h)
+    local ui = self.ui
+    if not (ui and ui.view and ui.document) or self.surface then return false end
+    local Geom = require("ui/geometry")
+    local Event = require("ui/event")
+    local full = Screen:getSize()
+    local d = Geom:new{ x = 0, y = 0, w = math.floor(w or full.w), h = math.floor(h or full.h) }
+    if self._reader_area and self._reader_area.w == d.w and self._reader_area.h == d.h then return true end
+    local ok, err = pcall(function()
+        if ui.rolling then
+            local doc = ui.document
+            -- (crengine keeps the reading place through its own history while it
+            -- lays the book out again, as KOReader does at a turn of the screen)
+            doc:enableInternalHistory(true)
+            doc:setViewDimen(d)
+            ui.view:onSetDimensions(d)
+            ui.rolling:onUpdatePos()
+            doc:enableInternalHistory(false)
+            ui.rolling:onRedrawCurrentView()
+        else
+            self._setting_area = true   -- (Ink Away's own handler must not close the notes)
+            ui:handleEvent(Event:new("SetDimensions", d))
+            -- the page fitted to the new size once the view has its layout (the
+            -- zoom the event set came before the view reset it)
+            if ui.zooming and ui.zooming.setZoom then
+                ui.zooming.dimen = d
+                ui.zooming:setZoom()
+            end
+            ui:handleEvent(Event:new("RedrawCurrentPage"))   -- (drawn again at that zoom)
+        end
+        if ui.updateTouchZonesOnScreenResize then ui:updateTouchZonesOnScreenResize(d) end
+    end)
+    self._setting_area = nil
+    if not ok then
+        logger.warn("Ink Away: could not lay the book out beside its notes:", err)
+        return false
+    end
+    self._reader_area = (w and h) and d or nil
+    UIManager:setDirty(ui, "full")
+    return true
+end
+
 -- Open the book's notes in a window over the page (once: a second call while
 -- they are open does nothing); with `hl` (Book:highlightKey) on that highlight's
 -- handwritten note.
@@ -1953,6 +2001,12 @@ function Book:openNotes(hl)
     local view = NotesView:new{ book = self, behind_bb = behind, highlight = hl, modal = viewer and true or nil }
     self._notes_view = view
     UIManager:show(view)
+    -- beside the book again, when they were there last (#98; not on a viewer's page)
+    if not viewer and (G_reader_settings and G_reader_settings:readSetting("inkaway_notes_split")) then
+        UIManager:nextTick(function()
+            if self._notes_view == view and not view.closing then view:setSplit(view:splitSide()) end
+        end)
+    end
 end
 
 ------------------------------------------------------------------------------

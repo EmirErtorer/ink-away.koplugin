@@ -4297,8 +4297,8 @@ msgid "Quick notes for the book you're reading, in a window over the page, with 
 msgstr "Γρήγορες σημειώσεις για το βιβλίο που διαβάζετε, σε παράθυρο πάνω από τη σελίδα, με μία σελίδα για κάθε κεφάλαιο."
 
 #: ink/guide.lua
-msgid "Quick notes for the book, in a window over the page, a page for each chapter. Fullscreen gives more room."
-msgstr "Γρήγορες σημειώσεις για το βιβλίο, σε παράθυρο πάνω από τη σελίδα, μία σελίδα για κάθε κεφάλαιο. Η πλήρης οθόνη δίνει περισσότερο χώρο."
+msgid "Quick notes for the book, in a window over the page, a page for each chapter. Its split button puts them beside the book; Fullscreen gives more room."
+msgstr "Γρήγορες σημειώσεις για το βιβλίο, σε παράθυρο πάνω από τη σελίδα, μία σελίδα για κάθε κεφάλαιο. Το κουμπί διαίρεσης τις βάζει δίπλα στο βιβλίο· η πλήρης οθόνη δίνει περισσότερο χώρο."
 
 #: ink/view/export.lua
 msgid "Range"
@@ -5698,6 +5698,10 @@ msgstr "Μένουν στη σειρά τους, η πρώτη σε αυτή τ�
 #: ink/view/settings.lua
 msgid "Thirds"
 msgstr "Τρίτα"
+
+#: ink/reader/notesview.lua
+msgid "This book can't be shown beside its notes."
+msgstr "Αυτό το βιβλίο δεν μπορεί να εμφανιστεί δίπλα στις σημειώσεις του."
 
 #: ink/reader/inkview.lua
 msgid "This book's annotations wait in Ink Away's trash for 30 days. To put them back: Ink Away's library, its menu, Trash."

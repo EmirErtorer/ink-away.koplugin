@@ -4297,8 +4297,8 @@ msgid "Quick notes for the book you're reading, in a window over the page, with 
 msgstr "Szybkie notatki do czytanej książki, w oknie nad stroną, po jednej stronie na rozdział."
 
 #: ink/guide.lua
-msgid "Quick notes for the book, in a window over the page, a page for each chapter. Fullscreen gives more room."
-msgstr "Szybkie notatki do książki, w oknie nad stroną, po jednej stronie na rozdział. Pełny ekran daje więcej miejsca."
+msgid "Quick notes for the book, in a window over the page, a page for each chapter. Its split button puts them beside the book; Fullscreen gives more room."
+msgstr "Szybkie notatki do książki, w oknie nad stroną, po jednej stronie na rozdział. Przycisk podziału stawia je obok książki; pełny ekran daje więcej miejsca."
 
 #: ink/view/export.lua
 msgid "Range"
@@ -5698,6 +5698,10 @@ msgstr "Zachowują kolejność, pierwsza trafia na tę stronę."
 #: ink/view/settings.lua
 msgid "Thirds"
 msgstr "Trzecie"
+
+#: ink/reader/notesview.lua
+msgid "This book can't be shown beside its notes."
+msgstr "Tej książki nie da się pokazać obok jej notatek."
 
 #: ink/reader/inkview.lua
 msgid "This book's annotations wait in Ink Away's trash for 30 days. To put them back: Ink Away's library, its menu, Trash."
