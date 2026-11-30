@@ -1825,6 +1825,8 @@ do
     ok(sr._fill_wc.dimen.w > w0, "slider: fill width grew in place")
     ok(sr._valw.text == sr:_fmt(100), "slider: value text updated in place")
     ok(sr._knob.overlap_offset[1] > 0, "slider: knob moved along the track")
+    ok(sr._fill_wc.dimen.w <= sr._knob.overlap_offset[1],
+        "slider: the fill stops at the knob, never under it (dark keeps its colour by inverting it back)")
     -- and back to the left
     sr:onSlPan(nil, { pos = { x = sr.dimen.x + sr._track_dx - 50, y = sr.dimen.y + 5 } })
     ok(sr.value == 0, "slider: drag past the left end -> min value")

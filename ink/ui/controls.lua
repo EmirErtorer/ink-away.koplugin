@@ -164,13 +164,13 @@ function SliderRow:_build()
     local frac = math.max(0, math.min(1, (self.value - self.min) / (self.max - self.min)))
     local th, kn = self.track_h, self.knob
     local ty = math.floor((kn - th) / 2)
-    local fillW = math.max(th, math.floor(track_w * frac))
+    local at = self:_knobAt(frac)
     local track = pill(track_w, th, TRACK_BG)
     track.overlap_offset = { 0, ty }
-    local fill = accentPill(fillW, th, true)
+    local fill = accentPill(self:_fillW(at), th, true)
     fill.overlap_offset = { 0, ty }
     local thumb = knob(kn)
-    thumb.overlap_offset = { math.max(0, math.min(track_w - kn, math.floor(track_w * frac) - math.floor(kn / 2))), 0 }
+    thumb.overlap_offset = { at, 0 }
     local trackGroup = OverlapGroup:new{ dimen = { w = track_w, h = kn }, allow_mirroring = false,
         track, fill, thumb }
     local valbox = valw
@@ -190,16 +190,25 @@ function SliderRow:_build()
     local sz = self[1]:getSize()
     self.dimen = GeomUI:new{ x = 0, y = 0, w = self.width, h = sz.h }
 end
+-- Where the knob's left edge sits on the track for `frac` of the way.
+function SliderRow:_knobAt(frac)
+    local track_w, kn = self._track_w, self.knob
+    return math.max(0, math.min(track_w - kn, math.floor(track_w * frac) - math.floor(kn / 2)))
+end
+-- The fill runs to the knob's left edge, never under it: a fill in a theme
+-- colour keeps its colour in dark by being inverted back (Theme.restore), which
+-- would turn back the part of the knob over it too (a white square in it).
+function SliderRow:_fillW(at)
+    return at
+end
 -- Update the fill width, knob position and value text in place for the current
 -- value, with no rebuild per drag step.
 function SliderRow:_apply()
     local track_w, th, kn = self._track_w, self.track_h, self.knob
     local frac = math.max(0, math.min(1, (self.value - self.min) / (self.max - self.min)))
-    if self._fill_wc then self._fill_wc.dimen.w = math.max(th, math.floor(track_w * frac)) end
-    if self._knob then
-        self._knob.overlap_offset[1] =
-            math.max(0, math.min(track_w - kn, math.floor(track_w * frac) - math.floor(kn / 2)))
-    end
+    local at = self:_knobAt(frac)
+    if self._fill_wc then self._fill_wc.dimen.w = self:_fillW(at) end
+    if self._knob then self._knob.overlap_offset[1] = at end
     if self._valw then self._valw:setText(self:_fmt(self.value)) end
 end
 function SliderRow:_setFromX(x, mode)

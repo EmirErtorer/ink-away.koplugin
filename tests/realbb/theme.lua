@@ -205,5 +205,78 @@ do
     mode(nil)
 end
 
+
+-- KOReader's own rounded corners land a pixel off a true circle here and there:
+-- the inversion follows the edge that was painted, so no pixel round a kept
+-- button is inverted twice (white dots on a dark panel) and no edge of a dark
+-- panel is left light (a light rim round its corners)
+for _i, r in ipairs({ 9, 14, 21, 28 }) do
+    local bb = BB.new(W, H, BB.TYPE_BBRGB32)
+    bb:fill(BB.COLOR_WHITE)
+    local red = BB.ColorRGB32(186, 56, 50, 0xFF)
+    local bx, by, bw, bh = 60, 60, 160, 2 * r + 10
+    bb:paintRoundedRectRGB32(bx, by, bw, bh, red, r)
+    local painted = {}
+    for y = by, by + bh - 1 do for x = bx, bx + bw - 1 do
+        local c = bb:getPixel(x, y):getColorRGB32()
+        painted[y * W + x] = not (c.r == 255 and c.g == 255 and c.b == 255)
+    end end
+    bb:invertRect(0, 0, W, H)              -- the dark panel
+    Theme.invertRounded(bb, bx, by, bw, bh, r)   -- the kept button given back
+    local dots, wrong = 0, 0
+    for y = by, by + bh - 1 do for x = bx, bx + bw - 1 do
+        local c = bb:getPixel(x, y):getColorRGB32()
+        if painted[y * W + x] then
+            if not (c.r == 186 and c.g == 56 and c.b == 50) then wrong = wrong + 1 end
+        elseif not (c.r == 0 and c.g == 0 and c.b == 0) then
+            dots = dots + 1
+            if os.getenv("DOTS") then print("dot", r, x - bx, y - by, c.r, c.g, c.b) end
+        end
+    end end
+    ok(dots == 0, ("kept r=%d: no background pixel round it turns light (%d)"):format(r, dots))
+    ok(wrong == 0, ("kept r=%d: every pixel of it shows as painted (%d)"):format(r, wrong))
+end
+for _i, case in ipairs({ { false, 28, 2 }, { true, 28, 2 }, { true, 56, 3 }, { false, 47, 3 } }) do
+    local colour, r, bw = case[1], case[2], case[3]
+    local bb = BB.new(W, H, colour and BB.TYPE_BBRGB32 or BB.TYPE_BB8)
+    bb:fill(BB.COLOR_WHITE)
+    local px0, py0, pw, ph = 30, 20, 320, 240
+    bb:paintRoundedRect(px0, py0, pw, ph, BB.COLOR_WHITE, r)
+    bb:paintBorder(px0, py0, pw, ph, bw, BB.COLOR_BLACK, r, true)
+    -- the panel's white inside its border, row by row
+    local fill = {}
+    for y = py0, py0 + ph - 1 do
+        local a, b
+        for x = px0, px0 + pw - 1 do
+            if bb:getPixel(x, y):getColorRGB32().r < 250 then a = a or x; b = x end
+        end
+        if a then for x = a + 1, b - 1 do
+            if bb:getPixel(x, y):getColorRGB32().r >= 250 then fill[#fill + 1] = { x, y } end
+        end end
+    end
+    -- the faint pixels of the border's smoothed corners, outside it
+    local faint = {}
+    for y = py0, py0 + r do
+        for x = px0, px0 + r do
+            local v = bb:getPixel(x, y):getColorRGB32().r
+            if v < 20 then break end   -- (the border itself: what is inside it is the panel's)
+            if v >= 20 and v < 250 then faint[#faint + 1] = { x, y } end
+        end
+    end
+    Theme.invertRounded(bb, px0, py0, pw, ph, r)
+    local dark = 0
+    for _j, p in ipairs(faint) do
+        local v = bb:getPixel(p[1], p[2]):getColorRGB32().r
+        if v < 200 then dark = dark + 1; if os.getenv("DOTS") then print("faint", p[1] - px0, p[2] - py0, v) end end
+    end
+    ok(#faint > 0 and dark == 0, (colour and "colour" or "grey") .. " r=" .. r
+        .. (": a smoothed corner's faint pixels blend into the white edge, not grey dots (%d of %d)"):format(dark, #faint))
+    local light = 0
+    for _j, p in ipairs(fill) do
+        if bb:getPixel(p[1], p[2]):getColorRGB32().r > 60 then light = light + 1 end
+    end
+    ok(light == 0, (colour and "colour" or "grey") .. " r=" .. r .. (": a dark panel has no light rim inside its corners (%d)"):format(light))
+end
+
 print(("realbb theme: %d checks, %d failures"):format(checks, failures))
 os.exit(failures == 0 and 0 or 1)
