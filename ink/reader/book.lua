@@ -1370,10 +1370,25 @@ end
 -- The text a highlighter stroke snaps to in a reflowing book (see
 -- ink/reader/snap.lua): { text, pos0, pos1 } from the first word it ran over to
 -- the last, or nil.
-function Book:flowSelection(op, reach)
+-- `wordAt` remembered per point in `memo` (a table kept for one stroke), so a
+-- preview asked again as the stroke grows only looks up its new points.
+local function remembered(wordAt, memo)
+    if not memo then return wordAt end
+    return function(x, y)
+        local k = x .. "," .. y
+        local w = memo[k]
+        if w == nil then
+            w = wordAt(x, y) or false
+            memo[k] = w
+        end
+        return w or nil
+    end
+end
+
+function Book:flowSelection(op, reach, memo)
     local document = self.ui.document
     local doc = self:doc()
-    local words, share = Snap.hits(op, function(x, y) return doc:wordAt(x, y) end, reach,
+    local words, share = Snap.hits(op, remembered(function(x, y) return doc:wordAt(x, y) end, memo), reach,
         function(w) return w.xp0 end)
     if not Snap.snaps(words, share) then return nil end
     local first, last = Snap.ends(words, function(a, b)
@@ -1394,9 +1409,10 @@ function Book:flowSelection(op, reach)
 end
 
 -- The same on a fixed page (a PDF): { text, pos0, pos1, pboxes, ext } on the
--- page most of the stroke's words are on, or nil. The reader gives the nearest
--- word to any point, so a word only counts where the stroke is on it.
-function Book:pageSelection(op, reach)
+-- page most of the stroke's words are on, and that page; or nil. The reader
+-- gives the nearest word to any point, so a word only counts where the stroke is
+-- on it.
+function Book:pageSelection(op, reach, memo)
     local document, view = self.ui.document, self.ui.view
     local doc = self:doc()
     local surface = self.surface
@@ -1416,7 +1432,7 @@ function Book:pageSelection(op, reach)
         if not sx then return nil end
         return { page = pos.page, pbox = pb, box = { x = sx, y = sy, w = pb.w * zoom, h = pb.h * zoom } }
     end
-    local words, share = Snap.hits(op, wordAt, reach,
+    local words, share = Snap.hits(op, remembered(wordAt, memo), reach,
         function(w) return w.page .. ":" .. w.pbox.x .. ":" .. w.pbox.y end)
     if not Snap.snaps(words, share) then return nil end
     local count, page = {}, nil
@@ -1431,7 +1447,95 @@ function Book:pageSelection(op, reach)
     local b = { page = page, x = last.pbox.x + last.pbox.w - 1, y = last.pbox.y + last.pbox.h / 2 }
     local ok, sel = pcall(document.getTextFromPositions, document, a, b)
     if not (ok and sel and sel.pos0 and sel.pos1 and type(sel.text) == "string" and sel.text:match("%S")) then return nil end
-    return { text = sel.text, pos0 = sel.pos0, pos1 = sel.pos1, pboxes = sel.pboxes, ext = sel.ext }
+    return { text = sel.text, pos0 = sel.pos0, pos1 = sel.pos1, pboxes = sel.pboxes, ext = sel.ext }, page
+end
+
+-- The screen boxes (one per line part, { x, y, w, h }) of the text a
+-- highlighter stroke `op` would become the highlight of, were it lifted now
+-- (#95: what is being highlighted shows while the stroke is drawn); nil when it
+-- would stay ink. `memo` as for flowSelection.
+function Book:highlightPreview(op, memo)
+    local ui = self.ui
+    if self.surface or not (ui and ui.document and ui.highlight) then return nil end
+    if not (op and op.pts and #op.pts >= 4) then return nil end
+    local reach = math.max(4, (op.width or 8) * 0.5)
+    local document = ui.document
+    if ui.paging then
+        local ok, sel, page = pcall(self.pageSelection, self, op, reach, memo)
+        if not (ok and sel and page and sel.pboxes) then return nil end
+        local doc, out = self:doc(), {}
+        for _i, b in ipairs(sel.pboxes) do
+            local sx, sy, zoom = doc:toScreen(page, b.x, b.y)
+            if sx then out[#out + 1] = { x = sx, y = sy, w = b.w * zoom, h = b.h * zoom } end
+        end
+        return #out > 0 and out or nil
+    end
+    local ok, sel = pcall(self.flowSelection, self, op, reach, memo)
+    if not (ok and sel) then return nil end
+    local ok2, boxes = pcall(document.getScreenBoxesFromPositions, document, sel.pos0, sel.pos1, true)
+    if not (ok2 and type(boxes) == "table" and #boxes > 0) then return nil end
+    local out = {}
+    for i, b in ipairs(boxes) do out[i] = { x = b.x, y = b.y, w = b.w, h = b.h } end
+    return out
+end
+
+-- The fields of a highlight that move when its ends do.
+local ENDS = { "pos0", "pos1", "text", "pboxes", "ext", "page", "pageno", "chapter" }
+
+-- A copy of a highlight's ends, to put back later (see setHighlightEnds).
+function Book:highlightEnds(item)
+    local out = {}
+    for _i, k in ipairs(ENDS) do
+        local v = item[k]
+        if type(v) == "table" then
+            local c = {}
+            for kk, vv in pairs(v) do c[kk] = vv end
+            v = c
+        end
+        out[k] = v
+    end
+    return out
+end
+
+-- Move the start (side 0) or the end (side 1) of highlight `item` a word
+-- earlier (direction -1) or later (1), as the reader's own highlight menu
+-- does (#95). Returns the ends it had before, or nil when it could not move.
+function Book:adjustHighlight(item, side, direction)
+    local hl = self.ui and self.ui.highlight
+    if not (hl and hl.updateHighlight) then return nil end
+    local index
+    for i, it in ipairs(self.ui.annotation and self.ui.annotation.annotations or {}) do
+        if it == item then index = i end
+    end
+    if not index then return nil end
+    local before = self:highlightEnds(item)
+    local ok, err = pcall(hl.updateHighlight, hl, index, side, direction)
+    if not ok then
+        logger.warn("Ink Away: could not move the highlight's end:", err)
+        return nil
+    end
+    if item.pos0 == before.pos0 and item.pos1 == before.pos1 then return nil end
+    return before
+end
+
+-- Put highlight `item`'s ends back to `ends` (from highlightEnds), as the
+-- reader saves a changed highlight. Returns whether it was set.
+function Book:setHighlightEnds(item, ends)
+    local ui = self.ui
+    local hl = ui and ui.highlight
+    if not (hl and ends and self:hasHighlight(item)) then return false end
+    local before = self:highlightEnds(item)
+    local ok, err = pcall(function()
+        for _i, k in ipairs(ENDS) do item[k] = ends[k] end
+        if ui.paging and hl.writePdfAnnotation then
+            hl:writePdfAnnotation("delete", before)
+            hl:writePdfAnnotation("save", item)
+        end
+        local Event = require("ui/event")
+        ui:handleEvent(Event:new("AnnotationsModified", { item, before }))
+    end)
+    if not ok then logger.warn("Ink Away: could not put the highlight's ends back:", err) end
+    return ok
 end
 
 function Book:addHighlight(sel)

@@ -63,6 +63,13 @@ local function findButton(w, text)
     return walk(w)
 end
 
+local function findIn(w, text) return w and findButton(w, text) ~= nil end
+local function pressIn(w, text)
+    local b = w and findButton(w, text)
+    if b then b.callback() end
+    return b ~= nil
+end
+
 -- A stand-in book: one page with two strokes, recording what it is asked.
 local function standInBook()
     local s1 = { kind = "ink", style = "solid", width = 4, alpha = 255, color = { 0, 0, 0 }, pts = { 200, 200, 400, 200 } }
@@ -145,6 +152,84 @@ for _, wh in ipairs({ { 1072, 1448 }, { 600, 800 }, { 800, 600 } }) do
     ok(book.removed == 1, tag .. ": undo takes the highlight away")
     view:redo()
     ok(book.restored == 1, tag .. ": redo puts it back")
+
+    -- #95: while the highlighter is drawn, the text it would take is underlined
+    local asked, clock = 0, 0
+    function book:highlightPreview(op, memo)
+        asked = asked + 1
+        ok(type(memo) == "table", tag .. ": the preview remembers the words for the stroke")
+        return { { x = op.pts[1], y = 240, w = op.pts[#op.pts - 1] - op.pts[1], h = 20 } }
+    end
+    view.nowMs = function() return clock end
+    local seen
+    view:onIaTouch(nil, pos(tw + 40, 250))
+    for i = 1, 5 do
+        clock = clock + 400
+        view:onIaPan(nil, pos(tw + 40 + i * 30, 251))
+        if view._hl_preview then seen = view._hl_preview[1].w end
+    end
+    ok(asked >= 4 and seen and seen > 100, tag .. ": the preview follows the stroke (" .. asked .. " asks)")
+    local b0 = view._hl_preview[1]
+    local painted = 0
+    local real = Screen.bb.paintRect
+    Screen.bb.paintRect = function(bb2, x, y2, w2, h2, c)
+        if c == BB.COLOR_BLACK and y2 > b0.y + b0.h / 2 and y2 <= b0.y + b0.h then painted = painted + 1 end
+        return real(bb2, x, y2, w2, h2, c)
+    end
+    view:paintTo(Screen.bb, 0, 0)
+    Screen.bb.paintRect = real
+    ok(painted >= 1, tag .. ": drawn as a line under the words")
+    clock = clock + 100
+    view:onIaPan(nil, pos(tw + 200, 251))
+    ok(asked >= 4, tag .. ": not asked again sooner than every 300 ms")
+    view:onIaPanRelease(nil, pos(tw + 200, 251))
+    view:flushPending()
+    ok(view._hl_preview == nil and view._hlp == nil, tag .. ": gone at the lift, where the highlight shows")
+    view:setTool("erase")
+    asked = 0
+    view:onIaTouch(nil, pos(tw + 40, 600))
+    for i = 1, 3 do clock = clock + 400; view:onIaPan(nil, pos(tw + 40 + i * 30, 600)) end
+    view:onIaPanRelease(nil, pos(tw + 130, 600))
+    view:flushPending()
+    ok(asked == 0, tag .. ": no preview for any other tool")
+    view:setTool("pen")
+    book.highlightPreview = nil
+    view.nowMs = nil
+
+    -- #95: a highlight's start and end move a word at a time, one undo step each
+    local item = { pos0 = "a", pos1 = "b", text = "ab" }
+    book.ui = book.ui or {}
+    book.ui.highlight = { updateHighlight = function() end }
+    function book:hasHighlight() return true end
+    function book:customColours() return nil end
+    function book:highlightEnds(it) return { pos0 = it.pos0, pos1 = it.pos1, text = it.text } end
+    function book:adjustHighlight(it, side, dir)
+        local before = self:highlightEnds(it)
+        if side == 0 and dir == -1 and it.pos0 == "a" then return nil end   -- (the start of the book)
+        if side == 1 then it.pos1 = it.pos1 .. (dir > 0 and "+" or "-") else it.pos0 = it.pos0 .. (dir > 0 and "+" or "-") end
+        return before
+    end
+    function book:setHighlightEnds(it, ends) it.pos0, it.pos1, it.text = ends.pos0, ends.pos1, ends.text; return true end
+    view:openHighlightColours({ item })
+    local sheet = view._hl_colours
+    ok(sheet and findIn(sheet, "End \u{203A}") and findIn(sheet, "\u{2039} Start"), tag .. ": the sheet of one highlight moves its ends")
+    pressIn(sheet, "End \u{203A}")
+    pressIn(view._hl_colours, "End \u{203A}")
+    ok(item.pos1 == "b++" and view._hl_colours ~= nil, tag .. ": a tap moves the end a word, the sheet stays open")
+    local notices = {}
+    view.showNotice = function(_s, t2) notices[#notices + 1] = t2 end
+    pressIn(view._hl_colours, "\u{2039} Start")
+    ok(item.pos0 == "a" and notices[1] == "It can't go further that way.", tag .. ": past the start it says so")
+    view.showNotice = nil
+    view:closeSheet("_hl_colours")
+    view:undo()
+    ok(item.pos1 == "b+", tag .. ": undo takes one word back")
+    view:redo()
+    ok(item.pos1 == "b++", tag .. ": redo moves it again")
+    view:openHighlightColours({ item, { pos0 = "c", pos1 = "d" } })
+    ok(not findIn(view._hl_colours, "End \u{203A}"), tag .. ": two highlights: no ends to move")
+    view:closeSheet("_hl_colours")
+    book.ui.highlight = nil
 
     -- the eraser that cuts: across the first stroke's middle
     view:choosePenType("solid")

@@ -426,6 +426,10 @@ msgid "A large part of your notebooks will be removed in the cloud or on this re
 msgstr "Μεγάλο μέρος των σημειωματαρίων σας θα αφαιρεθεί από το cloud ή από αυτή τη συσκευή. Ένα αντίγραφο ασφαλείας φυλάσσεται σε αυτή τη συσκευή για 30 ημέρες."
 
 #: ink/guide.lua
+msgid "A line under the words shows what a highlighter stroke takes. Tap a highlight for its colours; there its start and end move a word at a time."
+msgstr "Μια γραμμή κάτω από τις λέξεις δείχνει τι πιάνει μια πινελιά επισημαντή. Πατήστε μια επισήμανση για τα χρώματά της· εκεί η αρχή και το τέλος μετακινούνται ανά λέξη."
+
+#: ink/guide.lua
 msgid "A new pen"
 msgstr "Ένα νέο στυλό"
 
@@ -784,6 +788,10 @@ msgstr "Μελάνι βιβλίου, γραμμή εργαλείων: αριστ
 msgid "Book notes"
 msgstr "Σημειώσεις βιβλίου"
 
+#: ink/guide.lua
+msgid "Bookmark"
+msgstr "Σελιδοδείκτης"
+
 #: ink/reader/inkview.lua
 msgid "Bookmark added"
 msgstr "Ο σελιδοδείκτης προστέθηκε"
@@ -900,6 +908,10 @@ msgstr "Κέντρο"
 #: ink/palette.lua
 msgid "Chalkboard"
 msgstr "Πίνακας κιμωλίας"
+
+#: ink/guide.lua
+msgid "Change a highlight"
+msgstr "Αλλαγή επισήμανσης"
 
 #: ink/view/selection.lua
 msgid "Change link…"
@@ -1791,6 +1803,10 @@ msgstr "Άδειασμα κάδου"
 msgid "Empty the trash?"
 msgstr "Να αδειάσει ο κάδος;"
 
+#: ink/reader/hlcolour.lua
+msgid "End ›"
+msgstr "Τέλος ›"
+
 #: ink/view/sync.lua
 msgid "Enter details"
 msgstr "Εισαγωγή στοιχείων"
@@ -2017,8 +2033,8 @@ msgid "File, Export: transparent or white, the whole page or an area you pick, w
 msgstr "Αρχείο, Εξαγωγή: διαφανές ή λευκό, ολόκληρη η σελίδα ή μια περιοχή της επιλογής σας, με ή χωρίς πλέγμα."
 
 #: ink/guide.lua
-msgid "File, Layers splits a drawing into layers. The strip at the right adds one or picks where you draw; tap that one for its menu."
-msgstr "Αρχείο, Επίπεδα χωρίζει ένα σχέδιο σε επίπεδα. Η λωρίδα δεξιά προσθέτει ένα ή επιλέγει πού σχεδιάζετε· πατήστε ένα για το μενού του."
+msgid "File, Layers splits a drawing into layers. The strip at the right adds one or picks where you draw; tap that one for its menu and its opacity."
+msgstr "Αρχείο, Επίπεδα χωρίζει ένα σχέδιο σε επίπεδα. Η λωρίδα δεξιά προσθέτει ένα ή επιλέγει πού σχεδιάζετε· πατήστε ένα για το μενού και την αδιαφάνειά του."
 
 #: ink/view/settings.lua
 msgid "Files"
@@ -2511,6 +2527,10 @@ msgstr "Σημαντικό, λέξη για αναζήτηση, ερώτηση�
 msgid "Imported PDFs and pictures"
 msgstr "Εισαγμένα PDF και εικόνες"
 
+#: ink/guide.lua
+msgid "In Browse, Select, then tap pages: move them together, to another notebook or to a new one. Hold a notebook's tab to merge it into another."
+msgstr "Στην Περιήγηση, Επιλογή και πατήστε σελίδες: μετακινήστε τις μαζί, σε άλλο ή σε νέο σημειωματάριο. Κρατήστε μια καρτέλα για συγχώνευση σε άλλο."
+
 #: ink/view/settings.lua
 msgid "In KOReader's night mode, ink keeps its colour: blue stays blue, and dark ink turns light so it reads on the dark page."
 msgstr "Στη νυχτερινή λειτουργία του KOReader το μελάνι κρατά το χρώμα του: το μπλε μένει μπλε και το σκούρο μελάνι ανοίγει ώστε να διαβάζεται στη σκούρα σελίδα."
@@ -2670,6 +2690,10 @@ msgstr "Ισομετρικό"
 #: ink/view/trash.lua
 msgid "It can't be brought back."
 msgstr "Δεν μπορεί να επανέλθει."
+
+#: ink/reader/hlcolour.lua
+msgid "It can't go further that way."
+msgstr "Δεν μπορεί να πάει πιο πέρα προς τα εκεί."
 
 #: ink/view/sync.lua
 msgid "It replaces the other reader's version, here and on the other reader at the next sync. The version it replaces is kept in the backup folder."
@@ -4715,6 +4739,10 @@ msgid "Settings: the theme colour, and Colour while drawing."
 msgstr "Ρυθμίσεις: το χρώμα θέματος και Χρώμα κατά το σχέδιο."
 
 #: ink/guide.lua
+msgid "Several pages at once"
+msgstr "Πολλές σελίδες μαζί"
+
+#: ink/guide.lua
 #: ink/view/menus.lua
 #: ink/view/toolbar.lua
 msgid "Shapes"
@@ -4909,6 +4937,10 @@ msgstr "Ξεκινήστε από την αρχή για να πάρετε νέ�
 msgid "Start again to get a new code."
 msgstr "Ξεκινήστε ξανά για να πάρετε νέο κωδικό."
 
+#: ink/reader/hlcolour.lua
+msgid "Start and end, a word at a time"
+msgstr "Αρχή και τέλος, ανά λέξη"
+
 #: ink/sync/errors.lua
 msgid "Start it again whenever you like."
 msgstr "Ξεκινήστε την ξανά όποτε θέλετε."
@@ -4916,6 +4948,10 @@ msgstr "Ξεκινήστε την ξανά όποτε θέλετε."
 #: ink/view/sync.lua
 msgid "Start syncing"
 msgstr "Έναρξη συγχρονισμού"
+
+#: ink/reader/hlcolour.lua
+msgid "Start ›"
+msgstr "Αρχή ›"
 
 #: ink/view/sync.lua
 msgid "Starting…"
@@ -5109,6 +5145,10 @@ msgstr "Αφαίρεση των σελίδων από αυτό το σημειω
 msgid "Take up a pen"
 msgstr "Πάρτε ένα στυλό"
 
+#: ink/reader/inkview.lua
+msgid "Tap a highlight to change its colour or move its start and end."
+msgstr "Πατήστε μια επισήμανση για να αλλάξετε το χρώμα της ή να μετακινήσετε την αρχή και το τέλος της."
+
 #: ink/guide.lua
 msgid "Tap a tool to use it, and tap it again for its settings."
 msgstr "Πατήστε ένα εργαλείο για να το χρησιμοποιήσετε και πατήστε το ξανά για τις ρυθμίσεις του."
@@ -5130,8 +5170,16 @@ msgid "Tap one to go to it and change it."
 msgstr "Πάτησε έναν για να πας εκεί και να τον αλλάξεις."
 
 #: ink/guide.lua
+msgid "Tap the number beside a slider to type it in: a pen's size in mm, or any value, not only the steps."
+msgstr "Πατήστε τον αριθμό δίπλα σε ένα ρυθμιστικό για να τον πληκτρολογήσετε: το μέγεθος πένας σε mm ή οποιαδήποτε τιμή."
+
+#: ink/guide.lua
 msgid "Tap the page number: go to a page, rename, star, insert, duplicate, move, paper, templates, paste or delete."
 msgstr "Πατήστε τον αριθμό σελίδας: μετάβαση σε σελίδα, μετονομασία, αστέρι, εισαγωγή, διπλασιασμός, μετακίνηση, χαρτί, πρότυπα, επικόλληση ή διαγραφή."
+
+#: ink/guide.lua
+msgid "Tap the page's top right corner to add or remove its dog-ear, with the toolbar open. A long press on the page number does it too."
+msgstr "Πατήστε την πάνω δεξιά γωνία της σελίδας για να προσθέσετε ή να αφαιρέσετε το αυτί της, με τη γραμμή εργαλείων ανοιχτή. Το ίδιο κάνει και ένα παρατεταμένο πάτημα στον αριθμό σελίδας."
 
 #: ink/view/overview.lua
 msgid "Tap the pages to choose them."
@@ -5875,6 +5923,10 @@ msgstr "Πάτημα με δύο δάχτυλα: %1"
 msgid "Type a page number…"
 msgstr "Πληκτρολογήστε έναν αριθμό σελίδας…"
 
+#: ink/guide.lua
+msgid "Type a size"
+msgstr "Πληκτρολόγηση μεγέθους"
+
 #: ink/view/sync.lua
 msgid "Type the code"
 msgstr "Πληκτρολογήστε τον κωδικό"
@@ -6303,3 +6355,11 @@ msgstr "Το «%s» υπάρχει ήδη. Να αντικατασταθεί;"
 #, lua-format
 msgid "“%s” is in Library: Imported only holds what you sent"
 msgstr "Το «%s» είναι στη Βιβλιοθήκη: τα Εισαγμένα κρατούν μόνο ό,τι στείλατε"
+
+#: ink/reader/hlcolour.lua
+msgid "‹ End"
+msgstr "‹ Τέλος"
+
+#: ink/reader/hlcolour.lua
+msgid "‹ Start"
+msgstr "‹ Αρχή"

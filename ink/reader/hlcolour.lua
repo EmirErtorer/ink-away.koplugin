@@ -254,6 +254,23 @@ function HLColour:openHighlightColours(items)
         local function pair(a, b)
             add(HorizontalGroup:new{ align = "center", a, HorizontalSpan:new{ width = gap }, b })
         end
+        -- one highlight: its start and end, a word at a time (#95), the sheet kept
+        -- open so it can be tapped again while the page shows the change
+        if self:canAdjustHighlight(items) then
+            add(self:sheetLabel(_("Start and end, a word at a time")))
+            add(vspan(6))
+            local quarter = math.floor((content_w - 3 * gap) / 4)
+            local function nudge(label, side, dir)
+                return self:actionButton(label, quarter, function() self:nudgeHighlight(items[1], side, dir) end,
+                    nil, "small")
+            end
+            add(HorizontalGroup:new{ align = "center",
+                nudge(_("\u{2039} Start"), 0, -1), HorizontalSpan:new{ width = gap },
+                nudge(_("Start \u{203A}"), 0, 1), HorizontalSpan:new{ width = gap },
+                nudge(_("\u{2039} End"), 1, -1), HorizontalSpan:new{ width = gap },
+                nudge(_("End \u{203A}"), 1, 1) })
+            add(vspan(14))
+        end
         local remove = function(w)
             return self:actionButton(_("Remove highlight"), w, function()
                 close(); self:removeHighlights(items)
@@ -286,6 +303,31 @@ function HLColour:openHighlightColours(items)
     end
     self:showSheet(FIELD, build)
     return true
+end
+
+-- Can the ends of `items` be moved (one highlight, a reader that can)?
+function HLColour:canAdjustHighlight(items)
+    local hl = self.book and self.book.ui and self.book.ui.highlight
+    return items and #items == 1 and self.book.adjustHighlight ~= nil and hl and hl.updateHighlight ~= nil
+end
+
+-- Move the start (side 0) or end (1) of highlight `item` a word earlier (-1)
+-- or later (1), as one undo step.
+function HLColour:nudgeHighlight(item, side, dir)
+    local before = self.book:adjustHighlight(item, side, dir)
+    if not before then
+        self:showNotice(_("It can't go further that way."), 1)
+        return false
+    end
+    self.canvas.redo_stack = {}
+    self.canvas:pushMark({ ends = { item = item, before = before, after = self.book:highlightEnds(item) } })
+    self:pageChanged()
+    return true
+end
+
+-- Undo or redo a change of a highlight's ends.
+function HLColour:applyEnds(change, back)
+    if self.book:setHighlightEnds(change.item, back and change.before or change.after) then self:pageChanged() end
 end
 
 -- A colour tile with its label under it (a blank line for one with none, so the

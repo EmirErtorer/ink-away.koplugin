@@ -122,5 +122,43 @@ off:onIaHold(nil, pos(x, fy))
 ok(off.book.ui.bookmark.toggles == 0, "with the footer off a long press at the bottom is not a bookmark")
 off:onCloseWidget()
 
+-- #95: a tap on the page's top right corner toggles the dog-ear, with the
+-- toolbar open, by finger or by pen; a stroke from there still draws
+do
+    local b = book(false)
+    local v = ReaderInkView:new{ book = b }
+    local said = {}
+    v.showNotice = function(_self, text) said[#said + 1] = text end
+    local d = v:dogearRect()
+    ok(d and d.x + d.w == v.view.area_x + v.view.area_w and d.y == v.view.area_y and d.w <= Screen:scaleBySize(64),
+        "dog-ear: the corner is the page's top right, no bigger than 64 px")
+    local cx, cy = d.x + math.floor(d.w / 2), d.y + math.floor(d.h / 2)
+    for _, tool in ipairs({ "pen", "erase", "lasso" }) do
+        v.tool = tool
+        local n0 = b.ui.bookmark.toggles
+        v:onIaTouch(nil, pos(cx, cy))
+        v:onIaTap(nil, pos(cx, cy))
+        ok(b.ui.bookmark.toggles == n0 + 1, tool .. ": a tap on the corner toggles the dog-ear")
+    end
+    ok(said[#said] == "Bookmark added", "dog-ear: and says so (" .. tostring(said[#said]) .. ")")
+    v.tool = "pen"
+    local n0, ops0 = b.ui.bookmark.toggles, #v.canvas.ops
+    -- a finger dragged off it does nothing, as off any floating control (the
+    -- pen's stroke from there draws: see the Scribe replays U13-U18)
+    v:onIaTouch(nil, pos(cx, cy))
+    for i = 1, 8 do v:onIaPan(nil, pos(cx - i * 15, cy + i * 12)) end
+    v:onIaPanRelease(nil, pos(cx - 120, cy + 96))
+    v:flushPending()
+    ok(b.ui.bookmark.toggles == n0 and #v.canvas.ops == ops0, "dog-ear: a drag from the corner is no bookmark")
+    -- the pen's tap
+    local clock = 0
+    v.nowMs = function() return clock end
+    v._pen_fab = { kind = "dogear", slot = 0, x = cx, y = cy, now = 0 }
+    clock = 80
+    v:penFabFrame({ id = -1 }, true)
+    ok(b.ui.bookmark.toggles == n0 + 1, "dog-ear: a pen tap on the corner toggles it")
+    v:onCloseWidget()
+end
+
 print(("bookmarkhold: %d checks, %d failures"):format(checks, failures))
 os.exit(failures == 0 and 0 or 1)

@@ -247,6 +247,8 @@ end
 -- (unless the setting is off): the stroke goes, the highlight shows, and undo
 -- and redo take it away and put it back like any stroke.
 function ReaderInkView:takeStroke(op)
+    self._hlp = nil
+    self:clearHighlightPreview()
     if op.kind == "erase" then return self:cutWithEraser(op) end
     if not (op.kind == "ink" and op.style == "highlighter") then return false end
     -- on a viewer plugin's page the highlighter draws see-through ink, as in a
@@ -272,7 +274,84 @@ function ReaderInkView:takeStroke(op)
     self.canvas.redo_stack = {}
     self.canvas:pushMark({ item = item })
     self:pageChanged()
+    -- once: where its colour and its ends are changed (#95)
+    if not self:getSetting("inkaway_hl_ends_hint") then
+        self:setSetting("inkaway_hl_ends_hint", true)
+        self:showNotice(_("Tap a highlight to change its colour or move its start and end."), 3)
+    end
     return true
+end
+
+-- While a highlighter stroke is drawn, the text it would become the highlight
+-- of is underlined, as the reader shows what is being selected (#95), so a
+-- stroke that is about to take a word too many or too few can be carried on or
+-- taken back before the lift. Asked at most every PREVIEW_MS, and only once the
+-- stroke has grown since; the words under the points already asked are
+-- remembered for the stroke (see Book:highlightPreview).
+local PREVIEW_MS = 300
+
+function ReaderInkView:wantsHighlightPreview()
+    return self.capturing and self.tool == "pen" and self.pen_style == "highlighter"
+        and not self.book.surface and self:getSetting("inkaway_snap_text", true) ~= false
+        and self.book.highlightPreview ~= nil
+end
+
+function ReaderInkView:beginStroke(sx, sy)
+    self:clearHighlightPreview()
+    self._hlp = nil
+    local r = InkAwayView.beginStroke(self, sx, sy)
+    if self:wantsHighlightPreview() then self._hlp = { memo = {}, n = 0, at = self:nowMs() } end
+    return r
+end
+
+function ReaderInkView:addScreenPoint(sx, sy, fresh, lift)
+    InkAwayView.addScreenPoint(self, sx, sy, fresh, lift)
+    local p = self._hlp
+    if not p or lift or not self:wantsHighlightPreview() then return end
+    local live = self.canvas.live
+    if not (live and live.pts) then return end
+    local now = self:nowMs()
+    if #live.pts <= p.n or now - p.at < PREVIEW_MS then return end
+    p.n, p.at = #live.pts, now
+    local ok, boxes = pcall(self.book.highlightPreview, self.book, live, p.memo)
+    self:showHighlightPreview(ok and boxes or nil)
+end
+
+-- The screen box around a list of boxes, or nil.
+local function around(boxes)
+    local b
+    for _i, r in ipairs(boxes or {}) do b = InkGeom.growRect(b, r.x, r.y, r.x + r.w, r.y + r.h) end
+    return b
+end
+
+-- Show `boxes` (nil: none) as the preview: the area under the old and the new
+-- underlines is blitted again and they are drawn over it (see drawFabs).
+function ReaderInkView:showHighlightPreview(boxes)
+    local old, new = around(self._hl_preview), around(boxes)
+    self._hl_preview = boxes
+    local r = old and new and InkGeom.growRect(old, new.x0, new.y0, new.x1, new.y1) or old or new
+    if not r then return end
+    local v, pad = self.view, Screen:scaleBySize(6)
+    local x0, y0 = math.max(v.area_x, r.x0 - pad), math.max(v.area_y, r.y0 - pad)
+    local x1, y1 = math.min(v.area_x + v.area_w, r.x1 + pad), math.min(v.area_y + v.area_h, r.y1 + pad)
+    if x1 <= x0 or y1 <= y0 then return end
+    self._blit_rect = InkGeom.growRect(self._blit_rect, x0 - v.area_x, y0 - v.area_y, x1 - v.area_x, y1 - v.area_y)
+    self._area_only = true
+    self:refreshAreaBox("fast", x0, y0, x1, y1)
+end
+
+function ReaderInkView:clearHighlightPreview()
+    if self._hl_preview then self:showHighlightPreview(nil) end
+end
+
+-- A thick black line under each box of the preview (black: the live refresh
+-- shows only black and white).
+function ReaderInkView:paintHighlightPreview(bb)
+    local t = math.max(2, Screen:scaleBySize(3))
+    for _i, r in ipairs(self._hl_preview or {}) do
+        local y = math.floor(r.y + r.h - t + 0.5)
+        if r.w > 2 then bb:paintRect(math.floor(r.x), y, math.ceil(r.w), t, Blitbuffer.COLOR_BLACK) end
+    end
 end
 
 -- Clip part of the page (ink/reader/capture.lua): outlined, confirmed, then on
@@ -312,6 +391,7 @@ end
 
 function ReaderInkView:undoMark(mark)
     if mark.recolour then return self:applyRecolour(mark.recolour, true) end
+    if mark.ends then return self:applyEnds(mark.ends, true) end
     if mark.erased then   -- highlights an eraser or a hold took away: back, with the ink
         for i, it in ipairs(mark.erased) do
             local back = self.book:restoreHighlight(it)
@@ -326,6 +406,7 @@ end
 
 function ReaderInkView:redoMark(mark)
     if mark.recolour then return self:applyRecolour(mark.recolour, false) end
+    if mark.ends then return self:applyEnds(mark.ends, false) end
     if mark.erased then
         for _i, it in ipairs(mark.erased) do self.book:removeHighlight(it) end
         if mark.after then self.canvas.ops = mark.after end
@@ -412,7 +493,28 @@ end
 -- toggles KOReader's own bookmark on the page shown.
 function ReaderInkView:fabAction(kind)
     if kind == "pagenum" then return end
+    if kind == "dogear" then return self:toggleBookmark() end
     return InkAwayView.fabAction(self, kind)
+end
+
+-- The page's top right corner, where a tap toggles the dog-ear as it does in
+-- the reader (#95: a bookmark without closing the toolbar). As small as the
+-- reader's own bookmark zone or 64 px (scaled), whichever is smaller, so the
+-- corner keeps room for writing; a stroke that starts there still draws (it is
+-- a floating control, see penFabFrame). nil on a viewer plugin's page.
+function ReaderInkView:dogearRect()
+    local v = self.view
+    if not v or self.book.surface then return nil end
+    -- (an open text box's Done and Format, and a selection's handles, can sit there)
+    if self.editing_text or self.selection then return nil end
+    local zone_w, zone_h = 0.1, 0.1
+    local G = rawget(_G, "G_defaults")
+    local z = G and G.readSetting and G:readSetting("DTAP_ZONE_BOOKMARK")
+    if type(z) == "table" and tonumber(z.w) and tonumber(z.h) then zone_w, zone_h = z.w, z.h end
+    local cap = Screen:scaleBySize(64)
+    local w = math.max(Screen:scaleBySize(24), math.min(cap, math.floor(self.screen_w * zone_w)))
+    local h = math.max(Screen:scaleBySize(24), math.min(cap, math.floor(self.screen_h * zone_h)))
+    return { x = v.area_x + v.area_w - w, y = v.area_y, w = w, h = h }
 end
 
 function ReaderInkView:fabHold(kind)
@@ -802,11 +904,18 @@ function ReaderInkView:fabHit(px, py)
     -- the page number: a long press bookmarks (see pageNumberRect)
     local p = self:pageNumberRect()
     if p and InkGeom.inRect(px, py, p) then return "pagenum" end
+    -- the top right corner: a tap toggles the dog-ear (see dogearRect)
+    local d = self:dogearRect()
+    if d and InkGeom.inRect(px, py, d) then return "dogear" end
     return nil
 end
 
 -- The tab: a light rounded tab with a chevron pointing where the toolbar goes.
 function ReaderInkView:drawFabs(bb)
+    if self._hl_preview then
+        -- (only while the stroke is drawn: one called off leaves none behind)
+        if self.capturing then self:paintHighlightPreview(bb) else self._hl_preview = nil end
+    end
     if self._bar_toggle_hidden or self.editing_text then return end
     local r = self:fabRect("bar")
     if not r then return end

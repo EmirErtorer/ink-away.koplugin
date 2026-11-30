@@ -426,6 +426,10 @@ msgid "A large part of your notebooks will be removed in the cloud or on this re
 msgstr "Duża część twoich notatników zostanie usunięta z chmury lub z tego czytnika. Kopia zapasowa pozostanie na tym czytniku przez 30 dni."
 
 #: ink/guide.lua
+msgid "A line under the words shows what a highlighter stroke takes. Tap a highlight for its colours; there its start and end move a word at a time."
+msgstr "Linia pod słowami pokazuje, co obejmie pociągnięcie zakreślacza. Dotknij zakreślenia, aby wybrać kolor; tam jego początek i koniec przesuwają się o słowo."
+
+#: ink/guide.lua
 msgid "A new pen"
 msgstr "Nowe pióro"
 
@@ -784,6 +788,10 @@ msgstr "Tusz książki, pasek narzędzi: po lewej, po prawej, u góry lub na dol
 msgid "Book notes"
 msgstr "Notatki książki"
 
+#: ink/guide.lua
+msgid "Bookmark"
+msgstr "Zakładka"
+
 #: ink/reader/inkview.lua
 msgid "Bookmark added"
 msgstr "Dodano zakładkę"
@@ -900,6 +908,10 @@ msgstr "Do środka"
 #: ink/palette.lua
 msgid "Chalkboard"
 msgstr "Tablica kredowa"
+
+#: ink/guide.lua
+msgid "Change a highlight"
+msgstr "Zmiana zakreślenia"
 
 #: ink/view/selection.lua
 msgid "Change link…"
@@ -1791,6 +1803,10 @@ msgstr "Opróżnij kosz"
 msgid "Empty the trash?"
 msgstr "Opróżnić kosz?"
 
+#: ink/reader/hlcolour.lua
+msgid "End ›"
+msgstr "Koniec ›"
+
 #: ink/view/sync.lua
 msgid "Enter details"
 msgstr "Wpisz dane"
@@ -2017,8 +2033,8 @@ msgid "File, Export: transparent or white, the whole page or an area you pick, w
 msgstr "Plik, Eksportuj: przezroczysty lub biały, cała strona albo wybrany obszar, z siatką lub bez."
 
 #: ink/guide.lua
-msgid "File, Layers splits a drawing into layers. The strip at the right adds one or picks where you draw; tap that one for its menu."
-msgstr "Plik, Warstwy dzieli rysunek na warstwy. Pasek po prawej dodaje warstwę lub wybiera, gdzie rysujesz; dotknij warstwy, aby zobaczyć jej menu."
+msgid "File, Layers splits a drawing into layers. The strip at the right adds one or picks where you draw; tap that one for its menu and its opacity."
+msgstr "Plik, Warstwy dzieli rysunek na warstwy. Pasek po prawej dodaje warstwę lub wybiera, gdzie rysujesz; dotknij warstwy, aby zobaczyć jej menu i krycie."
 
 #: ink/view/settings.lua
 msgid "Files"
@@ -2511,6 +2527,10 @@ msgstr "Ważne, słowo do sprawdzenia, pytanie…"
 msgid "Imported PDFs and pictures"
 msgstr "Zaimportowane pliki PDF i obrazy"
 
+#: ink/guide.lua
+msgid "In Browse, Select, then tap pages: move them together, to another notebook or to a new one. Hold a notebook's tab to merge it into another."
+msgstr "W Przeglądaj wybierz Zaznacz i dotknij stron: przenieś je razem, do innego lub nowego notatnika. Przytrzymaj kartę notatnika, aby scalić go z innym."
+
 #: ink/view/settings.lua
 msgid "In KOReader's night mode, ink keeps its colour: blue stays blue, and dark ink turns light so it reads on the dark page."
 msgstr "W trybie nocnym KOReadera tusz zachowuje kolor: niebieski zostaje niebieski, a ciemny tusz jaśnieje, aby było go widać na ciemnej stronie."
@@ -2670,6 +2690,10 @@ msgstr "Izometryczny"
 #: ink/view/trash.lua
 msgid "It can't be brought back."
 msgstr "Nie można tego przywrócić."
+
+#: ink/reader/hlcolour.lua
+msgid "It can't go further that way."
+msgstr "Dalej w tę stronę się nie da."
 
 #: ink/view/sync.lua
 msgid "It replaces the other reader's version, here and on the other reader at the next sync. The version it replaces is kept in the backup folder."
@@ -4715,6 +4739,10 @@ msgid "Settings: the theme colour, and Colour while drawing."
 msgstr "Ustawienia: kolor motywu i Kolor podczas rysowania."
 
 #: ink/guide.lua
+msgid "Several pages at once"
+msgstr "Kilka stron naraz"
+
+#: ink/guide.lua
 #: ink/view/menus.lua
 #: ink/view/toolbar.lua
 msgid "Shapes"
@@ -4909,6 +4937,10 @@ msgstr "Zacznij od nowa, aby otrzymać nowy kod, i wpisz go dokładnie tak, jak 
 msgid "Start again to get a new code."
 msgstr "Zacznij od nowa, aby dostać nowy kod."
 
+#: ink/reader/hlcolour.lua
+msgid "Start and end, a word at a time"
+msgstr "Początek i koniec, słowo po słowie"
+
 #: ink/sync/errors.lua
 msgid "Start it again whenever you like."
 msgstr "Uruchom ją ponownie, kiedy chcesz."
@@ -4916,6 +4948,10 @@ msgstr "Uruchom ją ponownie, kiedy chcesz."
 #: ink/view/sync.lua
 msgid "Start syncing"
 msgstr "Rozpocznij synchronizację"
+
+#: ink/reader/hlcolour.lua
+msgid "Start ›"
+msgstr "Początek ›"
 
 #: ink/view/sync.lua
 msgid "Starting…"
@@ -5109,6 +5145,10 @@ msgstr "Usuń strony z tego notatnika"
 msgid "Take up a pen"
 msgstr "Weź pióro"
 
+#: ink/reader/inkview.lua
+msgid "Tap a highlight to change its colour or move its start and end."
+msgstr "Dotknij zakreślenia, aby zmienić jego kolor albo przesunąć początek i koniec."
+
 #: ink/guide.lua
 msgid "Tap a tool to use it, and tap it again for its settings."
 msgstr "Dotknij narzędzia, aby go użyć, i dotknij ponownie, aby zobaczyć jego ustawienia."
@@ -5130,8 +5170,16 @@ msgid "Tap one to go to it and change it."
 msgstr "Stuknij jedno, aby do niego przejść i je zmienić."
 
 #: ink/guide.lua
+msgid "Tap the number beside a slider to type it in: a pen's size in mm, or any value, not only the steps."
+msgstr "Dotknij liczby obok suwaka, aby ją wpisać: rozmiar pióra w mm lub dowolną wartość, nie tylko kroki."
+
+#: ink/guide.lua
 msgid "Tap the page number: go to a page, rename, star, insert, duplicate, move, paper, templates, paste or delete."
 msgstr "Dotknij numeru strony: przejdź do strony, zmień nazwę, gwiazdka, wstaw, duplikuj, przenieś, papier, szablony, wklej lub usuń."
+
+#: ink/guide.lua
+msgid "Tap the page's top right corner to add or remove its dog-ear, with the toolbar open. A long press on the page number does it too."
+msgstr "Dotknij prawego górnego rogu strony, aby dodać lub usunąć ośle ucho, przy otwartym pasku narzędzi. Długie naciśnięcie numeru strony też to robi."
 
 #: ink/view/overview.lua
 msgid "Tap the pages to choose them."
@@ -5875,6 +5923,10 @@ msgstr "Dotknięcie dwoma palcami: %1"
 msgid "Type a page number…"
 msgstr "Wpisz numer strony…"
 
+#: ink/guide.lua
+msgid "Type a size"
+msgstr "Wpisz rozmiar"
+
 #: ink/view/sync.lua
 msgid "Type the code"
 msgstr "Wpisz kod"
@@ -6303,3 +6355,11 @@ msgstr "„%s” już istnieje. Zastąpić?"
 #, lua-format
 msgid "“%s” is in Library: Imported only holds what you sent"
 msgstr "„%s” jest w Biblioteka: Zaimportowane zawiera tylko to, co wysłałeś"
+
+#: ink/reader/hlcolour.lua
+msgid "‹ End"
+msgstr "‹ Koniec"
+
+#: ink/reader/hlcolour.lua
+msgid "‹ Start"
+msgstr "‹ Początek"

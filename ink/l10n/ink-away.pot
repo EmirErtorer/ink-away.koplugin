@@ -425,6 +425,10 @@ msgid "A large part of your notebooks will be removed in the cloud or on this re
 msgstr ""
 
 #: ink/guide.lua
+msgid "A line under the words shows what a highlighter stroke takes. Tap a highlight for its colours; there its start and end move a word at a time."
+msgstr ""
+
+#: ink/guide.lua
 msgid "A new pen"
 msgstr ""
 
@@ -783,6 +787,10 @@ msgstr ""
 msgid "Book notes"
 msgstr ""
 
+#: ink/guide.lua
+msgid "Bookmark"
+msgstr ""
+
 #: ink/reader/inkview.lua
 msgid "Bookmark added"
 msgstr ""
@@ -898,6 +906,10 @@ msgstr ""
 
 #: ink/palette.lua
 msgid "Chalkboard"
+msgstr ""
+
+#: ink/guide.lua
+msgid "Change a highlight"
 msgstr ""
 
 #: ink/view/selection.lua
@@ -1773,6 +1785,10 @@ msgstr ""
 msgid "Empty the trash?"
 msgstr ""
 
+#: ink/reader/hlcolour.lua
+msgid "End ›"
+msgstr ""
+
 #: ink/view/sync.lua
 msgid "Enter details"
 msgstr ""
@@ -1992,7 +2008,7 @@ msgid "File, Export: transparent or white, the whole page or an area you pick, w
 msgstr ""
 
 #: ink/guide.lua
-msgid "File, Layers splits a drawing into layers. The strip at the right adds one or picks where you draw; tap that one for its menu."
+msgid "File, Layers splits a drawing into layers. The strip at the right adds one or picks where you draw; tap that one for its menu and its opacity."
 msgstr ""
 
 #: ink/view/settings.lua
@@ -2486,6 +2502,10 @@ msgstr ""
 msgid "Imported PDFs and pictures"
 msgstr ""
 
+#: ink/guide.lua
+msgid "In Browse, Select, then tap pages: move them together, to another notebook or to a new one. Hold a notebook's tab to merge it into another."
+msgstr ""
+
 #: ink/view/settings.lua
 msgid "In KOReader's night mode, ink keeps its colour: blue stays blue, and dark ink turns light so it reads on the dark page."
 msgstr ""
@@ -2644,6 +2664,10 @@ msgstr ""
 
 #: ink/view/trash.lua
 msgid "It can't be brought back."
+msgstr ""
+
+#: ink/reader/hlcolour.lua
+msgid "It can't go further that way."
 msgstr ""
 
 #: ink/view/sync.lua
@@ -4669,6 +4693,10 @@ msgid "Settings: the theme colour, and Colour while drawing."
 msgstr ""
 
 #: ink/guide.lua
+msgid "Several pages at once"
+msgstr ""
+
+#: ink/guide.lua
 #: ink/view/menus.lua
 #: ink/view/toolbar.lua
 msgid "Shapes"
@@ -4863,12 +4891,20 @@ msgstr ""
 msgid "Start again to get a new code."
 msgstr ""
 
+#: ink/reader/hlcolour.lua
+msgid "Start and end, a word at a time"
+msgstr ""
+
 #: ink/sync/errors.lua
 msgid "Start it again whenever you like."
 msgstr ""
 
 #: ink/view/sync.lua
 msgid "Start syncing"
+msgstr ""
+
+#: ink/reader/hlcolour.lua
+msgid "Start ›"
 msgstr ""
 
 #: ink/view/sync.lua
@@ -5063,6 +5099,10 @@ msgstr ""
 msgid "Take up a pen"
 msgstr ""
 
+#: ink/reader/inkview.lua
+msgid "Tap a highlight to change its colour or move its start and end."
+msgstr ""
+
 #: ink/guide.lua
 msgid "Tap a tool to use it, and tap it again for its settings."
 msgstr ""
@@ -5084,7 +5124,15 @@ msgid "Tap one to go to it and change it."
 msgstr ""
 
 #: ink/guide.lua
+msgid "Tap the number beside a slider to type it in: a pen's size in mm, or any value, not only the steps."
+msgstr ""
+
+#: ink/guide.lua
 msgid "Tap the page number: go to a page, rename, star, insert, duplicate, move, paper, templates, paste or delete."
+msgstr ""
+
+#: ink/guide.lua
+msgid "Tap the page's top right corner to add or remove its dog-ear, with the toolbar open. A long press on the page number does it too."
 msgstr ""
 
 #: ink/view/overview.lua
@@ -5820,6 +5868,10 @@ msgstr ""
 msgid "Type a page number…"
 msgstr ""
 
+#: ink/guide.lua
+msgid "Type a size"
+msgstr ""
+
 #: ink/view/sync.lua
 msgid "Type the code"
 msgstr ""
@@ -6247,4 +6299,12 @@ msgstr ""
 #: ink/view/document.lua
 #, lua-format
 msgid "“%s” is in Library: Imported only holds what you sent"
+msgstr ""
+
+#: ink/reader/hlcolour.lua
+msgid "‹ End"
+msgstr ""
+
+#: ink/reader/hlcolour.lua
+msgid "‹ Start"
 msgstr ""
