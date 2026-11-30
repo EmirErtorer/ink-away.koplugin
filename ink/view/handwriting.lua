@@ -110,6 +110,10 @@ end
 -- Convert the selected writing to text. Shows a message when there is none, or
 -- when something fails, rather than letting an error reach KOReader.
 function InkAwayView:convertSelectionToText()
+    -- the selection menu kept the canvas taking gestures under it; the review
+    -- sheet's buttons take only a tap, so the touch of a tap on Convert would
+    -- reach the page as a touch away from the selection and drop it (#94)
+    self:setSelectionActive(false)
     local ok, err = xpcall(function() self:convertSelectionToTextNow() end, debug.traceback)
     if not ok then
         self:cancelOcrApi()

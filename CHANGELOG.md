@@ -8,6 +8,14 @@ versions marked *Prerelease* were test builds.
 
 ## [Unreleased]
 
+### Fixed
+
+- Convert to text could answer "The selection changed. Please read the writing
+  again." when Convert was tapped, though nothing had changed (#94). The
+  selection menu let the page take touches under it, and that stayed on under
+  the review sheet, so the touch of the tap on Convert reached the page and
+  dropped the selection.
+
 ## [4.5.4] - 2026-11-26
 
 A fix that brings back the ink of books that showed up empty.

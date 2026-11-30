@@ -618,6 +618,47 @@ uirun("U18", "with a menu up, the pen on the pill goes to the menu's world as be
     UI._window_stack = {}
 end)
 
+-- #94: Convert to text from the selection menu, then the pen taps the review
+-- sheet's Convert. The sheet's buttons take only the tap; the touch must not
+-- reach the page and drop the selection (that made Convert answer "The
+-- selection changed").
+uirun("U19", "the pen on the handwriting review sheet keeps the selection", function(w)
+    local v = w.view
+    local ay = v.view.area_y
+    pen.enter(w, 300, ay + 700, 60)
+    pen.touch(w, 300, ay + 700, 7)
+    for i = 1, 10 do pen.move(w, 300 + i * 6, ay + 700 + (i % 3) * 5, 7) end
+    pen.lift(w, 7)
+    pen.leave(w, 30)
+    H.tick(w, 1000)
+    v:selectOps({ 1 })
+    v:openSelectionMenu()
+    H.tick(w, 200)
+    -- as the menu's Convert to text button, with the reading itself stubbed
+    v.convertSelectionToTextNow = function(self)
+        local strokes, ops = self:writingOf(self.selection.idxs)
+        self:reviewWriting("hello", strokes, ops, self:hwrContext())
+    end
+    v:closeSelectionMenu()
+    v:convertSelectionToText()
+    H.tick(w, 500)
+    local sheet = v._hwr_review
+    if sheet then   -- (laid out where it shows by its first paint)
+        local Blitbuffer = require("ffi/blitbuffer")
+        local Screen = require("device").screen
+        sheet:paintTo(Blitbuffer.new(Screen:getWidth(), Screen:getHeight(), Blitbuffer.TYPE_BB8), 0, 0)
+    end
+    local d = sheet and sheet.dimen
+    uiok(d ~= nil, "U19: the review sheet is up")
+    local rev = v.canvas.rev
+    -- the bottom of the sheet, where Convert is, well clear of the selection
+    if d then tapAt(w, d.x + math.floor(d.w / 2), d.y + d.h - 30) end
+    uiok(v.selection ~= nil, "U19: the selection is still there")
+    uiok(v.canvas.rev == rev and v.canvas:opCount() == 1, "U19: nothing drawn or changed")
+    v:closeSheet("_hwr_review")
+    v:resetLasso()
+end)
+
 -- The side button through KOReader's real input: on a Kindle Scribe it is
 -- BTN_STYLUS, which KOReader keeps as its "eraser" latch and relabels the pen's
 -- tool while held. By default it highlights while held (B0); set to Lasso the
