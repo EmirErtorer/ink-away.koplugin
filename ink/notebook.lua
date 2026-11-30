@@ -180,6 +180,44 @@ function Notebook:movePageTo(n)
     return n
 end
 
+-- Move the pages in `set` ({ [page] = true }), keeping their order, so the
+-- first of them becomes page n of the notebook (n is kept within it). The
+-- current page stays the one shown. Returns the index of the first moved page,
+-- or nil when `set` holds none of this notebook's pages.
+function Notebook:movePagesTo(set, n)
+    local moving, rest = {}, {}
+    for _, p in ipairs(self.pages) do
+        if set[p] then moving[#moving + 1] = p else rest[#rest + 1] = p end
+    end
+    if #moving == 0 then return nil end
+    local current = self.pages[self.index]
+    n = math.max(1, math.min(#rest + 1, math.floor(tonumber(n) or 1)))
+    local out = {}
+    for i = 1, n - 1 do out[#out + 1] = rest[i] end
+    for _, p in ipairs(moving) do out[#out + 1] = p end
+    for i = n, #rest do out[#out + 1] = rest[i] end
+    self.pages = out
+    for i, p in ipairs(out) do if p == current then self.index = i end end
+    return n
+end
+
+-- A new notebook of copies of the pages in `list` (in that order, each a
+-- notebook's page) with this notebook's size, paper and PDF, numbered from its
+-- first page. Each copy keeps its paper and, from this notebook, its PDF page.
+function Notebook:extract(list)
+    local template = deepcopy(self.template)
+    local nb = Notebook.new(self.w, self.h, template)
+    nb.pages, nb.next_id = {}, 1
+    for _, page in ipairs(list) do
+        local i
+        for k, p in ipairs(self.pages) do if p == page then i = k end end
+        nb:putPage(page, true, i and self:pageTemplate(i).style or page.paper)
+    end
+    if #nb.pages == 0 then nb.pages = { nb:newPage() } end
+    nb.index = 1
+    return nb
+end
+
 -- Take page i out of the notebook and return it, keeping the current page where
 -- it is. Returns nil when it is the only page.
 function Notebook:takePage(i)

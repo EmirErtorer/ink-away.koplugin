@@ -34,7 +34,8 @@ local LABEL = Blitbuffer.Color8(0x66)   -- muted grey for names and notes
 local ThumbGrid = InputContainer:extend{
     title = "",
     items = nil,        -- list of { label, sub, folder = bool, selected = bool, star = bool,
-                        -- icon = SVG path drawn on the card in place of a thumbnail }
+                        -- icon = SVG path drawn on the card in place of a thumbnail,
+                        -- checked = bool (chosen, with a tick, while choosing several) }
     render = nil,       -- function(item, maxw, maxh) -> BlitBuffer or nil (the grid frees it)
     on_pick = nil,      -- function(item) after a tap; the grid stays open unless it closes itself
     on_hold = nil,      -- function(item) after a hold
@@ -503,6 +504,18 @@ function ThumbGrid:paintTo(bb, x, y)
                 local ix, iy = cx + math.floor((c.w - iw) / 2), cy + math.floor((c.h - self.label_h - ih) / 2)
                 bb:blitFrom(img, ix, iy, 0, 0, iw, ih)
                 if not kept and (own or not (it.folder or it.icon)) then keep(ix, iy, iw, ih) end   -- a page as it is
+            end
+            if it.checked ~= nil then
+                -- choosing several: a round box at the top right, ticked when chosen
+                local d = S(30)
+                local bx, by = cx + c.w - d - S(8), cy + S(8)
+                if it.checked then
+                    Accent.paintRounded(bb, bx, by, d, d, math.floor(d / 2))
+                    label("\u{2713}", bx + d / 2, by + d / 2, Font:getFace("cfont", 18), Accent.get().text or WHITE, d, true)
+                else
+                    bb:paintRoundedRect(bx, by, d, d, BLACK, math.floor(d / 2))
+                    bb:paintRoundedRect(bx + S(3), by + S(3), d - S(6), d - S(6), WHITE, math.floor(d / 2) - S(3))
+                end
             end
             local name = it.star and ("\u{2605} " .. it.label) or it.label
             label(name, cx + c.w / 2, cy + c.h - self.label_h / 2 - S(4), nface,

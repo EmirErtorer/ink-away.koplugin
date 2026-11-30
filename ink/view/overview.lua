@@ -137,10 +137,12 @@ function InkAwayView:overviewItems()
     local items = {}
     if not nb then return items end
     local here = ov.path == self.doc_path and nb.index
+    -- (checked: nil when not choosing pages, else whether this one is chosen)
     for i, page in ipairs(nb.pages) do
         if not ov.starred or page.star then
             items[#items + 1] = { label = page.title and string.format("%d  %s", i, page.title) or tostring(i),
-                index = i, star = page.star, selected = (i == here), page = page }
+                index = i, star = page.star, selected = (i == here), page = page,
+                checked = ov.picked and (ov.picked[page] == true) }
         end
     end
     return items
@@ -207,15 +209,14 @@ function InkAwayView:openOverview()
         folder_tile = self.folderTile,
         flash_open = not self:colourPanel(),   -- (see ThumbGrid:onShow)
         empty_text = self:overviewEmptyText(),
-        actions = {
-            { "\u{2605}", function() self:overviewToggleStarred() end },
-            { _("Library"), function() local d = self._ov.dir; grid:close(); self:openLibrary(d, true) end },
-            { _("Search"), function() self:openSearch("overview") end, icon = self:iconPath("search") },
-        },
+        actions = self:overviewActions(),
         on_back = self:overviewUp(),
         render = function(it, w, h) return self:overviewThumb(it, w, h) end,
         on_pick = function(it) self:overviewPick(it) end,
-        on_hold = function(it) self:overviewPageMenu(it) end,
+        on_hold = function(it)
+            if self._ov.picked then return self:overviewTogglePick(it) end
+            self:overviewPageMenu(it)
+        end,
         on_tab = function(tab)
             if tab.folder then self:overviewGo(tab.path) else self:overviewShowTab(tab.path) end
         end,
@@ -237,10 +238,36 @@ function InkAwayView:overviewEmptyText()
     return _("No notebooks here yet.")
 end
 
+-- The header buttons: the star filter, Library, Search and Select; while
+-- choosing pages, what to do with them and Done.
+function InkAwayView:overviewActions()
+    local ov = self._ov
+    if ov and ov.picked then
+        local n = 0
+        for _ in pairs(ov.picked) do n = n + 1 end
+        return {
+            { n == 1 and _("1 page\u{2026}") or string.format(_("%d pages\u{2026}"), n),
+                function() self:overviewPickedMenu() end, true },
+            { _("Done"), function() self:overviewStopPicking() end },
+        }
+    end
+    return {
+        { "\u{2605}", function() self:overviewToggleStarred() end, ov and ov.starred or nil },
+        { _("Library"), function()
+            local d = self._ov.dir
+            self._overview:close()
+            self:openLibrary(d, true)
+        end },
+        { _("Search"), function() self:openSearch("overview") end, icon = self:iconPath("search") },
+        { _("Select"), function() self:overviewStartPicking() end },
+    }
+end
+
 -- Show the pages of the tab at `path`.
 function InkAwayView:overviewShowTab(path)
     local ov = self._ov
     if not ov then return end
+    ov.picked = nil   -- (pages are chosen in one notebook)
     ov.path = path
     self:refreshOverview(true)
 end
@@ -249,6 +276,7 @@ end
 function InkAwayView:overviewGo(dir)
     local ov = self._ov
     if not ov then return end
+    ov.picked = nil
     ov.dir = dir
     ov.path = self:overviewPickIn(dir)
     self:refreshOverview(true)
@@ -269,7 +297,7 @@ function InkAwayView:refreshOverview(top)
     end
     grid.on_back = self:overviewUp()
     grid.empty_text = self:overviewEmptyText()
-    grid.actions[1][3] = ov.starred or nil   -- the star pill is dark while filtering
+    grid.actions = self:overviewActions()   -- (the star pill is dark while filtering)
 end
 
 function InkAwayView:overviewToggleStarred()
@@ -279,9 +307,11 @@ function InkAwayView:overviewToggleStarred()
     self:refreshOverview(true)
 end
 
--- A tap on a page: open it (switching document if it belongs to another tab).
+-- A tap on a page: open it (switching document if it belongs to another tab),
+-- or while choosing pages, choose it or not.
 function InkAwayView:overviewPick(it)
     local ov = self._ov
+    if ov.picked then return self:overviewTogglePick(it) end
     local path, index = ov.path, it.index
     self._overview:close()
     if path ~= self.doc_path and not self:openDocument(path) then return end
@@ -536,6 +566,222 @@ function InkAwayView:overviewSendPage(path, page, move)
 end
 
 ------------------------------------------------------------------------------
+-- Choosing several pages (#93): move them together, to another notebook or to
+-- a new one, or delete them
+------------------------------------------------------------------------------
+
+function InkAwayView:overviewStartPicking()
+    local ov = self._ov
+    if not (ov and ov.path and self:overviewDoc(ov.path).nb) then return end
+    ov.starred = false   -- (every page, so the positions mean what they say)
+    ov.picked = {}
+    self:refreshOverview()
+    self:showNotice(_("Tap the pages to choose them."), 2)
+end
+
+function InkAwayView:overviewStopPicking()
+    local ov = self._ov
+    if not ov then return end
+    ov.picked = nil
+    self:refreshOverview()
+end
+
+function InkAwayView:overviewTogglePick(it)
+    local ov = self._ov
+    ov.picked[it.page] = (not ov.picked[it.page]) or nil
+    self:refreshOverview()
+end
+
+-- The chosen pages of the notebook shown, in their order, and its notebook.
+function InkAwayView:overviewPickedPages()
+    local ov = self._ov
+    local nb = ov and ov.picked and self:overviewDoc(ov.path).nb
+    local list = {}
+    if not nb then return list, nil end
+    for _, p in ipairs(nb.pages) do if ov.picked[p] then list[#list + 1] = p end end
+    return list, nb
+end
+
+-- What to do with the chosen pages.
+function InkAwayView:overviewPickedMenu()
+    local list, nb = self:overviewPickedPages()
+    if not nb then return end
+    local function act(text, icon, fn) return { text, fn, icon = icon } end
+    local all = function()
+        for _, p in ipairs(nb.pages) do self._ov.picked[p] = true end
+        self:refreshOverview()
+    end
+    if #list == 0 then
+        self:openActionSheet("_ov_menu", _("No pages chosen"), _("Tap the pages to choose them."), {
+            { act(_("Choose all"), "grid", all), act(_("Done"), nil, function() self:overviewStopPicking() end) },
+        })
+        return
+    end
+    local title = #list == 1 and _("1 page") or string.format(_("%d pages"), #list)
+    self:openActionSheet("_ov_menu", title, nil, {
+        { act(_("Move to page\u{2026}"), "move", function() self:overviewMovePicked() end),
+          act(_("New notebook\u{2026}"), "notebook", function() self:overviewSplitPicked() end) },
+        { act(_("Move to notebook\u{2026}"), "move", function() self:overviewSendPicked(true) end),
+          act(_("Copy to notebook\u{2026}"), "duplicate", function() self:overviewSendPicked(false) end) },
+        { act(_("Choose all"), "grid", all),
+          act(_("Choose none"), "undo", function() self._ov.picked = {}; self:refreshOverview() end) },
+        { act(_("Delete\u{2026}"), "trash", function() self:overviewDeletePicked() end) },
+    })
+end
+
+-- Move the chosen pages together to a position asked for.
+function InkAwayView:overviewMovePicked()
+    local list, nb = self:overviewPickedPages()
+    if not nb or #list == 0 then return end
+    local last = nb:count() - #list + 1
+    if last < 2 then
+        self:showNotice(_("Every page is chosen: there is nowhere to move them."), 2)
+        return
+    end
+    local path = self._ov.path
+    self:promptText{
+        title = string.format(#list == 1 and _("Move the page to (1\u{2013}%d)") or _("Move the pages to (1\u{2013}%d)"), last),
+        description = #list > 1 and _("They stay in their order, the first of them at this page.") or nil,
+        input = tostring(nb.index and math.min(nb.index, last) or 1), input_type = "number", ok_text = _("Move"),
+        on_ok = function(text)
+            local n = tonumber(text)
+            if not n then return end
+            local set = {}
+            for _, p in ipairs(list) do set[p] = true end
+            local at
+            self:editNotebookAt(path, function(n_nb) at = n_nb:movePagesTo(set, n) end)
+            self:refreshOverview()
+            if at then
+                self:showNotice(#list == 1 and string.format(_("Now page %d"), at)
+                    or string.format(_("Now pages %d\u{2013}%d"), at, at + #list - 1))
+            end
+        end }
+end
+
+-- Move (or copy) the chosen pages to the end of another notebook. A move never
+-- takes every page: a notebook keeps at least one (Merge into, on its tab, adds
+-- a whole notebook to another).
+function InkAwayView:overviewSendPicked(move)
+    local list, src_nb = self:overviewPickedPages()
+    if not src_nb or #list == 0 then return end
+    if move and #list >= src_nb:count() then
+        self:showNotice(_("A notebook keeps at least one page. To add all of it to another, hold its tab and choose Merge into."), 4)
+        return
+    end
+    local path = self._ov.path
+    self:chooseNotebook(move and _("Move the pages to") or _("Copy the pages to"), self._ov.dir, path,
+        function(target, label)
+            if not self:overviewAddPages(src_nb, list, target) then return end
+            if move then
+                self:editNotebookAt(path, function(n)
+                    for _, page in ipairs(list) do
+                        for i, p in ipairs(n.pages) do if p == page then n:takePage(i); break end end
+                    end
+                end)
+            end
+            self._ov.picked = {}
+            self:refreshOverview()
+            self:showNotice(string.format(move and _("Moved to \u{201C}%s\u{201D}") or _("Copied to \u{201C}%s\u{201D}"), label))
+        end)
+end
+
+-- Add copies of `list` (pages of src_nb) to the end of the notebook at
+-- `target`, each on the paper it had. Returns whether it was saved.
+function InkAwayView:overviewAddPages(src_nb, list, target)
+    local dest = self:overviewDoc(target).nb
+    if not dest then return false end
+    local same_pdf = src_nb.template.pdf_path ~= nil and src_nb.template.pdf_path == dest.template.pdf_path
+    return self:editNotebookAt(target, function(n)
+        for _, page in ipairs(list) do
+            local i = indexOf(src_nb, page)
+            n:putPage(page, same_pdf, i and src_nb:pageTemplate(i).style or page.paper)
+        end
+    end)
+end
+
+-- Make a new notebook in this folder from the chosen pages, named as asked,
+-- taking them out of this one unless the switch is off (then they are copied).
+function InkAwayView:overviewSplitPicked()
+    local list, nb = self:overviewPickedPages()
+    if not nb or #list == 0 then return end
+    local path, dir = self._ov.path, self._ov.dir
+    local can_take = #list < nb:count()
+    self:promptText{ title = _("New notebook"), input = Storage.stem(Storage.baseName(path)) .. " " .. _("(part)"),
+        ok_text = _("Make"),
+        toggle = can_take and { label = _("Take the pages out of this notebook"), is_on = true } or nil,
+        on_ok = function(text, take)
+            local name = (text or ""):gsub("[/\\]", "_"):match("^%s*(.-)%s*$")
+            if name == "" then return end
+            local new_path = Storage.uniquePath(dir, name, Project.EXT)
+            local part = nb:extract(list)
+            local ok, err = Project.saveNotebook(part, new_path)
+            if not ok then
+                self:tell(_("Could not save.\n") .. tostring(err))
+                return
+            end
+            Folder.update(dir, function(d) Folder.add(d, Storage.baseName(new_path)) end)
+            if take and can_take then
+                self:editNotebookAt(path, function(n)
+                    for _, page in ipairs(list) do
+                        for i, p in ipairs(n.pages) do if p == page then n:takePage(i); break end end
+                    end
+                end)
+            end
+            self._ov.picked = nil
+            self:refreshOverview()
+            self:showNotice(string.format(_("Made \u{201C}%s\u{201D}"), Storage.stem(Storage.baseName(new_path))))
+        end }
+end
+
+-- Delete the chosen pages (to the trash), keeping at least one.
+function InkAwayView:overviewDeletePicked()
+    local list, nb = self:overviewPickedPages()
+    if not nb or #list == 0 then return end
+    if #list >= nb:count() then
+        self:showNotice(_("A notebook keeps at least one page."), 2)
+        return
+    end
+    local path = self._ov.path
+    local days = string.format(_("It stays in the trash for %d days."), require("ink/trash").KEEP_DAYS)
+    self:ask{ title = #list == 1 and _("Delete this page?") or string.format(_("Delete these %d pages?"), #list),
+        text = days, ok_text = _("Delete"), ok_icon = "trash", on_ok = function()
+        self:editNotebookAt(path, function(n)
+            for _, page in ipairs(list) do
+                local i = indexOf(n, page)
+                if i and self:trashPage(path, n, i) then n:takePage(i) end
+            end
+        end)
+        self._ov.picked = {}
+        self:refreshOverview()
+    end }
+end
+
+-- Add every page of the notebook at `path` to the end of another one, chosen
+-- from a list, then put it in the trash (#93).
+function InkAwayView:overviewMergeTab(tab)
+    local src = self:overviewDoc(tab.path).nb
+    if not src then return end
+    self:chooseNotebook(string.format(_("Merge \u{201C}%s\u{201D} into"), tab.label), self._ov.dir, tab.path,
+        function(target, label)
+            self:ask{ field = "_ov_merge", title = string.format(_("Merge into \u{201C}%s\u{201D}?"), label),
+                text = string.format(_("The %d pages of \u{201C}%s\u{201D} are added at the end of \u{201C}%s\u{201D}, and \u{201C}%s\u{201D} goes to the trash."),
+                    src:count(), tab.label, label, tab.label),
+                ok_text = _("Merge"), on_ok = function()
+                    local list = {}
+                    for i, p in ipairs(src.pages) do list[i] = p end
+                    if not self:overviewAddPages(src, list, target) then return end
+                    local dir = self._ov.dir
+                    if self:trashPath(tab.path, false, dir) then
+                        self._ov.docs[tab.path] = nil
+                        self._ov.path = target
+                    end
+                    self:refreshOverview(true)
+                    self:showNotice(string.format(_("Merged into \u{201C}%s\u{201D}"), label))
+                end }
+        end)
+end
+
+------------------------------------------------------------------------------
 -- Tab menu
 ------------------------------------------------------------------------------
 
@@ -563,6 +809,9 @@ function InkAwayView:overviewTabMenu(tab)
           act(_("Move down"), "arrow_down", function() self:overviewMoveTab(tab, 1) end) },
         { act(_("Delete\u{2026}"), "trash", function() self:overviewDeleteTab(it) end) },
     }
+    if not tab.folder then
+        table.insert(rows, #rows, { act(_("Merge into\u{2026}"), "mergedown", function() self:overviewMergeTab(tab) end) })
+    end
     -- a notebook's cover on a Bookshelf shelf, when Bookshelf is installed
     if not tab.folder and require("ink/bookshelf").registered and Library.isNotebookFile(tab.path) then
         table.insert(rows, #rows, { act(_("Cover on the shelf\u{2026}"), "cover", function()

@@ -186,6 +186,16 @@ msgstr "%d σημειωματάρια από PDF"
 msgid "%d of %d pages"
 msgstr "%d από %d σελίδες"
 
+#: ink/view/overview.lua
+#, lua-format
+msgid "%d pages"
+msgstr "%d σελίδες"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "%d pages…"
+msgstr "%d σελίδες…"
+
 #: ink/view/receive.lua
 #, lua-format
 msgid "%d pictures"
@@ -235,6 +245,10 @@ msgstr "%s · σελίδα %d"
 msgid "(Handwritten note)"
 msgstr "(Χειρόγραφη σημείωση)"
 
+#: ink/view/overview.lua
+msgid "(part)"
+msgstr "(μέρος)"
+
 #: ink/guide.lua
 msgid "+ in the pen menu asks for its kind (Fineliner, Ballpoint, Fountain, Pencil, Marker, Highlighter, Watercolor...), then its size and colour."
 msgstr "Το + στο μενού των στυλό ρωτά το είδος (λεπτός μαρκαδόρος, στυλό διαρκείας, πένα, μολύβι, μαρκαδόρος, υπογραμμιστής, νερομπογιά…) και μετά το μέγεθος και το χρώμα."
@@ -262,6 +276,14 @@ msgstr "1 σημειωματάριο από PDF"
 #: ink/view/receive.lua
 msgid "1 notebook or drawing"
 msgstr "1 σημειωματάριο ή σχέδιο"
+
+#: ink/view/overview.lua
+msgid "1 page"
+msgstr "1 σελίδα"
+
+#: ink/view/overview.lua
+msgid "1 page…"
+msgstr "1 σελίδα…"
 
 #: ink/view/receive.lua
 msgid "1 picture"
@@ -416,6 +438,10 @@ msgstr "Νεότερη έκδοση, %1 για λήψη."
 #: ink/view/overview.lua
 msgid "A notebook keeps at least one page."
 msgstr "Ένα σημειωματάριο κρατά τουλάχιστον μία σελίδα."
+
+#: ink/view/overview.lua
+msgid "A notebook keeps at least one page. To add all of it to another, hold its tab and choose Merge into."
+msgstr "Ένα σημειωματάριο κρατά τουλάχιστον μία σελίδα. Για να το προσθέσετε ολόκληρο σε άλλο, κρατήστε πατημένη την καρτέλα του και επιλέξτε Συγχώνευση σε."
 
 #: ink/guide.lua
 msgid "A notebook or some of its pages, with bookmarks for titled pages and links that work."
@@ -937,6 +963,10 @@ msgstr "Κερασιά"
 msgid "Choose a notebook"
 msgstr "Επιλέξτε σημειωματάριο"
 
+#: ink/view/overview.lua
+msgid "Choose all"
+msgstr "Επιλογή όλων"
+
 #: ink/view/pencase.lua
 msgid "Choose its kind. You can then set its size and colour."
 msgstr "Επιλέξτε το είδος. Μετά μπορείτε να ορίσετε μέγεθος και χρώμα."
@@ -945,6 +975,10 @@ msgstr "Επιλέξτε το είδος. Μετά μπορείτε να ορί�
 #: ink/view/library.lua
 msgid "Choose its paper, a PDF or a template"
 msgstr "Επιλέξτε το χαρτί του, ένα PDF ή ένα πρότυπο"
+
+#: ink/view/overview.lua
+msgid "Choose none"
+msgstr "Καμία επιλογή"
 
 #: ink/sync/errors.lua
 msgid "Choose the old folder again, or start syncing this folder as a new library."
@@ -1129,9 +1163,17 @@ msgstr "Αντιγραφή μέρους της οθόνης"
 msgid "Copy the page to"
 msgstr "Αντιγραφή της σελίδας σε"
 
+#: ink/view/overview.lua
+msgid "Copy the pages to"
+msgstr "Αντιγραφή των σελίδων σε"
+
 #: ink/reader/capture.lua
 msgid "Copy this area?"
 msgstr "Αντιγραφή αυτής της περιοχής;"
+
+#: ink/view/overview.lua
+msgid "Copy to notebook…"
+msgstr "Αντιγραφή σε σημειωματάριο…"
 
 #: ink/view/overview.lua
 msgid "Copy to…"
@@ -1401,6 +1443,7 @@ msgstr "Προεπιλογή (γραμματοσειρά περιεχομένο�
 #: ink/view/library.lua
 #: ink/view/menus.lua
 #: ink/view/notebook.lua
+#: ink/view/overview.lua
 #: ink/view/selection.lua
 #: ink/view/stickers.lua
 #: ink/view/sync.lua
@@ -1462,11 +1505,17 @@ msgstr "Διαγραφή του πινέλου «%s»;"
 msgid "Delete the template “%s”?"
 msgstr "Διαγραφή του προτύπου «%s»;"
 
+#: ink/view/overview.lua
+#, lua-format
+msgid "Delete these %d pages?"
+msgstr "Διαγραφή αυτών των %d σελίδων;"
+
 #: ink/view/layers.lua
 msgid "Delete this layer?"
 msgstr "Διαγραφή αυτού του επιπέδου;"
 
 #: ink/view/library.lua
+#: ink/view/overview.lua
 msgid "Delete this page?"
 msgstr "Διαγραφή αυτής της σελίδας;"
 
@@ -1782,6 +1831,10 @@ msgstr "Σβήσιμο"
 #: ink/guide.lua
 msgid "Every drawing and notebook is a file that saves as you go. File has Rename, Duplicate, Export and New."
 msgstr "Κάθε σχέδιο και σημειωματάριο είναι ένα αρχείο που αποθηκεύεται καθώς δουλεύετε. Το Αρχείο έχει Μετονομασία, Διπλασιασμό, Εξαγωγή και Νέο."
+
+#: ink/view/overview.lua
+msgid "Every page is chosen: there is nowhere to move them."
+msgstr "Έχουν επιλεγεί όλες οι σελίδες: δεν υπάρχει πού να μετακινηθούν."
 
 #: ink/guide.lua
 msgid "Everything besides ink"
@@ -2627,6 +2680,7 @@ msgid "It saves itself"
 msgstr "Αποθηκεύεται μόνο του"
 
 #: ink/view/library.lua
+#: ink/view/overview.lua
 #, lua-format
 msgid "It stays in the trash for %d days."
 msgstr "Μένει στον κάδο για %d ημέρες."
@@ -2972,9 +3026,18 @@ msgstr "Χαλαρό"
 msgid "Louis XVI"
 msgstr "Λουδοβίκος ΙΣΤ΄"
 
+#: ink/view/overview.lua
+#, lua-format
+msgid "Made “%s”"
+msgstr "Δημιουργήθηκε το «%s»"
+
 #: ink/framecover.lua
 msgid "Mahogany"
 msgstr "Μαόνι"
+
+#: ink/view/overview.lua
+msgid "Make"
+msgstr "Δημιουργία"
 
 #: ink/view/pencase.lua
 msgid "Make a brush"
@@ -3052,12 +3115,32 @@ msgid "Meeting notes"
 msgstr "Σημειώσεις σύσκεψης"
 
 #: ink/view/layers.lua
+#: ink/view/overview.lua
 msgid "Merge"
 msgstr "Συγχώνευση"
 
 #: ink/view/layers.lua
 msgid "Merge down"
 msgstr "Συγχώνευση προς τα κάτω"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Merge into “%s”?"
+msgstr "Συγχώνευση στο «%s»;"
+
+#: ink/view/overview.lua
+msgid "Merge into…"
+msgstr "Συγχώνευση σε…"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Merge “%s” into"
+msgstr "Συγχώνευση του «%s» σε"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Merged into “%s”"
+msgstr "Συγχωνεύτηκε στο «%s»"
 
 #: ink/view/stickers.lua
 msgid "Mine"
@@ -3094,6 +3177,7 @@ msgid "More room"
 msgstr "Περισσότερος χώρος"
 
 #: ink/view/notebook.lua
+#: ink/view/overview.lua
 msgid "Move"
 msgstr "Μετακίνηση"
 
@@ -3130,6 +3214,20 @@ msgstr "Μετακίνηση της σελίδας (Μετακίνηση)"
 msgid "Move the page to"
 msgstr "Μετακίνηση της σελίδας σε"
 
+#: ink/view/overview.lua
+#, lua-format
+msgid "Move the page to (1–%d)"
+msgstr "Μετακίνηση της σελίδας σε (1–%d)"
+
+#: ink/view/overview.lua
+msgid "Move the pages to"
+msgstr "Μετακίνηση των σελίδων σε"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Move the pages to (1–%d)"
+msgstr "Μετακίνηση των σελίδων σε (1–%d)"
+
 #: ink/view/notebook.lua
 #, lua-format
 msgid "Move this page to (1–%d)"
@@ -3139,6 +3237,14 @@ msgstr "Μετακίνηση αυτής της σελίδας σε (1–%d)"
 #, lua-format
 msgid "Move to %s"
 msgstr "Μετακίνηση στο %s"
+
+#: ink/view/overview.lua
+msgid "Move to notebook…"
+msgstr "Μετακίνηση σε σημειωματάριο…"
+
+#: ink/view/overview.lua
+msgid "Move to page…"
+msgstr "Μετακίνηση σε σελίδα…"
 
 #: ink/view/library.lua
 #: ink/view/overview.lua
@@ -3225,12 +3331,17 @@ msgstr "Νέο στο %s"
 
 #: ink/view/document.lua
 #: ink/view/notebook.lua
+#: ink/view/overview.lua
 msgid "New notebook"
 msgstr "Νέο σημειωματάριο"
 
 #: ink/view/notebook.lua
 msgid "New notebook from template"
 msgstr "Νέο σημειωματάριο από πρότυπο"
+
+#: ink/view/overview.lua
+msgid "New notebook…"
+msgstr "Νέο σημειωματάριο…"
 
 #: ink/view/notebook.lua
 msgid "New page from template"
@@ -3338,6 +3449,10 @@ msgstr "Δεν υπάρχουν σημειώσεις για αυτή την έκ
 #: ink/view/overview.lua
 msgid "No other notebook here"
 msgstr "Δεν υπάρχει άλλο σημειωματάριο εδώ"
+
+#: ink/view/overview.lua
+msgid "No pages chosen"
+msgstr "Δεν επιλέχθηκαν σελίδες"
 
 #: ink/view/export.lua
 msgid "No pages match the chosen range."
@@ -3532,9 +3647,15 @@ msgid "Now in the copy, “%s”"
 msgstr "Τώρα στο αντίγραφο «%s»"
 
 #: ink/view/notebook.lua
+#: ink/view/overview.lua
 #, lua-format
 msgid "Now page %d"
 msgstr "Τώρα σελίδα %d"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Now pages %d–%d"
+msgstr "Τώρα σελίδες %d–%d"
 
 #: ink/view/dialogs.lua
 msgid "OK"
@@ -3586,6 +3707,7 @@ msgstr "Μόνο αυτό"
 msgid "Only your ink, on white pages."
 msgstr "Μόνο το μελάνι σας, σε λευκές σελίδες."
 
+#: ink/view/layers.lua
 #: ink/view/menus.lua
 #: ink/view/pencase.lua
 #: ink/view/selection.lua
@@ -4492,6 +4614,10 @@ msgstr "Δεύτερο πλαϊνό κουμπί"
 msgid "Secure connection failed"
 msgstr "Η ασφαλής σύνδεση απέτυχε"
 
+#: ink/view/overview.lua
+msgid "Select"
+msgstr "Επιλογή"
+
 #: ink/guide.lua
 msgid "Select a word"
 msgstr "Επιλογή λέξης"
@@ -4543,6 +4669,7 @@ msgstr "Στάλθηκε από το τηλέφωνό σας (%d)"
 msgid "Served by your reader over your Wi-Fi. When you're done, close Phone or computer (Wi-Fi) on the reader."
 msgstr "Σερβίρεται από τη συσκευή σας μέσω του Wi-Fi σας. Όταν τελειώσετε, κλείστε το Τηλέφωνο ή υπολογιστής (Wi-Fi) στη συσκευή."
 
+#: ink/view.lua
 #: ink/view/export.lua
 msgid "Set"
 msgstr "Ορισμός"
@@ -4974,6 +5101,10 @@ msgstr "Σύστημα"
 msgid "Tab colour"
 msgstr "Χρώμα καρτέλας"
 
+#: ink/view/overview.lua
+msgid "Take the pages out of this notebook"
+msgstr "Αφαίρεση των σελίδων από αυτό το σημειωματάριο"
+
 #: ink/guide.lua
 msgid "Take up a pen"
 msgstr "Πάρτε ένα στυλό"
@@ -5001,6 +5132,10 @@ msgstr "Πάτησε έναν για να πας εκεί και να τον α�
 #: ink/guide.lua
 msgid "Tap the page number: go to a page, rename, star, insert, duplicate, move, paper, templates, paste or delete."
 msgstr "Πατήστε τον αριθμό σελίδας: μετάβαση σε σελίδα, μετονομασία, αστέρι, εισαγωγή, διπλασιασμός, μετακίνηση, χαρτί, πρότυπα, επικόλληση ή διαγραφή."
+
+#: ink/view/overview.lua
+msgid "Tap the pages to choose them."
+msgstr "Πατήστε τις σελίδες για να τις επιλέξετε."
 
 #: ink/guide.lua
 msgid "Tap to open, hold for rename, move, duplicate, export or delete. + makes a drawing, a notebook or a folder."
@@ -5067,6 +5202,11 @@ msgstr "Αυτό δεν φαίνεται σωστό. Αντιγράψτε το �
 #, lua-format
 msgid "The %1 of your %2 app."
 msgstr "%1 της εφαρμογής σας %2."
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "The %d pages of “%s” are added at the end of “%s”, and “%s” goes to the trash."
+msgstr "Οι %d σελίδες του «%s» προστίθενται στο τέλος του «%s» και το «%s» πηγαίνει στον κάδο."
 
 #: ink/guide.lua
 msgid "The + and − in the corner zoom in and out, and so does a pinch."
@@ -5445,6 +5585,10 @@ msgstr "Δεν υπάρχει ακόμη τίποτα για εξαγωγή."
 #: ink/view/sync.lua
 msgid "These notebooks were changed on two readers. Both versions were kept: the one already in the cloud under its own name, and the one from this reader as a copy."
 msgstr "Αυτά τα σημειωματάρια άλλαξαν σε δύο συσκευές. Διατηρήθηκαν και οι δύο εκδόσεις: αυτή που ήδη υπήρχε στο cloud με το όνομά της και αυτή από τη συσκευή αυτή ως αντίγραφο."
+
+#: ink/view/overview.lua
+msgid "They stay in their order, the first of them at this page."
+msgstr "Μένουν στη σειρά τους, η πρώτη σε αυτή τη σελίδα."
 
 #: ink/view/settings.lua
 msgid "Thirds"

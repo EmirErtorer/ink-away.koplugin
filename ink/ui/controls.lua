@@ -116,7 +116,15 @@ end
 local SliderRow = InputContainer:extend{
     label = "", value = 0, width = nil, on_set = nil, parent = nil, on_release = nil,
     min = 0, max = 100, step = 1, format = nil,   -- format(v) -> value text (default "N%")
+    -- A tap on the value types one in (#93): any value from min to max, not only
+    -- the steps. edit_text(v) is what the field starts with and parse(text) reads
+    -- it back (default: the number as shown, without the "%"); unit names it in
+    -- the field's title. typable = false keeps the value a plain label.
+    typable = true, edit_text = nil, parse = nil, unit = nil,
 }
+-- How a slider asks for a number: set by the view (its own text sheet), else
+-- KOReader's input dialog. ask(slider, { title, input, on_ok = function(text) }).
+SliderRow.ask = nil
 function SliderRow:_fmt(v) return self.format and self.format(v) or string.format("%d%%", v) end
 function SliderRow:init()
     self.knob = Screen:scaleBySize(26)
@@ -165,8 +173,18 @@ function SliderRow:_build()
     thumb.overlap_offset = { math.max(0, math.min(track_w - kn, math.floor(track_w * frac) - math.floor(kn / 2))), 0 }
     local trackGroup = OverlapGroup:new{ dimen = { w = track_w, h = kn }, allow_mirroring = false,
         track, fill, thumb }
+    local valbox = valw
+    if self.typable then
+        -- a light rounded chip, so the value reads as something to tap
+        local CenterContainer = require("ui/widget/container/centercontainer")
+        local ch = valw:getSize().h + Screen:scaleBySize(8)
+        valbox = FrameContainer:new{ bordersize = 0, padding = 0, margin = 0, radius = Screen:scaleBySize(8),
+            background = TRACK_BG,
+            CenterContainer:new{ dimen = GeomUI:new{ w = val_w, h = ch }, valw } }
+    end
     self[1] = HorizontalGroup:new{ align = "center",
-        labelw, HorizontalSpan:new{ width = gap }, trackGroup, HorizontalSpan:new{ width = gap }, valw }
+        labelw, HorizontalSpan:new{ width = gap }, trackGroup, HorizontalSpan:new{ width = gap }, valbox }
+    self._val_dx = self.width - val_w
     -- kept so _apply can update the moving parts without rebuilding the row
     self._fill_wc, self._knob, self._valw = fill[1] or fill, thumb, valw
     local sz = self[1]:getSize()
@@ -207,7 +225,56 @@ end
 function SliderRow:_released()
     if self.on_release then self.on_release(self.value) end
 end
-function SliderRow:onSlTap(_, ges) self:_setFromX(ges.pos.x, "ui"); self:_released(); return true end
+-- The value in the field: as shown, without a "%" or a unit.
+function SliderRow:_editText(v)
+    if self.edit_text then return self.edit_text(v) end
+    return (self:_fmt(v):match("%-?[%d%.]+")) or tostring(v)
+end
+function SliderRow:_parse(text)
+    if self.parse then return self.parse(text) end
+    return tonumber(((text or ""):gsub(",", ".")):match("%-?[%d%.]+"))
+end
+-- Set the value typed in: kept from min to max, whole when the steps are.
+function SliderRow:setTyped(text)
+    local v = self:_parse(text)
+    if not v then return false end
+    if self.step == math.floor(self.step) then v = math.floor(v + 0.5) end
+    v = math.max(self.min, math.min(self.max, v))
+    self.value = v
+    self:_apply()
+    if self.on_set then self.on_set(v) end
+    self:_released()
+    UIManager:setDirty(self.parent or self, "ui", self.dimen)
+    return true
+end
+-- Ask for a value (a tap on the value).
+function SliderRow:typeValue()
+    local lo, hi = self:_editText(self.min), self:_editText(self.max)
+    local title = string.format("%s (%s\u{2013}%s%s)", self.label, lo, hi, self.unit and (" " .. self.unit) or "")
+    local o = { title = title, input = self:_editText(self.value), input_type = "number",
+        on_ok = function(text) self:setTyped(text) end }
+    if SliderRow.ask then return SliderRow.ask(self, o) end
+    local InputDialog = require("ui/widget/inputdialog")
+    local dialog
+    dialog = InputDialog:new{ title = o.title, input = o.input, input_type = "number",
+        buttons = { {
+            { text = "\u{2715}", id = "close", callback = function() UIManager:close(dialog) end },
+            { text = "\u{2713}", is_enter_default = true, callback = function()
+                local text = dialog:getInputText()
+                UIManager:close(dialog)
+                o.on_ok(text)
+            end },
+        } } }
+    UIManager:show(dialog)
+    dialog:onShowKeyboard()
+end
+function SliderRow:onSlTap(_, ges)
+    if self.typable and self._val_dx and self.dimen and ges.pos.x >= self.dimen.x + self._val_dx then
+        self:typeValue()
+        return true
+    end
+    self:_setFromX(ges.pos.x, "ui"); self:_released(); return true
+end
 function SliderRow:onSlPan(_, ges) self:_setFromX(ges.pos.x, "fast"); return true end
 function SliderRow:onSlHold(_, ges) self:_setFromX(ges.pos.x, "fast"); return true end
 function SliderRow:onSlHoldPan(_, ges) self:_setFromX(ges.pos.x, "fast"); return true end

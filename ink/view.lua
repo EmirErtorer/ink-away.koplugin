@@ -273,6 +273,11 @@ function InkAwayView:init()
     -- through these.
     Export.text_raster = function(op, paper, ink) return self:exportTextRaster(op, paper, ink) end
     Export.image_raster = function(op) return self:exportImageRaster(op) end
+    -- a slider's value typed in, in Ink Away's own text sheet (see SliderRow.typeValue)
+    require("ink/ui/controls").SliderRow.ask = function(_slider, o)
+        self:promptText{ field = "_slider_value", title = o.title, input = o.input, input_type = o.input_type,
+            ok_text = _("Set"), on_ok = o.on_ok }
+    end
 
     self:initLayout(W, H)
 
@@ -489,6 +494,7 @@ function InkAwayView:onCloseWidget()
     self:hideTextKeyboard()
     Export.text_raster = nil   -- drop the closures over this view
     Export.image_raster = nil
+    require("ink/ui/controls").SliderRow.ask = nil
     self:saveDocument()
     self:writeLastPage()
     self:shelfSnapshot()   -- before the page's buffers go

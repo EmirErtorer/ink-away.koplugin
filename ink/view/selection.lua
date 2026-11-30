@@ -771,7 +771,7 @@ function InkAwayView:openSelectionMenu(panel)
             if panel == "size" then
                 add(SliderRow:new{ label = _("Size"), value = math.floor((first and first.width or 4) + 0.5),
                     min = 1, max = 60, width = content_w, parent = m,
-                    format = function(v) return string.format("%d px", v) end,
+                    format = function(v) return string.format("%d px", v) end, unit = "px",
                     on_set = function(v) self:selSetSize(v) end })
             else
                 add(SliderRow:new{ label = _("Opacity"),

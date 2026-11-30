@@ -194,6 +194,39 @@ do
 end
 
 ------------------------------------------------------------------------------
+-- Several pages moved at once, and a notebook made of some pages (#93)
+------------------------------------------------------------------------------
+do
+    local nb = Notebook.new(100, 100, { style = "lines", size = 40 })
+    for _ = 1, 5 do nb:addPage() end            -- six pages
+    for i, p in ipairs(nb.pages) do p.title = "p" .. i end
+    local function order() local t = {} for i, p in ipairs(nb.pages) do t[i] = p.title end return table.concat(t, " ") end
+    nb:gotoPage(4)                               -- p4 shown
+    local shown = nb.pages[4]
+    local at = nb:movePagesTo({ [nb.pages[5]] = true, [nb.pages[2]] = true }, 1)
+    ok(at == 1 and order() == "p2 p5 p1 p3 p4 p6", "the chosen pages move together, in their order")
+    ok(nb.pages[nb.index] == shown, "the page shown stays shown")
+    nb:movePagesTo({ [nb.pages[1]] = true, [nb.pages[2]] = true }, 99)
+    ok(order() == "p1 p3 p4 p6 p2 p5", "a position past the end puts them last")
+    nb:movePagesTo({ [nb.pages[5]] = true }, 3)
+    ok(order() == "p1 p3 p2 p4 p6 p5", "to position 3 of the others")
+    ok(nb:movePagesTo({ [{}] = true }, 1) == nil, "pages of another notebook move nothing")
+    -- a new notebook of copies
+    nb.pages[2].ops = { { kind = "ink", width = 2, pts = { 1, 2, 3, 4 } } }
+    nb.pages[2].paper = "grid"
+    nb.template.pdf_path = "/x.pdf"
+    nb.pages[2].src = 7
+    local part = nb:extract({ nb.pages[4], nb.pages[2] })
+    ok(part:count() == 2 and part.pages[1].title == "p4" and part.pages[2].title == "p3", "extract keeps the order given")
+    ok(part.pages[2].ops[1] ~= nb.pages[2].ops[1] and part.pages[2].ops[1].pts[3] == 3, "with copies of the ink")
+    ok(part.pages[2].paper == "grid" and part.pages[2].src == 7 and part.template.pdf_path == "/x.pdf",
+        "its paper and PDF page come along")
+    ok(part.template ~= nb.template and part.pages[1].id == 1 and part.pages[2].id == 2 and part.index == 1,
+        "a notebook of its own, numbered from 1")
+    ok(nb:count() == 6, "the notebook they came from is unchanged")
+end
+
+------------------------------------------------------------------------------
 -- The per-page save cache: unchanged pages are reused, and the cached text
 -- always matches a full save
 ------------------------------------------------------------------------------

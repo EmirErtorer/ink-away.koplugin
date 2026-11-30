@@ -154,7 +154,7 @@ function InkAwayView:openEraserSettings()
             padding = Screen:scaleBySize(2), margin = 0, background = WHITE, strip })
         add(vspan(10))
         add(SliderRow:new{ label = _("Size"), value = self.eraser_width, min = 4, max = 120,
-            width = content_w, parent = menu, format = pxfmt,
+            width = content_w, parent = menu, format = pxfmt, unit = "px",
             on_set = function(v)
                 self.eraser_width = math.max(1, v)
                 preview()
@@ -445,7 +445,7 @@ function InkAwayView:openTextSettings()
             function() closeSelf(); self:openTextFont() end))
         add(vspan(12))
         add(SliderRow:new{ label = _("Font size"), value = size, min = 10, max = 96,
-            width = content_w, parent = menu, format = pxfmt,
+            width = content_w, parent = menu, format = pxfmt, unit = "px",
             on_set = function(v) self.text_size = v; self:setSetting("inkaway_text_size", v) end })
         add(vspan(14))
         if not self.reader_mode then   -- a book's page has no ruling

@@ -186,6 +186,16 @@ msgstr "源自 PDF 的 %d 个笔记本"
 msgid "%d of %d pages"
 msgstr "第 %d / %d 页"
 
+#: ink/view/overview.lua
+#, lua-format
+msgid "%d pages"
+msgstr "%d 页"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "%d pages…"
+msgstr "%d 页…"
+
 #: ink/view/receive.lua
 #, lua-format
 msgid "%d pictures"
@@ -235,6 +245,10 @@ msgstr "%s · 第 %d 页"
 msgid "(Handwritten note)"
 msgstr "（手写笔记）"
 
+#: ink/view/overview.lua
+msgid "(part)"
+msgstr "（部分）"
+
 #: ink/guide.lua
 msgid "+ in the pen menu asks for its kind (Fineliner, Ballpoint, Fountain, Pencil, Marker, Highlighter, Watercolor...), then its size and colour."
 msgstr "画笔菜单里的加号，可以选择笔类型（针管笔、圆珠笔、钢笔、铅笔、马克笔、荧光笔、水彩笔……），再设置粗细和颜色。"
@@ -262,6 +276,14 @@ msgstr "1 个来自 PDF 的笔记本"
 #: ink/view/receive.lua
 msgid "1 notebook or drawing"
 msgstr "1 个笔记本或绘图"
+
+#: ink/view/overview.lua
+msgid "1 page"
+msgstr "1 页"
+
+#: ink/view/overview.lua
+msgid "1 page…"
+msgstr "1 页…"
 
 #: ink/view/receive.lua
 msgid "1 picture"
@@ -416,6 +438,10 @@ msgstr "发现新版本，%1 可下载。"
 #: ink/view/overview.lua
 msgid "A notebook keeps at least one page."
 msgstr "笔记本至少保留一页。"
+
+#: ink/view/overview.lua
+msgid "A notebook keeps at least one page. To add all of it to another, hold its tab and choose Merge into."
+msgstr "笔记本至少保留一页。要把整本加入另一本，请长按它的标签并选择“合并到”。"
 
 #: ink/guide.lua
 msgid "A notebook or some of its pages, with bookmarks for titled pages and links that work."
@@ -937,6 +963,10 @@ msgstr "樱桃木"
 msgid "Choose a notebook"
 msgstr "选择笔记本"
 
+#: ink/view/overview.lua
+msgid "Choose all"
+msgstr "全选"
+
 #: ink/view/pencase.lua
 msgid "Choose its kind. You can then set its size and colour."
 msgstr "选择笔类型，之后可以设置粗细和颜色。"
@@ -945,6 +975,10 @@ msgstr "选择笔类型，之后可以设置粗细和颜色。"
 #: ink/view/library.lua
 msgid "Choose its paper, a PDF or a template"
 msgstr "选择纸张、PDF或模板"
+
+#: ink/view/overview.lua
+msgid "Choose none"
+msgstr "全不选"
 
 #: ink/sync/errors.lua
 msgid "Choose the old folder again, or start syncing this folder as a new library."
@@ -1129,9 +1163,17 @@ msgstr "截取屏幕局部"
 msgid "Copy the page to"
 msgstr "将页面复制到"
 
+#: ink/view/overview.lua
+msgid "Copy the pages to"
+msgstr "将页面复制到"
+
 #: ink/reader/capture.lua
 msgid "Copy this area?"
 msgstr "复制该选区？"
+
+#: ink/view/overview.lua
+msgid "Copy to notebook…"
+msgstr "复制到笔记本…"
 
 #: ink/view/overview.lua
 msgid "Copy to…"
@@ -1401,6 +1443,7 @@ msgstr "默认（正文字体）"
 #: ink/view/library.lua
 #: ink/view/menus.lua
 #: ink/view/notebook.lua
+#: ink/view/overview.lua
 #: ink/view/selection.lua
 #: ink/view/stickers.lua
 #: ink/view/sync.lua
@@ -1462,11 +1505,17 @@ msgstr "删除画笔「%s」？"
 msgid "Delete the template “%s”?"
 msgstr "删除模板「%s」？"
 
+#: ink/view/overview.lua
+#, lua-format
+msgid "Delete these %d pages?"
+msgstr "删除这 %d 页？"
+
 #: ink/view/layers.lua
 msgid "Delete this layer?"
 msgstr "删除该图层？"
 
 #: ink/view/library.lua
+#: ink/view/overview.lua
 msgid "Delete this page?"
 msgstr "删除该页面？"
 
@@ -1782,6 +1831,10 @@ msgstr "擦除操作"
 #: ink/guide.lua
 msgid "Every drawing and notebook is a file that saves as you go. File has Rename, Duplicate, Export and New."
 msgstr "所有绘图和笔记本都是实时自动保存的文件。文件菜单提供重命名、复制、导出、新建功能。"
+
+#: ink/view/overview.lua
+msgid "Every page is chosen: there is nowhere to move them."
+msgstr "已选择所有页面：没有可移动到的位置。"
 
 #: ink/guide.lua
 msgid "Everything besides ink"
@@ -2627,6 +2680,7 @@ msgid "It saves itself"
 msgstr "自动保存"
 
 #: ink/view/library.lua
+#: ink/view/overview.lua
 #, lua-format
 msgid "It stays in the trash for %d days."
 msgstr "文件在回收站保留 %d 天。"
@@ -2972,9 +3026,18 @@ msgstr "宽松"
 msgid "Louis XVI"
 msgstr "路易十六风格"
 
+#: ink/view/overview.lua
+#, lua-format
+msgid "Made “%s”"
+msgstr "已创建“%s”"
+
 #: ink/framecover.lua
 msgid "Mahogany"
 msgstr "桃花心木"
+
+#: ink/view/overview.lua
+msgid "Make"
+msgstr "创建"
 
 #: ink/view/pencase.lua
 msgid "Make a brush"
@@ -3052,12 +3115,32 @@ msgid "Meeting notes"
 msgstr "会议笔记"
 
 #: ink/view/layers.lua
+#: ink/view/overview.lua
 msgid "Merge"
 msgstr "合并图层"
 
 #: ink/view/layers.lua
 msgid "Merge down"
 msgstr "向下合并"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Merge into “%s”?"
+msgstr "合并到“%s”？"
+
+#: ink/view/overview.lua
+msgid "Merge into…"
+msgstr "合并到…"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Merge “%s” into"
+msgstr "将“%s”合并到"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Merged into “%s”"
+msgstr "已合并到“%s”"
 
 #: ink/view/stickers.lua
 msgid "Mine"
@@ -3094,6 +3177,7 @@ msgid "More room"
 msgstr "扩大编辑区域"
 
 #: ink/view/notebook.lua
+#: ink/view/overview.lua
 msgid "Move"
 msgstr "移动"
 
@@ -3130,6 +3214,20 @@ msgstr "平移页面"
 msgid "Move the page to"
 msgstr "将页面移至"
 
+#: ink/view/overview.lua
+#, lua-format
+msgid "Move the page to (1–%d)"
+msgstr "将页面移至（1–%d）"
+
+#: ink/view/overview.lua
+msgid "Move the pages to"
+msgstr "将页面移至"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Move the pages to (1–%d)"
+msgstr "将页面移至（1–%d）"
+
 #: ink/view/notebook.lua
 #, lua-format
 msgid "Move this page to (1–%d)"
@@ -3139,6 +3237,14 @@ msgstr "将本页移至（1–%d）"
 #, lua-format
 msgid "Move to %s"
 msgstr "移至 %s"
+
+#: ink/view/overview.lua
+msgid "Move to notebook…"
+msgstr "移动到笔记本…"
+
+#: ink/view/overview.lua
+msgid "Move to page…"
+msgstr "移至页码…"
 
 #: ink/view/library.lua
 #: ink/view/overview.lua
@@ -3225,12 +3331,17 @@ msgstr "在 %s 内新建"
 
 #: ink/view/document.lua
 #: ink/view/notebook.lua
+#: ink/view/overview.lua
 msgid "New notebook"
 msgstr "新建笔记本"
 
 #: ink/view/notebook.lua
 msgid "New notebook from template"
 msgstr "从模板新建笔记本"
+
+#: ink/view/overview.lua
+msgid "New notebook…"
+msgstr "新建笔记本…"
 
 #: ink/view/notebook.lua
 msgid "New page from template"
@@ -3338,6 +3449,10 @@ msgstr "该版本暂无更新说明。"
 #: ink/view/overview.lua
 msgid "No other notebook here"
 msgstr "没有其他笔记本"
+
+#: ink/view/overview.lua
+msgid "No pages chosen"
+msgstr "未选择页面"
 
 #: ink/view/export.lua
 msgid "No pages match the chosen range."
@@ -3532,9 +3647,15 @@ msgid "Now in the copy, “%s”"
 msgstr "现在位于副本「%s」中"
 
 #: ink/view/notebook.lua
+#: ink/view/overview.lua
 #, lua-format
 msgid "Now page %d"
 msgstr "当前第 %d 页"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Now pages %d–%d"
+msgstr "当前第 %d–%d 页"
 
 #: ink/view/dialogs.lua
 msgid "OK"
@@ -3586,6 +3707,7 @@ msgstr "仅当前项"
 msgid "Only your ink, on white pages."
 msgstr "仅导出笔迹，白底。"
 
+#: ink/view/layers.lua
 #: ink/view/menus.lua
 #: ink/view/pencase.lua
 #: ink/view/selection.lua
@@ -4492,6 +4614,10 @@ msgstr "笔第二侧键"
 msgid "Secure connection failed"
 msgstr "安全连接失败"
 
+#: ink/view/overview.lua
+msgid "Select"
+msgstr "选择"
+
 #: ink/guide.lua
 msgid "Select a word"
 msgstr "选中单词"
@@ -4543,6 +4669,7 @@ msgstr "来自手机（%d）"
 msgid "Served by your reader over your Wi-Fi. When you're done, close Phone or computer (Wi-Fi) on the reader."
 msgstr "由阅读器在局域网提供服务。传输完成后，请在阅读器上关闭「手机或电脑（Wi-Fi）」。"
 
+#: ink/view.lua
 #: ink/view/export.lua
 msgid "Set"
 msgstr "设置"
@@ -4974,6 +5101,10 @@ msgstr "系统"
 msgid "Tab colour"
 msgstr "标签颜色"
 
+#: ink/view/overview.lua
+msgid "Take the pages out of this notebook"
+msgstr "从此笔记本中移出这些页面"
+
 #: ink/guide.lua
 msgid "Take up a pen"
 msgstr "拿起笔"
@@ -5001,6 +5132,10 @@ msgstr "点击跳转并编辑。"
 #: ink/guide.lua
 msgid "Tap the page number: go to a page, rename, star, insert, duplicate, move, paper, templates, paste or delete."
 msgstr "点击页码：跳转页面、重命名、标星、插入、复制、移动、纸张、模板、粘贴或删除。"
+
+#: ink/view/overview.lua
+msgid "Tap the pages to choose them."
+msgstr "点按页面以选择。"
 
 #: ink/guide.lua
 msgid "Tap to open, hold for rename, move, duplicate, export or delete. + makes a drawing, a notebook or a folder."
@@ -5067,6 +5202,11 @@ msgstr "格式不正确，请严格按照 %1 开发者页面上的内容复制�
 #, lua-format
 msgid "The %1 of your %2 app."
 msgstr "你的 %2 应用的 %1"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "The %d pages of “%s” are added at the end of “%s”, and “%s” goes to the trash."
+msgstr "共 %d 页（来自“%s”）将添加到“%s”末尾，“%s”将移到回收站。"
 
 #: ink/guide.lua
 msgid "The + and − in the corner zoom in and out, and so does a pinch."
@@ -5445,6 +5585,10 @@ msgstr "暂无内容可导出。"
 #: ink/view/sync.lua
 msgid "These notebooks were changed on two readers. Both versions were kept: the one already in the cloud under its own name, and the one from this reader as a copy."
 msgstr "该笔记本在两台设备上都有修改，两个版本均保留：云端原版，以及本机版本作为副本。"
+
+#: ink/view/overview.lua
+msgid "They stay in their order, the first of them at this page."
+msgstr "它们保持原有顺序，第一页位于此页码。"
 
 #: ink/view/settings.lua
 msgid "Thirds"

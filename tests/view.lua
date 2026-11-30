@@ -1838,6 +1838,31 @@ do
         end_pos = { x = mid, y = sr.dimen.y + 5 }, direction = "east", distance = 100 })
     ok(taken == true, "slider: a swipe starting on it is consumed")
     ok(sr.value == 50, "slider: a swipe sets the value from where it lifted")
+    -- a tap on the value types one in (#93): any value, not only the steps
+    local asked
+    SliderRow.ask = function(slider, o) asked = o end
+    local released
+    sr.on_release = function(v) released = v end
+    sr:onSlTap(nil, { pos = { x = sr.dimen.x + sr.width - 5, y = sr.dimen.y + 5 } })
+    ok(asked and asked.input == "50" and asked.title:find("0", 1, true) and asked.title:find("100", 1, true),
+        "slider: a tap on the value asks for one, with the range")
+    asked.on_ok("37")
+    ok(sr.value == 37 and released == 37 and sr._valw.text == sr:_fmt(37), "slider: the typed value is set, off the steps")
+    sr:setTyped("250"); ok(sr.value == 100, "slider: a typed value is kept within the range")
+    ok(not sr:setTyped("abc") and sr.value == 100, "slider: text that is no number changes nothing")
+    sr:onSlTap(nil, { pos = { x = sr.dimen.x + sr._track_dx + 2, y = sr.dimen.y + 5 } })
+    ok(sr.value == 0, "slider: a tap on the track still sets it there")
+    -- a size in mm, kept in pixels
+    local Penset = require("ink/penset")
+    local mm = SliderRow:new{ label = "Size", value = 24, min = 1, max = 200, width = 400, unit = "mm",
+        format = function(v) return Penset.mmText(v, 11.8) end,
+        edit_text = function(v) return Penset.mmEdit(v, 11.8) end,
+        parse = function(t) return Penset.parseMm(t, 11.8) end }
+    ok(mm:_editText(24) == "2", "slider: a pen size is typed in mm")
+    mm:setTyped("0,3")
+    ok(mm.value == 4 and mm._valw.text == "0.3 mm", "slider: 0,3 mm becomes 4 px and shows as 0.3 mm")
+    ok(Penset.mmEdit(4, 11.8) == "0.3" and Penset.parseMm("12 mm", 11.8) == 142, "penset: mm in and out")
+    SliderRow.ask = nil
 end
 
 -- ---- straightening rebuilds the master over the footprint only ------------
@@ -4679,6 +4704,117 @@ do
     UIManager.shown.ok_callback()
     ok(view._overview == ov and #ov.items == 0 and #ov.tabs == 0 and ov.empty_text == "No notebooks here yet.",
         "overview: with no notebook left it shows the empty folder")
+    ov:close()
+    UIManager:close(view)
+    G_reader_settings.data.inkaway_library_dir = TestEnv.libraryDir()
+    G_reader_settings.data.inkaway_last_doc = nil
+    UIManager.reset()
+end
+
+-- ---- overview: choosing several pages, splitting and merging notebooks (#93) ---
+do
+    local TestEnv = require("testenv")
+    local Folder = require("ink/folder")
+    local Project = require("ink/project")
+    local Storage = require("ink/storage")
+    local LIB = TestEnv.libraryDir() .. "/picking"
+    local DIR = LIB .. "/Notes"
+    os.execute("mkdir -p '" .. DIR .. "'")
+    G_reader_settings.data.inkaway_library_dir = LIB
+    G_reader_settings.data.inkaway_last_doc = nil
+    Screen:setRotationMode(0); Screen:setSize(1072, 1448)
+    UIManager.reset()
+    local InkAwayView = dofile("ink/view.lua")
+    local function stroke(view, x, y)
+        local v = view.view
+        view:onIaTouch(nil, pos(x, v.area_y + y))
+        view:onIaPan(nil, pos(x + 30, v.area_y + y + 20))
+        view:onIaPanRelease(nil, pos(x + 30, v.area_y + y + 20))
+        UIManager.fireScheduled()
+    end
+    local view = InkAwayView:new{}
+    UIManager:show(view)
+    view:newNotebook("lines", DIR)
+    for i = 1, 5 do
+        if i > 1 then view:nbAddPage() end
+        stroke(view, 100 * i, 100)
+        view.notebook.pages[view.notebook.index].title = "p" .. i
+    end
+    view:renameDocument("Journal"); view:saveDocument()
+    view:newNotebook("grid", DIR)
+    stroke(view, 100, 100)
+    view.notebook.pages[1].title = "w1"
+    view:renameDocument("Ideas"); view:saveDocument()
+    view:openDocument(DIR .. "/Journal.inkaway")
+    view:nbGoTo(5)
+    local function titles(path)
+        local nb = path == view.doc_path and view.notebook or require("ink/notebook").fromData(Project.load(path))
+        local t = {}
+        for i, p in ipairs(nb.pages) do t[i] = p.title or "?" end
+        return table.concat(t, " ")
+    end
+
+    view:openOverview()
+    local ov = view._overview
+    ok(ov.actions[#ov.actions][1] == "Select", "picking: Select is in the overview's header")
+    ov.actions[#ov.actions][2]()
+    ok(view._ov.picked ~= nil and ov.items[1].checked == false, "picking: Select shows a tick box on each page")
+    BB.out_of_bounds = 0
+    ov:paintTo(Screen.bb, 0, 0)
+    ok(BB.out_of_bounds == 0, "picking: the tick boxes paint in bounds")
+    view:overviewPick(ov.items[2]); view:overviewPick(ov.items[4])
+    ok(view._overview == ov and ov.items[2].checked and ov.items[4].checked and not ov.items[1].checked,
+        "picking: a tap chooses a page instead of opening it")
+    ok(ov.actions[1][1] == "2 pages\u{2026}" and ov.actions[2][1] == "Done", "picking: the header counts them")
+    ov.on_hold(ov.items[4])
+    ok(not ov.items[4].checked, "picking: a hold also unchooses")
+    view:overviewPick(ov.items[4])
+
+    -- move them together to page 1
+    ov.actions[1][2]()
+    ok(pressIn(UIManager.shown, "Move to page\u{2026}"), "picking: Move to page is offered")
+    answer("1")
+    ok(titles(view.doc_path) == "p2 p4 p1 p3 p5", "picking: the chosen pages move together to page 1")
+    ok(view.notebook.pages[view.notebook.index].title == "p5", "picking: the open page stays the open page")
+    ok(titles(DIR .. "/Journal.inkaway") == "p2 p4 p1 p3 p5", "picking: and it is saved at once")
+    ok(ov.items[1].label:find("p2", 1, true) and ov.items[1].checked, "picking: the cards follow, still chosen")
+
+    -- a new notebook of them, taken out of this one
+    ov.actions[1][2]()
+    pressIn(UIManager.shown, "New notebook\u{2026}")
+    answer("Week 1")
+    ok(Storage.exists(DIR .. "/Week 1.inkaway") and titles(DIR .. "/Week 1.inkaway") == "p2 p4",
+        "picking: New notebook makes one of the chosen pages")
+    ok(titles(view.doc_path) == "p1 p3 p5", "picking: and takes them out of this one")
+    ok(view._ov.picked == nil, "picking: choosing ends")
+    local listed = false
+    for _, n in ipairs(Folder.load(DIR).order or {}) do if n == "Week 1.inkaway" then listed = true end end
+    ok(listed, "picking: the new notebook is in the folder's order")
+
+    -- move one to another notebook
+    ov.actions[#ov.actions][2]()
+    view:overviewPick(ov.items[2])
+    ov.actions[1][2]()
+    pressIn(UIManager.shown, "Move to notebook\u{2026}")
+    ok(pressIn(view._list, "Ideas"), "picking: the other notebooks are offered")
+    ok(titles(DIR .. "/Ideas.inkaway") == "w1 p3" and titles(view.doc_path) == "p1 p5",
+        "picking: Move to notebook adds it at the end there and takes it out here")
+    -- every page chosen: never all moved or deleted
+    view:overviewPick(ov.items[1]); view:overviewPick(ov.items[2])
+    view:overviewDeletePicked()
+    ok(titles(view.doc_path) == "p1 p5", "picking: every page chosen is never all deleted")
+    ov.actions[2][2]()
+    ok(view._ov.picked == nil and ov.items[1].checked == nil, "picking: Done ends choosing")
+
+    -- merge a whole notebook into another
+    local week
+    for _, tab in ipairs(ov.tabs) do if tab.label == "Week 1" then week = tab end end
+    view:overviewTabMenu(week)
+    ok(pressIn(UIManager.shown, "Merge into\u{2026}"), "merge: a notebook's tab offers Merge into")
+    pressIn(view._list, "Journal")
+    UIManager.shown.ok_callback()
+    ok(titles(view.doc_path) == "p1 p5 p2 p4", "merge: its pages are added at the end of the other")
+    ok(not Storage.exists(DIR .. "/Week 1.inkaway"), "merge: and it goes to the trash")
     ov:close()
     UIManager:close(view)
     G_reader_settings.data.inkaway_library_dir = TestEnv.libraryDir()

@@ -186,6 +186,16 @@ msgstr "%d carnets issus de PDF"
 msgid "%d of %d pages"
 msgstr "%d sur %d pages"
 
+#: ink/view/overview.lua
+#, lua-format
+msgid "%d pages"
+msgstr "%d pages"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "%d pages…"
+msgstr "%d pages…"
+
 #: ink/view/receive.lua
 #, lua-format
 msgid "%d pictures"
@@ -235,6 +245,10 @@ msgstr "%s · page %d"
 msgid "(Handwritten note)"
 msgstr "(Note manuscrite)"
 
+#: ink/view/overview.lua
+msgid "(part)"
+msgstr "(partie)"
+
 #: ink/guide.lua
 msgid "+ in the pen menu asks for its kind (Fineliner, Ballpoint, Fountain, Pencil, Marker, Highlighter, Watercolor...), then its size and colour."
 msgstr "Le + du menu des stylos demande le type (feutre fin, stylo à bille, stylo plume, crayon, marqueur, surligneur, aquarelle…), puis la taille et la couleur."
@@ -262,6 +276,14 @@ msgstr "1 carnet issu d’un PDF"
 #: ink/view/receive.lua
 msgid "1 notebook or drawing"
 msgstr "1 carnet ou dessin"
+
+#: ink/view/overview.lua
+msgid "1 page"
+msgstr "1 page"
+
+#: ink/view/overview.lua
+msgid "1 page…"
+msgstr "1 page…"
 
 #: ink/view/receive.lua
 msgid "1 picture"
@@ -416,6 +438,10 @@ msgstr "Une version plus récente, %1 à télécharger."
 #: ink/view/overview.lua
 msgid "A notebook keeps at least one page."
 msgstr "Un carnet garde au moins une page."
+
+#: ink/view/overview.lua
+msgid "A notebook keeps at least one page. To add all of it to another, hold its tab and choose Merge into."
+msgstr "Un carnet garde au moins une page. Pour l’ajouter en entier à un autre, maintenez son onglet et choisissez Fusionner avec."
 
 #: ink/guide.lua
 msgid "A notebook or some of its pages, with bookmarks for titled pages and links that work."
@@ -937,6 +963,10 @@ msgstr "Cerisier"
 msgid "Choose a notebook"
 msgstr "Choisir un carnet"
 
+#: ink/view/overview.lua
+msgid "Choose all"
+msgstr "Tout choisir"
+
 #: ink/view/pencase.lua
 msgid "Choose its kind. You can then set its size and colour."
 msgstr "Choisissez son type. Vous pourrez ensuite régler sa taille et sa couleur."
@@ -945,6 +975,10 @@ msgstr "Choisissez son type. Vous pourrez ensuite régler sa taille et sa couleu
 #: ink/view/library.lua
 msgid "Choose its paper, a PDF or a template"
 msgstr "Choisir son papier, un PDF ou un modèle"
+
+#: ink/view/overview.lua
+msgid "Choose none"
+msgstr "Ne rien choisir"
 
 #: ink/sync/errors.lua
 msgid "Choose the old folder again, or start syncing this folder as a new library."
@@ -1129,9 +1163,17 @@ msgstr "Copier une partie de l’écran"
 msgid "Copy the page to"
 msgstr "Copier la page vers"
 
+#: ink/view/overview.lua
+msgid "Copy the pages to"
+msgstr "Copier les pages vers"
+
 #: ink/reader/capture.lua
 msgid "Copy this area?"
 msgstr "Copier cette zone ?"
+
+#: ink/view/overview.lua
+msgid "Copy to notebook…"
+msgstr "Copier vers un carnet…"
 
 #: ink/view/overview.lua
 msgid "Copy to…"
@@ -1401,6 +1443,7 @@ msgstr "Par défaut (police du contenu)"
 #: ink/view/library.lua
 #: ink/view/menus.lua
 #: ink/view/notebook.lua
+#: ink/view/overview.lua
 #: ink/view/selection.lua
 #: ink/view/stickers.lua
 #: ink/view/sync.lua
@@ -1462,11 +1505,17 @@ msgstr "Supprimer le pinceau « %s » ?"
 msgid "Delete the template “%s”?"
 msgstr "Supprimer le modèle « %s » ?"
 
+#: ink/view/overview.lua
+#, lua-format
+msgid "Delete these %d pages?"
+msgstr "Supprimer ces %d pages ?"
+
 #: ink/view/layers.lua
 msgid "Delete this layer?"
 msgstr "Supprimer ce calque ?"
 
 #: ink/view/library.lua
+#: ink/view/overview.lua
 msgid "Delete this page?"
 msgstr "Supprimer cette page ?"
 
@@ -1782,6 +1831,10 @@ msgstr "Gommage"
 #: ink/guide.lua
 msgid "Every drawing and notebook is a file that saves as you go. File has Rename, Duplicate, Export and New."
 msgstr "Chaque dessin et chaque carnet est un fichier qui s’enregistre au fur et à mesure. Fichier propose Renommer, Dupliquer, Exporter et Nouveau."
+
+#: ink/view/overview.lua
+msgid "Every page is chosen: there is nowhere to move them."
+msgstr "Toutes les pages sont choisies : il n’y a nulle part où les déplacer."
 
 #: ink/guide.lua
 msgid "Everything besides ink"
@@ -2627,6 +2680,7 @@ msgid "It saves itself"
 msgstr "Il s’enregistre tout seul"
 
 #: ink/view/library.lua
+#: ink/view/overview.lua
 #, lua-format
 msgid "It stays in the trash for %d days."
 msgstr "Il reste %d jours dans la corbeille."
@@ -2972,9 +3026,18 @@ msgstr "Lâche"
 msgid "Louis XVI"
 msgstr "Louis XVI"
 
+#: ink/view/overview.lua
+#, lua-format
+msgid "Made “%s”"
+msgstr "« %s » créé"
+
 #: ink/framecover.lua
 msgid "Mahogany"
 msgstr "Acajou"
+
+#: ink/view/overview.lua
+msgid "Make"
+msgstr "Créer"
 
 #: ink/view/pencase.lua
 msgid "Make a brush"
@@ -3052,12 +3115,32 @@ msgid "Meeting notes"
 msgstr "Notes de réunion"
 
 #: ink/view/layers.lua
+#: ink/view/overview.lua
 msgid "Merge"
 msgstr "Fusionner"
 
 #: ink/view/layers.lua
 msgid "Merge down"
 msgstr "Fusionner vers le bas"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Merge into “%s”?"
+msgstr "Fusionner avec « %s » ?"
+
+#: ink/view/overview.lua
+msgid "Merge into…"
+msgstr "Fusionner avec…"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Merge “%s” into"
+msgstr "Fusionner « %s » avec"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Merged into “%s”"
+msgstr "Fusionné avec « %s »"
 
 #: ink/view/stickers.lua
 msgid "Mine"
@@ -3094,6 +3177,7 @@ msgid "More room"
 msgstr "Plus de place"
 
 #: ink/view/notebook.lua
+#: ink/view/overview.lua
 msgid "Move"
 msgstr "Déplacer"
 
@@ -3130,6 +3214,20 @@ msgstr "Déplacer la page (Déplacer)"
 msgid "Move the page to"
 msgstr "Déplacer la page vers"
 
+#: ink/view/overview.lua
+#, lua-format
+msgid "Move the page to (1–%d)"
+msgstr "Déplacer la page vers (1–%d)"
+
+#: ink/view/overview.lua
+msgid "Move the pages to"
+msgstr "Déplacer les pages vers"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Move the pages to (1–%d)"
+msgstr "Déplacer les pages vers (1–%d)"
+
 #: ink/view/notebook.lua
 #, lua-format
 msgid "Move this page to (1–%d)"
@@ -3139,6 +3237,14 @@ msgstr "Déplacer cette page vers (1–%d)"
 #, lua-format
 msgid "Move to %s"
 msgstr "Déplacer vers %s"
+
+#: ink/view/overview.lua
+msgid "Move to notebook…"
+msgstr "Déplacer vers un carnet…"
+
+#: ink/view/overview.lua
+msgid "Move to page…"
+msgstr "Déplacer à la page…"
 
 #: ink/view/library.lua
 #: ink/view/overview.lua
@@ -3225,12 +3331,17 @@ msgstr "Nouveau dans %s"
 
 #: ink/view/document.lua
 #: ink/view/notebook.lua
+#: ink/view/overview.lua
 msgid "New notebook"
 msgstr "Nouveau carnet"
 
 #: ink/view/notebook.lua
 msgid "New notebook from template"
 msgstr "Nouveau carnet à partir d’un modèle"
+
+#: ink/view/overview.lua
+msgid "New notebook…"
+msgstr "Nouveau carnet…"
 
 #: ink/view/notebook.lua
 msgid "New page from template"
@@ -3338,6 +3449,10 @@ msgstr "Aucune note pour cette version."
 #: ink/view/overview.lua
 msgid "No other notebook here"
 msgstr "Aucun autre carnet ici"
+
+#: ink/view/overview.lua
+msgid "No pages chosen"
+msgstr "Aucune page choisie"
 
 #: ink/view/export.lua
 msgid "No pages match the chosen range."
@@ -3532,9 +3647,15 @@ msgid "Now in the copy, “%s”"
 msgstr "Vous êtes maintenant dans la copie « %s »"
 
 #: ink/view/notebook.lua
+#: ink/view/overview.lua
 #, lua-format
 msgid "Now page %d"
 msgstr "Maintenant page %d"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Now pages %d–%d"
+msgstr "Maintenant pages %d–%d"
 
 #: ink/view/dialogs.lua
 msgid "OK"
@@ -3586,6 +3707,7 @@ msgstr "Seulement celui-ci"
 msgid "Only your ink, on white pages."
 msgstr "Seulement votre encre, sur des pages blanches."
 
+#: ink/view/layers.lua
 #: ink/view/menus.lua
 #: ink/view/pencase.lua
 #: ink/view/selection.lua
@@ -4492,6 +4614,10 @@ msgstr "Second bouton latéral"
 msgid "Secure connection failed"
 msgstr "Échec de la connexion sécurisée"
 
+#: ink/view/overview.lua
+msgid "Select"
+msgstr "Sélectionner"
+
 #: ink/guide.lua
 msgid "Select a word"
 msgstr "Sélectionner un mot"
@@ -4543,6 +4669,7 @@ msgstr "Envoyé depuis votre téléphone (%d)"
 msgid "Served by your reader over your Wi-Fi. When you're done, close Phone or computer (Wi-Fi) on the reader."
 msgstr "Servi par votre liseuse sur votre Wi-Fi. Quand vous avez fini, fermez Téléphone ou ordinateur (Wi-Fi) sur la liseuse."
 
+#: ink/view.lua
 #: ink/view/export.lua
 msgid "Set"
 msgstr "Définir"
@@ -4974,6 +5101,10 @@ msgstr "Système"
 msgid "Tab colour"
 msgstr "Couleur de l’onglet"
 
+#: ink/view/overview.lua
+msgid "Take the pages out of this notebook"
+msgstr "Retirer les pages de ce carnet"
+
 #: ink/guide.lua
 msgid "Take up a pen"
 msgstr "Prendre un stylo"
@@ -5001,6 +5132,10 @@ msgstr "Touchez-en un pour y aller et le modifier."
 #: ink/guide.lua
 msgid "Tap the page number: go to a page, rename, star, insert, duplicate, move, paper, templates, paste or delete."
 msgstr "Touchez le numéro de page : aller à une page, renommer, étoile, insérer, dupliquer, déplacer, papier, modèles, coller ou supprimer."
+
+#: ink/view/overview.lua
+msgid "Tap the pages to choose them."
+msgstr "Touchez les pages pour les choisir."
 
 #: ink/guide.lua
 msgid "Tap to open, hold for rename, move, duplicate, export or delete. + makes a drawing, a notebook or a folder."
@@ -5067,6 +5202,11 @@ msgstr "Cela ne semble pas correct. Copiez-le exactement comme le site développ
 #, lua-format
 msgid "The %1 of your %2 app."
 msgstr "%1 de votre application %2."
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "The %d pages of “%s” are added at the end of “%s”, and “%s” goes to the trash."
+msgstr "Les %d pages de « %s » sont ajoutées à la fin de « %s », et « %s » va à la corbeille."
 
 #: ink/guide.lua
 msgid "The + and − in the corner zoom in and out, and so does a pinch."
@@ -5445,6 +5585,10 @@ msgstr "Il n’y a encore rien à exporter."
 #: ink/view/sync.lua
 msgid "These notebooks were changed on two readers. Both versions were kept: the one already in the cloud under its own name, and the one from this reader as a copy."
 msgstr "Ces carnets ont été modifiés sur deux liseuses. Les deux versions ont été conservées : celle déjà dans le cloud sous son nom, et celle de cette liseuse en copie."
+
+#: ink/view/overview.lua
+msgid "They stay in their order, the first of them at this page."
+msgstr "Elles gardent leur ordre, la première à cette page."
 
 #: ink/view/settings.lua
 msgid "Thirds"

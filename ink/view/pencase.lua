@@ -318,6 +318,8 @@ function InkAwayView:openPenSettings()
         add(vspan(10))
         add(SliderRow:new{ label = _("Size"), value = cur.width, min = 1, max = Penset.maxWidth(cur.style),
             width = content_w, parent = menu, format = function(v) return Penset.mmText(v, pxmm) end,
+            unit = "mm", edit_text = function(v) return Penset.mmEdit(v, pxmm) end,
+            parse = function(text) return Penset.parseMm(text, pxmm) end,
             on_set = function(v)
                 v = math.max(1, v)
                 self.pen_width = v; self:penChanged("width", v); showPreview()

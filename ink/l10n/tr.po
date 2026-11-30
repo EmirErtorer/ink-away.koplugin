@@ -186,6 +186,16 @@ msgstr "PDF'lerden %d defter"
 msgid "%d of %d pages"
 msgstr "%d / %d sayfa"
 
+#: ink/view/overview.lua
+#, lua-format
+msgid "%d pages"
+msgstr "%d sayfa"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "%d pages…"
+msgstr "%d sayfa…"
+
 #: ink/view/receive.lua
 #, lua-format
 msgid "%d pictures"
@@ -235,6 +245,10 @@ msgstr "%s · sayfa %d"
 msgid "(Handwritten note)"
 msgstr "(El yazısı not)"
 
+#: ink/view/overview.lua
+msgid "(part)"
+msgstr "(bölüm)"
+
 #: ink/guide.lua
 msgid "+ in the pen menu asks for its kind (Fineliner, Ballpoint, Fountain, Pencil, Marker, Highlighter, Watercolor...), then its size and colour."
 msgstr "Kalem menüsündeki + önce türünü (İnce uçlu, Tükenmez, Dolma kalem, Kurşun kalem, Keçeli kalem, Vurgulayıcı, Suluboya...), sonra boyutunu ve rengini sorar."
@@ -262,6 +276,14 @@ msgstr "PDF'den 1 defter"
 #: ink/view/receive.lua
 msgid "1 notebook or drawing"
 msgstr "1 defter veya çizim"
+
+#: ink/view/overview.lua
+msgid "1 page"
+msgstr "1 sayfa"
+
+#: ink/view/overview.lua
+msgid "1 page…"
+msgstr "1 sayfa…"
 
 #: ink/view/receive.lua
 msgid "1 picture"
@@ -416,6 +438,10 @@ msgstr "Yeni bir sürüm var, indirmek için %1."
 #: ink/view/overview.lua
 msgid "A notebook keeps at least one page."
 msgstr "Bir defterde en az bir sayfa kalır."
+
+#: ink/view/overview.lua
+msgid "A notebook keeps at least one page. To add all of it to another, hold its tab and choose Merge into."
+msgstr "Bir defterde en az bir sayfa kalır. Tamamını başka bir deftere eklemek için sekmesine basılı tutun ve Şununla birleştir'i seçin."
 
 #: ink/guide.lua
 msgid "A notebook or some of its pages, with bookmarks for titled pages and links that work."
@@ -937,6 +963,10 @@ msgstr "Vişne"
 msgid "Choose a notebook"
 msgstr "Bir defter seçin"
 
+#: ink/view/overview.lua
+msgid "Choose all"
+msgstr "Tümünü seç"
+
 #: ink/view/pencase.lua
 msgid "Choose its kind. You can then set its size and colour."
 msgstr "Türünü seçin. Sonra boyutunu ve rengini ayarlayabilirsiniz."
@@ -945,6 +975,10 @@ msgstr "Türünü seçin. Sonra boyutunu ve rengini ayarlayabilirsiniz."
 #: ink/view/library.lua
 msgid "Choose its paper, a PDF or a template"
 msgstr "Kâğıdını, bir PDF'yi veya şablonu seçin"
+
+#: ink/view/overview.lua
+msgid "Choose none"
+msgstr "Hiçbirini seçme"
 
 #: ink/sync/errors.lua
 msgid "Choose the old folder again, or start syncing this folder as a new library."
@@ -1129,9 +1163,17 @@ msgstr "Ekranın bir bölümünü kopyala"
 msgid "Copy the page to"
 msgstr "Sayfayı şuraya kopyala"
 
+#: ink/view/overview.lua
+msgid "Copy the pages to"
+msgstr "Sayfaları şuraya kopyala"
+
 #: ink/reader/capture.lua
 msgid "Copy this area?"
 msgstr "Bu alan kopyalansın mı?"
+
+#: ink/view/overview.lua
+msgid "Copy to notebook…"
+msgstr "Deftere kopyala…"
 
 #: ink/view/overview.lua
 msgid "Copy to…"
@@ -1401,6 +1443,7 @@ msgstr "Varsayılan (içerik yazı tipi)"
 #: ink/view/library.lua
 #: ink/view/menus.lua
 #: ink/view/notebook.lua
+#: ink/view/overview.lua
 #: ink/view/selection.lua
 #: ink/view/stickers.lua
 #: ink/view/sync.lua
@@ -1462,11 +1505,17 @@ msgstr "“%s” fırçası silinsin mi?"
 msgid "Delete the template “%s”?"
 msgstr "“%s” şablonu silinsin mi?"
 
+#: ink/view/overview.lua
+#, lua-format
+msgid "Delete these %d pages?"
+msgstr "Bu %d sayfa silinsin mi?"
+
 #: ink/view/layers.lua
 msgid "Delete this layer?"
 msgstr "Bu katman silinsin mi?"
 
 #: ink/view/library.lua
+#: ink/view/overview.lua
 msgid "Delete this page?"
 msgstr "Bu sayfa silinsin mi?"
 
@@ -1782,6 +1831,10 @@ msgstr "Silme"
 #: ink/guide.lua
 msgid "Every drawing and notebook is a file that saves as you go. File has Rename, Duplicate, Export and New."
 msgstr "Her çizim ve defter, siz çalışırken kaydedilen bir dosyadır. Dosya menüsünde Yeniden adlandır, Çoğalt, Dışa aktar ve Yeni var."
+
+#: ink/view/overview.lua
+msgid "Every page is chosen: there is nowhere to move them."
+msgstr "Tüm sayfalar seçili: taşınacak bir yer yok."
 
 #: ink/guide.lua
 msgid "Everything besides ink"
@@ -2627,6 +2680,7 @@ msgid "It saves itself"
 msgstr "Kendiliğinden kaydedilir"
 
 #: ink/view/library.lua
+#: ink/view/overview.lua
 #, lua-format
 msgid "It stays in the trash for %d days."
 msgstr "Çöp kutusunda %d gün kalır."
@@ -2972,9 +3026,18 @@ msgstr "Gevşek"
 msgid "Louis XVI"
 msgstr "XVI. Louis"
 
+#: ink/view/overview.lua
+#, lua-format
+msgid "Made “%s”"
+msgstr "“%s” oluşturuldu"
+
 #: ink/framecover.lua
 msgid "Mahogany"
 msgstr "Maun"
+
+#: ink/view/overview.lua
+msgid "Make"
+msgstr "Oluştur"
 
 #: ink/view/pencase.lua
 msgid "Make a brush"
@@ -3052,12 +3115,32 @@ msgid "Meeting notes"
 msgstr "Toplantı notları"
 
 #: ink/view/layers.lua
+#: ink/view/overview.lua
 msgid "Merge"
 msgstr "Birleştir"
 
 #: ink/view/layers.lua
 msgid "Merge down"
 msgstr "Aşağıyla birleştir"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Merge into “%s”?"
+msgstr "“%s” ile birleştirilsin mi?"
+
+#: ink/view/overview.lua
+msgid "Merge into…"
+msgstr "Şununla birleştir…"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Merge “%s” into"
+msgstr "“%s” şununla birleşsin"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Merged into “%s”"
+msgstr "“%s” ile birleştirildi"
 
 #: ink/view/stickers.lua
 msgid "Mine"
@@ -3094,6 +3177,7 @@ msgid "More room"
 msgstr "Daha fazla yer"
 
 #: ink/view/notebook.lua
+#: ink/view/overview.lua
 msgid "Move"
 msgstr "Taşı"
 
@@ -3130,6 +3214,20 @@ msgstr "Sayfayı taşı (Kaydır)"
 msgid "Move the page to"
 msgstr "Sayfayı şuraya taşı"
 
+#: ink/view/overview.lua
+#, lua-format
+msgid "Move the page to (1–%d)"
+msgstr "Sayfayı şuraya taşı (1–%d)"
+
+#: ink/view/overview.lua
+msgid "Move the pages to"
+msgstr "Sayfaları şuraya taşı"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Move the pages to (1–%d)"
+msgstr "Sayfaları şuraya taşı (1–%d)"
+
 #: ink/view/notebook.lua
 #, lua-format
 msgid "Move this page to (1–%d)"
@@ -3139,6 +3237,14 @@ msgstr "Bu sayfayı şuraya taşı (1–%d)"
 #, lua-format
 msgid "Move to %s"
 msgstr "%s içine taşı"
+
+#: ink/view/overview.lua
+msgid "Move to notebook…"
+msgstr "Deftere taşı…"
+
+#: ink/view/overview.lua
+msgid "Move to page…"
+msgstr "Sayfaya taşı…"
 
 #: ink/view/library.lua
 #: ink/view/overview.lua
@@ -3225,12 +3331,17 @@ msgstr "%s içinde yeni"
 
 #: ink/view/document.lua
 #: ink/view/notebook.lua
+#: ink/view/overview.lua
 msgid "New notebook"
 msgstr "Yeni defter"
 
 #: ink/view/notebook.lua
 msgid "New notebook from template"
 msgstr "Şablondan yeni defter"
+
+#: ink/view/overview.lua
+msgid "New notebook…"
+msgstr "Yeni defter…"
 
 #: ink/view/notebook.lua
 msgid "New page from template"
@@ -3338,6 +3449,10 @@ msgstr "Bu sürüm için not yok."
 #: ink/view/overview.lua
 msgid "No other notebook here"
 msgstr "Burada başka defter yok"
+
+#: ink/view/overview.lua
+msgid "No pages chosen"
+msgstr "Seçili sayfa yok"
 
 #: ink/view/export.lua
 msgid "No pages match the chosen range."
@@ -3532,9 +3647,15 @@ msgid "Now in the copy, “%s”"
 msgstr "Şimdi “%s” kopyasındasınız"
 
 #: ink/view/notebook.lua
+#: ink/view/overview.lua
 #, lua-format
 msgid "Now page %d"
 msgstr "Şimdi %d. sayfa"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Now pages %d–%d"
+msgstr "Şimdi %d–%d. sayfalar"
 
 #: ink/view/dialogs.lua
 msgid "OK"
@@ -3586,6 +3707,7 @@ msgstr "Yalnızca bu"
 msgid "Only your ink, on white pages."
 msgstr "Yalnızca mürekkebiniz, beyaz sayfalarda."
 
+#: ink/view/layers.lua
 #: ink/view/menus.lua
 #: ink/view/pencase.lua
 #: ink/view/selection.lua
@@ -4492,6 +4614,10 @@ msgstr "İkinci yan düğme"
 msgid "Secure connection failed"
 msgstr "Güvenli bağlantı başarısız"
 
+#: ink/view/overview.lua
+msgid "Select"
+msgstr "Seç"
+
 #: ink/guide.lua
 msgid "Select a word"
 msgstr "Bir sözcük seç"
@@ -4543,6 +4669,7 @@ msgstr "Telefonunuzdan gönderildi (%d)"
 msgid "Served by your reader over your Wi-Fi. When you're done, close Phone or computer (Wi-Fi) on the reader."
 msgstr "Okuyucunuz tarafından Wi-Fi ağınız üzerinden sunulur. İşiniz bitince okuyucuda Telefon veya bilgisayar (Wi-Fi) bölümünü kapatın."
 
+#: ink/view.lua
 #: ink/view/export.lua
 msgid "Set"
 msgstr "Ayarla"
@@ -4974,6 +5101,10 @@ msgstr "Sistem"
 msgid "Tab colour"
 msgstr "Sekme rengi"
 
+#: ink/view/overview.lua
+msgid "Take the pages out of this notebook"
+msgstr "Sayfaları bu defterden çıkar"
+
 #: ink/guide.lua
 msgid "Take up a pen"
 msgstr "Bir kalem alın"
@@ -5001,6 +5132,10 @@ msgstr "Gitmek ve değiştirmek için birine dokun."
 #: ink/guide.lua
 msgid "Tap the page number: go to a page, rename, star, insert, duplicate, move, paper, templates, paste or delete."
 msgstr "Sayfa numarasına dokunun: sayfaya git, yeniden adlandır, yıldızla, ekle, çoğalt, taşı, kâğıt, şablonlar, yapıştır veya sil."
+
+#: ink/view/overview.lua
+msgid "Tap the pages to choose them."
+msgstr "Seçmek için sayfalara dokunun."
 
 #: ink/guide.lua
 msgid "Tap to open, hold for rename, move, duplicate, export or delete. + makes a drawing, a notebook or a folder."
@@ -5067,6 +5202,11 @@ msgstr "Bu doğru görünmüyor. %1 geliştirici sitesinde gösterildiği gibi a
 #, lua-format
 msgid "The %1 of your %2 app."
 msgstr "%2 uygulamanızın %1 değeri."
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "The %d pages of “%s” are added at the end of “%s”, and “%s” goes to the trash."
+msgstr "%d sayfa (“%s” defterinden) “%s” sonuna eklenir ve “%s” çöp kutusuna gider."
 
 #: ink/guide.lua
 msgid "The + and − in the corner zoom in and out, and so does a pinch."
@@ -5445,6 +5585,10 @@ msgstr "Henüz dışa aktarılacak bir şey yok."
 #: ink/view/sync.lua
 msgid "These notebooks were changed on two readers. Both versions were kept: the one already in the cloud under its own name, and the one from this reader as a copy."
 msgstr "Bu defterler iki okuyucuda değiştirildi. İki sürüm de saklandı: bulutta kendi adıyla duran ve bu okuyucudan kopya olarak gelen."
+
+#: ink/view/overview.lua
+msgid "They stay in their order, the first of them at this page."
+msgstr "Sıraları korunur, ilki bu sayfaya gelir."
 
 #: ink/view/settings.lua
 msgid "Thirds"
