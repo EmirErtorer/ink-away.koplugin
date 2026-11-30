@@ -2333,6 +2333,14 @@ msgstr "确定回退到 %1？"
 msgid "Go back to it"
 msgstr "回退到此版本"
 
+#: ink/reader/penhighlight.lua
+msgid "Go on highlighting from the bottom of this page."
+msgstr "请从本页底部继续高亮。"
+
+#: ink/reader/penhighlight.lua
+msgid "Go on highlighting from the top of this page."
+msgstr "请从本页顶部继续高亮。"
+
 #: ink/view/library.lua
 msgid "Go to folder"
 msgstr "进入文件夹"

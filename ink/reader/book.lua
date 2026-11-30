@@ -1350,7 +1350,7 @@ end
 -- A highlighter stroke over text, made the reader's own highlight of that text
 -- (in the reader's highlight style, in the pen's colour as the reader names it).
 -- Returns the highlight, or nil when it is not over text (it stays ink).
-function Book:highlight(op)
+function Book:highlight(op, earlier)
     local ui = self.ui
     local hl, document = ui.highlight, ui.document
     if not (hl and hl.saveHighlight and ui.annotation and document.getTextFromPositions) then return nil end
@@ -1358,13 +1358,59 @@ function Book:highlight(op)
     -- a word just above or below the stroke's centre counts: the highlighter is thick
     local reach = math.max(4, (op.width or 8) * 0.5)
     local sel
-    if ui.paging then sel = self:pageSelection(op, reach) else sel = self:flowSelection(op, reach) end
+    if earlier and #earlier > 0 and not ui.paging then
+        -- carried over a page (#60): from the first page's words to this one's
+        local sels = {}
+        for i, e in ipairs(earlier) do sels[i] = e end
+        if #op.pts >= 2 then sels[#sels + 1] = self:flowSelection(op, reach) end
+        sel = self:joinSelections(sels)
+    elseif ui.paging then sel = self:pageSelection(op, reach) else sel = self:flowSelection(op, reach) end
     if not sel then return nil end
     local hv = ui.view.highlight or {}
     local Blitbuffer = require("ffi/blitbuffer")
     sel.drawer = hv.saved_drawer
     sel.color = Snap.colourName(op.color, hv.saved_color, Blitbuffer.HIGHLIGHT_COLORS)
     return self:addHighlight(sel)
+end
+
+-- Can a highlight with the pen's button go on over a page turn (#60)? In a
+-- reflowing book shown one page at a time, as KOReader lets a finger's
+-- selection do (a fixed page's highlight stays on its page).
+function Book:canCarryHighlight()
+    local ui, doc = self.ui, self.ui and self.ui.document
+    if self.surface or not (ui and ui.rolling and doc and doc.getTextFromXPointers and doc.compareXPointers) then
+        return false
+    end
+    local ok, n = pcall(doc.getVisiblePageCount, doc)
+    return not ok or n == nil or n == 1
+end
+
+-- The words a highlighter stroke on this page runs over, { text, pos0, pos1 },
+-- kept while the page turns under a highlight being carried on (#60).
+function Book:strokeSelection(op)
+    if not (op and op.pts and #op.pts >= 2) or self.ui.paging then return nil end
+    return self:flowSelection(op, math.max(4, (op.width or 8) * 0.5))
+end
+
+-- One selection from the first word of `sels` to the last (pieces of one
+-- highlight on pages after one another, in either order), or nil.
+function Book:joinSelections(sels)
+    local document = self.ui.document
+    local first, last
+    local function before(a, b)
+        local ok, c = pcall(document.compareXPointers, document, a, b)
+        return ok and c == 1
+    end
+    for _i, s in pairs(sels) do
+        if s and s.pos0 and s.pos1 then
+            if not first or before(s.pos0, first) then first = s.pos0 end
+            if not last or before(last, s.pos1) then last = s.pos1 end
+        end
+    end
+    if not first then return nil end
+    local ok, text = pcall(document.getTextFromXPointers, document, first, last)
+    if not (ok and type(text) == "string" and text:match("%S")) then return nil end
+    return { text = text, pos0 = first, pos1 = last }
 end
 
 -- The text a highlighter stroke snaps to in a reflowing book (see

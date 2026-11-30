@@ -69,6 +69,26 @@ local function sStroke(w, y, code, rubber)
     H.tick(w, 400)
 end
 
+-- A stroke with the side button held from (x0, y0) to (x1, y1), in `n` steps.
+local function pathStroke(w, kobo, code, x0, y0, x1, y1, n)
+    n = n or 12
+    if kobo then
+        button(w, H.PANEL_FD, code, true)
+        tid = tid + 1
+        panel.down(w, 0, tid, x0, y0, 1, 300)
+        for i = 1, n do panel.move(w, { { 0, x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n } }, 10) end
+        panel.up(w, 0, 10)
+        button(w, H.PANEL_FD, code, false)
+    else
+        button(w, H.PEN_FD, code, true)
+        pen.enterTouch(w, x0, y0, 300)
+        for i = 1, n do pen.move(w, x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, 10) end
+        pen.liftLeave(w, 10)
+        button(w, H.PEN_FD, code, false)
+    end
+    H.tick(w, 400)
+end
+
 for _, kobo in ipairs({ true, false }) do
     local tag = kobo and "kobo" or "scribe"
     local w, ph, book, other, ui = world(kobo)
@@ -132,17 +152,62 @@ for _, kobo in ipairs({ true, false }) do
         ok(#book.made == n0 and ph.stroke == nil, tag .. ": a palm numbered as the eraser starts no highlight")
         Actions.reset(b); Actions.save(b, function(k, v) G_reader_settings:saveSetting(k, v) end)
     end
+    -- #60: a highlight that reaches the bottom right corner turns the page and
+    -- goes on with the next stroke there, as one highlight
+    do
+        local n0 = #book.made
+        book.page, book.turns = 1, {}
+        function book:canCarryHighlight() return true end
+        function book:strokeSelection(op)
+            return #op.pts >= 2 and { pos0 = "a" .. self.page, pos1 = "b" .. self.page } or nil
+        end
+        function book:turn(dir) self.turns[#self.turns + 1] = dir; self.page = self.page + dir end
+        ui.document = { getCurrentPage = function() return book.page end }
+        function book:highlight(op, earlier)
+            self.made[#self.made + 1] = op
+            op.earlier = earlier
+            return { text = "words" }
+        end
+        g0 = #w.gestures
+        pathStroke(w, kobo, SIDE, 500, 1340, 1040, 1345)
+        ok(book.turns[1] == 1 and book.page == 2, tag .. ": reaching the bottom right corner turns the page")
+        ok(#book.made == n0 and ph.carry ~= nil, tag .. ": the highlight waits for its end on the next page")
+        ok(#w.gestures == g0, tag .. ": and KOReader saw none of it")
+        pathStroke(w, kobo, SIDE, 150, 120, 600, 122)
+        local op = book.made[n0 + 1]
+        ok(#book.made == n0 + 1 and op and op.earlier and op.earlier[1].pos0 == "a1" and #op.pts >= 8,
+            tag .. ": the next stroke ends the same highlight, from the first page's words")
+        ok(ph.carry == nil and #book.turns == 1, tag .. ": once")
+        -- with no next stroke, the first page's words are the highlight
+        pathStroke(w, kobo, SIDE, 500, 1340, 1040, 1345)
+        ok(#book.turns == 2 and ph.carry ~= nil, tag .. ": a second carry")
+        H.tick(w, 7000)
+        op = book.made[n0 + 2]
+        ok(op and op.earlier and op.earlier[1].pos0 == "a2" and #op.pts == 0 and ph.carry == nil,
+            tag .. ": without an end it highlights what the first page had")
+        -- a stroke started in the corner highlights there, no turn
+        pathStroke(w, kobo, SIDE, 960, 1300, 1050, 1305, 6)
+        ok(#book.turns == 2 and #book.made == n0 + 3, tag .. ": a stroke started in the corner turns nothing")
+        -- the eraser after a carry leaves it as it was
+        pathStroke(w, kobo, SIDE, 500, 1340, 1040, 1345)
+        ok(ph.carry ~= nil, tag .. ": carried again")
+        if kobo then stroke(w, 800, C.BTN_STYLUS) else stroke(w, 800, nil, true) end
+        ok(ph.carry == nil and book.made[#book.made].earlier ~= nil, tag .. ": the eraser ends it with the first page's words")
+        book.canCarryHighlight, book.strokeSelection, book.turn = nil, nil, nil
+        ui.document = nil
+    end
     -- with a menu over the page the button does nothing of ours
     local menu = { name = "menu" }
     UIManager:show(menu)
+    local made_menu = #book.made
     stroke(w, 600, SIDE)
-    ok(#book.made == 2, tag .. ": with a menu over the page nothing is highlighted")
+    ok(#book.made == made_menu, tag .. ": with a menu over the page nothing is highlighted")
     UIManager:close(menu)
     -- turned off: detached, the pen back with the other plugin
     ph:detach()
     ok(w.input.stylus_callback == other.cb, tag .. ": detached, the pen is back with what had it")
     stroke(w, 600, SIDE)
-    ok(#book.made == 2, tag .. ": and the button highlights nothing")
+    ok(#book.made == made_menu, tag .. ": and the button highlights nothing")
     -- attached again; a plugin that takes the pen since keeps it at the detach
     ok(ph:attach() and w.input.stylus_callback == ph.cb, tag .. ": attached again")
     local later = function() return false end
