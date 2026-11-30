@@ -8,8 +8,39 @@ versions marked *Prerelease* were test builds.
 
 ## [Unreleased]
 
+### Added
+
+- Book notes beside the book (#98): the split button in the book notes window
+  puts the notes in one half of the screen and lays the book out in the other
+  (the bottom half on a portrait screen, the right on a landscape one; hold the
+  button for the other side). The book turns its pages and opens its menus in
+  its half as usual, the page turn buttons turn the book, and the notes open
+  beside it again next time. Works on reflowing books and on PDFs.
+- Layer opacity (#96): a slider in a layer's menu draws it see-through, from 5%
+  to 100%, to trace over a picture or a sketch. It is kept with the drawing and
+  is part of undo; exports show it too.
+- Choose several pages at once (#93): in Browse, Select, then tap pages to move
+  them together to a page number, move or copy them to another notebook, make a
+  new notebook of them, or delete them. A notebook's tab has Merge into, which
+  adds all its pages to another notebook.
+- Type a value (#93): tap the number beside a slider to type it, any value from
+  its least to its most, not only the steps. A pen's size is typed in mm.
+- A dog-ear without closing the toolbar (#95): tap the page's top right corner
+  while annotating a book to add or remove its bookmark.
+- See and change a highlight (#95): while the highlighter is drawn over a book,
+  a line under the words shows what it will highlight. Tap a highlight and move
+  its start and end a word at a time, without making it again.
+- Folders for your own stickers (#91): Mine shows folders to go into, + Folder
+  makes one, and holding a sticker moves it into a folder. Folders made on a
+  computer over USB show up too.
+
 ### Fixed
 
+- KOReader's night mode (#89): pictures (your own stickers among them) showed as
+  their negatives, a yellow one blue; paper colours showed inverted (cream as
+  navy); the lit Pan button turned purple; ink shown on a book while reading
+  kept inverted colours; and pen and sticker previews stayed light. All of them
+  now show as they should, with Keep colours in night mode on (the default).
 - Convert to text could answer "The selection changed. Please read the writing
   again." when Convert was tapped, though nothing had changed (#94). The
   selection menu let the page take touches under it, and that stayed on under
