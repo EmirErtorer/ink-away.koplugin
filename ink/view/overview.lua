@@ -10,11 +10,13 @@ Part of InkAwayView (see ink/view.lua).
 
 local Blitbuffer = require("ffi/blitbuffer")
 local Device = require("device")
+local Font = require("ui/font")
 local HorizontalGroup = require("ui/widget/horizontalgroup")
 local HorizontalSpan = require("ui/widget/horizontalspan")
 local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
 local RenderImage = require("ui/renderimage")
+local TextBoxWidget = require("ui/widget/textboxwidget")
 local UIManager = require("ui/uimanager")
 local _ = require("ink/l10n")
 local Folder = require("ink/folder")
@@ -756,29 +758,94 @@ function InkAwayView:overviewDeletePicked()
     end }
 end
 
--- Add every page of the notebook at `path` to the end of another one, chosen
--- from a list, then put it in the trash (#93).
+-- Add every page of the notebook on `tab` to the end of another one, chosen
+-- from a list, after asking which of the two to keep as they are now (#93).
 function InkAwayView:overviewMergeTab(tab)
     local src = self:overviewDoc(tab.path).nb
     if not src then return end
     self:chooseNotebook(string.format(_("Merge \u{201C}%s\u{201D} into"), tab.label), self._ov.dir, tab.path,
-        function(target, label)
-            self:ask{ field = "_ov_merge", title = string.format(_("Merge into \u{201C}%s\u{201D}?"), label),
-                text = string.format(_("The %d pages of \u{201C}%s\u{201D} are added at the end of \u{201C}%s\u{201D}, and \u{201C}%s\u{201D} goes to the trash."),
-                    src:count(), tab.label, label, tab.label),
-                ok_text = _("Merge"), on_ok = function()
-                    local list = {}
-                    for i, p in ipairs(src.pages) do list[i] = p end
-                    if not self:overviewAddPages(src, list, target) then return end
-                    local dir = self._ov.dir
-                    if self:trashPath(tab.path, false, dir) then
-                        self._ov.docs[tab.path] = nil
-                        self._ov.path = target
-                    end
-                    self:refreshOverview(true)
-                    self:showNotice(string.format(_("Merged into \u{201C}%s\u{201D}"), label))
-                end }
+        function(target, label) self:overviewAskMerge(tab, src, target, label) end)
+end
+
+-- The question before a merge: one row per answer, each saying what happens
+-- to the two notebooks. The original of the one merged in is the notebook
+-- itself, left where it is instead of going to the trash; the original of the
+-- one merged into is a copy of its file made just before.
+function InkAwayView:overviewAskMerge(tab, src, target, label)
+    local field = "_ov_merge"
+    local content_w = self:sheetWidth()
+    local function close() self:closeSheet(field) end
+    local a, b = tab.label, label
+    local n = src:count()
+    local intro = n == 1 and string.format(_("The page of \u{201C}%s\u{201D} is added at the end of \u{201C}%s\u{201D}."), a, b)
+        or string.format(_("The %d pages of \u{201C}%s\u{201D} are added at the end of \u{201C}%s\u{201D}."), n, a, b)
+    intro = intro .. " " .. _("Do you also want to keep the notebooks as they are now?")
+    local stays = string.format(_("\u{201C}%s\u{201D} stays as it is."), a)
+    local copied = string.format(_("A copy of \u{201C}%s\u{201D} as it is now is kept."), b)
+    local trashed = string.format(_("\u{201C}%s\u{201D} goes to the trash for %d days."), a, require("ink/trash").KEEP_DAYS)
+    local choices = {
+        { _("Keep both originals"), { stays, copied }, "duplicate", true, true },
+        { string.format(_("Keep only the original of \u{201C}%s\u{201D}"), a), { stays }, "notebook", true, false },
+        { string.format(_("Keep only the original of \u{201C}%s\u{201D}"), b), { copied, trashed }, "notebook", false, true },
+        { _("Don't keep any original"), { trashed }, "trash", false, false },
+    }
+    local build = function()
+        local S = function(px) return Device.screen:scaleBySize(px) end
+        local g = VerticalGroup:new{ align = "left",
+            self:sheetTitle(string.format(_("Merge into \u{201C}%s\u{201D}?"), b), content_w, _("Cancel"), close),
+            VerticalSpan:new{ width = S(8) },
+            TextBoxWidget:new{ text = intro, width = content_w,
+                face = Font:getFace("cfont", 16) } }
+        for _, c in ipairs(choices) do
+            table.insert(g, VerticalSpan:new{ width = S(10) })
+            table.insert(g, self:listRow(c[3], c[1], c[2], content_w, function()
+                close()
+                self:overviewMerge(tab, src, target, label, c[4], c[5])
+            end))
+        end
+        return g
+    end
+    self:showSheet(field, build)
+    self[field].text = intro
+    self[field].choices = choices
+end
+
+-- Merge the notebook on `tab` into the one at `target`: its pages go at the
+-- end there. keep_src leaves it where it is (otherwise it goes to the trash);
+-- keep_dest first saves a copy of the target beside it, "<name> (before
+-- merging)". The overview then shows the merged notebook.
+function InkAwayView:overviewMerge(tab, src, target, label, keep_src, keep_dest)
+    local dir = self._ov.dir
+    local copy
+    if keep_dest then
+        if target == self.doc_path and self.notebook then
+            self:nbSyncOut()
+            self:saveDocument()
+        end
+        local tdir = Storage.dirName(target)
+        copy = Storage.uniquePath(tdir, Storage.stem(target) .. " " .. _("(before merging)"), Project.EXT)
+        local ok, err = Storage.copyFile(target, copy)
+        if not ok then
+            self:tell(_("Could not save.\n") .. tostring(err))
+            return
+        end
+        -- (listed just after the notebook it copies)
+        local name, after = Storage.baseName(copy), Storage.baseName(target)
+        Folder.update(tdir, function(d)
+            for i, o in ipairs(d.order) do
+                if o == after then table.insert(d.order, i + 1, name); return end
+            end
+            Folder.add(d, name)
         end)
+    end
+    local list = {}
+    for i, p in ipairs(src.pages) do list[i] = p end
+    if not self:overviewAddPages(src, list, target) then return end
+    if not keep_src and self:trashPath(tab.path, false, dir) then self._ov.docs[tab.path] = nil end
+    self._ov.path = target
+    self:refreshOverview(true)
+    self:showNotice(copy and string.format(_("Merged into \u{201C}%s\u{201D}. The original is \u{201C}%s\u{201D}."),
+        label, Storage.stem(copy)) or string.format(_("Merged into \u{201C}%s\u{201D}"), label), copy and 4 or nil)
 end
 
 ------------------------------------------------------------------------------

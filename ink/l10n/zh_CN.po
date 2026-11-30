@@ -246,6 +246,10 @@ msgid "(Handwritten note)"
 msgstr "（手写笔记）"
 
 #: ink/view/overview.lua
+msgid "(before merging)"
+msgstr "（合并前）"
+
+#: ink/view/overview.lua
 msgid "(part)"
 msgstr "（部分）"
 
@@ -387,6 +391,11 @@ msgstr "粘贴或添加到页面的剪贴内容会先复制进页面内，不会
 #: ink/guide.lua
 msgid "A contents page"
 msgstr "目录页"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "A copy of “%s” as it is now is kept."
+msgstr "保留一份“%s”当前状态的副本。"
 
 #: ink/view/layers.lua
 #, lua-format
@@ -1605,9 +1614,17 @@ msgstr "断开 %1 的连接？"
 msgid "Disconnect and connect again, and tap Allow when asked."
 msgstr "断开重连，弹窗时点击允许。"
 
+#: ink/view/overview.lua
+msgid "Do you also want to keep the notebooks as they are now?"
+msgstr "是否同时保留笔记本当前的样子？"
+
 #: ink/view/receive.lua
 msgid "Don't ask again"
 msgstr "不再询问"
+
+#: ink/view/overview.lua
+msgid "Don't keep any original"
+msgstr "不保留任何原件"
 
 #: ink/view/settings.lua
 msgid "Don't show this again"
@@ -2777,6 +2794,10 @@ msgstr "保留为图片：在有墨迹的 %d 页上叠加墨迹图片，和你�
 msgid "Keep both"
 msgstr "保留两个版本"
 
+#: ink/view/overview.lua
+msgid "Keep both originals"
+msgstr "保留两个原件"
+
 #: ink/view/settings.lua
 msgid "Keep colours in night mode"
 msgstr "夜间模式保留颜色"
@@ -2788,6 +2809,11 @@ msgstr "保留时长（天）"
 #: ink/view/dialogs.lua
 msgid "Keep going"
 msgstr "继续"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Keep only the original of “%s”"
+msgstr "只保留“%s”的原件"
 
 #: ink/view/sync.lua
 msgid "Keep the other reader's version"
@@ -3159,7 +3185,6 @@ msgid "Meeting notes"
 msgstr "会议笔记"
 
 #: ink/view/layers.lua
-#: ink/view/overview.lua
 msgid "Merge"
 msgstr "合并图层"
 
@@ -3185,6 +3210,11 @@ msgstr "将“%s”合并到"
 #, lua-format
 msgid "Merged into “%s”"
 msgstr "已合并到“%s”"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Merged into “%s”. The original is “%s”."
+msgstr "已合并到“%s”。原件为“%s”。"
 
 #: ink/view/stickers.lua
 msgid "Mine"
@@ -5306,8 +5336,8 @@ msgstr "你的 %2 应用的 %1"
 
 #: ink/view/overview.lua
 #, lua-format
-msgid "The %d pages of “%s” are added at the end of “%s”, and “%s” goes to the trash."
-msgstr "共 %d 页（来自“%s”）将添加到“%s”末尾，“%s”将移到回收站。"
+msgid "The %d pages of “%s” are added at the end of “%s”."
+msgstr "共 %d 页：“%s”的页面将添加到“%s”的末尾。"
 
 #: ink/guide.lua
 msgid "The + and − in the corner zoom in and out, and so does a pinch."
@@ -5517,6 +5547,11 @@ msgstr "页面菜单"
 #: ink/guide.lua
 msgid "The page menu, Make a contents page: every titled page becomes a link to it. Go to the contents page is there too, and can be a gesture."
 msgstr "页面菜单 - 生成目录页：所有带标题的页面自动生成跳转链接。也可以设置手势直达目录页。"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "The page of “%s” is added at the end of “%s”."
+msgstr "“%s”的页面将添加到“%s”的末尾。"
 
 #: ink/view/links.lua
 msgid "The page this leads to is no longer there."
@@ -6416,10 +6451,20 @@ msgstr "每周"
 msgid "“%s” already exists. Replace it?"
 msgstr "“%s”已存在，是否覆盖？"
 
+#: ink/view/overview.lua
+#, lua-format
+msgid "“%s” goes to the trash for %d days."
+msgstr "“%s”将移到回收站，保留 %d 天。"
+
 #: ink/view/document.lua
 #, lua-format
 msgid "“%s” is in Library: Imported only holds what you sent"
 msgstr "“%s”在资料库中：导入文件夹仅保存你主动导入的内容"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "“%s” stays as it is."
+msgstr "“%s”保持不变。"
 
 #: ink/reader/hlcolour.lua
 msgid "‹ End"

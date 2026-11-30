@@ -22,7 +22,8 @@ versions marked *Prerelease* were test builds.
 - Choose several pages at once (#93): in Browse, Select, then tap pages to move
   them together to a page number, move or copy them to another notebook, make a
   new notebook of them, or delete them. A notebook's tab has Merge into, which
-  adds all its pages to another notebook.
+  adds all its pages to another notebook and asks first which originals to
+  keep: both, either one, or none.
 - Type a value (#93): tap the number beside a slider to type it, any value from
   its least to its most, not only the steps. A pen's size is typed in mm.
 - A dog-ear without closing the toolbar (#95): tap the page's top right corner

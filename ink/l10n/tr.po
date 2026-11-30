@@ -246,6 +246,10 @@ msgid "(Handwritten note)"
 msgstr "(El yazısı not)"
 
 #: ink/view/overview.lua
+msgid "(before merging)"
+msgstr "(birleştirmeden önce)"
+
+#: ink/view/overview.lua
 msgid "(part)"
 msgstr "(bölüm)"
 
@@ -387,6 +391,11 @@ msgstr "Bir sayfaya yapıştırdığın veya eklediğin kırpıntı önce oraya 
 #: ink/guide.lua
 msgid "A contents page"
 msgstr "İçindekiler sayfası"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "A copy of “%s” as it is now is kept."
+msgstr "“%s” defterinin şimdiki hâliyle bir kopyası saklanır."
 
 #: ink/view/layers.lua
 #, lua-format
@@ -1605,9 +1614,17 @@ msgstr "%1 bağlantısı kesilsin mi?"
 msgid "Disconnect and connect again, and tap Allow when asked."
 msgstr "Bağlantıyı kesip yeniden bağlanın ve sorulduğunda İzin ver'e dokunun."
 
+#: ink/view/overview.lua
+msgid "Do you also want to keep the notebooks as they are now?"
+msgstr "Defterlerin şimdiki hâllerini de saklamak ister misiniz?"
+
 #: ink/view/receive.lua
 msgid "Don't ask again"
 msgstr "Bir daha sorma"
+
+#: ink/view/overview.lua
+msgid "Don't keep any original"
+msgstr "Hiçbir orijinali saklama"
 
 #: ink/view/settings.lua
 msgid "Don't show this again"
@@ -2777,6 +2794,10 @@ msgstr "“Resim olarak tut”, bunların bulunduğu %d sayfanın üzerine müre
 msgid "Keep both"
 msgstr "İkisini de koru"
 
+#: ink/view/overview.lua
+msgid "Keep both originals"
+msgstr "İki orijinali de sakla"
+
 #: ink/view/settings.lua
 msgid "Keep colours in night mode"
 msgstr "Gece modunda renkleri koru"
@@ -2788,6 +2809,11 @@ msgstr "Saklama süresi (gün)"
 #: ink/view/dialogs.lua
 msgid "Keep going"
 msgstr "Devam et"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Keep only the original of “%s”"
+msgstr "Yalnızca “%s” orijinalini sakla"
 
 #: ink/view/sync.lua
 msgid "Keep the other reader's version"
@@ -3159,7 +3185,6 @@ msgid "Meeting notes"
 msgstr "Toplantı notları"
 
 #: ink/view/layers.lua
-#: ink/view/overview.lua
 msgid "Merge"
 msgstr "Birleştir"
 
@@ -3185,6 +3210,11 @@ msgstr "“%s” şununla birleşsin"
 #, lua-format
 msgid "Merged into “%s”"
 msgstr "“%s” ile birleştirildi"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Merged into “%s”. The original is “%s”."
+msgstr "“%s” ile birleştirildi. Orijinali: “%s”."
 
 #: ink/view/stickers.lua
 msgid "Mine"
@@ -5306,8 +5336,8 @@ msgstr "%2 uygulamanızın %1 değeri."
 
 #: ink/view/overview.lua
 #, lua-format
-msgid "The %d pages of “%s” are added at the end of “%s”, and “%s” goes to the trash."
-msgstr "%d sayfa (“%s” defterinden) “%s” sonuna eklenir ve “%s” çöp kutusuna gider."
+msgid "The %d pages of “%s” are added at the end of “%s”."
+msgstr "%d sayfa, “%s” defterinden “%s” defterinin sonuna eklenir."
 
 #: ink/guide.lua
 msgid "The + and − in the corner zoom in and out, and so does a pinch."
@@ -5517,6 +5547,11 @@ msgstr "Sayfa menüsü"
 #: ink/guide.lua
 msgid "The page menu, Make a contents page: every titled page becomes a link to it. Go to the contents page is there too, and can be a gesture."
 msgstr "Sayfa menüsü, İçindekiler sayfası oluştur: başlığı olan her sayfa ona bir bağlantı olur. İçindekiler sayfasına git de orada ve bir hareket olabilir."
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "The page of “%s” is added at the end of “%s”."
+msgstr "“%s” defterinin sayfası “%s” defterinin sonuna eklenir."
 
 #: ink/view/links.lua
 msgid "The page this leads to is no longer there."
@@ -6416,10 +6451,20 @@ msgstr "haftalık"
 msgid "“%s” already exists. Replace it?"
 msgstr "“%s” zaten var. Değiştirilsin mi?"
 
+#: ink/view/overview.lua
+#, lua-format
+msgid "“%s” goes to the trash for %d days."
+msgstr "“%s” çöp kutusuna taşınır ve orada %d gün kalır."
+
 #: ink/view/document.lua
 #, lua-format
 msgid "“%s” is in Library: Imported only holds what you sent"
 msgstr "“%s” Kitaplık içinde: Alınanlar yalnızca gönderdiklerinizi tutar"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "“%s” stays as it is."
+msgstr "“%s” olduğu gibi kalır."
 
 #: ink/reader/hlcolour.lua
 msgid "‹ End"

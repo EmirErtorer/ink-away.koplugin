@@ -246,6 +246,10 @@ msgid "(Handwritten note)"
 msgstr "(Рукописная заметка)"
 
 #: ink/view/overview.lua
+msgid "(before merging)"
+msgstr "(до объединения)"
+
+#: ink/view/overview.lua
 msgid "(part)"
 msgstr "(часть)"
 
@@ -387,6 +391,11 @@ msgstr "Фрагмент, который вы вставляете или доб
 #: ink/guide.lua
 msgid "A contents page"
 msgstr "Страница оглавления"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "A copy of “%s” as it is now is kept."
+msgstr "Сохраняется копия «%s» в нынешнем виде."
 
 #: ink/view/layers.lua
 #, lua-format
@@ -1605,9 +1614,17 @@ msgstr "Отключить %1?"
 msgid "Disconnect and connect again, and tap Allow when asked."
 msgstr "Отключитесь и подключитесь снова, нажав «Разрешить», когда появится запрос."
 
+#: ink/view/overview.lua
+msgid "Do you also want to keep the notebooks as they are now?"
+msgstr "Сохранить также блокноты в нынешнем виде?"
+
 #: ink/view/receive.lua
 msgid "Don't ask again"
 msgstr "Больше не спрашивать"
+
+#: ink/view/overview.lua
+msgid "Don't keep any original"
+msgstr "Не сохранять оригиналы"
 
 #: ink/view/settings.lua
 msgid "Don't show this again"
@@ -2777,6 +2794,10 @@ msgstr "«Оставить как изображения» накладывае�
 msgid "Keep both"
 msgstr "Оставить обе"
 
+#: ink/view/overview.lua
+msgid "Keep both originals"
+msgstr "Сохранить оба оригинала"
+
 #: ink/view/settings.lua
 msgid "Keep colours in night mode"
 msgstr "Сохранять цвета в ночном режиме"
@@ -2788,6 +2809,11 @@ msgstr "Хранить (дней)"
 #: ink/view/dialogs.lua
 msgid "Keep going"
 msgstr "Продолжить"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Keep only the original of “%s”"
+msgstr "Сохранить только оригинал «%s»"
 
 #: ink/view/sync.lua
 msgid "Keep the other reader's version"
@@ -3159,7 +3185,6 @@ msgid "Meeting notes"
 msgstr "Заметки о встрече"
 
 #: ink/view/layers.lua
-#: ink/view/overview.lua
 msgid "Merge"
 msgstr "Объединить"
 
@@ -3185,6 +3210,11 @@ msgstr "Объединить «%s» с"
 #, lua-format
 msgid "Merged into “%s”"
 msgstr "Объединено с «%s»"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Merged into “%s”. The original is “%s”."
+msgstr "Объединено с «%s». Оригинал: «%s»."
 
 #: ink/view/stickers.lua
 msgid "Mine"
@@ -5306,8 +5336,8 @@ msgstr "%1 вашего приложения %2."
 
 #: ink/view/overview.lua
 #, lua-format
-msgid "The %d pages of “%s” are added at the end of “%s”, and “%s” goes to the trash."
-msgstr "Страницы (%d) из «%s» добавятся в конец «%s», а «%s» попадёт в корзину."
+msgid "The %d pages of “%s” are added at the end of “%s”."
+msgstr "Страницы (%d) из «%s» добавляются в конец «%s»."
 
 #: ink/guide.lua
 msgid "The + and − in the corner zoom in and out, and so does a pinch."
@@ -5517,6 +5547,11 @@ msgstr "Меню страницы"
 #: ink/guide.lua
 msgid "The page menu, Make a contents page: every titled page becomes a link to it. Go to the contents page is there too, and can be a gesture."
 msgstr "Меню страницы, «Создать страницу оглавления»: каждая страница с названием становится ссылкой на него. «Перейти к оглавлению» тоже там и может быть жестом."
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "The page of “%s” is added at the end of “%s”."
+msgstr "Страница из «%s» добавляется в конец «%s»."
 
 #: ink/view/links.lua
 msgid "The page this leads to is no longer there."
@@ -6416,10 +6451,20 @@ msgstr "недельный"
 msgid "“%s” already exists. Replace it?"
 msgstr "«%s» уже существует. Заменить?"
 
+#: ink/view/overview.lua
+#, lua-format
+msgid "“%s” goes to the trash for %d days."
+msgstr "«%s» попадёт в корзину (дней: %d)."
+
 #: ink/view/document.lua
 #, lua-format
 msgid "“%s” is in Library: Imported only holds what you sent"
 msgstr "«%s» в разделе «Библиотека»: «Полученные» хранит только то, что вы отправили"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "“%s” stays as it is."
+msgstr "«%s» остаётся как есть."
 
 #: ink/reader/hlcolour.lua
 msgid "‹ End"

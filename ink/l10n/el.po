@@ -246,6 +246,10 @@ msgid "(Handwritten note)"
 msgstr "(Χειρόγραφη σημείωση)"
 
 #: ink/view/overview.lua
+msgid "(before merging)"
+msgstr "(πριν από τη συγχώνευση)"
+
+#: ink/view/overview.lua
 msgid "(part)"
 msgstr "(μέρος)"
 
@@ -387,6 +391,11 @@ msgstr "Ένα απόσπασμα που επικολλάς ή προσθέτε�
 #: ink/guide.lua
 msgid "A contents page"
 msgstr "Μια σελίδα περιεχομένων"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "A copy of “%s” as it is now is kept."
+msgstr "Κρατιέται ένα αντίγραφο του «%s» όπως είναι τώρα."
 
 #: ink/view/layers.lua
 #, lua-format
@@ -1605,9 +1614,17 @@ msgstr "Αποσύνδεση από το %1;"
 msgid "Disconnect and connect again, and tap Allow when asked."
 msgstr "Αποσυνδεθείτε και συνδεθείτε ξανά, και πατήστε Να επιτρέπεται όταν σας ρωτήσει."
 
+#: ink/view/overview.lua
+msgid "Do you also want to keep the notebooks as they are now?"
+msgstr "Θέλετε να κρατήσετε και τα σημειωματάρια όπως είναι τώρα;"
+
 #: ink/view/receive.lua
 msgid "Don't ask again"
 msgstr "Να μην ξαναρωτήσει"
+
+#: ink/view/overview.lua
+msgid "Don't keep any original"
+msgstr "Να μην κρατηθεί κανένα πρωτότυπο"
 
 #: ink/view/settings.lua
 msgid "Don't show this again"
@@ -2777,6 +2794,10 @@ msgstr "Η «Διατήρηση ως εικόνες» βάζει μια εικό
 msgid "Keep both"
 msgstr "Διατήρηση και των δύο"
 
+#: ink/view/overview.lua
+msgid "Keep both originals"
+msgstr "Να κρατηθούν και τα δύο πρωτότυπα"
+
 #: ink/view/settings.lua
 msgid "Keep colours in night mode"
 msgstr "Διατήρηση χρωμάτων στη νυχτερινή λειτουργία"
@@ -2788,6 +2809,11 @@ msgstr "Διατήρηση για (ημέρες)"
 #: ink/view/dialogs.lua
 msgid "Keep going"
 msgstr "Συνέχεια"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Keep only the original of “%s”"
+msgstr "Να κρατηθεί μόνο το πρωτότυπο του «%s»"
 
 #: ink/view/sync.lua
 msgid "Keep the other reader's version"
@@ -3159,7 +3185,6 @@ msgid "Meeting notes"
 msgstr "Σημειώσεις σύσκεψης"
 
 #: ink/view/layers.lua
-#: ink/view/overview.lua
 msgid "Merge"
 msgstr "Συγχώνευση"
 
@@ -3185,6 +3210,11 @@ msgstr "Συγχώνευση του «%s» σε"
 #, lua-format
 msgid "Merged into “%s”"
 msgstr "Συγχωνεύτηκε στο «%s»"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Merged into “%s”. The original is “%s”."
+msgstr "Συγχωνεύτηκε στο «%s». Το πρωτότυπο είναι το «%s»."
 
 #: ink/view/stickers.lua
 msgid "Mine"
@@ -5306,8 +5336,8 @@ msgstr "%1 της εφαρμογής σας %2."
 
 #: ink/view/overview.lua
 #, lua-format
-msgid "The %d pages of “%s” are added at the end of “%s”, and “%s” goes to the trash."
-msgstr "Οι %d σελίδες του «%s» προστίθενται στο τέλος του «%s» και το «%s» πηγαίνει στον κάδο."
+msgid "The %d pages of “%s” are added at the end of “%s”."
+msgstr "Οι %d σελίδες του «%s» προστίθενται στο τέλος του «%s»."
 
 #: ink/guide.lua
 msgid "The + and − in the corner zoom in and out, and so does a pinch."
@@ -5517,6 +5547,11 @@ msgstr "Το μενού της σελίδας"
 #: ink/guide.lua
 msgid "The page menu, Make a contents page: every titled page becomes a link to it. Go to the contents page is there too, and can be a gesture."
 msgstr "Το μενού της σελίδας, Δημιουργία σελίδας περιεχομένων: κάθε σελίδα με τίτλο γίνεται σύνδεσμος προς αυτήν. Η Μετάβαση στη σελίδα περιεχομένων είναι κι εκεί και μπορεί να γίνει χειρονομία."
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "The page of “%s” is added at the end of “%s”."
+msgstr "Η σελίδα του «%s» προστίθεται στο τέλος του «%s»."
 
 #: ink/view/links.lua
 msgid "The page this leads to is no longer there."
@@ -6416,10 +6451,20 @@ msgstr "εβδομαδιαίο"
 msgid "“%s” already exists. Replace it?"
 msgstr "Το «%s» υπάρχει ήδη. Να αντικατασταθεί;"
 
+#: ink/view/overview.lua
+#, lua-format
+msgid "“%s” goes to the trash for %d days."
+msgstr "Το «%s» πηγαίνει στον κάδο για %d ημέρες."
+
 #: ink/view/document.lua
 #, lua-format
 msgid "“%s” is in Library: Imported only holds what you sent"
 msgstr "Το «%s» είναι στη Βιβλιοθήκη: τα Εισαγμένα κρατούν μόνο ό,τι στείλατε"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "“%s” stays as it is."
+msgstr "Το «%s» μένει όπως είναι."
 
 #: ink/reader/hlcolour.lua
 msgid "‹ End"

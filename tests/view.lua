@@ -4745,6 +4745,10 @@ do
     stroke(view, 100, 100)
     view.notebook.pages[1].title = "w1"
     view:renameDocument("Ideas"); view:saveDocument()
+    view:newNotebook("lines", DIR)
+    stroke(view, 100, 100)
+    view.notebook.pages[1].title = "e1"
+    view:renameDocument("Extra"); view:saveDocument()
     view:openDocument(DIR .. "/Journal.inkaway")
     view:nbGoTo(5)
     local function titles(path)
@@ -4806,15 +4810,76 @@ do
     ov.actions[2][2]()
     ok(view._ov.picked == nil and ov.items[1].checked == nil, "picking: Done ends choosing")
 
-    -- merge a whole notebook into another
-    local week
-    for _, tab in ipairs(ov.tabs) do if tab.label == "Week 1" then week = tab end end
-    view:overviewTabMenu(week)
-    ok(pressIn(UIManager.shown, "Merge into\u{2026}"), "merge: a notebook's tab offers Merge into")
-    pressIn(view._list, "Journal")
-    UIManager.shown.ok_callback()
-    ok(titles(view.doc_path) == "p1 p5 p2 p4", "merge: its pages are added at the end of the other")
-    ok(not Storage.exists(DIR .. "/Week 1.inkaway"), "merge: and it goes to the trash")
+    -- merge a whole notebook into another, asked which originals to keep
+    local function tabOf(label)
+        for _, tab in ipairs(ov.tabs) do if tab.label == label then return tab end end
+    end
+    local function merge(a, b, answer)
+        view:overviewTabMenu(tabOf(a))
+        if not pressIn(UIManager.shown, "Merge into\u{2026}") then return false end
+        if not pressIn(view._list, b) then return false end
+        return answer == nil or pressIn(view._ov_merge, answer)
+    end
+    local function exists(name) return Storage.exists(DIR .. "/" .. name .. ".inkaway") end
+    local function after(name, prev)
+        local order = Folder.load(DIR).order or {}
+        for i, n in ipairs(order) do if n == name .. ".inkaway" then return order[i - 1] == prev .. ".inkaway" end end
+        return false
+    end
+    ok(merge("Week 1", "Journal"), "merge: a notebook's tab offers Merge into, then the notebooks")
+    local said = textIn(view._ov_merge)
+    ok(said:find("The 2 pages of \u{201C}Week 1\u{201D} are added at the end of \u{201C}Journal\u{201D}.", 1, true)
+        and said:find("keep the notebooks as they are now", 1, true), "merge: the question says what a merge does")
+    for _, t in ipairs({ "Keep both originals", "Keep only the original of \u{201C}Week 1\u{201D}",
+        "Keep only the original of \u{201C}Journal\u{201D}", "Don't keep any original" }) do
+        ok(findButton(view._ov_merge, t) ~= nil, "merge: one of the answers is " .. t)
+    end
+    ok(said:find("\u{201C}Week 1\u{201D} stays as it is.", 1, true)
+        and said:find("A copy of \u{201C}Journal\u{201D} as it is now is kept.", 1, true)
+        and said:find("\u{201C}Week 1\u{201D} goes to the trash for 30 days.", 1, true),
+        "merge: each answer says what happens to each notebook")
+    BB.out_of_bounds = 0
+    view._ov_merge:paintTo(Screen.bb, 0, 0)
+    ok(BB.out_of_bounds == 0, "merge: the question paints in bounds")
+    pressIn(view._ov_merge, "Cancel")
+    ok(view._ov_merge == nil and titles(view.doc_path) == "p1 p5" and exists("Week 1"),
+        "merge: Cancel changes nothing")
+
+    -- keeping neither: into the open notebook, the other to the trash
+    ok(merge("Week 1", "Journal", "Don't keep any original"), "merge: Don't keep any original")
+    ok(titles(view.doc_path) == "p1 p5 p2 p4" and titles(DIR .. "/Journal.inkaway") == "p1 p5 p2 p4",
+        "merge: its pages are added at the end of the other, saved")
+    ok(not exists("Week 1") and not exists("Journal (before merging)"), "merge: and it goes to the trash, no copy made")
+    ok(view._ov.path == view.doc_path, "merge: the overview shows the merged notebook")
+
+    -- keeping both: the open notebook is copied first, the other stays
+    ok(merge("Ideas", "Journal", "Keep both originals"), "merge: Keep both originals")
+    ok(titles(view.doc_path) == "p1 p5 p2 p4 w1 p3", "merge (both): the pages are added")
+    ok(exists("Ideas") and titles(DIR .. "/Ideas.inkaway") == "w1 p3", "merge (both): the one merged in stays as it was")
+    ok(exists("Journal (before merging)") and titles(DIR .. "/Journal (before merging).inkaway") == "p1 p5 p2 p4",
+        "merge (both): a copy of the other as it was is kept")
+    ok(after("Journal (before merging)", "Journal"), "merge (both): the copy is listed just after it")
+    ok(tabOf("Journal (before merging)") ~= nil, "merge (both): and shows as a tab")
+
+    -- keeping only the one merged in, into a notebook that is not open
+    ok(merge("Extra", "Ideas", "Keep only the original of \u{201C}Extra\u{201D}"), "merge: keep only the first original")
+    ok(titles(DIR .. "/Ideas.inkaway") == "w1 p3 e1" and titles(DIR .. "/Extra.inkaway") == "e1"
+        and not exists("Ideas (before merging)"), "merge (first): it stays, the other gets its pages, no copy")
+    ok(view._ov.path == DIR .. "/Ideas.inkaway", "merge (first): the overview shows the merged notebook")
+
+    -- keeping only the one merged into
+    ok(merge("Extra", "Ideas", "Keep only the original of \u{201C}Ideas\u{201D}"), "merge: keep only the second original")
+    ok(titles(DIR .. "/Ideas.inkaway") == "w1 p3 e1 e1" and titles(DIR .. "/Ideas (before merging).inkaway") == "w1 p3 e1",
+        "merge (second): a copy of it as it was is kept")
+    ok(not exists("Extra"), "merge (second): the one merged in goes to the trash")
+
+    -- the open notebook merged into another and kept: it stays open
+    local open_path = view.doc_path
+    ok(merge("Journal", "Ideas (before merging)", "Keep only the original of \u{201C}Journal\u{201D}"),
+        "merge: the open notebook into another")
+    ok(view.doc_path == open_path and titles(open_path) == "p1 p5 p2 p4 w1 p3"
+        and titles(DIR .. "/Ideas (before merging).inkaway") == "w1 p3 e1 p1 p5 p2 p4 w1 p3",
+        "merge: kept, the open notebook stays open and as it was")
     ov:close()
     UIManager:close(view)
     G_reader_settings.data.inkaway_library_dir = TestEnv.libraryDir()

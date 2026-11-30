@@ -245,6 +245,10 @@ msgid "(Handwritten note)"
 msgstr ""
 
 #: ink/view/overview.lua
+msgid "(before merging)"
+msgstr ""
+
+#: ink/view/overview.lua
 msgid "(part)"
 msgstr ""
 
@@ -385,6 +389,11 @@ msgstr ""
 
 #: ink/guide.lua
 msgid "A contents page"
+msgstr ""
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "A copy of “%s” as it is now is kept."
 msgstr ""
 
 #: ink/view/layers.lua
@@ -1594,8 +1603,16 @@ msgstr ""
 msgid "Disconnect and connect again, and tap Allow when asked."
 msgstr ""
 
+#: ink/view/overview.lua
+msgid "Do you also want to keep the notebooks as they are now?"
+msgstr ""
+
 #: ink/view/receive.lua
 msgid "Don't ask again"
+msgstr ""
+
+#: ink/view/overview.lua
+msgid "Don't keep any original"
 msgstr ""
 
 #: ink/view/settings.lua
@@ -2752,6 +2769,10 @@ msgstr ""
 msgid "Keep both"
 msgstr ""
 
+#: ink/view/overview.lua
+msgid "Keep both originals"
+msgstr ""
+
 #: ink/view/settings.lua
 msgid "Keep colours in night mode"
 msgstr ""
@@ -2762,6 +2783,11 @@ msgstr ""
 
 #: ink/view/dialogs.lua
 msgid "Keep going"
+msgstr ""
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Keep only the original of “%s”"
 msgstr ""
 
 #: ink/view/sync.lua
@@ -3134,7 +3160,6 @@ msgid "Meeting notes"
 msgstr ""
 
 #: ink/view/layers.lua
-#: ink/view/overview.lua
 msgid "Merge"
 msgstr ""
 
@@ -3159,6 +3184,11 @@ msgstr ""
 #: ink/view/overview.lua
 #, lua-format
 msgid "Merged into “%s”"
+msgstr ""
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Merged into “%s”. The original is “%s”."
 msgstr ""
 
 #: ink/view/stickers.lua
@@ -5260,7 +5290,7 @@ msgstr ""
 
 #: ink/view/overview.lua
 #, lua-format
-msgid "The %d pages of “%s” are added at the end of “%s”, and “%s” goes to the trash."
+msgid "The %d pages of “%s” are added at the end of “%s”."
 msgstr ""
 
 #: ink/guide.lua
@@ -5468,6 +5498,11 @@ msgstr ""
 
 #: ink/guide.lua
 msgid "The page menu, Make a contents page: every titled page becomes a link to it. Go to the contents page is there too, and can be a gesture."
+msgstr ""
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "The page of “%s” is added at the end of “%s”."
 msgstr ""
 
 #: ink/view/links.lua
@@ -6361,9 +6396,19 @@ msgstr ""
 msgid "“%s” already exists. Replace it?"
 msgstr ""
 
+#: ink/view/overview.lua
+#, lua-format
+msgid "“%s” goes to the trash for %d days."
+msgstr ""
+
 #: ink/view/document.lua
 #, lua-format
 msgid "“%s” is in Library: Imported only holds what you sent"
+msgstr ""
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "“%s” stays as it is."
 msgstr ""
 
 #: ink/reader/hlcolour.lua

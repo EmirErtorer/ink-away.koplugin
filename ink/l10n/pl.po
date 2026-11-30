@@ -246,6 +246,10 @@ msgid "(Handwritten note)"
 msgstr "(Notatka odręczna)"
 
 #: ink/view/overview.lua
+msgid "(before merging)"
+msgstr "(przed scaleniem)"
+
+#: ink/view/overview.lua
 msgid "(part)"
 msgstr "(część)"
 
@@ -387,6 +391,11 @@ msgstr "Wycinek wklejony lub dodany do strony jest najpierw kopiowany do niej, w
 #: ink/guide.lua
 msgid "A contents page"
 msgstr "Strona spisu treści"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "A copy of “%s” as it is now is kept."
+msgstr "Zostaje kopia „%s” w obecnym stanie."
 
 #: ink/view/layers.lua
 #, lua-format
@@ -1605,9 +1614,17 @@ msgstr "Rozłączyć %1?"
 msgid "Disconnect and connect again, and tap Allow when asked."
 msgstr "Rozłącz i połącz ponownie, a gdy pojawi się pytanie, dotknij Zezwól."
 
+#: ink/view/overview.lua
+msgid "Do you also want to keep the notebooks as they are now?"
+msgstr "Czy zachować też notatniki w obecnym stanie?"
+
 #: ink/view/receive.lua
 msgid "Don't ask again"
 msgstr "Nie pytaj ponownie"
+
+#: ink/view/overview.lua
+msgid "Don't keep any original"
+msgstr "Nie zachowuj żadnego oryginału"
 
 #: ink/view/settings.lua
 msgid "Don't show this again"
@@ -2777,6 +2794,10 @@ msgstr "„Zachowaj jako obrazy” kładzie obraz twojego tuszu na stronach, kt�
 msgid "Keep both"
 msgstr "Zachowaj obie"
 
+#: ink/view/overview.lua
+msgid "Keep both originals"
+msgstr "Zachowaj oba oryginały"
+
 #: ink/view/settings.lua
 msgid "Keep colours in night mode"
 msgstr "Zachowaj kolory w trybie nocnym"
@@ -2788,6 +2809,11 @@ msgstr "Przechowuj przez (dni)"
 #: ink/view/dialogs.lua
 msgid "Keep going"
 msgstr "Kontynuuj"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Keep only the original of “%s”"
+msgstr "Zachowaj tylko oryginał „%s”"
 
 #: ink/view/sync.lua
 msgid "Keep the other reader's version"
@@ -3159,7 +3185,6 @@ msgid "Meeting notes"
 msgstr "Notatki ze spotkania"
 
 #: ink/view/layers.lua
-#: ink/view/overview.lua
 msgid "Merge"
 msgstr "Scal"
 
@@ -3185,6 +3210,11 @@ msgstr "Scal „%s” z"
 #, lua-format
 msgid "Merged into “%s”"
 msgstr "Scalono z „%s”"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "Merged into “%s”. The original is “%s”."
+msgstr "Scalono z „%s”. Oryginał to „%s”."
 
 #: ink/view/stickers.lua
 msgid "Mine"
@@ -5306,8 +5336,8 @@ msgstr "%1 Twojej aplikacji %2."
 
 #: ink/view/overview.lua
 #, lua-format
-msgid "The %d pages of “%s” are added at the end of “%s”, and “%s” goes to the trash."
-msgstr "Strony (%d) z „%s” zostaną dodane na końcu „%s”, a „%s” trafi do kosza."
+msgid "The %d pages of “%s” are added at the end of “%s”."
+msgstr "Strony (%d) z „%s” zostaną dodane na końcu „%s”."
 
 #: ink/guide.lua
 msgid "The + and − in the corner zoom in and out, and so does a pinch."
@@ -5517,6 +5547,11 @@ msgstr "Menu strony"
 #: ink/guide.lua
 msgid "The page menu, Make a contents page: every titled page becomes a link to it. Go to the contents page is there too, and can be a gesture."
 msgstr "Menu strony, Utwórz stronę spisu treści: każda strona z tytułem staje się łączem do niego. Przejdź do spisu treści też tam jest i może być gestem."
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "The page of “%s” is added at the end of “%s”."
+msgstr "Strona z „%s” zostanie dodana na końcu „%s”."
 
 #: ink/view/links.lua
 msgid "The page this leads to is no longer there."
@@ -6416,10 +6451,20 @@ msgstr "tygodniowy"
 msgid "“%s” already exists. Replace it?"
 msgstr "„%s” już istnieje. Zastąpić?"
 
+#: ink/view/overview.lua
+#, lua-format
+msgid "“%s” goes to the trash for %d days."
+msgstr "„%s” trafi do kosza (dni: %d)."
+
 #: ink/view/document.lua
 #, lua-format
 msgid "“%s” is in Library: Imported only holds what you sent"
 msgstr "„%s” jest w Biblioteka: Zaimportowane zawiera tylko to, co wysłałeś"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "“%s” stays as it is."
+msgstr "„%s” pozostaje bez zmian."
 
 #: ink/reader/hlcolour.lua
 msgid "‹ End"
