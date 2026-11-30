@@ -497,6 +497,21 @@ function ReaderInkView:fabAction(kind)
     return InkAwayView.fabAction(self, kind)
 end
 
+-- The page bookmarked, with the toolbar over the corner where the reader draws
+-- its dog-ear (at the top, or on the right): a small fold at the page's own
+-- corner instead, so a tap there shows what it did (#95).
+function ReaderInkView:paintDogear(bb)
+    local d = self:dogearRect()
+    local view = self.book and self.book.ui and self.book.ui.view
+    if not (d and view and view.dogear_visible) then return end
+    if d.y <= 0 and d.x + d.w >= self.screen_w then return end   -- (the reader's own shows)
+    local s = Screen:scaleBySize(22)
+    local x1, y0 = d.x + d.w, d.y
+    for i = 0, s - 1 do
+        bb:paintRect(x1 - s + i, y0 + i, s - i, 1, Blitbuffer.COLOR_BLACK)
+    end
+end
+
 -- The page's top right corner, where a tap toggles the dog-ear as it does in
 -- the reader (#95: a bookmark without closing the toolbar). As small as the
 -- reader's own bookmark zone or 64 px (scaled), whichever is smaller, so the
@@ -912,6 +927,7 @@ end
 
 -- The tab: a light rounded tab with a chevron pointing where the toolbar goes.
 function ReaderInkView:drawFabs(bb)
+    self:paintDogear(bb)
     if self._hl_preview then
         -- (only while the stroke is drawn: one called off leaves none behind)
         if self.capturing then self:paintHighlightPreview(bb) else self._hl_preview = nil end
