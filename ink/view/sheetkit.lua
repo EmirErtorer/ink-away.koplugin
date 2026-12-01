@@ -517,6 +517,66 @@ function InkAwayView:segmentedRow(options, current, width, onpick)
     return row
 end
 
+-- Tabs (the settings' Screen, Colour, Page and Files), drawn so they read as
+-- tabs and not as one more row of choices: each an icon and its name on the
+-- sheet itself, with no tile behind it; the open one black and bold with a thick
+-- bar of the theme colour under it, the others grey; and a hairline under the
+-- whole row, so what is below belongs to the open tab. `tabs` holds
+-- { value, label, icon }.
+function InkAwayView:tabBar(tabs, current, width, onpick)
+    local S = function(px) return Screen:scaleBySize(px) end
+    local a = Accent.get()
+    local n = #tabs
+    local cw = math.floor(width / n)
+    local isz, igap, bar_h = S(22), S(8), S(5)
+    local row = HorizontalGroup:new{ align = "top" }
+    local cell_h
+    for i, t in ipairs(tabs) do
+        local on = t[1] == current
+        local w = (i == n) and (width - cw * (n - 1)) or cw
+        local iw = t[3] and self:tileIcon(t[3], isz, false)
+        if iw and not on then iw.dim = true end   -- (grey, as its name is)
+        local text = TextWidget:new{ text = t[2], face = Font:getFace("cfont", 17), bold = on,
+            fgcolor = on and BLACK or LABEL, max_width = w - S(8) - (iw and isz + igap or 0) }
+        local label = text
+        if iw then
+            -- (fgcolor: a text Button's tap highlight inverts its label's colour)
+            label = HorizontalGroup:new{ align = "center", fgcolor = text.fgcolor,
+                iw, HorizontalSpan:new{ width = igap }, text }
+        end
+        local lh = math.max(isz, text:getSize().h)
+        -- the bar runs under the tab's icon and name, a little past each end
+        local bar
+        local bw = math.min(w - S(4), label:getSize().w + 2 * S(10))
+        if on and a.chromatic then
+            bar = Theme.keep(imageLabel(Accent.shape(bw, bar_h, math.floor(bar_h / 2)), bw, bar_h, true),
+                math.floor(bar_h / 2))   -- the theme colour stays itself in dark
+        elseif on then
+            -- (a widget that is as wide as it paints: a FrameContainer reports its
+            -- content's size, so the row would centre it wrongly)
+            local bb = Blitbuffer.new(bw, bar_h, Blitbuffer.TYPE_BB8A)   -- starts fully clear
+            bb:paintRoundedRect(0, 0, bw, bar_h, a.fill, math.floor(bar_h / 2))
+            bar = imageLabel(bb, bw, bar_h, true)
+        else
+            bar = VerticalSpan:new{ width = bar_h }
+        end
+        local cell = VerticalGroup:new{ align = "center", fgcolor = text.fgcolor,
+            VerticalSpan:new{ width = S(8) },
+            CenterContainer:new{ dimen = Geom:new{ w = w, h = lh }, label },
+            VerticalSpan:new{ width = S(10) },
+            bar }
+        cell_h = cell:getSize().h
+        local b = Button:new{ text = "", width = w, height = cell_h, bordersize = 0, radius = S(8),
+            background = WHITE, margin = 0, padding = 0, show_parent = self,
+            callback = function() if not on then onpick(t[1]) end end }
+        self:setButtonLabel(b, cell)
+        table.insert(row, b)
+    end
+    local line = FrameContainer:new{ background = HINT, bordersize = 0, padding = 0, margin = 0,
+        width = width, height = math.max(1, S(1)), VerticalSpan:new{ width = math.max(1, S(1)) } }
+    return VerticalGroup:new{ align = "left", row, line }
+end
+
 -- A tappable rounded tile filled with `rgb`. A grey uses a Color8 fill, rounded
 -- in C. KOReader rounds an RGB32 fill pixel by pixel in Lua, which is slow, so a
 -- colour tile is drawn once into an image and reused for every later paint. Its

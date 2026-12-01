@@ -55,6 +55,12 @@ versions marked *Prerelease* were test builds.
   computer over USB show up too. Hold a folder to give it a colour and an icon,
   as in the library.
 
+### Changed
+
+- Settings' Screen, Colour, Page and Files now look like tabs instead of one more
+  row of buttons: each an icon and its name, the open one bold with a bar in
+  the theme colour under it, the others grey, and a line under the row.
+
 ### Fixed
 
 - The highlighter in a book is as quick and calm as in 4.5.4 again: the

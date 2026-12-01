@@ -7378,6 +7378,11 @@ do
     ok(find(dlg, labelled("Toolbar side")) ~= nil and find(dlg, labelled("Ghosting")) ~= nil, "settings tabs: Screen opens first, with the toolbar and ghosting")
     ok(find(dlg, labelled("Symmetry")) == nil and find(dlg, labelled("Theme Color")) == nil, "settings tabs: and not the other tabs' choices")
     ok(find(dlg, labelled("Gestures and pen buttons")) ~= nil, "settings tabs: the gestures and Updates stay on every tab")
+    local function tabText(label)
+        return find(dlg, function(x) return x.text == label and x.bold ~= nil end)
+    end
+    ok(tabText("Screen") and tabText("Screen").bold == true and tabText("Page") and not tabText("Page").bold,
+        "settings tabs: the open tab is the bold one")
     pressIn(dlg, "Page")
     dlg = view._settings_dialog
     ok(find(dlg, labelled("Symmetry")) ~= nil and find(dlg, labelled("Toolbar side")) == nil, "settings tabs: tapping Page shows the page choices")

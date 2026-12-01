@@ -274,18 +274,18 @@ function InkAwayView:openSettings()
 
         -- the choices are in four short tabs (Colour only on a colour screen), so
         -- the sheet never scrolls; the tab last used opens first
-        local tabs = { { "screen", _("Screen") } }
-        if self:colorScreen() then tabs[#tabs + 1] = { "colour", _("Colour") } end
-        tabs[#tabs + 1] = { "page", _("Page") }
-        tabs[#tabs + 1] = { "files", _("Files") }
+        local tabs = { { "screen", _("Screen"), "fullscreen" } }
+        if self:colorScreen() then tabs[#tabs + 1] = { "colour", _("Colour"), "palette" } end
+        tabs[#tabs + 1] = { "page", _("Page"), "page" }
+        tabs[#tabs + 1] = { "files", _("Files"), "folder" }
         local tab = self:getSetting("inkaway_settings_tab", "screen")
         local known = false
         for _i, t in ipairs(tabs) do if t[1] == tab then known = true end end
         if not known then tab = "screen" end
-        add(self:segmentedRow(tabs, tab, content_w, function(v)
+        add(self:tabBar(tabs, tab, content_w, function(v)
             self:setSetting("inkaway_settings_tab", v); self:openSettings()
         end))
-        add(vspan(16))
+        add(vspan(18))
 
         local half = math.floor((content_w - Screen:scaleBySize(12)) / 2)
         if tab == "screen" then
