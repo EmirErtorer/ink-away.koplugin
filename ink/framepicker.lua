@@ -73,6 +73,12 @@ function FramePicker.show(o)
         { _("Finish"), function()
             if look.frame then FramePicker.finish(path, picture, keep, changed) end
         end },
+        -- (the library shows the plain page again)
+        { _("No frame"), function()
+            DShelf.clearLook(path)
+            DShelf.lookChanged(path)
+            changed()
+        end },
     }
     if o.open then
         actions[#actions + 1] = { _("Open"), function() grid:close(); o.open() end, true }

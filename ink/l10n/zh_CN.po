@@ -676,6 +676,10 @@ msgstr "装饰艺术风"
 msgid "Arts and Crafts"
 msgstr "工艺美术风"
 
+#: ink/framecover.lua
+msgid "As drawn"
+msgstr "原样"
+
 #: ink/view/share.lua
 msgid "Ask to open notebooks that arrive"
 msgstr "收到笔记本时询问是否打开"
@@ -919,6 +923,10 @@ msgstr "帆布包边"
 #: ink/framecover.lua
 msgid "Carved Victorian"
 msgstr "维多利亚雕花"
+
+#: ink/framecover.lua
+msgid "Carved oak"
+msgstr "雕花橡木"
 
 #: ink/view/textformat.lua
 msgid "Centre"
@@ -1390,13 +1398,17 @@ msgid "Cover colour"
 msgstr "封面颜色"
 
 #: ink/view/library.lua
-#: ink/view/overview.lua
-msgid "Cover on the shelf…"
-msgstr "书架封面…"
+msgid "Covers and frames"
+msgstr "封面和画框"
 
 #: ink/coverpicker.lua
 msgid "Covers on Bookshelf"
 msgstr "Bookshelf封面显示"
+
+#: ink/view/library.lua
+#: ink/view/overview.lua
+msgid "Cover…"
+msgstr "封面…"
 
 #: ink/palette.lua
 msgid "Cream"
@@ -1699,6 +1711,10 @@ msgstr "拖动框选导出区域，单击直接选择整页。"
 #: ink/guide.lua
 msgid "Drag the ring above an open text box to turn it to any angle, or pick Reads down or Reads up in Format, Paragraph, for a book's margins."
 msgstr "拖动文本框上方旋转环调整角度；也可以在格式-段落里设置从上到下/从下到上阅读，适配书页边距。"
+
+#: ink/notebookcover.lua
+msgid "Dragonfly"
+msgstr "蜻蜓"
 
 #: ink/reader/roomsui.lua
 msgid "Draw a bigger box."
@@ -2219,8 +2235,8 @@ msgid "Four-way"
 msgstr "四向"
 
 #: ink/view/library.lua
-msgid "Frame on the shelf…"
-msgstr "书架边框样式…"
+msgid "Frame…"
+msgstr "画框…"
 
 #: ink/view/images.lua
 msgid "Free pictures from Wikimedia and Openverse. Needs Wi-Fi."
@@ -2310,6 +2326,10 @@ msgstr "残影"
 #: ink/framecover.lua
 msgid "Gilded Baroque"
 msgstr "鎏金巴洛克"
+
+#: ink/notebookcover.lua
+msgid "Ginkgo"
+msgstr "银杏"
 
 #: ink/view/notebook.lua
 msgid "Go"
@@ -2413,6 +2433,14 @@ msgstr "指南"
 msgid "Habit tracker"
 msgstr "习惯打卡表"
 
+#: ink/framecover.lua
+msgid "Halo arch"
+msgstr "光环拱"
+
+#: ink/framecover.lua
+msgid "Hammered copper"
+msgstr "锤纹铜"
+
 #: ink/view/notebook.lua
 #: ink/view/settings.lua
 msgid "Handwriting"
@@ -2493,6 +2521,10 @@ msgstr "长按你添加的颜色进行删除。"
 #: ink/guide.lua
 msgid "Hold a folder in the Library, Export as PDF."
 msgstr "在资料库长按文件夹，可导出为PDF。"
+
+#: ink/view/library.lua
+msgid "Hold a notebook to choose its cover, or a drawing to put it in a frame."
+msgstr "长按笔记本可选择封面，长按绘图可加画框。"
 
 #: ink/guide.lua
 msgid "Hold a saved pen."
@@ -2739,6 +2771,14 @@ msgstr "拍立得"
 #, lua-format
 msgid "Into %s"
 msgstr "保存至 %s"
+
+#: ink/notebookcover.lua
+msgid "Iris"
+msgstr "鸢尾"
+
+#: ink/framecover.lua
+msgid "Iron and mat"
+msgstr "铁艺卡纸"
 
 #: ink/view/notebook.lua
 #: ink/view/settings.lua
@@ -3003,6 +3043,10 @@ msgstr "轻触"
 #: ink/view/pencase.lua
 msgid "Lighter screen updates"
 msgstr "轻度屏幕刷新"
+
+#: ink/framecover.lua
+msgid "Lily enamel"
+msgstr "百合珐琅"
 
 #: ink/folderlook.lua
 msgid "Lime"
@@ -3414,6 +3458,10 @@ msgstr "命名这支笔刷"
 msgid "Name: %1"
 msgstr "名称：%1"
 
+#: ink/notebookcover.lua
+msgid "Nasturtium"
+msgstr "旱金莲"
+
 #: ink/view/pencase.lua
 msgid "Navigate"
 msgstr "导航"
@@ -3536,6 +3584,10 @@ msgstr "里面没有文件夹。"
 #: ink/view/stickers.lua
 msgid "No folders yet."
 msgstr "还没有文件夹。"
+
+#: ink/framepicker.lua
+msgid "No frame"
+msgstr "无画框"
 
 #: ink/view/library.lua
 msgid "No icon"
@@ -3699,6 +3751,10 @@ msgstr "笔记本"
 msgid "Notebooks and drawings"
 msgstr "笔记本与涂鸦"
 
+#: ink/view/library.lua
+msgid "Notebooks and drawings show"
+msgstr "笔记本和绘图显示"
+
 #: ink/view/sync.lua
 msgid "Notebooks changed on two readers. Both versions are kept."
 msgstr "两台设备都修改了笔记本，两个版本都会保留。"
@@ -3767,6 +3823,10 @@ msgstr "没有可撤销操作。"
 #: ink/view/sync.lua
 msgid "Nothing yet."
 msgstr "暂无内容。"
+
+#: ink/framecover.lua
+msgid "Nouveau gilt"
+msgstr "新艺术鎏金"
 
 #: ink/view/document.lua
 #, lua-format
@@ -4159,6 +4219,18 @@ msgstr "原位粘贴"
 msgid "Pasted the first %d characters."
 msgstr "已粘贴前 %d 个字符。"
 
+#: ink/notebookcover.lua
+msgid "Peacock"
+msgstr "孔雀"
+
+#: ink/framecover.lua
+msgid "Peacock enamel"
+msgstr "孔雀珐琅"
+
+#: ink/framecover.lua
+msgid "Pearl and shell"
+msgstr "珍珠贝壳"
+
 #: ink/view/pencase.lua
 #: ink/view/toolbar.lua
 msgid "Pen"
@@ -4291,6 +4363,10 @@ msgstr "计划本"
 #: ink/coverpicker.lua
 msgid "Plum"
 msgstr "梅子紫"
+
+#: ink/notebookcover.lua
+msgid "Poppy"
+msgstr "罂粟"
 
 #: ink/reader/notesview.lua
 #: ink/view/settings.lua
@@ -5733,6 +5809,10 @@ msgstr ""
 msgid "The word list could not be loaded."
 msgstr "词库加载失败。"
 
+#: ink/view/library.lua
+msgid "Their pages"
+msgstr "页面"
+
 #: ink/view/settings.lua
 msgid "Theme Color"
 msgstr "主题色"
@@ -5917,6 +5997,10 @@ msgstr "工具栏"
 #: ink/view/settings.lua
 msgid "Toolbar side"
 msgstr "工具栏位置"
+
+#: ink/notebookcover.lua
+msgid "Tooled leather"
+msgstr "压纹皮革"
 
 #: ink/guide.lua
 msgid "Tools and their settings"
@@ -6158,6 +6242,10 @@ msgstr "用作新笔记本默认样式"
 #: ink/view/dialogs.lua
 msgid "Use this folder"
 msgstr "使用该文件夹"
+
+#: ink/notebookcover.lua
+msgid "Verdure"
+msgstr "葱翠"
 
 #: ink/view/settings.lua
 msgid "Vertical"

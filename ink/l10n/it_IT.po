@@ -676,6 +676,10 @@ msgstr "Art déco"
 msgid "Arts and Crafts"
 msgstr "Arts and Crafts"
 
+#: ink/framecover.lua
+msgid "As drawn"
+msgstr "Come disegnata"
+
 #: ink/view/share.lua
 msgid "Ask to open notebooks that arrive"
 msgstr "Chiedi di aprire i quaderni in arrivo"
@@ -919,6 +923,10 @@ msgstr "Tela"
 #: ink/framecover.lua
 msgid "Carved Victorian"
 msgstr "Vittoriano intagliato"
+
+#: ink/framecover.lua
+msgid "Carved oak"
+msgstr "Rovere intagliato"
 
 #: ink/view/textformat.lua
 msgid "Centre"
@@ -1390,13 +1398,17 @@ msgid "Cover colour"
 msgstr "Colore della copertina"
 
 #: ink/view/library.lua
-#: ink/view/overview.lua
-msgid "Cover on the shelf…"
-msgstr "Copertina sullo scaffale…"
+msgid "Covers and frames"
+msgstr "Copertine e cornici"
 
 #: ink/coverpicker.lua
 msgid "Covers on Bookshelf"
 msgstr "Copertine su Bookshelf"
+
+#: ink/view/library.lua
+#: ink/view/overview.lua
+msgid "Cover…"
+msgstr "Copertina…"
 
 #: ink/palette.lua
 msgid "Cream"
@@ -1699,6 +1711,10 @@ msgstr "Trascina un riquadro intorno alla parte da esportare. Un solo tocco mant
 #: ink/guide.lua
 msgid "Drag the ring above an open text box to turn it to any angle, or pick Reads down or Reads up in Format, Paragraph, for a book's margins."
 msgstr "Trascina l’anello sopra un riquadro di testo aperto per ruotarlo a qualsiasi angolo, oppure scegli Legge verso il basso o Legge verso l’alto in Formato, Paragrafo, per i margini di un libro."
+
+#: ink/notebookcover.lua
+msgid "Dragonfly"
+msgstr "Libellula"
 
 #: ink/reader/roomsui.lua
 msgid "Draw a bigger box."
@@ -2219,8 +2235,8 @@ msgid "Four-way"
 msgstr "A quattro vie"
 
 #: ink/view/library.lua
-msgid "Frame on the shelf…"
-msgstr "Cornice sullo scaffale…"
+msgid "Frame…"
+msgstr "Cornice…"
 
 #: ink/view/images.lua
 msgid "Free pictures from Wikimedia and Openverse. Needs Wi-Fi."
@@ -2310,6 +2326,10 @@ msgstr "Ghosting"
 #: ink/framecover.lua
 msgid "Gilded Baroque"
 msgstr "Barocco dorato"
+
+#: ink/notebookcover.lua
+msgid "Ginkgo"
+msgstr "Ginkgo"
 
 #: ink/view/notebook.lua
 msgid "Go"
@@ -2413,6 +2433,14 @@ msgstr "Guida"
 msgid "Habit tracker"
 msgstr "Monitor delle abitudini"
 
+#: ink/framecover.lua
+msgid "Halo arch"
+msgstr "Arco ad aureola"
+
+#: ink/framecover.lua
+msgid "Hammered copper"
+msgstr "Rame martellato"
+
 #: ink/view/notebook.lua
 #: ink/view/settings.lua
 msgid "Handwriting"
@@ -2493,6 +2521,10 @@ msgstr "Tieni premuto un colore che hai aggiunto per rimuoverlo."
 #: ink/guide.lua
 msgid "Hold a folder in the Library, Export as PDF."
 msgstr "Tieni premuta una cartella nella Libreria, Esporta come PDF."
+
+#: ink/view/library.lua
+msgid "Hold a notebook to choose its cover, or a drawing to put it in a frame."
+msgstr "Tieni premuto un quaderno per sceglierne la copertina, o un disegno per incorniciarlo."
 
 #: ink/guide.lua
 msgid "Hold a saved pen."
@@ -2739,6 +2771,14 @@ msgstr "Foto istantanea"
 #, lua-format
 msgid "Into %s"
 msgstr "In %s"
+
+#: ink/notebookcover.lua
+msgid "Iris"
+msgstr "Iris"
+
+#: ink/framecover.lua
+msgid "Iron and mat"
+msgstr "Ferro e passe-partout"
 
 #: ink/view/notebook.lua
 #: ink/view/settings.lua
@@ -3003,6 +3043,10 @@ msgstr "Tocco leggero"
 #: ink/view/pencase.lua
 msgid "Lighter screen updates"
 msgstr "Aggiornamenti dello schermo più leggeri"
+
+#: ink/framecover.lua
+msgid "Lily enamel"
+msgstr "Smalto di gigli"
 
 #: ink/folderlook.lua
 msgid "Lime"
@@ -3414,6 +3458,10 @@ msgstr "Dai un nome a questo pennello"
 msgid "Name: %1"
 msgstr "Nome: %1"
 
+#: ink/notebookcover.lua
+msgid "Nasturtium"
+msgstr "Nasturzio"
+
 #: ink/view/pencase.lua
 msgid "Navigate"
 msgstr "Naviga"
@@ -3536,6 +3584,10 @@ msgstr "Nessuna cartella qui dentro."
 #: ink/view/stickers.lua
 msgid "No folders yet."
 msgstr "Ancora nessuna cartella."
+
+#: ink/framepicker.lua
+msgid "No frame"
+msgstr "Nessuna cornice"
 
 #: ink/view/library.lua
 msgid "No icon"
@@ -3699,6 +3751,10 @@ msgstr "Quaderni"
 msgid "Notebooks and drawings"
 msgstr "Quaderni e disegni"
 
+#: ink/view/library.lua
+msgid "Notebooks and drawings show"
+msgstr "Quaderni e disegni mostrano"
+
 #: ink/view/sync.lua
 msgid "Notebooks changed on two readers. Both versions are kept."
 msgstr "Quaderni modificati su due lettori. Entrambe le versioni vengono conservate."
@@ -3767,6 +3823,10 @@ msgstr "Niente da annullare."
 #: ink/view/sync.lua
 msgid "Nothing yet."
 msgstr "Ancora niente."
+
+#: ink/framecover.lua
+msgid "Nouveau gilt"
+msgstr "Dorato Liberty"
 
 #: ink/view/document.lua
 #, lua-format
@@ -4159,6 +4219,18 @@ msgstr "Incolla dov’era"
 msgid "Pasted the first %d characters."
 msgstr "Incollati i primi %d caratteri."
 
+#: ink/notebookcover.lua
+msgid "Peacock"
+msgstr "Pavone"
+
+#: ink/framecover.lua
+msgid "Peacock enamel"
+msgstr "Smalto di pavone"
+
+#: ink/framecover.lua
+msgid "Pearl and shell"
+msgstr "Perla e conchiglia"
+
 #: ink/view/pencase.lua
 #: ink/view/toolbar.lua
 msgid "Pen"
@@ -4291,6 +4363,10 @@ msgstr "Agenda"
 #: ink/coverpicker.lua
 msgid "Plum"
 msgstr "Prugna"
+
+#: ink/notebookcover.lua
+msgid "Poppy"
+msgstr "Papavero"
 
 #: ink/reader/notesview.lua
 #: ink/view/settings.lua
@@ -5733,6 +5809,10 @@ msgstr ""
 msgid "The word list could not be loaded."
 msgstr "Non è stato possibile caricare l’elenco di parole."
 
+#: ink/view/library.lua
+msgid "Their pages"
+msgstr "Le loro pagine"
+
 #: ink/view/settings.lua
 msgid "Theme Color"
 msgstr "Colore del tema"
@@ -5917,6 +5997,10 @@ msgstr "Barra degli strumenti"
 #: ink/view/settings.lua
 msgid "Toolbar side"
 msgstr "Lato della barra degli strumenti"
+
+#: ink/notebookcover.lua
+msgid "Tooled leather"
+msgstr "Cuoio sbalzato"
 
 #: ink/guide.lua
 msgid "Tools and their settings"
@@ -6158,6 +6242,10 @@ msgstr "Usa per i nuovi quaderni"
 #: ink/view/dialogs.lua
 msgid "Use this folder"
 msgstr "Usa questa cartella"
+
+#: ink/notebookcover.lua
+msgid "Verdure"
+msgstr "Verzura"
 
 #: ink/view/settings.lua
 msgid "Vertical"

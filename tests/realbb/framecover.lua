@@ -52,20 +52,46 @@ local function drawing(w, h)
 end
 
 local frames = FrameCover.frames()
-ok(#frames == 12, "twelve frames (" .. #frames .. ")")
+ok(#frames == 20, "twelve frames of Ink Away's and SolarUI's eight (" .. #frames .. ")")
 local names = FrameCover.names()
 for _, k in ipairs(frames) do
+    local whole = FrameCover.frame(k).kind == "whole"
     ok(names[k] ~= nil, k .. " has a name")
-    ok(#FrameCover.options(k) >= 3, k .. " has finishes")
+    ok(whole or #FrameCover.options(k) >= 3, k .. " has finishes")
+    if whole then
+        local f = io.open(FrameCover.dataDir() .. FrameCover.frame(k).file)
+        ok(f ~= nil, k .. " has its picture")
+        if f then f:close() end
+    end
     for _, o in ipairs(FrameCover.options(k)) do
         ok(FrameCover.optionName(k, o) ~= o or o == "", k .. "/" .. o .. " has a name")
-        if FrameCover.frame(k).kind ~= "canvas" then
+        if FrameCover.frame(k).kind ~= "canvas" and not whole then
             local f = io.open(FrameCover.dataDir() .. k .. "-" .. o .. ".jpg")
             ok(f ~= nil, k .. "/" .. o .. " has its pieces")
             if f then f:close() end
         end
     end
 end
+
+-- SolarUI's frames: the drawing in the window, the frame round it as drawn
+do
+    local pic = BB.new(300, 400, BB.TYPE_BBRGB32)
+    pic:paintRectRGB32(0, 0, 300, 400, BB.ColorRGB32(20, 120, 220, 0xFF))
+    for _i, k in ipairs({ "solar_gilt", "solar_halo", "solar_lily" }) do
+        local out = FrameCover.render({ frame = k, picture = pic })
+        ok(out and out:getWidth() == FrameCover.W and out:getHeight() == FrameCover.H, k .. ": the 2:3 cover")
+        if out then
+            local w = FrameCover.frame(k).window
+            local c = out:getPixel(w[1] + math.floor(w[3] / 2), w[2] + math.floor(w[4] / 2)):getColorRGB32()
+            ok(c.b > 180 and c.r < 60, k .. ": the drawing shows in the window")
+            local e = out:getPixel(math.floor(w[1] / 2), FrameCover.H / 2):getColorRGB32()
+            ok(not (e.b > 180 and e.r < 60), k .. ": the frame is round it")
+            out:free()
+        end
+    end
+    pic:free()
+end
+
 ok(select(2, FrameCover.lookOf("baroque", "nope")) == "gold", "an unknown finish gives the frame's first")
 ok(FrameCover.lookOf("nope", "gold") == nil, "an unknown frame gives nothing")
 ok(FrameCover.render{ frame = "nope" } == nil, "an unknown frame draws nothing")
@@ -102,7 +128,9 @@ for _, k in ipairs(frames) do
                     local shown = reds / box.w
                     ok(shown > 0.40 and shown < 0.56, what .. ": trimmed a little at most (" .. math.floor(shown * 100) .. "% red)")
                 else
-                    ok(math.abs(box.h / box.w - pa) < 0.02, what .. ": the frame hugs the drawing in its own shape")
+                    -- (SolarUI's frames are whole pictures: always the 2:3 cover)
+                    ok(FrameCover.frame(k).kind == "whole" or math.abs(box.h / box.w - pa) < 0.02,
+                        what .. ": the frame hugs the drawing in its own shape")
                 end
                 -- the drawing shows in the middle of the opening
                 local mid = px(bb, box.x + math.floor(box.w / 2), box.y + math.floor(box.h / 2))
@@ -205,7 +233,7 @@ for _, k in ipairs(frames) do
 end
 local kept = 0
 for _ in pairs(keep) do kept = kept + 1 end
-ok(kept == 14, "the picker keeps the picture, eleven atlases and the two tiles (" .. kept .. ")")
+ok(kept == 22, "the picker keeps the picture, eleven atlases, the two tiles and SolarUI's eight frames (" .. kept .. ")")
 FrameCover.free(keep)
 ok(next(keep) == nil, "and frees them")
 

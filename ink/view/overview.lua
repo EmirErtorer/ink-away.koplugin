@@ -879,9 +879,9 @@ function InkAwayView:overviewTabMenu(tab)
     if not tab.folder then
         table.insert(rows, #rows, { act(_("Merge into\u{2026}"), "mergedown", function() self:overviewMergeTab(tab) end) })
     end
-    -- a notebook's cover on a Bookshelf shelf, when Bookshelf is installed
-    if not tab.folder and require("ink/bookshelf").registered and Library.isNotebookFile(tab.path) then
-        table.insert(rows, #rows, { act(_("Cover on the shelf\u{2026}"), "cover", function()
+    -- a notebook's cover (the library's, and a shelf's when there is one)
+    if not tab.folder and Library.isNotebookFile(tab.path) then
+        table.insert(rows, #rows, { act(_("Cover\u{2026}"), "cover", function()
             require("ink/coverpicker").show{ path = tab.path, view = self }
         end) })
     end

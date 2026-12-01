@@ -88,6 +88,19 @@ function DShelf.setLook(path, frame, option)
     end)
 end
 
+-- Take the drawing at `path` out of its frame: the library shows its plain
+-- page again (a shelf deals it a new frame).
+function DShelf.clearLook(path)
+    local name = Storage.baseName(path)
+    return Folder.update(Storage.dirName(path), function(d)
+        local c = type(d.covers[name]) == "table" and d.covers[name] or nil
+        if c then
+            c.frame, c.frame_option = nil, nil
+            d.covers[name] = next(c) and c or nil
+        end
+    end)
+end
+
 -- A short code for a look, so a cover in another frame or shape has another
 -- file name.
 function DShelf.lookKey(look)

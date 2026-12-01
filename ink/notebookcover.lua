@@ -42,9 +42,30 @@ local Cover = {}
 Cover.W, Cover.H = 480, 672
 local W, H = Cover.W, Cover.H
 
+-- The boards from SolarUI (tools/covers/solar.lua made them): a picture each
+-- and the plate the name goes on, read once.
+local function dataDir()
+    local src = debug.getinfo(1, "S").source
+    return ((src:match("^@(.*/)ink/")) or "./") .. "ink/data/covers/"
+end
+local solar
+local function solarBoards()
+    if solar then return solar end
+    local f = loadfile(dataDir() .. "solar.lua")
+    local ok, d = false, nil
+    if f then
+        setfenv(f, {})
+        ok, d = pcall(f)
+    end
+    solar = { list = (ok and type(d) == "table" and d.boards) or {}, by = {} }
+    for _, b in ipairs(solar.list) do solar.by[b.key] = b end
+    return solar
+end
+
 -- The styles, in the order they are offered, and the one a notebook has
--- until the reader picks another.
+-- until the reader picks another: Ink Away's six, then SolarUI's eight boards.
 Cover.STYLES = { "page", "hardcover", "composition", "reporter", "kraft", "legal" }
+for _, b in ipairs(solarBoards().list) do Cover.STYLES[#Cover.STYLES + 1] = b.key end
 Cover.DEFAULT = "page"
 
 -- The styles that show the notebook's first page.
@@ -53,7 +74,16 @@ Cover.SHOWS_PAGE = { page = true, reporter = true, kraft = true }
 -- The styles' names, as the reader sees them.
 function Cover.names()
     return { page = _("Front page"), hardcover = _("Hardcover"), composition = _("Composition book"),
-        reporter = _("Reporter pad"), kraft = _("Kraft with window"), legal = _("Legal pad") }
+        reporter = _("Reporter pad"), kraft = _("Kraft with window"), legal = _("Legal pad"),
+        solar_verdure = _("Verdure"), solar_tooled = _("Tooled leather"), solar_nasturtium = _("Nasturtium"),
+        solar_peacock = _("Peacock"), solar_iris = _("Iris"), solar_poppy = _("Poppy"),
+        solar_dragonfly = _("Dragonfly"), solar_ginkgo = _("Ginkgo") }
+end
+
+-- Does `style` keep its own colours (a SolarUI board), so the notebook's
+-- colour does not change it?
+function Cover.fixedColours(style)
+    return solarBoards().by[style] ~= nil
 end
 
 -- `s` when it is a style, else the default.
@@ -306,7 +336,7 @@ end
 -- `max_px` down that fits, else on two lines split where they come out most
 -- even, else at `min_px` on two lines cut short with an ellipsis. Nothing is
 -- drawn outside `r`.
-function Cover.paintName(bb, r, name, rgb, max_px, min_px)
+function Cover.paintName(bb, r, name, rgb, max_px, min_px, ink)
     local BB = require("ffi/blitbuffer")
     local Font = require("ui/font")
     local RenderText = require("ui/rendertext")
@@ -320,13 +350,25 @@ function Cover.paintName(bb, r, name, rgb, max_px, min_px)
     local words = {}
     for w in name:gmatch("%S+") do words[#words + 1] = w end
     local function draw(face, lines)
+        -- in an ink of its own ({r,g,b}, a board's gold): the text drawn as a
+        -- mask, then laid on in that colour (KOReader draws text in grey only)
+        local target, ox, oy, colour = bb, 0, 0, fg
+        if ink then
+            target = BB.new(r.w, r.h, BB.TYPE_BB8)
+            target:fill(BB.COLOR_BLACK)
+            ox, oy, colour = -r.x, -r.y, BB.COLOR_WHITE
+        end
         local lh = math.ceil(face.size * 1.25)
         local top = r.y + math.floor((r.h - #lines * lh) / 2)
         for i, line in ipairs(lines) do
             local w = RenderText:sizeUtf8Text(0, r.w * 4, face, line, true, true).x
             local x = r.x + math.floor((r.w - w) / 2)
             local base = top + (i - 1) * lh + math.ceil(face.size * 0.95)
-            RenderText:renderUtf8Text(bb, x, base, face, line, true, true, fg)
+            RenderText:renderUtf8Text(target, x + ox, base + oy, face, line, true, true, colour)
+        end
+        if ink then
+            bb:colorblitFromRGB32(target, r.x, r.y, 0, 0, r.w, r.h, BB.ColorRGB32(ink[1], ink[2], ink[3], 0xFF))
+            target:free()
         end
     end
     local face
@@ -454,6 +496,28 @@ function DRAW.legal(bb, c)
     fill(bb, L.binding, c.colour)
     bb:paintRectRGB32(0, L.binding.h - 6, W, 6, rgb32(c.colour, 0.7))
     Cover.paintName(bb, L.name, c.name, c.colour, 44, 22)
+end
+
+-- SolarUI's boards: the board's picture, the name on its plate in its ink.
+local function hexRGB(hex)
+    local r, g, b = tostring(hex or ""):match("#(%x%x)(%x%x)(%x%x)")
+    if not r then return { 0xF2, 0xD4, 0x8A } end
+    return { tonumber(r, 16), tonumber(g, 16), tonumber(b, 16) }
+end
+for _, b in ipairs(solarBoards().list) do
+    DRAW[b.key] = function(bb, c)
+        local BB = require("ffi/blitbuffer")
+        local img = require("ui/renderimage"):renderImageFile(dataDir() .. b.file, false)
+        if not img then error("no board " .. b.file) end
+        local iw, ih = math.min(W, img:getWidth()), math.min(H, img:getHeight())
+        bb:paintRectRGB32(0, 0, W, H, BB.ColorRGB32(0xFF, 0xFF, 0xFF, 0xFF))
+        bb:blitFrom(img, 0, 0, 0, 0, iw, ih)
+        img:free()
+        Cover.paintName(bb, Cover.LAYOUT[b.key].name, c.name, { 0, 0, 0 }, 40, 20, hexRGB(b.ink))
+    end
+    -- its name area: the plate, a little inside its rule
+    local p, inset = b.plate, 8
+    Cover.LAYOUT[b.key] = { name = { x = p[1] + inset, y = p[2] + inset, w = p[3] - 2 * inset, h = p[4] - 2 * inset } }
 end
 
 ------------------------------------------------------------------------------

@@ -97,7 +97,9 @@ do
         ok(bb and bb:getWidth() == Cover.W and bb:getHeight() == Cover.H, style .. ": a cover at the cover's size")
         if bb then
             local at = COLOURED[style]
-            ok(near(px(bb, at[1], at[2]), purple[1], purple[2], purple[3]), style .. ": its coloured part in the colour")
+            -- (SolarUI's boards keep their own colours)
+            ok(Cover.fixedColours(style) or near(px(bb, at[1], at[2]), purple[1], purple[2], purple[3]),
+                style .. ": its coloured part in the colour")
             ok((next(pages) ~= nil) == (Cover.SHOWS_PAGE[style] == true),
                 style .. (Cover.SHOWS_PAGE[style] and ": draws the first page" or ": never draws the page"))
             -- the name: inside its area, written, on two lines when long

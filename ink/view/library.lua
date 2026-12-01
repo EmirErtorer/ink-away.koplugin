@@ -35,6 +35,8 @@ local ThumbGrid = require("ink/ui/thumbgrid")
 local fitIntoCanvasBB = ImageProc.fitIntoCanvasBB
 local Screen = Device.screen
 local function S(px) return Screen:scaleBySize(px) end
+local logger = require("logger")
+local COVERS_SETTING = "inkaway_library_covers"   -- false: plain pages in the library
 
 local InkAwayView = {}
 
@@ -155,7 +157,7 @@ function InkAwayView:openLibrary(dir, over_grid)
         on_crumbs_more = function(hidden) self:libraryCrumbsSheet(hidden) end,
         render = function(it, w, h)
             if it.picture then return self:pictureThumb(it.path, w, h) end
-            return self:docThumb(it.path, w, h)
+            return self:docTile(it.path, w, h)
         end,
         on_pick = function(it) self:libraryPick(it) end,
         on_hold = function(it) self:libraryItemMenu(it) end,
@@ -257,6 +259,17 @@ function InkAwayView:libraryMenu()
                 self:refreshLibrary()
                 self:rebuildSheet(field)
             end))
+        add(VerticalSpan:new{ width = S(16) })
+        add(self:sheetLabel(_("Notebooks and drawings show"), true))
+        add(VerticalSpan:new{ width = S(6) })
+        add(self:segmentedRow({ { true, _("Covers and frames") }, { false, _("Their pages") } },
+            self:libraryCovers(), content_w, function(v)
+                self:setSetting(COVERS_SETTING, v)
+                self:refreshLibrary()
+                self:rebuildSheet(field)
+            end))
+        add(VerticalSpan:new{ width = S(4) })
+        add(self:sheetHint(_("Hold a notebook to choose its cover, or a drawing to put it in a frame."), content_w))
         option(_("Trash\u{2026}"), string.format(_("Deleted notebooks, drawings, pictures and folders wait here for %d days."),
             require("ink/trash").KEEP_DAYS), function() self:openTrash() end, nil, "trash")
         return content
@@ -327,15 +340,16 @@ function InkAwayView:libraryItemMenu(it)
             end) },
             { rename, move },
             { act(_("Duplicate"), "duplicate", function() self:duplicateItem(it) end), delete } }
-        -- a notebook's cover on a Bookshelf shelf, when Bookshelf is installed
-        if require("ink/bookshelf").registered and Library.isNotebookFile(it.path) then
-            rows[#rows + 1] = { act(_("Cover on the shelf\u{2026}"), "cover", function()
-                require("ink/coverpicker").show{ path = it.path, view = self }
+        -- a notebook's cover, a drawing's frame: in the library, and on a
+        -- Bookshelf or SolarUI shelf when there is one
+        local relist = function() self:refreshLibrary() end
+        if Library.isNotebookFile(it.path) then
+            rows[#rows + 1] = { act(_("Cover\u{2026}"), "cover", function()
+                require("ink/coverpicker").show{ path = it.path, view = self, on_change = relist }
             end) }
-        elseif require("ink/drawingshelf").registered and not Library.isNotebookFile(it.path) then
-            -- a drawing's frame on a Bookshelf shelf
-            rows[#rows + 1] = { act(_("Frame on the shelf\u{2026}"), "frame", function()
-                require("ink/framepicker").show{ path = it.path }
+        else
+            rows[#rows + 1] = { act(_("Frame\u{2026}"), "frame", function()
+                require("ink/framepicker").show{ path = it.path, on_change = relist }
             end) }
         end
     end
@@ -730,6 +744,78 @@ function InkAwayView:renderDocThumb(path, maxw, maxh)
         math.max(1, math.floor(H * scale)), false)
     if thumb ~= scratch then scratch:free() end
     return thumb
+end
+
+-- Does the library show notebooks with their covers and drawings in their
+-- frames (the default), or their plain pages?
+function InkAwayView:libraryCovers()
+    return self:getSetting(COVERS_SETTING) ~= false
+end
+
+-- The tile of the document at `path` in the library: a notebook's cover (its
+-- own style and colour, else the style every notebook gets), a drawing in the
+-- frame chosen for it, or the plain page (see libraryCovers). A cover is drawn
+-- once, from the page's thumbnail (or the sharper snapshot a shelf keeps), and
+-- cached until the document or its look changes.
+function InkAwayView:docTile(path, maxw, maxh)
+    if not self:libraryCovers() then return self:docThumb(path, maxw, maxh) end
+    local notebook = Library.isNotebookFile(path)
+    local look, key
+    if notebook then
+        look = require("ink/bookshelf").lookOf(path)
+        key = require("ink/bookshelf").lookKey(look)
+    else
+        look = require("ink/drawingshelf").lookOf(path)
+        if not look.frame then return self:docThumb(path, maxw, maxh) end
+        key = require("ink/drawingshelf").lookKey(look)
+    end
+    local dir = Storage.cacheDir()
+    local code = Library.pathCode(path)
+    local name = string.format("%s-%d-cv-%s-%dx%d.png", code, Storage.mtime(path) or 0, key, maxw, maxh)
+    local file = Storage.join(dir, name)
+    if Storage.exists(file) then
+        local ok, bb = pcall(function() return RenderImage:renderImageFile(file, false) end)
+        if ok and bb then return bb end
+    end
+    local ok, cover = pcall(self.renderCover, self, path, notebook, look)
+    if not (ok and cover) then
+        if not ok then logger.warn("Ink Away: cover:", cover) end
+        return self:docThumb(path, maxw, maxh)
+    end
+    local w, h = cover:getWidth(), cover:getHeight()
+    local k = math.min(maxw / w, maxh / h)
+    local tile = RenderImage:scaleBlitBuffer(cover, math.max(1, math.floor(w * k)), math.max(1, math.floor(h * k)), true)
+    if tile ~= cover then cover:free() end
+    -- (the cover in its old look goes)
+    for _, e in ipairs(Storage.list(dir)) do
+        if e.name:sub(1, #code + 1) == code .. "-" and e.name:find("-cv-", 1, true) then os.remove(e.path) end
+    end
+    pcall(function() tile:writePNG(file) end)
+    return tile
+end
+
+-- A document's full-size cover: the notebook's in `look` over its first page,
+-- or the drawing in its frame.
+function InkAwayView:renderCover(path, notebook, look)
+    local name = Storage.stem(path)
+    if notebook then
+        local Shelf = require("ink/bookshelf")
+        local Cover = require("ink/notebookcover")
+        local dir = Shelf.covers and Shelf.covers.dir()
+        local page = dir and Shelf.pageFile(dir, path)
+        if not page then
+            -- the library's own picture of the first page, the cover's width wide
+            self:docThumb(path, Cover.W, Cover.W * 2)
+            page = Storage.join(Storage.cacheDir(), Library.thumbName(path, Storage.mtime(path), Cover.W, Cover.W * 2))
+        end
+        return Cover.render(path, { style = look.style, colour = look.colour, snapshot = page, name = name })
+    end
+    local FrameCover = require("ink/framecover")
+    local pic = self:docThumb(path, FrameCover.W, FrameCover.H)
+    local out = FrameCover.render({ frame = look.frame, option = look.option, shape = look.shape,
+        picture = pic, name = name })
+    if pic then pic:free() end
+    return out
 end
 
 -- The thumbnail of the document at `path`, from the cache when the file has not

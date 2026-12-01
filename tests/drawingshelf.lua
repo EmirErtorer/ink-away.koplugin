@@ -59,7 +59,7 @@ end
 ------------------------------------------------------------------------------
 do
     local frames = FrameCover.frames()
-    ok(#frames == 12, "frames: twelve from the manifest (" .. #frames .. ")")
+    ok(#frames == 20, "frames: twelve from the manifest and SolarUI's eight (" .. #frames .. ")")
     local names = FrameCover.names()
     for _, f in ipairs(frames) do ok(names[f], "frames: " .. f .. " has a name") end
     ok(FrameCover.frames()[1] == "baroque" and FrameCover.frames()[12] == "canvas" or FrameCover.frames()[11] == "instant",

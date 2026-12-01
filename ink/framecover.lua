@@ -61,6 +61,17 @@ local function load()
         ok, m = pcall(f)
     end
     manifest = (ok and type(m) == "table" and type(m.frames) == "table") and m or { frames = {} }
+    -- SolarUI's frames (tools/covers/solar.lua made them): each a whole
+    -- picture for the 2:3 cover, its window see-through
+    local sf = loadfile(dataDir() .. "../covers/solar.lua")
+    if sf then
+        setfenv(sf, {})
+        local oks, d = pcall(sf)
+        for _, fr in ipairs(oks and type(d) == "table" and d.frames or {}) do
+            manifest.frames[#manifest.frames + 1] = { key = fr.key, kind = "whole", file = fr.file,
+                window = fr.window, options = { "whole" } }
+        end
+    end
     byKey = {}
     for _, fr in ipairs(manifest.frames) do byKey[fr.key] = fr end
     return manifest
@@ -90,7 +101,10 @@ function FrameCover.names()
     return { baroque = _("Gilded Baroque"), louis = _("Louis XVI"), ripple = _("Dutch Ripple"),
         victorian = _("Carved Victorian"), crafts = _("Arts and Crafts"), deco = _("Art Deco"),
         museum = _("Museum Mat"), floating = _("Floating Frame"), metal = _("Minimal Metal"),
-        painted = _("Painted Box"), canvas = _("Canvas Wrap"), instant = _("Instant Photo") }
+        painted = _("Painted Box"), canvas = _("Canvas Wrap"), instant = _("Instant Photo"),
+        solar_gilt = _("Nouveau gilt"), solar_oak = _("Carved oak"), solar_iron = _("Iron and mat"),
+        solar_halo = _("Halo arch"), solar_lily = _("Lily enamel"), solar_peacock = _("Peacock enamel"),
+        solar_copper = _("Hammered copper"), solar_pearl = _("Pearl and shell") }
 end
 
 -- The name of finish `opt` of frame `key`.
@@ -101,7 +115,7 @@ function FrameCover.optionName(key, opt)
         light = _("Light oak"), fumed = _("Fumed oak"), cherry = _("Cherry"), black = _("Black"),
         ivory = _("Ivory and silver"), emerald = _("Emerald and gold"), oak = _("Oak"), brass = _("Brass"),
         red = _("Red"), mustard = _("Mustard"), blue = _("Blue"), sage = _("Sage"), mint = _("Mint"),
-        wrap = _("Picture on the sides"),
+        wrap = _("Picture on the sides"), whole = _("As drawn"),
     }
     if key == "baroque" and opt == "silver" then return _("Silver gilt") end
     if key == "deco" and opt == "black" then return _("Black and gold") end
@@ -151,6 +165,12 @@ end
 -- it { x, y, w, h } (the picture is trimmed to it, see FrameCover.MAX_TRIM).
 function FrameCover.layout(fr, pw, ph, shape)
     local W = FrameCover.W
+    if fr.kind == "whole" then
+        -- (a whole picture: always the 2:3 cover, the drawing fitted in its window)
+        local w = fr.window
+        local open = { x = w[1], y = w[2], w = w[3], h = w[4] }
+        return W, FrameCover.H, open, { x = open.x, y = open.y, w = open.w, h = open.h }
+    end
     local a = aspectOf(pw, ph)
     local own = shape == "true"
     if fr.kind == "card" then
@@ -495,6 +515,17 @@ function FrameCover.render(look, keep)
     local ok, err = pcall(function()
         if fr.kind == "canvas" then
             paintCanvas(out, opt, pic, W, H, box)
+            return
+        end
+        if fr.kind == "whole" then
+            -- a mat in the window, the drawing in it, the frame laid over
+            out:paintRectRGB32(0, 0, W, H, C.ColorRGB32(0xF6, 0xF3, 0xEC, 0xFF))
+            local drawn = paintPicture(out, pic, box)
+            if drawn then innerShadow(out, drawn, 3, 0.18) end
+            local img = (keep and keep[fr.file]) or require("ui/renderimage"):renderImageFile(dataDir() .. fr.file, false)
+            if not img then error("no frame " .. fr.file) end
+            out:alphablitFrom(img, 0, 0, 0, 0, math.min(W, img:getWidth()), math.min(H, img:getHeight()))
+            if keep then keep[fr.file] = img else img:free() end
             return
         end
         local atlas = atlasOf(fr, opt, keep)

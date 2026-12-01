@@ -9,6 +9,9 @@ dist/
 
 # but do keep the README screenshots
 !assets/screenshots/**
+# and the cover boards and frames the plugin ships (tools/covers/solar.lua)
+!ink/data/covers/*.png
+!ink/data/frames/solar-*.png
 
 # Performance test runs (results worth keeping go in tests/performance/results)
 tests/performance/out/

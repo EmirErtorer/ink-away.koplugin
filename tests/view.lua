@@ -4048,9 +4048,25 @@ do
     ok(im and findButton(im, "Open") and findButton(im, "Export\u{2026}") and findButton(im, "Rename\u{2026}")
         and findButton(im, "Move to\u{2026}") and findButton(im, "Duplicate") and findButton(im, "Delete\u{2026}"),
         "lib: holding a card shows its menu as a sheet")
+    local first = view._library.items[1]
+    local isnb = require("ink/library").isNotebookFile(first.path)
+    ok(findButton(im, isnb and "Cover\u{2026}" or "Frame\u{2026}") ~= nil,
+        "lib: a notebook offers its cover, a drawing its frame, with no Bookshelf")
     view:closeSheet("_item_menu")
+    -- the library's tiles: covers by default, plain pages when asked
+    ok(view:libraryCovers(), "lib: covers and frames show by default")
+    local plain = 0
+    local real = view.docThumb
+    view.docThumb = function(self2, ...) plain = plain + 1; return real(self2, ...) end
+    G_reader_settings.data.inkaway_library_covers = false
+    view:docTile(first.path, 120, 160)
+    ok(plain == 1, "lib: with Their pages, the plain page")
+    view.docThumb = real
+    G_reader_settings.data.inkaway_library_covers = nil
     view:libraryMenu()
     local menu = view._library_menu
+    ok(findButton(menu, "Covers and frames") and findButton(menu, "Their pages"),
+        "lib: the library menu chooses covers or pages")
     ok(menu ~= nil and findButton(menu, "Phone or computer (Wi-Fi)\u{2026}") and findButton(menu, "Trash\u{2026}")
         and findButton(menu, "Write on a PDF from this reader\u{2026}"),
         "lib: the library menu is a sheet: phone or computer, a PDF from this reader, order and trash")

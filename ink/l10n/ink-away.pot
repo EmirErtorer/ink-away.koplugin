@@ -675,6 +675,10 @@ msgstr ""
 msgid "Arts and Crafts"
 msgstr ""
 
+#: ink/framecover.lua
+msgid "As drawn"
+msgstr ""
+
 #: ink/view/share.lua
 msgid "Ask to open notebooks that arrive"
 msgstr ""
@@ -917,6 +921,10 @@ msgstr ""
 
 #: ink/framecover.lua
 msgid "Carved Victorian"
+msgstr ""
+
+#: ink/framecover.lua
+msgid "Carved oak"
 msgstr ""
 
 #: ink/view/textformat.lua
@@ -1379,12 +1387,16 @@ msgid "Cover colour"
 msgstr ""
 
 #: ink/view/library.lua
-#: ink/view/overview.lua
-msgid "Cover on the shelf…"
+msgid "Covers and frames"
 msgstr ""
 
 #: ink/coverpicker.lua
 msgid "Covers on Bookshelf"
+msgstr ""
+
+#: ink/view/library.lua
+#: ink/view/overview.lua
+msgid "Cover…"
 msgstr ""
 
 #: ink/palette.lua
@@ -1687,6 +1699,10 @@ msgstr ""
 
 #: ink/guide.lua
 msgid "Drag the ring above an open text box to turn it to any angle, or pick Reads down or Reads up in Format, Paragraph, for a book's margins."
+msgstr ""
+
+#: ink/notebookcover.lua
+msgid "Dragonfly"
 msgstr ""
 
 #: ink/reader/roomsui.lua
@@ -2194,7 +2210,7 @@ msgid "Four-way"
 msgstr ""
 
 #: ink/view/library.lua
-msgid "Frame on the shelf…"
+msgid "Frame…"
 msgstr ""
 
 #: ink/view/images.lua
@@ -2284,6 +2300,10 @@ msgstr ""
 
 #: ink/framecover.lua
 msgid "Gilded Baroque"
+msgstr ""
+
+#: ink/notebookcover.lua
+msgid "Ginkgo"
 msgstr ""
 
 #: ink/view/notebook.lua
@@ -2388,6 +2408,14 @@ msgstr ""
 msgid "Habit tracker"
 msgstr ""
 
+#: ink/framecover.lua
+msgid "Halo arch"
+msgstr ""
+
+#: ink/framecover.lua
+msgid "Hammered copper"
+msgstr ""
+
 #: ink/view/notebook.lua
 #: ink/view/settings.lua
 msgid "Handwriting"
@@ -2467,6 +2495,10 @@ msgstr ""
 
 #: ink/guide.lua
 msgid "Hold a folder in the Library, Export as PDF."
+msgstr ""
+
+#: ink/view/library.lua
+msgid "Hold a notebook to choose its cover, or a drawing to put it in a frame."
 msgstr ""
 
 #: ink/guide.lua
@@ -2713,6 +2745,14 @@ msgstr ""
 #: ink/view/export.lua
 #, lua-format
 msgid "Into %s"
+msgstr ""
+
+#: ink/notebookcover.lua
+msgid "Iris"
+msgstr ""
+
+#: ink/framecover.lua
+msgid "Iron and mat"
 msgstr ""
 
 #: ink/view/notebook.lua
@@ -2977,6 +3017,10 @@ msgstr ""
 
 #: ink/view/pencase.lua
 msgid "Lighter screen updates"
+msgstr ""
+
+#: ink/framecover.lua
+msgid "Lily enamel"
 msgstr ""
 
 #: ink/folderlook.lua
@@ -3389,6 +3433,10 @@ msgstr ""
 msgid "Name: %1"
 msgstr ""
 
+#: ink/notebookcover.lua
+msgid "Nasturtium"
+msgstr ""
+
 #: ink/view/pencase.lua
 msgid "Navigate"
 msgstr ""
@@ -3510,6 +3558,10 @@ msgstr ""
 
 #: ink/view/stickers.lua
 msgid "No folders yet."
+msgstr ""
+
+#: ink/framepicker.lua
+msgid "No frame"
 msgstr ""
 
 #: ink/view/library.lua
@@ -3669,6 +3721,10 @@ msgstr ""
 msgid "Notebooks and drawings"
 msgstr ""
 
+#: ink/view/library.lua
+msgid "Notebooks and drawings show"
+msgstr ""
+
 #: ink/view/sync.lua
 msgid "Notebooks changed on two readers. Both versions are kept."
 msgstr ""
@@ -3736,6 +3792,10 @@ msgstr ""
 
 #: ink/view/sync.lua
 msgid "Nothing yet."
+msgstr ""
+
+#: ink/framecover.lua
+msgid "Nouveau gilt"
 msgstr ""
 
 #: ink/view/document.lua
@@ -4123,6 +4183,18 @@ msgstr ""
 msgid "Pasted the first %d characters."
 msgstr ""
 
+#: ink/notebookcover.lua
+msgid "Peacock"
+msgstr ""
+
+#: ink/framecover.lua
+msgid "Peacock enamel"
+msgstr ""
+
+#: ink/framecover.lua
+msgid "Pearl and shell"
+msgstr ""
+
 #: ink/view/pencase.lua
 #: ink/view/toolbar.lua
 msgid "Pen"
@@ -4254,6 +4326,10 @@ msgstr ""
 
 #: ink/coverpicker.lua
 msgid "Plum"
+msgstr ""
+
+#: ink/notebookcover.lua
+msgid "Poppy"
 msgstr ""
 
 #: ink/reader/notesview.lua
@@ -5678,6 +5754,10 @@ msgstr ""
 msgid "The word list could not be loaded."
 msgstr ""
 
+#: ink/view/library.lua
+msgid "Their pages"
+msgstr ""
+
 #: ink/view/settings.lua
 msgid "Theme Color"
 msgstr ""
@@ -5861,6 +5941,10 @@ msgstr ""
 #: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Toolbar side"
+msgstr ""
+
+#: ink/notebookcover.lua
+msgid "Tooled leather"
 msgstr ""
 
 #: ink/guide.lua
@@ -6102,6 +6186,10 @@ msgstr ""
 
 #: ink/view/dialogs.lua
 msgid "Use this folder"
+msgstr ""
+
+#: ink/notebookcover.lua
+msgid "Verdure"
 msgstr ""
 
 #: ink/view/settings.lua

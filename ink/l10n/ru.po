@@ -676,6 +676,10 @@ msgstr "Ар-деко"
 msgid "Arts and Crafts"
 msgstr "Arts and Crafts"
 
+#: ink/framecover.lua
+msgid "As drawn"
+msgstr "Как нарисована"
+
 #: ink/view/share.lua
 msgid "Ask to open notebooks that arrive"
 msgstr "Спрашивать, открывать ли поступающие блокноты"
@@ -919,6 +923,10 @@ msgstr "Холст"
 #: ink/framecover.lua
 msgid "Carved Victorian"
 msgstr "Резной викторианский"
+
+#: ink/framecover.lua
+msgid "Carved oak"
+msgstr "Резной дуб"
 
 #: ink/view/textformat.lua
 msgid "Centre"
@@ -1390,13 +1398,17 @@ msgid "Cover colour"
 msgstr "Цвет обложки"
 
 #: ink/view/library.lua
-#: ink/view/overview.lua
-msgid "Cover on the shelf…"
-msgstr "Обложка на полке…"
+msgid "Covers and frames"
+msgstr "Обложки и рамки"
 
 #: ink/coverpicker.lua
 msgid "Covers on Bookshelf"
 msgstr "Обложки в Bookshelf"
+
+#: ink/view/library.lua
+#: ink/view/overview.lua
+msgid "Cover…"
+msgstr "Обложка…"
 
 #: ink/palette.lua
 msgid "Cream"
@@ -1699,6 +1711,10 @@ msgstr "Обведите рамкой часть для экспорта. Одн
 #: ink/guide.lua
 msgid "Drag the ring above an open text box to turn it to any angle, or pick Reads down or Reads up in Format, Paragraph, for a book's margins."
 msgstr "Потяните кольцо над открытым текстовым полем, чтобы повернуть его на любой угол, или выберите «Читается сверху вниз» либо «Читается снизу вверх» в разделе «Формат», «Абзац» — для полей книги."
+
+#: ink/notebookcover.lua
+msgid "Dragonfly"
+msgstr "Стрекоза"
 
 #: ink/reader/roomsui.lua
 msgid "Draw a bigger box."
@@ -2219,8 +2235,8 @@ msgid "Four-way"
 msgstr "Четырёхсторонний"
 
 #: ink/view/library.lua
-msgid "Frame on the shelf…"
-msgstr "Рамка на полке…"
+msgid "Frame…"
+msgstr "Рамка…"
 
 #: ink/view/images.lua
 msgid "Free pictures from Wikimedia and Openverse. Needs Wi-Fi."
@@ -2310,6 +2326,10 @@ msgstr "Остаточное изображение"
 #: ink/framecover.lua
 msgid "Gilded Baroque"
 msgstr "Золочёное барокко"
+
+#: ink/notebookcover.lua
+msgid "Ginkgo"
+msgstr "Гинкго"
 
 #: ink/view/notebook.lua
 msgid "Go"
@@ -2413,6 +2433,14 @@ msgstr "Руководство"
 msgid "Habit tracker"
 msgstr "Трекер привычек"
 
+#: ink/framecover.lua
+msgid "Halo arch"
+msgstr "Арка-нимб"
+
+#: ink/framecover.lua
+msgid "Hammered copper"
+msgstr "Чеканная медь"
+
 #: ink/view/notebook.lua
 #: ink/view/settings.lua
 msgid "Handwriting"
@@ -2493,6 +2521,10 @@ msgstr "Удерживайте добавленный вами цвет, что�
 #: ink/guide.lua
 msgid "Hold a folder in the Library, Export as PDF."
 msgstr "Удерживайте папку в библиотеке, «Экспортировать как PDF»."
+
+#: ink/view/library.lua
+msgid "Hold a notebook to choose its cover, or a drawing to put it in a frame."
+msgstr "Удерживайте блокнот, чтобы выбрать обложку, или рисунок, чтобы вставить его в рамку."
 
 #: ink/guide.lua
 msgid "Hold a saved pen."
@@ -2739,6 +2771,14 @@ msgstr "Моментальное фото"
 #, lua-format
 msgid "Into %s"
 msgstr "В %s"
+
+#: ink/notebookcover.lua
+msgid "Iris"
+msgstr "Ирис"
+
+#: ink/framecover.lua
+msgid "Iron and mat"
+msgstr "Железо и паспарту"
 
 #: ink/view/notebook.lua
 #: ink/view/settings.lua
@@ -3003,6 +3043,10 @@ msgstr "Лёгкое касание"
 #: ink/view/pencase.lua
 msgid "Lighter screen updates"
 msgstr "Облегчённое обновление экрана"
+
+#: ink/framecover.lua
+msgid "Lily enamel"
+msgstr "Эмаль с лилиями"
 
 #: ink/folderlook.lua
 msgid "Lime"
@@ -3414,6 +3458,10 @@ msgstr "Назовите эту кисть"
 msgid "Name: %1"
 msgstr "Название: %1"
 
+#: ink/notebookcover.lua
+msgid "Nasturtium"
+msgstr "Настурция"
+
 #: ink/view/pencase.lua
 msgid "Navigate"
 msgstr "Навигация"
@@ -3536,6 +3584,10 @@ msgstr "Внутри нет папок."
 #: ink/view/stickers.lua
 msgid "No folders yet."
 msgstr "Папок пока нет."
+
+#: ink/framepicker.lua
+msgid "No frame"
+msgstr "Без рамки"
 
 #: ink/view/library.lua
 msgid "No icon"
@@ -3699,6 +3751,10 @@ msgstr "Блокноты"
 msgid "Notebooks and drawings"
 msgstr "Блокноты и рисунки"
 
+#: ink/view/library.lua
+msgid "Notebooks and drawings show"
+msgstr "Блокноты и рисунки показывают"
+
 #: ink/view/sync.lua
 msgid "Notebooks changed on two readers. Both versions are kept."
 msgstr "Блокноты, изменённые на двух устройствах. Обе версии сохранены."
@@ -3767,6 +3823,10 @@ msgstr "Нечего отменять."
 #: ink/view/sync.lua
 msgid "Nothing yet."
 msgstr "Пока ничего."
+
+#: ink/framecover.lua
+msgid "Nouveau gilt"
+msgstr "Позолота модерн"
 
 #: ink/view/document.lua
 #, lua-format
@@ -4159,6 +4219,18 @@ msgstr "Вставить на прежнее место"
 msgid "Pasted the first %d characters."
 msgstr "Вставлены первые символы: %d."
 
+#: ink/notebookcover.lua
+msgid "Peacock"
+msgstr "Павлин"
+
+#: ink/framecover.lua
+msgid "Peacock enamel"
+msgstr "Эмаль с павлином"
+
+#: ink/framecover.lua
+msgid "Pearl and shell"
+msgstr "Жемчуг и раковина"
+
 #: ink/view/pencase.lua
 #: ink/view/toolbar.lua
 msgid "Pen"
@@ -4291,6 +4363,10 @@ msgstr "Планер"
 #: ink/coverpicker.lua
 msgid "Plum"
 msgstr "Слива"
+
+#: ink/notebookcover.lua
+msgid "Poppy"
+msgstr "Мак"
 
 #: ink/reader/notesview.lua
 #: ink/view/settings.lua
@@ -5733,6 +5809,10 @@ msgstr ""
 msgid "The word list could not be loaded."
 msgstr "Не удалось загрузить список слов."
 
+#: ink/view/library.lua
+msgid "Their pages"
+msgstr "Свои страницы"
+
 #: ink/view/settings.lua
 msgid "Theme Color"
 msgstr "Цвет темы"
@@ -5917,6 +5997,10 @@ msgstr "Панель инструментов"
 #: ink/view/settings.lua
 msgid "Toolbar side"
 msgstr "Сторона панели инструментов"
+
+#: ink/notebookcover.lua
+msgid "Tooled leather"
+msgstr "Тиснёная кожа"
 
 #: ink/guide.lua
 msgid "Tools and their settings"
@@ -6158,6 +6242,10 @@ msgstr "Использовать для новых блокнотов"
 #: ink/view/dialogs.lua
 msgid "Use this folder"
 msgstr "Использовать эту папку"
+
+#: ink/notebookcover.lua
+msgid "Verdure"
+msgstr "Зелень"
 
 #: ink/view/settings.lua
 msgid "Vertical"

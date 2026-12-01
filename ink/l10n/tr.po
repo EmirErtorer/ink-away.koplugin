@@ -676,6 +676,10 @@ msgstr "Art Deco"
 msgid "Arts and Crafts"
 msgstr "Arts and Crafts"
 
+#: ink/framecover.lua
+msgid "As drawn"
+msgstr "Çizildiği gibi"
+
 #: ink/view/share.lua
 msgid "Ask to open notebooks that arrive"
 msgstr "Gelen defterleri açmak için sor"
@@ -919,6 +923,10 @@ msgstr "Tuval kaplama"
 #: ink/framecover.lua
 msgid "Carved Victorian"
 msgstr "Oymalı Viktorya"
+
+#: ink/framecover.lua
+msgid "Carved oak"
+msgstr "Oymalı meşe"
 
 #: ink/view/textformat.lua
 msgid "Centre"
@@ -1390,13 +1398,17 @@ msgid "Cover colour"
 msgstr "Kapak rengi"
 
 #: ink/view/library.lua
-#: ink/view/overview.lua
-msgid "Cover on the shelf…"
-msgstr "Rafta kapak…"
+msgid "Covers and frames"
+msgstr "Kapaklar ve çerçeveler"
 
 #: ink/coverpicker.lua
 msgid "Covers on Bookshelf"
 msgstr "Bookshelf'te kapaklar"
+
+#: ink/view/library.lua
+#: ink/view/overview.lua
+msgid "Cover…"
+msgstr "Kapak…"
 
 #: ink/palette.lua
 msgid "Cream"
@@ -1699,6 +1711,10 @@ msgstr "Dışa aktarılacak bölümün çevresine bir kutu çizin. Tek bir dokun
 #: ink/guide.lua
 msgid "Drag the ring above an open text box to turn it to any angle, or pick Reads down or Reads up in Format, Paragraph, for a book's margins."
 msgstr "Açık bir metin kutusunun üstündeki halkayı sürükleyerek istediğiniz açıya çevirin ya da kitap kenar boşlukları için Biçim, Paragraf'ta Aşağı okunur veya Yukarı okunur'u seçin."
+
+#: ink/notebookcover.lua
+msgid "Dragonfly"
+msgstr "Yusufçuk"
 
 #: ink/reader/roomsui.lua
 msgid "Draw a bigger box."
@@ -2219,8 +2235,8 @@ msgid "Four-way"
 msgstr "Dört yönlü"
 
 #: ink/view/library.lua
-msgid "Frame on the shelf…"
-msgstr "Rafta çerçeve…"
+msgid "Frame…"
+msgstr "Çerçeve…"
 
 #: ink/view/images.lua
 msgid "Free pictures from Wikimedia and Openverse. Needs Wi-Fi."
@@ -2310,6 +2326,10 @@ msgstr "Gölgelenme"
 #: ink/framecover.lua
 msgid "Gilded Baroque"
 msgstr "Yaldızlı Barok"
+
+#: ink/notebookcover.lua
+msgid "Ginkgo"
+msgstr "Ginkgo"
 
 #: ink/view/notebook.lua
 msgid "Go"
@@ -2413,6 +2433,14 @@ msgstr "Rehber"
 msgid "Habit tracker"
 msgstr "Alışkanlık takibi"
 
+#: ink/framecover.lua
+msgid "Halo arch"
+msgstr "Hale kemer"
+
+#: ink/framecover.lua
+msgid "Hammered copper"
+msgstr "Dövme bakır"
+
 #: ink/view/notebook.lua
 #: ink/view/settings.lua
 msgid "Handwriting"
@@ -2493,6 +2521,10 @@ msgstr "Eklediğiniz bir rengi kaldırmak için basılı tutun."
 #: ink/guide.lua
 msgid "Hold a folder in the Library, Export as PDF."
 msgstr "Kitaplık'ta bir klasörü basılı tutun, PDF olarak dışa aktar."
+
+#: ink/view/library.lua
+msgid "Hold a notebook to choose its cover, or a drawing to put it in a frame."
+msgstr "Kapağını seçmek için bir deftere, çerçevelemek için bir çizime basılı tutun."
 
 #: ink/guide.lua
 msgid "Hold a saved pen."
@@ -2739,6 +2771,14 @@ msgstr "Anlık Fotoğraf"
 #, lua-format
 msgid "Into %s"
 msgstr "%s içine"
+
+#: ink/notebookcover.lua
+msgid "Iris"
+msgstr "Süsen"
+
+#: ink/framecover.lua
+msgid "Iron and mat"
+msgstr "Demir ve paspartu"
 
 #: ink/view/notebook.lua
 #: ink/view/settings.lua
@@ -3003,6 +3043,10 @@ msgstr "Hafif dokunuş"
 #: ink/view/pencase.lua
 msgid "Lighter screen updates"
 msgstr "Daha hafif ekran güncellemeleri"
+
+#: ink/framecover.lua
+msgid "Lily enamel"
+msgstr "Zambaklı emaye"
 
 #: ink/folderlook.lua
 msgid "Lime"
@@ -3414,6 +3458,10 @@ msgstr "Bu fırçaya ad verin"
 msgid "Name: %1"
 msgstr "Ad: %1"
 
+#: ink/notebookcover.lua
+msgid "Nasturtium"
+msgstr "Latin çiçeği"
+
 #: ink/view/pencase.lua
 msgid "Navigate"
 msgstr "Gezin"
@@ -3536,6 +3584,10 @@ msgstr "Bunun içinde klasör yok."
 #: ink/view/stickers.lua
 msgid "No folders yet."
 msgstr "Henüz klasör yok."
+
+#: ink/framepicker.lua
+msgid "No frame"
+msgstr "Çerçevesiz"
 
 #: ink/view/library.lua
 msgid "No icon"
@@ -3699,6 +3751,10 @@ msgstr "Defterler"
 msgid "Notebooks and drawings"
 msgstr "Defterler ve çizimler"
 
+#: ink/view/library.lua
+msgid "Notebooks and drawings show"
+msgstr "Defterler ve çizimler şunu gösterir"
+
 #: ink/view/sync.lua
 msgid "Notebooks changed on two readers. Both versions are kept."
 msgstr "İki okuyucuda değiştirilen defterler. İki sürüm de korunuyor."
@@ -3767,6 +3823,10 @@ msgstr "Geri alınacak bir şey yok."
 #: ink/view/sync.lua
 msgid "Nothing yet."
 msgstr "Henüz bir şey yok."
+
+#: ink/framecover.lua
+msgid "Nouveau gilt"
+msgstr "Art Nouveau yaldız"
 
 #: ink/view/document.lua
 #, lua-format
@@ -4159,6 +4219,18 @@ msgstr "Olduğu yere yapıştır"
 msgid "Pasted the first %d characters."
 msgstr "İlk %d karakter yapıştırıldı."
 
+#: ink/notebookcover.lua
+msgid "Peacock"
+msgstr "Tavus kuşu"
+
+#: ink/framecover.lua
+msgid "Peacock enamel"
+msgstr "Tavus kuşlu emaye"
+
+#: ink/framecover.lua
+msgid "Pearl and shell"
+msgstr "İnci ve deniz kabuğu"
+
 #: ink/view/pencase.lua
 #: ink/view/toolbar.lua
 msgid "Pen"
@@ -4291,6 +4363,10 @@ msgstr "Ajanda"
 #: ink/coverpicker.lua
 msgid "Plum"
 msgstr "Erik"
+
+#: ink/notebookcover.lua
+msgid "Poppy"
+msgstr "Gelincik"
 
 #: ink/reader/notesview.lua
 #: ink/view/settings.lua
@@ -5733,6 +5809,10 @@ msgstr ""
 msgid "The word list could not be loaded."
 msgstr "Sözcük listesi yüklenemedi."
 
+#: ink/view/library.lua
+msgid "Their pages"
+msgstr "Sayfalarını"
+
 #: ink/view/settings.lua
 msgid "Theme Color"
 msgstr "Tema rengi"
@@ -5917,6 +5997,10 @@ msgstr "Araç çubuğu"
 #: ink/view/settings.lua
 msgid "Toolbar side"
 msgstr "Araç çubuğu tarafı"
+
+#: ink/notebookcover.lua
+msgid "Tooled leather"
+msgstr "İşlemeli deri"
 
 #: ink/guide.lua
 msgid "Tools and their settings"
@@ -6158,6 +6242,10 @@ msgstr "Yeni defterler için kullan"
 #: ink/view/dialogs.lua
 msgid "Use this folder"
 msgstr "Bu klasörü kullan"
+
+#: ink/notebookcover.lua
+msgid "Verdure"
+msgstr "Yeşillik"
 
 #: ink/view/settings.lua
 msgid "Vertical"
