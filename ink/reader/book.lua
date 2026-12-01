@@ -2190,13 +2190,10 @@ function Book:openNotes(hl, split)
     local view = NotesView:new{ book = self, behind_bb = behind, highlight = hl, modal = viewer and true or nil,
         other_path = other }
     self._notes_view = view
+    -- beside the book (#98; not on a viewer's page, which keeps the screen):
+    -- laid out there before it shows, so the window is never painted first
+    if split and not viewer then view:setSplit(view:splitSide()) end
     UIManager:show(view)
-    -- beside the book (#98; not on a viewer's page, which keeps the screen)
-    if split and not viewer then
-        UIManager:nextTick(function()
-            if self._notes_view == view and not view.closing then view:setSplit(view:splitSide()) end
-        end)
-    end
 end
 
 ------------------------------------------------------------------------------
