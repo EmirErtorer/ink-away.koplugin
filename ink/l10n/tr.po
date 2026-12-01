@@ -2360,16 +2360,6 @@ msgstr "%1 sürümüne geri dönülsün mü?"
 msgid "Go back to it"
 msgstr "Ona geri dön"
 
-#: ink/reader/inkview.lua
-#: ink/reader/penhighlight.lua
-msgid "Go on highlighting from the bottom of this page."
-msgstr "Vurgulamaya bu sayfanın sonundan devam edin."
-
-#: ink/reader/inkview.lua
-#: ink/reader/penhighlight.lua
-msgid "Go on highlighting from the top of this page."
-msgstr "Vurgulamaya bu sayfanın başından devam edin."
-
 #: ink/view/library.lua
 msgid "Go to folder"
 msgstr "Klasöre git"

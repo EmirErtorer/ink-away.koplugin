@@ -1445,8 +1445,10 @@ end
 -- ink/reader/hlcarry.lua); any other stroke turns nothing (nil). `earlier`: the
 -- words kept from pages before. On a fixed page its words are made a highlight
 -- of that page at once (`item`). before_turn(carry), when given, is called
--- just before the page turns (the annotation mode lets its stroke go there).
-function Book:carryAtCorner(op, dir, earlier, before_turn, area)
+-- just before the page turns (the annotation mode lets its stroke go there),
+-- and turn(dir) turns it (the annotation mode's own turn, which keeps its ink
+-- and loads the next page's; the reader's by default).
+function Book:carryAtCorner(op, dir, earlier, before_turn, area, turn)
     if not (op and op.pts and self:canCarryHighlight()) then return nil end
     local Carry = require("ink/reader/hlcarry")
     local line = self:edgeLine(dir == 1 and "last" or "first", area)
@@ -1471,7 +1473,7 @@ function Book:carryAtCorner(op, dir, earlier, before_turn, area)
         carry.sels = sels
     end
     if before_turn then before_turn(carry) end
-    self:turn(dir)
+    if turn then turn(dir) else self:turn(dir) end
     self._edge_lines = nil
     carry.page = self:currentPage()
     return carry

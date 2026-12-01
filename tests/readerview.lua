@@ -214,7 +214,7 @@ for _, wh in ipairs({ { 1072, 1448 }, { 600, 800 }, { 800, 600 } }) do
         local LAST_Y, FIRST_Y = H - 40, 30
         local page, made = 1, {}
         function book:canCarryHighlight() return true end
-        function book:carryAtCorner(op, dir, earlier, before)
+        function book:carryAtCorner(op, dir, earlier, before, area, turn)
             local on = 0
             for i = 2, #op.pts, 2 do if math.abs(op.pts[i] - LAST_Y) < 12 then on = on + 1 end end
             if on < 3 then return nil end   -- (the real one: only along the last line)
@@ -224,6 +224,7 @@ for _, wh in ipairs({ { 1072, 1448 }, { 600, 800 }, { 800, 600 } }) do
             local c = { dir = dir, sels = sels }
             if before then before(c) end
             page = page + dir
+            if turn then turn(dir) end
             c.page = page
             return c
         end
@@ -244,10 +245,17 @@ for _, wh in ipairs({ { 1072, 1448 }, { 600, 800 }, { 800, 600 } }) do
         view:choosePenType("highlighter"); view:setTool("pen")
         local ops0 = #view.canvas.ops
         -- along the last line, then into the bottom right corner
+        local saved0, loads0 = book.saved, book.loads or 0
+        local realOps = book.pageOps
+        function book:pageOps() self.loads = (self.loads or 0) + 1; return realOps(self) end
         view:onIaTouch(nil, pos(tw + 40, LAST_Y))
         for i = 1, 12 do view:onIaPan(nil, pos(tw + 40 + math.floor((W - tw - 45) * i / 12), LAST_Y)) end
         ok(page == 2 and view._hl_carry ~= nil and not view.capturing,
             tag .. ": the highlighter along the last line into the corner turns the page")
+        ok(book.saved > saved0 and (book.loads or 0) > loads0,
+            tag .. ": it turns as the toolbar's arrows do: this page's ink kept, the next page's loaded")
+        book.pageOps = realOps
+        ops0 = #view.canvas.ops   -- (the new page's own ink)
         view:onIaPan(nil, pos(W / 2, H / 2))
         view:onIaPanRelease(nil, pos(100, 40))
         view:flushPending()

@@ -397,7 +397,13 @@ function ReaderInkView:carryHighlight(dir)
         -- highlight is made here and undone here)
         self:dropLiveStroke()
         if c.item then self.canvas:pushMark({ item = c.item }) end
-    end, self:writableArea())
+    end, self:writableArea(), function(d)
+        -- the annotation mode's own turn: this page's ink kept, the next one's shown
+        self._carry_turning = true
+        local okt, err = pcall(self.turnPage, self, d)
+        self._carry_turning = nil
+        if not okt then error(err) end
+    end)
     if not (ok and carry) then
         if not ok then logger.warn("Ink Away: carry the highlight:", carry) end
         -- (the turn did not happen: a pending one goes back as it was)
@@ -409,8 +415,6 @@ function ReaderInkView:carryHighlight(dir)
     carry.timer = function() if self._hl_carry == carry then self:dropCarry(); self:finishCarry(carry) end end
     self._hl_carry = carry
     UIManager:scheduleIn(Carry.WAIT_S, carry.timer)
-    self:showNotice(dir == 1 and _("Go on highlighting from the top of this page.")
-        or _("Go on highlighting from the bottom of this page."), 2)
     return true
 end
 
@@ -713,6 +717,12 @@ end
 
 function ReaderInkView:turnPage(dir)
     if self.book.surface then return self:turnSurfacePage(dir) end
+    -- (a turn by hand ends a highlight carried over the page: its words alone)
+    if self._hl_carry and not self._carry_turning then
+        local c = self._hl_carry
+        self:dropCarry()
+        self:finishCarry(c)
+    end
     self:flushPending()
     self:cancelShape()
     if self.editing_text then self:finishTextEdit(true) end

@@ -22,8 +22,9 @@ part of the text a highlight over two pages takes, as the text between.
 
 local Carry = {}
 
--- How long a highlight carried over waits for the stroke that ends it.
-Carry.WAIT_S = 6
+-- How long a highlight carried over waits for the stroke that ends it (a
+-- turn of the page by hand, closing, or a stroke anywhere else ends it sooner).
+Carry.WAIT_S = 20
 
 -- The corner a point at (x, y) is in of a W x H area at (x0, y0) (the screen,
 -- or the part of it a toolbar leaves): 1 (the bottom right, the next page), -1

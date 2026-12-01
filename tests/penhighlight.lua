@@ -191,7 +191,7 @@ for _, kobo in ipairs({ true, false }) do
         -- with no next stroke, the first page's words are the highlight
         pathStroke(w, kobo, SIDE, 500, LAST_Y, 1040, LAST_Y + 5)
         ok(#book.turns == 2 and ph.carry ~= nil, tag .. ": a second carry")
-        H.tick(w, 7000)
+        H.tick(w, 21000)
         op = book.made[n0 + 2]
         ok(op and op.earlier and op.earlier[1].pos0 == "a2" and #op.pts == 0 and ph.carry == nil,
             tag .. ": without an end it highlights what the first page had")

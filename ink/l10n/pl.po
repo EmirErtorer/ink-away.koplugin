@@ -2360,16 +2360,6 @@ msgstr "Wrócić do %1?"
 msgid "Go back to it"
 msgstr "Wróć do niej"
 
-#: ink/reader/inkview.lua
-#: ink/reader/penhighlight.lua
-msgid "Go on highlighting from the bottom of this page."
-msgstr "Zaznaczaj dalej od dołu tej strony."
-
-#: ink/reader/inkview.lua
-#: ink/reader/penhighlight.lua
-msgid "Go on highlighting from the top of this page."
-msgstr "Zaznaczaj dalej od góry tej strony."
-
 #: ink/view/library.lua
 msgid "Go to folder"
 msgstr "Przejdź do folderu"

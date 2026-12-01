@@ -29,7 +29,6 @@ local Device = require("device")
 local Geom = require("ui/geometry")
 local UIManager = require("ui/uimanager")
 local logger = require("logger")
-local _ = require("ink/l10n")
 local Actions = require("ink/actions")
 local Stylus = require("ink/stylus")
 local Carry = require("ink/reader/hlcarry")
@@ -246,11 +245,6 @@ function PenHighlight:checkCorner(x, y)
     carry.timer = function() if self.carry == carry then self:finishCarry() end end
     self.carry = carry
     UIManager:scheduleIn(Carry.WAIT_S, carry.timer)
-    local okn, Notification = pcall(require, "ui/widget/notification")
-    if okn and Notification then
-        UIManager:show(Notification:new{ timeout = 2, text = dir == 1 and _("Go on highlighting from the top of this page.")
-            or _("Go on highlighting from the bottom of this page.") })
-    end
 end
 
 -- A highlight carried over a page that got no end: the words of the pages it
