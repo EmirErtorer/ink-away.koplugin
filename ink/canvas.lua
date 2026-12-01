@@ -80,9 +80,12 @@ local function pushEntry(self, entry)
 end
 
 -- Snapshot checkpoint: call before an edit that changes existing ops or the
--- layers.
-function Canvas:pushHistory()
-    pushEntry(self, { snap = snapshot(self), lay = self.layers and layers().copy(self.layers) or false, act = self.active_layer })
+-- layers. A `quiet` one is for a change that looks the same (the lasso cutting
+-- rubbed-out ink off what it takes): undo and redo pass through it together
+-- with the step before it, so it never costs an undo of its own.
+function Canvas:pushHistory(quiet)
+    pushEntry(self, { snap = snapshot(self), lay = self.layers and layers().copy(self.layers) or false, act = self.active_layer,
+        quiet = quiet or nil })
 end
 
 -- O(1) checkpoint for appending one op to the end of the list. Undo just drops
@@ -246,7 +249,8 @@ function Canvas:undo()
         self.redo_stack[#self.redo_stack + 1] = entry
         return true, entry.mark
     elseif entry.snap ~= nil then
-        self.redo_stack[#self.redo_stack + 1] = { snap = snapshot(self), lay = self.layers and layers().copy(self.layers) or false, act = self.active_layer }
+        self.redo_stack[#self.redo_stack + 1] = { snap = snapshot(self), lay = self.layers and layers().copy(self.layers) or false, act = self.active_layer,
+            quiet = entry.quiet }
         self.ops = entry.snap
         self:restoreLayers(entry.lay, entry.act)
         self.lrev = (self.lrev or 0) + 1
@@ -256,6 +260,8 @@ function Canvas:undo()
         if self.layers and op and (op.layer or 1) ~= self.active_layer then self.lrev = (self.lrev or 0) + 1 end
     end
     self.live = nil
+    -- a quiet step changed nothing that shows: the step before it goes too
+    if entry.quiet and #self.undo_stack > 0 then return self:undo() end
     return true
 end
 
@@ -276,7 +282,8 @@ function Canvas:redo()
         self.undo_stack[#self.undo_stack + 1] = entry
         return true, entry.mark
     elseif entry.snap ~= nil then
-        self.undo_stack[#self.undo_stack + 1] = { snap = snapshot(self), lay = self.layers and layers().copy(self.layers) or false, act = self.active_layer }
+        self.undo_stack[#self.undo_stack + 1] = { snap = snapshot(self), lay = self.layers and layers().copy(self.layers) or false, act = self.active_layer,
+            quiet = entry.quiet }
         self.ops = entry.snap
         self:restoreLayers(entry.lay, entry.act)
         self.lrev = (self.lrev or 0) + 1
@@ -287,6 +294,9 @@ function Canvas:redo()
         if self.layers and op and (op.layer or 1) ~= self.active_layer then self.lrev = (self.lrev or 0) + 1 end
     end
     self.live = nil
+    -- the quiet step that came after this one comes back with it
+    local nxt = self.redo_stack[#self.redo_stack]
+    if not entry.quiet and nxt and nxt.quiet then return self:redo() end
     return true
 end
 

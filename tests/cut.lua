@@ -154,5 +154,52 @@ do
     ok(#one == 1 and not one[1].breaks, "wash: one part left, no lifts")
 end
 
+
+-- ---- what shows under the eraser strokes after an op (the lasso, #102) ----------
+do
+    local function ink(y, extra)
+        local op = { kind = "ink", width = 6, alpha = 255, pts = { 100, y, 500, y } }
+        for k, v in pairs(extra or {}) do op[k] = v end
+        return op
+    end
+    local function rub(x, y, extra)
+        local op = { kind = "erase", width = 40, pts = { x, y - 50, x, y + 50 } }
+        for k, v in pairs(extra or {}) do op[k] = v end
+        return op
+    end
+    local function seenOf(list, i, W, H) return Cut.asSeen(list, i, Cut.erasers(list, W, H)) end
+    local ops = { ink(200), rub(300, 200) }
+    local er = Cut.erasers(ops, 1000, 1000)
+    ok(#er == 1 and er[1].i == 2, "seen: the eraser strokes found")
+    local seen = Cut.asSeen(ops, 1, er)
+    ok(seen and #seen == 2, "seen: an eraser after the line leaves two pieces")
+    ok(ops[1].pts[3] == 500 and #ops == 2, "seen: the page itself is left as it was")
+    ok(seenOf({ rub(300, 200), ink(200) }, 2, 1000, 1000) == nil,
+        "seen: an eraser drawn before the line does not touch it")
+    ok(seenOf({ ink(600), rub(300, 200) }, 1, 1000, 1000) == nil, "seen: an eraser elsewhere: nil")
+    local whole = seenOf({ { kind = "ink", width = 6, pts = { 290, 200, 310, 200 } }, rub(300, 200) }, 1, 1000, 1000)
+    ok(whole and #whole == 0, "seen: ink rubbed out whole leaves nothing")
+    -- a mirrored eraser rubs out its mirror copy too
+    seen = seenOf({ ink(200), rub(400, 200, { sym = "vert" }) }, 1, 600, 1000)   -- (and at 199)
+    ok(seen and #seen == 3, "seen: a mirrored eraser cuts at both of its places (" .. (seen and #seen or 0) .. ")")
+    -- another layer's eraser does not reach it
+    ok(seenOf({ ink(200), rub(300, 200, { layer = 2 }) }, 1, 1000, 1000) == nil,
+        "seen: an eraser on another layer leaves it")
+    -- hidden eraser strokes are skipped
+    er = Cut.erasers({ ink(200), rub(300, 200, { hidden = true }) }, 1000, 1000, function(op) return op.hidden end)
+    ok(#er == 0, "seen: a hidden eraser stroke is left out")
+    -- a filled shape, a text box, a picture: left whole under the eraser
+    local box = { kind = "shape", shape = "rect", fill = true, width = 4, pts = { 250, 150, 350, 250 } }
+    ok(seenOf({ box, rub(300, 200) }, 1, 1000, 1000) == nil, "seen: a filled shape is left whole")
+    local pic = { kind = "image", x = 250, y = 150, w = 100, h = 100 }
+    ok(seenOf({ pic, rub(300, 200) }, 1, 1000, 1000) == nil, "seen: a picture is left whole")
+    -- an outline shape becomes strokes, with no note of the shape left on them
+    local rect = { kind = "shape", shape = "rect", width = 4, pts = { 200, 150, 400, 250 } }
+    seen = seenOf({ rect, rub(300, 150) }, 1, 1000, 1000)
+    local noted = false
+    for _, p in ipairs(seen or {}) do if p.cut_of then noted = true end end
+    ok(seen and #seen >= 1 and seen[1].kind == "ink" and not noted, "seen: an outline shape is cut into strokes, unmarked")
+end
+
 print(("cut: %d checks, %d failures"):format(checks, failures))
 os.exit(failures == 0 and 0 or 1)

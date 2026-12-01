@@ -57,6 +57,12 @@ versions marked *Prerelease* were test builds.
 
 ### Fixed
 
+- The lasso no longer takes ink the eraser rubbed out (#102): in a notebook or
+  a drawing without layers, copying, cutting, moving, duplicating or bringing
+  to front ink that was partly erased carried the erased part along, and it
+  showed again wherever it went. Now the lasso takes what shows: ink cut where
+  the eraser went, only the pieces inside the loop, and nothing that was rubbed
+  out whole. This costs no undo step of its own.
 - Notebook pages are shown whole (#64): with the toolbar and the page bar on
   screen, a page filled the screen's width and ran past the bar, so it slid up
   and down under the hand and its foot was out of sight. Now the whole page

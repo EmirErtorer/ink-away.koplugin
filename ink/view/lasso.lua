@@ -13,6 +13,7 @@ local _ = require("ink/l10n")
 local Canvas = require("ink/canvas")
 local Clipboard = require("ink/clipboard")
 local Clips = require("ink/clips")
+local Cut = require("ink/cut")
 local InkGeom = require("ink/geom")
 
 local opInPoly = Canvas.opInPoly
@@ -32,16 +33,85 @@ function InkAwayView:lassoSlop()
     return Screen:scaleBySize(16) / ((self.view and self.view.zoom) or 1)
 end
 
--- Pick every op the lasso loop holds (canvas coords; see Canvas.opInPoly).
+-- Pick every op the lasso loop holds (canvas coords; see Canvas.opInPoly), as
+-- it shows. A notebook or a drawing without layers keeps its eraser strokes
+-- over the ink, so ink partly rubbed out is cut where they went first (as one
+-- quiet undo step, see Canvas:pushHistory) and only the pieces in the loop are
+-- taken; ink rubbed out whole is not taken at all (#102). Otherwise a copy, a
+-- move or Bring to front would carry the rubbed-out ink out from under them.
 function InkAwayView:computeSelection(poly)
-    local idxs = {}
+    local c = self.canvas
+    local ops = c.ops
     local slop = self:lassoSlop()
-    for i, op in ipairs(self.canvas.ops) do
-        if op.kind ~= "erase" and op.kind ~= "smudge" and self:editableOp(op) and opInPoly(op, poly, slop) then
-            idxs[#idxs + 1] = i
+    local hidden = function(op) return not self:editableOp(op) end
+    local erasers = Cut.erasers(ops, self.view.canvas_w, self.view.canvas_h, hidden)
+    local last = erasers[#erasers] and erasers[#erasers].i or 0
+    -- the loop's box: an op whose box misses it cannot be in the loop
+    local lx0, ly0, lx1, ly1 = InkGeom.bounds(poly)
+    lx0, ly0, lx1, ly1 = lx0 - slop, ly0 - slop, lx1 + slop, ly1 + slop
+    local idxs, cuts = {}, {}
+    for i, op in ipairs(ops) do
+        if op.kind ~= "erase" and op.kind ~= "smudge" and self:editableOp(op) then
+            local seen
+            if i < last then
+                local x0, y0, x1, y1 = Canvas.opBox(op)
+                if x0 and x1 >= lx0 and x0 <= lx1 and y1 >= ly0 and y0 <= ly1 then
+                    seen = Cut.asSeen(ops, i, erasers)
+                end
+            end
+            if not seen then
+                if opInPoly(op, poly, slop) then idxs[#idxs + 1] = i end
+            else
+                local took = {}
+                for k, piece in ipairs(seen) do
+                    if opInPoly(piece, poly, slop) then took[k] = true end
+                end
+                if next(took) then
+                    idxs[#idxs + 1] = i
+                    cuts[i] = { pieces = seen, took = took }
+                end
+            end
         end
     end
+    if next(cuts) then
+        -- a sticker's other parts come along whole, as they show
+        idxs = require("ink/stickers").expand(ops, idxs)
+        for _, i in ipairs(idxs) do
+            if not cuts[i] and i < last then
+                local seen = Cut.asSeen(ops, i, erasers)
+                if seen then cuts[i] = { pieces = seen } end
+            end
+        end
+        idxs = self:cutToSeen(idxs, cuts)
+    end
     return self:selectOps(idxs, "lasso")
+end
+
+-- Put the pieces in `cuts` (index -> { pieces, took }; took = nil for all of
+-- them) in place of the ops they were cut from, as one quiet undo step, and
+-- return the indices of `idxs` as they are now, the cut ones by the pieces taken.
+function InkAwayView:cutToSeen(idxs, cuts)
+    local c = self.canvas
+    local want = {}
+    for _, i in ipairs(idxs) do want[i] = true end
+    c:pushHistory(true)
+    local new, out = {}, {}
+    for i, op in ipairs(c.ops) do
+        local cut = cuts[i]
+        if cut then
+            for k, piece in ipairs(cut.pieces) do
+                new[#new + 1] = piece
+                if want[i] and (not cut.took or cut.took[k]) then out[#out + 1] = #new end
+            end
+        else
+            new[#new + 1] = op
+            if want[i] then out[#out + 1] = #new end
+        end
+    end
+    c.ops = new
+    c.rev = c.rev + 1
+    self:markDirty()
+    return out
 end
 
 -- Close the lasso loop, select what it encircled, and show its frame and menu.

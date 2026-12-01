@@ -5265,6 +5265,149 @@ do
     UIManager.reset()
 end
 
+-- ---- #102: the lasso takes ink as it shows, never what an eraser rubbed out.
+-- A notebook keeps its eraser strokes over the ink, so the ink under one is cut
+-- where it went before it is copied, moved or brought to front.
+do
+    local Clipboard = require("ink/clipboard")
+    local Geom = require("ink/geom")
+    local Canvas = require("ink/canvas")
+    Screen:setRotationMode(0); Screen:setSize(1072, 1448)
+    UIManager.reset()
+    Clipboard.clear()
+    local InkAwayView = dofile("ink/view.lua")
+    local view = InkAwayView:new{}
+    UIManager:show(view)
+    view:newNotebook("lines")
+    local v = view.view
+    local ALL = { -10, -10, 5000, -10, 5000, 5000, -10, 5000 }
+    local function line(y, x0, x1)
+        return { kind = "ink", style = "solid", width = 6, alpha = 255, color = { 0, 0, 0 }, pts = { x0 or 100, y, x1 or 500, y } }
+    end
+    local function rub(x, y0, y1, w)
+        return { kind = "erase", width = w or 40, pts = { x, y0, x, y1 } }
+    end
+    -- no point of `ops` within `r` of x = ex (the eraser's middle), between y0 and y1
+    local function clearOf(ops, ex, r, y0, y1)
+        for _, op in ipairs(ops) do
+            if op.kind == "ink" and op.pts then
+                for i = 1, #op.pts - 1, 2 do
+                    if math.abs(op.pts[i] - ex) < r and op.pts[i + 1] >= y0 and op.pts[i + 1] <= y1 then return false end
+                end
+            end
+        end
+        return true
+    end
+    local function lassoBox(x0, y0, x1, y1)
+        view.tool = "lasso"
+        view:computeSelection({ x0, y0, x1, y0, x1, y1, x0, y1 })
+    end
+
+    -- the issue's steps: write, rub part of it out, lasso, copy, paste
+    view.canvas:setOps({ line(200), rub(300, 150, 250) })
+    view.canvas:pushHistory()   -- (something to undo before the lasso)
+    view.canvas.ops[#view.canvas.ops + 1] = line(600)
+    lassoBox(50, 150, 550, 250)
+    local sel = view:selectionOps()
+    ok(#sel == 2, "#102: the line cut by the eraser is taken as its two pieces (" .. #sel .. ")")
+    ok(clearOf(sel, 300, 20 + 3 - 1, 150, 250), "#102: nothing under the eraser is taken")
+    view:selCopy(false)
+    view:clearSelection()
+    ok(Clipboard.count() == 2, "#102: copy holds the two pieces")
+    local before = view.canvas:opCount()
+    view:pasteAt({ x = v.area_x + 300, y = v.area_y + 400 })
+    local pasted = view:selectionOps()
+    local dx, dy = pasted[1].pts[1] - sel[1].pts[1], pasted[1].pts[2] - 200
+    ok(#pasted == 2 and math.abs(dy) > 50, "#102: paste adds the two pieces elsewhere")
+    ok(clearOf(pasted, 300 + dx, 20 + 3 - 1, 150 + dy, 250 + dy), "#102: the paste shows no rubbed-out ink")
+    ok(view.canvas:opCount() == before + 2, "#102: and nothing else")
+    view:clearSelection()
+
+    -- ink rubbed out whole is not taken
+    view.canvas:setOps({ line(200, 280, 320), rub(300, 150, 250, 120) })
+    lassoBox(50, 150, 550, 250)
+    ok(view.selection == nil, "#102: ink rubbed out whole is not taken")
+    ok(view.canvas:opCount() == 2, "#102: and the page is left as it was")
+
+    -- only the pieces in the loop are taken; the rest stays where it is
+    view.canvas:setOps({ line(200), rub(300, 150, 250) })
+    lassoBox(50, 150, 290, 250)
+    sel = view:selectionOps()
+    ok(#sel == 1 and sel[1].pts[1] < 300, "#102: a loop round one piece takes only that piece")
+    ok(view.canvas:opCount() == 3, "#102: the other piece stays on the page (" .. view.canvas:opCount() .. ")")
+
+    -- moved, the rubbed-out part does not come back
+    view.canvas:setOps({ line(200), rub(300, 150, 250) })
+    lassoBox(50, 150, 550, 250)
+    view:transformSelection(function(op) Canvas.translateOp(op, 0, 300) end)
+    local moved = view:selectionOps()
+    ok(#moved == 2 and clearOf(moved, 300, 20 + 3 - 1, 450, 550), "#102: moved, the rubbed-out part stays gone")
+    view:clearSelection()
+
+    -- Bring to front: above the eraser, the rubbed-out part stays gone
+    view.canvas:setOps({ line(200), rub(300, 150, 250) })
+    lassoBox(50, 150, 550, 250)
+    view:selToFront()
+    local ops = view.canvas.ops
+    ok(ops[#ops].kind == "ink" and ops[#ops - 1].kind == "ink" and clearOf(ops, 300, 20 + 3 - 1, 150, 250),
+        "#102: brought to front, the rubbed-out part stays gone")
+    view:clearSelection()
+
+    -- the quiet cut costs no undo: one undo after a lasso undoes what came before it
+    local a, b = line(200), line(600)
+    local e = rub(300, 150, 250)
+    view.canvas:setOps({ a, e })
+    view.canvas:pushHistory()
+    view.canvas.ops[3] = b
+    lassoBox(50, 150, 550, 250)
+    ok(view.canvas:opCount() == 4, "#102: the lasso cut the line in two")
+    view:clearSelection()
+    view:undo()
+    ok(view.canvas:opCount() == 2 and view.canvas.ops[1] == a and view.canvas.ops[2] == e,
+        "#102: one undo after the lasso undoes the step before it, the cut with it")
+    view:redo()
+    ok(view.canvas:opCount() == 4 and view.canvas.ops[4] == b, "#102: redo brings both back")
+    -- a move after the lasso: undo takes the move back, the next one the step before
+    lassoBox(50, 150, 550, 250)
+    view:transformSelection(function(op) Canvas.translateOp(op, 0, 300) end)
+    view:clearSelection()
+    view:undo()
+    ok(view.canvas:opCount() == 4 and view.canvas.ops[1].pts[2] == 200, "#102: undo takes the move back")
+    view:undo()
+    ok(view.canvas:opCount() == 2 and view.canvas.ops[1] == a, "#102: the next undo the step before the lasso")
+    view:redo(); view:redo()
+    ok(view.canvas:opCount() == 4 and view.canvas.ops[1].pts[2] == 500, "#102: redo twice moves it again")
+
+    -- through the real tools: write, erase, lasso, copy
+    view.canvas:setOps({})
+    view:setTool("pen")
+    local function drag(x0, y0, x1, y1)
+        view:onIaTouch(nil, pos(Geom.toScreen(v, x0, y0)))
+        for k = 1, 8 do
+            local sx, sy = Geom.toScreen(v, x0 + (x1 - x0) * k / 8, y0 + (y1 - y0) * k / 8)
+            view:onIaPan(nil, pos(sx, sy))
+        end
+        view:onIaPanRelease(nil, pos(Geom.toScreen(v, x1, y1)))
+        UIManager.fireScheduled()
+    end
+    drag(100, 300, 500, 300)
+    view:setTool("erase")
+    view.erase_whole = false
+    view.eraser_width = 40
+    drag(300, 240, 300, 360)
+    ok(view.canvas:opCount() == 2 and view.canvas.ops[2].kind == "erase", "#102 tools: the eraser is kept as a stroke")
+    view:setTool("lasso")
+    view:computeSelection({ 50, 250, 550, 250, 550, 350, 50, 350 })
+    sel = view:selectionOps()
+    ok(#sel == 2 and clearOf(sel, 300, 15, 240, 360), "#102 tools: the lasso takes the two pieces left")
+    view:clearSelection()
+
+    view:setTool("pen")
+    UIManager:close(view)
+    Clipboard.clear()
+    UIManager.reset()
+end
+
 -- ---- the lasso with the pen: with palm rejection on a finger on the page
 -- navigates, so the pen's tap with the lasso must be a tap (paste, pick a
 -- shape out), not a loop too small to hold anything

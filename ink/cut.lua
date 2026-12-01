@@ -16,6 +16,9 @@ crosses is cut, and the parts outside the eraser become strokes of their own.
     `pictures`).
 A layered drawing erases this way too (ink/layers.lua), on its active layer only
 (`only`), so the layers under it are never rubbed out with it.
+A page that keeps its eraser strokes over the ink (a notebook, a drawing without
+layers) is cut this way when the lasso takes ink from it (Cut.asSeen), so what
+is copied or moved is what shows, not what was rubbed out (#102).
 Plain Lua, so the headless tests drive it.
 ]]
 
@@ -24,6 +27,7 @@ local Shapes = require("ink/shapes")
 local Canvas = require("ink/canvas")
 local Text = require("ink/text")
 local Wash = require("ink/wash")
+local Symmetry = require("ink/symmetry")
 
 local Cut = {}
 
@@ -301,6 +305,64 @@ function Cut.ops(ops, epts, er, opts)
         end
     end
     return out, changed
+end
+
+-- The eraser strokes of `ops` that show (`hidden(op)` true for one that does
+-- not), in drawing order, each ready for Cut.asSeen: its index, layer, radius,
+-- and its path at each of its mirror places on a W x H canvas, with the box it
+-- reaches. Found once for a whole lasso.
+function Cut.erasers(ops, W, H, hidden)
+    local out = {}
+    for i, op in ipairs(ops) do
+        if op.kind == "erase" and op.pts and #op.pts >= 2 and not (hidden and hidden(op)) then
+            local r = (op.width or 1) / 2
+            local places = {}
+            for _, f in ipairs(Symmetry.flips(op.sym)) do
+                local pts = Symmetry.flipPoints(op.pts, f, W, H)
+                local x0, y0, x1, y1 = Geom.bounds(pts)
+                places[#places + 1] = { pts = pts, x0 = x0 - r, y0 = y0 - r, x1 = x1 + r, y1 = y1 + r }
+            end
+            out[#out + 1] = { i = i, layer = op.layer or 1, r = r, places = places }
+        end
+    end
+    return out
+end
+
+-- Can an eraser stroke laid over this op be turned into cuts of it? Ink, an
+-- outline shape and a paint bucket fill can; a filled shape, a text box or a
+-- picture would go whole (see Cut.op), so they are left under the eraser.
+function Cut.cuttable(op)
+    local k = op.kind
+    return k == "ink" or k == "fill" or (k == "shape" and not (op.fill or op.fill_color))
+end
+
+-- What of ops[i] shows under the eraser strokes drawn after it (`erasers`, from
+-- Cut.erasers; only those on the op's own layer): nil when none reaches it,
+-- else the pieces left (empty when it is all rubbed out). The ops themselves
+-- are left as they are.
+function Cut.asSeen(ops, i, erasers)
+    local op = ops[i]
+    if not (op and Cut.cuttable(op)) then return nil end
+    local ox0, oy0, ox1, oy1 = Canvas.opBox(op)
+    if not ox0 then return nil end
+    local pad = (op.width or 2) / 2 + 1
+    ox0, oy0, ox1, oy1 = ox0 - pad, oy0 - pad, ox1 + pad, oy1 + pad
+    local layer = op.layer or 1
+    local pieces, cut = { op }, false
+    for _, e in ipairs(erasers) do
+        if e.i > i and e.layer == layer then
+            for _, pl in ipairs(e.places) do
+                if pl.x1 >= ox0 and pl.x0 <= ox1 and pl.y1 >= oy0 and pl.y0 <= oy1 then
+                    local out, changed = Cut.ops(pieces, pl.pts, e.r, {})
+                    if changed then pieces, cut = out, true end
+                end
+            end
+            if #pieces == 0 then break end
+        end
+    end
+    if not cut then return nil end
+    for _, p in ipairs(pieces) do p.cut_of = nil end   -- (a passing note, never saved)
+    return pieces
 end
 
 return Cut
