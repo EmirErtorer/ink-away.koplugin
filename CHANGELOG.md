@@ -57,6 +57,13 @@ versions marked *Prerelease* were test builds.
 
 ### Fixed
 
+- The highlighter in a book is as quick and calm as in 4.5.4 again: the
+  underline that shows what a stroke will take (#95) refreshed the box around
+  every underlined line, which the highlighter's own refresh turned into a
+  redraw of whole lines of text every 300 ms (flashing on a Kindle), and asked
+  the book for the word under every point of the stroke. Now only the bits of
+  underline that changed are refreshed, the lift sends no refresh of its own
+  for it, and words already found are not asked for again.
 - Drawing on a layer with others above it no longer slows down as the page
   fills (#97): each stroke drew its whole box again from every stroke under it
   when it lifted, so dense hatching made every lift slower. Now only the spots

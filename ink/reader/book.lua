@@ -1637,16 +1637,32 @@ end
 -- The text a highlighter stroke snaps to in a reflowing book (see
 -- ink/reader/snap.lua): { text, pos0, pos1 } from the first word it ran over to
 -- the last, or nil.
--- `wordAt` remembered per point in `memo` (a table kept for one stroke), so a
--- preview asked again as the stroke grows only looks up its new points.
+-- `wordAt` remembered in `memo` (a table kept for one stroke, by the preview
+-- only), so a preview asked again as the stroke grows looks up little: a point
+-- inside a word already found is that word (word boxes do not overlap), and a
+-- point asked before keeps its answer. A word's box taller than a line and a
+-- half (a word a hyphen splits over two lines has the box of both) is never
+-- taken for its points. The highlight made at the lift asks for every point.
 local function remembered(wordAt, memo)
     if not memo then return wordAt end
+    local known = memo.__words
+    if not known then known = {}; memo.__words = known end
     return function(x, y)
+        local tall = (memo.__h or math.huge) * 1.5
+        for i = #known, 1, -1 do
+            local b = known[i].box
+            if x > b.x and x < b.x + b.w and y > b.y and y < b.y + b.h and b.h <= tall then return known[i] end
+        end
         local k = x .. "," .. y
         local w = memo[k]
         if w == nil then
             w = wordAt(x, y) or false
             memo[k] = w
+            local b = w and w.box
+            if b and b.h > 0 then
+                if not memo.__h or b.h < memo.__h then memo.__h = b.h end
+                if b.h <= memo.__h * 1.5 then known[#known + 1] = w end
+            end
         end
         return w or nil
     end

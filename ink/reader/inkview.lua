@@ -29,6 +29,7 @@ local Canvas = require("ink/canvas")
 local InkAwayView = require("ink/view")
 local InkGeom = require("ink/geom")
 local Carry = require("ink/reader/hlcarry")
+local Underline = require("ink/reader/underline")
 local ToggleRow = require("ink/ui/controls").ToggleRow
 local VBar = require("ink/reader/vbar")
 local HLColour = require("ink/reader/hlcolour")
@@ -249,7 +250,17 @@ end
 -- and redo take it away and put it back like any stroke.
 function ReaderInkView:takeStroke(op)
     self._hlp, self._hlc = nil, nil
-    self:clearHighlightPreview()
+    -- the preview goes with no refresh of its own: a highlight draws the page
+    -- again whole (pageChanged), which takes it away in the same update; a
+    -- separate refresh of its box would show as a flash of its own
+    local strips = self:clearHighlightPreview(true)
+    self._page_redrawn = false
+    local r = self:takeStrokeNow(op)
+    if strips and not self._page_redrawn then self:refreshStrips(strips, "ui") end
+    return r
+end
+
+function ReaderInkView:takeStrokeNow(op)
     -- a highlight carried over the page: ended by this highlighter stroke if it
     -- starts on the page's first line (back: ends on its last), else its words
     -- are a highlight on their own (after this stroke leaves the history)
@@ -466,7 +477,13 @@ function ReaderInkView:swallowedLift(pos)
     local t = self._carry_touch
     self._carry_touch = nil
     if not t then return end
-    self:clearHighlightPreview()
+    local strips = self:clearHighlightPreview(true)
+    self._page_redrawn = false
+    self:endCarryTouch(t, pos)
+    if strips and not self._page_redrawn then self:refreshStrips(strips, "fast") end
+end
+
+function ReaderInkView:endCarryTouch(t, pos)
     if self._hl_carry ~= t.carry then return end
     local a = self:writableArea()
     if pos and not (t.left or not Carry.zone(pos.x, pos.y, a, self.screen_w, self.screen_h)) then return end
@@ -518,31 +535,54 @@ function ReaderInkView:finishCarry(c, under)
     end
 end
 
--- The screen box around a list of boxes, or nil.
-local function around(boxes)
-    local b
-    for _i, r in ipairs(boxes or {}) do b = InkGeom.growRect(b, r.x, r.y, r.x + r.w, r.y + r.h) end
-    return b
+-- The preview underline's thickness (px).
+local function underlineT() return math.max(2, Screen:scaleBySize(3)) end
+
+-- The underline strips of `boxes` (see ink/reader/underline.lua), kept to the
+-- page area.
+function ReaderInkView:underlineStrips(boxes)
+    local v = self.view
+    return Underline.strips(boxes, underlineT(), v.area_x, v.area_y, v.area_x + v.area_w, v.area_y + v.area_h)
 end
 
--- Show `boxes` (nil: none) as the preview: the area under the old and the new
--- underlines is blitted again and they are drawn over it (see drawFabs).
+-- Blit and refresh the screen boxes `rects` ({ x0, y0, x1, y1 }) grown by a
+-- pixel or two: each on its own, so lines apart are never one big refresh.
+function ReaderInkView:refreshStrips(rects, mode)
+    local v, pad = self.view, 2
+    for _i, r in ipairs(rects or {}) do
+        local x0, y0 = math.max(v.area_x, r.x0 - pad), math.max(v.area_y, r.y0 - pad)
+        local x1, y1 = math.min(v.area_x + v.area_w, r.x1 + pad), math.min(v.area_y + v.area_h, r.y1 + pad)
+        if x1 > x0 and y1 > y0 then
+            self._blit_rect = InkGeom.growRect(self._blit_rect, x0 - v.area_x, y0 - v.area_y, x1 - v.area_x, y1 - v.area_y)
+            self._area_only = true
+            self:refreshAreaBox(mode, x0, y0, x1, y1)
+        end
+    end
+end
+
+-- Show `boxes` (nil: none) as the preview: only the parts of the underlines
+-- that changed are blitted again and refreshed, and the underlines are drawn
+-- over them (see drawFabs). Unchanged, nothing is sent.
 function ReaderInkView:showHighlightPreview(boxes)
-    local old, new = around(self._hl_preview), around(boxes)
-    self._hl_preview = boxes
-    local r = old and new and InkGeom.growRect(old, new.x0, new.y0, new.x1, new.y1) or old or new
-    if not r then return end
-    local v, pad = self.view, Screen:scaleBySize(6)
-    local x0, y0 = math.max(v.area_x, r.x0 - pad), math.max(v.area_y, r.y0 - pad)
-    local x1, y1 = math.min(v.area_x + v.area_w, r.x1 + pad), math.min(v.area_y + v.area_h, r.y1 + pad)
-    if x1 <= x0 or y1 <= y0 then return end
-    self._blit_rect = InkGeom.growRect(self._blit_rect, x0 - v.area_x, y0 - v.area_y, x1 - v.area_x, y1 - v.area_y)
-    self._area_only = true
-    self:refreshAreaBox("fast", x0, y0, x1, y1)
+    local strips = boxes and self:underlineStrips(boxes) or nil
+    if strips and #strips == 0 then strips, boxes = nil, nil end
+    local changed = Underline.changed(self._hl_strips, strips)
+    self._hl_preview, self._hl_strips, self._hl_strips_of = boxes, strips, boxes
+    self:refreshStrips(changed, "fast")
 end
 
-function ReaderInkView:clearHighlightPreview()
-    if self._hl_preview then self:showHighlightPreview(nil) end
+-- The preview goes. `quiet` (the page is about to be drawn again whole): no
+-- refresh of its own; its strips are returned, for the caller to refresh if
+-- the page is not drawn again after all.
+function ReaderInkView:clearHighlightPreview(quiet)
+    if not self._hl_preview then return nil end
+    if not quiet then
+        self:showHighlightPreview(nil)
+        return nil
+    end
+    local strips = self._hl_strips
+    self._hl_preview, self._hl_strips = nil, nil
+    return strips
 end
 
 -- A thick black line under each box of the preview (black: the live refresh
@@ -550,15 +590,13 @@ end
 -- under the toolbar is underlined only beside it, since only the area is
 -- blitted again when the preview changes or goes.
 function ReaderInkView:paintHighlightPreview(bb)
-    local v = self.view
-    local t = math.max(2, Screen:scaleBySize(3))
-    local ax0, ay0, ax1, ay1 = v.area_x, v.area_y, v.area_x + v.area_w, v.area_y + v.area_h
-    for _i, r in ipairs(self._hl_preview or {}) do
-        local y = math.floor(r.y + r.h - t + 0.5)
-        local x0, x1 = math.max(ax0, math.floor(r.x)), math.min(ax1, math.floor(r.x) + math.ceil(r.w))
-        if r.w > 2 and x1 - x0 > 0 and y >= ay0 and y + t <= ay1 then
-            bb:paintRect(x0, y, x1 - x0, t, Blitbuffer.COLOR_BLACK)
-        end
+    -- (the strips of the boxes shown: worked out again if those were set some other way)
+    if self._hl_strips_of ~= self._hl_preview then
+        self._hl_strips = self._hl_preview and self:underlineStrips(self._hl_preview) or nil
+        self._hl_strips_of = self._hl_preview
+    end
+    for _i, s in ipairs(self._hl_strips or {}) do
+        bb:paintRect(s.x0, s.y0, s.x1 - s.x0, s.y1 - s.y0, Blitbuffer.COLOR_BLACK)
     end
 end
 
@@ -774,6 +812,7 @@ end
 -- The book's page changed under the ink (a highlight added or taken away):
 -- draw it again, and the canvas over it.
 function ReaderInkView:pageChanged()
+    self._page_redrawn = true
     self.book:snapshot(self.bg_bb)
     self:composeCanvas()
     self:renderView()
@@ -804,7 +843,7 @@ function ReaderInkView:turnPage(dir)
     -- the whole page is new: no part-of-the-area paint left from before (a
     -- highlighter's underline going away marks only its own box, and a turn in
     -- the middle of a stroke showed the new page in that box alone)
-    self._hl_preview = nil
+    self._hl_preview, self._hl_strips = nil, nil
     self._blit_rect, self._area_only, self._paint_all = nil, false, true
     UIManager:setDirty(self, "partial")
 end
@@ -1156,7 +1195,7 @@ function ReaderInkView:drawFabs(bb)
     if self._hl_preview then
         -- (only while the stroke is drawn, or the touch that turned the page
         -- goes on over the new one: one called off leaves none behind)
-        if self.capturing or self._carry_touch then self:paintHighlightPreview(bb) else self._hl_preview = nil end
+        if self.capturing or self._carry_touch then self:paintHighlightPreview(bb) else self._hl_preview, self._hl_strips = nil, nil end
     end
     if self._bar_toggle_hidden or self.editing_text then return end
     local r = self:fabRect("bar")

@@ -169,6 +169,32 @@ for _, wh in ipairs({ { 1072, 1448 }, { 600, 800 }, { 800, 600 } }) do
         if view._hl_preview then seen = view._hl_preview[1].w end
     end
     ok(asked >= 4 and seen and seen > 100, tag .. ": the preview follows the stroke (" .. asked .. " asks)")
+    -- what it sends to the panel: thin strips of what changed, never a box over lines
+    do
+        local function fastAsks(from)
+            local out = {}
+            for i = from + 1, #UIManager.refreshes do
+                local r = UIManager.refreshes[i]
+                if r.mode == "fast" and r.region then out[#out + 1] = r.region end
+            end
+            return out
+        end
+        local n0 = #UIManager.refreshes
+        local same = view._hl_preview
+        view:showHighlightPreview(same)
+        ok(#fastAsks(n0) == 0, tag .. ": the same preview again sends nothing")
+        local b = same[1]
+        n0 = #UIManager.refreshes
+        view:showHighlightPreview({ { x = b.x, y = b.y, w = b.w + 60, h = b.h } })
+        local f = fastAsks(n0)
+        ok(#f == 1 and f[1].h <= 10 and f[1].w <= 60 + 4, tag .. ": a line that grew sends just its new end, thin ("
+            .. (f[1] and (f[1].w .. "x" .. f[1].h) or "none") .. ")")
+        n0 = #UIManager.refreshes
+        view:showHighlightPreview({ { x = b.x, y = b.y, w = b.w + 60, h = b.h }, { x = v.area_x + 10, y = b.y + 60, w = 200, h = b.h } })
+        f = fastAsks(n0)
+        ok(#f == 1 and f[1].h <= 10 and f[1].y > b.y + 60, tag .. ": a new line sends its own strip, not a box over both lines")
+        view:showHighlightPreview({ { x = b.x, y = b.y, w = b.w, h = b.h } })
+    end
     local b0 = view._hl_preview[1]
     local painted = 0
     local real = Screen.bb.paintRect
@@ -198,6 +224,45 @@ for _, wh in ipairs({ { 1072, 1448 }, { 600, 800 }, { 800, 600 } }) do
     view:onIaPanRelease(nil, pos(tw + 200, 251))
     view:flushPending()
     ok(view._hl_preview == nil and view._hlp == nil, tag .. ": gone at the lift, where the highlight shows")
+    -- the lift: no refresh of the preview's own, the page drawn again takes it away (#60 follow-up)
+    do
+        clock = clock + 400
+        view:onIaTouch(nil, pos(tw + 40, 250))
+        for i = 1, 5 do clock = clock + 400; view:onIaPan(nil, pos(tw + 40 + i * 30, 251)) end
+        ok(view._hl_preview ~= nil, tag .. ": a preview before the lift")
+        local n0 = #UIManager.refreshes
+        local made = #book.highlights
+        view:onIaPanRelease(nil, pos(tw + 190, 251))
+        view:flushPending()
+        local fast, whole = 0, false
+        for i = n0 + 1, #UIManager.refreshes do
+            local r = UIManager.refreshes[i]
+            if r.mode == "fast" then fast = fast + 1 end
+            if r.mode == "ui" and not r.region then whole = true end
+        end
+        ok(#book.highlights == made + 1, tag .. ": the stroke became a highlight")
+        ok(fast == 0 and whole, tag .. ": at the lift only the whole page is sent, no box of the preview's (" .. fast .. " fast)")
+        view:undo()
+    end
+    -- the lift when no highlight is made: the strips are sent, so no underline is left behind
+    do
+        local real = book.highlight
+        book.highlight = function() return nil end
+        view:onIaTouch(nil, pos(tw + 40, 250))
+        for i = 1, 5 do clock = clock + 400; view:onIaPan(nil, pos(tw + 40 + i * 30, 251)) end
+        local strips = view._hl_strips
+        local n0 = #UIManager.refreshes
+        view:onIaPanRelease(nil, pos(tw + 190, 251))
+        view:flushPending()
+        local covered = false
+        for i = n0 + 1, #UIManager.refreshes do
+            local r = UIManager.refreshes[i]
+            if r.region and strips and strips[1] and r.region.y <= strips[1].y0 and r.region.y + r.region.h >= strips[1].y1 then covered = true end
+        end
+        ok(view._hl_preview == nil and covered, tag .. ": no highlight made: the underline's strips are sent")
+        book.highlight = real
+        view:undo()
+    end
     view:setTool("erase")
     asked = 0
     view:onIaTouch(nil, pos(tw + 40, 600))
