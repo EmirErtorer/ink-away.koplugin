@@ -10,19 +10,23 @@ versions marked *Prerelease* were test builds.
 
 ### Added
 
-- Book notes beside the book (#98): Split screen, under Book notes in Ink Away's
-  menu and quick menu (and a gesture action), opens the book's notes in part of
-  the screen and lays the book out in the rest. The book turns its pages and
-  opens its menus in its part as usual, and the page turn buttons turn the book.
-  Stacked (the book above) or side by side; the notes' toolbar across their top
-  or down any side; a wide strip of notes gets a landscape page, as Landscape
-  gives in the app; zoom and pan buttons; hold the line between the book and
-  the notes and drag it to give either more room. The split button there opens
-  these choices and goes back to the window. Reflowing books and PDFs.
-- A pen highlight goes on over a page turn (#60): highlighting while reading
-  with the pen's button, coming into the bottom right corner turns the page (the
-  top left, back a page), and the next highlighter stroke on the new page ends
-  the same highlight, as a finger's selection does in KOReader. Reflowing books.
+- Split screen (#98): under Book notes in Ink Away's menu and quick menu (and a
+  gesture action), it opens a notebook in part of the screen and lays the book
+  out in the rest: the book's notes, or any notebook of the library (each book
+  remembers which). The book turns its pages and opens its menus in its part as
+  usual, and the page turn buttons turn the book. Stacked (the book above) or
+  side by side; the notes' toolbar across their top or down any side; a wide
+  strip of notes gets a landscape page, as Landscape gives in the app; zoom
+  and Pan float on the notes as in the app; hold the line between the book and
+  the notes and drag it to give either more room. A gear in its toolbar holds
+  these choices and the app's own settings. Reflowing books and PDFs.
+- A highlight goes on over a page turn (#60): with the highlighter (the tool,
+  or picked as a pen) or the pen's highlight button, a stroke along the page's
+  last line that comes into the bottom right corner turns the page, and the
+  next stroke, if it starts on the new page's first line, ends the same
+  highlight, as a finger's selection does in KOReader. Nothing else turns the
+  page, and the way into the corner takes no words. One highlight over the
+  pages of a reflowing book; a highlight on each page of a PDF.
 - Covers and frames in Ink Away's own library, no Bookshelf needed: each
   notebook shows in its cover and each drawing in the frame chosen for it. Hold
   one for Cover... or Frame...; the library menu goes back to plain pages.
