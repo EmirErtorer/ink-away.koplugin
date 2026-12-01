@@ -27,6 +27,8 @@ local _ = require("ink/l10n")
 local Paint = require("ink/paint")
 local Storage = require("ink/storage")
 local Stickers = require("ink/stickers")
+local Folder = require("ink/folder")
+local FolderLook = require("ink/folderlook")
 local Folders = require("ink/stickerfolders")
 local ToggleRow = require("ink/ui/controls").ToggleRow
 
@@ -333,7 +335,11 @@ function InkAwayView:stickerItems(cat)
         if rel ~= "" then out[#out + 1] = { kind = "up", rel = Folders.up(rel) } end
         out[#out + 1] = { kind = "add" }
         out[#out + 1] = { kind = "newfolder" }
-        for _i, f in ipairs(folders) do out[#out + 1] = { kind = "folder", rel = f.rel, name = f.name } end
+        -- (each with its colour and icon, kept as the library's folders keep theirs)
+        local looks = Folder.load(Folders.path(self:userStickersDir(), rel)).folders or {}
+        for _i, f in ipairs(folders) do
+            out[#out + 1] = { kind = "folder", rel = f.rel, name = f.name, look = FolderLook.clean(looks[f.name]) }
+        end
         for _i, u in ipairs(files) do out[#out + 1] = u end
         return out
     end
@@ -393,6 +399,15 @@ function InkAwayView:stickerTile(item, body, w, h, chosen)
             or item.kind == "up" and ("\u{2039} " .. (item.rel == "" and _("Mine") or Folders.label(item.rel)))
             or ("+ " .. _("Folder"))
         local icon = item.kind ~= "up" and self:tileIcon("folder", isz) or nil
+        if item.kind == "folder" and item.look then
+            -- its colour and icon (see ink/folderlook.lua), on the tile's grey,
+            -- and in its colours in dark too (on the tile's dark grey there)
+            local fbb = FolderLook.tile(item.look, math.floor(isz * 1.25), Theme.invert() and 0x19 or 0xE6)
+            if fbb then
+                icon = Theme.keep(ImageWidget:new{ image = fbb, width = fbb:getWidth(), height = fbb:getHeight(),
+                    image_disposable = false, fgcolor = Blitbuffer.COLOR_BLACK, original_in_nightmode = false })
+            end
+        end
         local text = TextWidget:new{ text = label, face = Font:getFace("cfont", 15), bold = true,
             max_width = w - Screen:scaleBySize(12), fgcolor = Blitbuffer.COLOR_BLACK }
         self:setButtonLabel(btn, icon and VerticalGroup:new{ align = "center", icon, vspan(4), text } or text)
@@ -487,12 +502,25 @@ end
 function InkAwayView:stickerFolderMenu(item)
     local root = self:userStickersDir()
     if not root then return end
+    local parent = Folders.path(root, Folders.up(item.rel) or "")
     self:openActionSheet("_stk_menu", item.name, nil, {
+        -- the same sheet as a library folder's: its colour and its icon
+        { { _("Colour and icon\u{2026}"), function()
+              self:folderLookSheet({ label = item.name, path = Folders.path(root, item.rel), folder = true,
+                  look = item.look, on_look = function(look)
+                      item.look = look
+                      self:rebuildSheet("_stickers")
+                  end })
+          end, icon = "palette" } },
         { { _("Rename\u{2026}"), function()
               self:promptText{ field = "_stk_name", title = _("Rename folder"), input = item.name, ok_text = _("Rename"),
                   on_ok = function(text)
                       local rel, why = Folders.rename(root, item.rel, text)
                       if not rel and why == "exists" then self:showNotice(_("There is a folder of that name already."), 2) end
+                      -- (its look goes with it)
+                      if rel and rel ~= item.rel then
+                          Folder.update(parent, function(d) Folder.rename(d, item.name, Folders.label(rel)) end)
+                      end
                       self:rebuildSheet("_stickers")
                   end }
           end, icon = "rename" },
@@ -500,7 +528,9 @@ function InkAwayView:stickerFolderMenu(item)
               self:ask{ field = "_stk_ask", title = string.format(_("Remove the folder \u{201C}%s\u{201D}?"), item.name),
                   text = _("Its stickers are kept: they move up to where the folder was."),
                   ok_text = _("Remove"), on_ok = function()
-                      Folders.remove(root, item.rel)
+                      if Folders.remove(root, item.rel) then
+                          Folder.update(parent, function(d) Folder.forget(d, item.name) end)
+                      end
                       self:rebuildSheet("_stickers")
                   end }
           end, icon = "trash" } } })

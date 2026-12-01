@@ -280,6 +280,28 @@ view._stk.folder = "Animals"
 view:closeSheet("_stickers"); view:openStickers("mine")
 findButton(view._stickers, "Mine").callback()
 ok(view._stk.folder == nil, "the Mine tab goes back to its top")
+-- a hold on a folder: its colour and icon, as a library folder's
+view:closeSheet("_stickers"); view:openStickers("mine")
+local fol = itemOf("folder")
+view:stickerFolderMenu(fol)
+ok(view._stk_menu and findButton(view._stk_menu, "Colour and icon\u{2026}"), "a hold on a folder offers its colour and icon")
+findButton(view._stk_menu, "Colour and icon\u{2026}").callback()
+ok(view._folder_look ~= nil, "the library's colour and icon sheet opens for it")
+view:setFolderLook(view._folder_look_item or { label = "Animals", path = dir .. "/Animals", folder = true,
+    on_look = function() view:rebuildSheet("_stickers") end }, function(l) l.color = "teal"; l.icon = "ink/star.svg" end)
+fol = itemOf("folder")
+ok(fol.look and fol.look.color == "teal", "the folder keeps its colour, read back for its tile")
+view:closeSheet("_folder_look")
+ok(itemOf("user") == nil and #Folders.list(dir, "Animals") == 0, "the binder file is no sticker or folder")
+-- renaming keeps it; removing forgets it
+view:stickerFolderMenu(fol)
+findButton(view._stk_menu, "Rename\u{2026}").callback()
+local rf = require("ui/widget/inputtext").last
+rf.text = "Beasts"; rf.enter_callback()
+local fb = itemOf("folder")
+ok(fb and fb.name == "Beasts" and fb.look and fb.look.color == "teal", "a renamed folder keeps its colour")
+Folders.rename(dir, "Beasts", "Animals")
+require("ink/folder").update(dir, function(d) require("ink/folder").rename(d, "Beasts", "Animals") end)
 -- removing the folder keeps its stickers
 ok(Folders.remove(dir, "Animals"), "a folder can be removed")
 ok(io.open(dir .. "/cat.png", "rb") ~= nil and not require("ink/storage").exists(dir .. "/Animals"),

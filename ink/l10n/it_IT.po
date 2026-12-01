@@ -1079,6 +1079,7 @@ msgid "Colour"
 msgstr "Colore"
 
 #: ink/view/library.lua
+#: ink/view/stickers.lua
 msgid "Colour and icon…"
 msgstr "Colore e icona…"
 

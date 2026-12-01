@@ -583,6 +583,8 @@ function InkAwayView:setFolderLook(it, fn)
         d.folders[name] = look
     end)
     it.look = look
+    -- (a folder of stickers says what to draw again; the library's draws itself)
+    if it.on_look then return it.on_look(look) end
     self:refreshLibrary()
     self:refreshOverview()   -- (when it is open, under the library)
 end
