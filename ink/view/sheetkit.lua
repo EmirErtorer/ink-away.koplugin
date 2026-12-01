@@ -568,6 +568,10 @@ function InkAwayView:roundedImage(bb, r)
     local w, h = bb:getWidth(), bb:getHeight()
     local rgb = Screen.bb:getType() == Blitbuffer.TYPE_BBRGB32
     local out = Blitbuffer.new(w, h, rgb and Blitbuffer.TYPE_BBRGB32 or (Blitbuffer.TYPE_BB8A or Blitbuffer.TYPE_BBRGB32))
+    -- opaque first: a grey picture blitted into a grey-with-alpha one keeps the
+    -- alpha it finds there, and a new one's is 0 (every pen tile came out
+    -- invisible on a grey screen, as on a Kindle or a black and white Kobo)
+    if out:getType() ~= Blitbuffer.TYPE_BBRGB32 then out:fill(Blitbuffer.Color8A(0xFF, 0xFF)) end
     out:blitFrom(bb, 0, 0, 0, 0, w, h)
     r = math.min(r, math.floor(w / 2), math.floor(h / 2))
     for dy = 0, r - 1 do

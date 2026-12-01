@@ -158,5 +158,34 @@ r, g, b, al = px(round, 59, 29)
 ok(al == 0, "rounded copy: the opposite corner too")
 ok(v:roundedImage(pic, 10) == round, "rounded copy: made once per picture")
 
+
+-- on a grey screen (a Kindle, a black and white Kobo) the rounded copy is grey
+-- with alpha: the pen's sample must still show in its tile, not come out clear
+do
+    local real_bb = Screen.bb
+    Screen.bb = BB.new(8, 8, BB.TYPE_BB8)
+    v._wave_cache = nil
+    local w, h = Screen:scaleBySize(80), Screen:scaleBySize(40)
+    local sample = BB.new(w, h, BB.TYPE_BB8)
+    sample:fill(BB.COLOR_WHITE)
+    sample:paintRect(10, math.floor(h / 2) - 2, w - 20, 4, BB.COLOR_BLACK)
+    local grey = v:roundedImage(sample, 10)
+    ok(grey:getType() == BB.TYPE_BB8A, "grey screen: the rounded copy is grey with alpha")
+    ok(grey:getPixel(w / 2, h / 2).alpha == 0xFF and grey:getPixel(w / 2, 3).alpha == 0xFF,
+        "grey screen: its middle is opaque, stroke and paper alike")
+    ok(grey:getPixel(0, 0).alpha == 0, "grey screen: its corner is clear")
+    local tile = v:imageTile(sample, w, h, function() end)
+    local canvas = BB.new(w + 40, h + 40, BB.TYPE_BB8)
+    canvas:fill(BB.COLOR_WHITE)
+    tile:paintTo(canvas, 20, 20)
+    local dark = 0
+    for x = 20 + 12, 20 + w - 12 do
+        if canvas:getPixel(x, 20 + math.floor(h / 2)):getColor8().a < 80 then dark = dark + 1 end
+    end
+    ok(dark > (w - 40) * 0.8, "grey screen: the pen tile shows its stroke (" .. dark .. " dark px across)")
+    Screen.bb = real_bb
+    v._wave_cache = nil
+end
+
 print(("realbb tilecorners: %d checks, %d failures"):format(checks, failures))
 os.exit(failures == 0 and 0 or 1)
