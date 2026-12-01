@@ -5642,6 +5642,10 @@ msgstr ""
 msgid "The page menu, Make a contents page: every titled page becomes a link to it. Go to the contents page is there too, and can be a gesture."
 msgstr ""
 
+#: ink/view/settings.lua
+msgid "The page never slides up or down while you write. Off: it fills the screen's width and scrolls a little."
+msgstr ""
+
 #: ink/view/overview.lua
 #, lua-format
 msgid "The page of “%s” is added at the end of “%s”."
@@ -6309,6 +6313,10 @@ msgstr ""
 
 #: ink/framecover.lua
 msgid "White sides"
+msgstr ""
+
+#: ink/view/settings.lua
+msgid "Whole page on screen"
 msgstr ""
 
 #: ink/sync/errors.lua

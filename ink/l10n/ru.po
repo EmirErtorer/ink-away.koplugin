@@ -5690,6 +5690,10 @@ msgstr "Меню страницы"
 msgid "The page menu, Make a contents page: every titled page becomes a link to it. Go to the contents page is there too, and can be a gesture."
 msgstr "Меню страницы, «Создать страницу оглавления»: каждая страница с названием становится ссылкой на него. «Перейти к оглавлению» тоже там и может быть жестом."
 
+#: ink/view/settings.lua
+msgid "The page never slides up or down while you write. Off: it fills the screen's width and scrolls a little."
+msgstr "Страница не сдвигается вверх или вниз, пока вы пишете. Выкл.: она заполняет ширину экрана и немного прокручивается."
+
 #: ink/view/overview.lua
 #, lua-format
 msgid "The page of “%s” is added at the end of “%s”."
@@ -6365,6 +6369,10 @@ msgstr "Белый и золотой"
 #: ink/framecover.lua
 msgid "White sides"
 msgstr "Белые поля"
+
+#: ink/view/settings.lua
+msgid "Whole page on screen"
+msgstr "Вся страница на экране"
 
 #: ink/sync/errors.lua
 msgid "Wi-Fi is off"

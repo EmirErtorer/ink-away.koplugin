@@ -5690,6 +5690,10 @@ msgstr "Sayfa menüsü"
 msgid "The page menu, Make a contents page: every titled page becomes a link to it. Go to the contents page is there too, and can be a gesture."
 msgstr "Sayfa menüsü, İçindekiler sayfası oluştur: başlığı olan her sayfa ona bir bağlantı olur. İçindekiler sayfasına git de orada ve bir hareket olabilir."
 
+#: ink/view/settings.lua
+msgid "The page never slides up or down while you write. Off: it fills the screen's width and scrolls a little."
+msgstr "Siz yazarken sayfa hiç yukarı ya da aşağı kaymaz. Kapalı: Ekranın genişliğini doldurur ve biraz kayar."
+
 #: ink/view/overview.lua
 #, lua-format
 msgid "The page of “%s” is added at the end of “%s”."
@@ -6365,6 +6369,10 @@ msgstr "Beyaz ve altın"
 #: ink/framecover.lua
 msgid "White sides"
 msgstr "Beyaz kenarlar"
+
+#: ink/view/settings.lua
+msgid "Whole page on screen"
+msgstr "Sayfanın tamamı ekranda"
 
 #: ink/sync/errors.lua
 msgid "Wi-Fi is off"

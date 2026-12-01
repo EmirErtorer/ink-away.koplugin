@@ -192,10 +192,18 @@ function InkAwayView:adoptScreenSize(nb)
     return false
 end
 
--- The smallest zoom: the whole page in the area for a fitted notebook (with
--- margins where the shapes differ), else the page covering the area.
+-- Is a notebook's page shown whole, never taller or wider than the drawing area
+-- (#64)? The toolbar and the page bar take part of the screen, so a page the
+-- screen's shape filling the area's width runs past its foot and slides up and
+-- down under the hand. On by default; off, the page fills the width as before.
+function InkAwayView:nbFitsPage()
+    return self:getSetting("inkaway_nb_fit_page", true) ~= false
+end
+
+-- The smallest zoom: the whole page in the area for a notebook (with margins
+-- where the shapes differ; see nbFitsPage), else the page covering the area.
 function InkAwayView:minZoom()
-    if self.nb_fit and self.notebook then return InkGeom.fitZoom(self.view) end
+    if self.notebook and (self.nb_fit or self:nbFitsPage()) then return InkGeom.fitZoom(self.view) end
     return InkGeom.coverZoom(self.view)
 end
 
@@ -228,12 +236,28 @@ end
 -- undrawable margin; a zoomed-in view is kept.
 function InkAwayView:refitArea()
     local v = self.view
+    -- (a view at its smallest zoom stays there: the page whole, or filling the
+    -- area, whichever the area's new size makes that)
+    local at_min = self.zoom_min == nil or v.zoom <= self.zoom_min * 1.001
     self.zoom_min = self:minZoom()   -- zooming out stops where the page fills the area
-    v.zoom = math.max(self.zoom_min, math.min(ZOOM_MAX, v.zoom))
+    v.zoom = at_min and self.zoom_min or math.max(self.zoom_min, math.min(ZOOM_MAX, v.zoom))
     InkGeom.clampPan(v)
     if self.area_bb then self.area_bb:free() end
     self.area_bb = self:newAreaBuffer()
     self:renderView()
+end
+
+-- The page shown again at its smallest zoom, after what that is changed (the
+-- Whole page on screen setting): the area keeps its size.
+function InkAwayView:fitPageAgain()
+    self:flushPending()
+    local v = self.view
+    self.zoom_min = self:minZoom()
+    v.zoom = self.zoom_min
+    InkGeom.clampPan(v)
+    self:renderView()
+    self._paint_all = true
+    UIManager:setDirty(self, "ui")
 end
 
 ------------------------------------------------------------------------------

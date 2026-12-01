@@ -5690,6 +5690,10 @@ msgstr "O menu da página"
 msgid "The page menu, Make a contents page: every titled page becomes a link to it. Go to the contents page is there too, and can be a gesture."
 msgstr "O menu da página, Criar uma página de índice: cada página com título passa a ser uma ligação para ele. Ir para o índice também está lá e pode ser um gesto."
 
+#: ink/view/settings.lua
+msgid "The page never slides up or down while you write. Off: it fills the screen's width and scrolls a little."
+msgstr "A página nunca desliza para cima ou para baixo enquanto escreve. Desligado: ocupa a largura do ecrã e desliza um pouco."
+
 #: ink/view/overview.lua
 #, lua-format
 msgid "The page of “%s” is added at the end of “%s”."
@@ -6365,6 +6369,10 @@ msgstr "Branco e dourado"
 #: ink/framecover.lua
 msgid "White sides"
 msgstr "Laterais brancas"
+
+#: ink/view/settings.lua
+msgid "Whole page on screen"
+msgstr "Página inteira no ecrã"
 
 #: ink/sync/errors.lua
 msgid "Wi-Fi is off"

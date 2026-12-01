@@ -91,7 +91,7 @@ view:openDocument(write("plain", 1236, 1648, 100, 100))
 ok(not view.nb_fit, "a notebook for this screen is not fitted")
 ok(view.view.canvas_w == 1236 and view.view.canvas_h == 1648, "its page is the screen's")
 ok(view.notebook.w == 1236, "as it always was")
-ok(near(view.view.zoom, 1), "at full size")
+ok(near(view.view.zoom, InkGeom.fitZoom(view.view)), "shown whole (#64)")
 view:openDocument(scribe)
 ok(view.nb_fit and view.view.canvas_w == 1860, "back to the Scribe notebook: fitted again")
 view:exitNotebook()
@@ -117,6 +117,69 @@ ok(doc2.nb.w == 1236, "and this screen's size for a notebook of this screen")
 -- 5. a new notebook after all that is the screen's
 view:startNotebook({ style = "lines", size = 40 })
 ok(not view.nb_fit and view.view.canvas_w == 1236 and view.notebook.w == 1236, "a new notebook is the screen's size")
+
+-- 6. the whole page on screen (#64): a notebook of this screen's shape is shown
+-- whole, so it never slides up or down under the hand, whatever takes room
+local function fitted(tag)
+    local vv = view.view
+    ok(near(vv.zoom, InkGeom.fitZoom(vv)) and near(view.zoom_min, vv.zoom), tag .. ": shown whole")
+    ok(vv.canvas_h * vv.zoom <= vv.area_h + 1 and vv.canvas_w * vv.zoom <= vv.area_w + 1, tag .. ": the page inside the area")
+    -- nothing to scroll: a pan put anywhere comes back centred
+    vv.pan_y = 300; InkGeom.clampPan(vv)
+    local centred = (vv.canvas_h - vv.area_h / vv.zoom) / 2
+    ok(math.abs(vv.pan_y - centred) < 0.5, tag .. ": it cannot be moved up or down")
+end
+local function covers(tag)
+    local vv = view.view
+    ok(near(vv.zoom, InkGeom.coverZoom(vv)), tag .. ": the page fills the area's width")
+end
+for _i, side in ipairs({ "top", "left", "right" }) do
+    view:setCanvasBarSide(side)
+    view:startNotebook({ style = "lines", size = 40 })
+    fitted("toolbar " .. side)
+    view:setToolbarHidden(true)
+    fitted("toolbar " .. side .. ", hidden")
+    view:setToolbarHidden(false)
+    fitted("toolbar " .. side .. ", shown again")
+    view:setNbBarHidden(true)
+    fitted("toolbar " .. side .. ", page bar hidden")
+    view:setNbBarHidden(false)
+end
+view:setCanvasBarSide("top")
+-- zoomed in, it stays zoomed in when the area changes
+view:startNotebook({ style = "lines", size = 40 })
+view:setZoom(view.view.zoom * 2)
+local zin = view.view.zoom
+view:setToolbarHidden(true)
+ok(near(view.view.zoom, zin), "zoomed in: the zoom is kept when the toolbar hides")
+view:setToolbarHidden(false)
+view:setZoom(0.01)
+fitted("zoomed out again")
+-- a turned screen
+Screen:setSize(1648, 1236)
+view:handleScreenResize()
+fitted("landscape")
+Screen:setSize(1236, 1648)
+view:handleScreenResize()
+fitted("portrait again")
+-- the setting off: the page fills the width, as before
+G_reader_settings.data.inkaway_nb_fit_page = false
+view:fitPageAgain()
+covers("setting off")
+ok(view.view.canvas_h * view.view.zoom > view.view.area_h, "setting off: the page runs past the area, as before")
+G_reader_settings.data.inkaway_nb_fit_page = nil
+view:fitPageAgain()
+fitted("setting on again")
+-- a drawing is not a notebook: it fills the area as before
+view:exitNotebook()
+covers("a drawing")
+-- a big screen with a thick toolbar: the Elipsa 2E of #64
+Screen:setSize(1404, 1872)
+view:handleScreenResize()
+view:startNotebook({ style = "lines", size = 40 })
+fitted("Elipsa 2E")
+Screen:setSize(1236, 1648)
+view:handleScreenResize()
 
 print(string.format("fit: %d checks, %d failed", checks, fails))
 TestEnv.cleanup()

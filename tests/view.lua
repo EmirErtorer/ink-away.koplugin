@@ -4476,10 +4476,11 @@ do
         "two fingers: the first finger's dot is dropped, and the undo takes the last real change")
     view:redo(); view:redo()
     view._two_tap = nil
-    -- zooming out stops where the page fills the area: no margins at the sides
+    -- zooming out stops at the starting size: a notebook's page shown whole (#64)
     view:setZoom(3); view:setZoom(0.1)
-    ok(math.abs(v.zoom - view.zoom_min) < 1e-9 and v.canvas_w * v.zoom >= v.area_w - 1,
-        "zoom: pinching out stops at the starting size, the page filling the width")
+    ok(math.abs(v.zoom - view.zoom_min) < 1e-9 and v.canvas_h * v.zoom <= v.area_h + 1
+        and v.canvas_w * v.zoom <= v.area_w + 1,
+        "zoom: pinching out stops at the starting size, the whole page shown")
     idx = nb.index
     view:onIaTwoSwipe(nil, { pos = { x = 800, y = v.area_y + 600 }, end_pos = { x = 300, y = v.area_y + 620 } })
     ok(nb.index == idx + 1, "two fingers: a swipe to the left turns to the next page")

@@ -388,6 +388,15 @@ function InkAwayView:openSettings()
                     width = content_w, parent = menu,
                     on_set = function(v) t.strength = v; self.nb_strength = v; self:setSetting("inkaway_nb_strength", v)
                         self:markDirty(); self:composeCanvas(); self:renderView(); self:refreshArea() end })
+                -- the page whole on the screen, or filling its width (#64)
+                add(vspan(10))
+                add(ToggleRow:new{ label = _("Whole page on screen"), is_on = self:nbFitsPage(),
+                    width = content_w, parent = menu, callback = function(on)
+                        self:setSetting("inkaway_nb_fit_page", on)
+                        self:fitPageAgain()
+                    end })
+                add(vspan(4))
+                add(self:sheetHint(_("The page never slides up or down while you write. Off: it fills the screen's width and scrolls a little."), content_w))
         else
                 -- one button to the grid sub-sheet, labelled with the current grid
                 local GRID_LABEL = { off = _("Off"), square = _("Square"), dots = _("Dots"),

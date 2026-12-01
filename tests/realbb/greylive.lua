@@ -15,6 +15,17 @@ _G.G_reader_settings = { data = require("testenv").settings(),
     readSetting = function(self, k) return self.data[k] end,
     saveSetting = function(self, k, v) self.data[k] = v end,
     isTrue = function(self, k) return self.data[k] == true end, nilOrTrue = function() return true end }
+-- (the page is scaled when it is shown whole, #64: mupdf's own scaler, as
+-- KOReader's RenderImage uses, not the mock's blank buffer)
+do
+    local Mupdf = require("ffi/mupdf")
+    package.loaded["ui/renderimage"] = setmetatable({
+        scaleBlitBuffer = function(_, bb, w, h)
+            if not w or not h or (bb:getWidth() == w and bb:getHeight() == h) then return bb end
+            return Mupdf.scaleBlitBuffer(bb, w, h)
+        end,
+    }, { __index = require("ui/renderimage") })
+end
 local Device = require("device")
 local UIManager = require("ui/uimanager")
 
@@ -316,17 +327,23 @@ for _i, case in ipairs({ { "Kobo_condor", false, false, "fast" }, { "Kobo_europa
     view:choosePenType("solid"); view:setTool("pen")
     view.pen_color, view.pen_width, view.pen_alpha = { 0, 0, 0 }, 10, 255
     local y = v.area_y + 600
+    -- what the screen shows down the stroke's row before any ink (the ruling,
+    -- scaled with the page when it is shown whole, #64)
+    local before = {}
+    view:renderView()
+    for yy = y - v.area_y - 40, y - v.area_y + 40 do
+        before[yy] = view.area_bb:getPixel(500 - v.area_x, yy):getColorRGB32().r
+    end
     drag(view, tick, 300, 700, y)
     view:onIaPanRelease(nil, { pos = { x = 700, y = y } })
     view:flushPending()
     tick(1000); UIManager.fireScheduled()
-    -- the paper as it is under the stroke's row, before any ink
-    local paper = view:eraseRevealBB()
-    local ruled = 0
+    local ruled, blank = 0, 0
     for yy = y - v.area_y - 40, y - v.area_y + 40 do
-        local c = paper:getPixel(500 - v.area_x, yy):getColorRGB32().r
-        if c < 247 then ruled = ruled + 1 end
+        if before[yy] < 247 then ruled = ruled + 1 end
+        if before[yy] <= 8 then blank = blank + 1 end
     end
+    ok(blank == 0, ("eraser (%s): the screen showed the page before the ink (%d black px)"):format(model, blank))
     view:setTool("erase"); view.eraser_width = 60
     for k = #rs, 1, -1 do rs[k] = nil end
     local n = 1
@@ -354,7 +371,7 @@ for _i, case in ipairs({ { "Kobo_condor", false, false, "fast" }, { "Kobo_europa
     for yy = y - v.area_y - 40, y - v.area_y + 40 do
         local c = view.area_bb:getPixel(500 - v.area_x, yy):getColorRGB32().r
         if c <= 8 then inked = inked + 1 end
-        if c == paper:getPixel(500 - v.area_x, yy):getColorRGB32().r then same = same + 1 end
+        if c == before[yy] then same = same + 1 end
     end
     ok(ruled > 0 and inked == 0 and same == 81,
         ("eraser (%s): the ink is gone and the ruling shows as before (%d ruled, %d inked, %d of 81 the same)")

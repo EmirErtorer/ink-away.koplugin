@@ -5690,6 +5690,10 @@ msgstr "页面菜单"
 msgid "The page menu, Make a contents page: every titled page becomes a link to it. Go to the contents page is there too, and can be a gesture."
 msgstr "页面菜单 - 生成目录页：所有带标题的页面自动生成跳转链接。也可以设置手势直达目录页。"
 
+#: ink/view/settings.lua
+msgid "The page never slides up or down while you write. Off: it fills the screen's width and scrolls a little."
+msgstr "书写时页面不会上下滑动。关闭：页面占满屏幕宽度，可稍微滚动。"
+
 #: ink/view/overview.lua
 #, lua-format
 msgid "The page of “%s” is added at the end of “%s”."
@@ -6365,6 +6369,10 @@ msgstr "白金"
 #: ink/framecover.lua
 msgid "White sides"
 msgstr "白边"
+
+#: ink/view/settings.lua
+msgid "Whole page on screen"
+msgstr "整页显示在屏幕上"
 
 #: ink/sync/errors.lua
 msgid "Wi-Fi is off"

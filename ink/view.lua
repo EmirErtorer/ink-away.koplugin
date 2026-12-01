@@ -359,7 +359,7 @@ function InkAwayView:initLayout(W, H)
         zoom = 1, pan_x = 0, pan_y = 0,
     }
     self:fitBars(W, H)
-    self.zoom_min = InkGeom.coverZoom(self.view)
+    self.zoom_min = self:minZoom()
     self.view.zoom = self.zoom_min
     InkGeom.clampPan(self.view)
     -- The toolbar is the child that receives taps; paintTo does all the painting.

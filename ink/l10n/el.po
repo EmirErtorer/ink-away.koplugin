@@ -5690,6 +5690,10 @@ msgstr "Το μενού της σελίδας"
 msgid "The page menu, Make a contents page: every titled page becomes a link to it. Go to the contents page is there too, and can be a gesture."
 msgstr "Το μενού της σελίδας, Δημιουργία σελίδας περιεχομένων: κάθε σελίδα με τίτλο γίνεται σύνδεσμος προς αυτήν. Η Μετάβαση στη σελίδα περιεχομένων είναι κι εκεί και μπορεί να γίνει χειρονομία."
 
+#: ink/view/settings.lua
+msgid "The page never slides up or down while you write. Off: it fills the screen's width and scrolls a little."
+msgstr "Η σελίδα δεν γλιστράει ποτέ πάνω ή κάτω ενώ γράφετε. Ανενεργό: γεμίζει το πλάτος της οθόνης και κυλά λίγο."
+
 #: ink/view/overview.lua
 #, lua-format
 msgid "The page of “%s” is added at the end of “%s”."
@@ -6365,6 +6369,10 @@ msgstr "Λευκό και χρυσό"
 #: ink/framecover.lua
 msgid "White sides"
 msgstr "Λευκές πλευρές"
+
+#: ink/view/settings.lua
+msgid "Whole page on screen"
+msgstr "Ολόκληρη η σελίδα στην οθόνη"
 
 #: ink/sync/errors.lua
 msgid "Wi-Fi is off"

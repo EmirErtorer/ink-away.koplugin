@@ -57,6 +57,15 @@ versions marked *Prerelease* were test builds.
 
 ### Fixed
 
+- Notebook pages are shown whole (#64): with the toolbar and the page bar on
+  screen, a page filled the screen's width and ran past the bar, so it slid up
+  and down under the hand and its foot was out of sight. Now the whole page
+  fits, on every reader and in both orientations, with the toolbar on any side
+  or hidden; zooming in still works, and a page zoomed in stays so. Settings,
+  Page, Whole page on screen turns it off. Drawings are unchanged.
+- Erasing on a scaled page (shown whole, or beside a side toolbar) could leave
+  a line of the ruling a pixel off inside the erased stripe until the next
+  redraw.
 - Pen tiles were blank on grey screens (Kindles, black and white Kobos): the
   saved pens in the Pen sheet and the kinds of pen showed empty frames. The
   rounded copy of each sample came out fully see-through on a grey screen.
