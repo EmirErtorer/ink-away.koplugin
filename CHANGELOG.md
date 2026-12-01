@@ -8,6 +8,13 @@ versions marked *Prerelease* were test builds.
 
 ## [Unreleased]
 
+## [4.6.0] - 2026-12-02
+
+Split screen with a notebook beside the book, highlights that go on over a page
+turn, covers and frames in the library, layer opacity, choosing several pages and
+merging notebooks, sticker folders, and fixes for laggy drawing on layers, the
+lasso and erased ink, notebook pages that slid, and night mode.
+
 ### Added
 
 - Split screen (#98): under Book notes in Ink Away's menu and quick menu (and a
@@ -1534,7 +1541,8 @@ First stable version.
 
 The first public release.
 
-[Unreleased]: https://github.com/EmirErtorer/ink-away.koplugin/compare/v4.5.4...HEAD
+[Unreleased]: https://github.com/EmirErtorer/ink-away.koplugin/compare/v4.6.0...HEAD
+[4.6.0]: https://github.com/EmirErtorer/ink-away.koplugin/compare/v4.5.4...v4.6.0
 [4.5.4]: https://github.com/EmirErtorer/ink-away.koplugin/compare/v4.5.3...v4.5.4
 [4.5.3]: https://github.com/EmirErtorer/ink-away.koplugin/compare/v4.5.2...v4.5.3
 [4.5.2]: https://github.com/EmirErtorer/ink-away.koplugin/compare/v4.5.1...v4.5.2
