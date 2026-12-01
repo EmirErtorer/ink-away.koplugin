@@ -24,9 +24,12 @@ versions marked *Prerelease* were test builds.
   or picked as a pen) or the pen's highlight button, a stroke along the page's
   last line that comes into the bottom right corner turns the page, and the
   next stroke, if it starts on the new page's first line, ends the same
-  highlight, as a finger's selection does in KOReader. Nothing else turns the
-  page, and the way into the corner takes no words. One highlight over the
-  pages of a reflowing book; a highlight on each page of a PDF.
+  highlight, as a finger's selection does in KOReader. The corner is the
+  screen's own or the page's, and a stroke that heads down past the last line
+  on the right turns it too; a hand's wobble off the line is allowed. The way
+  into the corner takes no words. One highlight over the pages of a reflowing
+  book; a highlight on each page of a PDF. Each decision is written to
+  KOReader's log (lines starting "Ink Away #60").
 - Covers and frames in Ink Away's own library, no Bookshelf needed: each
   notebook shows in its cover and each drawing in the frame chosen for it. Hold
   one for Cover... or Frame...; the library menu goes back to plain pages.
@@ -54,6 +57,11 @@ versions marked *Prerelease* were test builds.
 
 ### Fixed
 
+- Pen tiles were blank on grey screens (Kindles, black and white Kobos): the
+  saved pens in the Pen sheet and the kinds of pen showed empty frames. The
+  rounded copy of each sample came out fully see-through on a grey screen.
+- Split screen from the menu no longer shows the notes window for a moment
+  before laying the book out beside it.
 - KOReader's night mode (#89): pictures (your own stickers among them) showed as
   their negatives, a yellow one blue; paper colours showed inverted (cream as
   navy); the lit Pan button turned purple; ink shown on a book while reading

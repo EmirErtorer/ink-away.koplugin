@@ -226,7 +226,9 @@ function PenHighlight:checkCorner(x, y)
     if not s or s.erase or s.dead then return end
     local book = self.book
     if not (book.canCarryHighlight and book:canCarryHighlight()) then return end
-    local dir = Carry.corner(x, y, Screen:getWidth(), Screen:getHeight())
+    local W, H = Screen:getWidth(), Screen:getHeight()
+    local area = { x = 0, y = 0, w = W, h = H }
+    local dir = Carry.zone(x, y, area, W, H, y > H / 2 and book.edgeLine and book:edgeLine("last") or nil)
     if not dir then s.away = true; return end
     if not s.away then return end   -- (a stroke started in the corner highlights there)
     s.away = false   -- (once per visit to a corner)

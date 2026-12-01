@@ -30,5 +30,22 @@ ok(math.abs(Carry.startY(s) - 120) <= 1, "its start's height")
 ok(Carry.endY(s) >= 900, "its end's height")
 ok(Carry.onLine(120, { y0 = 105, y1 = 135 }, 6) and not Carry.onLine(160, { y0 = 105, y1 = 135 }, 6),
     "on a line, give or take a little")
+
+-- where the page turns, as forgiving as the reader's own selection
+local area = { x = 0, y = 80, w = W, h = H - 80 - 40 }   -- a toolbar on top, a status bar below
+local last = { y0 = 1330, y1 = 1370 }
+ok(Carry.zone(1000, 1360, area, W, H, last) == 1, "the writable area's corner turns forward")
+ok(Carry.zone(1010, 1420, area, W, H, nil) == 1, "the screen's own corner turns forward too")
+ok(Carry.zone(700, 1400, area, W, H, last) == 1, "below the last line on the right turns forward")
+ok(Carry.zone(300, 1400, area, W, H, last) == nil, "below it on the left does not")
+ok(Carry.zone(700, 1350, area, W, H, last) == nil, "on the last line itself does not")
+ok(Carry.zone(30, 100, area, W, H, last) == -1, "the top left turns back")
+-- the line a stroke ended along, a stroke begun a line higher
+local d = { 100, 1300, 200, 1300, 300, 1350, 400, 1350, 500, 1350, 600, 1351 }
+ok(math.abs(Carry.tailY(d) - 1350) <= 1, "it ended along the lower line")
+-- the end that left the line goes, the rest stays (an earlier line too)
+local t = Carry.trimEnd({ 100, 1300, 200, 1350, 300, 1352, 400, 1420, 500, 1440 }, 1350, 30)
+ok(#t == 6 and t[6] == 1352, "the way into the corner is cut, the stroke before it kept")
+ok(#Carry.trimEnd({ 10, 900, 20, 950 }, 1350, 30) == 0, "a stroke nowhere near the line keeps nothing")
 print(("hlcarry: %d checks, %d failures"):format(checks, failures))
 os.exit(failures == 0 and 0 or 1)

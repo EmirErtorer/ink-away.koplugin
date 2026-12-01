@@ -1451,13 +1451,34 @@ end
 function Book:carryAtCorner(op, dir, earlier, before_turn, area, turn)
     if not (op and op.pts and self:canCarryHighlight()) then return nil end
     local Carry = require("ink/reader/hlcarry")
+    local W, H = Screen:getWidth(), Screen:getHeight()
+    local a = area or { x = 0, y = 0, w = W, h = H }
     local line = self:edgeLine(dir == 1 and "last" or "first", area)
-    if not line then return nil end
-    local a = area or { x = 0, y = 0, w = Screen:getWidth(), h = Screen:getHeight() }
-    local slack = math.max(6, (line.y1 - line.y0) * 0.6)
-    if not Carry.onLine(Carry.lineY(op.pts, a.w, a.h, a.x, a.y), line, slack) then return nil end
-    local cut = Carry.trim(op.pts, (line.y0 + line.y1) / 2, (line.y1 - line.y0) / 2 + slack)
-    if #cut < 4 then return nil end
+    -- the stroke without its points in the corner (the way there snaps to nothing)
+    local pts = op.pts
+    local n = #pts
+    while n >= 4 and Carry.zone(pts[n - 1], pts[n], a, W, H, dir == 1 and line or nil) == dir do n = n - 2 end
+    local kept = {}
+    for i = 1, n do kept[i] = pts[i] end
+    local cut = kept
+    if line then
+        -- it must have ended along that line (give or take a line: a hand wobbles)
+        local lh = line.y1 - line.y0
+        local slack = math.max(6, lh * 1.2)
+        local ly = Carry.tailY(kept)
+        if not Carry.onLine(ly, line, slack) then
+            logger.info("Ink Away #60: no turn, the stroke ran along y", ly, "not the page's", dir == 1 and "last" or "first",
+                "line", line.y0, line.y1)
+            return nil
+        end
+        cut = Carry.trimEnd(kept, (line.y0 + line.y1) / 2, lh / 2 + slack)
+    else
+        logger.info("Ink Away #60: the page's edge line was not found; turning on the stroke as drawn")
+    end
+    if #cut < 4 then
+        logger.info("Ink Away #60: no turn, nothing of the stroke is left before the corner")
+        return nil
+    end
     local part = { kind = "ink", style = "highlighter", width = op.width, color = op.color, pts = cut }
     local carry = { dir = dir, color = op.color, width = op.width }
     if self.ui.paging then
@@ -1473,9 +1494,11 @@ function Book:carryAtCorner(op, dir, earlier, before_turn, area, turn)
         carry.sels = sels
     end
     if before_turn then before_turn(carry) end
+    local from = self:currentPage()
     if turn then turn(dir) else self:turn(dir) end
     self._edge_lines = nil
     carry.page = self:currentPage()
+    logger.info("Ink Away #60: the highlight goes on over the page,", from, "->", carry.page)
     return carry
 end
 
@@ -1484,12 +1507,22 @@ end
 -- its last)?
 function Book:continuesCarry(carry, op, area)
     if not (carry and op and op.pts and #op.pts >= 2) then return false end
-    if self:currentPage() ~= carry.page then return false end
+    if self:currentPage() ~= carry.page then
+        logger.info("Ink Away #60: the next stroke is on another page", self:currentPage(), carry.page)
+        return false
+    end
     local Carry = require("ink/reader/hlcarry")
     local line = self:edgeLine(carry.dir == 1 and "first" or "last", area)
-    if not line then return false end
+    if not line then logger.info("Ink Away #60: the new page's edge line was not found"); return false end
+    -- (begun on that line, or above it in the margin: give or take a line)
+    local lh = line.y1 - line.y0
+    local slack = math.max(6, lh * 1.0)
     local y = carry.dir == 1 and Carry.startY(op.pts) or Carry.endY(op.pts)
-    return Carry.onLine(y, line, math.max(6, (line.y1 - line.y0) * 0.6))
+    local on
+    if carry.dir == 1 then on = y ~= nil and y >= line.y0 - 2 * lh and y <= line.y1 + slack
+    else on = y ~= nil and y >= line.y0 - slack and y <= line.y1 + 2 * lh end
+    if not on then logger.info("Ink Away #60: the next stroke at y", y, "is not on the new page's edge line", line.y0, line.y1) end
+    return on
 end
 
 -- A carried highlight that got no end: the words of the pages it ran over are

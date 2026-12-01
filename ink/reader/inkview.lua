@@ -319,7 +319,15 @@ function ReaderInkView:beginStroke(sx, sy)
     local r = InkAwayView.beginStroke(self, sx, sy)
     if self:wantsHighlightPreview() then self._hlp = { memo = {}, n = 0, at = self:nowMs() } end
     -- (a highlighter stroke may carry its highlight over the page: see carryHighlight)
-    if self:wantsHighlightCarry() then self._hlc = { away = false } end
+    if self:wantsHighlightCarry() then
+        self._hlc = { away = false }
+    elseif self.tool == "pen" and self.pen_style == "highlighter" and not self._hlc_said then
+        self._hlc_said = true   -- (once a visit: why a highlight can't go on over the page here)
+        local book = self.book
+        logger.info("Ink Away #60: highlights can't go on over the page here:", "surface", tostring(book.surface ~= nil),
+            "snap", tostring(self:getSetting("inkaway_snap_text", true)),
+            "can", tostring(book.canCarryHighlight and book:canCarryHighlight()))
+    end
     return r
 end
 
@@ -328,11 +336,15 @@ function ReaderInkView:addScreenPoint(sx, sy, fresh, lift)
     local c = self._hlc
     if c and not lift then
         local a = self:writableArea()
-        local dir = Carry.corner(sx, sy, a.w, a.h, a.x, a.y)
+        -- (the page's last line, once the stroke is low enough to go past it)
+        local last = sy > a.y + a.h / 2 and self.book.edgeLine and self.book:edgeLine("last", a) or nil
+        local dir = Carry.zone(sx, sy, a, self.screen_w, self.screen_h, last)
         if not dir then
             c.away = true
         elseif c.away then
             c.away = false   -- (once per visit to the corner)
+            logger.info("Ink Away #60: the highlighter reached", dir == 1 and "the page's end" or "the page's start",
+                "at", sx, sy, "area", a.x, a.y, a.w, a.h)
             if self:carryHighlight(dir) then return end
         end
     end

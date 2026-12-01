@@ -36,6 +36,18 @@ function Carry.corner(x, y, W, H, x0, y0)
     return nil
 end
 
+-- Where a stroke turns the page (1: forward, -1: back, or nil), as forgiving as
+-- the reader's own selection (which turns at the screen's corners): the corner
+-- of the area that can be written on `a`, the screen's own corner (W x H), or,
+-- forward, below the page's last line `last` ({ y0, y1 }, may be nil) on the
+-- right half of the area, where a stroke going on past the page's end heads.
+function Carry.zone(x, y, a, W, H, last)
+    local d = Carry.corner(x, y, a.w, a.h, a.x, a.y) or Carry.corner(x, y, W, H)
+    if d then return d end
+    if last and x > a.x + a.w / 2 and y > last.y1 + (last.y1 - last.y0) * 0.5 then return 1 end
+    return nil
+end
+
 -- The middle of a flat point list's heights {x1,y1,...} over points `i0`..`i1`
 -- (all by default), or nil.
 local function median(pts, i0, i1)
@@ -57,6 +69,24 @@ function Carry.lineY(pts, W, H, x0, y0)
         end
     end
     return median(keep)
+end
+
+-- The height of the line a stroke ended along: the middle of its last half's
+-- heights (a stroke may begin on an earlier line and come down to it).
+function Carry.tailY(pts)
+    local n = math.floor(#pts / 2)
+    if n == 0 then return nil end
+    return median(pts, math.max(1, math.floor(n / 2) + 1), n)
+end
+
+-- The stroke without its end that left height `y` by more than `band` (the
+-- way into the corner), so that end snaps to nothing. A new flat list.
+function Carry.trimEnd(pts, y, band)
+    local n = #pts
+    while n >= 2 and math.abs(pts[n] - y) > band do n = n - 2 end
+    local out = {}
+    for i = 1, n do out[i] = pts[i] end
+    return out
 end
 
 -- The height of where a stroke starts (its first third), to tell which line it
