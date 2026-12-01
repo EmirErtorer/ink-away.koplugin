@@ -2335,10 +2335,12 @@ msgstr ""
 msgid "Go back to it"
 msgstr ""
 
+#: ink/reader/inkview.lua
 #: ink/reader/penhighlight.lua
 msgid "Go on highlighting from the bottom of this page."
 msgstr ""
 
+#: ink/reader/inkview.lua
 #: ink/reader/penhighlight.lua
 msgid "Go on highlighting from the top of this page."
 msgstr ""

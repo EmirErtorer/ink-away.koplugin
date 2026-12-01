@@ -28,6 +28,7 @@ local _ = require("ink/l10n")
 local Canvas = require("ink/canvas")
 local InkAwayView = require("ink/view")
 local InkGeom = require("ink/geom")
+local Carry = require("ink/reader/hlcarry")
 local ToggleRow = require("ink/ui/controls").ToggleRow
 local VBar = require("ink/reader/vbar")
 local HLColour = require("ink/reader/hlcolour")
@@ -247,8 +248,24 @@ end
 -- (unless the setting is off): the stroke goes, the highlight shows, and undo
 -- and redo take it away and put it back like any stroke.
 function ReaderInkView:takeStroke(op)
-    self._hlp = nil
+    self._hlp, self._hlc = nil, nil
     self:clearHighlightPreview()
+    -- a highlight carried over the page: ended by this highlighter stroke if it
+    -- starts on the page's first line (back: ends on its last), else its words
+    -- are a highlight on their own (after this stroke leaves the history)
+    local carried, earlier = self._hl_carry, nil
+    if carried then
+        self:dropCarry()
+        local hl = op.kind == "ink" and op.style == "highlighter"
+        if hl and self.book:continuesCarry(carried, op, self:writableArea()) then
+            earlier = carried.sels
+            carried = nil
+        end
+    end
+    if carried then
+        -- (the stroke is the canvas's last step: the carried highlight's mark goes under it)
+        self:finishCarry(carried, true)
+    end
     if op.kind == "erase" then return self:cutWithEraser(op) end
     if not (op.kind == "ink" and op.style == "highlighter") then return false end
     -- on a viewer plugin's page the highlighter draws see-through ink, as in a
@@ -264,7 +281,7 @@ function ReaderInkView:takeStroke(op)
         return self:highlightTap({ x = op.pts[1], y = op.pts[2] })
     end
     if self:getSetting("inkaway_snap_text", true) == false then return false end
-    local ok, item = pcall(self.book.highlight, self.book, op)
+    local ok, item = pcall(self.book.highlight, self.book, op, earlier)
     if not (ok and item) then
         if not ok then logger.warn("Ink Away: highlight failed:", item) end
         return false
@@ -298,14 +315,27 @@ end
 
 function ReaderInkView:beginStroke(sx, sy)
     self:clearHighlightPreview()
-    self._hlp = nil
+    self._hlp, self._hlc = nil, nil
     local r = InkAwayView.beginStroke(self, sx, sy)
     if self:wantsHighlightPreview() then self._hlp = { memo = {}, n = 0, at = self:nowMs() } end
+    -- (a highlighter stroke may carry its highlight over the page: see carryHighlight)
+    if self:wantsHighlightCarry() then self._hlc = { away = false } end
     return r
 end
 
 function ReaderInkView:addScreenPoint(sx, sy, fresh, lift)
     InkAwayView.addScreenPoint(self, sx, sy, fresh, lift)
+    local c = self._hlc
+    if c and not lift then
+        local a = self:writableArea()
+        local dir = Carry.corner(sx, sy, a.w, a.h, a.x, a.y)
+        if not dir then
+            c.away = true
+        elseif c.away then
+            c.away = false   -- (once per visit to the corner)
+            if self:carryHighlight(dir) then return end
+        end
+    end
     local p = self._hlp
     if not p or lift or not self:wantsHighlightPreview() then return end
     local live = self.canvas.live
@@ -315,6 +345,104 @@ function ReaderInkView:addScreenPoint(sx, sy, fresh, lift)
     p.n, p.at = #live.pts, now
     local ok, boxes = pcall(self.book.highlightPreview, self.book, live, p.memo)
     self:showHighlightPreview(ok and boxes or nil)
+end
+
+------------------------------------------------------------------------------
+-- A highlight carried over a page turn (#60): the highlighter, as the
+-- highlight tool or picked as a pen, by the rules of ink/reader/hlcarry.lua
+------------------------------------------------------------------------------
+
+-- The part of the screen the page can be written on: beside the toolbar and
+-- above the reader's status bar (where the page number takes a touch).
+function ReaderInkView:writableArea()
+    local v = self.view
+    local a = { x = v.area_x, y = v.area_y, w = v.area_w, h = v.area_h }
+    local p = self:pageNumberRect()
+    if p and p.y < a.y + a.h then a.h = math.max(1, p.y - a.y) end
+    return a
+end
+
+-- Does the stroke drawn make the reader's highlight (and may carry it on)?
+function ReaderInkView:wantsHighlightCarry()
+    return self.capturing and self.tool == "pen" and self.pen_style == "highlighter"
+        and not self.book.surface and self:getSetting("inkaway_snap_text", true) ~= false
+        and self.book.carryAtCorner ~= nil and self.book:canCarryHighlight()
+end
+
+-- The highlighter stroke came into corner `dir` (1: the bottom right, -1: the
+-- top left). If it ran along the page's last line (or first), the page turns
+-- with its words kept, the stroke goes and the rest of the touch counts for
+-- nothing; the next highlighter stroke ends the highlight (see takeStroke).
+-- Returns whether it did.
+function ReaderInkView:carryHighlight(dir)
+    local live = self.canvas.live
+    if not (live and live.pts) then return false end
+    local pts = {}
+    for i, v in ipairs(live.pts) do pts[i] = v end
+    local op = { kind = "ink", style = "highlighter", width = live.width, color = live.color, pts = pts }
+    local book = self.book
+    -- a stroke ending one carried highlight that turns again goes on with it
+    local earlier
+    local pending = self._hl_carry
+    if pending then
+        self:dropCarry()
+        if pending.sels and book:continuesCarry(pending, op, self:writableArea()) then
+            earlier = pending.sels
+        else
+            self:finishCarry(pending)
+        end
+    end
+    local ok, carry = pcall(book.carryAtCorner, book, op, dir, earlier, function(c)
+        -- (on this page, before it turns: the stroke goes; a fixed page's
+        -- highlight is made here and undone here)
+        self:dropLiveStroke()
+        if c.item then self.canvas:pushMark({ item = c.item }) end
+    end, self:writableArea())
+    if not (ok and carry) then
+        if not ok then logger.warn("Ink Away: carry the highlight:", carry) end
+        -- (the turn did not happen: a pending one goes back as it was)
+        if earlier then self._hl_carry = pending end
+        return false
+    end
+    self._hlc = nil
+    self._swallow = true
+    carry.timer = function() if self._hl_carry == carry then self:dropCarry(); self:finishCarry(carry) end end
+    self._hl_carry = carry
+    UIManager:scheduleIn(Carry.WAIT_S, carry.timer)
+    self:showNotice(dir == 1 and _("Go on highlighting from the top of this page.")
+        or _("Go on highlighting from the bottom of this page."), 2)
+    return true
+end
+
+-- Let the stroke being drawn go, as if never begun (the page is drawn again).
+function ReaderInkView:dropLiveStroke()
+    if not self.capturing then return end
+    UIManager:unschedule(self._finalize)
+    self.pending_lift = nil
+    self.capturing = false
+    self:clearHighlightPreview()
+    self._hlp = nil
+    self.canvas:cancelStroke()
+    self.last_cx, self.last_cy = nil, nil
+    self._hw_stroke, self._hw_rect = false, nil
+    self:recompose()
+end
+
+-- The carried highlight no longer waits.
+function ReaderInkView:dropCarry()
+    local c = self._hl_carry
+    if c then UIManager:unschedule(c.timer) end
+    self._hl_carry = nil
+end
+
+-- A carried highlight that got no end: its words are the highlight, undone
+-- like any (a fixed page's was made at the turn).
+function ReaderInkView:finishCarry(c, under)
+    local ok, item = pcall(self.book.finishCarry, self.book, c)
+    if ok and item then
+        if under then self.canvas:pushMarkUnder({ item = item }) else self.canvas:pushMark({ item = item }) end
+        self:pageChanged()
+    end
 end
 
 -- The screen box around a list of boxes, or nil.
@@ -759,6 +887,12 @@ end
 
 function ReaderInkView:onCloseWidget()
     if self._surface_navigating then self:surfaceNavigating(false) end
+    -- a highlight still carried over the page: its words are the highlight
+    local carried = self._hl_carry
+    if carried then
+        self:dropCarry()
+        pcall(self.book.finishCarry, self.book, carried)
+    end
     -- the book lets go of this view first, so nothing that fails while closing
     -- can leave it thinking annotation mode is still open
     local book = self.book

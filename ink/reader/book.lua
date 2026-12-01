@@ -1373,16 +1373,130 @@ function Book:highlight(op, earlier)
     return self:addHighlight(sel)
 end
 
--- Can a highlight with the pen's button go on over a page turn (#60)? In a
--- reflowing book shown one page at a time, as KOReader lets a finger's
--- selection do (a fixed page's highlight stays on its page).
+-- Can a highlight go on over a page turn (#60)? On a reflowing book (one
+-- highlight from page to page, as KOReader lets a finger's selection), shown a
+-- page at a time or scrolled, and on fixed pages (a highlight on each page:
+-- KOReader keeps a fixed page's highlight on its page), paged or scrolled; the
+-- "last line" is then the last one on the screen. Not on a viewer plugin's
+-- page, nor two pages side by side.
 function Book:canCarryHighlight()
     local ui, doc = self.ui, self.ui and self.ui.document
-    if self.surface or not (ui and ui.rolling and doc and doc.getTextFromXPointers and doc.compareXPointers) then
-        return false
-    end
+    if self.surface or not (ui and doc and ui.view) then return false end
+    if ui.paging then return true end
+    if not (ui.rolling and doc.getTextFromXPointers and doc.compareXPointers) then return false end
     local ok, n = pcall(doc.getVisiblePageCount, doc)
     return not ok or n == nil or n == 1
+end
+
+-- The page the reader shows: a fixed page's number from the reader's paging,
+-- a reflowing book's from its document (a PDF's document has none to ask).
+function Book:currentPage()
+    local ui = self.ui
+    if ui.paging then
+        return ui.paging.current_page or (ui.view and ui.view.state and ui.view.state.page)
+    end
+    local ok, p = pcall(ui.document.getCurrentPage, ui.document)
+    return ok and p or nil
+end
+
+-- The word at screen point (x, y), { box } in screen pixels, only when the
+-- point is on it (the reader gives the nearest word to any point).
+function Book:screenWordAt(x, y)
+    local w
+    if self.ui.paging then w = self:pageWordAt(x, y) else w = self:doc():wordAt(x, y) end
+    local b = w and w.box
+    if not b then return nil end
+    if x < b.x - 2 or x > b.x + b.w + 2 or y < b.y - 2 or y > b.y + b.h + 2 then return nil end
+    return w
+end
+
+-- The first or last line of text the page shows (`which`: "first" or "last"),
+-- { y0, y1 } on the screen, or nil: found by looking down from the top (or up
+-- from the bottom) across the page for a word. Kept for the page shown.
+function Book:edgeLine(which, area)
+    local a = area or { x = 0, y = 0, w = Screen:getWidth(), h = Screen:getHeight() }
+    -- (a scrolled page's lines move with it: the scroll is part of what they are kept for)
+    local st = self.ui.view and self.ui.view.state
+    local key = table.concat({ tostring(self:currentPage()), tostring(st and st.offset and st.offset.y),
+        tostring(self.ui.view and self.ui.view.visible_area and self.ui.view.visible_area.y), a.x, a.y, a.w, a.h }, ":")
+    local c = self._edge_lines
+    if not (c and c.key == key) then c = { key = key }; self._edge_lines = c end
+    if c[which] ~= nil then return c[which] or nil end
+    local found = false
+    -- (a line only partly in the area, under a toolbar's edge, can't be reached)
+    local y0, y1, step = a.y + 2, a.y + math.floor(a.h / 2), 3
+    if which == "last" then y0, y1, step = a.y + a.h - 2, a.y + math.floor(a.h / 2), -3 end
+    for y = y0, y1, step do
+        for _i, f in ipairs({ 0.12, 0.25, 0.4, 0.55, 0.7, 0.85 }) do
+            local w = self:screenWordAt(a.x + math.floor(a.w * f), y)
+            if w and (w.box.y < a.y or w.box.y + w.box.h > a.y + a.h) then w = nil end
+            if w then found = { y0 = w.box.y, y1 = w.box.y + w.box.h }; break end
+        end
+        if found then break end
+    end
+    c[which] = found
+    return found or nil
+end
+
+-- A highlighter stroke `op` (screen points) that came into the corner `dir`
+-- (1: the bottom right, -1: the top left) from along the page's last line (or
+-- first): the page turns and what it highlighted is kept to go on with, as
+-- { dir, page, sels | item }. Only the stroke's way along that line counts (see
+-- ink/reader/hlcarry.lua); any other stroke turns nothing (nil). `earlier`: the
+-- words kept from pages before. On a fixed page its words are made a highlight
+-- of that page at once (`item`). before_turn(carry), when given, is called
+-- just before the page turns (the annotation mode lets its stroke go there).
+function Book:carryAtCorner(op, dir, earlier, before_turn, area)
+    if not (op and op.pts and self:canCarryHighlight()) then return nil end
+    local Carry = require("ink/reader/hlcarry")
+    local line = self:edgeLine(dir == 1 and "last" or "first", area)
+    if not line then return nil end
+    local a = area or { x = 0, y = 0, w = Screen:getWidth(), h = Screen:getHeight() }
+    local slack = math.max(6, (line.y1 - line.y0) * 0.6)
+    if not Carry.onLine(Carry.lineY(op.pts, a.w, a.h, a.x, a.y), line, slack) then return nil end
+    local cut = Carry.trim(op.pts, (line.y0 + line.y1) / 2, (line.y1 - line.y0) / 2 + slack)
+    if #cut < 4 then return nil end
+    local part = { kind = "ink", style = "highlighter", width = op.width, color = op.color, pts = cut }
+    local carry = { dir = dir, color = op.color, width = op.width }
+    if self.ui.paging then
+        local ok, item = pcall(self.highlight, self, part)
+        if not (ok and item) then return nil end
+        carry.item = item
+    else
+        local sels = {}
+        for i, e in ipairs(earlier or {}) do sels[i] = e end
+        local sel = self:strokeSelection(part)
+        if sel then sels[#sels + 1] = sel end
+        if #sels == 0 then return nil end
+        carry.sels = sels
+    end
+    if before_turn then before_turn(carry) end
+    self:turn(dir)
+    self._edge_lines = nil
+    carry.page = self:currentPage()
+    return carry
+end
+
+-- Does highlighter stroke `op` end the highlight carried over in `carry`: on
+-- the page it turned to, starting on that page's first line (back: ending on
+-- its last)?
+function Book:continuesCarry(carry, op, area)
+    if not (carry and op and op.pts and #op.pts >= 2) then return false end
+    if self:currentPage() ~= carry.page then return false end
+    local Carry = require("ink/reader/hlcarry")
+    local line = self:edgeLine(carry.dir == 1 and "first" or "last", area)
+    if not line then return false end
+    local y = carry.dir == 1 and Carry.startY(op.pts) or Carry.endY(op.pts)
+    return Carry.onLine(y, line, math.max(6, (line.y1 - line.y0) * 0.6))
+end
+
+-- A carried highlight that got no end: the words of the pages it ran over are
+-- the highlight (on fixed pages it was made already). Returns it, or nil.
+function Book:finishCarry(carry)
+    if not (carry and carry.sels) then return nil end
+    local ok, item = pcall(self.highlight, self,
+        { kind = "ink", style = "highlighter", width = carry.width, color = carry.color, pts = {} }, carry.sels)
+    return ok and item or nil
 end
 
 -- The words a highlighter stroke on this page runs over, { text, pos0, pos1 },
@@ -1458,26 +1572,31 @@ end
 -- page most of the stroke's words are on, and that page; or nil. The reader
 -- gives the nearest word to any point, so a word only counts where the stroke is
 -- on it.
-function Book:pageSelection(op, reach, memo)
+-- The word nearest screen point (x, y) on a fixed page: { page, pbox, box }
+-- (box on the screen), or nil.
+function Book:pageWordAt(x, y)
     local document, view = self.ui.document, self.ui.view
     local doc = self:doc()
-    local surface = self.surface
-    local function wordAt(x, y)
-        local pos
-        if surface then   -- (a viewer plugin's page: through its mapping)
-            local page, px, py = doc:toPage(x, y)
-            pos = page and { page = page, x = px, y = py } or nil
-        else
-            pos = view:screenToPageTransform({ x = x, y = y })
-        end
-        if not (pos and pos.page) then return nil end
-        local ok, w = pcall(document.getWordFromPosition, document, pos)
-        local pb = ok and w and w.pbox
-        if not (pb and type(w.word) == "string" and w.word:match("%S")) then return nil end
-        local sx, sy, zoom = doc:toScreen(pos.page, pb.x, pb.y)
-        if not sx then return nil end
-        return { page = pos.page, pbox = pb, box = { x = sx, y = sy, w = pb.w * zoom, h = pb.h * zoom } }
+    local pos
+    if self.surface then   -- (a viewer plugin's page: through its mapping)
+        local page, px, py = doc:toPage(x, y)
+        pos = page and { page = page, x = px, y = py } or nil
+    else
+        pos = view:screenToPageTransform({ x = x, y = y })
     end
+    if not (pos and pos.page) then return nil end
+    local ok, w = pcall(document.getWordFromPosition, document, pos)
+    local pb = ok and w and w.pbox
+    if not (pb and type(w.word) == "string" and w.word:match("%S")) then return nil end
+    local sx, sy, zoom = doc:toScreen(pos.page, pb.x, pb.y)
+    if not sx then return nil end
+    return { page = pos.page, pbox = pb, box = { x = sx, y = sy, w = pb.w * zoom, h = pb.h * zoom } }
+end
+
+function Book:pageSelection(op, reach, memo)
+    local document = self.ui.document
+    local doc = self:doc()
+    local function wordAt(x, y) return self:pageWordAt(x, y) end
     local words, share = Snap.hits(op, remembered(wordAt, memo), reach,
         function(w) return w.page .. ":" .. w.pbox.x .. ":" .. w.pbox.y end)
     if not Snap.snaps(words, share) then return nil end

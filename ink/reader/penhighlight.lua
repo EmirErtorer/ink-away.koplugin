@@ -17,12 +17,11 @@ The part set to the Eraser (by default the eraser end) erases the same way
 the lift, cut as the annotation mode's eraser cuts them (see Book:eraseAlong).
 
 A highlight goes on over a page turn (#60), as a finger's selection does in
-KOReader: a stroke that comes into the bottom right corner turns the page (the
-top left corner, back a page), the words it ran over are kept, and the next
-highlighter stroke on the new page, within CARRY_S seconds, ends that same
-highlight. The rest of the stroke that turned the page counts for nothing (the
-pen's way from the corner to the top of the new page would run over every
-line); without a next stroke, the first page's words are the highlight.
+KOReader, by the rules of ink/reader/hlcarry.lua: a stroke along the page's
+last line that comes into the bottom right corner turns the page (the top left
+and the first line, back a page), and the next highlighter stroke, if it starts
+on the new page's first line within Carry.WAIT_S seconds, ends that same
+highlight. The rest of the stroke that turned the page counts for nothing.
 ]]
 
 local Blitbuffer = require("ffi/blitbuffer")
@@ -33,6 +32,7 @@ local logger = require("logger")
 local _ = require("ink/l10n")
 local Actions = require("ink/actions")
 local Stylus = require("ink/stylus")
+local Carry = require("ink/reader/hlcarry")
 
 local Screen = Device.screen
 local BLACK = Blitbuffer.COLOR_BLACK
@@ -40,7 +40,6 @@ local BLACK = Blitbuffer.COLOR_BLACK
 local SETTING = "inkaway_reader_pen_highlight"
 local ERASE_SETTING = "inkaway_reader_pen_erase"
 local ERASER_WIDTH = 40   -- the annotation mode's eraser, as it starts
-local CARRY_S = 6         -- how long a highlight carried over a page waits for its end
 
 local PenHighlight = {}
 PenHighlight.__index = PenHighlight
@@ -205,69 +204,63 @@ function PenHighlight:frame(inp, slot)
     local pen = erase and { width = ERASER_WIDTH } or self:highlighter()
     -- a highlight carried over the page ends with this stroke; anything else
     -- (the eraser, a page turned since) leaves it as it was
-    local earlier
-    if self.carry and not erase and self.carry.page == self:currentPage() then
-        earlier = self.carry.sels
-        UIManager:unschedule(self.carry.timer)
+    -- (whether it goes on with it is known once it is drawn: see finish)
+    local carry
+    if self.carry and not erase then
+        carry = self.carry
+        UIManager:unschedule(carry.timer)
         self.carry = nil
     end
     self:finishCarry()
-    self.stroke = { slot = sn, pts = {}, width = pen.width, color = pen.color, erase = erase, earlier = earlier,
+    self.stroke = { slot = sn, pts = {}, width = pen.width, color = pen.color, erase = erase, carry = carry,
         x0 = math.huge, y0 = math.huge, x1 = -math.huge, y1 = -math.huge }
     self:addPoint(Stylus.screenXY(slot, Screen))
     return true
 end
 
--- The page the reader shows, to tell a stroke on the page turned to from one
--- after another turn.
-function PenHighlight:currentPage()
-    local doc = self.ui and self.ui.document
-    if not (doc and doc.getCurrentPage) then return nil end
-    local ok, p = pcall(doc.getCurrentPage, doc)
-    return ok and p or nil
-end
-
--- A highlight stroke that came into a corner from elsewhere on the page: the
--- words it ran over are kept and the page turns (see the top of this file).
+-- A highlight stroke that came into a corner from along the page's last line
+-- (back: its first): the page turns, what it highlighted is kept, and the rest
+-- of the stroke counts for nothing (see Book:carryAtCorner, which turns
+-- nothing for any other stroke).
 function PenHighlight:checkCorner(x, y)
     local s = self.stroke
     if not s or s.erase or s.dead then return end
     local book = self.book
     if not (book.canCarryHighlight and book:canCarryHighlight()) then return end
-    local W, H = Screen:getWidth(), Screen:getHeight()
-    local nxt = x > W * 7 / 8 and y > H * 7 / 8
-    local prev = x < W / 8 and y < H / 8
-    if not (nxt or prev) then s.away = true; return end
+    local dir = Carry.corner(x, y, Screen:getWidth(), Screen:getHeight())
+    if not dir then s.away = true; return end
     if not s.away then return end   -- (a stroke started in the corner highlights there)
+    s.away = false   -- (once per visit to a corner)
     local op = { kind = "ink", style = "highlighter", width = s.width, color = s.color, pts = s.pts }
-    local ok, sel = pcall(book.strokeSelection, book, op)
-    local sels = {}
-    for i, e in ipairs(s.earlier or {}) do sels[i] = e end
-    if ok and sel then sels[#sels + 1] = sel end
-    if #sels == 0 then return end
+    -- (a stroke that ends one carried highlight and turns again goes on with it)
+    local earlier = s.carry and s.carry.sels
+    if earlier and not book:continuesCarry(s.carry, op) then
+        pcall(book.finishCarry, book, s.carry)
+        earlier = nil
+    end
+    s.carry = nil
+    local ok, carry = pcall(book.carryAtCorner, book, op, dir, earlier)
+    if not (ok and carry) then return end
     s.dead = true
     self:repaint(s)
-    book:turn(nxt and 1 or -1)
-    local carry = { sels = sels, color = s.color, width = s.width, page = self:currentPage() }
     carry.timer = function() if self.carry == carry then self:finishCarry() end end
     self.carry = carry
-    UIManager:scheduleIn(CARRY_S, carry.timer)
+    UIManager:scheduleIn(Carry.WAIT_S, carry.timer)
     local okn, Notification = pcall(require, "ui/widget/notification")
     if okn and Notification then
-        UIManager:show(Notification:new{ timeout = 2, text = nxt and _("Go on highlighting from the top of this page.")
+        UIManager:show(Notification:new{ timeout = 2, text = dir == 1 and _("Go on highlighting from the top of this page.")
             or _("Go on highlighting from the bottom of this page.") })
     end
 end
 
 -- A highlight carried over a page that got no end: the words of the pages it
--- ran over are the highlight.
+-- ran over are the highlight (a fixed page's was made at the turn).
 function PenHighlight:finishCarry()
     local c = self.carry
     if not c then return nil end
     self.carry = nil
     UIManager:unschedule(c.timer)
-    local op = { kind = "ink", style = "highlighter", width = c.width, color = c.color, pts = {} }
-    local ok, item = pcall(self.book.highlight, self.book, op, c.sels)
+    local ok, item = pcall(self.book.finishCarry, self.book, c)
     if not ok then logger.warn("Ink Away: pen highlight:", item) end
     return ok and item or nil
 end
@@ -315,7 +308,19 @@ function PenHighlight:finish()
     end
     if s.dead then return nil end   -- (it turned the page: the highlight waits for its end)
     local op = { kind = "ink", style = "highlighter", width = s.width, color = s.color, pts = s.pts }
-    local ok, item = pcall(self.book.highlight, self.book, op, s.earlier)
+    -- the end of a highlight carried over the page, if it starts on the page's
+    -- first line (else the carried words are a highlight on their own first)
+    local earlier
+    local c = s.carry
+    if c then
+        local okc, goes = pcall(self.book.continuesCarry, self.book, c, op)
+        if okc and goes and c.sels then
+            earlier = c.sels
+        elseif not (okc and goes) then
+            pcall(self.book.finishCarry, self.book, c)
+        end
+    end
+    local ok, item = pcall(self.book.highlight, self.book, op, earlier)
     if not ok then logger.warn("Ink Away: pen highlight:", item) end
     self:repaint(s)
     return ok and item or nil

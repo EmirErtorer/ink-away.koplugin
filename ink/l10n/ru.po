@@ -2360,10 +2360,12 @@ msgstr "Вернуться к %1?"
 msgid "Go back to it"
 msgstr "Вернуться к ней"
 
+#: ink/reader/inkview.lua
 #: ink/reader/penhighlight.lua
 msgid "Go on highlighting from the bottom of this page."
 msgstr "Продолжайте выделять с конца этой страницы."
 
+#: ink/reader/inkview.lua
 #: ink/reader/penhighlight.lua
 msgid "Go on highlighting from the top of this page."
 msgstr "Продолжайте выделять с начала этой страницы."

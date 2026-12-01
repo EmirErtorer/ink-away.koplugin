@@ -130,6 +130,15 @@ function Canvas:pushMark(m)
     pushEntry(self, { mark = m })
 end
 
+-- A mark just under the last step (a highlight made as that step was taken,
+-- undone after it).
+function Canvas:pushMarkUnder(m)
+    local u = self.undo_stack
+    self.rev = self.rev + 1
+    table.insert(u, math.max(1, #u), { mark = m })
+    if #u > HISTORY_MAX then table.remove(u, 1) end
+end
+
 function Canvas:canUndo() return #self.undo_stack > 0 end
 function Canvas:canRedo() return #self.redo_stack > 0 end
 

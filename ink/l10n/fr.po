@@ -2360,10 +2360,12 @@ msgstr "Revenir à %1 ?"
 msgid "Go back to it"
 msgstr "Y revenir"
 
+#: ink/reader/inkview.lua
 #: ink/reader/penhighlight.lua
 msgid "Go on highlighting from the bottom of this page."
 msgstr "Continuez à surligner depuis le bas de cette page."
 
+#: ink/reader/inkview.lua
 #: ink/reader/penhighlight.lua
 msgid "Go on highlighting from the top of this page."
 msgstr "Continuez à surligner depuis le haut de cette page."

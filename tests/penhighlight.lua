@@ -152,49 +152,68 @@ for _, kobo in ipairs({ true, false }) do
         ok(#book.made == n0 and ph.stroke == nil, tag .. ": a palm numbered as the eraser starts no highlight")
         Actions.reset(b); Actions.save(b, function(k, v) G_reader_settings:saveSetting(k, v) end)
     end
-    -- #60: a highlight that reaches the bottom right corner turns the page and
-    -- goes on with the next stroke there, as one highlight
+    -- #60: a highlight along the last line into the bottom right corner turns
+    -- the page; the next stroke, starting on the new page's first line, ends it
     do
         local n0 = #book.made
         book.page, book.turns = 1, {}
+        local LAST_Y, FIRST_Y = 1340, 120
         function book:canCarryHighlight() return true end
-        function book:strokeSelection(op)
-            return #op.pts >= 2 and { pos0 = "a" .. self.page, pos1 = "b" .. self.page } or nil
+        function book:carryAtCorner(op, dir, earlier)
+            -- (the real one: only from along the last line, see tests/hlcarry.lua)
+            local ys = 0
+            for i = 2, #op.pts, 2 do if math.abs(op.pts[i] - LAST_Y) < 20 then ys = ys + 1 end end
+            if ys < 3 then return nil end
+            local sels = {}
+            for i, e in ipairs(earlier or {}) do sels[i] = e end
+            sels[#sels + 1] = { pos0 = "a" .. self.page, pos1 = "b" .. self.page }
+            self.turns[#self.turns + 1] = dir
+            self.page = self.page + dir
+            return { dir = dir, page = self.page, sels = sels }
         end
-        function book:turn(dir) self.turns[#self.turns + 1] = dir; self.page = self.page + dir end
-        ui.document = { getCurrentPage = function() return book.page end }
+        function book:continuesCarry(c, op) return c.page == self.page and math.abs(op.pts[2] - FIRST_Y) < 20 end
+        function book:finishCarry(c) return self:highlight({ pts = {} }, c.sels) end
         function book:highlight(op, earlier)
             self.made[#self.made + 1] = op
             op.earlier = earlier
             return { text = "words" }
         end
         g0 = #w.gestures
-        pathStroke(w, kobo, SIDE, 500, 1340, 1040, 1345)
-        ok(book.turns[1] == 1 and book.page == 2, tag .. ": reaching the bottom right corner turns the page")
+        pathStroke(w, kobo, SIDE, 500, LAST_Y, 1040, LAST_Y + 5)
+        ok(book.turns[1] == 1 and book.page == 2, tag .. ": along the last line into the corner turns the page")
         ok(#book.made == n0 and ph.carry ~= nil, tag .. ": the highlight waits for its end on the next page")
         ok(#w.gestures == g0, tag .. ": and KOReader saw none of it")
-        pathStroke(w, kobo, SIDE, 150, 120, 600, 122)
+        pathStroke(w, kobo, SIDE, 150, FIRST_Y, 600, FIRST_Y + 2)
         local op = book.made[n0 + 1]
         ok(#book.made == n0 + 1 and op and op.earlier and op.earlier[1].pos0 == "a1" and #op.pts >= 8,
-            tag .. ": the next stroke ends the same highlight, from the first page's words")
+            tag .. ": the next stroke, on the first line, ends the same highlight")
         ok(ph.carry == nil and #book.turns == 1, tag .. ": once")
         -- with no next stroke, the first page's words are the highlight
-        pathStroke(w, kobo, SIDE, 500, 1340, 1040, 1345)
+        pathStroke(w, kobo, SIDE, 500, LAST_Y, 1040, LAST_Y + 5)
         ok(#book.turns == 2 and ph.carry ~= nil, tag .. ": a second carry")
         H.tick(w, 7000)
         op = book.made[n0 + 2]
         ok(op and op.earlier and op.earlier[1].pos0 == "a2" and #op.pts == 0 and ph.carry == nil,
             tag .. ": without an end it highlights what the first page had")
+        -- a next stroke elsewhere on the page: the carried words alone, then a highlight of its own
+        pathStroke(w, kobo, SIDE, 500, LAST_Y, 1040, LAST_Y + 5)
+        local n1 = #book.made
+        pathStroke(w, kobo, SIDE, 150, 700, 600, 702)
+        ok(#book.made == n1 + 2 and book.made[n1 + 1].earlier and book.made[n1 + 2].earlier == nil,
+            tag .. ": a stroke not on the first line takes nothing of the page between")
+        -- a stroke down the page into the corner (not along the last line) turns nothing
+        local t0 = #book.turns
+        pathStroke(w, kobo, SIDE, 500, 900, 1040, 1345)
+        ok(#book.turns == t0, tag .. ": a stroke down the page into the corner turns nothing")
         -- a stroke started in the corner highlights there, no turn
         pathStroke(w, kobo, SIDE, 960, 1300, 1050, 1305, 6)
-        ok(#book.turns == 2 and #book.made == n0 + 3, tag .. ": a stroke started in the corner turns nothing")
+        ok(#book.turns == t0, tag .. ": a stroke started in the corner turns nothing")
         -- the eraser after a carry leaves it as it was
-        pathStroke(w, kobo, SIDE, 500, 1340, 1040, 1345)
+        pathStroke(w, kobo, SIDE, 500, LAST_Y, 1040, LAST_Y + 5)
         ok(ph.carry ~= nil, tag .. ": carried again")
         if kobo then stroke(w, 800, C.BTN_STYLUS) else stroke(w, 800, nil, true) end
         ok(ph.carry == nil and book.made[#book.made].earlier ~= nil, tag .. ": the eraser ends it with the first page's words")
-        book.canCarryHighlight, book.strokeSelection, book.turn = nil, nil, nil
-        ui.document = nil
+        book.canCarryHighlight, book.carryAtCorner, book.continuesCarry, book.finishCarry = nil, nil, nil, nil
     end
     -- with a menu over the page the button does nothing of ours
     local menu = { name = "menu" }

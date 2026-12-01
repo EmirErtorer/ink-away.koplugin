@@ -209,6 +209,75 @@ for _, wh in ipairs({ { 1072, 1448 }, { 600, 800 }, { 800, 600 } }) do
     book.highlightPreview = nil
     view.nowMs = nil
 
+    -- #60: the highlighter carries its highlight over a page turn
+    do
+        local LAST_Y, FIRST_Y = H - 40, 30
+        local page, made = 1, {}
+        function book:canCarryHighlight() return true end
+        function book:carryAtCorner(op, dir, earlier, before)
+            local on = 0
+            for i = 2, #op.pts, 2 do if math.abs(op.pts[i] - LAST_Y) < 12 then on = on + 1 end end
+            if on < 3 then return nil end   -- (the real one: only along the last line)
+            local sels = {}
+            for i, e in ipairs(earlier or {}) do sels[i] = e end
+            sels[#sels + 1] = { pos0 = "p" .. page }
+            local c = { dir = dir, sels = sels }
+            if before then before(c) end
+            page = page + dir
+            c.page = page
+            return c
+        end
+        function book:continuesCarry(c, op) return c.page == page and math.abs(op.pts[2] - FIRST_Y) < 12 end
+        function book:finishCarry(c) return self:highlight({ pts = {} }, c.sels) end
+        local real = book.highlight
+        function book:highlight(op, earlier)
+            made[#made + 1] = { op = op, earlier = earlier }
+            return real(self, op)
+        end
+        local function hlStroke(x0, y0, x1, y1, n)
+            n = n or 10
+            view:onIaTouch(nil, pos(x0, y0))
+            for i = 1, n do view:onIaPan(nil, pos(math.floor(x0 + (x1 - x0) * i / n), math.floor(y0 + (y1 - y0) * i / n))) end
+            view:onIaPanRelease(nil, pos(x1, y1))
+            view:flushPending()
+        end
+        view:choosePenType("highlighter"); view:setTool("pen")
+        local ops0 = #view.canvas.ops
+        -- along the last line, then into the bottom right corner
+        view:onIaTouch(nil, pos(tw + 40, LAST_Y))
+        for i = 1, 12 do view:onIaPan(nil, pos(tw + 40 + math.floor((W - tw - 45) * i / 12), LAST_Y)) end
+        ok(page == 2 and view._hl_carry ~= nil and not view.capturing,
+            tag .. ": the highlighter along the last line into the corner turns the page")
+        view:onIaPan(nil, pos(W / 2, H / 2))
+        view:onIaPanRelease(nil, pos(100, 40))
+        view:flushPending()
+        ok(#made == 0 and #view.canvas.ops == ops0, tag .. ": the rest of that touch draws and highlights nothing")
+        -- the next stroke on the first line ends it
+        hlStroke(tw + 40, FIRST_Y, tw + 260, FIRST_Y)
+        ok(#made == 1 and made[1].earlier and made[1].earlier[1].pos0 == "p1" and view._hl_carry == nil,
+            tag .. ": the next highlighter stroke on the first line ends the same highlight")
+        ok(#view.canvas.ops == ops0, tag .. ": a highlight, not ink")
+        -- picked as a pen: the same
+        view.pen_style = "highlighter"
+        -- a next stroke elsewhere: the carried words on their own, then its own highlight
+        view:onIaTouch(nil, pos(tw + 40, LAST_Y))
+        for i = 1, 12 do view:onIaPan(nil, pos(tw + 40 + math.floor((W - tw - 45) * i / 12), LAST_Y)) end
+        view:onIaPanRelease(nil, pos(W - 5, LAST_Y)); view:flushPending()
+        local m0 = #made
+        hlStroke(tw + 40, math.floor(H / 2), tw + 260, math.floor(H / 2))
+        ok(#made == m0 + 2 and made[m0 + 1].earlier and made[m0 + 2].earlier == nil,
+            tag .. ": a stroke not on the first line takes none of the page between")
+        local u = view.canvas.undo_stack
+        ok(u[#u] and u[#u].mark and u[#u - 1] and u[#u - 1].mark, tag .. ": both are undone, one at a time")
+        -- a stroke down the page into the corner turns nothing
+        local p0 = page
+        hlStroke(tw + 40, math.floor(H / 2), W - 5, H - 5)
+        ok(page == p0, tag .. ": a stroke down the page into the corner turns nothing")
+        book.canCarryHighlight, book.carryAtCorner, book.continuesCarry, book.finishCarry = nil, nil, nil, nil
+        book.highlight = real
+        view:setTool("pen"); view:choosePenType("solid")
+    end
+
     -- #95: a highlight's start and end move a word at a time, one undo step each
     local item = { pos0 = "a", pos1 = "b", text = "ab" }
     book.ui = book.ui or {}
