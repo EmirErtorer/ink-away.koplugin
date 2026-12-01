@@ -45,7 +45,8 @@ versions marked *Prerelease* were test builds.
   its start and end a word at a time, without making it again.
 - Folders for your own stickers (#91): Mine shows folders to go into, + Folder
   makes one, and holding a sticker moves it into a folder. Folders made on a
-  computer over USB show up too.
+  computer over USB show up too. Hold a folder to give it a colour and an icon,
+  as in the library.
 
 ### Fixed
 
@@ -58,6 +59,7 @@ versions marked *Prerelease* were test builds.
   (white dots round a red Done), round a sheet's corners, and a white square in
   a slider's knob. KOReader's rounded corners land a pixel off a true circle,
   which the dark inversion now follows.
+- Dark controls: your own stickers' previews sat on light squares.
 - The highlighter's line under the words could be drawn over the toolbar, and
   stayed there until the page turned (#95).
 - Convert to text could answer "The selection changed. Please read the writing
