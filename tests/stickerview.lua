@@ -302,6 +302,17 @@ local fb = itemOf("folder")
 ok(fb and fb.name == "Beasts" and fb.look and fb.look.color == "teal", "a renamed folder keeps its colour")
 Folders.rename(dir, "Beasts", "Animals")
 require("ink/folder").update(dir, function(d) require("ink/folder").rename(d, "Beasts", "Animals") end)
+-- dark controls: a preview that keeps its colours is drawn on the dark tile's
+-- grey, not left on a light square
+view:freeStickerThumbs()
+G_reader_settings.data.inkaway_ui_mode = "dark"
+view:closeSheet("_stickers"); view:openStickers("notes")
+local dark = false
+for k in pairs(view._stk_thumbs or {}) do if k:sub(-1) == "d" then dark = true end end
+ok(dark, "in dark, previews are drawn on the dark tile")
+G_reader_settings.data.inkaway_ui_mode = nil
+view:freeStickerThumbs()
+view:closeSheet("_stickers"); view:openStickers("mine")
 -- removing the folder keeps its stickers
 ok(Folders.remove(dir, "Animals"), "a folder can be removed")
 ok(io.open(dir .. "/cat.png", "rb") ~= nil and not require("ink/storage").exists(dir .. "/Animals"),

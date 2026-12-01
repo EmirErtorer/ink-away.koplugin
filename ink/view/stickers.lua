@@ -112,10 +112,10 @@ end
 -- A built-in sticker's preview, size x size, drawn by the same code as the page.
 -- With `night`, drawn to show as on the page in KOReader's night mode (see
 -- Theme.nightPreview): its colours turned as the page's are.
-local function renderThumb(s, body, size, night)
+local function renderThumb(s, body, size, night, bg)
     local turn = night and Paint.nightInk or function(c) return c end
     local bb = Blitbuffer.new(size, size, Screen.bb:getType())
-    Paint.fillRect(bb, 0, 0, size, size, TILE_BG, false)
+    Paint.fillRect(bb, 0, 0, size, size, bg or TILE_BG, false)
     local pad = math.floor(size * 0.13)
     local avail = size - 2 * pad
     local k = math.min(avail / s.w, avail / s.h)
@@ -132,7 +132,7 @@ end
 
 -- The preview of a picture of the reader's own; with `night`, its picture
 -- inverted so night mode shows it in its own colours, as on the page.
-local function renderUserThumb(path, size, night)
+local function renderUserThumb(path, size, night, bg)
     local RenderImage = require("ui/renderimage")
     local img = RenderImage:renderImageFile(path, false)
     if not img then return nil end
@@ -147,7 +147,7 @@ local function renderUserThumb(path, size, night)
         if ok and s then scaled = s end
     end
     local bb = Blitbuffer.new(size, size, Screen.bb:getType())
-    Paint.fillRect(bb, 0, 0, size, size, TILE_BG, false)
+    Paint.fillRect(bb, 0, 0, size, size, bg or TILE_BG, false)
     local dx, dy = math.floor((size - sw) / 2), math.floor((size - sh) / 2)
     if night then
         -- the picture alone turned: its own blitter-made copy, inverted, keeps its alpha
@@ -171,21 +171,31 @@ local function renderUserThumb(path, size, night)
     return bb
 end
 
+-- The tile's grey under a preview: a preview that keeps its colours on a dark
+-- sheet (see Theme.keep) sits on the dark tile's grey, else on the light one
+-- (which night mode turns dark with the rest).
+local DARK_TILE_BG = Blitbuffer.Color8(0xFF - 0xE6)
+local function thumbBG(night)
+    return (not night and Theme.dark()) and DARK_TILE_BG or TILE_BG
+end
+
 local function thumbFor(self, item, body, size)
     self._stk_thumbs = self._stk_thumbs or {}
     local night = Theme.nightPreview()
+    local bg = thumbBG(night)
+    local tag = tostring(night) .. (bg == DARK_TILE_BG and "d" or "")
     local key
     if item.kind == "built" then
         key = table.concat({ item.s.id, body and (body[1] .. "," .. body[2] .. "," .. body[3]) or "", size,
-            tostring(night) }, "|")
+            tag }, "|")
     else
-        key = item.path .. "|" .. size .. "|" .. tostring(night)
+        key = item.path .. "|" .. size .. "|" .. tag
     end
     local bb = self._stk_thumbs[key]
     if bb == nil then
         local ok, made = pcall(function()
-            if item.kind == "built" then return renderThumb(item.s, body, size, night and self:colorScreen()) end
-            return renderUserThumb(item.path, size, night)
+            if item.kind == "built" then return renderThumb(item.s, body, size, night and self:colorScreen(), bg) end
+            return renderUserThumb(item.path, size, night, bg)
         end)
         bb = ok and made or false
         self._stk_thumbs[key] = bb
