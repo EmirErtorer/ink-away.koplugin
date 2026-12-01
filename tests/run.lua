@@ -37,7 +37,7 @@ if exists(EMU .. "/luajit") then
     for _, t in ipairs({ "tests/realbb/eraser.lua", "tests/realbb/colour.lua", "tests/realbb/pdfexport.lua", "tests/realbb/pdfedit.lua", "tests/realbb/pdfoverlay.lua", "tests/realbb/pdftext.lua",
         "tests/realbb/wipe.lua", "tests/realbb/accent.lua", "tests/realbb/selection.lua",
         "tests/realbb/android.lua", "tests/realbb/wash.lua", "tests/realbb/smudge.lua", "tests/realbb/greylive.lua",
-        "tests/realbb/theme.lua", "tests/realbb/paper.lua", "tests/realbb/layers.lua",
+        "tests/realbb/theme.lua", "tests/realbb/paper.lua", "tests/realbb/layers.lua", "tests/realbb/layerlift.lua",
         "tests/realbb/update.lua", "tests/realbb/text.lua",
     "tests/realbb/notebookcover.lua", "tests/realbb/framecover.lua", "tests/realbb/folderlook.lua", "tests/realbb/share.lua", "tests/realbb/erasecursor.lua", "tests/realbb/rotation.lua", "tests/realbb/lift.lua", "tests/realbb/ocrjob.lua", "tests/realbb/capture.lua", "tests/realbb/captureui.lua", "tests/realbb/boox.lua", "tests/realbb/tilecorners.lua", "tests/realbb/surface.lua", "tests/realbb/resume.lua", "tests/realbb/bookmarkhidden.lua", "tests/realbb/exactbook.lua" }) do
         suites[#suites + 1] = t

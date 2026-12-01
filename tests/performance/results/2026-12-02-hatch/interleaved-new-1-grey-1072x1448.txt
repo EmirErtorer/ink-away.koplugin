@@ -1,0 +1,21 @@
+below.pencil.1000.start        n=8     median       45.4  p90     4430.5
+below.pencil.1000.sample       n=96    median       36.6  p90      180.0
+below.pencil.1000.commit       n=8     median       53.2  p90      237.5
+below.pencil.1000.settle       n=8     median      881.8  p90     9500.5
+below.pencil.1000.save         n=3     median     7571.0  p90     7615.7
+below.pencil.4000.start        n=8     median       39.8  p90     4015.6
+below.pencil.4000.sample       n=96    median       15.6  p90       39.9
+below.pencil.4000.commit       n=8     median      110.1  p90      255.7
+below.pencil.4000.settle       n=8     median      699.1  p90    65553.2
+below.pencil.4000.save         n=3     median    64672.1  p90    64817.4
+top.pencil.1000.start          n=8     median       27.0  p90       99.8
+top.pencil.1000.sample         n=96    median       12.7  p90       15.7
+top.pencil.1000.commit         n=8     median       48.2  p90      130.8
+top.pencil.1000.settle         n=8     median      754.6  p90     7712.2
+top.pencil.1000.save           n=3     median     6749.0  p90     6938.2
+top.pencil.4000.start          n=8     median       20.8  p90       88.1
+top.pencil.4000.sample         n=96    median       12.5  p90       15.2
+top.pencil.4000.commit         n=8     median       75.8  p90      109.8
+top.pencil.4000.settle         n=8     median      712.9  p90    66599.0
+top.pencil.4000.save           n=3     median    61900.1  p90    65633.2
+jit flushes 0 traces 510

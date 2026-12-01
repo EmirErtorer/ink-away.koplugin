@@ -57,6 +57,13 @@ versions marked *Prerelease* were test builds.
 
 ### Fixed
 
+- Drawing on a layer with others above it no longer slows down as the page
+  fills (#97): each stroke drew its whole box again from every stroke under it
+  when it lifted, so dense hatching made every lift slower. Now only the spots
+  where see-through ink above (the highlighter, marker or watercolour, a
+  picture's soft edge) meets the stroke are drawn again, and usually none are:
+  a lift on a lower layer costs what it does on the top layer. A stroke under
+  a layer holding only see-through ink now shows that ink over it at once.
 - The lasso no longer takes ink the eraser rubbed out (#102): in a notebook or
   a drawing without layers, copying, cutting, moving, duplicating or bringing
   to front ink that was partly erased carried the erased part along, and it

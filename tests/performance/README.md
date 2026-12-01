@@ -2,8 +2,142 @@
 
 Scripts that time two versions of the plugin against each other
 (`run.sh`, `bench.lua`), the newer features on their own (`features.lua`), each
-pen (`pens.sh`, `pens.lua`), and the results of past runs. Like the rest of `tests/`, none of this ships with the
+pen (`pens.sh`, `pens.lua`), drawing as hatching fills a layered drawing
+(`hatch.sh`, `hatch.lua`), and the results of past runs. Like the rest of `tests/`, none of this ships with the
 plugin.
+
+## Results, 2 December 2026: hatching on a layer (#97)
+
+[#97](https://github.com/EmirErtorer/ink-away.koplugin/issues/97), Kobo Elipsa,
+4.5.4: hatching on a drawing grew laggy until it was almost unusable, while a
+blank page was fine. The reporter's video shows a drawing with four layers, the
+second one active (two layers above it), and each short stroke showing about
+two seconds late, filling in bit by bit.
+
+`hatch.sh` (`hatch.lua`) draws on KOReader's real blitter, headless. The page is
+like the reporter's: layers 1 to 4, outlines on 1, 3 and 4, and 0 to 4000 short
+hatch strokes on layer 2. It times a stroke's start, each live sample (the
+handler and the paint after it), the commit, what runs once the pen rests and a
+save. For comparison it runs the same page with the active layer on top,
+without layers, and as a notebook page. There are two pens (fineliner, and
+pencil with pressure) and three screens (the Elipsa's 1404x1872 grey, Kindle
+size grey, Kobo colour). Each version runs in its own process. 4.5.4 is the
+reporter's version, "before" is main at 5b1166c, "after" is the fix. Apple M3:
+expect ten times as long or more on an e-reader. Raw numbers are in
+[`results/2026-12-02-hatch/`](results/2026-12-02-hatch/).
+
+### What grew with the hatching
+
+| Mac M3, Elipsa size, 4000 strokes | Layer under others | Top layer | No layers |
+|---|---|---|---|
+| Live sample, pencil | 0.08 ms | 0.08 ms | 0.07 ms |
+| Commit, pencil | **9.6 ms** | 0.11 ms | 0.11 ms |
+| Save | 56-64 ms | 54-64 ms | 49-61 ms |
+
+- **Live samples do not grow.** At 0 or 4000 strokes, each costs the same.
+- **The commit grows only on a layer with others above it.** With pencil it
+  goes from 0.54 ms with no hatching to 9.6 ms at 4000 strokes, 87 times the top
+  layer's 0.11 ms. The profiler puts 94% of the commit in one call: the lift
+  draws the page again from its ops over the stroke's whole box
+  (`layerStrokeEnd`, then `composeRegion`). That replays every op under the new
+  stroke, about 70 hatch strokes each time in this page, at 0.2-0.3 ms per
+  pencil stroke (its grain is the slow part, `raster.lua:discTex`). The denser
+  the hatching, the more it replays. At ten times as long on the Elipsa, that is
+  about 0.1 s of extra wait after every stroke at this density, more where it is
+  denser, and the panel then catches up on the strokes drawn meanwhile.
+- **The save grows faster than the hatching** (6.7 ms at 1000 strokes, 29 ms at
+  2000, 56 ms at 4000). 64% of it is the file-size splitter added for #92
+  (`project.lua`: `skipTable`, `cost`, `skipString`, `splitTable`). It runs
+  only after 8 s without a change, or once a minute while drawing goes on, so
+  it causes a pause now and then, not after every stroke. Left for later (see
+  below).
+- 4.5.4 and main measure the same, so nothing newer caused it.
+
+### The cause and the fix
+
+That redraw exists for one reason. While a stroke is drawn on a lower layer,
+the pixels of the layers above are laid back over it as it goes, but only the
+fully opaque ones. Ink up there that blends with what is under it (a
+see-through pen such as the highlighter, marker or watercolour, a picture's
+soft edge) cannot be laid back that way, so the lift drew the stroke's whole
+box again from the ops to put it right.
+
+Now the cache of what lies above also notes which 16 px tiles hold such
+blending pixels. The lift draws the page again only where those tiles meet the
+stroke, and not at all when none do. Ink Away draws see-through solid ink and
+faded layers as opaque colours blended over white, so they never need it. Only
+the see-through pens and pictures do, and only where they meet the stroke.
+
+The lower layer now behaves exactly as the top layer and a drawing without
+layers always have. `tests/realbb/layerlift.lua` (148 checks, grey and colour,
+five pens) shows on the real blitter that away from the layers above, a lower
+layer's stroke ends byte for byte as in a drawing without layers. Wherever the
+page is drawn again, it equals a fresh compose. The only other pixels that
+differ from a fresh compose are a few edge pixels of the new stroke itself:
+live ink differs there from the saved stroke in every drawing until the page
+is next drawn again, as it always has. The old full redraw happened to hide
+those on a lower layer only. On the old code the test fails 50 of its checks.
+
+It also fixes a gap: a layer above holding only see-through ink had no cover
+and no redraw at all, so a stroke under it stayed on top of it until the page
+was next drawn again. It is now drawn again there.
+
+### Before and after
+
+The commit on a layer under others, pencil (ms, median / p90):
+
+| Screen | | 0 | 300 | 1000 | 2000 | 4000 |
+|---|---|---|---|---|---|---|
+| Elipsa size, grey | 4.5.4 | 0.56 / 0.86 | 0.63 / 0.75 | 0.64 / 3.35 | 0.80 / 10.4 | 10.4 / 10.9 |
+| | before | 0.54 / 0.72 | 0.57 / 0.95 | 0.64 / 3.52 | 0.82 / 10.4 | 9.58 / 10.3 |
+| | after | 0.12 / 0.29 | 0.11 / 0.17 | 0.11 / 0.14 | 0.13 / 0.15 | 0.12 / 0.17 |
+| Kindle size, grey | 4.5.4 | 0.20 / 0.84 | 0.23 / 1.96 | 0.33 / 3.99 | 1.27 / 5.00 | 4.50 / 5.20 |
+| | before | 0.17 / 0.76 | 0.22 / 2.20 | 0.24 / 3.56 | 1.23 / 4.82 | 4.40 / 5.14 |
+| | after | 0.15 / 0.21 | 0.15 / 0.19 | 0.14 / 0.16 | 0.17 / 0.19 | 0.20 / 0.61 |
+| Kobo colour | 4.5.4 | 0.20 / 1.11 | 0.21 / 1.34 | 0.27 / 2.91 | 0.34 / 4.37 | 2.89 / 3.80 |
+| | before | 0.17 / 0.52 | 0.22 / 1.23 | 0.26 / 2.79 | 0.32 / 3.68 | 2.81 / 4.03 |
+| | after | 0.03 / 0.35 | 0.03 / 0.25 | 0.03 / 0.06 | 0.03 / 0.07 | 0.05 / 0.07 |
+
+The commit on a layer under others, fineliner (ms, median / p90):
+
+| Screen | | 0 | 300 | 1000 | 2000 | 4000 |
+|---|---|---|---|---|---|---|
+| Elipsa size, grey | before | 0.28 / 0.57 | 0.27 / 0.40 | 0.19 / 0.58 | 0.23 / 0.60 | 0.60 / 0.97 |
+| | after | 0.08 / 0.16 | 0.10 / 0.21 | 0.03 / 0.09 | 0.04 / 0.09 | 0.03 / 0.06 |
+| Kindle size, grey | before | 0.30 / 0.79 | 0.23 / 0.70 | 0.32 / 0.65 | 0.24 / 0.70 | 0.64 / 0.89 |
+| | after | 0.10 / 0.17 | 0.09 / 0.13 | 0.05 / 0.08 | 0.02 / 0.06 | 0.03 / 0.05 |
+| Kobo colour | before | 0.24 / 0.72 | 0.22 / 0.47 | 0.24 / 0.54 | 0.24 / 0.55 | 0.52 / 0.72 |
+| | after | 0.05 / 0.29 | 0.07 / 0.16 | 0.03 / 0.06 | 0.02 / 0.07 | 0.03 / 0.18 |
+
+- **At 4000 pencil strokes the lift is 78 times faster at the Elipsa's size**
+  (9.6 to 0.12 ms), and no longer grows with the hatching. The p90 falls from
+  10.3 to 0.17 ms.
+- **Unchanged:** live samples, the stroke start, the top layer, drawings
+  without layers, notebooks and the save. Check this with the alternating runs
+  below, not with the full table: in one long process per screen, JIT state
+  moved a few numbers between runs. The Kindle-size pencil sample read 0.01 ms
+  before and 0.11 ms after there, but 12-40 us for both in the alternating runs.
+- **The first stroke after the layers above change** (when their cache is made)
+  costs 0.5 ms more on the M3 (about 4.6 to 5.2 ms at the Elipsa's size): the
+  tiles are noted in the same pass over the pixels.
+
+Alternating runs, Kindle size (old / new, two rounds each, us, median):
+
+| | old 1 | new 1 | old 2 | new 2 |
+|---|---|---|---|---|
+| Commit, pencil, layer under others, 4000 | 4965 | 110 | 4642 | 133 |
+| Commit, pencil, top layer, 4000 | 73 | 76 | 78 | 51 |
+| Live sample, pencil, layer under others, 4000 | 18 | 16 | 24 | 20 |
+| Live sample, pencil, top layer, 4000 | 12 | 13 | 16 | 16 |
+
+### Not checked, and left
+
+- **Not on an Elipsa.** The Elipsa's own paths (its handwriting helper, the
+  Sage/Elipsa lift refresh) do not depend on how much is drawn, so they are left
+  out of the bench; the panel's own time is not measured.
+- **The save** (above): the #92 splitter reads the serialised file a second
+  time. Making it cheaper would change how files are written, so it was left out
+  of this fix.
 
 ## Results, 8 October 2026: every pen
 

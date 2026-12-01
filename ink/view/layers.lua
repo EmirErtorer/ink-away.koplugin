@@ -8,7 +8,10 @@ whole page as before, drawn from the one list of ops. Only two caches exist,
 each made the first time it is needed and freed as soon as it is not:
   * drawing on a layer with others shown above it: what those layers cover
     (their opaque pixels, only over the box they reach), laid back over each
-    new piece of the stroke so they stay on top while it is drawn;
+    new piece of the stroke so they stay on top while it is drawn, and which
+    small tiles hold their see-through pixels (soft edges, pencil grain, a
+    faded layer, a see-through pen), the only places the page must be drawn
+    again from its ops when the stroke lifts (#97);
   * erasing: the page without the active layer, which the eraser uncovers as
     it goes.
 Both stay valid while the active layer is the only one changing (the usual
@@ -181,9 +184,16 @@ local function opsBox(ops, W, H)
     return x0, y0, x1, y1
 end
 
+-- The side of the tiles the see-through pixels above are noted in (canvas px).
+local PART_SHIFT = 4
+local PART_TILE = 2 ^ PART_SHIFT
+local rshift = require("bit").rshift
+
 -- What the shown layers above the active one cover: their pixels drawn the same
 -- over white and over black (fully opaque), with alpha, over just their box.
--- See-through ink up there is left out: it is put back when the stroke lifts.
+-- See-through ink up there is left out of it, and the tiles it lies in noted
+-- (`part`, one byte per PART_TILE square of the box, row by row; nil when
+-- there is none): only there is the page drawn again when the stroke lifts.
 function InkAwayView:buildLayerAbove(ops)
     local W, H = self.view.canvas_w, self.view.canvas_h
     local x0, y0, x1, y1 = opsBox(ops, W, H)
@@ -210,28 +220,63 @@ function InkAwayView:buildLayerAbove(ops)
             end
         end
     end
-    -- over black: where it matches, nothing of the page shows through
+    -- over black: where it matches, nothing of the page shows through; where it
+    -- differs and is not the bare white and black, some of it does
     scratch:fill(Blitbuffer.COLOR_BLACK)
     self:composeInto(scratch, ops, nil, nil, nil, nil, true, nil, nil, true)
-    local any = false
+    local gw, gh = math.ceil(w / PART_TILE), math.ceil(h / PART_TILE)
+    local part = ffi.new("uint8_t[?]", gw * gh)
+    local any, anypart = false, false
     for y = 0, h - 1 do
         local s, o = sp + (y0 + y) * ss, op_ + y * os
+        local row = rshift(y, PART_SHIFT) * gw
         if grey then
             for x = 0, w - 1 do
-                if s[x0 + x] == o[2 * x] then o[2 * x + 1] = 255; any = true end
+                local sv, ov = s[x0 + x], o[2 * x]
+                if sv == ov then o[2 * x + 1] = 255; any = true
+                elseif ov ~= 255 or sv ~= 0 then part[row + rshift(x, PART_SHIFT)] = 1; anypart = true end
             end
         else
             for x = 0, w - 1 do
                 local si, oi = 4 * (x0 + x), 4 * x
-                if s[si] == o[oi] and s[si + 1] == o[oi + 1] and s[si + 2] == o[oi + 2] then
+                local r, g, b = s[si], s[si + 1], s[si + 2]
+                local wr, wg, wb = o[oi], o[oi + 1], o[oi + 2]
+                if r == wr and g == wg and b == wb then
                     o[oi + 3] = 255; any = true
+                elseif not (wr == 255 and wg == 255 and wb == 255 and r == 0 and g == 0 and b == 0) then
+                    part[row + rshift(x, PART_SHIFT)] = 1; anypart = true
                 end
             end
         end
     end
     scratch:free()
-    if not any then over:free(); return nil end
-    return { bb = over, x = x0, y = y0, w = w, h = h }
+    if not (any or anypart) then over:free(); return nil end
+    return { bb = over, x = x0, y = y0, w = w, h = h, opaque = any,
+        part = anypart and part or nil, gw = gw, gh = gh }
+end
+
+-- The box (canvas px) of the tiles in `a.part` that meet (x0, y0)-(x1, y1),
+-- within it, or nil when none does: where see-through ink above lies.
+local function partIn(a, x0, y0, x1, y1)
+    local part = a.part
+    if not part then return nil end
+    local tx0 = math.max(0, math.floor((x0 - a.x) / PART_TILE))
+    local ty0 = math.max(0, math.floor((y0 - a.y) / PART_TILE))
+    local tx1 = math.min(a.gw - 1, math.floor((x1 - 1 - a.x) / PART_TILE))
+    local ty1 = math.min(a.gh - 1, math.floor((y1 - 1 - a.y) / PART_TILE))
+    local bx0, by0, bx1, by1
+    for ty = ty0, ty1 do
+        local row = ty * a.gw
+        for tx = tx0, tx1 do
+            if part[row + tx] ~= 0 then
+                bx0, by0 = math.min(bx0 or tx, tx), math.min(by0 or ty, ty)
+                bx1, by1 = math.max(bx1 or tx, tx), math.max(by1 or ty, ty)
+            end
+        end
+    end
+    if not bx0 then return nil end
+    return math.max(x0, a.x + bx0 * PART_TILE), math.max(y0, a.y + by0 * PART_TILE),
+        math.min(x1, a.x + (bx1 + 1) * PART_TILE), math.min(y1, a.y + (by1 + 1) * PART_TILE)
 end
 
 -- The cache of what lies above the active layer (nil when nothing does).
@@ -255,7 +300,7 @@ end
 -- and its mirror copies with `sym`, during a stroke on a lower layer.
 function InkAwayView:layerCover(x0, y0, x1, y1, sym)
     local a = self._lay_over
-    if not a then return end
+    if not (a and a.opaque) then return end
     local W, H = self.view.canvas_w, self.view.canvas_h
     local base = { x0 = math.floor(x0), y0 = math.floor(y0), x1 = math.ceil(x1), y1 = math.ceil(y1) }
     local rects, nr
@@ -326,8 +371,12 @@ function InkAwayView:layerStrokeBegin(is_erase)
     if not is_erase then self._lay_over = self:layerAbove() end
 end
 
--- The stroke is in: where others lie above it, the page is drawn again from
--- the ops there, so see-through ink above shows over it as it will in the file.
+-- The stroke is in. The opaque pixels above were laid back over it as it was
+-- drawn, so the page is already as its ops draw it, except where see-through
+-- ink above meets it: only there is it drawn again from the ops, so that ink
+-- shows over the stroke as it will in the file. (Drawing the stroke's whole box
+-- again replayed every op under it, which in dense hatching made each lift
+-- slower the more there was, #97.)
 function InkAwayView:layerStrokeEnd(op)
     local had = self._lay_over
     self._lay_over = nil
@@ -335,7 +384,17 @@ function InkAwayView:layerStrokeEnd(op)
     local W, H = self.view.canvas_w, self.view.canvas_h
     local x0, y0, x1, y1 = Canvas.opBox(op)
     if not x0 then return end
+    -- (with what the pen drew live, which the saved op can fall a little short of)
+    local c = self._lw_cacc
+    if c and c.x1 > c.x0 then
+        x0, y0 = math.min(x0, c.x0), math.min(y0, c.y0)
+        x1, y1 = math.max(x1, c.x1), math.max(y1, c.y1)
+    end
     if op.sym and op.sym ~= "off" then x0, y0, x1, y1 = 0, 0, W, H end
+    x0, y0 = math.max(0, math.floor(x0)), math.max(0, math.floor(y0))
+    x1, y1 = math.min(W, math.ceil(x1)), math.min(H, math.ceil(y1))
+    x0, y0, x1, y1 = partIn(had, x0, y0, x1, y1)
+    if not x0 then return end
     self:composeRegion(x0, y0, x1, y1)
     local ax0, ay0 = self:toAreaLocal(x0, y0)
     local ax1, ay1 = self:toAreaLocal(x1, y1)
