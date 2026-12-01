@@ -1154,8 +1154,9 @@ end
 function ReaderInkView:drawFabs(bb)
     self:paintDogear(bb)
     if self._hl_preview then
-        -- (only while the stroke is drawn: one called off leaves none behind)
-        if self.capturing then self:paintHighlightPreview(bb) else self._hl_preview = nil end
+        -- (only while the stroke is drawn, or the touch that turned the page
+        -- goes on over the new one: one called off leaves none behind)
+        if self.capturing or self._carry_touch then self:paintHighlightPreview(bb) else self._hl_preview = nil end
     end
     if self._bar_toggle_hidden or self.editing_text then return end
     local r = self:fabRect("bar")
