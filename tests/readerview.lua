@@ -615,6 +615,7 @@ do
     function book:snapshot(bb) bb:fill(BB.COLOR_WHITE) end
     function book:setReaderArea(w, h) self.areas[#self.areas + 1] = w and (w .. "x" .. h) or "full"; return true end
     function book:turn(dir) self.turns[#self.turns + 1] = dir end
+    function book:setSplitNotebook(path) self.split_nb = path end
     book.ui = { got = {} }
     function book.ui:handleEvent(ev) self.got[#self.got + 1] = ev.args and ev.args[1] and ev.args[1].ges or ev.handler end
     G_reader_settings.data.inkaway_notes_split = nil
@@ -646,6 +647,13 @@ do
     view:onIaPanRelease(nil, pos(x + 100, y + 5))
     view:flushPending()
     ok(#view.canvas.ops == n + 1 and #book.ui.got == 4, "split: a stroke on the notes draws there, the reader sees nothing")
+    -- a contact that starts on the notes is the notes', even when it brings no
+    -- touch first and the one before was the book's
+    local got0 = #book.ui.got
+    view:onGesture({ ges = "touch", pos = { x = 300, y = 200 } })
+    view:onGesture({ ges = "tap", pos = { x = 300, y = 200 } })
+    view:onGesture({ ges = "tap", pos = { x = v.area_x + 50, y = v.area_y + 50 } })
+    ok(#book.ui.got == got0 + 2, "split: a tap on the notes right after one on the book is the notes'")
     -- page buttons turn the book
     view:onIaKeyFwd(); view:onIaKeyBack()
     ok(book.turns[1] == 1 and book.turns[2] == -1, "split: the page turn buttons turn the book's pages")
@@ -659,8 +667,11 @@ do
     ok(math.abs(v.zoom - v.area_w / v.canvas_w) < 1e-6, "split: the page is as wide as the notes' room")
     ok(math.abs(view.zoom_min - math.min(v.area_w / v.canvas_w, v.area_h / v.canvas_h)) < 1e-6,
         "split: zoom out goes down to the whole page")
-    ok(view:vbarHas("zoomin") and view:vbarHas("zoomout") and view:vbarHas("pan"),
-        "split: zoom in, zoom out and pan are on the toolbar")
+    ok(not view:vbarHas("zoomin") and view:fabRect("zoom") and view:fabRect("pan")
+        and require("ink/geom").inRect(view:fabRect("zoom").x, view:fabRect("zoom").y, { x = v.area_x, y = v.area_y, w = v.area_w, h = v.area_h }),
+        "split: zoom and Pan float on the notes, as in the app, not in the toolbar")
+    ok(view:vbarHas("settings"), "split: the toolbar has a settings button")
+    ok(view:fabHit(view:fabRect("pan").x + 4, view:fabRect("pan").y + 4) == "pan", "split: the Pan button is hit there")
     local z0 = v.zoom
     view:zoomStep(1)
     ok(view.view.zoom > z0, "split: zoom in zooms the notes page")
@@ -672,6 +683,7 @@ do
     -- the line between them: a hold, a drag, the lift
     local _b0, _p0, band = view:splitRects()
     local areas = #book.areas
+    local got_line = #book.ui.got
     view:onGesture({ ges = "touch", pos = { x = 500, y = band.y + 2 } })
     view:onGesture({ ges = "hold", pos = { x = 500, y = band.y + 2 } })
     view.nowMs = function() return 1e9 end
@@ -680,21 +692,24 @@ do
     view:onGesture({ ges = "hold_release", pos = { x = 500, y = math.floor(H * 0.35) } })
     local f = G_reader_settings.data.inkaway_notes_split_frac_bottom
     ok(f and f > 0.3 and f < 0.4 and #book.areas == areas + 1, "split: the lift gives the book that share (" .. tostring(f) .. ")")
-    ok(#book.ui.got == 4, "split: the line's touches are not the reader's")
+    ok(#book.ui.got == got_line, "split: the line's touches are not the reader's")
     _b0, _p0, band = view:splitRects()
     view:onGesture({ ges = "touch", pos = { x = 500, y = band.y + 2 } })
     view:onGesture({ ges = "hold", pos = { x = 500, y = 5 } })
     view:onGesture({ ges = "hold_release", pos = { x = 500, y = 5 } })
     ok(G_reader_settings.data.inkaway_notes_split_frac_bottom == 0.25, "split: the book keeps a quarter at least")
-    -- its choices: a tap on the split button beside the book
-    view:toggleSplit()
-    ok(view._split_sheet ~= nil and view.split == "bottom", "split: the split button beside the book opens its choices")
+    -- its settings: the gear in its toolbar
+    view:openSplitSheet()
+    ok(view._split_sheet ~= nil and view.split == "bottom", "split: the settings button opens its choices")
+    ok(findIn(view._split_sheet, "This book's notes") and findIn(view._split_sheet, "Another notebook\u{2026}")
+        and findIn(view._split_sheet, "More settings\u{2026}") and findIn(view._split_sheet, "Hidden"),
+        "split: the notebook, the zoom and Pan buttons and the app's settings are there too")
     ok(findIn(view._split_sheet, "Stacked") and findIn(view._split_sheet, "Back to the window")
         and findIn(view._split_sheet, "Landscape"), "split: layout, toolbar, page and the window are offered")
     pressIn(view._split_sheet, "Equal halves")
     ok(G_reader_settings.data.inkaway_notes_split_frac_bottom == nil
         and book.areas[#book.areas] == W .. "x" .. math.floor((H - view:dividerSize()) / 2), "split: Equal halves")
-    view:toggleSplit()
+    view:openSplitSheet()
     pressIn(view._split_sheet, "Side by side")
     local D = view:dividerSize()
     ok(view.split == "right" and book.areas[#book.areas] == math.floor((W - D) / 2) .. "x" .. H,
@@ -703,27 +718,46 @@ do
     ok(view.view.canvas_w < view.view.canvas_h, "split: a tall half of notes gets a portrait page")
     ok(view.view.canvas_w * view.view.zoom <= view.view.area_w + 1, "split: never wider than its room")
     ok(G_reader_settings.data.inkaway_notes_split_frac_right == nil, "split: each layout keeps its own share")
-    view:toggleSplit()
+    view:openSplitSheet()
     pressIn(view._split_sheet, "Right")
     ok(view._vb_side == "right" and view._bar_x + view._vb_thick == W, "split: the toolbar can go down the right")
-    view:toggleSplit()
+    view:openSplitSheet()
     pressIn(view._split_sheet, "Landscape")
     ok(view.view.canvas_w > view.view.canvas_h, "split: the page can be turned landscape")
     G_reader_settings.data.inkaway_notes_split_bar = nil
     G_reader_settings.data.inkaway_notes_split_page = nil
     -- back in the window: the page the size of the screen again
-    view:toggleSplit()
+    view:openSplitSheet()
     pressIn(view._split_sheet, "Back to the window")
     ok(view.split == nil and book.areas[#book.areas] == "full" and view.covers_fullscreen, "split: back in the window over the book")
     ok(view.view.canvas_w == W and view.view.canvas_h == H and view.notebook.w == W,
         "split: the page is the size of the screen again")
     ok(G_reader_settings.data.inkaway_notes_split == "right", "split: the layout is remembered for next time")
-    -- closing beside the book puts the book back, and the page is saved the screen's size
+    -- any notebook of the library beside the book, not only its notes
     view:setSplit("bottom")
+    local notes_path = view.doc_path
+    local Notebook = require("ink/notebook")
+    local Project = require("ink/project")
+    local other = require("testenv").libraryDir() .. "/Course notes.inkaway"
+    local onb = Notebook.new(W, H, { style = "grid" })
+    onb.pages[1].title = "Lecture 1"
+    Project.saveNotebook(onb, other)
+    view:chooseOtherNotebook()
+    ok(view._split_pick and findIn(view._split_pick, "Course notes"), "split: another notebook can be chosen from the library")
+    pressIn(view._split_pick, "Course notes")
+    ok(view.doc_path == other and view.other_path == other and book.split_nb == other,
+        "split: it shows beside the book, remembered for this book")
+    ok(view.split == "bottom" and view.view.canvas_w > view.view.canvas_h, "split: still beside the book, its page landscape")
+    ok(book.linked ~= other, "split: it is not taken for the book's notes")
+    view:useNotebook(nil)
+    ok(view.doc_path ~= other and view.other_path == nil and book.split_nb == nil, "split: and back to the book's notes")
+    view:useNotebook(other)
+    -- closing beside the book puts the book back, and the page is saved the screen's size
     ok(view.view.canvas_w > view.view.canvas_h, "split: landscape again under the book")
     view:closeCanvas()
     ok(book.areas[#book.areas] == "full", "split: closing lays the book out over the whole screen again")
     ok(view.notebook == nil or view.notebook.w == W, "split: and keeps the page the screen's size")
+    ok(book.linked ~= other, "split: closing with another notebook leaves the book's notes link alone")
     G_reader_settings.data.inkaway_notes_split = nil
     G_reader_settings.data.inkaway_notes_split_frac_bottom = nil
     UIManager.reset()

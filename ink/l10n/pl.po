@@ -447,6 +447,10 @@ msgstr "Nowe pióro"
 msgid "A newer release, %1 to download."
 msgstr "Jest nowsza wersja, %1 do pobrania."
 
+#: ink/reader/notesview.lua
+msgid "A notebook beside the book"
+msgstr "Notatnik obok książki"
+
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
 msgid "A notebook keeps at least one page."
@@ -613,6 +617,7 @@ msgstr "Adnotacje usuniętej książki"
 msgid "Annotations on this book"
 msgstr "Adnotacje do tej książki"
 
+#: ink/reader/notesview.lua
 #: ink/view/links.lua
 msgid "Another notebook…"
 msgstr "Inny notatnik…"
@@ -891,6 +896,7 @@ msgid "Calligraphy"
 msgstr "Kaligrafia"
 
 #: ink/reader/capture.lua
+#: ink/reader/notesview.lua
 #: ink/reader/roomtool.lua
 #: ink/ui/brushmaker.lua
 #: ink/ui/colorpicker.lua
@@ -2460,6 +2466,7 @@ msgstr "Hardcover"
 msgid "Hatch"
 msgstr "Kreskowanie"
 
+#: ink/reader/notesview.lua
 #: ink/reader/roomsui.lua
 #: ink/view/settings.lua
 msgid "Hidden"
@@ -3000,6 +3007,7 @@ msgstr "Pozwala zacząć miejsce w dowolnym wierszu, nie tylko przy akapicie. Dz
 
 #: ink/actions.lua
 #: ink/launcher.lua
+#: ink/reader/notesview.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
@@ -3327,6 +3335,10 @@ msgstr "Kolejne dopiero się pojawią."
 msgid "More room"
 msgstr "Więcej miejsca"
 
+#: ink/reader/notesview.lua
+msgid "More settings…"
+msgstr "Więcej ustawień…"
+
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
 msgid "Move"
@@ -3622,6 +3634,7 @@ msgstr "Brak tu notatników."
 msgid "No notes for this version."
 msgstr "Brak notatek dla tej wersji."
 
+#: ink/reader/notesview.lua
 #: ink/view/overview.lua
 msgid "No other notebook here"
 msgstr "Brak tu innych notatników"
@@ -3724,6 +3737,7 @@ msgstr "Jeszcze nie zsynchronizowano."
 msgid "Note font"
 msgstr "Czcionka notatek"
 
+#: ink/reader/notesview.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/links.lua
@@ -5894,6 +5908,10 @@ msgstr "Tusz tej książki zapisała nowsza wersja Ink Away. Zaktualizuj Ink Awa
 msgid "This book's layout could not make room there. Try a box at another paragraph."
 msgstr "Układ tej książki nie zrobił tam miejsca. Spróbuj ramki przy innym akapicie."
 
+#: ink/reader/notesview.lua
+msgid "This book's notes"
+msgstr "Notatki do tej książki"
+
 #: ink/sync/errors.lua
 msgid "This cloud service does not offer that."
 msgstr "Ta usługa chmurowa tego nie oferuje."
@@ -6472,6 +6490,7 @@ msgstr "Twoja naklejka"
 msgid "Zoom"
 msgstr "Powiększenie"
 
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Zoom and Pan buttons"
 msgstr "Przyciski powiększenia i przesuwania"

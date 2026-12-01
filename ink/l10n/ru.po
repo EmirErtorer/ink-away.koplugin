@@ -447,6 +447,10 @@ msgstr "Новая ручка"
 msgid "A newer release, %1 to download."
 msgstr "Вышла новая версия, %1 для загрузки."
 
+#: ink/reader/notesview.lua
+msgid "A notebook beside the book"
+msgstr "Блокнот рядом с книгой"
+
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
 msgid "A notebook keeps at least one page."
@@ -613,6 +617,7 @@ msgstr "Аннотации удалённой книги"
 msgid "Annotations on this book"
 msgstr "Аннотации к этой книге"
 
+#: ink/reader/notesview.lua
 #: ink/view/links.lua
 msgid "Another notebook…"
 msgstr "Другой блокнот…"
@@ -891,6 +896,7 @@ msgid "Calligraphy"
 msgstr "Каллиграфия"
 
 #: ink/reader/capture.lua
+#: ink/reader/notesview.lua
 #: ink/reader/roomtool.lua
 #: ink/ui/brushmaker.lua
 #: ink/ui/colorpicker.lua
@@ -2460,6 +2466,7 @@ msgstr "Hardcover"
 msgid "Hatch"
 msgstr "Штриховка"
 
+#: ink/reader/notesview.lua
 #: ink/reader/roomsui.lua
 #: ink/view/settings.lua
 msgid "Hidden"
@@ -3000,6 +3007,7 @@ msgstr "Позволяет месту начинаться с любой стр�
 
 #: ink/actions.lua
 #: ink/launcher.lua
+#: ink/reader/notesview.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
@@ -3327,6 +3335,10 @@ msgstr "Скоро будут и другие."
 msgid "More room"
 msgstr "Больше места"
 
+#: ink/reader/notesview.lua
+msgid "More settings…"
+msgstr "Другие настройки…"
+
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
 msgid "Move"
@@ -3622,6 +3634,7 @@ msgstr "Здесь нет блокнотов."
 msgid "No notes for this version."
 msgstr "Для этой версии нет заметок."
 
+#: ink/reader/notesview.lua
 #: ink/view/overview.lua
 msgid "No other notebook here"
 msgstr "Других блокнотов здесь нет"
@@ -3724,6 +3737,7 @@ msgstr "Ещё не синхронизировано."
 msgid "Note font"
 msgstr "Шрифт заметок"
 
+#: ink/reader/notesview.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/links.lua
@@ -5894,6 +5908,10 @@ msgstr "Чернила этой книги сохранены более нов�
 msgid "This book's layout could not make room there. Try a box at another paragraph."
 msgstr "Вёрстка этой книги не смогла освободить там место. Попробуйте рамку у другого абзаца."
 
+#: ink/reader/notesview.lua
+msgid "This book's notes"
+msgstr "Заметки к этой книге"
+
 #: ink/sync/errors.lua
 msgid "This cloud service does not offer that."
 msgstr "Этот облачный сервис этого не предлагает."
@@ -6472,6 +6490,7 @@ msgstr "Ваш стикер"
 msgid "Zoom"
 msgstr "Масштаб"
 
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Zoom and Pan buttons"
 msgstr "Кнопки масштаба и перемещения"

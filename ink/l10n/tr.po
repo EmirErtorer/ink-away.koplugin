@@ -447,6 +447,10 @@ msgstr "Yeni bir kalem"
 msgid "A newer release, %1 to download."
 msgstr "Yeni bir sürüm var, indirmek için %1."
 
+#: ink/reader/notesview.lua
+msgid "A notebook beside the book"
+msgstr "Kitabın yanında bir defter"
+
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
 msgid "A notebook keeps at least one page."
@@ -613,6 +617,7 @@ msgstr "Silinmiş bir kitabın notları"
 msgid "Annotations on this book"
 msgstr "Bu kitaptaki notlar"
 
+#: ink/reader/notesview.lua
 #: ink/view/links.lua
 msgid "Another notebook…"
 msgstr "Başka bir defter…"
@@ -891,6 +896,7 @@ msgid "Calligraphy"
 msgstr "Kaligrafi"
 
 #: ink/reader/capture.lua
+#: ink/reader/notesview.lua
 #: ink/reader/roomtool.lua
 #: ink/ui/brushmaker.lua
 #: ink/ui/colorpicker.lua
@@ -2460,6 +2466,7 @@ msgstr "Hardcover"
 msgid "Hatch"
 msgstr "Tarama"
 
+#: ink/reader/notesview.lua
 #: ink/reader/roomsui.lua
 #: ink/view/settings.lua
 msgid "Hidden"
@@ -3000,6 +3007,7 @@ msgstr "Bir boşluğun yalnızca paragrafta değil, herhangi bir satırda başla
 
 #: ink/actions.lua
 #: ink/launcher.lua
+#: ink/reader/notesview.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
@@ -3327,6 +3335,10 @@ msgstr "Daha fazlası geliyor."
 msgid "More room"
 msgstr "Daha fazla yer"
 
+#: ink/reader/notesview.lua
+msgid "More settings…"
+msgstr "Diğer ayarlar…"
+
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
 msgid "Move"
@@ -3622,6 +3634,7 @@ msgstr "Burada defter yok."
 msgid "No notes for this version."
 msgstr "Bu sürüm için not yok."
 
+#: ink/reader/notesview.lua
 #: ink/view/overview.lua
 msgid "No other notebook here"
 msgstr "Burada başka defter yok"
@@ -3724,6 +3737,7 @@ msgstr "Henüz eşitlenmedi."
 msgid "Note font"
 msgstr "Not yazı tipi"
 
+#: ink/reader/notesview.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/links.lua
@@ -5894,6 +5908,10 @@ msgstr "Bu kitabın mürekkebi daha yeni bir Ink Away tarafından kaydedildi. De
 msgid "This book's layout could not make room there. Try a box at another paragraph."
 msgstr "Bu kitabın düzeni oraya yer açamadı. Başka bir paragrafta bir kutu dene."
 
+#: ink/reader/notesview.lua
+msgid "This book's notes"
+msgstr "Bu kitabın notları"
+
 #: ink/sync/errors.lua
 msgid "This cloud service does not offer that."
 msgstr "Bu bulut hizmeti bunu sunmuyor."
@@ -6472,6 +6490,7 @@ msgstr "Çıkartmanız"
 msgid "Zoom"
 msgstr "Yakınlaştır"
 
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Zoom and Pan buttons"
 msgstr "Yakınlaştırma ve Kaydır düğmeleri"

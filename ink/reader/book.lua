@@ -1975,6 +1975,22 @@ function Book:setNotesPath(path)
     self:save()
 end
 
+-- The notebook to show beside this book in split screen when it is not the
+-- book's own notes (#98: any notebook of the library can go beside a book),
+-- while it is still there; nil for the book's notes.
+function Book:splitNotebook()
+    local path = self:data().split_notebook
+    if type(path) == "string" and require("ink/storage").exists(path) then return path end
+    return nil
+end
+
+function Book:setSplitNotebook(path)
+    local data = self:data()
+    if data.split_notebook == path or data.read_only then return end
+    data.split_notebook = path
+    self:save()
+end
+
 -- Lay the book out in the screen's top left `w` x `h` (#98: the book's notes
 -- beside the book take the rest), or over the whole screen again with nil. A
 -- reflowing book is laid out again for that size, as at a turn of the screen;
@@ -2048,7 +2064,10 @@ function Book:openNotes(hl, split)
     else
         self:snapshot(behind, true)
     end
-    local view = NotesView:new{ book = self, behind_bb = behind, highlight = hl, modal = viewer and true or nil }
+    -- (beside the book, the notebook chosen for it there, if not its notes)
+    local other = split and not hl and not viewer and self:splitNotebook() or nil
+    local view = NotesView:new{ book = self, behind_bb = behind, highlight = hl, modal = viewer and true or nil,
+        other_path = other }
     self._notes_view = view
     UIManager:show(view)
     -- beside the book (#98; not on a viewer's page, which keeps the screen)

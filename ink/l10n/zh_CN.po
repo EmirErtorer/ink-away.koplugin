@@ -447,6 +447,10 @@ msgstr "新建画笔"
 msgid "A newer release, %1 to download."
 msgstr "发现新版本，%1 可下载。"
 
+#: ink/reader/notesview.lua
+msgid "A notebook beside the book"
+msgstr "书旁的笔记本"
+
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
 msgid "A notebook keeps at least one page."
@@ -613,6 +617,7 @@ msgstr "已删除书籍的批注"
 msgid "Annotations on this book"
 msgstr "本书批注"
 
+#: ink/reader/notesview.lua
 #: ink/view/links.lua
 msgid "Another notebook…"
 msgstr "其他笔记本…"
@@ -891,6 +896,7 @@ msgid "Calligraphy"
 msgstr "书法笔"
 
 #: ink/reader/capture.lua
+#: ink/reader/notesview.lua
 #: ink/reader/roomtool.lua
 #: ink/ui/brushmaker.lua
 #: ink/ui/colorpicker.lua
@@ -2460,6 +2466,7 @@ msgstr "硬壳封面"
 msgid "Hatch"
 msgstr "阴影排线笔"
 
+#: ink/reader/notesview.lua
 #: ink/reader/roomsui.lua
 #: ink/view/settings.lua
 msgid "Hidden"
@@ -3000,6 +3007,7 @@ msgstr "允许分区从任意一行开始，不限于段落开头。基于书籍
 
 #: ink/actions.lua
 #: ink/launcher.lua
+#: ink/reader/notesview.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
@@ -3327,6 +3335,10 @@ msgstr "还有文件正在传输。"
 msgid "More room"
 msgstr "扩大编辑区域"
 
+#: ink/reader/notesview.lua
+msgid "More settings…"
+msgstr "更多设置…"
+
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
 msgid "Move"
@@ -3622,6 +3634,7 @@ msgstr "这里没有笔记本。"
 msgid "No notes for this version."
 msgstr "该版本暂无更新说明。"
 
+#: ink/reader/notesview.lua
 #: ink/view/overview.lua
 msgid "No other notebook here"
 msgstr "没有其他笔记本"
@@ -3724,6 +3737,7 @@ msgstr "尚未同步。"
 msgid "Note font"
 msgstr "笔记字体"
 
+#: ink/reader/notesview.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/links.lua
@@ -5894,6 +5908,10 @@ msgstr "本书笔迹由更高版本Ink Away保存，请升级Ink Away再编辑�
 msgid "This book's layout could not make room there. Try a box at another paragraph."
 msgstr "本书排版无法在该位置留出空间，请在其他段落新建文本框。"
 
+#: ink/reader/notesview.lua
+msgid "This book's notes"
+msgstr "本书的笔记"
+
 #: ink/sync/errors.lua
 msgid "This cloud service does not offer that."
 msgstr "该云服务不支持此功能。"
@@ -6472,6 +6490,7 @@ msgstr "你的贴纸"
 msgid "Zoom"
 msgstr "缩放"
 
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Zoom and Pan buttons"
 msgstr "缩放与平移按钮"

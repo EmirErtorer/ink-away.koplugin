@@ -446,6 +446,10 @@ msgstr ""
 msgid "A newer release, %1 to download."
 msgstr ""
 
+#: ink/reader/notesview.lua
+msgid "A notebook beside the book"
+msgstr ""
+
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
 msgid "A notebook keeps at least one page."
@@ -612,6 +616,7 @@ msgstr ""
 msgid "Annotations on this book"
 msgstr ""
 
+#: ink/reader/notesview.lua
 #: ink/view/links.lua
 msgid "Another notebook…"
 msgstr ""
@@ -890,6 +895,7 @@ msgid "Calligraphy"
 msgstr ""
 
 #: ink/reader/capture.lua
+#: ink/reader/notesview.lua
 #: ink/reader/roomtool.lua
 #: ink/ui/brushmaker.lua
 #: ink/ui/colorpicker.lua
@@ -2435,6 +2441,7 @@ msgstr ""
 msgid "Hatch"
 msgstr ""
 
+#: ink/reader/notesview.lua
 #: ink/reader/roomsui.lua
 #: ink/view/settings.lua
 msgid "Hidden"
@@ -2975,6 +2982,7 @@ msgstr ""
 
 #: ink/actions.lua
 #: ink/launcher.lua
+#: ink/reader/notesview.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
@@ -3302,6 +3310,10 @@ msgstr ""
 msgid "More room"
 msgstr ""
 
+#: ink/reader/notesview.lua
+msgid "More settings…"
+msgstr ""
+
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
 msgid "Move"
@@ -3595,6 +3607,7 @@ msgstr ""
 msgid "No notes for this version."
 msgstr ""
 
+#: ink/reader/notesview.lua
 #: ink/view/overview.lua
 msgid "No other notebook here"
 msgstr ""
@@ -3694,6 +3707,7 @@ msgstr ""
 msgid "Note font"
 msgstr ""
 
+#: ink/reader/notesview.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/links.lua
@@ -5839,6 +5853,10 @@ msgstr ""
 msgid "This book's layout could not make room there. Try a box at another paragraph."
 msgstr ""
 
+#: ink/reader/notesview.lua
+msgid "This book's notes"
+msgstr ""
+
 #: ink/sync/errors.lua
 msgid "This cloud service does not offer that."
 msgstr ""
@@ -6417,6 +6435,7 @@ msgstr ""
 msgid "Zoom"
 msgstr ""
 
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Zoom and Pan buttons"
 msgstr ""

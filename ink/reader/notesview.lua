@@ -47,6 +47,7 @@ local NotesView = InkAwayView:extend{
     behind_bb = nil,     -- the book's page as it was, shown around the window
     highlight = nil,     -- opened on a highlight's note: Book:highlightKey
     split = nil,         -- beside the book (#98): "right" or "bottom", the book in the rest
+    other_path = nil,    -- beside the book: another notebook of the library instead of the book's notes
 }
 
 -- Beside the book (#98): the layout last chosen ("bottom": the book above the
@@ -235,14 +236,11 @@ function NotesView:buildToolbar()
         { id = "next", icon = "nav_next", cb = function() self:nbGo(1) end },
         { id = "add", icon = "newpage", cb = function() self:nbAddPage() end },
     }
+    -- beside the book (#98): the settings beside it (its layout and the notes'
+    -- own), and the split button, which puts them there and back in the window
     if self.split then
-        -- beside the book the page is small: zoom and move round it as in the app
-        table.insert(specs, { id = "zoomin", icon = "zoomin", cb = function() self:zoomStep(1) end })
-        table.insert(specs, { id = "zoomout", icon = "zoomout", cb = function() self:zoomStep(-1) end })
-        table.insert(specs, { id = "pan", icon = "pan", tool = true, cb = function() self:togglePan() end })
+        table.insert(specs, { id = "settings", icon = "menu", cb = function() self:openSplitSheet() end })
     end
-    -- beside the book (#98): from the window, a tap puts them there; beside it,
-    -- a tap opens its choices (layout, toolbar, page, back to the window)
     table.insert(specs, { id = "split", icon = "split", cb = function() self:toggleSplit() end })
     table.insert(specs, { id = "full", icon = "fullscreen", cb = function() self:expand() end })
     table.insert(specs, { id = "exit", icon = "exit", cb = function() self:closeCanvas() end })
@@ -291,19 +289,21 @@ function NotesView:panByScreen(...)
     if not self.floating or self.split then return InkAwayView.panByScreen(self, ...) end
 end
 
--- No floating buttons in the window.
+-- No floating buttons in the window; beside the book, the app's zoom pill and
+-- Pan button, in the notes' corner (their side as set in the app).
+local SPLIT_FABS = { zoom = true, pan = true }
 function NotesView:fabRect(which)
-    if self.floating then return nil end
+    if self.floating and not (self.split and SPLIT_FABS[which]) then return nil end
     return InkAwayView.fabRect(self, which)
 end
 
 function NotesView:fabHit(px, py)
-    if self.floating then return nil end
+    if self.floating and not self.split then return nil end
     return InkAwayView.fabHit(self, px, py)
 end
 
 function NotesView:drawFabs(...)
-    if not self.floating then return InkAwayView.drawFabs(self, ...) end
+    if not self.floating or self.split then return InkAwayView.drawFabs(self, ...) end
 end
 
 -- A turned screen lays the book out again: keep the notes and leave.
@@ -515,17 +515,20 @@ function NotesView:setSplit(side, force)
     UIManager:setDirty(side and "all" or self, "full")
 end
 
--- From the window: beside the book, as last laid out. Beside it: its choices.
+-- From the window: beside the book, as last laid out. Beside it: back in the
+-- window (its choices are under the settings button).
 function NotesView:toggleSplit()
-    if self.split then return self:openSplitSheet() end
+    if self.split then return self:setSplit(nil) end
     self:setSplit(self:splitSide())
 end
 
--- The choices beside the book: the layout, the toolbar's side, the page's
--- shape, the halves made equal again, and back to the window.
+-- The settings beside the book (the gear in its toolbar): which notebook, the
+-- layout, the toolbar's side, the page's shape, where the zoom and Pan buttons
+-- are, the halves made equal again, back to the window, and the app's own
+-- settings for the rest (paper, templates, refreshes).
 function NotesView:openSplitSheet()
     local field = "_split_sheet"
-    local content_w = self:sheetWidth()
+    local content_w, gap = self:sheetWidth()
     local function close() self:closeSheet(field) end
     local function vspan(n) return require("ui/widget/verticalspan"):new{ width = Screen:scaleBySize(n) } end
     local function relay(fn)
@@ -535,10 +538,24 @@ function NotesView:openSplitSheet()
             self:setSplit(self.split, true)
         end
     end
+    local half = math.floor((content_w - gap) / 2)
+    local function pair(a, b)
+        return require("ui/widget/horizontalgroup"):new{ align = "center", a,
+            require("ui/widget/horizontalspan"):new{ width = gap }, b }
+    end
     local build = function()
         local VerticalGroup = require("ui/widget/verticalgroup")
         local g = VerticalGroup:new{ align = "left",
-            self:sheetTitle(_("Split screen"), content_w, _("Close"), close), vspan(12) }
+            self:sheetTitle(_("Split screen"), content_w, _("Close"), close), vspan(10) }
+        -- the notebook: the book's notes, or any other of the library
+        table.insert(g, self:sheetLabel(_("Notebook"), true))
+        table.insert(g, vspan(6))
+        table.insert(g, pair(
+            self:actionButton(_("This book's notes"), half, function() close(); self:useNotebook(nil) end,
+                not self.other_path, nil, "booknotes"),
+            self:actionButton(self.other_path and Storage.stem(self.other_path) or _("Another notebook\u{2026}"), half,
+                function() close(); self:chooseOtherNotebook() end, self.other_path ~= nil, nil, "notebook")))
+        table.insert(g, vspan(14))
         table.insert(g, self:labelledRow(_("Layout"),
             { { "bottom", _("Stacked") }, { "right", _("Side by side") } }, self.split, content_w,
             relay(function(v) self:setSetting(SPLIT_SETTING, v); self.split = v end)))
@@ -555,20 +572,77 @@ function NotesView:openSplitSheet()
                 { { "portrait", _("Portrait") }, { "landscape", _("Landscape") } },
                 self:splitPageClass(), content_w, relay(function(v) self:setSetting(PAGE_SETTING, v) end)))
         end
+        table.insert(g, vspan(12))
+        table.insert(g, self:labelledRow(_("Zoom and Pan buttons"),
+            { { "right", _("Right") }, { "left", _("Left") }, { "hidden", _("Hidden") } }, self.fab_side, content_w,
+            function(side)
+                self.fab_side = side
+                self:setSetting("inkaway_fab_side", side)
+                self._paint_all = true
+                UIManager:setDirty(self, "ui")
+                self:rebuildSheet(field)
+            end))
         table.insert(g, vspan(8))
         table.insert(g, self:sheetHint(_("Hold the line between the book and the notes, then drag it to give either more room."), content_w, 14))
         table.insert(g, vspan(14))
-        local gap = Screen:scaleBySize(12)
-        local half = math.floor((content_w - gap) / 2)
-        table.insert(g, require("ui/widget/horizontalgroup"):new{ align = "center",
+        table.insert(g, pair(
             self:actionButton(_("Equal halves"), half, relay(function() self:setSetting(FRAC_SETTING .. "_" .. self.split, nil) end),
                 false, nil, "split"),
-            require("ui/widget/horizontalspan"):new{ width = gap },
-            self:actionButton(_("Back to the window"), half, function() close(); self:setSplit(nil) end,
-                true, nil, "booknotes") })
+            self:actionButton(_("More settings\u{2026}"), half, function() close(); self:openSettings() end,
+                false, nil, "menu")))
+        table.insert(g, vspan(10))
+        table.insert(g, self:actionButton(_("Back to the window"), content_w, function() close(); self:setSplit(nil) end,
+            true, nil, "booknotes"))
         return g
     end
     self:showSheet(field, build, { top = self.split == "bottom" })
+end
+
+-- Choose another notebook of the library to go beside the book: its folders to
+-- go into and its notebooks, from the library's top.
+function NotesView:chooseOtherNotebook()
+    local root = self:libraryDir()
+    local function show(dir)
+        local items = {}
+        if dir ~= root and Storage.within(dir, root) then
+            local up = Storage.dirName(dir)
+            items[1] = { label = "\u{2039} " .. (up == root and _("Library") or Storage.baseName(up)),
+                cb = function() show(up) end }
+        end
+        for _i, it in ipairs(self:libraryItems(dir)) do
+            if it.folder then
+                items[#items + 1] = { label = it.label .. "  \u{203A}", icon = "folder", cb = function() show(it.path) end }
+            elseif not it.picture and it.path ~= self.doc_path and Library.isNotebookFile(it.path) then
+                items[#items + 1] = { label = it.label, icon = "notebook", cb = function() self:useNotebook(it.path) end }
+            end
+        end
+        self:chooseFromList{ field = "_split_pick", title = _("A notebook beside the book"),
+            note = dir == root and _("Library") or Storage.baseName(dir), items = items,
+            empty = _("No other notebook here"), close_text = _("Cancel") }
+    end
+    show(root)
+end
+
+-- Show the notebook at `path` (nil: the book's own notes) in place of the one
+-- shown, and remember it for this book beside the book. What was shown is
+-- saved first, at the screen's size.
+function NotesView:useNotebook(path)
+    if path == self.other_path and self.notebook then return end
+    self:flushPending()
+    self:resetLasso()
+    self:restoreSplitPage()
+    self:pruneFreshPage()
+    if self.notebook then self:nbSyncOut() end
+    self:saveDocument()
+    if not self.other_path and self.doc_written and self.doc_path then self.book:setNotesPath(self.doc_path) end
+    self.other_path = path
+    if self.split then self.book:setSplitNotebook(path) end
+    self:openStartDocument()
+    if self.split then self:applySplitPage(self.split) end
+    self:relayout()
+    self:updateToolbarActive()
+    self._paint_all = true
+    UIManager:setDirty(self.split and "all" or self, "ui")
 end
 
 ------------------------------------------------------------------------------
@@ -625,6 +699,8 @@ function NotesView:dividerGesture(ev)
         self._divider_touch = self:dividerHit(ev.pos) or nil
         return self._divider_touch ~= nil
     end
+    -- (a hold with no touch before it: whose it is from where it is)
+    if g == "hold" and self._divider_touch == nil and self:dividerHit(ev.pos) then self._divider_touch = true end
     if not self._divider_touch then return false end
     if g == "hold" then
         self._divider_drag = true
@@ -652,13 +728,23 @@ end
 -- Beside the book, a touch that starts on the book's part is the book's, to
 -- its end: it goes to the reader (turning pages, its menus, selecting text);
 -- one on the line between them resizes them.
+-- The gestures that end a contact: the next one decides afresh whose it is.
+local ENDS = { tap = true, double_tap = true, hold_release = true, pan_release = true, swipe = true,
+    two_finger_tap = true, two_finger_swipe = true, two_finger_pan_release = true, two_finger_hold_release = true,
+    multiswipe = true, spread = true, pinch = true, rotate = true }
+
 function NotesView:onGesture(ev)
     if self.split and self.floating and ev and ev.pos and self.book and self.book.ui then
         if self:dividerGesture(ev) then return true end
+        -- whose the contact is: decided where it starts (its touch, or the
+        -- gesture itself when no touch came first), never left over from the
+        -- one before, which would send a tap on the notes' toolbar to the book
         if ev.ges == "touch" or self._book_touch == nil then
             self._book_touch = not inRectPos(ev.pos, self._panel)
         end
-        if self._book_touch then
+        local to_book = self._book_touch
+        if ENDS[ev.ges] then self._book_touch = nil end
+        if to_book then
             local Event = require("ui/event")
             self.book.ui:handleEvent(Event:new("Gesture", ev))
             return true
@@ -790,6 +876,11 @@ function NotesView:findMovedNotes(lost, md5)
 end
 
 function NotesView:openStartDocument()
+    -- another notebook chosen to go beside the book: as it is, no chapter pages
+    if self.other_path then
+        if Storage.exists(self.other_path) and self:openDocument(self.other_path) then return end
+        self.other_path = nil
+    end
     local info = self.book:notesInfo()
     local path = self:notesPathFor(info)
     if not (Storage.exists(path) and self:openDocument(path)) then
@@ -945,7 +1036,8 @@ function NotesView:onCloseWidget()
     if self.notebook then self:nbSyncOut() end
     local has = self.highlight and self:highlightNoteHasInk()
     InkAwayView.onCloseWidget(self)
-    if book and self.doc_written and self.doc_path then book:setNotesPath(self.doc_path) end
+    -- (another notebook beside the book is never taken for the book's notes)
+    if book and self.doc_written and self.doc_path and not self.other_path then book:setNotesPath(self.doc_path) end
     if book and self.highlight then pcall(book.linkHighlightNote, book, self.highlight, has and self.doc_written) end
 end
 
