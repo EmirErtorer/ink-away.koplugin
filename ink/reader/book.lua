@@ -18,6 +18,7 @@ local BookInk = require("ink/reader/bookink")
 local Canvas = require("ink/canvas")
 local Place = require("ink/reader/place")
 local Rooms = require("ink/reader/rooms")
+local Blitbuffer = require("ffi/blitbuffer")
 local Snap = require("ink/reader/snap")
 
 local Screen = Device.screen
@@ -1453,28 +1454,14 @@ function Book:carryAtCorner(op, dir, earlier, before_turn, area, turn)
     local Carry = require("ink/reader/hlcarry")
     local W, H = Screen:getWidth(), Screen:getHeight()
     local a = area or { x = 0, y = 0, w = W, h = H }
-    local line = self:edgeLine(dir == 1 and "last" or "first", area)
-    -- the stroke without its points in the corner (the way there snaps to nothing)
+    -- the stroke without its points in the corner (the way there snaps to
+    -- nothing); any highlighter stroke that came there turns, as a finger's
+    -- selection does in the reader: what it highlighted so far is kept
     local pts = op.pts
     local n = #pts
-    while n >= 4 and Carry.zone(pts[n - 1], pts[n], a, W, H, dir == 1 and line or nil) == dir do n = n - 2 end
-    local kept = {}
-    for i = 1, n do kept[i] = pts[i] end
-    local cut = kept
-    if line then
-        -- it must have ended along that line (give or take a line: a hand wobbles)
-        local lh = line.y1 - line.y0
-        local slack = math.max(6, lh * 1.2)
-        local ly = Carry.tailY(kept)
-        if not Carry.onLine(ly, line, slack) then
-            logger.info("Ink Away #60: no turn, the stroke ran along y", ly, "not the page's", dir == 1 and "last" or "first",
-                "line", line.y0, line.y1)
-            return nil
-        end
-        cut = Carry.trimEnd(kept, (line.y0 + line.y1) / 2, lh / 2 + slack)
-    else
-        logger.info("Ink Away #60: the page's edge line was not found; turning on the stroke as drawn")
-    end
+    while n >= 4 and Carry.zone(pts[n - 1], pts[n], a, W, H) == dir do n = n - 2 end
+    local cut = {}
+    for i = 1, n do cut[i] = pts[i] end
     if #cut < 4 then
         logger.info("Ink Away #60: no turn, nothing of the stroke is left before the corner")
         return nil
@@ -1483,14 +1470,20 @@ function Book:carryAtCorner(op, dir, earlier, before_turn, area, turn)
     local carry = { dir = dir, color = op.color, width = op.width }
     if self.ui.paging then
         local ok, item = pcall(self.highlight, self, part)
-        if not (ok and item) then return nil end
+        if not (ok and item) then
+            logger.info("Ink Away #60: no turn, the stroke highlighted no words before the corner")
+            return nil
+        end
         carry.item = item
     else
         local sels = {}
         for i, e in ipairs(earlier or {}) do sels[i] = e end
         local sel = self:strokeSelection(part)
         if sel then sels[#sels + 1] = sel end
-        if #sels == 0 then return nil end
+        if #sels == 0 then
+            logger.info("Ink Away #60: no turn, the stroke highlighted no words before the corner")
+            return nil
+        end
         carry.sels = sels
     end
     if before_turn then before_turn(carry) end
@@ -1511,18 +1504,97 @@ function Book:continuesCarry(carry, op, area)
         logger.info("Ink Away #60: the next stroke is on another page", self:currentPage(), carry.page)
         return false
     end
+    -- begun in the new page's top part (back: ended in its bottom part); the
+    -- text above where it starts belongs to the highlight anyway, as the text
+    -- between its two ends
     local Carry = require("ink/reader/hlcarry")
-    local line = self:edgeLine(carry.dir == 1 and "first" or "last", area)
-    if not line then logger.info("Ink Away #60: the new page's edge line was not found"); return false end
-    -- (begun on that line, or above it in the margin: give or take a line)
-    local lh = line.y1 - line.y0
-    local slack = math.max(6, lh * 1.0)
+    local a = area or { x = 0, y = 0, w = Screen:getWidth(), h = Screen:getHeight() }
     local y = carry.dir == 1 and Carry.startY(op.pts) or Carry.endY(op.pts)
-    local on
-    if carry.dir == 1 then on = y ~= nil and y >= line.y0 - 2 * lh and y <= line.y1 + slack
-    else on = y ~= nil and y >= line.y0 - slack and y <= line.y1 + 2 * lh end
-    if not on then logger.info("Ink Away #60: the next stroke at y", y, "is not on the new page's edge line", line.y0, line.y1) end
+    local on = Carry.nearEdge(y, carry.dir, a)
+    if not on then logger.info("Ink Away #60: the next stroke at y", y, "is not near the new page's", carry.dir == 1 and "top" or "bottom") end
     return on
+end
+
+-- A fixed page's run (a PDF): from the page's first word to the word at
+-- screen (x, y), as a selection of that page, or nil.
+function Book:pageRunTo(x, y)
+    local document = self.ui.document
+    local w = self:pageWordAt(x, y)
+    if not (w and document.getTextBoxes) then return nil end
+    local ok, lines = pcall(document.getTextBoxes, document, w.page)
+    if not (ok and type(lines) == "table") then return nil end
+    local fw
+    for _i, line in ipairs(lines) do
+        for _j, word in ipairs(line) do
+            if word.x0 and type(word.word) == "string" and word.word:match("%S") then fw = word; break end
+        end
+        if fw then break end
+    end
+    if not fw then return nil end
+    local a = { page = w.page, x = fw.x0 + 1, y = (fw.y0 + fw.y1) / 2 }
+    local b = { page = w.page, x = w.pbox.x + w.pbox.w - 1, y = w.pbox.y + w.pbox.h / 2 }
+    local ok2, sel = pcall(document.getTextFromPositions, document, a, b)
+    if not (ok2 and sel and sel.pos0 and sel.pos1 and type(sel.text) == "string" and sel.text:match("%S")) then return nil end
+    return { text = sel.text, pos0 = sel.pos0, pos1 = sel.pos1, pboxes = sel.pboxes, ext = sel.ext, page = w.page }
+end
+
+-- The rest of the touch that turned the page, on the new page: from the page's
+-- top to the word at screen (x, y) (back, in a reflowing book: from that word
+-- to the page's end), or nil if there is no word there. A PDF's is a
+-- selection of the new page alone (see pageRunTo).
+function Book:carryRunTo(carry, x, y)
+    if not (carry and (carry.sels or carry.item)) then return nil end
+    if self:currentPage() ~= carry.page then return nil end
+    if self.ui.paging then
+        if carry.dir ~= 1 then return nil end
+        return self:pageRunTo(x, y)
+    end
+    local doc = self:doc()
+    local w = doc:wordAt(x, y) or (doc.nearestWord and doc:nearestWord(x, y))
+    if not (w and w.xp0) then return nil end
+    if carry.dir == 1 then return { pos0 = doc:pageTop(), pos1 = w.xp1 } end
+    return { pos0 = w.xp0, pos1 = carry.end_xp or w.xp1 }
+end
+
+-- The screen boxes of that run, for the underline while the touch goes on.
+function Book:carryRunBoxes(carry, x, y)
+    local run = self:carryRunTo(carry, x, y)
+    if not run then return nil end
+    local out = {}
+    if self.ui.paging then
+        local doc = self:doc()
+        for _i, b in ipairs(run.pboxes or {}) do
+            local sx, sy, zoom = doc:toScreen(run.page, b.x, b.y)
+            if sx then out[#out + 1] = { x = sx, y = sy, w = b.w * zoom, h = b.h * zoom } end
+        end
+        return #out > 0 and out or nil
+    end
+    local document = self.ui.document
+    local ok, boxes = pcall(document.getScreenBoxesFromPositions, document, run.pos0, run.pos1, true)
+    if not (ok and type(boxes) == "table" and #boxes > 0) then return nil end
+    for i, b in ipairs(boxes) do out[i] = { x = b.x, y = b.y, w = b.w, h = b.h } end
+    return out
+end
+
+-- The highlight over both pages, ending with `run` (see carryRunTo).
+function Book:finishCarryWith(carry, run)
+    if not (carry and run) then return nil end
+    if self.ui.paging then
+        -- (a PDF: the first page's highlight was made at the turn; this is the new page's)
+        local hv = self.ui.view.highlight or {}
+        run.drawer = hv.saved_drawer
+        run.color = Snap.colourName(carry.color, hv.saved_color, Blitbuffer.HIGHLIGHT_COLORS)
+        run.page = nil
+        local ok, item = pcall(self.addHighlight, self, run)
+        return ok and item or nil
+    end
+    if not carry.sels then return nil end
+    local sels = {}
+    for i, e in ipairs(carry.sels) do sels[i] = e end
+    sels[#sels + 1] = run
+    local ok, item = pcall(self.highlight, self,
+        { kind = "ink", style = "highlighter", width = carry.width, color = carry.color, pts = {} }, sels)
+    return ok and item or nil
 end
 
 -- A carried highlight that got no end: the words of the pages it ran over are

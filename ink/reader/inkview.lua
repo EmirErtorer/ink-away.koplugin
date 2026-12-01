@@ -336,9 +336,7 @@ function ReaderInkView:addScreenPoint(sx, sy, fresh, lift)
     local c = self._hlc
     if c and not lift then
         local a = self:writableArea()
-        -- (the page's last line, once the stroke is low enough to go past it)
-        local last = sy > a.y + a.h / 2 and self.book.edgeLine and self.book:edgeLine("last", a) or nil
-        local dir = Carry.zone(sx, sy, a, self.screen_w, self.screen_h, last)
+        local dir = Carry.zone(sx, sy, a, self.screen_w, self.screen_h)
         if not dir then
             c.away = true
         elseif c.away then
@@ -415,6 +413,15 @@ function ReaderInkView:carryHighlight(dir)
         local okt, err = pcall(self.turnPage, self, d)
         self._carry_turning = nil
         if not okt then error(err) end
+        -- (an e-ink update of the stroke still under way could leave the panel
+        -- showing the new page in the stroke's box alone: no live refresh is
+        -- left pending, and the whole page is sent once more a moment later)
+        self:liveDrop()
+        UIManager:scheduleIn(0.3, function()
+            if self.closing then return end
+            self._blit_rect, self._area_only, self._paint_all = nil, false, true
+            UIManager:setDirty(self, "partial")
+        end)
     end)
     if not (ok and carry) then
         if not ok then logger.warn("Ink Away: carry the highlight:", carry) end
@@ -427,7 +434,57 @@ function ReaderInkView:carryHighlight(dir)
     carry.timer = function() if self._hl_carry == carry then self:dropCarry(); self:finishCarry(carry) end end
     self._hl_carry = carry
     UIManager:scheduleIn(Carry.WAIT_S, carry.timer)
+    -- the same touch goes on over the new page (a reflowing book): the
+    -- highlight runs from the page's top to where it lifts
+    self._carry_touch = { carry = carry, left = false, at = 0 }
     return true
+end
+
+-- The rest of the touch that turned the page (see InkAwayView:onIaPan): once it
+-- has left the corner, the text from the new page's top to the word under it
+-- is underlined, as the highlight it will end.
+function ReaderInkView:swallowedPan(pos)
+    local t = self._carry_touch
+    if not (t and pos) then return end
+    if self._hl_carry ~= t.carry then self._carry_touch = nil; return end
+    local a = self:writableArea()
+    if not t.left then
+        if Carry.zone(pos.x, pos.y, a, self.screen_w, self.screen_h) then return end
+        t.left = true
+    end
+    t.x, t.y = pos.x, pos.y
+    local now = self:nowMs()
+    if now - t.at < PREVIEW_MS then return end
+    t.at = now
+    local ok, boxes = pcall(self.book.carryRunBoxes, self.book, t.carry, pos.x, pos.y)
+    self:showHighlightPreview(ok and boxes or nil)
+end
+
+-- That touch lifted: if it left the corner, the highlight ends at the word
+-- where it lifted; else it waits for the next stroke (see takeStroke).
+function ReaderInkView:swallowedLift(pos)
+    local t = self._carry_touch
+    self._carry_touch = nil
+    if not t then return end
+    self:clearHighlightPreview()
+    if self._hl_carry ~= t.carry then return end
+    local a = self:writableArea()
+    if pos and not (t.left or not Carry.zone(pos.x, pos.y, a, self.screen_w, self.screen_h)) then return end
+    local x, y = (pos and pos.x) or t.x, (pos and pos.y) or t.y
+    if not x then return end
+    local book = self.book
+    local ok, run = pcall(book.carryRunTo, book, t.carry, x, y)
+    if not (ok and run) then
+        logger.info("Ink Away #60: the touch lifted on no word at", x, y, "- the next stroke can end the highlight")
+        return
+    end
+    self:dropCarry()
+    local item = book:finishCarryWith(t.carry, run)
+    if item then
+        self.canvas:pushMark({ item = item })
+        self:pageChanged()
+        logger.info("Ink Away #60: the highlight ends where the touch lifted")
+    end
 end
 
 -- Let the stroke being drawn go, as if never begun (the page is drawn again).
@@ -744,6 +801,11 @@ function ReaderInkView:turnPage(dir)
     self:loadBookPage()
     self:composeCanvas()
     self:renderView()
+    -- the whole page is new: no part-of-the-area paint left from before (a
+    -- highlighter's underline going away marks only its own box, and a turn in
+    -- the middle of a stroke showed the new page in that box alone)
+    self._hl_preview = nil
+    self._blit_rect, self._area_only, self._paint_all = nil, false, true
     UIManager:setDirty(self, "partial")
 end
 

@@ -21,15 +21,15 @@ versions marked *Prerelease* were test builds.
   the notes and drag it to give either more room. A gear in its toolbar holds
   these choices and the app's own settings. Reflowing books and PDFs.
 - A highlight goes on over a page turn (#60): with the highlighter (the tool,
-  or picked as a pen) or the pen's highlight button, a stroke along the page's
-  last line that comes into the bottom right corner turns the page, and the
-  next stroke, if it starts on the new page's first line, ends the same
-  highlight, as a finger's selection does in KOReader. The corner is the
-  screen's own or the page's, and a stroke that heads down past the last line
-  on the right turns it too; a hand's wobble off the line is allowed. The way
-  into the corner takes no words. One highlight over the pages of a reflowing
-  book; a highlight on each page of a PDF. Each decision is written to
-  KOReader's log (lines starting "Ink Away #60").
+  or picked as a pen) or the pen's highlight button, a stroke that reaches the
+  page's bottom right corner turns the page, as a finger's selection does in
+  KOReader, keeping what it highlighted so far. Keep going over the new page
+  in the same touch: the text from the page's top to your finger is
+  underlined, and the highlight ends where you lift. Lift in the corner
+  instead and your next highlighter stroke ends it, if it starts in the new
+  page's top part. One highlight over the pages of a reflowing book; a
+  highlight on each page of a PDF. Each decision is written to KOReader's log
+  (lines starting "Ink Away #60").
 - Covers and frames in Ink Away's own library, no Bookshelf needed: each
   notebook shows in its cover and each drawing in the frame chosen for it. Hold
   one for Cover... or Frame...; the library menu goes back to plain pages.
@@ -60,6 +60,8 @@ versions marked *Prerelease* were test builds.
 - Pen tiles were blank on grey screens (Kindles, black and white Kobos): the
   saved pens in the Pen sheet and the kinds of pen showed empty frames. The
   rounded copy of each sample came out fully see-through on a grey screen.
+- A page turned in the middle of a stroke could show the new page in the
+  stroke's box alone over the old one; the whole page is shown now.
 - Split screen from the menu no longer shows the notes window for a moment
   before laying the book out beside it.
 - KOReader's night mode (#89): pictures (your own stickers among them) showed as

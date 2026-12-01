@@ -687,7 +687,10 @@ function InkAwayView:onIaPan(_, ges)
         end
         return false
     end
-    if self._swallow then return true end   -- the rest of a touch whose stroke was straightened
+    if self._swallow then                    -- the rest of a touch whose stroke was straightened
+        if self.swallowedPan then self:swallowedPan(pos) end
+        return true
+    end
     if not self.capturing then return false end
     if self.pending_lift then          -- movement resumes the held stroke
         UIManager:unschedule(self._finalize)
@@ -708,7 +711,11 @@ function InkAwayView:onIaPanRelease(_, ges)
         return true
     end
     if self._fab_press then self._fab_press = nil; return true end
-    if self._swallow then self._swallow = nil; return true end
+    if self._swallow then
+        self._swallow = nil
+        if self.swallowedLift then self:swallowedLift(ges and ges.pos) end
+        return true
+    end
     if self.selecting_crop then return self:cropRelease(ges and ges.pos) end
     if self.sel_drag then
         if ges and ges.pos then self:selPan(ges.pos) end
@@ -740,7 +747,11 @@ function InkAwayView:onIaSwipe(_, ges)
     end
     if self._clip_press then self._clip_press = nil; return true end   -- slid off: cancel
     if self._fab_press then self._fab_press = nil; return true end
-    if self._swallow then self._swallow = nil; return true end
+    if self._swallow then
+        self._swallow = nil
+        if self.swallowedLift then self:swallowedLift(ges and (ges.end_pos or ges.pos)) end
+        return true
+    end
     if self.selecting_crop then return self:cropRelease(ges and (ges.end_pos or ges.pos)) end
     if self.sel_drag then
         -- a quick drag arrives as a swipe: its end is where the selection goes
