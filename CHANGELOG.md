@@ -10,12 +10,24 @@ versions marked *Prerelease* were test builds.
 
 ### Added
 
-- Book notes beside the book (#98): the split button in the book notes window
-  puts the notes in one half of the screen and lays the book out in the other
-  (the bottom half on a portrait screen, the right on a landscape one; hold the
-  button for the other side). The book turns its pages and opens its menus in
-  its half as usual, the page turn buttons turn the book, and the notes open
-  beside it again next time. Works on reflowing books and on PDFs.
+- Book notes beside the book (#98): Split screen, under Book notes in Ink Away's
+  menu and quick menu (and a gesture action), opens the book's notes in part of
+  the screen and lays the book out in the rest. The book turns its pages and
+  opens its menus in its part as usual, and the page turn buttons turn the book.
+  Stacked (the book above) or side by side; the notes' toolbar across their top
+  or down any side; a wide strip of notes gets a landscape page, as Landscape
+  gives in the app; zoom and pan buttons; hold the line between the book and
+  the notes and drag it to give either more room. The split button there opens
+  these choices and goes back to the window. Reflowing books and PDFs.
+- A pen highlight goes on over a page turn (#60): highlighting while reading
+  with the pen's button, coming into the bottom right corner turns the page (the
+  top left, back a page), and the next highlighter stroke on the new page ends
+  the same highlight, as a finger's selection does in KOReader. Reflowing books.
+- Covers and frames in Ink Away's own library, no Bookshelf needed: each
+  notebook shows in its cover and each drawing in the frame chosen for it. Hold
+  one for Cover... or Frame...; the library menu goes back to plain pages.
+  SolarUI's eight Art Nouveau boards join the six covers (the notebook's name on
+  each board's plate) and its eight frames join the twelve.
 - Layer opacity (#96): a slider in a layer's menu draws it see-through, from 5%
   to 100%, to trace over a picture or a sketch. It is kept with the drawing and
   is part of undo; exports show it too.
@@ -42,6 +54,12 @@ versions marked *Prerelease* were test builds.
   navy); the lit Pan button turned purple; ink shown on a book while reading
   kept inverted colours; and pen and sticker previews stayed light. All of them
   now show as they should, with Keep colours in night mode on (the default).
+- Dark controls: light specks round the rounded buttons that keep their colour
+  (white dots round a red Done), round a sheet's corners, and a white square in
+  a slider's knob. KOReader's rounded corners land a pixel off a true circle,
+  which the dark inversion now follows.
+- The highlighter's line under the words could be drawn over the toolbar, and
+  stayed there until the page turned (#95).
 - Convert to text could answer "The selection changed. Please read the writing
   again." when Convert was tapped, though nothing had changed (#94). The
   selection menu let the page take touches under it, and that stayed on under
