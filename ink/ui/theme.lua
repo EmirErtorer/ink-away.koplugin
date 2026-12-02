@@ -118,7 +118,7 @@ local SNAP_OUT = 5    -- and how far outside it, where a shallow arc smooths ove
 local function snapEdge(bb, row, x_at, g, half)
     -- the background: the pixel just outside the rect, or, at the screen's
     -- edge, the row's outermost one where the circle leaves it out
-    local first, bg = 0, nil
+    local first, bg = 0
     local out = x_at(-1)
     if out >= 0 and out < bb:getWidth() then
         bg = bb:getPixel(out, row)

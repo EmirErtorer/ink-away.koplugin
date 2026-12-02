@@ -204,7 +204,6 @@ end
 -- Update the fill width, knob position and value text in place for the current
 -- value, with no rebuild per drag step.
 function SliderRow:_apply()
-    local track_w, th, kn = self._track_w, self.track_h, self.knob
     local frac = math.max(0, math.min(1, (self.value - self.min) / (self.max - self.min)))
     local at = self:_knobAt(frac)
     if self._fill_wc then self._fill_wc.dimen.w = self:_fillW(at) end

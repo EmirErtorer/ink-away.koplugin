@@ -1368,7 +1368,6 @@ function Book:highlight(op, earlier)
     elseif ui.paging then sel = self:pageSelection(op, reach) else sel = self:flowSelection(op, reach) end
     if not sel then return nil end
     local hv = ui.view.highlight or {}
-    local Blitbuffer = require("ffi/blitbuffer")
     sel.drawer = hv.saved_drawer
     sel.color = Snap.colourName(op.color, hv.saved_color, Blitbuffer.HIGHLIGHT_COLORS)
     return self:addHighlight(sel)
@@ -1718,7 +1717,6 @@ end
 
 function Book:pageSelection(op, reach, memo)
     local document = self.ui.document
-    local doc = self:doc()
     local function wordAt(x, y) return self:pageWordAt(x, y) end
     local words, share = Snap.hits(op, remembered(wordAt, memo), reach,
         function(w) return w.page .. ":" .. w.pbox.x .. ":" .. w.pbox.y end)
@@ -2294,7 +2292,6 @@ function Book:openNotes(hl, split)
     local ok, NotesView = pcall(require, "ink/reader/notesview")
     if not ok then logger.warn("Ink Away: book notes unavailable:", NotesView); return end
     -- the page as it is, to show around the window
-    local Blitbuffer = require("ffi/blitbuffer")
     local behind = Blitbuffer.new(Screen:getWidth(), Screen:getHeight(), Screen.bb:getType())
     -- (a viewer plugin showing the page, which is modal: its page around the
     -- window, and the window on top of it)
@@ -2588,7 +2585,6 @@ function Book:paintSurface(s, bb, force_ink)
     if self._snapshotting or not self:hasInk() then return end
     local G = rawget(_G, "G_reader_settings")
     if not force_ink and G and G.readSetting and G:readSetting("inkaway_book_ink") == false then return end
-    local Blitbuffer = require("ffi/blitbuffer")
     local PaintInk = require("ink/reader/paint")
     local BW, BH = bb:getWidth(), bb:getHeight()
     local regions = s.regions and ask(self, s, "regions", nil) or { s }
