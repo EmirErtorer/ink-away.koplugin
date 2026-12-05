@@ -166,10 +166,7 @@ end
 -- every 20 ms for black ink (80 ms for grey), each covering all that changed
 -- since the last, still following the pen, and the end shown after the lift;
 -- a grey reader without that pen keeps a refresh per sample (above)
--- (a dark pencil, all black or white pixels, there goes with the fast waveform
--- like black ink; a mid-grey one stays on the grey one)
-for _i, pen in ipairs({ { "solid", { 0, 0, 0 }, "fast", 20 }, { "highlighter", nil, "ui", 80 },
-        { "pencil", { 40, 40, 40 }, "fast", 20 }, { "pencil", { 128, 128, 128 }, "ui", 80 } }) do
+for _i, pen in ipairs({ { "solid", { 0, 0, 0 }, "fast", 20 }, { "highlighter", nil, "ui", 80 } }) do
     local view, rs, tick, done = world(false)
     Device.isMTK = function() return true end
     Device.input.wacom_protocol = true

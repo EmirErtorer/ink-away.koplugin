@@ -309,30 +309,6 @@ function InkAwayView:pureBlackPen()
         or (c[1] == 0 and c[2] == 0 and c[3] == 0)) and true or false
 end
 
--- Does the fast waveform show this pen's live ink as it is, near enough? Solid
--- black does exactly, anywhere. On a Kindle Scribe, which paces the grey
--- waveform and waits on each such refresh (see mtkPen and liveDirty), so does
--- any opaque pen drawn pixel by pixel in one colour (a solid pen or a grain:
--- Pencil, Acrylic, hatching, a brush of one's own), never a see-through one or
--- the smudge, in a colour the black-and-white waveform shows as the paper's
--- opposite: dark ink (Pencil's dark grey, a dark blue) on light paper, or light
--- ink on dark paper. Its ink then shows a shade darker (lighter) while drawn
--- than the grey waveform would show it. There Pencil alone, on the grey
--- waveform, fell behind the pen (Reddit: one brush lagging on a Scribe 2022);
--- other grey readers keep the grey waveform for it, a refresh per sample.
-local function luma(c) return 0.299 * (c[1] or 0) + 0.587 * (c[2] or 0) + 0.114 * (c[3] or 0) end
-function InkAwayView:fastShowsPen()
-    if self:pureBlackPen() then return true end
-    if not self:mtkPen() then return false end
-    if (self.pen_alpha or 255) < 255 then return false end
-    local style = self.pen_style
-    if style == "smudge" or (style and (not Raster.STYLES[style] or self:washStyle(style))) then return false end
-    local paper = self:paperRGB()
-    local ink = luma(self:shownInk(self.pen_color or { 0, 0, 0 }, paper))
-    local bg = luma(self:shownPaper(paper) or { 255, 255, 255 })
-    return (ink <= 64 and bg >= 191) or (ink >= 191 and bg <= 64)
-end
-
 function InkAwayView:beginStroke(sx, sy)
     self:settlePan()   -- ink goes onto the page where it is, not where a pan left it on screen
     self:elipsaStroke(true)
@@ -363,7 +339,7 @@ function InkAwayView:beginStroke(sx, sy)
         -- setupLiveWriters), settled once the pen rests; a see-through pen there
         -- would show as a black bar over the text until then
         local opaque = (self.pen_alpha or 255) >= 255
-        self._live_mode = (self:fastShowsPen() or self:colourPanel()
+        self._live_mode = (self:pureBlackPen() or self:colourPanel()
             or (opaque and (self:einkDriven() or self:elipsaDriven()))) and "fast" or "ui"
     end
     -- a new stroke pushes back the pending colour settle (see queueReconcile);

@@ -53,14 +53,6 @@ versions marked *Prerelease* were test builds.
   afterwards (writing a PDF's annotation again). Separately, a PDF exported
   from a book drew grey highlights and ones in your own colours in yellow;
   they keep their colour now. Reported on Reddit.
-- Pencil falling behind the pen on a Kindle Scribe while the other pens keep
-  up. Pencil's dark grey made it the one starting pen drawn live with the grey
-  waveform, which a Scribe paces at 80 ms and waits on for each refresh; black
-  pens use the fast one, paced at 20 ms. Its grain is all black or white
-  pixels, so on a Scribe it now draws with the fast waveform too (a shade
-  darker while drawn). The same holds for other opaque, dark pens there
-  (Acrylic, hatching, your own brushes, dark colours). Not yet checked on a
-  Scribe. Reported on Reddit.
 - Scrolling the book in split screen does less work: the notes are painted
   again with every step of the book, and filled their whole part with white
   before drawing over it. They now fill only around the page: about a third
