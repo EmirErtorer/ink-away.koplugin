@@ -329,7 +329,7 @@ function InkAwayView:ensureUserIcons()
         local dst_dir = DataStorage:getDataDir() .. "/icons"
         if lfs.attributes(dst_dir, "mode") ~= "directory" then lfs.mkdir(dst_dir) end
         local src_dir = self:pluginDir() .. "ink/icons/"
-        for _, name in ipairs({ "pen", "eraser", "shape", "text", "image", "pan",
+        for _, name in ipairs({ "board", "string", "addcard", "whole", "pin", "pen", "eraser", "shape", "text", "image", "pan",
                                 "undo", "redo", "menu", "library", "file", "exit",
                                 "sh_line", "sh_rect", "sh_ellipse", "sh_triangle",
                                 "sh_curve", "sh_arrow", "sh_darrow", "sh_carrow", "sh_cdarrow",
@@ -473,8 +473,10 @@ end
 -- showing draws the control, both without a full redraw.
 function InkAwayView:refreshFabRegion(r)
     if not r then return end
-    self._blit_rect = nil   -- blit the whole area, so the canvas under the
-                            -- control is restored, not just a stroke's rect
+    -- blit the whole area, so the canvas under the control is restored, not just a
+    -- stroke's rect (_full_blit: a sample that comes before the paint starts a new
+    -- rect, and what the samples before it drew would not show)
+    self._blit_rect, self._full_blit = nil, true
     local m = Screen:scaleBySize(4)
     UIManager:setDirty(self, "ui", GeomUI:new{
         x = r.x - m, y = r.y - m, w = r.w + 2 * m, h = r.h + 2 * m })

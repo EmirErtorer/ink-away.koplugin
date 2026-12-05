@@ -30,7 +30,8 @@ Open it from Top menu, **Tools** tab, "Ink Away (drawing canvas)". After that it
 
 1. **To draw or take notes, swipe up the right edge** in KOReader's file browser. File, New notebook gives you lined, grid or planner pages.
 2. **To write on a book, open it and swipe down the right edge.** Write on the page, close with the X, and your ink stays with the book.
-3. **Tap a tool, then tap it again** for its settings. The Guide button in Settings explains the rest, each card with "Show me".
+3. **To gather passages on a board, select a passage in a book and choose Add to board.** The board opens beside the book with the passage pinned to it as a card. Write on the cards, add notes, and draw from one card to another to tie them with string. To open the board without a passage, use Top menu, **Tools** tab, Ink Away, "Board: passages, notes and string".
+4. **Tap a tool, then tap it again** for its settings. The Guide button in Settings explains the rest, each card with "Show me".
 
 If your reader already uses the right edge, use a two-finger swipe from the bottom right corner toward the top left (and from the top right toward the bottom left on a book). Every gesture can be changed in Settings, Gestures and pen buttons.
 
@@ -57,6 +58,7 @@ assign **Ink Away: copy part of the screen** to a gesture while reading.
 * **Pens and shapes:** fineliner, fountain, calligraphy, pencil, highlighter, marker, watercolor and smudge, shapes that snap, text boxes, pictures, symmetry and a lasso.
 * **Notebooks:** any number of pages on eighteen papers and planners, PDFs opened as notebooks, links and a contents page, a library with folders, search and a 30-day trash.
 * **Books:** ink anchored to the words, a smart highlighter that makes KOReader's own highlights, and a notebook for each book.
+* **Boards:** a pinboard beside a book, as large as you need. Passages become cards that lead back to their page, string follows the cards wherever you move them, and the whole board exports as a PDF where every card is still readable.
 * **Export:** PNG, PDF and editable PDF. A book comes out as a fixed PDF laid out as you read it, in your colours, with selectable text. You can also send files to a phone or computer over Wi-Fi.
 * **Made for e-ink:** palm rejection, stylus buttons, dark mode, colour screens, light refreshes, and Ink Away in eleven languages. It can also give your notebooks and drawings their own shelves on [Bookshelf](https://github.com/AndyHazz/bookshelf.koplugin).
 

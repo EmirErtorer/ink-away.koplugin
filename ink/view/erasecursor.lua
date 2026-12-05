@@ -29,7 +29,7 @@ function InkAwayView:eraserCursorShow(cx, cy, was)
     local v, bb = self.view, self.area_bb
     if not (v and bb) then return end
     local ax, ay = self:toAreaLocal(cx, cy)
-    local r = self.eraser_width / 2 * v.zoom
+    local r = self:liveWidth() / 2 * v.zoom
     local x, y, w, h = EraserRing.box(ax, ay, r)
     -- (kept to the drawing area, which the buffer is)
     local x1, y1 = math.min(x + w, v.area_w), math.min(y + h, v.area_h)

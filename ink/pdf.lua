@@ -178,22 +178,14 @@ function Stream:put(s)
     return true
 end
 
--- Add one page from a JPEG file on disk, copied in chunks so it is never held in
--- memory whole. `w`, `h` are the page box in points and `pxw`, `pxh` the JPEG's
--- pixel size (`grey`: a one-channel JPEG). `links` (optional) are areas that lead to other pages of the
--- file: { x0, y0, x1, y1 (points, y up), page = its number from 1 }. Returns
--- ok, err.
-function Stream:addJPEGFile(jpeg_path, w, h, pxw, pxh, links, grey, lines)
+-- The JPEG file at `jpeg_path` as picture object `num`, copied in chunks.
+function Stream:putJPEG(num, jpeg_path, pxw, pxh, grey)
     local jf = io.open(jpeg_path, "rb")
     if not jf then return false, "could not read rendered page" end
     local len = jf:seek("end")
     jf:seek("set", 0)
-    self.n = self.n + 1
-    local i = self.n
-    local img_n, con_n, pg_n = 3 * i + self.base, 3 * i + self.base + 1, 3 * i + self.base + 2
-    pxw, pxh = pxw or w, pxh or h
-    self.off[img_n] = self.pos
-    self:put(img_n .. " 0 obj\n<< /Type /XObject /Subtype /Image /Width " ..
+    self.off[num] = self.pos
+    self:put(num .. " 0 obj\n<< /Type /XObject /Subtype /Image /Width " ..
         pxw .. " /Height " .. pxh ..
         " /ColorSpace /" .. (grey and "DeviceGray" or "DeviceRGB") .. " /BitsPerComponent 8 /Filter /DCTDecode /Length " ..
         len .. " >>\nstream\n")
@@ -204,6 +196,20 @@ function Stream:addJPEGFile(jpeg_path, w, h, pxw, pxh, links, grey, lines)
     end
     jf:close()
     self:put("\nendstream\nendobj\n")
+    return true
+end
+
+-- Add one page from a JPEG file on disk, copied in chunks so it is never held in
+-- memory whole. `w`, `h` are the page box in points and `pxw`, `pxh` the JPEG's
+-- pixel size (`grey`: a one-channel JPEG). `links` (optional) are areas that lead to other pages of the
+-- file: { x0, y0, x1, y1 (points, y up), page = its number from 1 }. Returns
+-- ok, err.
+function Stream:addJPEGFile(jpeg_path, w, h, pxw, pxh, links, grey, lines)
+    self.n = self.n + 1
+    local i = self.n
+    local img_n, con_n, pg_n = 3 * i + self.base, 3 * i + self.base + 1, 3 * i + self.base + 2
+    local ok, err = self:putJPEG(img_n, jpeg_path, pxw or w, pxh or h, grey)
+    if not ok then return false, err end
     local content = "q\n" .. pts(w) .. " 0 0 " .. pts(h) .. " 0 0 cm\n/Im0 Do\nQ\n"
     if lines and #lines > 0 and self.base > 0 then content = content .. textContent(lines) end
     self.off[con_n] = self.pos
@@ -229,6 +235,42 @@ function Stream:addJPEGFile(jpeg_path, w, h, pxw, pxh, links, grey, lines)
     return true
 end
 
+-- The last page of a file, made of pictures beside each other (a page far larger than one
+-- could be): beginTiled, an addTile each (its place and size in points, y up, and the
+-- JPEG's px), then endTiled with the page's size and its invisible text. The first
+-- picture is the page's own object; the others follow the page's.
+function Stream:beginTiled()
+    self.n = self.n + 1
+    self.tiles = {}
+end
+
+function Stream:addTile(jpeg_path, x, y, w, h, pxw, pxh, grey)
+    local t = self.tiles
+    local num = 3 * self.n + self.base + (#t == 0 and 0 or #t + 2)
+    t[#t + 1] = { num = num, x = x, y = y, w = w, h = h }
+    return self:putJPEG(num, jpeg_path, pxw, pxh, grey)
+end
+
+function Stream:endTiled(w, h, lines)
+    local con_n = 3 * self.n + self.base + 1
+    local content, names = {}, {}
+    for k, t in ipairs(self.tiles) do
+        content[k] = string.format("q\n%.3f 0 0 %.3f %.3f %.3f cm\n/Im%d Do\nQ\n", t.w, t.h, t.x, t.y, k)
+        names[k] = string.format("/Im%d %d 0 R", k, t.num)
+    end
+    if lines and #lines > 0 and self.base > 0 then content[#content + 1] = textContent(lines) end
+    content = table.concat(content)
+    self.off[con_n] = self.pos
+    self:put(con_n .. " 0 obj\n<< /Length " .. #content .. " >>\nstream\n" .. content .. "endstream\nendobj\n")
+    self.off[con_n + 1] = self.pos
+    self:put((con_n + 1) .. " 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " .. pts(w) .. " " .. pts(h)
+        .. "] /Resources << /XObject << " .. table.concat(names, " ") .. " >>"
+        .. (self.base > 0 and " /Font << /F1 3 0 R >>" or "") .. " >> /Contents " .. con_n .. " 0 R >>\nendobj\n")
+    self.extra = math.max(0, #self.tiles - 1)
+    if self.failed then return false, "could not write the PDF (is the storage full?)" end
+    return true
+end
+
 -- Write the outline items `items` (a list of { title, page, kids }) under
 -- parent object `parent`, numbering from self.next. Returns the first and last
 -- object numbers and how many items show (all of them: they start open).
@@ -241,7 +283,7 @@ function Stream:writeOutline(items, parent)
         if it.kids and #it.kids > 0 then first, last, count = self:writeOutline(it.kids, nums[i]) end
         local page = math.max(1, math.min(self.n, it.page or 1))
         local parts = { nums[i] .. " 0 obj\n<< /Title " .. Pdf.text(it.title or "") ..
-            " /Parent " .. parent .. " 0 R /Dest [" .. (3 * page + 2) .. " 0 R /Fit]" }
+            " /Parent " .. parent .. " 0 R /Dest [" .. self:pageObj(page) .. " 0 R /Fit]" }
         if i > 1 then parts[#parts + 1] = " /Prev " .. nums[i - 1] .. " 0 R" end
         if i < #items then parts[#parts + 1] = " /Next " .. nums[i + 1] .. " 0 R" end
         if first then
@@ -262,7 +304,7 @@ function Stream:finish(outline)
     local n = self.n
     local kids = {}
     for i = 1, n do kids[i] = self:pageObj(i) .. " 0 R" end
-    self.next = 3 * n + self.base + 3
+    self.next = 3 * n + self.base + 3 + (self.extra or 0)
     local outline_ref = ""
     if outline and #outline > 0 and n > 0 then
         local root = self.next

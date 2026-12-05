@@ -460,7 +460,7 @@ function InkAwayView:sendListing(rel, reply)
             or { { label = "PNG", href = base .. "png?p=" .. p, main = true }, { label = "PDF", href = base .. "pdf?p=" .. p } }
         links[#links + 1] = { label = _("Ink Away file"), href = base .. "file?p=" .. p }
         o.docs[#o.docs + 1] = { name = Storage.stem(d.name), thumb = base .. "thumb?p=" .. p,
-            kind = (notebook and _("Notebook") or _("Drawing")) .. " · " .. os.date("%d %b %Y", d.mtime or 0),
+            kind = (notebook and _("Notebook") or Library.isBoardFile(d.path) and _("Board") or _("Drawing")) .. " · " .. os.date("%d %b %Y", d.mtime or 0),
             links = links }
     end
     o.pictures = {}
@@ -726,6 +726,14 @@ function InkAwayView:sendNextJob()
             send.step = nil
             if self._send ~= send or send.current ~= item then return end
             local ok, err = pcall(function()
+                if Library.isBoardFile(item.path) then   -- (its own size, not the screen's)
+                    local data = require("ink/project").load(item.path)
+                    local job = require("ink/board/export").pngJob(require("ink/board/model").fromData(data), item.out .. ".part")
+                    local state, e = job.step()
+                    if not state then error(e) end
+                    os.rename(item.out .. ".part", item.out)
+                    return
+                end
                 local bb = self:renderDocThumb(item.path, self.view.canvas_w, self.view.canvas_h)
                 if not bb then error("no picture") end
                 local tmp = item.out .. ".part"
@@ -757,7 +765,7 @@ function InkAwayView:sendNextJob()
         local spec = self:pagesPdfSpec(acc, { entry })
         send.spec_done = spec.done
         local job, jerr = Export.notebookPDFJob(spec.pages, spec.w, spec.h, spec.template, item.out .. ".part", 85,
-            Storage.settingsDir(), spec.bg, { outline = spec.outline, links = spec.links })
+            Storage.settingsDir(), spec.bg, { outline = spec.outline, links = spec.links, size = spec.size, box = spec.box, text = spec.text })
         if not job then error(jerr) end
         send.job = job
         item.n = #spec.pages

@@ -734,7 +734,7 @@ function InkAwayView:penMove(slot)
     self._pen_last_x, self._pen_last_y = x, y
     -- where a Boox's firmware may have inked: shown as Ink Away has it at the lift
     if self._boox_ink then
-        local pad = math.max(8, (self.pen_width or 3) * ((self.view and self.view.zoom) or 1))
+        local pad = math.max(8, (self.pen_width or 3) * self:penZoom())
         self._hw_box = require("ink/geom").growRect(self._hw_box, x - pad, y - pad, x + pad, y + pad)
     end
     self._pen_raw_pressure = self:slotPressure(slot)

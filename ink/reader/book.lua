@@ -1995,11 +1995,16 @@ function Book:overlay()
     self._overlay = {
         hidden = false,
         paintTo = function(this, bb, x, y)
-            if this.hidden or not book:hasInk() then return end
+            if book._board_view then pcall(book.boardLayoutSeen, book) end
+            if this.hidden or not (book:hasInk() or book._data) then return end
             local G = rawget(_G, "G_reader_settings")
             if G and G.readSetting and G:readSetting("inkaway_book_ink") == false then return end
             local ok, err = pcall(book.paintInk, book, bb, x, y, false)
             if not ok then logger.warn("Ink Away: could not paint the book's ink:", err) end
+            if book._data and book._data.board_marks then
+                ok, err = pcall(book.paintPins, book, bb, x, y)
+                if not ok then logger.warn("Ink Away: could not paint the board's pins:", err) end
+            end
         end,
     }
     return self._overlay
@@ -2023,6 +2028,7 @@ end
 function Book:annotate()
     if self._view and shown(self._view) then return end
     self._view = nil
+    if self._board_view then pcall(function() self._board_view:closeCanvas() end) end   -- (it needs the whole page)
     if self:data().read_only then
         local _ = require("ink/l10n")
         require("ink/view").tellAnywhere(_("This book's ink was saved by a newer Ink Away. Update Ink Away to change it."))
@@ -2074,6 +2080,7 @@ function Book:closeViews()
     if self._capture then self._capture:onCancel() end
     if self._view then pcall(function() self._view:closeCanvas() end) end
     if self._notes_view then pcall(function() self._notes_view:closeCanvas() end) end
+    if self._board_view then pcall(function() self._board_view:closeCanvas() end) end
 end
 
 -- The book is closing: close the annotation mode (keeping its ink) and let go.
@@ -2081,7 +2088,8 @@ function Book:close()
     if self._capture then self._capture:onCancel() end
     if self._view then pcall(function() self._view:closeCanvas() end) end
     if self._notes_view then pcall(function() self._notes_view:closeCanvas() end) end
-    self._view, self._notes_view = nil, nil
+    if self._board_view then pcall(function() self._board_view:closeCanvas() end) end
+    self._view, self._notes_view, self._board_view = nil, nil, nil
     -- pictures no longer shown go now (not at each save, so an undo could still
     -- bring one back while the book was open)
     if self._data and not self._data.read_only then pcall(BookInk.prunePictures, self.sidecar, self._data.items) end
@@ -2289,6 +2297,7 @@ function Book:openNotes(hl, split)
         return
     end
     self._notes_view = nil
+    if self._board_view then pcall(function() self._board_view:closeCanvas() end) end   -- (one beside the book)
     local ok, NotesView = pcall(require, "ink/reader/notesview")
     if not ok then logger.warn("Ink Away: book notes unavailable:", NotesView); return end
     -- the page as it is, to show around the window
@@ -2615,5 +2624,10 @@ function Book:paintSurface(s, bb, force_ink)
 end
 
 require("ink/reader/exactrooms").into(Book)
+-- its board (ink/board/book.lua)
+for name, fn in pairs(require("ink/board/book")) do
+    assert(Book[name] == nil, "two definitions of Book." .. name)
+    Book[name] = fn
+end
 
 return Book

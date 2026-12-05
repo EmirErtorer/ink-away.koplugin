@@ -187,6 +187,12 @@ end
 function InkAwayView:libraryPick(it)
     if it.folder then return self:libraryGo(it.path) end
     if it.picture then return self:viewPicture(it.path) end
+    -- (a board opens over the library, which is there again when it closes)
+    if Library.isBoardFile(it.path) then
+        local open = function() self:openDocument(it.path) end
+        if not self:syncPreOpen(it.path, open) then open() end
+        return
+    end
     if self._library then self._library:close() end
     -- (with cloud sync on, a newer version of the notebook is looked for first)
     if self:syncPreOpen(it.path, function() self:openDocument(it.path) end) then return end
@@ -215,6 +221,9 @@ function InkAwayView:libraryNewSheet()
             VerticalSpan:new{ width = gap },
             self:actionTile("notebook", _("Notebook"), _("Choose its paper, a PDF or a template"), content_w,
                 function() closeSelf(); self:openNotebookPaper(self._lib_dir) end),
+            VerticalSpan:new{ width = gap },
+            self:actionTile("board", _("Board"), _("Notes, pictures and passages, tied with string"), content_w,
+                function() closeSelf(); self:showBoard(nil, self._lib_dir) end),
             VerticalSpan:new{ width = gap },
             self:actionTile("folder", _("Folder"), _("To keep notebooks and drawings together"), content_w,
                 function()
@@ -334,7 +343,13 @@ function InkAwayView:libraryItemMenu(it)
             { act(_("Colour and icon\u{2026}"), "palette", function() self:folderLookSheet(it) end) },
             { act(_("Export as PDF\u{2026}"), "export", function() self:exportFolderPDF(it.path) end), delete } }
     else
+        local board = Library.isBoardFile(it.path)
         rows = { { open, act(_("Export\u{2026}"), "export", function()
+                if board then
+                    local view = self:showBoard(it.path)
+                    if view then view:openExport() end
+                    return
+                end
                 self:libraryPick(it)
                 if self.doc_path == it.path then self:openExport() end
             end) },
@@ -343,7 +358,9 @@ function InkAwayView:libraryItemMenu(it)
         -- a notebook's cover, a drawing's frame: in the library, and on a
         -- Bookshelf or SolarUI shelf when there is one
         local relist = function() self:refreshLibrary() end
-        if Library.isNotebookFile(it.path) then
+        if board then   -- (its picture is the board itself)
+            return self:openActionSheet("_item_menu", it.label, nil, rows)
+        elseif Library.isNotebookFile(it.path) then
             rows[#rows + 1] = { act(_("Cover\u{2026}"), "cover", function()
                 require("ink/coverpicker").show{ path = it.path, view = self, on_change = relist }
             end) }
@@ -710,6 +727,12 @@ function InkAwayView:renderDocThumb(path, maxw, maxh)
     local data = Project.load(path)
     if not data then return nil end
     local W, H = self.view.canvas_w, self.view.canvas_h
+    if Project.isBoard(data) then
+        local k = math.min(maxw / W, maxh / H)
+        return require("ink/board/export").thumb(require("ink/board/model").fromData(data),
+            math.max(1, math.floor(W * k)), math.max(1, math.floor(H * k)),
+            { type = self.canvas_bb and self.canvas_bb:getType() or nil })
+    end
     local scratch = Blitbuffer.new(W, H, self.canvas_bb and self.canvas_bb:getType() or Blitbuffer.TYPE_BBRGB32)
     local ops, bg, template
     if Project.isNotebook(data) then
@@ -760,7 +783,7 @@ end
 -- once, from the page's thumbnail (or the sharper snapshot a shelf keeps), and
 -- cached until the document or its look changes.
 function InkAwayView:docTile(path, maxw, maxh)
-    if not self:libraryCovers() then return self:docThumb(path, maxw, maxh) end
+    if not self:libraryCovers() or Library.isBoardFile(path) then return self:docThumb(path, maxw, maxh) end
     local notebook = Library.isNotebookFile(path)
     local look, key
     if notebook then

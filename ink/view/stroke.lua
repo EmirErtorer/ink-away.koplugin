@@ -44,6 +44,11 @@ end
 function InkAwayView:liveWidth()
     return (self.tool == "erase") and self.eraser_width or self.pen_width
 end
+-- How much larger than its own size a pen or eraser draws on screen now (a board
+-- has a zoom of its own, see ink/board/view.lua).
+function InkAwayView:penZoom()
+    return (self.view and self.view.zoom) or 1
+end
 
 -- Build the stroke's writers once, in beginStroke. Colour, width, brush and
 -- symmetry are fixed for the whole stroke, so the per-point path (stampLive)
@@ -119,7 +124,7 @@ end
 -- rects on screen, so ink goes and the picture underneath shows through.
 function InkAwayView:stampEraseRestore(cx, cy, fresh, reveal)
     local W, H = self.view.canvas_w, self.view.canvas_h
-    local r = self.eraser_width / 2
+    local r = self:liveWidth() / 2
     local px, py = self.last_cx, self.last_cy
     local cacc = { x0 = math.huge, y0 = math.huge, x1 = -math.huge, y1 = -math.huge }
     local put = bgSpanWriter(self.canvas_bb, reveal or self:eraseRevealBB(), W, H, cacc)

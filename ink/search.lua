@@ -125,12 +125,20 @@ function Search.readDocument(path, inside)
             return { nb = true, pages = pages, full = false }
         end
         -- a drawing has no titles to find; only its name is searched
-        if not head and not Search.looksLikeNotebook(path) then return { nb = false, pages = {}, full = false } end
+        if not head and not Search.looksLikeNotebook(path) then
+            return { nb = false, board = require("ink/library").isBoardFile(path) or nil, pages = {}, full = false }
+        end
     end
     local data = Project.load(path)
     if type(data) ~= "table" then return nil end
     local Text = require("ink/text")
     local pages = {}
+    if Project.isBoard(data) then   -- each card with words, and where it is
+        for _, w in ipairs(require("ink/board/model").fromData(data):words()) do
+            pages[#pages + 1] = { n = 1, i = w.id, x = w.t }
+        end
+        return { nb = false, board = true, pages = pages, full = true }
+    end
     if Project.isNotebook(data) then
         for i, p in ipairs(data.pages) do
             if type(p) == "table" then
@@ -254,7 +262,7 @@ function Search.find(entries, records, query, lower, inside)
     for _, e in ipairs(entries) do
         local r = e.kind == "doc" and records[e.path] or nil
         if holds(lower(e.name), ts) then
-            local hit = { kind = e.kind, path = e.path, name = e.name, dir = e.dir, nb = r and r.nb }
+            local hit = { kind = e.kind, path = e.path, name = e.name, dir = e.dir, nb = r and r.nb, board = r and r.board }
             if e.kind == "folder" then folders[#folders + 1] = hit else docs[#docs + 1] = hit end
         end
         if r then
@@ -263,7 +271,7 @@ function Search.find(entries, records, query, lower, inside)
                 local x_at = inside and p.x and holds(lower(p.x), ts)
                 if t_at or x_at then
                     pages[#pages + 1] = { kind = "page", path = e.path, name = e.name, dir = e.dir,
-                        page = p.n, id = p.i, title = p.t, nb = r.nb,
+                        page = p.n, id = p.i, title = p.t, nb = r.nb, board = r.board,
                         text = (not t_at and x_at) and snippet(p.x, x_at) or nil }
                 end
             end

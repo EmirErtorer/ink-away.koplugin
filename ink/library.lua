@@ -32,6 +32,15 @@ function Library.isDocument(name)
     return name:lower():match("%." .. Project.EXT .. "$") ~= nil
 end
 
+-- Is the document at `path` a board (ink/board/model.lua)? Its first bytes say so.
+function Library.isBoardFile(path)
+    local f = io.open(path, "rb")
+    if not f then return false end
+    local head = f:read(64) or ""
+    f:close()
+    return head:find('^%s*return%s*{%["kind"%]="board"') ~= nil
+end
+
 -- Is the document at `path` a notebook? Only the start of the file is read: a
 -- notebook lists its pages before any ink, a drawing starts its ops early, and
 -- neither key can hide in a string (their quotes would be escaped).
@@ -41,7 +50,7 @@ function Library.isNotebookFile(path)
     local seen = ""
     while true do
         local chunk = f:read(4096)
-        if not chunk then break end
+        if not chunk or (seen == "" and chunk:find('^%s*return%s*{%["kind"%]="board"')) then break end
         seen = seen:sub(-12) .. chunk
         local p, o = seen:find('["pages"]={', 1, true), seen:find('["ops"]={', 1, true)
         if p or o then

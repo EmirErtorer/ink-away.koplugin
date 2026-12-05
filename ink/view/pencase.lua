@@ -244,7 +244,7 @@ function InkAwayView:openPenSettings()
     local build = function(menu)
         local case = self:penset()
         local cur = case.cur
-        local zoom = (self.view and self.view.zoom) or 1
+        local zoom = self:penZoom()
         local pxmm = self:pxPerMM()
         local smudge = cur.style == "smudge"
         local content = VerticalGroup:new{ align = "left" }
