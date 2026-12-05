@@ -2311,6 +2311,10 @@ msgstr "Geräucherte Eiche"
 msgid "Fun"
 msgstr "Spaß"
 
+#: ink/penset.lua
+msgid "Gel pen"
+msgstr "Gelstift"
+
 #: ink/guide.lua
 #: ink/reader/inkview.lua
 #: ink/view/gestures.lua

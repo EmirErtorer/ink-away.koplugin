@@ -19,6 +19,11 @@ versions marked *Prerelease* were test builds.
   Side by side now has "Notes side": Left or Right. With the notes on the left
   the book is laid out in the right part; its taps, page turns, word selection
   and footer work there as they do on the left. Reported on Reddit.
+- Gel pen (Pens, Write): a fine pen with smooth, anti-aliased edges, for small
+  handwriting that looks stepped with the other pens. It draws live as a solid
+  pen does, as fast, and its edges are smoothed as the pen lifts; exports, the
+  lasso, layers and the eraser treat it as any pen. Not among the starting pens;
+  add it from the pen list. Asked for on Reddit.
 
 ### Fixed
 

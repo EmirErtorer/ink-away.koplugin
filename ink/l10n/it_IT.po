@@ -2311,6 +2311,10 @@ msgstr "Rovere fumé"
 msgid "Fun"
 msgstr "Svago"
 
+#: ink/penset.lua
+msgid "Gel pen"
+msgstr "Penna gel"
+
 #: ink/guide.lua
 #: ink/reader/inkview.lua
 #: ink/view/gestures.lua

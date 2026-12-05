@@ -2286,6 +2286,10 @@ msgstr ""
 msgid "Fun"
 msgstr ""
 
+#: ink/penset.lua
+msgid "Gel pen"
+msgstr ""
+
 #: ink/guide.lua
 #: ink/reader/inkview.lua
 #: ink/view/gestures.lua

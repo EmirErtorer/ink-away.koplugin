@@ -2311,6 +2311,10 @@ msgstr "Carvalho defumado"
 msgid "Fun"
 msgstr "Diversão"
 
+#: ink/penset.lua
+msgid "Gel pen"
+msgstr "Caneta gel"
+
 #: ink/guide.lua
 #: ink/reader/inkview.lua
 #: ink/view/gestures.lua

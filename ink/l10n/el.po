@@ -2311,6 +2311,10 @@ msgstr "Καπνισμένη δρυς"
 msgid "Fun"
 msgstr "Διασκέδαση"
 
+#: ink/penset.lua
+msgid "Gel pen"
+msgstr "Στυλό gel"
+
 #: ink/guide.lua
 #: ink/reader/inkview.lua
 #: ink/view/gestures.lua

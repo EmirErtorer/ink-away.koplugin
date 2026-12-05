@@ -2311,6 +2311,10 @@ msgstr "Dąb wędzony"
 msgid "Fun"
 msgstr "Zabawa"
 
+#: ink/penset.lua
+msgid "Gel pen"
+msgstr "Długopis żelowy"
+
 #: ink/guide.lua
 #: ink/reader/inkview.lua
 #: ink/view/gestures.lua

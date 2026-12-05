@@ -2311,6 +2311,10 @@ msgstr "Dumanlı meşe"
 msgid "Fun"
 msgstr "Eğlence"
 
+#: ink/penset.lua
+msgid "Gel pen"
+msgstr "Jel kalem"
+
 #: ink/guide.lua
 #: ink/reader/inkview.lua
 #: ink/view/gestures.lua

@@ -35,8 +35,14 @@ end
 Wash.div255 = div255
 
 -- The pens. tip: "chisel" (a flat nib held upright, highlighter), "round" (a
--- hard round tip) or "soft" (a soft round tip, watercolour).
+-- hard round tip), "soft" (a soft round tip, watercolour) or "smooth" (a hard
+-- round tip with anti-aliased edges, the Gel pen: an opaque writing pen that
+-- comes through here for its edges' partial pixels, so fine writing has no
+-- staircase on a screen that shows greys).
+-- live = "solid": drawn live as the solid pens are (black and white pixels, the
+-- fast waveform on e-ink), the stroke drawn again from its mask at the lift.
 Wash.STYLES = {
+    gel         = { engine = "wash", solid = true, blend = "over", tip = "smooth", live = "solid" },
     highlighter = { engine = "wash", solid = true, blend = "multiply", tip = "chisel" },
     felttip     = { engine = "wash", solid = true, blend = "over", tip = "round" },
     wash        = { engine = "wash", solid = true, blend = "over", tip = "soft",
@@ -193,6 +199,57 @@ local function softSegment(m, x0, y0, r0, x1, y1, r1, st, alpha)
     end
 end
 
+-- One piece of a smooth stroke, from (x0, y0) to (x1, y1) at radius r: every
+-- pixel takes the share of it the stroke covers, from its centre's distance d
+-- to the segment (1 inside r - 0.5, nothing past r + 0.5), times alpha; the
+-- overlap with the next piece is settled by the max.
+local function smoothSegment(m, x0, y0, x1, y1, r, alpha)
+    local buf, w, h, ox, oy = m.buf, m.w, m.h, m.ox, m.oy
+    local dx, dy = x1 - x0, y1 - y0
+    local len2 = dx * dx + dy * dy
+    local inv = len2 > 0 and 1 / len2 or 0
+    local reach = r + 0.5
+    local inner = r - 0.5
+    local inner2 = inner > 0 and inner * inner or -1
+    local reach2 = reach * reach
+    -- (a pixel's centre is at its own coordinates, as Raster.disc has it)
+    local bx0, by0 = floor(min(x0, x1) - reach), floor(min(y0, y1) - reach)
+    local bx1, by1 = ceil(max(x0, x1) + reach), ceil(max(y0, y1) + reach)
+    if bx0 < ox then bx0 = ox end
+    if by0 < oy then by0 = oy end
+    if bx1 > ox + w - 1 then bx1 = ox + w - 1 end
+    if by1 > oy + h - 1 then by1 = oy + h - 1 end
+    for y = by0, by1 do
+        local py = y - y0
+        local mrow = (y - oy) * w - ox
+        local first, last
+        for x = bx0, bx1 do
+            local px = x - x0
+            local u = (px * dx + py * dy) * inv
+            if u < 0 then u = 0 elseif u > 1 then u = 1 end
+            local ex, ey = px - dx * u, py - dy * u
+            local d2 = ex * ex + ey * ey
+            if d2 < reach2 then
+                local v
+                if d2 <= inner2 then
+                    v = alpha
+                else
+                    local c = reach - sqrt(d2)
+                    if c > 1 then c = 1 end
+                    v = floor(alpha * c + 0.5)
+                end
+                local o = mrow + x
+                if buf[o] < v then
+                    buf[o] = v
+                    first = first or x
+                    last = x
+                end
+            end
+        end
+        if first then mark(m, first, last, y) end
+    end
+end
+
 -- Stamp the stroke (or one piece of it) into mask m. pts and pr are canvas
 -- points and pressures; r the full radius; alpha the strength; sym the stroke's
 -- symmetry on a W x H page; `breaks` where it was lifted (a stroke the eraser
@@ -217,6 +274,16 @@ function Wash.stamp(m, st, pts, pr, r, alpha, sym, W, H, breaks)
             for i = 2, n do
                 softSegment(m, p[2 * i - 3], p[2 * i - 2], radiusAt(st, r, pr and pr[i - 1]),
                     p[2 * i - 1], p[2 * i], radiusAt(st, r, pr and pr[i]), st, alpha)
+            end
+        end
+        return
+    end
+    if st.tip == "smooth" then
+        for _i, f in ipairs(Symmetry.flips(sym)) do
+            local p = Symmetry.flipPoints(pts, f, W or 0, H or 0)
+            if n == 1 then smoothSegment(m, p[1], p[2], p[1], p[2], r, alpha) end
+            for i = 2, n do
+                smoothSegment(m, p[2 * i - 3], p[2 * i - 2], p[2 * i - 1], p[2 * i], r, alpha)
             end
         end
         return

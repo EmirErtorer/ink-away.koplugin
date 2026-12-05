@@ -56,6 +56,7 @@ function InkAwayView:setupLiveWriters()
     local st = style and Raster.STYLES[style]
     local textured = st and not st.solid
     local seed = self.live_seed or 0
+    if st and st.live == "solid" then st = nil end   -- (the Gel pen, see ink/wash.lua)
     if st and (st.engine or (st.pressure and self._live_pressured)) then
         -- a pen whose width changes: each segment with its two pressures
         local nib = st.engine == "nib" and Pens.nibAngle(self.pen_nib) or nil
@@ -403,7 +404,8 @@ function InkAwayView:beginStroke(sx, sy)
     self:setupLiveWriters()
     self._wl, self._sm = nil, nil
     local wst = (not is_erase) and self:washStyle(style)
-    if wst then self:washBegin(wst) end
+    -- (the Gel pen draws live as a solid pen; its smooth edges come at the lift)
+    if wst and wst.live ~= "solid" then self:washBegin(wst) end
     if smudge then self:smudgeBegin() end
     self:addScreenPoint(sx, sy, true)
 end

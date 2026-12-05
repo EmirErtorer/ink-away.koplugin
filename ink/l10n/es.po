@@ -2311,6 +2311,10 @@ msgstr "Roble ahumado"
 msgid "Fun"
 msgstr "Diversión"
 
+#: ink/penset.lua
+msgid "Gel pen"
+msgstr "Bolígrafo de gel"
+
 #: ink/guide.lua
 #: ink/reader/inkview.lua
 #: ink/view/gestures.lua
