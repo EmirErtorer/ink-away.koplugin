@@ -323,6 +323,11 @@ function InkAwayView:openDocument(path)
     self:resetSaveState()
     self:rememberDoc(path)
     self:syncNoteOpened(path)   -- (cloud sync: it must not be replaced while it is open)
+    if self:nbIsDeck() and not self:getSetting("inkaway_cards_bar_tip") then
+        -- (once: where this deck's Review and Study all are)
+        self:setSetting("inkaway_cards_bar_tip", true)
+        self:tell(_("This notebook is a deck of flashcards. Cards, in the bar at the bottom, reviews and studies it."))
+    end
     return true
 end
 

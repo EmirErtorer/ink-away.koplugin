@@ -813,6 +813,7 @@ function InkAwayView:onIaTap(_, ges)
         local function hit(r) return r and InkGeom.inRect(p.x, p.y, r) end
         if hit(self._nb_plus) then self:nbAddPage(); return true end
         if hit(self._nb_overview) then self:openOverview(); return true end
+        if hit(self._nb_cards) then self:openCards({ deck = self.doc_path }); return true end
         if hit(self._nb_prev) then self:nbGo(-1); return true end
         if hit(self._nb_next) then self:nbGo(1); return true end
         if hit(self._nb_count) then self:openPageMenu(); return true end

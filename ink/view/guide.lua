@@ -81,6 +81,8 @@ function InkAwayView:guideAction(id)
         pen_test = not book and function() self:openPenTest() end or nil,
         layers = not book and not self.notebook and function() self:openDocumentSheet() end or nil,
         book_ink = self.reader_mode and function() self:openReaderSettings() end or nil,
+        cards = function() self:openCards() end,
+        sync = not book and function() self:openSync() end or nil,
     }
     return actions[id]
 end

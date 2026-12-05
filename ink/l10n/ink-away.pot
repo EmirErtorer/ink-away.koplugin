@@ -341,7 +341,7 @@ msgid "(part)"
 msgstr ""
 
 #: ink/guide.lua
-msgid "+ in the pen menu asks for its kind (Fineliner, Ballpoint, Fountain, Pencil, Marker, Highlighter, Watercolor...), then its size and colour."
+msgid "+ in the pen menu asks for its kind (Fineliner, Gel pen, Ballpoint, Fountain, Pencil, Marker, Highlighter...), then its size and colour."
 msgstr ""
 
 #: ink/cards/ui/home.lua
@@ -485,6 +485,14 @@ msgstr ""
 msgid "A blank page. Hold to start from a picture."
 msgstr ""
 
+#: ink/guide.lua
+msgid "A board"
+msgstr ""
+
+#: ink/guide.lua
+msgid "A card with one side gets the other from the next thing you select: Answer to, or Add to a card for any card missing a side."
+msgstr ""
+
 #: ink/view/library.lua
 msgid "A clip you paste or add to a page is copied into it first, so it stays. Only the clips left in this folder are removed."
 msgstr ""
@@ -496,6 +504,10 @@ msgstr ""
 #: ink/view/overview.lua
 #, lua-format
 msgid "A copy of “%s” as it is now is kept."
+msgstr ""
+
+#: ink/guide.lua
+msgid "A deck is a notebook on flashcard paper: the question on the top half, the answer below. Decks live in Library, Flashcards."
 msgstr ""
 
 #: ink/view/layers.lua
@@ -528,15 +540,11 @@ msgid "A highlighter stroke over text becomes the reader's own highlight of it, 
 msgstr ""
 
 #: ink/guide.lua
-msgid "A highlighter stroke over text becomes the reader's own highlight, from the first word it touches to the last. Over empty space it stays ink."
+msgid "A highlighter stroke over text becomes the reader's own highlight. Run it into the bottom corner to go on over the page turn."
 msgstr ""
 
 #: ink/view/sync.lua
 msgid "A large part of your notebooks will be removed in the cloud or on this reader. A safety copy is kept on this reader for 30 days."
-msgstr ""
-
-#: ink/guide.lua
-msgid "A line under the words shows what a highlighter stroke takes. Tap a highlight for its colours; there its start and end move a word at a time."
 msgstr ""
 
 #: ink/guide.lua
@@ -587,6 +595,10 @@ msgstr ""
 msgid "A pinboard beside the book. Select a passage and choose Add to board, write on it, and tie things together with string."
 msgstr ""
 
+#: ink/guide.lua
+msgid "A pinboard for a book"
+msgstr ""
+
 #: ink/view/updates.lua
 msgid "A prerelease is a test build. You can go back to the latest release from Settings, Updates."
 msgstr ""
@@ -631,6 +643,10 @@ msgstr ""
 
 #: ink/view/library.lua
 msgid "Add an icon…"
+msgstr ""
+
+#: ink/guide.lua
+msgid "Add has sticky notes, typed notes, titles, pictures and stickers. Write anywhere on the board too."
 msgstr ""
 
 #: ink/view/images.lua
@@ -784,7 +800,7 @@ msgid "Annotate the book"
 msgstr ""
 
 #: ink/guide.lua
-msgid "Annotations and book notes"
+msgid "Annotations and highlights"
 msgstr ""
 
 #: ink/view/trash.lua
@@ -877,6 +893,10 @@ msgstr ""
 msgid "Arts and Crafts"
 msgstr ""
 
+#: ink/guide.lua
+msgid "As PDF pages, one large page or a picture."
+msgstr ""
+
 #: ink/framecover.lua
 msgid "As drawn"
 msgstr ""
@@ -962,6 +982,10 @@ msgstr ""
 msgid "Band across the page"
 msgstr ""
 
+#: ink/guide.lua
+msgid "Beside the book"
+msgstr ""
+
 #: ink/framecover.lua
 #: ink/palette.lua
 msgid "Black"
@@ -1013,6 +1037,10 @@ msgstr ""
 msgid "Board side"
 msgstr ""
 
+#: ink/guide.lua
+msgid "Board, in Ink Away's menu and quick menu: passages and notes beside the book, or over the whole screen. + New makes one too."
+msgstr ""
+
 #: main.lua
 msgid "Board: passages, notes and string"
 msgstr ""
@@ -1038,11 +1066,11 @@ msgid "Book ink, Delete all annotations on this book. They wait in the trash for
 msgstr ""
 
 #: ink/guide.lua
-msgid "Book ink, Show ink while reading: off shows the plain book. Your ink stays."
+msgid "Book ink, Export: a PDF of the book as you read it, with your ink and highlights; a PDF can keep them as real annotations."
 msgstr ""
 
 #: ink/guide.lua
-msgid "Book ink, Toolbar: on the left, right, top or bottom."
+msgid "Book ink, Toolbar: on the left, right, top or bottom. Show ink while reading, there too, hides your ink without losing it."
 msgstr ""
 
 #: ink/guide.lua
@@ -1213,6 +1241,7 @@ msgid "Card cancelled."
 msgstr ""
 
 #: ink/cards/ui/home.lua
+#: ink/guide.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/notebook.lua
@@ -1225,6 +1254,10 @@ msgstr ""
 
 #: ink/view/cards.lua
 msgid "Cards come back just before you would forget them. Answer honestly: Again if you did not know it, Good if you did. The better you know a card, the longer it waits."
+msgstr ""
+
+#: ink/guide.lua
+msgid "Cards to learn by heart"
 msgstr ""
 
 #: ink/view/library.lua
@@ -1360,6 +1393,7 @@ msgstr ""
 msgid "Client secret"
 msgstr ""
 
+#: ink/guide.lua
 #: ink/view/images.lua
 msgid "Clip the page"
 msgstr ""
@@ -1388,6 +1422,7 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
+#: ink/guide.lua
 #: ink/view/library.lua
 #: ink/view/sync.lua
 msgid "Cloud sync"
@@ -1755,6 +1790,7 @@ msgstr ""
 msgid "Cover colour"
 msgstr ""
 
+#: ink/guide.lua
 #: ink/view/selection.lua
 msgid "Cover-up card"
 msgstr ""
@@ -1991,7 +2027,7 @@ msgid "Deleted things stay here for %d days."
 msgstr ""
 
 #: ink/guide.lua
-msgid "Deleted things, a book's annotations too, wait 30 days and go back where they were."
+msgid "Deleted things, a book's annotations too, wait 30 days and go back where they were. Turn it off there to delete at once."
 msgstr ""
 
 #: ink/cards/ui/deckview.lua
@@ -2183,6 +2219,10 @@ msgstr ""
 msgid "Drawings and notebooks from the old “drawing projects” and “notebook projects” folders are now in the library."
 msgstr ""
 
+#: ink/guide.lua
+msgid "Dropbox or Google Drive, from the cloud button in the Library: your notebooks, book notes and settings on every reader."
+msgstr ""
+
 #: ink/cards/ui/deckview.lua
 #: ink/cards/ui/home.lua
 msgid "Due"
@@ -2325,6 +2365,10 @@ msgid "Every card has both sides. A card made with one side shows here until the
 msgstr ""
 
 #: ink/guide.lua
+msgid "Every card of a deck that isn't paused, due or not, without changing when they are due."
+msgstr ""
+
+#: ink/guide.lua
 msgid "Every drawing and notebook is a file that saves as you go. File has Rename, Duplicate, Export and New."
 msgstr ""
 
@@ -2392,7 +2436,6 @@ msgstr ""
 msgid "Experimental. Convert to text sends a picture of the lassoed writing to your AI service and puts back the text it reads. Set the three below from your service's account and documentation, then lasso some writing and choose Convert to text, with Wi-Fi on."
 msgstr ""
 
-#: ink/guide.lua
 #: ink/view/export.lua
 msgid "Export"
 msgstr ""
@@ -2415,6 +2458,14 @@ msgstr ""
 #: ink/board/sheets.lua
 #: ink/view/export.lua
 msgid "Export PNG"
+msgstr ""
+
+#: ink/guide.lua
+msgid "Export a board"
+msgstr ""
+
+#: ink/guide.lua
+msgid "Export and sync"
 msgstr ""
 
 #: ink/board/sheets.lua
@@ -2455,6 +2506,10 @@ msgstr ""
 
 #: main.lua
 msgid "Export the book with its annotations…"
+msgstr ""
+
+#: ink/guide.lua
+msgid "Export the book's ink"
 msgstr ""
 
 #: ink/view/export.lua
@@ -2520,6 +2575,10 @@ msgstr ""
 
 #: ink/view/toolbar.lua
 msgid "File"
+msgstr ""
+
+#: ink/guide.lua
+msgid "File, Export, Send to phone or computer: scan the code and the page opens on any device on the same Wi-Fi."
 msgstr ""
 
 #: ink/guide.lua
@@ -2605,6 +2664,7 @@ msgid "Flashcard deck"
 msgstr ""
 
 #: ink/cards/ui/home.lua
+#: ink/guide.lua
 #: ink/launcher.lua
 #: ink/view/cards.lua
 #: ink/view/notebook.lua
@@ -2629,6 +2689,10 @@ msgstr ""
 #: ink/view/overview.lua
 #: ink/view/stickers.lua
 msgid "Folder"
+msgstr ""
+
+#: ink/guide.lua
+msgid "Folder colours"
 msgstr ""
 
 #: ink/view/library.lua
@@ -2675,8 +2739,16 @@ msgstr ""
 msgid "Font: %s"
 msgstr ""
 
+#: ink/guide.lua
+msgid "For a PDF or comic, in the book's Ink Away menu: always, or only in landscape."
+msgstr ""
+
 #: main.lua
 msgid "For a book with a cover: the pairs then start from its second page."
+msgstr ""
+
+#: ink/guide.lua
+msgid "For left-handed writers: the split screen's gear, Side by side, Notes side."
 msgstr ""
 
 #: ink/guide.lua
@@ -2734,12 +2806,20 @@ msgstr ""
 msgid "From a PDF…"
 msgstr ""
 
+#: ink/guide.lua
+msgid "From a book"
+msgstr ""
+
 #: ink/view/notebook.lua
 msgid "From a template…"
 msgstr ""
 
 #: ink/view/notebook.lua
 msgid "From template…"
+msgstr ""
+
+#: ink/guide.lua
+msgid "From the Library, the quick menu or a gesture: what is due today and your decks. In an open deck, Cards is in the bar at the bottom."
 msgstr ""
 
 #: ink/view/images.lua
@@ -2928,6 +3008,7 @@ msgid "Handwriting"
 msgstr ""
 
 #: ink/board/sheets.lua
+#: ink/guide.lua
 #: ink/reader/hlcolour.lua
 #: ink/reader/hlnotes.lua
 msgid "Handwritten note"
@@ -3028,6 +3109,10 @@ msgid "Hold a colour you added to remove it."
 msgstr ""
 
 #: ink/guide.lua
+msgid "Hold a folder for Colour and icon."
+msgstr ""
+
+#: ink/guide.lua
 msgid "Hold a folder in the Library, Export as PDF."
 msgstr ""
 
@@ -3047,12 +3132,12 @@ msgstr ""
 msgid "Hold anywhere to add a note, a title or a picture, or just write."
 msgstr ""
 
-#: ink/guide.lua
-msgid "Hold inside the text box you are writing in."
-msgstr ""
-
 #: ink/view/pencase.lua
 msgid "Hold still to straighten"
+msgstr ""
+
+#: ink/guide.lua
+msgid "Hold the Lasso button for Make room: draw a box and the text moves out of it, for a sticker, a picture or a note."
 msgstr ""
 
 #: ink/board/sheets.lua
@@ -3120,6 +3205,10 @@ msgstr ""
 
 #: ink/guide.lua
 msgid "Image, Background puts a picture behind the page. Hold New drawing to start a drawing from one."
+msgstr ""
+
+#: ink/guide.lua
+msgid "Image, Clip the page copies part of the page as a picture, to paste into a notebook."
 msgstr ""
 
 #: ink/guide.lua
@@ -3284,7 +3373,7 @@ msgid "Ink shows with the Boox's fast black-and-white refresh as you write, and 
 msgstr ""
 
 #: ink/guide.lua
-msgid "Ink stays with the words when the font changes. Also in the reader menu: Tools, Ink Away."
+msgid "Ink stays with the words when the font changes. Also in the reader menu: Tools, Ink Away, or Ink Away's icon in the top menu."
 msgstr ""
 
 #: ink/view/notebook.lua
@@ -3515,6 +3604,10 @@ msgid "Lasso a diagram and choose Cover-up card, then drag over the parts to hid
 msgstr ""
 
 #: ink/guide.lua
+msgid "Lasso a diagram and pick Cover-up card, then drag a box over each label: each is asked on its own."
+msgstr ""
+
+#: ink/guide.lua
 msgid "Lasso printed handwriting and Convert to text makes it a text box. One undo brings the writing back."
 msgstr ""
 
@@ -3524,6 +3617,10 @@ msgstr ""
 
 #: ink/view/cards.lua
 msgid "Lasso the answer"
+msgstr ""
+
+#: ink/guide.lua
+msgid "Lasso writing and pick Make card, then lasso its answer, on this page or another, or leave it for later."
 msgstr ""
 
 #: ink/view/cards.lua
@@ -3813,11 +3910,13 @@ msgstr ""
 msgid "Make a copy"
 msgstr ""
 
+#: ink/guide.lua
 #: ink/view/cards.lua
 #: ink/view/selection.lua
 msgid "Make card"
 msgstr ""
 
+#: ink/guide.lua
 #: ink/reader/roomsui.lua
 #: ink/reader/roomtool.lua
 #: ink/view/selection.lua
@@ -4452,6 +4551,14 @@ msgstr ""
 msgid "Notes"
 msgstr ""
 
+#: ink/guide.lua
+msgid "Notes and pictures"
+msgstr ""
+
+#: ink/guide.lua
+msgid "Notes on the left"
+msgstr ""
+
 #: ink/reader/notesview.lua
 msgid "Notes page"
 msgstr ""
@@ -4466,6 +4573,14 @@ msgstr ""
 
 #: ink/view/images.lua
 msgid "Notes, speech bubbles, marks and your own."
+msgstr ""
+
+#: ink/guide.lua
+msgid "Notes, speech bubbles, marks, tape and little pictures; what you write on a note moves with it. Mine holds your own pictures."
+msgstr ""
+
+#: ink/guide.lua
+msgid "Notes, split screen and rooms"
 msgstr ""
 
 #: ink/actions.lua
@@ -4788,6 +4903,10 @@ msgid "PDF type"
 msgstr ""
 
 #: ink/guide.lua
+msgid "PDF, PNG, Wi-Fi and the cloud"
+msgstr ""
+
+#: ink/guide.lua
 msgid "PDFs"
 msgstr ""
 
@@ -4801,10 +4920,6 @@ msgstr ""
 
 #: ink/view/export.lua
 msgid "PNG images"
-msgstr ""
-
-#: ink/guide.lua
-msgid "PNG, PDF and more"
 msgstr ""
 
 #: ink/view/settings.lua
@@ -4991,10 +5106,6 @@ msgstr ""
 msgid "Paste here"
 msgstr ""
 
-#: ink/guide.lua
-msgid "Paste into text"
-msgstr ""
-
 #: ink/view/lasso.lua
 msgid "Paste where it was"
 msgstr ""
@@ -5141,6 +5252,11 @@ msgstr ""
 msgid "Pictures: %d"
 msgstr ""
 
+#: ink/guide.lua
+msgid "Pin a passage"
+msgstr ""
+
+#: ink/guide.lua
 #: ink/view/selection.lua
 msgid "Pin to this page"
 msgstr ""
@@ -5271,7 +5387,7 @@ msgid "Quick notes for the book you're reading, in a window over the page, with 
 msgstr ""
 
 #: ink/guide.lua
-msgid "Quick notes for the book, a page for each chapter. Split screen, under it in Ink Away's menu, puts them beside the book; hold the line between to resize."
+msgid "Quick notes for the book, a page for each chapter, in Ink Away's menu."
 msgstr ""
 
 #: ink/view/export.lua
@@ -5288,10 +5404,6 @@ msgstr ""
 
 #: ink/view/handwriting.lua
 msgid "Reading the writing…"
-msgstr ""
-
-#: ink/guide.lua
-msgid "Reading without ink"
 msgstr ""
 
 #: ink/view/textformat.lua
@@ -5457,6 +5569,7 @@ msgid "Resume"
 msgstr ""
 
 #: ink/cards/ui/review.lua
+#: ink/guide.lua
 #: ink/view/cards.lua
 msgid "Review"
 msgstr ""
@@ -5468,6 +5581,14 @@ msgstr ""
 
 #: ink/cards/ui/home.lua
 msgid "Review all"
+msgstr ""
+
+#: ink/view/library.lua
+msgid "Review and study"
+msgstr ""
+
+#: ink/guide.lua
+msgid "Review asks the cards that are due. Write first lets you answer by hand before you look; then say how well you knew it."
 msgstr ""
 
 #: ink/view/cards.lua
@@ -5720,6 +5841,22 @@ msgstr ""
 msgid "Select and edit"
 msgstr ""
 
+#: ink/guide.lua
+msgid "Select something and pick Pin to this page: it stays on that page when the font changes, instead of following the text."
+msgstr ""
+
+#: ink/guide.lua
+msgid "Select words and pick Add to board. A pin shows in the book's margin; tap it to peek at the card."
+msgstr ""
+
+#: ink/guide.lua
+msgid "Select words and pick Handwritten note, next to Add note: a small window to write in, kept with the book's notes."
+msgstr ""
+
+#: ink/guide.lua
+msgid "Select words in a book and pick Flashcard: the passage as the question, as the answer, or with [bracketed] words hidden."
+msgstr ""
+
 #: ink/view/cards.lua
 msgid "Selection as the answer"
 msgstr ""
@@ -5790,6 +5927,10 @@ msgid "Settings, Ghosting: a full refresh every few strokes clears the faint mar
 msgstr ""
 
 #: ink/guide.lua
+msgid "Settings, Screen: zoomed in, the ink is drawn again at that size, so it stays smooth. Older readers may find it slower."
+msgstr ""
+
+#: ink/guide.lua
 msgid "Settings, Updates: the latest release, and prereleases apart. Once a day, opening on Wi-Fi, Ink Away looks; a dot on Settings means news."
 msgstr ""
 
@@ -5823,6 +5964,7 @@ msgstr ""
 msgid "Shapes, text and pictures"
 msgstr ""
 
+#: ink/guide.lua
 #: ink/view/settings.lua
 msgid "Sharp ink when zoomed in"
 msgstr ""
@@ -5990,6 +6132,7 @@ msgstr ""
 msgid "Space on the right, beside the paragraphs the box covers."
 msgstr ""
 
+#: ink/guide.lua
 #: ink/launcher.lua
 #: ink/reader/notesview.lua
 msgid "Split screen"
@@ -6080,6 +6223,7 @@ msgid "Sticker options"
 msgstr ""
 
 #: ink/board/sheets.lua
+#: ink/guide.lua
 #: ink/view/images.lua
 #: ink/view/stickers.lua
 #: ink/view/toolbar.lua
@@ -6173,6 +6317,7 @@ msgid "Strike"
 msgstr ""
 
 #: ink/board/sheets.lua
+#: ink/guide.lua
 msgid "String"
 msgstr ""
 
@@ -6191,6 +6336,7 @@ msgid "Study ahead"
 msgstr ""
 
 #: ink/cards/ui/deckview.lua
+#: ink/guide.lua
 msgid "Study all"
 msgstr ""
 
@@ -6294,6 +6440,10 @@ msgstr ""
 msgid "Take up a pen"
 msgstr ""
 
+#: ink/guide.lua
+msgid "Tap a highlight for its colours and Labels (what each colour means to you); there its start and end move a word at a time."
+msgstr ""
+
 #: ink/reader/inkview.lua
 msgid "Tap a highlight to change its colour or move its start and end."
 msgstr ""
@@ -6343,7 +6493,7 @@ msgid "Tap the pages to choose them."
 msgstr ""
 
 #: ink/guide.lua
-msgid "Tap to open, hold for rename, move, duplicate, export or delete. + makes a drawing, a notebook or a folder."
+msgid "Tap to open; hold for rename, move, cover or frame, export or delete. + New makes a drawing, notebook, board, deck or folder."
 msgstr ""
 
 #: ink/cards/ui/review.lua
@@ -6436,6 +6586,10 @@ msgstr ""
 
 #: ink/view/ocrapi.lua
 msgid "The API key from your account on the service, usually under API keys. It is only sent to the address above."
+msgstr ""
+
+#: ink/guide.lua
+msgid "The Board"
 msgstr ""
 
 #: ink/view/pencase.lua
@@ -6644,6 +6798,10 @@ msgstr ""
 #: ink/view/sync.lua
 #, lua-format
 msgid "The other reader's version: %1, %2"
+msgstr ""
+
+#: ink/guide.lua
+msgid "The other side later"
 msgstr ""
 
 #: ink/view/handwriting.lua
@@ -6926,6 +7084,10 @@ msgstr ""
 msgid "This notebook has no contents page yet: the page menu makes one."
 msgstr ""
 
+#: ink/view/document.lua
+msgid "This notebook is a deck of flashcards. Cards, in the bar at the bottom, reviews and studies it."
+msgstr ""
+
 #: ink/view/export.lua
 msgid "This page"
 msgstr ""
@@ -6979,6 +7141,10 @@ msgstr ""
 msgid "Tie to…"
 msgstr ""
 
+#: ink/guide.lua
+msgid "Tie two cards together with string, with a word on it if you like."
+msgstr ""
+
 #: ink/board/sheets.lua
 msgid "Tied to"
 msgstr ""
@@ -6993,6 +7159,10 @@ msgstr ""
 
 #: ink/board/sheets.lua
 msgid "Title"
+msgstr ""
+
+#: ink/guide.lua
+msgid "To a phone or computer"
 msgstr ""
 
 #: ink/board/sheets.lua
@@ -7153,6 +7323,7 @@ msgstr ""
 msgid "Two names look the same"
 msgstr ""
 
+#: ink/guide.lua
 #: main.lua
 msgid "Two pages side by side"
 msgstr ""
@@ -7234,6 +7405,10 @@ msgstr ""
 
 #: ink/board/sheets.lua
 msgid "Typed note"
+msgstr ""
+
+#: ink/guide.lua
+msgid "Under Book notes: the notes, or any notebook, beside or under the book. Hold the line between to resize; its gear has the rest."
 msgstr ""
 
 #: ink/view/textformat.lua
@@ -7484,6 +7659,10 @@ msgstr ""
 
 #: ink/cards/ui/review.lua
 msgid "Write first"
+msgstr ""
+
+#: ink/guide.lua
+msgid "Write in a deck"
 msgstr ""
 
 #: ink/reader/cardsbook.lua

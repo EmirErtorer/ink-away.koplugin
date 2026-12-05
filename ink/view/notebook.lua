@@ -868,6 +868,14 @@ function InkAwayView:notebookStyles()
     }
 end
 
+-- Is the open notebook a flashcard deck (saved, so Cards can find it)?
+function InkAwayView:nbIsDeck()
+    if not (self.notebook and self.doc_path) then return false end
+    if not (self.doc_written or Storage.exists(self.doc_path)) then return false end
+    local ok, yes = pcall(require("ink/cards/deck").isDeck, self.notebook)
+    return ok and yes or false
+end
+
 -- The notebook's bottom bar: the toolbar's height, icons and columns.
 function InkAwayView:paintNotebookBar(bb, x, y)
     local v = self.view
@@ -936,6 +944,16 @@ function InkAwayView:paintNotebookBar(bb, x, y)
     icon("newpage", icx)
     self._nb_overview = { x = math.floor(ocx - zone / 2), y = sy0, w = zone, h = h }
     self._nb_plus = { x = math.floor(icx - zone / 2), y = sy0, w = zone, h = h }
+    -- a deck: Cards (its Review and Study all) a column further out than the
+    -- overview, where there is room clear of Prev
+    self._nb_cards = nil
+    if self:nbIsDeck() then
+        local ccx = ocx - zone
+        if ccx - zone / 2 >= prev_cx + zone / 2 then
+            icon("cards", ccx)
+            self._nb_cards = { x = math.floor(ccx - zone / 2), y = sy0, w = zone, h = h }
+        end
+    end
     -- the counter opens the page menu; its tap zone spans the room between them
     local count_x = self._nb_overview.x + self._nb_overview.w
     self._nb_count = { x = count_x, y = sy0, w = math.max(1, self._nb_plus.x - count_x), h = h }

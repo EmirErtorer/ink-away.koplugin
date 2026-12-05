@@ -2342,7 +2342,7 @@ do
     view:closeSheet("_pen_dialog")
     view:openGuide("pens")
     button(view._guide, "Back").callback()
-    ok(view._guide_topic == nil and walkFind(view._guide, function(x) return x.text == "Export" end) ~= nil,
+    ok(view._guide_topic == nil and walkFind(view._guide, function(x) return x.text == "Export and sync" end) ~= nil,
         "guide: Back returns to the topics")
     -- every button in the guide, the first-open notice and the new sheets takes a
     -- tap (KOReader's tap highlight inverts a text button's label colour)
@@ -3943,7 +3943,8 @@ do
     -- a new folder from the header's + Folder, then a new drawing made inside it
     local plus_new
     for _, a in ipairs(lib.actions) do if a[1] == "+ New" then plus_new = a end end
-    ok(plus_new and plus_new[3] and #lib.actions == 4, "lib: one filled + New sits in the header, with Search, the cloud and the menu")
+    ok(plus_new and plus_new[3] and plus_new.short == "+" and #lib.actions == 5,
+        "lib: one filled + New sits in the header, with Cards, Search, the cloud and the menu")
     local cloud_btn
     for _, a in ipairs(lib.actions) do if a.icon and a.icon:find("cloud.svg", 1, true) then cloud_btn = a end end
     ok(cloud_btn ~= nil, "lib: a cloud icon opens the sync sheet, next to the menu")
@@ -6057,7 +6058,7 @@ do
     local view = InkAwayView:new{}
     UIManager:show(view)
     local styles = view:notebookStyles()
-    ok(styles[1][1] == "blank" and #styles == 18, "papers: blank comes first, eighteen in all")
+    ok(styles[1][1] == "blank" and #styles == 19, "papers: blank comes first, nineteen in all (flashcards last)")
     for _, s in ipairs(styles) do
         local bad = 0
         Template.render(s[1], 1072, 1448, 40, function(x, y, len)
@@ -7463,10 +7464,12 @@ do
     ok(shape(fit({ 80, 60, 90, 120 }, 260, 10, 30)) == "[1-2] 3 4", "crumbs: the folders nearest the one shown are kept")
     ok(shape(fit({ 80, 60, 90, 120 }, 170, 10, 30)) == "[1-3] 4", "crumbs: then … and the folder shown")
     local tight = fit({ 80, 60, 90, 300 }, 150, 10, 30, 40)
-    ok(shape(tight) == "[1-3] 4" and tight[2].w == 110, "crumbs: the folder shown shrinks to what is left")
-    tight = fit({ 80, 300 }, 50, 10, 30, 40)
-    ok(tight[2].w == 40, "crumbs: never below its least width")
-    ok(shape(fit({ 80, 120 }, 150, 10, 30)) == "[1-1] 2", "crumbs: one folder above folds into … too")
+    ok(shape(tight) == "4" and tight[1].w == 150, "crumbs: a name too long beside … is shown alone, cut to the room")
+    tight = fit({ 80, 100 }, 120, 10, 30, 40)
+    ok(shape(tight) == "2" and tight[1].w == 100, "crumbs: alone, it keeps its whole width when that fits")
+    tight = fit({ 80, 300 }, 30, 10, 30, 40)
+    ok(tight[1].w == 40, "crumbs: never below its least width")
+    ok(shape(fit({ 80, 120 }, 170, 10, 30)) == "[1-1] 2", "crumbs: one folder above folds into … too")
     -- the library builds the path, and each part goes to its folder
     local LIB = require("testenv").libraryDir() .. "/crumbstest"
     local Storage = require("ink/storage")

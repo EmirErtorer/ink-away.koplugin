@@ -342,8 +342,8 @@ msgid "(part)"
 msgstr "（部分）"
 
 #: ink/guide.lua
-msgid "+ in the pen menu asks for its kind (Fineliner, Ballpoint, Fountain, Pencil, Marker, Highlighter, Watercolor...), then its size and colour."
-msgstr "画笔菜单里的加号，可以选择笔类型（针管笔、圆珠笔、钢笔、铅笔、马克笔、荧光笔、水彩笔……），再设置粗细和颜色。"
+msgid "+ in the pen menu asks for its kind (Fineliner, Gel pen, Ballpoint, Fountain, Pencil, Marker, Highlighter...), then its size and colour."
+msgstr "笔菜单里的 + 先问种类（勾线笔、中性笔、圆珠笔、钢笔、铅笔、荧光马克笔、荧光笔……），再问粗细和颜色。"
 
 #: ink/cards/ui/home.lua
 #: ink/view/cards.lua
@@ -486,6 +486,14 @@ msgstr "横跨页面的分隔栏，放在选区顶部最近段落之前。"
 msgid "A blank page. Hold to start from a picture."
 msgstr "空白页。长按可从图片新建。"
 
+#: ink/guide.lua
+msgid "A board"
+msgstr "一块看板"
+
+#: ink/guide.lua
+msgid "A card with one side gets the other from the next thing you select: Answer to, or Add to a card for any card missing a side."
+msgstr "只有一面的卡片，会从你接下来选中的内容得到另一面：“答案”，或用“添加到卡片…”补上任何缺一面的卡片。"
+
 #: ink/view/library.lua
 msgid "A clip you paste or add to a page is copied into it first, so it stays. Only the clips left in this folder are removed."
 msgstr "粘贴或添加到页面的剪贴内容会先复制进页面内，不会丢失。只有保存在此文件夹里的剪贴素材才会被删除。"
@@ -498,6 +506,10 @@ msgstr "目录页"
 #, lua-format
 msgid "A copy of “%s” as it is now is kept."
 msgstr "保留一份“%s”当前状态的副本。"
+
+#: ink/guide.lua
+msgid "A deck is a notebook on flashcard paper: the question on the top half, the answer below. Decks live in Library, Flashcards."
+msgstr "卡组就是用抽认卡纸的笔记本：上半页是问题，下半页是答案。卡组放在 资料库 › 抽认卡。"
 
 #: ink/view/layers.lua
 #, lua-format
@@ -529,16 +541,12 @@ msgid "A highlighter stroke over text becomes the reader's own highlight of it, 
 msgstr "在文字上画荧光笔，会转为阅读器原生高亮，使用画笔颜色，在高亮列表里可见，字体缩放后依然跟随文字；画在空白处则保留手绘笔迹。"
 
 #: ink/guide.lua
-msgid "A highlighter stroke over text becomes the reader's own highlight, from the first word it touches to the last. Over empty space it stays ink."
-msgstr "在文字上画荧光笔，会转为原生高亮，覆盖划过的全部文字；画在空白处保留手绘笔迹。"
+msgid "A highlighter stroke over text becomes the reader's own highlight. Run it into the bottom corner to go on over the page turn."
+msgstr "荧光笔划过文字会变成阅读器自己的高亮。划到右下角可以翻页后接着划。"
 
 #: ink/view/sync.lua
 msgid "A large part of your notebooks will be removed in the cloud or on this reader. A safety copy is kept on this reader for 30 days."
 msgstr "云端或本机将删除大量笔记本内容，本机已生成安全备份，保留30天。"
-
-#: ink/guide.lua
-msgid "A line under the words shows what a highlighter stroke takes. Tap a highlight for its colours; there its start and end move a word at a time."
-msgstr "词语下方的线条显示荧光笔笔画会选中的内容。点按高亮可更改颜色，并在那里逐词移动其起点和终点。"
 
 #: ink/guide.lua
 msgid "A new pen"
@@ -588,6 +596,10 @@ msgstr "图钉标出《%s》的看板。"
 msgid "A pinboard beside the book. Select a passage and choose Add to board, write on it, and tie things together with string."
 msgstr "书旁的看板。选中一段文字并选择“加到看板”，在上面书写，用线把它们连起来。"
 
+#: ink/guide.lua
+msgid "A pinboard for a book"
+msgstr "一本书的软木看板"
+
 #: ink/view/updates.lua
 msgid "A prerelease is a test build. You can go back to the latest release from Settings, Updates."
 msgstr "预发布版是测试版本，你可以在设置-更新里切回正式版。"
@@ -633,6 +645,10 @@ msgstr "添加标签"
 #: ink/view/library.lua
 msgid "Add an icon…"
 msgstr "添加图标…"
+
+#: ink/guide.lua
+msgid "Add has sticky notes, typed notes, titles, pictures and stickers. Write anywhere on the board too."
+msgstr "“添加”里有便利贴、打字笔记、标题、图片和贴纸。也可以在看板上随处书写。"
 
 #: ink/view/images.lua
 msgid "Add image"
@@ -785,8 +801,8 @@ msgid "Annotate the book"
 msgstr "批注书籍"
 
 #: ink/guide.lua
-msgid "Annotations and book notes"
-msgstr "批注与书本笔记"
+msgid "Annotations and highlights"
+msgstr "批注与高亮"
 
 #: ink/view/trash.lua
 msgid "Annotations of a deleted book"
@@ -878,6 +894,10 @@ msgstr "装饰艺术风"
 msgid "Arts and Crafts"
 msgstr "工艺美术风"
 
+#: ink/guide.lua
+msgid "As PDF pages, one large page or a picture."
+msgstr "导出为 PDF 页面、一张大页面或一张图片。"
+
 #: ink/framecover.lua
 msgid "As drawn"
 msgstr "原样"
@@ -963,6 +983,10 @@ msgstr "圆珠笔、钢笔、书法笔、铅笔支持压感：画笔与输入设
 msgid "Band across the page"
 msgstr "页面横栏"
 
+#: ink/guide.lua
+msgid "Beside the book"
+msgstr "书本旁边"
+
 #: ink/framecover.lua
 #: ink/palette.lua
 msgid "Black"
@@ -1014,6 +1038,10 @@ msgstr "%s 中的看板"
 msgid "Board side"
 msgstr "看板位置"
 
+#: ink/guide.lua
+msgid "Board, in Ink Away's menu and quick menu: passages and notes beside the book, or over the whole screen. + New makes one too."
+msgstr "看板，在 Ink Away 菜单和快捷菜单里：书旁边或全屏的段落和笔记。“+ 新建”也能新建一块。"
+
 #: main.lua
 msgid "Board: passages, notes and string"
 msgstr "看板：段落、笔记和线"
@@ -1039,12 +1067,12 @@ msgid "Book ink, Delete all annotations on this book. They wait in the trash for
 msgstr "书本笔迹：删除本书全部批注，批注在回收站保留30天。"
 
 #: ink/guide.lua
-msgid "Book ink, Show ink while reading: off shows the plain book. Your ink stays."
-msgstr "书本笔迹：阅读时显示笔迹；关闭后只显示干净原文，笔迹不会丢失。"
+msgid "Book ink, Export: a PDF of the book as you read it, with your ink and highlights; a PDF can keep them as real annotations."
+msgstr "书本批注笔迹 › 导出：按你阅读时的样子导出书的 PDF，带笔迹和高亮；PDF 还能把它们保存为真正的批注。"
 
 #: ink/guide.lua
-msgid "Book ink, Toolbar: on the left, right, top or bottom."
-msgstr "书本笔迹：工具栏位置，左侧、右侧、顶部、底部。"
+msgid "Book ink, Toolbar: on the left, right, top or bottom. Show ink while reading, there too, hides your ink without losing it."
+msgstr "书本批注笔迹 › 工具栏：左、右、上或下。同一处的“阅读时显示笔迹”可隐藏笔迹而不丢失。"
 
 #: ink/guide.lua
 #: ink/launcher.lua
@@ -1214,6 +1242,7 @@ msgid "Card cancelled."
 msgstr "卡片已取消。"
 
 #: ink/cards/ui/home.lua
+#: ink/guide.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/notebook.lua
@@ -1227,6 +1256,10 @@ msgstr "卡片放在卡组里。给第一个卡组起个名字。"
 #: ink/view/cards.lua
 msgid "Cards come back just before you would forget them. Answer honestly: Again if you did not know it, Good if you did. The better you know a card, the longer it waits."
 msgstr "卡片会在你快要忘记时回来。如实作答：不记得选重来，记得选良好。你对一张卡片越熟，它等得越久。"
+
+#: ink/guide.lua
+msgid "Cards to learn by heart"
+msgstr "需要背下来的卡片"
 
 #: ink/view/library.lua
 msgid "Cards to learn by heart, each asked again when it is due"
@@ -1361,6 +1394,7 @@ msgstr "客户端ID"
 msgid "Client secret"
 msgstr "客户端密钥"
 
+#: ink/guide.lua
 #: ink/view/images.lua
 msgid "Clip the page"
 msgstr "截取页面"
@@ -1389,6 +1423,7 @@ msgstr "已经粘贴到页面里的剪贴素材会保留。"
 msgid "Close"
 msgstr "关闭"
 
+#: ink/guide.lua
 #: ink/view/library.lua
 #: ink/view/sync.lua
 msgid "Cloud sync"
@@ -1766,6 +1801,7 @@ msgstr "共享启动失败：阅读器没有可用端口。"
 msgid "Cover colour"
 msgstr "封面颜色"
 
+#: ink/guide.lua
 #: ink/view/selection.lua
 msgid "Cover-up card"
 msgstr "遮挡卡"
@@ -2002,8 +2038,8 @@ msgid "Deleted things stay here for %d days."
 msgstr "删除内容在此保留 %d 天。"
 
 #: ink/guide.lua
-msgid "Deleted things, a book's annotations too, wait 30 days and go back where they were."
-msgstr "删除内容（包括书本批注）保留30天，可恢复。"
+msgid "Deleted things, a book's annotations too, wait 30 days and go back where they were. Turn it off there to delete at once."
+msgstr "删除的东西（包括书的批注）会保留 30 天，可以放回原处。在那里关闭即可直接删除。"
 
 #: ink/cards/ui/deckview.lua
 #: ink/view/layers.lua
@@ -2201,6 +2237,10 @@ msgstr "绘图作品"
 msgid "Drawings and notebooks from the old “drawing projects” and “notebook projects” folders are now in the library."
 msgstr "原「绘图项目」和「笔记本项目」文件夹里的绘图与笔记本现已移入资料库。"
 
+#: ink/guide.lua
+msgid "Dropbox or Google Drive, from the cloud button in the Library: your notebooks, book notes and settings on every reader."
+msgstr "Dropbox 或 Google Drive，从资料库的云按钮进入：笔记本、书本笔记和设置在每台阅读器上同步。"
+
 #: ink/cards/ui/deckview.lua
 #: ink/cards/ui/home.lua
 msgid "Due"
@@ -2343,6 +2383,10 @@ msgid "Every card has both sides. A card made with one side shows here until the
 msgstr "每张卡片都有两面。只有一面的卡片会显示在这里，直到补上另一面。"
 
 #: ink/guide.lua
+msgid "Every card of a deck that isn't paused, due or not, without changing when they are due."
+msgstr "卡组里所有未暂停的卡片，不论是否到期，也不改变它们的到期时间。"
+
+#: ink/guide.lua
 msgid "Every drawing and notebook is a file that saves as you go. File has Rename, Duplicate, Export and New."
 msgstr "所有绘图和笔记本都是实时自动保存的文件。文件菜单提供重命名、复制、导出、新建功能。"
 
@@ -2410,7 +2454,6 @@ msgstr "实验性功能。转为文字会把套索选中的笔迹截图发送至
 msgid "Experimental. Convert to text sends a picture of the lassoed writing to your AI service and puts back the text it reads. Set the three below from your service's account and documentation, then lasso some writing and choose Convert to text, with Wi-Fi on."
 msgstr "实验性功能。转为文字会把套索选中的笔迹截图发送至你的AI服务，返回识别文本。根据服务商账号文档填写下方三项配置，开启Wi-Fi后，套索框选手写内容并选择转为文字即可。"
 
-#: ink/guide.lua
 #: ink/view/export.lua
 msgid "Export"
 msgstr "导出"
@@ -2434,6 +2477,14 @@ msgstr "导出PDF"
 #: ink/view/export.lua
 msgid "Export PNG"
 msgstr "导出PNG"
+
+#: ink/guide.lua
+msgid "Export a board"
+msgstr "导出看板"
+
+#: ink/guide.lua
+msgid "Export and sync"
+msgstr "导出与同步"
 
 #: ink/board/sheets.lua
 #: ink/view/export.lua
@@ -2474,6 +2525,10 @@ msgstr "导出看板"
 #: main.lua
 msgid "Export the book with its annotations…"
 msgstr "导出带批注的本书…"
+
+#: ink/guide.lua
+msgid "Export the book's ink"
+msgstr "导出书的笔迹"
 
 #: ink/view/export.lua
 msgid "Export the folder as PDF"
@@ -2546,6 +2601,10 @@ msgstr ""
 #: ink/view/toolbar.lua
 msgid "File"
 msgstr "文件"
+
+#: ink/guide.lua
+msgid "File, Export, Send to phone or computer: scan the code and the page opens on any device on the same Wi-Fi."
+msgstr "文件 › 导出 › 发送到手机或电脑：扫码后，同一 Wi-Fi 下的任何设备都能打开页面。"
 
 #: ink/guide.lua
 msgid "File, Export: transparent or white, the whole page or an area you pick, with or without the grid."
@@ -2630,6 +2689,7 @@ msgid "Flashcard deck"
 msgstr "抽认卡组"
 
 #: ink/cards/ui/home.lua
+#: ink/guide.lua
 #: ink/launcher.lua
 #: ink/view/cards.lua
 #: ink/view/notebook.lua
@@ -2655,6 +2715,10 @@ msgstr "悬浮边框"
 #: ink/view/stickers.lua
 msgid "Folder"
 msgstr "文件夹"
+
+#: ink/guide.lua
+msgid "Folder colours"
+msgstr "文件夹颜色"
 
 #: ink/view/library.lua
 msgid "Folder icon"
@@ -2700,9 +2764,17 @@ msgstr "字体大小"
 msgid "Font: %s"
 msgstr "字体：%s"
 
+#: ink/guide.lua
+msgid "For a PDF or comic, in the book's Ink Away menu: always, or only in landscape."
+msgstr "PDF 或漫画，在书的 Ink Away 菜单里：始终，或仅在横屏时。"
+
 #: main.lua
 msgid "For a book with a cover: the pairs then start from its second page."
 msgstr "带封面的书籍，分页配对从第二页开始。"
+
+#: ink/guide.lua
+msgid "For left-handed writers: the split screen's gear, Side by side, Notes side."
+msgstr "左撇子用：分屏的齿轮 › 左右并排 › 笔记位置。"
 
 #: ink/guide.lua
 msgid "For pen readers: rest your hand while you write. Finger on the page sets what a finger does then."
@@ -2759,6 +2831,10 @@ msgstr "来自资料库 → 已导入 → 图片。"
 msgid "From a PDF…"
 msgstr "从PDF新建…"
 
+#: ink/guide.lua
+msgid "From a book"
+msgstr "从书中制卡"
+
 #: ink/view/notebook.lua
 msgid "From a template…"
 msgstr "从模板新建…"
@@ -2766,6 +2842,10 @@ msgstr "从模板新建…"
 #: ink/view/notebook.lua
 msgid "From template…"
 msgstr "从模板…"
+
+#: ink/guide.lua
+msgid "From the Library, the quick menu or a gesture: what is due today and your decks. In an open deck, Cards is in the bar at the bottom."
+msgstr "从资料库、快捷菜单或手势打开：今天到期的卡片和你的卡组。打开卡组时，“卡片”在底部栏。"
 
 #: ink/view/images.lua
 msgid "From this reader"
@@ -2953,6 +3033,7 @@ msgid "Handwriting"
 msgstr "手写"
 
 #: ink/board/sheets.lua
+#: ink/guide.lua
 #: ink/reader/hlcolour.lua
 #: ink/reader/hlnotes.lua
 msgid "Handwritten note"
@@ -3053,6 +3134,10 @@ msgid "Hold a colour you added to remove it."
 msgstr "长按你添加的颜色进行删除。"
 
 #: ink/guide.lua
+msgid "Hold a folder for Colour and icon."
+msgstr "长按文件夹，选择“颜色与图标”。"
+
+#: ink/guide.lua
 msgid "Hold a folder in the Library, Export as PDF."
 msgstr "在资料库长按文件夹，可导出为PDF。"
 
@@ -3072,13 +3157,13 @@ msgstr "长按贴纸可将其移入文件夹。"
 msgid "Hold anywhere to add a note, a title or a picture, or just write."
 msgstr "在任意处长按可添加笔记、标题或图片，或者直接书写。"
 
-#: ink/guide.lua
-msgid "Hold inside the text box you are writing in."
-msgstr "在输入文本框内长按。"
-
 #: ink/view/pencase.lua
 msgid "Hold still to straighten"
 msgstr "停笔自动规整图形"
+
+#: ink/guide.lua
+msgid "Hold the Lasso button for Make room: draw a box and the text moves out of it, for a sticker, a picture or a note."
+msgstr "长按套索按钮选“腾出空间”：画一个框，文字就会让开，用来放贴纸、图片或笔记。"
 
 #: ink/board/sheets.lua
 msgid "Hold the line between the book and the board, then drag it to give either more room."
@@ -3146,6 +3231,10 @@ msgstr "图片：从本地文件或网络添加。支持移动、缩放、旋转
 #: ink/guide.lua
 msgid "Image, Background puts a picture behind the page. Hold New drawing to start a drawing from one."
 msgstr "图片 → 背景：将图片置于页面底层。长按新建绘图，可以以该图片为底图绘图。"
+
+#: ink/guide.lua
+msgid "Image, Clip the page copies part of the page as a picture, to paste into a notebook."
+msgstr "图片 › 截取页面：把页面的一部分复制为图片，可粘贴到笔记本。"
 
 #: ink/guide.lua
 msgid "Import a PDF to write on its pages, then export it back to PDF."
@@ -3309,8 +3398,8 @@ msgid "Ink shows with the Boox's fast black-and-white refresh as you write, and 
 msgstr "书写时Boox黑白快速刷新显示墨迹，笔停下后渲染灰度与彩色。"
 
 #: ink/guide.lua
-msgid "Ink stays with the words when the font changes. Also in the reader menu: Tools, Ink Away."
-msgstr "更改字体时，墨迹会跟随文字位置。阅读器菜单：工具 → Ink Away。"
+msgid "Ink stays with the words when the font changes. Also in the reader menu: Tools, Ink Away, or Ink Away's icon in the top menu."
+msgstr "改变字体时笔迹跟着文字走。也可在阅读器菜单：工具 › Ink Away，或顶部菜单的 Ink Away 图标。"
 
 #: ink/view/notebook.lua
 msgid "Insert before"
@@ -3540,6 +3629,10 @@ msgid "Lasso a diagram and choose Cover-up card, then drag over the parts to hid
 msgstr "用套索圈出一张图，选择遮挡卡，然后在要遮挡的部分上拖动。每个部分单独提问。"
 
 #: ink/guide.lua
+msgid "Lasso a diagram and pick Cover-up card, then drag a box over each label: each is asked on its own."
+msgstr "用套索圈住图示，选“遮挡卡”，再在每个标签上拖一个框：每个标签单独提问。"
+
+#: ink/guide.lua
 msgid "Lasso printed handwriting and Convert to text makes it a text box. One undo brings the writing back."
 msgstr "套索选中手写笔迹，选择转为文字，生成文本框；撤销一次即可恢复原始笔迹。"
 
@@ -3550,6 +3643,10 @@ msgstr "在任意页面用套索圈出手写内容，然后选择制作卡片。
 #: ink/view/cards.lua
 msgid "Lasso the answer"
 msgstr "用套索选答案"
+
+#: ink/guide.lua
+msgid "Lasso writing and pick Make card, then lasso its answer, on this page or another, or leave it for later."
+msgstr "用套索圈住手写内容，选“制作卡片”，再圈出答案（本页或其他页），或留到以后。"
 
 #: ink/view/cards.lua
 msgid "Lasso writing on any page and choose Make card. Choose the answer the same way, or write it later."
@@ -3838,11 +3935,13 @@ msgstr "生成目录页"
 msgid "Make a copy"
 msgstr "复制画笔"
 
+#: ink/guide.lua
 #: ink/view/cards.lua
 #: ink/view/selection.lua
 msgid "Make card"
 msgstr "制作卡片"
 
+#: ink/guide.lua
 #: ink/reader/roomsui.lua
 #: ink/reader/roomtool.lua
 #: ink/view/selection.lua
@@ -4482,6 +4581,14 @@ msgstr "本机和云端的笔记本维持现状，同步暂停。你可以随时
 msgid "Notes"
 msgstr "便签贴纸"
 
+#: ink/guide.lua
+msgid "Notes and pictures"
+msgstr "笔记与图片"
+
+#: ink/guide.lua
+msgid "Notes on the left"
+msgstr "笔记在左边"
+
 #: ink/reader/notesview.lua
 msgid "Notes page"
 msgstr "笔记页面"
@@ -4497,6 +4604,14 @@ msgstr "用线连起来的笔记、图片和段落"
 #: ink/view/images.lua
 msgid "Notes, speech bubbles, marks and your own."
 msgstr "便签、对话框、标记和自定义贴纸。"
+
+#: ink/guide.lua
+msgid "Notes, speech bubbles, marks, tape and little pictures; what you write on a note moves with it. Mine holds your own pictures."
+msgstr "便利贴、对话气泡、标记、胶带和小图；写在便利贴上的内容会跟着它移动。“我的贴纸”放你自己的图片。"
+
+#: ink/guide.lua
+msgid "Notes, split screen and rooms"
+msgstr "笔记、分屏与腾出空间"
 
 #: ink/actions.lua
 #: ink/view/pencase.lua
@@ -4818,6 +4933,10 @@ msgid "PDF type"
 msgstr "PDF类型"
 
 #: ink/guide.lua
+msgid "PDF, PNG, Wi-Fi and the cloud"
+msgstr "PDF、PNG、Wi-Fi 与云端"
+
+#: ink/guide.lua
 msgid "PDFs"
 msgstr "PDF文档"
 
@@ -4832,10 +4951,6 @@ msgstr "PNG"
 #: ink/view/export.lua
 msgid "PNG images"
 msgstr "PNG图片"
-
-#: ink/guide.lua
-msgid "PNG, PDF and more"
-msgstr "PNG、PDF等格式"
 
 #: ink/view/settings.lua
 msgid "Page"
@@ -5027,10 +5142,6 @@ msgstr "任意位置粘贴"
 msgid "Paste here"
 msgstr "粘贴到此处"
 
-#: ink/guide.lua
-msgid "Paste into text"
-msgstr "粘贴进文本框"
-
 #: ink/view/lasso.lua
 msgid "Paste where it was"
 msgstr "原位粘贴"
@@ -5177,6 +5288,11 @@ msgstr "页面截图。"
 msgid "Pictures: %d"
 msgstr "图片：%d"
 
+#: ink/guide.lua
+msgid "Pin a passage"
+msgstr "钉住一段文字"
+
+#: ink/guide.lua
 #: ink/view/selection.lua
 msgid "Pin to this page"
 msgstr "固定在本页"
@@ -5307,8 +5423,8 @@ msgid "Quick notes for the book you're reading, in a window over the page, with 
 msgstr "悬浮窗口为当前书籍快速记笔记，每章独立一页。"
 
 #: ink/guide.lua
-msgid "Quick notes for the book, a page for each chapter. Split screen, under it in Ink Away's menu, puts them beside the book; hold the line between to resize."
-msgstr "本书的快速笔记，每章一页。Ink Away 菜单中其下方的“分屏”可将笔记放在书旁；长按中间的分隔线可调整大小。"
+msgid "Quick notes for the book, a page for each chapter, in Ink Away's menu."
+msgstr "书的速记，每章一页，在 Ink Away 菜单里。"
 
 #: ink/view/export.lua
 msgid "Range"
@@ -5325,10 +5441,6 @@ msgstr "识别手写文字"
 #: ink/view/handwriting.lua
 msgid "Reading the writing…"
 msgstr "正在识别手写文字…"
-
-#: ink/guide.lua
-msgid "Reading without ink"
-msgstr "纯阅读模式（关闭笔迹）"
 
 #: ink/view/textformat.lua
 msgid "Reads down"
@@ -5493,6 +5605,7 @@ msgid "Resume"
 msgstr "继续"
 
 #: ink/cards/ui/review.lua
+#: ink/guide.lua
 #: ink/view/cards.lua
 msgid "Review"
 msgstr "复习"
@@ -5505,6 +5618,14 @@ msgstr "复习 %d 张"
 #: ink/cards/ui/home.lua
 msgid "Review all"
 msgstr "全部复习"
+
+#: ink/view/library.lua
+msgid "Review and study"
+msgstr "复习与学习"
+
+#: ink/guide.lua
+msgid "Review asks the cards that are due. Write first lets you answer by hand before you look; then say how well you knew it."
+msgstr "“复习”会问到期的卡片。用“先写”可以先手写答案再看；然后选你记得多好。"
 
 #: ink/view/cards.lua
 msgid "Review now"
@@ -5766,6 +5887,22 @@ msgstr "全选"
 msgid "Select and edit"
 msgstr "选中并编辑"
 
+#: ink/guide.lua
+msgid "Select something and pick Pin to this page: it stays on that page when the font changes, instead of following the text."
+msgstr "选中内容后选“固定在本页”：改变字体时它留在这一页，而不跟着文字走。"
+
+#: ink/guide.lua
+msgid "Select words and pick Add to board. A pin shows in the book's margin; tap it to peek at the card."
+msgstr "选中文字后选“加到看板”。书的页边会出现一枚图钉；点它可预览卡片。"
+
+#: ink/guide.lua
+msgid "Select words and pick Handwritten note, next to Add note: a small window to write in, kept with the book's notes."
+msgstr "选中文字后选“手写批注”（在“添加笔记”旁）：一个小窗口供你书写，保存在书本笔记里。"
+
+#: ink/guide.lua
+msgid "Select words in a book and pick Flashcard: the passage as the question, as the answer, or with [bracketed] words hidden."
+msgstr "在书中选中文字后选“抽认卡”：把这段作为问题、答案，或隐藏[方括号]里的词。"
+
 #: ink/view/cards.lua
 msgid "Selection as the answer"
 msgstr "选中内容作为答案"
@@ -5836,6 +5973,10 @@ msgid "Settings, Ghosting: a full refresh every few strokes clears the faint mar
 msgstr "设置 - 残影清除：每画几笔就全屏刷新，快速消除快速绘图留下的淡痕。下方的刷新屏幕按钮可以立即执行一次刷新。"
 
 #: ink/guide.lua
+msgid "Settings, Screen: zoomed in, the ink is drawn again at that size, so it stays smooth. Older readers may find it slower."
+msgstr "设置 › 屏幕：放大时按该尺寸重新绘制笔迹，保持平滑。较旧的阅读器可能变慢。"
+
+#: ink/guide.lua
 msgid "Settings, Updates: the latest release, and prereleases apart. Once a day, opening on Wi-Fi, Ink Away looks; a dot on Settings means news."
 msgstr "设置 - 更新：区分正式版和预发布版。在Wi-Fi环境下打开时，Ink Away每日自动检查一次；设置上出现圆点代表有更新。"
 
@@ -5869,6 +6010,7 @@ msgstr "形状"
 msgid "Shapes, text and pictures"
 msgstr "形状、文字与图片"
 
+#: ink/guide.lua
 #: ink/view/settings.lua
 msgid "Sharp ink when zoomed in"
 msgstr "放大时墨迹清晰"
@@ -6036,6 +6178,7 @@ msgstr "右侧留白"
 msgid "Space on the right, beside the paragraphs the box covers."
 msgstr "在文本框覆盖段落的右侧留出空白。"
 
+#: ink/guide.lua
 #: ink/launcher.lua
 #: ink/reader/notesview.lua
 msgid "Split screen"
@@ -6126,6 +6269,7 @@ msgid "Sticker options"
 msgstr "贴纸选项"
 
 #: ink/board/sheets.lua
+#: ink/guide.lua
 #: ink/view/images.lua
 #: ink/view/stickers.lua
 #: ink/view/toolbar.lua
@@ -6219,6 +6363,7 @@ msgid "Strike"
 msgstr "删除线"
 
 #: ink/board/sheets.lua
+#: ink/guide.lua
 msgid "String"
 msgstr "线"
 
@@ -6237,6 +6382,7 @@ msgid "Study ahead"
 msgstr "提前学习"
 
 #: ink/cards/ui/deckview.lua
+#: ink/guide.lua
 msgid "Study all"
 msgstr "全部学习"
 
@@ -6340,6 +6486,10 @@ msgstr "从此笔记本中移出这些页面"
 msgid "Take up a pen"
 msgstr "拿起笔"
 
+#: ink/guide.lua
+msgid "Tap a highlight for its colours and Labels (what each colour means to you); there its start and end move a word at a time."
+msgstr "点高亮查看它的颜色和标签（每种颜色对你的含义）；在那里可逐词调整起止位置。"
+
 #: ink/reader/inkview.lua
 msgid "Tap a highlight to change its colour or move its start and end."
 msgstr "点按高亮可更改颜色，或移动其起点和终点。"
@@ -6389,8 +6539,8 @@ msgid "Tap the pages to choose them."
 msgstr "点按页面以选择。"
 
 #: ink/guide.lua
-msgid "Tap to open, hold for rename, move, duplicate, export or delete. + makes a drawing, a notebook or a folder."
-msgstr "点击打开；长按可重命名、移动、复制、导出或删除。加号新建绘图、笔记本或文件夹。"
+msgid "Tap to open; hold for rename, move, cover or frame, export or delete. + New makes a drawing, notebook, board, deck or folder."
+msgstr "点按打开；长按可重命名、移动、封面或画框、导出、删除。“+ 新建”可建绘图、笔记本、看板、卡组或文件夹。"
 
 #: ink/cards/ui/review.lua
 msgid "Tap to see the answer"
@@ -6483,6 +6633,10 @@ msgstr "角落加减号缩放；也可以双指捏合缩放。"
 #: ink/view/ocrapi.lua
 msgid "The API key from your account on the service, usually under API keys. It is only sent to the address above."
 msgstr "该服务账号的API密钥，一般在API密钥页面。密钥仅发送至上方填写的地址。"
+
+#: ink/guide.lua
+msgid "The Board"
+msgstr "看板"
 
 #: ink/view/pencase.lua
 msgid "The Boox draws the pen's ink itself as you write, as its own notes app does, and Ink Away puts your pen's real colour and texture in place when the pen lifts. Turn it off if ink stays behind where it shouldn't."
@@ -6693,6 +6847,10 @@ msgstr "链接指向的笔记本不存在。"
 #, lua-format
 msgid "The other reader's version: %1, %2"
 msgstr "其他设备版本：%1，%2"
+
+#: ink/guide.lua
+msgid "The other side later"
+msgstr "另一面以后再补"
 
 #: ink/view/handwriting.lua
 msgid "The page changed. Please read the writing again."
@@ -6981,6 +7139,10 @@ msgstr "该图层已经在最顶层。"
 msgid "This notebook has no contents page yet: the page menu makes one."
 msgstr "该笔记本暂无目录页，可在页面菜单生成。"
 
+#: ink/view/document.lua
+msgid "This notebook is a deck of flashcards. Cards, in the bar at the bottom, reviews and studies it."
+msgstr "这本笔记本是一个抽认卡组。底部栏的“卡片”可以复习和学习它。"
+
 #: ink/view/export.lua
 msgid "This page"
 msgstr "本页"
@@ -7034,6 +7196,10 @@ msgstr "整理"
 msgid "Tie to…"
 msgstr "连到…"
 
+#: ink/guide.lua
+msgid "Tie two cards together with string, with a word on it if you like."
+msgstr "用线把两张卡片连起来，愿意的话还可在线上写字。"
+
 #: ink/board/sheets.lua
 msgid "Tied to"
 msgstr "连到"
@@ -7049,6 +7215,10 @@ msgstr "提示"
 #: ink/board/sheets.lua
 msgid "Title"
 msgstr "标题"
+
+#: ink/guide.lua
+msgid "To a phone or computer"
+msgstr "发送到手机或电脑"
 
 #: ink/board/sheets.lua
 msgid "To back"
@@ -7208,6 +7378,7 @@ msgstr "两个文件名仅大小写不同，云端视为同一个文件。"
 msgid "Two names look the same"
 msgstr "两个名称看起来相同"
 
+#: ink/guide.lua
 #: main.lua
 msgid "Two pages side by side"
 msgstr "双页并排"
@@ -7290,6 +7461,10 @@ msgstr "改用手动输入验证码"
 #: ink/board/sheets.lua
 msgid "Typed note"
 msgstr "打字笔记"
+
+#: ink/guide.lua
+msgid "Under Book notes: the notes, or any notebook, beside or under the book. Hold the line between to resize; its gear has the rest."
+msgstr "在“书本笔记”下：笔记或任意笔记本，放在书旁或书下。长按中间的分隔线可调整大小；其余选项在齿轮里。"
 
 #: ink/view/textformat.lua
 msgid "Underline"
@@ -7540,6 +7715,10 @@ msgstr "在本页书写绘图"
 #: ink/cards/ui/review.lua
 msgid "Write first"
 msgstr "先写"
+
+#: ink/guide.lua
+msgid "Write in a deck"
+msgstr "在卡组里书写"
 
 #: ink/reader/cardsbook.lua
 #: ink/view/cards.lua

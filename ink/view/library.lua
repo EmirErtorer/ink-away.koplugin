@@ -106,6 +106,11 @@ function InkAwayView:libraryItems(dir)
     local folders, docs, pics = Library.list(dir, self:libraryDir(), self:getSetting("inkaway_library_sort"))
     local looks = self:folderLooks(dir, folders)
     local items = {}
+    if self:inDeckFolder(dir) then
+        -- (the decks' folder starts with the way to review them)
+        items[1] = { label = _("Review and study"), icon = self:iconPath("cards"), action = function()
+            self:openCards() end }
+    end
     for _, f in ipairs(folders) do
         items[#items + 1] = { label = f.name, path = f.path, folder = true, look = FolderLook.clean(looks[f.name]) }
     end
@@ -146,8 +151,10 @@ function InkAwayView:openLibrary(dir, over_grid)
         empty_text = _("Nothing here yet. Make a drawing, a notebook or a folder with + New."),
         actions = {
             -- one button for what can be made here, so a folder's name has room
-            { "+ " .. _("New"), function() self:libraryNewSheet() end, true },
-            { _("Cards"), function() self:openCards() end, icon = self:iconPath("cards") },
+            { "+ " .. _("New"), function() self:libraryNewSheet() end, true, short = "+" },
+            -- (named, not only an icon: Review and Study all are found here)
+            { _("Cards"), function() self:openCards() end, icon = self:iconPath("cards"),
+                labelled = not self:inDeckFolder(dir) },   -- (in Flashcards its first tile says so, and the name needs the room)
             { _("Search"), function() self:openSearch("library") end, icon = self:iconPath("search") },
             { _("Cloud sync"), function() self:openSync() end, icon = self:iconPath("cloud") },
             { "\u{22EF}", function() self:libraryMenu() end },
@@ -172,6 +179,9 @@ function InkAwayView:libraryGo(dir)
     local lib = self._library
     if not lib then return self:openLibrary(dir) end
     self._lib_dir = dir
+    for _i, act in ipairs(lib.actions or {}) do   -- (Cards: named outside Flashcards)
+        if act.icon == self:iconPath("cards") then act.labelled = not self:inDeckFolder(dir) end
+    end
     lib.gpage = 0
     lib.on_back = (dir ~= self:libraryDir()) and function() self:libraryGo(Storage.dirName(self._lib_dir)) end or nil
     lib.on_back_top = (dir ~= self:libraryDir()) and function() self:libraryGo(self:libraryDir()) end or nil
@@ -186,6 +196,7 @@ end
 
 -- A tap on a card: into a folder, or open a document and close the library.
 function InkAwayView:libraryPick(it)
+    if it.action then return it.action() end
     if it.folder then return self:libraryGo(it.path) end
     if it.picture then return self:viewPicture(it.path) end
     -- (a board opens over the library, which is there again when it closes)
@@ -357,6 +368,7 @@ end
 
 -- The menu of one card, from a hold: a sheet of its actions, each with its icon.
 function InkAwayView:libraryItemMenu(it)
+    if it.action then return it.action() end
     local function act(text, icon, fn) return { text, fn, icon = icon } end
     local open = act(_("Open"), "open", function() self:libraryPick(it) end)
     local rename = act(_("Rename\u{2026}"), "rename", function() self:promptRenameItem(it) end)

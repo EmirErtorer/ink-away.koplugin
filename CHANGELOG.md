@@ -19,8 +19,9 @@ versions marked *Prerelease* were test builds.
   with words hidden), or from a card on the Board. A card made with one side
   can get the other from anything selected later: the next card menu offers
   Answer to (or Question for) that card, and Add to a card lists every card
-  still missing a side. The Flashcards folder holds decks only. Cards opens from the
-  library, the quick menu, a book's Ink Away menu or a gesture: today's
+  still missing a side. The Flashcards folder holds decks only, and starts with
+  a Review and study tile. Cards opens from the library (its Cards button), an
+  open deck's page bar, the quick menu, a book's Ink Away menu or a gesture: today's
   reviews, a streak, decks as stacks in their own colour or the theme colour,
   grouped by folder, and each deck's cards, numbers and week ahead. Review
   shows each card as a ticket with its answer face down, with Write first to
@@ -63,6 +64,15 @@ versions marked *Prerelease* were test builds.
   lasso, layers and the eraser treat it as any pen. Not among the starting pens:
   in the pen settings (tap the pen button again), add a pen or change a pen's
   kind, and Gel pen is under Write, next to Fineliner. Asked for on Reddit.
+
+### Changed
+
+- The Guide (Settings, Guide) covers what came since it was written: new topics
+  for Flashcards, the Board and Beside the book (split screen, notes on the
+  left, Make room, pins, two pages), and cards for stickers, the Gel pen, sharp
+  zoom, covers, folder colours, the trash switch, handwritten notes on
+  highlights, highlight labels, screen clips, book export, sending to a phone
+  and cloud sync.
 
 ### Fixed
 

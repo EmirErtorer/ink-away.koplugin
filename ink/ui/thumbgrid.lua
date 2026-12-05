@@ -47,7 +47,9 @@ local ThumbGrid = InputContainer:extend{
     on_crumbs_more = nil, -- function(crumbs): a tap on the "…" pill that stands for the
                         -- folders left out where the path is too long for the bar
     on_close = nil,     -- function() once the grid has closed
-    actions = nil,      -- header buttons left of the close pill: { { label, cb, dark, icon = svg path }, ... }
+    actions = nil,      -- header buttons left of the close pill: { { label, cb, dark, icon = svg path, labelled, short }, ... }
+                        -- (labelled: the icon and its label, not the icon alone; short: the
+                        -- label when the bar is crowded, labelled icons then going bare too)
     close_label = nil,  -- the close pill's text (Close by default)
     empty_text = nil,   -- shown when there are no items
     folder_icon = nil,  -- path of the SVG drawn on folder cards
@@ -255,10 +257,13 @@ function ThumbGrid.fitCrumbs(ws, room, sep, ell, min_cur)
         for k = n - m, n do list[#list + 1] = part(k) end
         if width(list) <= room then return list end
     end
-    -- "…" and the folder shown, shortened when even that is too long
+    -- "…" and the folder shown; when its name doesn't fit beside "…", the name
+    -- alone (the back arrow goes up), shortened when even that is too long
     local list = { { more = true, from = 1, to = n - 1, w = ell }, part(n) }
-    if width(list) > room then list[2].w = math.max(min_cur or 0, room - ell - sep) end
-    return list
+    if width(list) <= room then return list end
+    local cur = part(n)
+    cur.w = math.max(min_cur or 0, math.min(ws[n], room))
+    return { cur }
 end
 
 -- The path of the folder shown, at `x0` in the top bar, in `room` pixels: the
@@ -283,7 +288,7 @@ function ThumbGrid:paintCrumbs(bb, x0, y, room)
     end
     local ws = {}
     for k = 1, n - 1 do ws[k] = textW(crumbs[k][1], cface, false, cap_a) + 2 * pad end
-    ws[n] = textW(crumbs[n][1], tface, true, cap_c)
+    ws[n] = textW(crumbs[n][1], tface, true, math.max(cap_c, room))
     local sep_w = textW("\u{203A}", cface, false) + S(10)
     local ell_w = textW("\u{2026}", cface, false) + 2 * pad
     local parts = ThumbGrid.fitCrumbs(ws, room, sep_w, ell_w, S(40))
@@ -343,12 +348,32 @@ function ThumbGrid:paintTo(bb, x, y)
     local pface = Font:getFace("cfont", 15)
     local right = x + sw - self.pad
     local accent = Accent.get()
-    local function pill(text, dark, icon)
+    -- a crowded bar (a narrow screen, a long path) gets the short forms of its
+    -- buttons, so the folder's name keeps room to be read
+    local compact = false
+    do
+        local used = 0
+        local function w(text, icon, labelled)
+            local t = TextWidget:new{ text = text, face = pface, bold = true }
+            local tw = t:getSize().w
+            t:free()
+            local glyph = icon or (#text <= 4 and not text:find("%w"))
+            return ((icon and labelled) and (S(58) + tw) or icon and S(52)
+                or math.max(glyph and S(52) or S(84), tw + S(22))) + S(6)
+        end
+        used = w(self.close_label or _("Close"))
+        for _i, a in ipairs(self.actions or {}) do used = used + w(a[1], a.icon, a.labelled) end
+        local left = sw - 2 * self.pad - used - (self.on_back and S(40) or 0)
+        compact = self.crumbs and #self.crumbs > 1 and left < S(190) or left < S(110)
+    end
+    local function pill(text, dark, icon, labelled)
         local t = TextWidget:new{ text = text, face = pface, bold = true }
         -- a word gets a pill at least as wide as "Close"; a lone symbol or an
-        -- icon a small one
+        -- icon a small one; a labelled icon the icon and the word
         local glyph = icon or (#text <= 4 and not text:find("%w"))
-        local w = icon and S(52) or math.max(glyph and S(52) or S(84), t:getSize().w + S(22))
+        local tw = t:getSize().w
+        local w = (icon and labelled) and (S(22) + S(8) + tw + S(28))
+            or icon and S(52) or math.max(glyph and S(52) or S(84), tw + S(22))
         t:free()
         right = right - w
         if dark then
@@ -356,7 +381,13 @@ function ThumbGrid:paintTo(bb, x, y)
             if accent.custom then keep(right, pill_y, w, pill_h, S(11)) end
         else bb:paintRoundedRect(right, pill_y, w, pill_h, CARD, S(11)) end
         local ib = icon and not dark and self:iconTile(icon, S(22), "_icon " .. icon)
-        if ib then
+        if ib and labelled then
+            local ix = right + S(14)
+            bb:blitFrom(ib, ix, math.floor(pill_y + (pill_h - ib:getHeight()) / 2), 0, 0, ib:getWidth(), ib:getHeight())
+            local lt = TextWidget:new{ text = text, face = pface, bold = true, fgcolor = BLACK }
+            lt:paintTo(bb, ix + ib:getWidth() + S(8), math.floor(pill_y + (pill_h - lt:getSize().h) / 2))
+            lt:free()
+        elseif ib then
             bb:blitFrom(ib, math.floor(right + (w - ib:getWidth()) / 2),
                 math.floor(pill_y + (pill_h - ib:getHeight()) / 2), 0, 0, ib:getWidth(), ib:getHeight())
         else
@@ -370,7 +401,7 @@ function ThumbGrid:paintTo(bb, x, y)
     self._actions = {}
     for i = #(self.actions or {}), 1, -1 do
         local a = self.actions[i]
-        self._actions[i] = pill(a[1], a[3], a.icon)
+        self._actions[i] = pill(compact and a.short or a[1], a[3], a.icon, a.labelled and not compact)
     end
     local tx = x + self.pad
     self._back = nil
