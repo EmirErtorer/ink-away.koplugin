@@ -821,6 +821,27 @@ do
     view:onGesture({ ges = "tap", pos = { x = 300, y = 200 } })
     view:onGesture({ ges = "tap", pos = { x = v.area_x + 50, y = v.area_y + 50 } })
     ok(#book.ui.got == got0 + 2, "split: a tap on the notes right after one on the book is the notes'")
+    -- the writing hand resting on the book (Reddit: words looked up while
+    -- writing on a Scribe): kept from the reader while the pen is near, for the
+    -- whole contact, as on the notes; the pen itself still works the book
+    local pr0, rf0 = view.palm_reject, view._reject_finger
+    view.palm_reject, view._reject_finger = true, true
+    got0 = #book.ui.got
+    view:onGesture({ ges = "touch", pos = { x = 300, y = 200 } })
+    view._reject_finger = false   -- the pen lifts before the hold comes
+    view:onGesture({ ges = "hold", pos = { x = 300, y = 200 } })
+    view:onGesture({ ges = "hold_release", pos = { x = 300, y = 200 } })
+    ok(#book.ui.got == got0, "split: a palm on the book while writing never reaches the reader")
+    view._reject_finger = true
+    view._pen_ui = { x0 = 300, y0 = 200, x = 300, y = 200 }
+    view:onGesture({ ges = "touch", pos = { x = 300, y = 200 } })
+    view:onGesture({ ges = "tap", pos = { x = 300, y = 200 } })
+    ok(#book.ui.got == got0 + 2, "split: the pen tapping the book is the reader's")
+    view._pen_ui, view._reject_finger = nil, false
+    view:onGesture({ ges = "touch", pos = { x = 300, y = 200 } })
+    view:onGesture({ ges = "tap", pos = { x = 300, y = 200 } })
+    ok(#book.ui.got == got0 + 4, "split: with the pen away a finger on the book is the reader's")
+    view.palm_reject, view._reject_finger = pr0, rf0
     -- page buttons turn the book
     view:onIaKeyFwd(); view:onIaKeyBack()
     ok(book.turns[1] == 1 and book.turns[2] == -1, "split: the page turn buttons turn the book's pages")

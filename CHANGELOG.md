@@ -31,6 +31,12 @@ versions marked *Prerelease* were test builds.
   this one. The window used this screen's page size, so the page was cut off on
   the right and a black band showed under it. It now shows the page whole, in
   its own shape, as the app and the split screen already did.
+- Words picked out and looked up in the book while writing beside it in split
+  screen (Scribe). Palm rejection only kept the hand off the notes: a touch on
+  the book went straight to the reader. Now, while the pen is down, hovering
+  or just lifted, a finger touch on the book is kept from it for its whole
+  length, as on the notes. The pen tapping the book and a finger with the pen
+  away still work it. Reported on Reddit.
 
 ## [4.6.0] - 2026-12-02
 

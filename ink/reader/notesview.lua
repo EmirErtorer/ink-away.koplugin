@@ -747,7 +747,16 @@ function NotesView:onGesture(ev)
             self._book_touch = not inRectPos(ev.pos, self._panel)
         end
         local to_book = self._book_touch
-        if ENDS[ev.ges] then self._book_touch = nil end
+        -- the writing hand resting on the book: with the pen down, hovering or
+        -- just lifted (or a palm seen), a finger contact on the book is kept
+        -- from it for its whole length, as on the notes; the pen working the
+        -- book still reaches it (see fingerRejected)
+        if to_book and (ev.ges == "touch" or self._book_palm == nil) then
+            self._book_palm = self:fingerRejected(ev.pos)
+        end
+        local palm = to_book and (self._book_palm or self:fingerRejected(ev.pos))
+        if ENDS[ev.ges] then self._book_touch, self._book_palm = nil, nil end
+        if palm then return true end
         if to_book then
             local Event = require("ui/event")
             self.book.ui:handleEvent(Event:new("Gesture", ev))
