@@ -80,10 +80,64 @@ function Make.fit(ops, box, face, rects)
     return out, moved, s
 end
 
+-- The words hidden in a passage are marked [like this]. Its paragraphs as
+-- text box spans: on the question side ("front") each hidden part is a blank
+-- box about its length, on the answer side ("back") it shows, bold and
+-- underlined; without `side` the brackets stay as typed. Returns the paragraphs
+-- and the length of the longest, in letters.
+function Make.passageParas(text, side, italic)
+    local paras = {}
+    for para in (text .. "\n"):gmatch("([^\n]*)\n") do
+        local spans = {}
+        local function plain(t) if t ~= "" then spans[#spans + 1] = { t = t, i = italic or nil } end end
+        if side then
+            local pos = 1
+            while true do
+                local a, b, inner = para:find("%[([^%[%]]-)%]", pos)
+                if not a then break end
+                plain(para:sub(pos, a - 1))
+                if inner:match("%S") then
+                    if side == "front" then
+                        local n = max(3, min(16, math.ceil(#inner * 0.6)))
+                        spans[#spans + 1] = { t = "\u{00A0}" .. string.rep("\u{2007}", n) .. "\u{00A0}", hl = true }
+                    else
+                        spans[#spans + 1] = { t = inner, b = true, u = true, i = italic or nil }
+                    end
+                end
+                pos = b + 1
+            end
+            plain(para:sub(pos))
+        else
+            plain(para)
+        end
+        if #spans == 0 then spans[1] = { t = "" } end
+        paras[#paras + 1] = { spans = spans }
+    end
+    if #paras == 0 then paras[1] = { spans = { { t = "" } } } end
+    return paras
+end
+
+-- Does `text` mark any words to hide?
+function Make.hasHidden(text)
+    return tostring(text or ""):find("%[[^%[%]]-%S[^%[%]]-%]") ~= nil
+end
+
+local function parasLength(paras)
+    local out = {}
+    for i, p in ipairs(paras) do
+        local n = 0
+        for _, sp in ipairs(p.spans) do n = n + #sp.t end
+        out[i] = n
+    end
+    return out
+end
+
 -- A text box with `text` set to fit face `face`: the largest of a few sizes
--- whose lines, at a rough measure, fit its height. `o.label` adds a smaller
--- line under it (where the words are from); `o.italic` sets the passage in
--- italics; `o.center` centres it.
+-- whose lines, at a rough measure, fit its height; a passage too long even at
+-- the smallest is cut short with an ellipsis. `o.label` adds a smaller line
+-- under it (where the words are from); `o.italic` sets the passage in italics;
+-- `o.center` centres it; `o.hide` = "front" | "back" shows the [marked] words
+-- hidden or shown (Make.passageParas).
 function Make.textOps(text, face, o)
     o = o or {}
     text = tostring(text or ""):gsub("\r", ""):gsub("%s+$", "")
@@ -91,28 +145,36 @@ function Make.textOps(text, face, o)
     local w = face.w - 2 * m
     local room = face.h - 2 * m
     local label_h = o.label and room * 0.18 or 0
-    local size = 14
-    -- (a letter is about half its size wide on average; a line 1.35 sizes high)
-    for _, sz in ipairs({ 44, 38, 33, 29, 26, 23, 20, 18, 16, 14 }) do
+    -- (a letter is about half its size wide on average; a line 1.4 sizes high)
+    local function linesAt(sz, lens)
         local per_line = max(1, floor(w / (sz * 0.52)))
         local lines = 0
-        for para in (text .. "\n"):gmatch("([^\n]*)\n") do
-            lines = lines + max(1, math.ceil(#para / per_line))
-        end
-        if lines * sz * 1.4 <= room - label_h then size = sz; break end
+        for _, n in ipairs(lens) do lines = lines + max(1, math.ceil(n / per_line)) end
+        return lines
     end
-    local paras = {}
-    for para in (text .. "\n"):gmatch("([^\n]*)\n") do
-        paras[#paras + 1] = { spans = { { t = para, i = o.italic or nil } } }
+    local paras = Make.passageParas(text, o.hide, o.italic)
+    local lens = parasLength(paras)
+    local size
+    for _, sz in ipairs({ 44, 38, 33, 29, 26, 23, 20, 18, 16, 14 }) do
+        if linesAt(sz, lens) * sz * 1.4 <= room - label_h then size = sz; break end
     end
-    if #paras == 0 then paras[1] = { spans = { { t = "" } } } end
+    if not size then
+        -- too long for the card: as much as fits at the smallest size
+        size = 14
+        local per_line = max(1, floor(w / (size * 0.52)))
+        local max_lines = max(1, floor((room - label_h) / (size * 1.4)))
+        local keep = per_line * max_lines - 2
+        local cut = text:sub(1, keep)
+        cut = cut:gsub("[\128-\191]*$", ""):gsub("%s+%S*$", "")
+        -- (a bracket left open would show as typed)
+        if select(2, cut:gsub("%[", "")) > select(2, cut:gsub("%]", "")) then cut = cut:gsub("%[[^%]]*$", "") end
+        paras = Make.passageParas(cut .. " \u{2026}", o.hide, o.italic)
+        lens = parasLength(paras)
+    end
     local box = Text.new{ x = face.x + m, y = face.y + m, w = w, size = size, align = o.center and "center" or "left" }
     box.paras = paras
     -- the words in the middle of the face, roughly
-    local per_line = max(1, floor(w / (size * 0.52)))
-    local lines = 0
-    for _, p in ipairs(paras) do lines = lines + max(1, math.ceil(#(p.spans[1].t) / per_line)) end
-    local est = lines * size * 1.4
+    local est = linesAt(size, lens) * size * 1.4
     box.y = face.y + m + max(0, floor((room - label_h - est) / 2))
     local out = { box }
     if o.label and o.label ~= "" then
@@ -171,6 +233,8 @@ function Make.addCard(nb, spec, now)
     local card = Deck.ensureCard(page, now)
     card.src = spec.src
     card.rev = spec.rev or nil
+    -- (words hidden in a passage: asked the other way round it would give itself away)
+    if spec.front_text and spec.front_text.hide then card.hid = true; card.rev = nil end
     if masks and #masks > 0 then Deck.setMasks(page, masks, spec.mode, now) end
     return page, index
 end

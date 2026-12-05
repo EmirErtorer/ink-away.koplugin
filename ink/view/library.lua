@@ -147,6 +147,7 @@ function InkAwayView:openLibrary(dir, over_grid)
         actions = {
             -- one button for what can be made here, so a folder's name has room
             { "+ " .. _("New"), function() self:libraryNewSheet() end, true },
+            { _("Cards"), function() self:openCards() end, icon = self:iconPath("cards") },
             { _("Search"), function() self:openSearch("library") end, icon = self:iconPath("search") },
             { _("Cloud sync"), function() self:openSync() end, icon = self:iconPath("cloud") },
             { "\u{22EF}", function() self:libraryMenu() end },
@@ -224,6 +225,16 @@ function InkAwayView:libraryNewSheet()
             VerticalSpan:new{ width = gap },
             self:actionTile("board", _("Board"), _("Notes, pictures and passages, tied with string"), content_w,
                 function() closeSelf(); self:showBoard(nil, self._lib_dir) end),
+            VerticalSpan:new{ width = gap },
+            self:actionTile("cards", _("Flashcard deck"), _("Cards to learn by heart, each asked again when it is due"),
+                content_w, function()
+                    closeSelf()
+                    local dir = self._lib_dir
+                    self:cardsNewDeckPrompt(function(path)
+                        self:refreshLibrary()
+                        self:openCards({ deck = path })
+                    end, dir)
+                end),
             VerticalSpan:new{ width = gap },
             self:actionTile("folder", _("Folder"), _("To keep notebooks and drawings together"), content_w,
                 function()

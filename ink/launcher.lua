@@ -131,7 +131,32 @@ function Launcher.tiles(plugin, _, T)
         { in_book and "gesture_reader" or "gesture_fm" }, function() plugin:openCanvas() end)
     add("library", _("Library"), _("All your notebooks and drawings"), "inkaway_library",
         { in_book and "gesture_reader" or "gesture_fm" }, function() plugin:openCanvas(true) end)
+    if plugin.onInkAwayCards then
+        add("cards", _("Flashcards"), Launcher.cardsNote(_, T), "inkaway_cards",
+            { in_book and "gesture_reader" or "gesture_fm" }, function() plugin:onInkAwayCards() end)
+    end
     return out
+end
+
+-- What the Flashcards tile says: how many cards are due today.
+function Launcher.cardsNote(_, T)
+    local ok, due = pcall(function()
+        local root = require("ink/view").libraryDir({ getSetting = function(_s, k, d)
+            local v = G_reader_settings:readSetting(k)
+            if v == nil then return d end
+            return v
+        end })
+        local Deck = require("ink/cards/deck")
+        local n, decks, now = 0, 0, os.time()
+        for _i, d in ipairs(require("ink/cards/store").decks(root)) do
+            decks = decks + 1
+            n = n + Deck.counts(d.sum, now).due
+        end
+        return decks > 0 and n or nil
+    end)
+    if not ok or not due then return _("Learn by heart, a few minutes a day") end
+    if due == 0 then return _("Nothing due today") end
+    return T(_("%1 cards due today"), due)
 end
 
 -- A stand-in for the view that owns the sheet: it has the view's sheet methods and
@@ -146,6 +171,7 @@ local function newHost()
     require("ink/accent").apply(host:getSetting("inkaway_accent"), host:colorScreen())
     return host
 end
+Launcher.newHost = newHost
 
 -- Show the quick menu for `plugin`.
 function Launcher.show(plugin)

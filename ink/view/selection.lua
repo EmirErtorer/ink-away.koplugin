@@ -780,6 +780,20 @@ function InkAwayView:openSelectionMenu(panel)
                     on_set = function(v) self:selSetOpacity(v) end })
             end
         else
+            if self._card_pending then
+                -- (a card is being made: its question was taken, this can be its answer)
+                local half = math.floor((content_w - gap) / 2)
+                add(row({ self:actionButton(_("Use as the answer"), half, function() self:cardsUseSelectionAsAnswer() end,
+                              true, "small", "cards"),
+                          self:actionButton(_("Cancel card"), half, function()
+                              self._card_pending = nil; again() end, false, "small") }))
+            elseif not self.reader_mode then
+                local half = math.floor((content_w - gap) / 2)
+                add(row({ self:actionButton(_("Make card"), half, function() self:cardsFromSelection() end,
+                              false, "small", "cards"),
+                          self:actionButton(_("Cover-up card"), half, function() self:cardsCoverFromSelection() end,
+                              false, "small", "hideparts") }))
+            end
             if self:selectionHasWriting() then
                 add(self:actionButton(_("Convert to text"), content_w, function()
                     self:closeSelectionMenu(); self:convertSelectionToText() end, true, "small"))

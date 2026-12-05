@@ -197,6 +197,9 @@ function BoardView:itemMenuContent(w, gap)
     if #notes > 0 then
         add(self:noteSwatches(#notes == 1 and notes[1].c or nil, w, S(6), function(rgb) self:paintNotes(notes, rgb) end))
     end
+    if one and (one.k == "quote" or one.k == "note") and type(one.t) == "string" and one.t:match("%S") then
+        add(act(_("Flashcard"), w, closing(function() self:cardFromItem(one) end), false, "cards"))
+    end
     if not one then
         add(act(_("Tidy up"), w, closing(function() self:tidyUp() end), false, "grid"))
     end
@@ -206,6 +209,45 @@ function BoardView:itemMenuContent(w, gap)
     add(row({ act("\u{2715} " .. _("Delete"), half, function() self:deleteSelected() end),
         act(_("Done"), half, function() self:closeItemMenu() end, true) }, gap))
     return g
+end
+
+-- A flashcard of a card's words: a passage keeps its place in the book, a note
+-- the board it is on.
+function BoardView:cardFromItem(it)
+    local src
+    if it.k == "quote" and type(it.src) == "table" then
+        src = {}
+        for k, v in pairs(it.src) do src[k] = v end
+        src.kind = "book"
+        if self:ofThisBook(it.src) then
+            local info = self.book:notesInfo()
+            src.title = src.title or info.title
+            src.file = src.file or (self.book.ui.document and self.book.ui.document.file)
+        elseif not src.file and self.board_book then
+            src.file = self.board_book.file
+        end
+        if not src.label and self.book and self:ofThisBook(it.src) then
+            pcall(function() src.label = self.book:passageLabel(src) end)
+        end
+    elseif self.doc_path then
+        src = { kind = "board", path = self.doc_path, name = Storage.stem(self.doc_path) }
+    end
+    local plugin = self.book and self.book.plugin
+    require("ink/reader/cardsbook").choose(self, {
+        text = it.t, src = src, label = it.k == "quote" and src and src.title or nil,
+        add = function(path, spec, show)
+            -- (the deck open in a canvas under the board is changed there, or it would save over the card)
+            for _i, w in ipairs(self:inkAwayUnder()) do
+                if w.doc_path == path and w.notebook then
+                    local index = w:cardsAddTo(path, spec)
+                    w:cardsDone()
+                    return index
+                end
+            end
+            return require("ink/cards/store").addCard(path, spec, show)
+        end,
+        open = plugin and function(path) plugin:openCanvas(nil, path) end,
+    })
 end
 
 -- "Go to page 52", or to another book.

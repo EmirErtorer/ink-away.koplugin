@@ -450,21 +450,54 @@ end
 -- A deck as a fanned stack of three cards in x, y, w, h: two backs behind, the
 -- top card with the band, the deck's name and `thumb` (the first card's question,
 -- or nil). `due` > 0 puts a badge on its corner. Returns the top card's rect.
+-- The parts of rect r ({ x, y, w, h }) outside rect o, as a list of rects.
+local function outside(r, o)
+    local x0, y0, x1, y1 = r[1], r[2], r[1] + r[3], r[2] + r[4]
+    local ox0, oy0, ox1, oy1 = o[1], o[2], o[1] + o[3], o[2] + o[4]
+    if ox0 >= x1 or ox1 <= x0 or oy0 >= y1 or oy1 <= y0 then return { r } end
+    local out = {}
+    if oy0 > y0 then out[#out + 1] = { x0, y0, x1 - x0, oy0 - y0 } end
+    if oy1 < y1 then out[#out + 1] = { x0, oy1, x1 - x0, y1 - oy1 } end
+    local my0, my1 = max(y0, oy0), min(y1, oy1)
+    if ox0 > x0 then out[#out + 1] = { x0, my0, ox0 - x0, my1 - my0 } end
+    if ox1 < x1 then out[#out + 1] = { ox1, my0, x1 - ox1, my1 - my0 } end
+    return out
+end
+
+-- Keep `r` (dark mode: its colours turned back), less what lies over it.
+local function keepVisible(keeps, r, covers)
+    local parts = { r }
+    for _, o in ipairs(covers) do
+        local next_parts = {}
+        for _, p in ipairs(parts) do
+            for _, q in ipairs(outside(p, o)) do
+                if q[3] > 0 and q[4] > 0 then next_parts[#next_parts + 1] = q end
+            end
+        end
+        parts = next_parts
+    end
+    for _, p in ipairs(parts) do keeps[#keeps + 1] = { p[1], p[2], p[3], p[4], 0 } end
+end
+
 function Look.stack(bb, x, y, w, h, c, name, thumb, due, keeps, bg)
     local d = max(S(5), floor(min(w, h) * 0.045))
     local cw, ch = w - 2 * d, h - 2 * d
     local r = max(S(8), floor(min(cw, ch) * 0.07))
-    -- the two cards behind: the deck's back peeking out
+    local front_rect = { x, y + 2 * d, cw, ch }
+    -- the two cards behind: the deck's back peeking out (in dark mode only what
+    -- shows of them is turned back, or the overlap would be turned twice)
     for k = 2, 1, -1 do
         local bx, by = x + k * d, y + (2 - k) * d
         Look.rounded(bb, bx, by, cw, ch, r, Look.EDGE)
         Look.rounded(bb, bx + S(1), by + S(1), cw - S(2), ch - S(2), r - S(1), WHITE)
+        local covers = { front_rect }
+        if k == 2 then covers[2] = { x + d, y + d, cw, ch } end
         if k == 2 then
             Look.pattern(bb, bx + S(6), by + S(6), cw - S(12), ch - S(12), c)
-            if keeps and c.chromatic then keeps[#keeps + 1] = { bx + S(6), by + S(6), cw - S(12), ch - S(12), 0 } end
+            if keeps and c.chromatic then keepVisible(keeps, { bx + S(6), by + S(6), cw - S(12), ch - S(12) }, covers) end
         else
             Look.rounded(bb, bx + S(4), by + S(4), cw - S(8), ch - S(8), r - S(3), c.tint, c.tint_chromatic)
-            if keeps and c.tint_chromatic then keeps[#keeps + 1] = { bx + S(4), by + S(4), cw - S(8), ch - S(8), r - S(3) } end
+            if keeps and c.tint_chromatic then keepVisible(keeps, { bx + S(4), by + S(4), cw - S(8), ch - S(8) }, covers) end
         end
     end
     local tx, ty = x, y + 2 * d
@@ -521,6 +554,19 @@ function Look.free()
         img:free()
         images[k] = nil
     end
+end
+
+-- Rows of a grid in `avail` px of height, so the screen is filled rather than
+-- left with a gap under the last row: items `natural` high (plus `extra` under
+-- each, and `gap` between rows), shrunk to no less than `min_h` for one more
+-- row, or grown a little to fill. Returns rows, item height.
+function Look.fitRows(avail, natural, extra, gap, min_h)
+    local rows = max(1, floor((avail + gap) / (natural + extra + gap)))
+    local more = floor((avail + gap) / (rows + 1) - gap - extra)
+    if more >= min_h then return rows + 1, more end
+    local fill = floor((avail + gap) / rows - gap - extra)
+    if fill < natural then return rows, max(floor(min_h * 0.6), fill) end
+    return rows, min(fill, floor(natural * 1.15))
 end
 
 return Look

@@ -10,6 +10,20 @@ versions marked *Prerelease* were test builds.
 
 ### Added
 
+- Flashcards: handwritten cards to learn by heart, each asked again just before
+  you would forget it (the FSRS schedule Anki uses). Make a card by lassoing
+  writing and choosing Make card (then lasso its answer, or write it later), by
+  lassoing a diagram and choosing Cover-up card to hide its labels one at a
+  time, by writing straight into a deck on flashcard paper, from a book's
+  selection menu (Flashcard: the passage as the question, as the answer, or
+  with words hidden), or from a card on the Board. Cards opens from the
+  library, the quick menu, a book's Ink Away menu or a gesture: today's
+  reviews, a streak, decks as stacks in their own colour or the theme colour,
+  grouped by folder, and each deck's cards, numbers and week ahead. Review
+  shows each card as a ticket with its answer face down, with Write first to
+  answer by hand before looking, undo, and Study ahead. Decks are notebooks, so
+  they sync, move and go to the trash like any other, and a card leads back to
+  the page, passage or board it came from.
 - The Board: a pinboard for a book, beside it in split screen or over the whole
   screen. Pin a passage from the book's selection menu (Add to board), add
   sticky notes, typed notes, titles and pictures, write anywhere, and tie cards

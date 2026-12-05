@@ -408,6 +408,10 @@ function InkAwayView:onShow()
     if self._library_on_show then
         self._library_on_show = nil
         self:openLibrary()
+        if self.show_cards then
+            self.show_cards = nil
+            self:openCards()
+        end
     elseif self._overview_on_show then
         self._overview_on_show = nil
         self:openOverview()
@@ -460,6 +464,7 @@ function InkAwayView:onCloseWidget()
     self:stopElipsaDrive()
     self:removePenBridge()
     self:releaseStylus()   -- the pen goes back to the view under this one, if any
+    pcall(self.cardsCloseAll, self)   -- (the Cards screens over it)
     UIManager:unschedule(self._pen_clear)
     UIManager:unschedule(self._pen_ui_end)
     UIManager:unschedule(self._finalize)
@@ -1097,7 +1102,7 @@ end
 local PARTS = { "viewport", "display", "compose", "stroke", "shapes", "images", "imagebrowser",
     "textedit", "textformat", "lasso", "notebook", "overview", "export", "exportbook", "document", "library", "input", "toolbar", "menus",
     "settings", "sheetkit", "handwriting", "ocrapi", "wipe", "jobs", "search", "trash", "selection", "links", "wash", "smudge", "pencase", "gestures", "welcome", "guide",
-    "paper", "updates", "layers", "keys", "share", "codepage", "stickers", "receive", "dialogs", "erasecursor", "sync",
+    "paper", "updates", "layers", "keys", "share", "codepage", "stickers", "receive", "dialogs", "erasecursor", "sync", "cards",
     "sharpzoom" }
 for _, part in ipairs(PARTS) do
     for name, fn in pairs(require("ink/view/" .. part)) do

@@ -61,6 +61,12 @@ function InkAway:onDispatcherRegisterActions()
         title = _("Ink Away: book notes beside the book"),
         reader = true,
     })
+    Dispatcher:registerAction("inkaway_cards", {
+        category = "none",
+        event = "InkAwayCards",
+        title = _("Ink Away: flashcards"),
+        general = true,
+    })
     Dispatcher:registerAction("inkaway_board", {
         category = "none",
         event = "InkAwayBoard",
@@ -160,6 +166,9 @@ function InkAway:init()
             local nok, HlNotes = pcall(require, "ink/reader/hlnotes")
             if nok then pcall(HlNotes.install, self) end
             pcall(self.book.installBoard, self.book)
+            -- flashcards from passages (see there)
+            local cok, CardsBook = pcall(require, "ink/reader/cardsbook")
+            if cok then pcall(CardsBook.install, self.book) end
             -- highlighting with the pen's button while reading (see there)
             local hok, PenHighlight = pcall(require, "ink/reader/penhighlight")
             if hok then
@@ -252,6 +261,9 @@ function InkAway:addToMainMenu(menu_items)
                 { text = _("Board: passages, notes and string"), keep_menu_open = false,
                   help_text = _("A pinboard beside the book. Select a passage and choose Add to board, write on it, and tie things together with string."),
                   callback = function() self:onInkAwayBoard() end },
+                { text = _("Flashcards"), keep_menu_open = false,
+                  help_text = _("Your decks of flashcards, and the cards due today. Select a passage and choose Flashcard to make one from the book."),
+                  callback = function() self:onInkAwayCards() end },
                 { text = _("Export the book with its annotations\u{2026}"), keep_menu_open = false,
                   callback = function() self:onInkAwayExportBook() end },
                 { text = _("Open Ink Away"), keep_menu_open = false,
@@ -592,8 +604,14 @@ function InkAway:openPdfAsNotebook(path)
 end
 
 -- Open the canvas, with the library on top when `library` is set, or on the
--- document at `path`. Returns the view.
-function InkAway:openCanvas(library, path)
+-- document at `path`; `cards` opens the flashcards over it. Returns the view.
+-- The flashcards, over the library.
+function InkAway:onInkAwayCards()
+    self:openCanvas(true, nil, true)
+    return true
+end
+
+function InkAway:openCanvas(library, path, cards)
     -- Close any Ink Away view still open before opening a fresh one: a buried
     -- copy would keep painting and running its timers, and a reopen should start
     -- clean even if one got stuck. The stack is copied, as close() changes it.
@@ -610,7 +628,8 @@ function InkAway:openCanvas(library, path)
         return board
     end
     local InkAwayView = require("ink/view")
-    local view = InkAwayView:new{ show_library = library or nil, open_path = path, kui = self.ui }
+    local view = InkAwayView:new{ show_library = library or nil, open_path = path, kui = self.ui,
+        show_cards = cards or nil }
     UIManager:show(view)
     return view
 end

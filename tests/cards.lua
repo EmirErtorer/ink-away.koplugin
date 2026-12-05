@@ -260,5 +260,24 @@ ok(#days7 == 7 and days7[7].n == 1 and days7[6].n == 1, "log: the last days")
 ok(Log.streak(T0 + 3 * DAY) == 0, "log: a missed day ends the streak")
 os.remove(lp)
 
+-- words hidden in a passage
+local Make2 = require("ink/cards/make")
+ok(Make2.hasHidden("the [mitochondria] makes energy") and not Make2.hasHidden("no [ ] marks") and not Make2.hasHidden("plain"),
+    "passage: hidden words found only when marked")
+local fp = Make2.passageParas("the [cell] divides [in two]", "front")
+local spans = fp[1].spans
+ok(#spans == 4 and spans[2].hl and not spans[2].t:find("cell") and spans[4].hl, "passage: front hides each marked part")
+local bp = Make2.passageParas("the [cell] divides", "back")
+ok(bp[1].spans[2].t == "cell" and bp[1].spans[2].b and bp[1].spans[2].u, "passage: back shows them bold and underlined")
+local face = { x = 0, y = 0, w = 600, h = 400 }
+local long = string.rep("word ", 2000) .. "[end]"
+local lops = Make2.textOps(long, face, { hide = "front" })
+local shown = 0
+for _, sp in ipairs(lops[1].paras[1].spans) do shown = shown + #sp.t end
+ok(lops[1].size == 14 and shown < #long and lops[1].paras[1].spans[#lops[1].paras[1].spans].t:find("\u{2026}", 1, true),
+    "passage: one too long for the card is cut short with an ellipsis")
+local sops = Make2.textOps("Short", face, {})
+ok(sops[1].size >= 38, "passage: a few words are set large")
+
 print(string.format("cards: %d checks, %d failures", checks, failures))
 os.exit(failures == 0 and 0 or 1)

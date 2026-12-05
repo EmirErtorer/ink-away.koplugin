@@ -391,6 +391,13 @@ function InkAwayView:openPageMenu()
         add(vspan(12))
         add(act(_("Go to page\u{2026}"), content_w, function() self:nbJumpPrompt() end, "hash"))
         add(vspan(8))
+        if self.doc_path and require("ink/cards/deck").isCardPage(nb, nb.index) then
+            -- (a deck: its cards, and this card's parts to hide)
+            local path, id = self.doc_path, page.id
+            add(row2(act(_("Cards"), halfW, function() self:openCards({ deck = path }) end, "cards"),
+                     act(_("Hide parts\u{2026}"), halfW, function() self:cardsCoverEdit(path, id) end, "hideparts")))
+            add(vspan(8))
+        end
         add(row2(act(_("Rename\u{2026}"), halfW, function() self:nbRenamePage() end, "rename"),
                  act(page.star and _("Unstar") or _("Star"), halfW, function() self:nbToggleStar() end, "star")))
         add(vspan(8))

@@ -9,6 +9,7 @@ A card page may carry `card`, what Ink Away knows about it besides its ink:
     card = { v = 1, t = made (time),
              kind = "basic" | "cover",
              rev = true,              -- also asked the other way round (basic)
+             hid = true,              -- words of a passage hidden: never asked the other way
              masks = { { id, x, y, w, h }, ... }, mid = next id,   -- cover: parts hidden
              mode = "one" | "all",    -- cover: hide only the part asked, or all of them
              sus = true,              -- paused: never asked until it is resumed
@@ -249,14 +250,12 @@ function Deck.counts(sum, now)
     if type(sum) ~= "table" or type(sum.list) ~= "table" then return c end
     local day_end = Deck.dayEnd(now)
     local next_due
-    local fresh_pages = {}
     for _, e in ipairs(sum.list) do
         c.total = c.total + 1
         if e.sus then
             c.paused = c.paused + 1
         elseif e.st == "new" or e.st == nil then
             c.fresh = c.fresh + 1
-            fresh_pages[#fresh_pages + 1] = e
         elseif e.st == "learn" or e.st == "relearn" then
             if (e.due or 0) < day_end then c.learn = c.learn + 1 end
         elseif e.st == "review" then
