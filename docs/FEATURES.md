@@ -151,7 +151,7 @@ reads depends on the service, the model and the handwriting.
 | **Kept as a document** | A board is a file in the library like a notebook: rename, move, search, trash and cloud sync work the same. Older Ink Away versions cannot open a board and leave the file as it is. |
 | **Sides** | Board side puts the board on the left of the book or the right. |
 
-<a href="../assets/screenshots/board.png"><img src="../assets/screenshots/board.png" alt="A board" width="50%"></a><br><sub>A board for The War of the Worlds: passages, a handwritten note and string.</sub>
+<a href="../assets/screenshots/board.gif"><img src="../assets/screenshots/board.gif" alt="The Board" width="50%"></a><br><sub>Passages from the book, a note, a picture and string, then zoomed out and exported.</sub>
 
 <details>
 <summary><b>More screenshots</b></summary>
