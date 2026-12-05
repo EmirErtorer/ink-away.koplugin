@@ -254,7 +254,14 @@ function BoardBook:pinHighlight(index)
     if self:data().read_only then return self:openBoard() end
     local p = self:passageOf(anno)
     local view = self._board_view
-    if view and not view.closing then return view:addPassage(p) end
+    if view and not view.closing then
+        -- (the selection menu that just closed lay partly over the board beside
+        -- the book: it is drawn again whole, or its last row stays on screen)
+        UIManager:nextTick(function()
+            if not view.closing then UIManager:setDirty(view, "ui") end
+        end)
+        return view:addPassage(p)
+    end
     local path = self:boardPath()
     local root = require("ink/view").libraryDir({ getSetting = function(_s, k, d)
         local v = G_reader_settings:readSetting(k)
