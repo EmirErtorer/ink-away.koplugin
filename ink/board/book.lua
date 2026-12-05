@@ -82,6 +82,21 @@ function BoardBook:linkBoard(path, model, head)
     if self.ui.dialog then UIManager:setDirty(self.ui.dialog, "ui") end
 end
 
+-- The reader painted its page: a book laid out again (the board beside it, another font)
+-- counts its pages again, and the board's cards say the new ones.
+function BoardBook:boardLayoutSeen()
+    local view = self._board_view
+    if not view or view.closing or self.ui.paging then return end
+    local doc = self.ui.document
+    local ok, hash = pcall(doc.getDocumentRenderingHash, doc, false)
+    local key = tostring(ok and hash) .. "|" .. tostring(doc:getPageCount())
+    if key == self._board_layout then return end
+    self._board_layout = key
+    UIManager:nextTick(function()
+        if view == self._board_view and not view.closing then view:labelsChanged() end
+    end)
+end
+
 -- The book's checksum, as KOReader keeps it.
 function BoardBook:bookSum()
     if self._sum == nil then

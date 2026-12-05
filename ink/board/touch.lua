@@ -176,6 +176,10 @@ function BoardView:boardRelease(pos)
     end
     if pos and t.kind ~= "over" then self:onIaPan(nil, { pos = pos }) end
     if self._bt ~= t then return true end
+    if self._step_queued then   -- (where it was let go, before it ends: a quick flick)
+        UIManager:unschedule(self._drag_cb)
+        self:dragStep()
+    end
     self._bt = nil
     if t.kind == "press" then
         if t.held then   -- (let go where it was held: its menu)

@@ -1995,6 +1995,7 @@ function Book:overlay()
     self._overlay = {
         hidden = false,
         paintTo = function(this, bb, x, y)
+            if book._board_view then pcall(book.boardLayoutSeen, book) end
             if this.hidden or not (book:hasInk() or book._data) then return end
             local G = rawget(_G, "G_reader_settings")
             if G and G.readSetting and G:readSetting("inkaway_book_ink") == false then return end

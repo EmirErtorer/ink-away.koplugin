@@ -205,6 +205,7 @@ function BoardView:relayout()
     self.screen_w, self.screen_h = Screen:getWidth(), Screen:getHeight()
     self.dimen.w, self.dimen.h = self.screen_w, self.screen_h
     self:initLayout()
+    self:refreshLabels()   -- (the book beside it has other pages now)
     for _i, k in ipairs({ "canvas_bb", "area_bb", "canvas_panel_bb", "_spare_bb", "_bare_bb" }) do
         if self[k] then self[k]:free(); self[k] = nil end
     end
@@ -1115,21 +1116,49 @@ function BoardView:takeModel(model)
 end
 
 -- The pages a board's passages of this book say: as the reader counts them now (a
--- larger font, another page). Not a change: no undo step, nothing to save.
+-- larger font, the book beside the board, another page). Not a change: no undo step,
+-- nothing to save; the steps to undo say the same pages.
 function BoardView:refreshLabels()
     local book, m = self.book, self.model
-    if not book or #m.undo_stack > 0 then return end
-    for i, it in ipairs(m.items) do
-        local src = it.k == "quote" and it.src
-        if src and self:ofThisBook(src) then
-            local ok, label = pcall(book.passageLabel, book, src)
-            if ok and label and label ~= "" and label ~= src.label then
-                local new = {}
-                for k, v in pairs(src) do new[k] = v end
-                new.label = label
-                m.items[i] = Model.with(it, { src = new })
+    if not book then return end
+    local label_of, done = {}, {}
+    local function relabel(list)
+        if done[list] then return done[list] end
+        local out = list
+        for i, it in ipairs(list) do
+            local src = it.k == "quote" and it.src
+            if src and self:ofThisBook(src) then
+                local label = label_of[src]
+                if label == nil then
+                    local ok, l = pcall(book.passageLabel, book, src)
+                    label = ok and l ~= "" and l or false
+                    label_of[src] = label
+                end
+                if label and label ~= src.label then
+                    if out == list then out = {}; for k, v in ipairs(list) do out[k] = v end end
+                    local new = {}
+                    for k, v in pairs(src) do new[k] = v end
+                    new.label = label
+                    out[i] = Model.with(it, { src = new })
+                    label_of[new] = label
+                end
             end
         end
+        done[list] = out
+        return out
+    end
+    m.items = relabel(m.items)
+    for _i, stack in ipairs({ m.undo_stack, m.redo_stack }) do
+        for _j, e in ipairs(stack) do e.items = relabel(e.items) end
+    end
+end
+
+function BoardView:labelsChanged()
+    local before = self.model.items
+    self:refreshLabels()
+    if self.model.items ~= before and self.canvas_bb then
+        self:composeCanvas()
+        self:redraw()
     end
 end
 
