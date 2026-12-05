@@ -6794,6 +6794,28 @@ do
     ok(#Trash.list(LIB) == 0, "trash: emptied")
     view:closeSheet("_trash_sheet")
 
+    -- #104: the trash turned off: what is deleted is gone at once, and the
+    -- question before says so
+    ok(view:trashOn(), "trash: on by default")
+    G_reader_settings.data.inkaway_trash_keep = false
+    local asked
+    local was_ask = view.ask
+    view.ask = function(self, t) asked = t; return was_ask(self, t) end
+    view:openLibrary(LIB)
+    for _, it in ipairs(view._library.items) do if it.folder then card = it end end
+    view:confirmDeleteItem(card)
+    ok(asked and asked.text:find("can't be brought back", 1, true), "trash off: the question says it can't be brought back")
+    confirm()
+    ok(not Storage.exists(LIB .. "/Physics") and #Trash.list(LIB) == 0, "trash off: a folder is deleted, nothing in the trash")
+    local left = 0
+    local ls = io.popen("ls -A '" .. LIB .. "/" .. Trash.DIR .. "'")
+    for f in ls:lines() do if f ~= Trash.INDEX then left = left + 1 end end
+    ls:close()
+    ok(left == 0, "trash off: and no file of it is left in the trash folder (" .. left .. ")")
+    view._library:close()
+    view.ask = was_ask
+    G_reader_settings.data.inkaway_trash_keep = nil
+
     UIManager:close(view)
     G_reader_settings.data.inkaway_library_dir = TestEnv.libraryDir()
     G_reader_settings.data.inkaway_last_doc = nil

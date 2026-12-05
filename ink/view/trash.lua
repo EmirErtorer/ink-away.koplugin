@@ -2,7 +2,8 @@
 Deleting into the trash, and its sheet: documents, folders and pages deleted
 from the library, the overview or the page menu wait there for 30 days (see
 ink/trash.lua) and can be put back where they were, or deleted for good. The
-sheet opens from the library's menu.
+sheet opens from the library's menu; its switch turns the trash off, and then
+what is deleted is gone at once.
 Part of InkAwayView (see ink/view.lua).
 ]]
 
@@ -16,6 +17,7 @@ local Notebook = require("ink/notebook")
 local Project = require("ink/project")
 local Storage = require("ink/storage")
 local Trash = require("ink/trash")
+local ToggleRow = require("ink/ui/controls").ToggleRow
 
 local Screen = Device.screen
 
@@ -24,6 +26,24 @@ local InkAwayView = {}
 ------------------------------------------------------------------------------
 -- Deleting
 ------------------------------------------------------------------------------
+
+-- Does what is deleted wait in the trash (the default), or go at once (#104)?
+function InkAwayView:trashOn()
+    return self:getSetting("inkaway_trash_keep", true) ~= false
+end
+
+-- An item just put in the trash: with the trash off it is deleted for good at
+-- once (the same way in, so an open document, a book's files and a sent PDF are
+-- dealt with as always). Says which.
+function InkAwayView:afterTrash(item)
+    if not item then return end
+    if not self:trashOn() then
+        pcall(Trash.forget, self:libraryDir(), item.id)
+        self:showNotice(_("Deleted for good"))
+        return
+    end
+    self:showNotice(_("Moved to the trash"))
+end
 
 -- Move the document or folder at `path` to the trash. When it is or holds the
 -- open document, that is saved first and a new drawing in `dir` takes its
@@ -48,7 +68,7 @@ function InkAwayView:trashPath(path, is_folder, dir)
     end
     if not is_folder then self:dropThumbs(path) end
     if holds_open then self:discardDocument(dir or Storage.dirName(path)) end
-    if item then self:showNotice(_("Moved to the trash")) end
+    self:afterTrash(item)
     return true
 end
 
@@ -60,7 +80,7 @@ function InkAwayView:trashPage(path, nb, i)
         self:tell(_("Could not delete the page.\n") .. tostring(err))
         return false
     end
-    self:showNotice(_("Moved to the trash"))
+    self:afterTrash(item)
     return true
 end
 
@@ -162,7 +182,7 @@ function InkAwayView:openTrash()
     local items = Trash.list(root)
     local page, per, pages = 0, nil, 1
     local closeSelf = function() self:closeSheet(field) end
-    local build = function()
+    local build = function(sheet)
         local S = function(px) return Screen:scaleBySize(px) end
         local content_w = self:sheetWidth()
         local gap = S(10)
@@ -176,6 +196,12 @@ function InkAwayView:openTrash()
         add(VerticalSpan:new{ width = S(6) })
         add(self:sheetLabel(#items == 0 and _("The trash is empty.")
             or string.format(_("Deleted things stay here for %d days."), Trash.KEEP_DAYS)))
+        add(VerticalSpan:new{ width = S(8) })
+        add(ToggleRow:new{ label = _("Keep deleted things in the trash"), is_on = self:trashOn(),
+            width = content_w, parent = sheet,
+            callback = function(on) self:setSetting("inkaway_trash_keep", on) end })
+        add(VerticalSpan:new{ width = S(4) })
+        add(self:sheetHint(_("When this is off, what you delete is gone at once."), content_w))
         local first = page * per
         for k = first + 1, math.min(#items, first + per) do
             local it = items[k]

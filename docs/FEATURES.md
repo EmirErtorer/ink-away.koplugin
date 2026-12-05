@@ -96,7 +96,7 @@ reads depends on the service, the model and the handwriting.
 | **Folder colours** | Give a folder one of twelve colours and an icon from your KOReader, your own koreader/icons folder included, so you spot it at a glance. |
 | **Browse**  | A folder's notebooks as coloured tabs beside their pages, with a starred-only view. Move or copy pages to any notebook.                   |
 | **Search**  | By name, or by the text inside pages, handwriting turned into text included.                                                             |
-| **Trash**   | Deleted notebooks, drawings, folders and pages wait 30 days and go back exactly where they were if restored.                             |
+| **Trash**   | Deleted notebooks, drawings, folders and pages wait 30 days and go back exactly where they were if restored. A switch in the trash turns it off, and then what you delete is gone at once. |
 
 <details>
 <summary><b>Screenshot</b></summary>

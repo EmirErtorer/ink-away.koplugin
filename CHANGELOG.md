@@ -8,6 +8,13 @@ versions marked *Prerelease* were test builds.
 
 ## [Unreleased]
 
+### Added
+
+- The trash can be turned off (#104): "Keep deleted things in the trash" in the
+  trash (Library, its menu, Trash). When it is off, what you delete is gone at
+  once, and the question before deleting says it can't be brought back. It is on
+  by default, as before.
+
 ### Fixed
 
 - A highlighter or marker line held still to straighten stays see-through

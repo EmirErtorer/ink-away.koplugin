@@ -555,6 +555,10 @@ msgid "All"
 msgstr "Tudo"
 
 #: ink/reader/inkview.lua
+msgid "All of this book's annotations will be deleted now, for good."
+msgstr "Todas as anotações deste livro serão apagadas agora, definitivamente."
+
+#: ink/reader/inkview.lua
 msgid "All of this book's annotations will be deleted now. They wait in Ink Away's trash for 30 days in case you want them back."
 msgstr "Todas as anotações deste livro serão apagadas agora. Elas ficam 30 dias na lixeira do Ink Away, caso você queira de volta."
 
@@ -1596,6 +1600,11 @@ msgstr "Apagar “%s”?"
 #, lua-format
 msgid "Deleted %s · gone for good in %d days"
 msgstr "%s apagado · some de vez em %d dias"
+
+#: ink/reader/inkview.lua
+#: ink/view/trash.lua
+msgid "Deleted for good"
+msgstr "Apagado definitivamente"
 
 #: ink/view/library.lua
 #, lua-format
@@ -2785,6 +2794,8 @@ msgstr "Ferro e passe-partout"
 msgid "Isometric"
 msgstr "Isométrico"
 
+#: ink/view/library.lua
+#: ink/view/overview.lua
 #: ink/view/trash.lua
 msgid "It can't be brought back."
 msgstr "Não é possível recuperar."
@@ -2867,6 +2878,10 @@ msgstr "Manter os dois originais"
 #: ink/view/settings.lua
 msgid "Keep colours in night mode"
 msgstr "Manter as cores no modo noturno"
+
+#: ink/view/trash.lua
+msgid "Keep deleted things in the trash"
+msgstr "Manter o que for apagado na lixeira"
 
 #: ink/view/library.lua
 msgid "Keep for (days)"
@@ -6348,6 +6363,10 @@ msgstr "Quando a página está ampliada além da largura da tela, os deslizes la
 msgid "When the reader goes to sleep"
 msgstr "Quando o leitor entra em suspensão"
 
+#: ink/view/trash.lua
+msgid "When this is off, what you delete is gone at once."
+msgstr "Desativado, o que você apaga some na hora."
+
 #: ink/guide.lua
 msgid "Where to start"
 msgstr "Por onde começar"
@@ -6624,6 +6643,11 @@ msgstr "“%s” já existe. Substituir?"
 #, lua-format
 msgid "“%s” goes to the trash for %d days."
 msgstr "“%s” vai para a lixeira por %d dias."
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "“%s” is deleted for good."
+msgstr "“%s” é apagado definitivamente."
 
 #: ink/view/document.lua
 #, lua-format

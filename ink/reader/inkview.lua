@@ -1305,7 +1305,8 @@ function ReaderInkView:confirmDeleteBookInk()
         text = _("Everything you drew, wrote and placed on this book goes, on every page. Highlights the highlighter turned into the reader's own stay, and so do the book's notes."),
         ok_text = _("Continue"), on_ok = function()
             self:ask{ field = "_delete_ink", title = _("Are you sure?"),
-                text = _("All of this book's annotations will be deleted now. They wait in Ink Away's trash for 30 days in case you want them back."),
+                text = self:trashOn() and _("All of this book's annotations will be deleted now. They wait in Ink Away's trash for 30 days in case you want them back.")
+                    or _("All of this book's annotations will be deleted now, for good."),
                 ok_text = _("Delete"), ok_icon = "trash", on_ok = function() self:deleteBookInk() end }
         end }
 end
@@ -1328,6 +1329,11 @@ function ReaderInkView:deleteBookInk()
     self:composeCanvas()
     self:renderView()
     UIManager:setDirty(self, "ui")
+    if not self:trashOn() then
+        pcall(require("ink/trash").forget, self:libraryDir(), item.id)
+        self:showNotice(_("Deleted for good"))
+        return
+    end
     self:tell(_("This book's annotations wait in Ink Away's trash for 30 days. To put them back: Ink Away's library, its menu, Trash."),
         { title = _("Moved to the trash"), field = "_delete_ink" })
 end

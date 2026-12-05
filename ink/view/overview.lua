@@ -744,7 +744,8 @@ function InkAwayView:overviewDeletePicked()
         return
     end
     local path = self._ov.path
-    local days = string.format(_("It stays in the trash for %d days."), require("ink/trash").KEEP_DAYS)
+    local days = self:trashOn() and string.format(_("It stays in the trash for %d days."), require("ink/trash").KEEP_DAYS)
+        or _("It can't be brought back.")
     self:ask{ title = #list == 1 and _("Delete this page?") or string.format(_("Delete these %d pages?"), #list),
         text = days, ok_text = _("Delete"), ok_icon = "trash", on_ok = function()
         self:editNotebookAt(path, function(n)
@@ -782,7 +783,9 @@ function InkAwayView:overviewAskMerge(tab, src, target, label)
     intro = intro .. " " .. _("Do you also want to keep the notebooks as they are now?")
     local stays = string.format(_("\u{201C}%s\u{201D} stays as it is."), a)
     local copied = string.format(_("A copy of \u{201C}%s\u{201D} as it is now is kept."), b)
-    local trashed = string.format(_("\u{201C}%s\u{201D} goes to the trash for %d days."), a, require("ink/trash").KEEP_DAYS)
+    local trashed = self:trashOn()
+        and string.format(_("\u{201C}%s\u{201D} goes to the trash for %d days."), a, require("ink/trash").KEEP_DAYS)
+        or string.format(_("\u{201C}%s\u{201D} is deleted for good."), a)
     local choices = {
         { _("Keep both originals"), { stays, copied }, "duplicate", true, true },
         { string.format(_("Keep only the original of \u{201C}%s\u{201D}"), a), { stays }, "notebook", true, false },

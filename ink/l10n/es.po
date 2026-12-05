@@ -555,6 +555,10 @@ msgid "All"
 msgstr "Todo"
 
 #: ink/reader/inkview.lua
+msgid "All of this book's annotations will be deleted now, for good."
+msgstr "Todas las anotaciones de este libro se eliminarán ahora para siempre."
+
+#: ink/reader/inkview.lua
 msgid "All of this book's annotations will be deleted now. They wait in Ink Away's trash for 30 days in case you want them back."
 msgstr "Todas las anotaciones de este libro se eliminarán ahora. Esperan 30 días en la papelera de Ink Away por si quieres recuperarlas."
 
@@ -1596,6 +1600,11 @@ msgstr "¿Eliminar “%s”?"
 #, lua-format
 msgid "Deleted %s · gone for good in %d days"
 msgstr "Eliminado %s · desaparece para siempre en %d días"
+
+#: ink/reader/inkview.lua
+#: ink/view/trash.lua
+msgid "Deleted for good"
+msgstr "Eliminado para siempre"
 
 #: ink/view/library.lua
 #, lua-format
@@ -2785,6 +2794,8 @@ msgstr "Hierro y paspartú"
 msgid "Isometric"
 msgstr "Isométrico"
 
+#: ink/view/library.lua
+#: ink/view/overview.lua
 #: ink/view/trash.lua
 msgid "It can't be brought back."
 msgstr "No se puede recuperar."
@@ -2867,6 +2878,10 @@ msgstr "Guardar los dos originales"
 #: ink/view/settings.lua
 msgid "Keep colours in night mode"
 msgstr "Conservar los colores en modo nocturno"
+
+#: ink/view/trash.lua
+msgid "Keep deleted things in the trash"
+msgstr "Guardar lo eliminado en la papelera"
 
 #: ink/view/library.lua
 msgid "Keep for (days)"
@@ -6348,6 +6363,10 @@ msgstr "Cuando la página está ampliada y es más ancha que la pantalla, los de
 msgid "When the reader goes to sleep"
 msgstr "Cuando el lector se suspende"
 
+#: ink/view/trash.lua
+msgid "When this is off, what you delete is gone at once."
+msgstr "Si está desactivado, lo que eliminas desaparece al instante."
+
 #: ink/guide.lua
 msgid "Where to start"
 msgstr "Por dónde empezar"
@@ -6624,6 +6643,11 @@ msgstr "“%s” ya existe. ¿Reemplazarlo?"
 #, lua-format
 msgid "“%s” goes to the trash for %d days."
 msgstr "“%s” va a la papelera durante %d días."
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "“%s” is deleted for good."
+msgstr "«%s» se elimina para siempre."
 
 #: ink/view/document.lua
 #, lua-format
