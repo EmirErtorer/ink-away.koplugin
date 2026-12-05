@@ -360,10 +360,18 @@ end
 
 -- On Android, refreshes post only what changed to the app's window while Ink
 -- Away is open, rather than the whole screen (see ink/androidwindow.lua), unless
--- the reader turned it off.
+-- the reader turned it off. On by default on e-ink only: there the whole-screen
+-- copy is what makes live ink slow; a phone or tablet draws its whole window
+-- anyway, and some of them showed old frames in between (#103).
+function InkAwayView:androidPartialOn()
+    local default = false
+    pcall(function() default = Device:hasEinkScreen() and true or false end)
+    return self:getSetting("inkaway_android_partial", default) == true
+end
+
 function InkAwayView:startAndroidWindow()
     if self._android_window or self.closing or not self:onAndroid() then return end
-    if self:getSetting("inkaway_android_partial", true) == false then return end
+    if not self:androidPartialOn() then return end
     local ok, android = pcall(require, "android")
     local okf, ffi = pcall(require, "ffi")
     if not (ok and okf) then return end

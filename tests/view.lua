@@ -7484,6 +7484,29 @@ do
     UIManager.reset()
 end
 
+-- #103: lighter screen updates (posting only what changed to the Android window)
+-- are on by default on e-ink only; the reader's own choice wins either way
+do
+    UIManager.reset()
+    local Device = require("device")
+    local was = rawget(Device, "hasEinkScreen")
+    local InkAwayView = dofile("ink/view.lua")
+    local view = InkAwayView:new{}
+    G_reader_settings.data.inkaway_android_partial = nil
+    Device.hasEinkScreen = function() return false end
+    ok(view:androidPartialOn() == false, "android window: off by default on a phone or tablet")
+    G_reader_settings.data.inkaway_android_partial = true
+    ok(view:androidPartialOn() == true, "android window: on there when the reader turns it on")
+    Device.hasEinkScreen = function() return true end
+    G_reader_settings.data.inkaway_android_partial = nil
+    ok(view:androidPartialOn() == true, "android window: on by default on e-ink")
+    G_reader_settings.data.inkaway_android_partial = false
+    ok(view:androidPartialOn() == false, "android window: off there when the reader turns it off")
+    G_reader_settings.data.inkaway_android_partial = nil
+    Device.hasEinkScreen = was
+    UIManager.reset()
+end
+
 print(("view: %d checks, %d failures"):format(checks, failures))
 require("testenv").cleanup()
 os.exit(failures == 0 and 0 or 1)

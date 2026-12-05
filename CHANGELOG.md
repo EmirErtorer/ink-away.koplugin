@@ -14,6 +14,12 @@ versions marked *Prerelease* were test builds.
   (#105). It became a shape when it snapped straight, and shapes are drawn
   solid, so it covered the text under it. A see-through pen's line, box or
   ellipse now stays ink of the same pen, with the straightened points.
+- The screen flashing on Android phones and tablets, seen on the colour wheel
+  (#103). "Lighter screen updates" (Pens and input) now starts off on screens
+  that are not e-ink, where the whole window is drawn anyway; Boox and other
+  e-ink readers keep it on. With it on, a window of another format or size was
+  sent once undrawn, showing an old frame, before the right one; it is now
+  drawn first.
 
 ## [4.6.0] - 2026-12-02
 
