@@ -377,7 +377,12 @@ end
 function Model:freePlace(w, h, cx, cy, gap, view, also)
     local boxes = {}
     for _i, it in ipairs(self.items) do
-        if Model.CARDS[it.k] then boxes[#boxes + 1] = it end
+        if Model.CARDS[it.k] then boxes[#boxes + 1] = it
+        elseif it.k == "ink" and it.ops and it.ops[1] and it.ops[1].stk then
+            -- (a sticker is a thing on the board too; loose writing may be written over)
+            local x0, y0, x1, y1 = Model.box(it)
+            boxes[#boxes + 1] = { x = x0, y = y0, w = x1 - x0, h = y1 - y0 }
+        end
     end
     for _i, b in ipairs(also or {}) do boxes[#boxes + 1] = b end
     local function free(x, y)

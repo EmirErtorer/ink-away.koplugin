@@ -8,6 +8,14 @@ versions marked *Prerelease* were test builds.
 
 ## [Unreleased]
 
+### Added
+
+- Stickers on the Board: Add (on the Board's toolbar) has Stickers, with the
+  whole sticker sheet, your own stickers (Mine) included. A built-in sticker
+  goes on as ink, to move, size and recolour; one of yours lies on the board as
+  it is, with no frame, and takes a pin when a string is tied to it. New cards
+  and stickers are put clear of the stickers already there.
+
 ## [4.6.0] - 2026-12-02
 
 Split screen with a notebook beside the book, highlights that go on over a page

@@ -433,6 +433,9 @@ function BoardView:openAddSheet(at)
         table.insert(g, VerticalSpan:new{ width = gap })
         table.insert(g, row({ act(_("Title"), "rename", function() self:addTitle(at) end),
             act(_("Picture"), "image", function() self._add_at = at; self:chooseImage() end) }, gap))
+        table.insert(g, VerticalSpan:new{ width = gap })
+        table.insert(g, self:actionButton(_("Stickers"), content_w,
+            pick(function() self._add_at = at; self:openStickers() end), false, nil, "sticker"))
         table.insert(g, vspan(12))
         table.insert(g, self:noteSwatches(self:noteColour(), content_w, gap, function(rgb)
             self:setSetting(NOTE_COLOUR, { rgb[1], rgb[2], rgb[3] })
@@ -490,10 +493,19 @@ function BoardView:addTitle(at)
     end }
 end
 
--- (what the picture sheets call with the picture chosen)
+-- One of the reader's own stickers: kept as the page keeps it (see
+-- ink/view/stickers.lua), then put on as a sticker, not a framed picture.
+function BoardView:placeUserSticker(path)
+    self._add_stk = true
+    require("ink/view").placeUserSticker(self, path)
+    self._add_stk = nil
+end
+
+-- (what the picture sheets call with the picture chosen, and the sticker sheet
+-- with one of Mine)
 function BoardView:insertImage(path)
-    local at = self._add_at
-    self._add_at = nil
+    local at, stk = self._add_at, self._add_stk
+    self._add_at, self._add_stk = nil, nil
     path = Clips.keep(path)
     local bb = self:decodeCapped(path)
     if not bb then
@@ -502,7 +514,36 @@ function BoardView:insertImage(path)
     end
     local w, h = bb:getWidth(), bb:getHeight()
     bb:free()
-    local it = self:place(Cards.image(self.model.u, path, w, h), at)
+    local u = self.model.u
+    local it = self:place(stk and Cards.image(u, path, w, h, Cards.NOTE_W * u, Cards.NOTE_W * u, true)
+        or Cards.image(u, path, w, h), at)
+    self:showItem(it, true)
+    self:openItemMenu()
+end
+
+-- A built-in sticker from the sticker sheet (`s`, in `body` colour): its shapes as
+-- loose ink, about a sticky note's width, where the board was held or in free
+-- room, selected with its menu open, to move, size or recolour like any ink. (The
+-- reader's own stickers are pictures, and come through insertImage.)
+function BoardView:placeSticker(s, body)
+    local m, u = self.model, self.model.u
+    local w = Cards.NOTE_W * u
+    if s.h > s.w then w = w * s.w / s.h end   -- (a tall one no taller than wide)
+    local ops, h = Stickers.build(s.id, body, 0, 0, w)
+    if not ops then return end
+    local at = self._add_at
+    self._add_at = nil
+    local x, y
+    if at then
+        x, y = floor(at.x - w / 2), floor(at.y - h / 2)
+    else
+        local x0, y0, x1, y1 = self:shownPart()
+        local p = 14 * u
+        x, y = m:freePlace(w, h, self.cam.x, self.cam.y, 22 * u, { x0 = x0 + p, y0 = y0 + p, x1 = x1 - p, y1 = y1 - p })
+    end
+    local it = { k = "ink", x = x, y = y, ops = ops, id = m:newId() }
+    self:change{ add = { it } }
+    self:setSetting("inkaway_sticker_last", s.id)
     self:showItem(it, true)
     self:openItemMenu()
 end

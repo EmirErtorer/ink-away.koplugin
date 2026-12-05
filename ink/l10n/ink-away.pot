@@ -5403,6 +5403,7 @@ msgstr ""
 msgid "Sticker options"
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/view/images.lua
 #: ink/view/stickers.lua
 #: ink/view/toolbar.lua

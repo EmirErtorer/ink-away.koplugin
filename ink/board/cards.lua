@@ -195,12 +195,21 @@ function Cards.title(u, text)
     return Cards.relay({ k = "title", t = text, w = 10 }, u)
 end
 
--- A picture, at most `w` x `h` board px with its frame.
-function Cards.image(u, path, natw, nath, w, h)
-    local f = 2 * FRAME * u
+-- A picture, at most `w` x `h` board px with its frame. `stk`: one of the reader's
+-- own stickers, which lies on the board as it is, with no frame, shadow or pin (a
+-- pin only while a string is tied to it, as for a title).
+function Cards.image(u, path, natw, nath, w, h, stk)
+    local f = stk and 0 or 2 * FRAME * u
     w, h = w or 260 * u, h or 300 * u
     local s = min((w - f) / natw, (h - f) / nath)
-    return { k = "image", path = path, w = max(Cards.MIN_W * u, natw * s + f), h = max(Cards.MIN_H * u, nath * s + f) }
+    return { k = "image", path = path, w = max(Cards.MIN_W * u, natw * s + f), h = max(Cards.MIN_H * u, nath * s + f),
+        stk = stk or nil }
+end
+
+-- Does it lie on the board without a card (a title, a sticker): no shadow, and a
+-- pin only while it is tied?
+function Cards.unframed(it)
+    return it.k == "title" or (it.k == "image" and it.stk == true)
 end
 
 -- Lay an item's words out again after its words or width changed (in place: for an
@@ -359,6 +368,18 @@ function Cards.paint(bb, it, u, z, look)
         drawWords(bb, it, u, z, 8, 8, look.ink or BLACK)
         return
     end
+    if it.k == "image" and it.stk then   -- a sticker: the picture on the board's own ground
+        rect(bb, 0, 0, w, h, look.ground or WHITE)
+        local pic = look.picture and look.picture(it.path, w, h)
+        if pic then
+            local pw, ph = min(w, pic:getWidth()), min(h, pic:getHeight())
+            local px, py = floor((w - pw) / 2), floor((h - ph) / 2)
+            pcall(function() bb:alphablitFrom(pic, px, py, 0, 0, pw, ph) end)
+            if look.invert then bb:invertRect(px, py, pw, ph) end
+            pic:free()
+        end
+        return
+    end
     local b = borderPx(it, u, z)
     if it.k == "note" then
         local c = it.c or { 255, 236, 128 }
@@ -422,7 +443,7 @@ end
 
 -- The shadow a card at (x, y) px throws on the board, kept to `r` {x0, y0, x1, y1}.
 function Cards.shadow(bb, it, u, z, x, y, r)
-    if it.k == "title" then return end
+    if Cards.unframed(it) then return end
     local w, h = Cards.px(it, z)
     local s = floor(SHADOW * u * own(it) * z + 0.5)
     if s < 1 then return end

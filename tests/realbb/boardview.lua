@@ -42,6 +42,7 @@ local function ok(c, what) checks = checks + 1; if not c then failures = failure
 
 local Cards = require("ink/board/cards")
 local Model = require("ink/board/model")
+local Stickers = require("ink/stickers")
 local Scene = require("ink/board/scene")
 local BoardView = require("ink/board/view")
 
@@ -298,6 +299,103 @@ for _, case in ipairs{ { false, 0 }, { true, 0 }, { false, 1 }, { true, 3 } } do
     check(view, name .. ", opened again")
     view:closeCanvas(); pump()
     ok(not view.canvas_bb and not view._spare_bb and not view._bare_bb, name .. ": its bitmaps are freed")
+end
+
+-- Stickers: the Add sheet's Stickers opens the sticker sheet; a built-in one goes on
+-- as loose ink, one of the reader's own (Mine) as a picture card; both kept in the file
+do
+    screen(true, 0)
+    local view = open(true)
+    local function button(w, text, seen)
+        seen = seen or {}
+        if type(w) ~= "table" or seen[w] then return nil end
+        seen[w] = true
+        for k, v in pairs(w) do
+            if k ~= "show_parent" and k ~= "parent" then
+                local b = button(v, text, seen)
+                if b then return b end
+            end
+        end
+        if type(w.callback) == "function" then
+            local function has(x, s2)
+                if type(x) ~= "table" or s2[x] then return false end
+                s2[x] = true
+                if x.text == text then return true end
+                for k, v in pairs(x) do if k ~= "show_parent" and k ~= "parent" and has(v, s2) then return true end end
+                return false
+            end
+            if has(w, {}) then return w end
+        end
+    end
+    -- (a sticker tile is its button in a frame: tapped as a finger would)
+    local function tap(w, seen)
+        seen = seen or {}
+        if type(w) ~= "table" or seen[w] then return false end
+        seen[w] = true
+        if type(w.callback) == "function" then w.callback(); return true end
+        for k, v in pairs(w) do if k ~= "show_parent" and k ~= "parent" and tap(v, seen) then return true end end
+        return false
+    end
+    view:openAddSheet(); pump()
+    local b = view._add_sheet and button(view._add_sheet, "Stickers")
+    ok(b ~= nil, "stickers: the Add sheet has Stickers")
+    if b then b.callback() end
+    pump()
+    ok(view._stickers ~= nil and view._add_sheet == nil, "stickers: it opens the sticker sheet")
+    local built = view:stickerItems("notes")[1]
+    tap(view:stickerTile(built, Stickers.defaultColour("pastel"), 100, 84)); pump()
+    local it = view.model.items[#view.model.items]
+    ok(it and it.k == "ink" and #it.ops > 0 and it.ops[1].kind == "shape", "stickers: a built-in one is loose ink on the board")
+    ok(view._stickers == nil and view.sel and view.sel.ids[it.id], "stickers: the sheet closed, the sticker selected")
+    local x0, y0, x1, y1 = Model.box(it)
+    local sx0, sy0, sx1, sy1 = view:shownPart()
+    ok(x0 >= sx0 and y0 >= sy0 and x1 <= sx1 and y1 <= sy1, "stickers: it is put where it shows")
+    -- (its outline adds a little on each side)
+    ok(math.abs(math.max(x1 - x0, y1 - y0) / (Cards.NOTE_W * view.model.u) - 1) < 0.12,
+        ("stickers: about a sticky note's size (%d x %d)"):format(x1 - x0, y1 - y0))
+    view:dropSelected(); view:closeItemMenu(); pump()
+    check(view, "stickers, a built-in one")
+    -- one of the reader's own
+    local dir = view:userStickersDir()
+    os.execute("mkdir -p '" .. dir .. "'")
+    local pic = BB.new(60, 40, BB.TYPE_BBRGB32)
+    pic:fill(BB.ColorRGB32(30, 120, 200, 255))
+    pic:writePNG(dir .. "/mine.png")
+    pic:free()
+    local mine
+    for _i, u in ipairs(view:stickerItems("mine")) do if u.path and u.path:find("mine.png", 1, true) then mine = u end end
+    ok(mine ~= nil, "stickers: Mine lists the reader's own")
+    if mine then tap(view:stickerTile(mine, nil, 100, 84)) end
+    pump()
+    local card = view.model.items[#view.model.items]
+    ok(card and card.k == "image" and card.stk == true and card ~= it, "stickers: one of Mine is a sticker picture")
+    if card then
+        local a0, b0, a1, b1 = Model.box(it)
+        ok(card.x >= a1 or card.x + card.w <= a0 or card.y >= b1 or card.y + card.h <= b0,
+            "stickers: it is put clear of the sticker already there")
+    end
+    ok(card and math.max(card.w, card.h) <= Cards.NOTE_W * view.model.u + 1, "stickers: one of Mine is a sticky note's size at most")
+    view:dropSelected(); view:closeItemMenu(); pump()
+    check(view, "stickers, one of Mine")
+    -- with no frame: the board's ground at its edge, where a picture card has its border
+    if card then
+        local s = view.scene
+        local px, py = s:px(card.x, card.y)
+        local g = view.canvas_bb:getPixel(math.floor(px + 1), math.floor(py + card.h * s.z / 2)):getColorRGB32()
+        -- (the picture itself right at its edge, where a card has its black border:
+        -- in colour, or as its grey where the decoder works in grey)
+        local function near(r, gg, b) return math.abs(g.r - r) + math.abs(g.g - gg) + math.abs(g.b - b) < 30 end
+        ok(near(30, 120, 200) or near(102, 102, 102),
+            ("stickers: one of Mine has no frame (%d,%d,%d at its edge)"):format(g.r, g.g, g.b))
+        ok(not view.scene:isTied(card.id), "stickers: untied, so no pin")
+    end
+    ok(view:saveDocument(true), "stickers: saved")
+    local file, n = view.doc_path, #view.model.items
+    view:closeCanvas(); pump()
+    view = open(true, file)
+    ok(#view.model.items == n and view.model.items[n - 1].k == "ink" and view.model.items[n].k == "image",
+        "stickers: opened again with both")
+    view:closeCanvas(); pump()
 end
 
 os.execute("rm -rf '" .. tmp .. "'")

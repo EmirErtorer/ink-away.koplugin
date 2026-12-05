@@ -407,7 +407,7 @@ function Scene:paintItem(bb, item, x, y, r, bare)
 end
 
 function Scene:paintPin(bb, item, x, y, r)
-    if item.k ~= "title" or self:isTied(item.id) then
+    if not Cards.unframed(item) or self:isTied(item.id) then
         Cards.pin(bb, item, self.model.u, self.z, x, y, r, self.look)
     end
 end

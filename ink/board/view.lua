@@ -649,10 +649,10 @@ function BoardView:changedBox(was)
         for _i, x in ipairs(other.strings) do there[x] = true end
         for _i, x in ipairs(of.strings) do
             if ids[x.a] or ids[x.b] or not there[x] then r = grow(r, s:stringBox(x)) end
-            if not there[x] then   -- (a title has a pin only while it is tied)
+            if not there[x] then   -- (a title or sticker has a pin only while it is tied)
                 for _j, id in ipairs({ x.a, x.b }) do
                     local it = m:get(id)
-                    if it and it.k == "title" then r = grow(r, s:itemBox(it)) end
+                    if it and Cards.unframed(it) then r = grow(r, s:itemBox(it)) end
                 end
             end
         end
