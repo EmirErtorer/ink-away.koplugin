@@ -26,6 +26,11 @@ msgstr " · μόνο ονόματα"
 msgid " · this page"
 msgstr " · αυτή η σελίδα"
 
+#: ink/cards/ui/review.lua
+#, lua-format
+msgid "%.1f y"
+msgstr "%.1f έτ."
+
 #: ink/welcome.lua
 #, lua-format
 msgid "%1 (%2)"
@@ -40,6 +45,11 @@ msgstr "%1 και %2"
 #, lua-format
 msgid "%1 and everything on it are deleted. Undo brings them back."
 msgstr "Το %1 και ό,τι υπάρχει πάνω του θα διαγραφούν. Η Αναίρεση τα επαναφέρει."
+
+#: ink/launcher.lua
+#, lua-format
+msgid "%1 cards due today"
+msgstr "%1 κάρτες για σήμερα"
 
 #: ink/view/sync.lua
 #, lua-format
@@ -136,6 +146,39 @@ msgstr "%1 θα περιμένουν μέχρι να κλείσουν"
 msgid "%1, %2"
 msgstr "%1, %2"
 
+#: ink/cards/ui/home.lua
+#: ink/view/cards.lua
+#, lua-format
+msgid "%d cards"
+msgstr "%d κάρτες"
+
+#: ink/cards/ui/review.lua
+#, lua-format
+msgid "%d d"
+msgstr "%d ημ."
+
+#: ink/cards/ui/home.lua
+#: ink/cards/ui/review.lua
+#, lua-format
+msgid "%d day in a row"
+msgstr "%d ημέρα στη σειρά"
+
+#: ink/cards/ui/home.lua
+#: ink/cards/ui/review.lua
+#, lua-format
+msgid "%d days in a row"
+msgstr "%d ημέρες στη σειρά"
+
+#: ink/cards/ui/review.lua
+#, lua-format
+msgid "%d done"
+msgstr "%d έγιναν"
+
+#: ink/cards/ui/home.lua
+#, lua-format
+msgid "%d due"
+msgstr "%d οφειλόμενες"
+
 #: ink/view/share.lua
 #, lua-format
 msgid "%d files received"
@@ -145,6 +188,11 @@ msgstr "Λήφθηκαν %d αρχεία"
 #, lua-format
 msgid "%d files sent"
 msgstr "Στάλθηκαν %d αρχεία"
+
+#: ink/cards/ui/review.lua
+#, lua-format
+msgid "%d h"
+msgstr "%d ώρ."
 
 #: ink/view/export.lua
 #, lua-format
@@ -161,10 +209,30 @@ msgstr "%d στοιχείο(-α) μέσα"
 msgid "%d item(s) on the clipboard"
 msgstr "%d στοιχεία στο πρόχειρο"
 
+#: ink/cards/ui/home.lua
+#, lua-format
+msgid "%d learning"
+msgstr "%d σε εκμάθηση"
+
+#: ink/cards/ui/review.lua
+#, lua-format
+msgid "%d min"
+msgstr "%d λεπ."
+
+#: ink/cards/ui/review.lua
+#, lua-format
+msgid "%d mo"
+msgstr "%d μήν."
+
 #: ink/view/share.lua
 #, lua-format
 msgid "%d more after it"
 msgstr "%d ακόμη μετά από αυτό"
+
+#: ink/cards/ui/home.lua
+#, lua-format
+msgid "%d new"
+msgstr "%d νέες"
 
 #: ink/view/receive.lua
 #, lua-format
@@ -196,6 +264,11 @@ msgstr "%d σελίδες"
 msgid "%d pages…"
 msgstr "%d σελίδες…"
 
+#: ink/cards/ui/deckview.lua
+#, lua-format
+msgid "%d paused"
+msgstr "%d σε παύση"
+
 #: ink/view/receive.lua
 #, lua-format
 msgid "%d pictures"
@@ -210,6 +283,16 @@ msgstr "%d αποτελέσματα"
 #, lua-format
 msgid "%d strokes"
 msgstr "%d γραμμές"
+
+#: ink/cards/ui/review.lua
+#, lua-format
+msgid "%d to go"
+msgstr "%d απομένουν"
+
+#: ink/cards/ui/home.lua
+#, lua-format
+msgid "%d to review"
+msgstr "%d για επανάληψη"
 
 #: ink/view/gestures.lua
 #, lua-format
@@ -241,6 +324,11 @@ msgstr "Το %s ανοίγει όταν φτάσουν τα υπόλοιπα"
 msgid "%s · page %d"
 msgstr "%s · σελίδα %d"
 
+#: ink/view/cards.lua
+#, lua-format
+msgid "%s, page %d"
+msgstr "%s, σελίδα %d"
+
 #: ink/reader/book.lua
 msgid "(Handwritten note)"
 msgstr "(Χειρόγραφη σημείωση)"
@@ -256,6 +344,11 @@ msgstr "(μέρος)"
 #: ink/guide.lua
 msgid "+ in the pen menu asks for its kind (Fineliner, Ballpoint, Fountain, Pencil, Marker, Highlighter, Watercolor...), then its size and colour."
 msgstr "Το + στο μενού των στυλό ρωτά το είδος (λεπτός μαρκαδόρος, στυλό διαρκείας, πένα, μολύβι, μαρκαδόρος, υπογραμμιστής, νερομπογιά…) και μετά το μέγεθος και το χρώμα."
+
+#: ink/cards/ui/home.lua
+#: ink/view/cards.lua
+msgid "1 card"
+msgstr "1 κάρτα"
 
 #: ink/view/share.lua
 msgid "1 file received"
@@ -369,6 +462,10 @@ msgstr "5 λ."
 #: ink/view/selection.lua
 msgid "90°"
 msgstr "90°"
+
+#: ink/cards/ui/review.lua
+msgid "<1 min"
+msgstr "<1 λεπ."
 
 #: ink/view/export.lua
 #, lua-format
@@ -558,6 +655,10 @@ msgstr "Προσθήκη στον πίνακα"
 msgid "Add to the board (%d)"
 msgstr "Προσθήκη στον πίνακα (%d)"
 
+#: ink/view/cards.lua
+msgid "Add to which deck?"
+msgstr "Σε ποια τράπουλα;"
+
 #: ink/board/book.lua
 msgid "Added to the board."
 msgstr "Προστέθηκε στον πίνακα."
@@ -582,13 +683,34 @@ msgstr "Αφού σταματήσω να σχεδιάζω"
 msgid "After closing a notebook"
 msgstr "Μετά το κλείσιμο ενός σημειωματαρίου"
 
+#: ink/cards/ui/review.lua
+msgid "Again"
+msgstr "Ξανά"
+
 #: ink/view/textformat.lua
 msgid "Alignment"
 msgstr "Στοίχιση"
 
+#: ink/cards/ui/deckview.lua
 #: ink/view/export.lua
 msgid "All"
 msgstr "Όλα"
+
+#: ink/cards/ui/home.lua
+msgid "All caught up"
+msgstr "Όλα ενημερωμένα"
+
+#: ink/cards/ui/home.lua
+msgid "All decks"
+msgstr "Όλες οι τράπουλες"
+
+#: ink/cards/ui/review.lua
+msgid "All done for now"
+msgstr "Τέλος για τώρα"
+
+#: ink/cards/ui/deckview.lua
+msgid "All done today"
+msgstr "Τέλος για σήμερα"
 
 #: ink/reader/inkview.lua
 msgid "All of this book's annotations will be deleted now, for good."
@@ -671,6 +793,10 @@ msgstr "Σημειώσεις σε αυτό το βιβλίο"
 msgid "Another notebook…"
 msgstr "Άλλο σημειωματάριο…"
 
+#: ink/cards/ui/review.lua
+msgid "Answer"
+msgstr "Απάντηση"
+
 #: ink/framecover.lua
 msgid "Antique gold"
 msgstr "Παλαιό χρυσό"
@@ -734,9 +860,21 @@ msgstr "Arts and Crafts"
 msgid "As drawn"
 msgstr "Όπως σχεδιάστηκε"
 
+#: ink/cards/ui/deckview.lua
+msgid "Ask both ways"
+msgstr "Ερώτηση και προς τις δύο πλευρές"
+
+#: ink/cards/ui/deckview.lua
+msgid "Ask one way"
+msgstr "Ερώτηση προς μία πλευρά"
+
 #: ink/view/share.lua
 msgid "Ask to open notebooks that arrive"
 msgstr "Ερώτηση για άνοιγμα των σημειωματαρίων που φτάνουν"
+
+#: ink/cards/ui/deckview.lua
+msgid "Asked both ways"
+msgstr "Ερωτάται και προς τις δύο πλευρές"
 
 #: ink/view/updates.lua
 msgid "Asking GitHub what there is…"
@@ -823,6 +961,7 @@ msgstr "Κενή"
 #: ink/folderlook.lua
 #: ink/framecover.lua
 #: ink/palette.lua
+#: ink/view/cards.lua
 msgid "Blue"
 msgstr "Μπλε"
 
@@ -837,6 +976,7 @@ msgstr "Ροζ"
 #: ink/board/sheets.lua
 #: ink/board/view.lua
 #: ink/launcher.lua
+#: ink/view/cards.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/share.lua
@@ -863,6 +1003,10 @@ msgstr "Πίνακες"
 #: ink/view/textformat.lua
 msgid "Bold"
 msgstr "Έντονα"
+
+#: ink/view/cards.lua
+msgid "Book"
+msgstr "Βιβλίο"
 
 #: ink/reader/inkview.lua
 msgid "Book ink"
@@ -972,11 +1116,14 @@ msgid "Calligraphy"
 msgstr "Καλλιγραφία"
 
 #: ink/board/sheets.lua
+#: ink/cards/ui/cover.lua
 #: ink/reader/capture.lua
+#: ink/reader/cardsbook.lua
 #: ink/reader/notesview.lua
 #: ink/reader/roomtool.lua
 #: ink/ui/brushmaker.lua
 #: ink/ui/colorpicker.lua
+#: ink/view/cards.lua
 #: ink/view/dialogs.lua
 #: ink/view/export.lua
 #: ink/view/exportbook.lua
@@ -991,6 +1138,11 @@ msgstr "Καλλιγραφία"
 msgid "Cancel"
 msgstr "Άκυρο"
 
+#: ink/view/cards.lua
+#: ink/view/selection.lua
+msgid "Cancel card"
+msgstr "Ακύρωση κάρτας"
+
 #: ink/sync/errors.lua
 msgid "Cannot read a file"
 msgstr "Αδυναμία ανάγνωσης αρχείου"
@@ -1004,8 +1156,53 @@ msgid "Canvas Wrap"
 msgstr "Καμβάς"
 
 #: ink/board/sheets.lua
+#: ink/cards/ui/deckview.lua
 msgid "Card"
 msgstr "Κάρτα"
+
+#: ink/cards/ui/deckview.lua
+#, lua-format
+msgid "Card %d of %d"
+msgstr "Κάρτα %d από %d"
+
+#: ink/reader/cardsbook.lua
+#: ink/view/cards.lua
+#, lua-format
+msgid "Card added to “%s”"
+msgstr "Η κάρτα προστέθηκε στο «%s»"
+
+#: ink/reader/cardsbook.lua
+#: ink/view/cards.lua
+#, lua-format
+msgid "Card added to “%s”."
+msgstr "Η κάρτα προστέθηκε στο «%s»."
+
+#: ink/view/cards.lua
+msgid "Card cancelled."
+msgstr "Η κάρτα ακυρώθηκε."
+
+#: ink/cards/ui/home.lua
+#: ink/view/library.lua
+#: ink/view/notebook.lua
+msgid "Cards"
+msgstr "Κάρτες"
+
+#: ink/view/cards.lua
+msgid "Cards are kept in decks. Name your first one."
+msgstr "Οι κάρτες φυλάσσονται σε τράπουλες. Δώστε όνομα στην πρώτη."
+
+#: ink/view/cards.lua
+msgid "Cards come back just before you would forget them. Answer honestly: Again if you did not know it, Good if you did. The better you know a card, the longer it waits."
+msgstr "Οι κάρτες επιστρέφουν λίγο πριν τις ξεχάσετε. Απαντήστε ειλικρινά: Ξανά αν δεν το ξέρατε, Καλά αν το ξέρατε. Όσο καλύτερα ξέρετε μια κάρτα, τόσο περισσότερο περιμένει."
+
+#: ink/view/library.lua
+msgid "Cards to learn by heart, each asked again when it is due"
+msgstr "Κάρτες για απομνημόνευση, καθεμία ερωτάται ξανά όταν έρθει η ώρα της"
+
+#: ink/cards/ui/review.lua
+#, lua-format
+msgid "Cards you are still learning come back in %d min."
+msgstr "Οι κάρτες που ακόμη μαθαίνετε επιστρέφουν σε %d λεπ."
 
 #: ink/board/sheets.lua
 #, lua-format
@@ -1119,6 +1316,10 @@ msgstr "Καμία επιλογή"
 msgid "Choose the old folder again, or start syncing this folder as a new library."
 msgstr "Επιλέξτε ξανά τον παλιό φάκελο ή ξεκινήστε τον συγχρονισμό αυτού του φακέλου ως νέα βιβλιοθήκη."
 
+#: ink/cards/ui/review.lua
+msgid "Clear"
+msgstr "Καθαρισμός"
+
 #: ink/sync/config.lua
 msgid "Client ID"
 msgstr "Αναγνωριστικό πελάτη"
@@ -1137,6 +1338,7 @@ msgstr "Τα αποσπάσματα που βρίσκονται ήδη σε μι
 
 #: ink/board/peek.lua
 #: ink/board/sheets.lua
+#: ink/cards/ui/base.lua
 #: ink/launcher.lua
 #: ink/reader/notesview.lua
 #: ink/reader/roomsui.lua
@@ -1168,6 +1370,10 @@ msgstr "Συγχρονισμός cloud…"
 msgid "Code %1"
 msgstr "Κωδικός %1"
 
+#: ink/cards/ui/home.lua
+msgid "Collections"
+msgstr "Συλλογές"
+
 #: ink/coverpicker.lua
 #: ink/guide.lua
 #: ink/view/selection.lua
@@ -1198,9 +1404,14 @@ msgstr "Χρώμα κατά το σχέδιο"
 msgid "Colour: %s"
 msgstr "Χρώμα: %s"
 
+#: ink/view/cards.lua
 #: ink/view/overview.lua
 msgid "Colour…"
 msgstr "Χρώμα…"
+
+#: ink/cards/ui/deckview.lua
+msgid "Coming up"
+msgstr "Προσεχώς"
 
 #: ink/notebookcover.lua
 msgid "Composition book"
@@ -1348,6 +1559,10 @@ msgstr "Δεν ήταν δυνατή η διαγραφή των σημειώσε
 msgid "Could not delete the page.\n"
 msgstr "Δεν ήταν δυνατή η διαγραφή της σελίδας.\n"
 
+#: ink/cards/ui/cover.lua
+msgid "Could not draw this card."
+msgstr "Δεν ήταν δυνατή η σχεδίαση αυτής της κάρτας."
+
 #: ink/view/document.lua
 #: ink/view/library.lua
 msgid "Could not duplicate.\n"
@@ -1367,6 +1582,7 @@ msgstr "Δεν ήταν δυνατή η εξαγωγή.\n"
 msgid "Could not make the folder.\n"
 msgstr "Δεν ήταν δυνατή η δημιουργία του φακέλου.\n"
 
+#: ink/view/cards.lua
 #: ink/view/library.lua
 msgid "Could not move it.\n"
 msgstr "Δεν ήταν δυνατή η μετακίνηση.\n"
@@ -1374,6 +1590,11 @@ msgstr "Δεν ήταν δυνατή η μετακίνηση.\n"
 #: ink/view/notebook.lua
 msgid "Could not open that PDF."
 msgstr "Δεν ήταν δυνατό το άνοιγμα αυτού του PDF."
+
+#: ink/cards/ui/deckview.lua
+#: ink/view/cards.lua
+msgid "Could not open that deck."
+msgstr "Δεν ήταν δυνατό το άνοιγμα αυτής της τράπουλας."
 
 #: ink/board/view.lua
 #: ink/view/document.lua
@@ -1397,6 +1618,7 @@ msgstr "Δεν ήταν δυνατό να ανοίξει ο πίνακας."
 msgid "Could not put it back.\n"
 msgstr "Δεν ήταν δυνατή η επαναφορά.\n"
 
+#: ink/view/cards.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
@@ -1433,6 +1655,8 @@ msgstr ""
 msgid "Could not save the template.\n"
 msgstr "Δεν ήταν δυνατή η αποθήκευση του προτύπου.\n"
 
+#: ink/reader/cardsbook.lua
+#: ink/view/cards.lua
 #: ink/view/overview.lua
 msgid "Could not save.\n"
 msgstr "Δεν ήταν δυνατή η αποθήκευση.\n"
@@ -1507,6 +1731,10 @@ msgstr "Δεν ήταν δυνατή η έναρξη κοινής χρήσης: 
 #: ink/coverpicker.lua
 msgid "Cover colour"
 msgstr "Χρώμα εξωφύλλου"
+
+#: ink/view/selection.lua
+msgid "Cover-up card"
+msgstr "Κάρτα κάλυψης"
 
 #: ink/view/library.lua
 msgid "Covers and frames"
@@ -1592,6 +1820,15 @@ msgstr "Ημερομηνία"
 msgid "Day"
 msgstr "Ημέρα"
 
+#: ink/cards/ui/deckview.lua
+#: ink/cards/ui/home.lua
+msgid "Deck"
+msgstr "Τράπουλα"
+
+#: ink/view/cards.lua
+msgid "Deck colour"
+msgstr "Χρώμα τράπουλας"
+
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
 msgid "Default"
@@ -1603,6 +1840,7 @@ msgstr "Προεπιλογή (γραμματοσειρά περιεχομένο�
 
 #: ink/board/sheets.lua
 #: ink/reader/inkview.lua
+#: ink/view/cards.lua
 #: ink/view/layers.lua
 #: ink/view/library.lua
 #: ink/view/menus.lua
@@ -1643,6 +1881,10 @@ msgstr "Διαγραφή ούτως ή άλλως;"
 msgid "Delete anyway…"
 msgstr "Διαγραφή ούτως ή άλλως…"
 
+#: ink/view/cards.lua
+msgid "Delete deck…"
+msgstr "Διαγραφή τράπουλας…"
+
 #: ink/view/trash.lua
 msgid "Delete for good"
 msgstr "Διαγραφή οριστικά"
@@ -1673,6 +1915,10 @@ msgstr "Διαγραφή του προτύπου «%s»;"
 #, lua-format
 msgid "Delete these %d pages?"
 msgstr "Διαγραφή αυτών των %d σελίδων;"
+
+#: ink/view/cards.lua
+msgid "Delete this card?"
+msgstr "Διαγραφή αυτής της κάρτας;"
 
 #: ink/view/layers.lua
 msgid "Delete this layer?"
@@ -1725,6 +1971,7 @@ msgstr "Τα διαγραμμένα μένουν εδώ %d ημέρες."
 msgid "Deleted things, a book's annotations too, wait 30 days and go back where they were."
 msgstr "Τα διαγραμμένα, και οι σημειώσεις ενός βιβλίου, περιμένουν 30 ημέρες και επιστρέφουν εκεί που ήταν."
 
+#: ink/cards/ui/deckview.lua
 #: ink/view/layers.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
@@ -1770,6 +2017,7 @@ msgid "Don't show this again"
 msgstr "Να μην εμφανιστεί ξανά"
 
 #: ink/board/sheets.lua
+#: ink/cards/ui/review.lua
 #: ink/coverpicker.lua
 #: ink/framepicker.lua
 #: ink/reader/hlcolour.lua
@@ -1826,9 +2074,17 @@ msgstr "Λήψη και έλεγχος της ενημέρωσης…"
 msgid "Downloading image…"
 msgstr "Λήψη εικόνας…"
 
+#: ink/cards/ui/deckview.lua
+msgid "Draft"
+msgstr "Πρόχειρο"
+
 #: ink/view/export.lua
 msgid "Drag a box around the part to export. A single tap keeps the whole page."
 msgstr "Σύρετε ένα πλαίσιο γύρω από το τμήμα που θα εξαχθεί. Ένα απλό πάτημα κρατά ολόκληρη τη σελίδα."
+
+#: ink/cards/ui/cover.lua
+msgid "Drag over what to hide. Tap a part to take it away."
+msgstr "Σύρετε πάνω σε ό,τι θέλετε να κρύψετε. Πατήστε ένα μέρος για να το αφαιρέσετε."
 
 #: ink/guide.lua
 msgid "Drag the ring above an open text box to turn it to any angle, or pick Reads down or Reads up in Format, Paragraph, for a book's margins."
@@ -1911,6 +2167,11 @@ msgstr "Σχέδια"
 msgid "Drawings and notebooks from the old “drawing projects” and “notebook projects” folders are now in the library."
 msgstr "Τα σχέδια και τα σημειωματάρια από τους παλιούς φακέλους «έργα σχεδίων» και «έργα σημειωματαρίων» είναι τώρα στη βιβλιοθήκη."
 
+#: ink/cards/ui/deckview.lua
+#: ink/cards/ui/home.lua
+msgid "Due"
+msgstr "Οφειλόμενη"
+
 #: ink/board/sheets.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
@@ -1935,6 +2196,10 @@ msgstr "Κάθε σημειωματάριο αντιγράφεται στον δ
 msgid "Each one is tried again at the next sync. Tap Details on the sync sheet for what to do."
 msgstr "Κάθε πρόβλημα ξαναδοκιμάζεται στον επόμενο συγχρονισμό. Πατήστε Λεπτομέρειες στο φύλλο συγχρονισμού για να δείτε τι να κάνετε."
 
+#: ink/cards/ui/cover.lua
+msgid "Each part is asked on its own; the others stay shown."
+msgstr "Κάθε μέρος ερωτάται μόνο του· τα άλλα μένουν ορατά."
+
 #: ink/view/sync.lua
 msgid "Earlier versions"
 msgstr "Προηγούμενες εκδόσεις"
@@ -1942,6 +2207,10 @@ msgstr "Προηγούμενες εκδόσεις"
 #: ink/view/sync.lua
 msgid "Earlier versions of this notebook"
 msgstr "Προηγούμενες εκδόσεις αυτού του σημειωματαρίου"
+
+#: ink/cards/ui/review.lua
+msgid "Easy"
+msgstr "Εύκολο"
 
 #: ink/framecover.lua
 msgid "Ebonised"
@@ -1951,6 +2220,7 @@ msgstr "Μαυρισμένο"
 msgid "Ebony"
 msgstr "Έβενος"
 
+#: ink/cards/ui/deckview.lua
 #: ink/view/textformat.lua
 msgid "Edit"
 msgstr "Επεξεργασία"
@@ -1975,6 +2245,7 @@ msgstr "Και στις δύο περιπτώσεις μένουν στη Βιβ
 msgid "Emerald and gold"
 msgstr "Σμαράγδι και χρυσό"
 
+#: ink/cards/ui/home.lua
 #: ink/view/trash.lua
 msgid "Empty"
 msgstr "Άδειο"
@@ -2040,6 +2311,10 @@ msgstr "Κάθε σχέδιο και σημειωματάριο είναι έν�
 #: ink/view/overview.lua
 msgid "Every page is chosen: there is nowhere to move them."
 msgstr "Έχουν επιλεγεί όλες οι σελίδες: δεν υπάρχει πού να μετακινηθούν."
+
+#: ink/cards/ui/cover.lua
+msgid "Every part stays hidden; one is asked at a time."
+msgstr "Όλα τα μέρη μένουν κρυμμένα· ερωτάται ένα κάθε φορά."
 
 #: ink/guide.lua
 msgid "Everything besides ink"
@@ -2307,6 +2582,23 @@ msgstr "Προσαρμογή της γραμμής εργαλείων στο π�
 msgid "Fix anything misread, then convert."
 msgstr "Διορθώστε ό,τι διαβάστηκε λάθος και μετά μετατρέψτε."
 
+#: ink/board/sheets.lua
+#: ink/reader/cardsbook.lua
+msgid "Flashcard"
+msgstr "Κάρτα μελέτης"
+
+#: ink/view/library.lua
+msgid "Flashcard deck"
+msgstr "Τράπουλα καρτών μελέτης"
+
+#: ink/cards/ui/home.lua
+#: ink/launcher.lua
+#: ink/view/cards.lua
+#: ink/view/notebook.lua
+#: main.lua
+msgid "Flashcards"
+msgstr "Κάρτες μελέτης"
+
 #: ink/view/selection.lua
 msgid "Flip"
 msgstr "Αναστροφή"
@@ -2558,6 +2850,10 @@ msgstr "Μετάβαση στη σελίδα περιεχομένων"
 msgid "Gold"
 msgstr "Χρυσό"
 
+#: ink/cards/ui/review.lua
+msgid "Good"
+msgstr "Καλά"
+
 #: ink/view/welcome.lua
 msgid "Got it"
 msgstr "Κατάλαβα"
@@ -2572,6 +2868,7 @@ msgstr "Γραφίτης"
 
 #: ink/folderlook.lua
 #: ink/palette.lua
+#: ink/view/cards.lua
 msgid "Green"
 msgstr "Πράσινο"
 
@@ -2619,6 +2916,10 @@ msgstr "Χειρόγραφο"
 msgid "Handwritten note"
 msgstr "Χειρόγραφη σημείωση"
 
+#: ink/cards/ui/review.lua
+msgid "Hard"
+msgstr "Δύσκολο"
+
 #: ink/notebookcover.lua
 msgid "Hardcover"
 msgstr "Hardcover"
@@ -2643,13 +2944,34 @@ msgstr "Όταν κρύβονται, το βιβλίο διαβάζεται όπ
 msgid "Hide"
 msgstr "Απόκρυψη"
 
+#: ink/cards/ui/cover.lua
+msgid "Hide all, ask one"
+msgstr "Κρύψε όλα, ρώτα ένα"
+
 #: ink/actions.lua
 msgid "Hide or show the toolbar"
 msgstr "Απόκρυψη ή εμφάνιση της γραμμής εργαλείων"
 
+#: ink/cards/ui/cover.lua
+msgid "Hide parts"
+msgstr "Απόκρυψη μερών"
+
+#: ink/cards/ui/deckview.lua
+#: ink/view/notebook.lua
+msgid "Hide parts…"
+msgstr "Απόκρυψη μερών…"
+
 #: ink/view/stickers.lua
 msgid "Hide this sticker?"
 msgstr "Απόκρυψη αυτού του αυτοκόλλητου;"
+
+#: ink/reader/cardsbook.lua
+msgid "Hide words"
+msgstr "Απόκρυψη λέξεων"
+
+#: ink/reader/cardsbook.lua
+msgid "Hide words…"
+msgstr "Απόκρυψη λέξεων…"
 
 #: ink/view/textformat.lua
 msgid "Highlight"
@@ -2753,6 +3075,10 @@ msgstr "Οριζόντια"
 msgid "How big the arrowheads are, in canvas pixels."
 msgstr "Πόσο μεγάλες είναι οι κεφαλές των βελών, σε pixel του καμβά."
 
+#: ink/view/cards.lua
+msgid "How many cards this deck starts each day. Cards already started keep coming back."
+msgstr "Πόσες κάρτες ξεκινά αυτή η τράπουλα κάθε μέρα. Όσες έχουν ξεκινήσει συνεχίζουν να επιστρέφουν."
+
 #: ink/view/settings.lua
 msgid "Icon in KOReader's top menu bar"
 msgstr "Εικονίδιο στην επάνω γραμμή μενού του KOReader"
@@ -2798,6 +3124,10 @@ msgstr "Στην Περιήγηση, Επιλογή και πατήστε σελ
 #: ink/view/settings.lua
 msgid "In KOReader's night mode, ink, paper and pictures keep their colours: blue stays blue, a picture shows as itself, and dark ink turns light so it reads on the dark page."
 msgstr "Στη νυχτερινή λειτουργία του KOReader το μελάνι, το χαρτί και οι εικόνες κρατούν τα χρώματά τους: το μπλε μένει μπλε, μια εικόνα φαίνεται όπως είναι και το σκούρο μελάνι ανοίγει ώστε να διαβάζεται στη σκούρα σελίδα."
+
+#: ink/view/cards.lua
+msgid "In a book, select a passage and choose Flashcard: the passage as the question, as the answer, or with words hidden."
+msgstr "Σε ένα βιβλίο, επιλέξτε ένα απόσπασμα και διαλέξτε Κάρτα μελέτης: το απόσπασμα ως ερώτηση, ως απάντηση ή με κρυμμένες λέξεις."
 
 #: main.lua
 msgid "In landscape"
@@ -2917,6 +3247,10 @@ msgid "Ink Away: copy part of the screen"
 msgstr "Ink Away: αντιγραφή μέρους της οθόνης"
 
 #: main.lua
+msgid "Ink Away: flashcards"
+msgstr "Ink Away: κάρτες μελέτης"
+
+#: main.lua
 msgid "Ink Away: quick menu"
 msgstr "Ink Away: γρήγορο μενού"
 
@@ -2971,6 +3305,7 @@ msgstr "Σίδερο και πασπαρτού"
 msgid "Isometric"
 msgstr "Ισομετρικό"
 
+#: ink/view/cards.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
 #: ink/view/trash.lua
@@ -2981,6 +3316,14 @@ msgstr "Δεν μπορεί να επανέλθει."
 msgid "It can't go further that way."
 msgstr "Δεν μπορεί να πάει πιο πέρα προς τα εκεί."
 
+#: ink/view/cards.lua
+msgid "It is asked as a new card, as if you had never seen it."
+msgstr "Ερωτάται ως νέα κάρτα, σαν να μην την είχατε δει ποτέ."
+
+#: ink/view/cards.lua
+msgid "It is asked the other way round from tomorrow."
+msgstr "Από αύριο ερωτάται και ανάποδα."
+
 #: ink/board/view.lua
 msgid "It is not a board."
 msgstr "Δεν είναι πίνακας."
@@ -2988,6 +3331,10 @@ msgstr "Δεν είναι πίνακας."
 #: ink/board/book.lua
 msgid "It is on the board already."
 msgstr "Είναι ήδη στον πίνακα."
+
+#: ink/reader/cardsbook.lua
+msgid "It needs a question: write it on the top half of the card. Until then it is not asked."
+msgstr "Χρειάζεται ερώτηση: γράψτε την στο πάνω μισό της κάρτας. Μέχρι τότε δεν ερωτάται."
 
 #: ink/view/sync.lua
 msgid "It replaces the other reader's version, here and on the other reader at the next sync. The version it replaces is kept in the backup folder."
@@ -2997,6 +3344,7 @@ msgstr "Αντικαθιστά την έκδοση της άλλης συσκε�
 msgid "It saves itself"
 msgstr "Αποθηκεύεται μόνο του"
 
+#: ink/view/cards.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
 #, lua-format
@@ -3026,6 +3374,11 @@ msgstr "Πλάγια"
 #: ink/reader/roomsui.lua
 msgid "Items pinned to later pages may now sit over other text."
 msgstr "Στοιχεία καρφιτσωμένα σε επόμενες σελίδες μπορεί τώρα να βρίσκονται πάνω από άλλο κείμενο."
+
+#: ink/reader/cardsbook.lua
+#: ink/view/cards.lua
+msgid "Its answer side is empty. Write the answer on the bottom half of the card."
+msgstr "Η πλευρά της απάντησης είναι κενή. Γράψτε την απάντηση στο κάτω μισό της κάρτας."
 
 #: ink/view/stickers.lua
 msgid "Its stickers are kept: they move up to where the folder was."
@@ -3105,6 +3458,10 @@ msgstr "Κλειδί"
 msgid "Kind of pen"
 msgstr "Είδος στυλό"
 
+#: ink/cards/ui/deckview.lua
+msgid "Known well"
+msgstr "Γνωστές καλά"
+
 #: ink/palette.lua
 msgid "Kraft"
 msgstr "Κραφτ"
@@ -3133,9 +3490,25 @@ msgstr "Οριζόντια"
 msgid "Lasso"
 msgstr "Λάσο"
 
+#: ink/view/cards.lua
+msgid "Lasso a diagram and choose Cover-up card, then drag over the parts to hide. Each part is asked on its own."
+msgstr "Περικυκλώστε ένα σχέδιο με το λάσο και διαλέξτε Κάρτα κάλυψης, μετά σύρετε πάνω στα μέρη που θέλετε να κρύψετε. Κάθε μέρος ερωτάται μόνο του."
+
 #: ink/guide.lua
 msgid "Lasso printed handwriting and Convert to text makes it a text box. One undo brings the writing back."
 msgstr "Κυκλώστε με το λάσο τυπωμένο χειρόγραφο και η Μετατροπή σε κείμενο το κάνει πλαίσιο κειμένου. Μία Αναίρεση επαναφέρει το γράψιμο."
+
+#: ink/cards/ui/home.lua
+msgid "Lasso some writing on any page and choose Make card. Or start a deck and write cards on flashcard paper: the question on the top half, the answer below. In a book, select a passage and choose Flashcard."
+msgstr "Περικυκλώστε με το λάσο γραφή σε οποιαδήποτε σελίδα και διαλέξτε Νέα κάρτα. Ή ξεκινήστε μια τράπουλα και γράψτε κάρτες σε χαρτί καρτών: η ερώτηση πάνω, η απάντηση κάτω. Σε ένα βιβλίο, επιλέξτε ένα απόσπασμα και διαλέξτε Κάρτα μελέτης."
+
+#: ink/view/cards.lua
+msgid "Lasso the answer"
+msgstr "Επιλογή απάντησης με λάσο"
+
+#: ink/view/cards.lua
+msgid "Lasso writing on any page and choose Make card. Choose the answer the same way, or write it later."
+msgstr "Περικυκλώστε με το λάσο γραφή σε οποιαδήποτε σελίδα και διαλέξτε Νέα κάρτα. Διαλέξτε την απάντηση με τον ίδιο τρόπο ή γράψτε την αργότερα."
 
 #: ink/view/updates.lua
 #, lua-format
@@ -3150,6 +3523,8 @@ msgstr "Τελευταίο έγγραφο"
 msgid "Last page"
 msgstr "Τελευταία σελίδα"
 
+#: ink/reader/cardsbook.lua
+#: ink/view/cards.lua
 #: ink/view/receive.lua
 msgid "Later"
 msgstr "Αργότερα"
@@ -3171,6 +3546,15 @@ msgstr "Επίπεδα"
 #: ink/reader/split.lua
 msgid "Layout"
 msgstr "Διάταξη"
+
+#: ink/launcher.lua
+msgid "Learn by heart, a few minutes a day"
+msgstr "Απομνημόνευση, λίγα λεπτά τη μέρα"
+
+#: ink/cards/ui/deckview.lua
+#: ink/cards/ui/review.lua
+msgid "Learning"
+msgstr "Σε εκμάθηση"
 
 #: ink/view/exportbook.lua
 msgid "Leave them out"
@@ -3387,6 +3771,7 @@ msgstr "Δημιουργήθηκε το «%s»"
 msgid "Mahogany"
 msgstr "Μαόνι"
 
+#: ink/view/cards.lua
 #: ink/view/overview.lua
 #: ink/view/stickers.lua
 msgid "Make"
@@ -3407,6 +3792,10 @@ msgstr "Δημιουργία σελίδας περιεχομένων"
 #: ink/view/pencase.lua
 msgid "Make a copy"
 msgstr "Δημιουργία αντιγράφου"
+
+#: ink/view/selection.lua
+msgid "Make card"
+msgstr "Νέα κάρτα"
 
 #: ink/reader/roomsui.lua
 #: ink/reader/roomtool.lua
@@ -3521,6 +3910,7 @@ msgstr "Μοντέλο"
 msgid "Monthly"
 msgstr "Μηνιαίο"
 
+#: ink/cards/ui/base.lua
 #: ink/ui/thumbgrid.lua
 msgid "More"
 msgstr "Περισσότερα"
@@ -3536,6 +3926,10 @@ msgstr "Περισσότερος χώρος"
 #: ink/reader/notesview.lua
 msgid "More settings…"
 msgstr "Περισσότερες ρυθμίσεις…"
+
+#: ink/cards/ui/home.lua
+msgid "More…"
+msgstr "Περισσότερα…"
 
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
@@ -3603,6 +3997,7 @@ msgstr "Μετακίνηση αυτής της σελίδας σε (1–%d)"
 msgid "Move to %s"
 msgstr "Μετακίνηση στο %s"
 
+#: ink/view/cards.lua
 #: ink/view/stickers.lua
 msgid "Move to folder…"
 msgstr "Μετακίνηση σε φάκελο…"
@@ -3664,6 +4059,10 @@ msgstr "Όνομα αυτής της συσκευής"
 msgid "Name this brush"
 msgstr "Ονομάστε αυτό το πινέλο"
 
+#: ink/view/cards.lua
+msgid "Name, e.g. Spanish verbs"
+msgstr "Όνομα, π.χ. Ισπανικά ρήματα"
+
 #: ink/view/sync.lua
 #, lua-format
 msgid "Name: %1"
@@ -3681,6 +4080,8 @@ msgstr "Πλοήγηση"
 msgid "Navy"
 msgstr "Ναυτικό μπλε"
 
+#: ink/cards/ui/deckview.lua
+#: ink/cards/ui/review.lua
 #: ink/view/library.lua
 msgid "New"
 msgstr "Νέα"
@@ -3692,6 +4093,23 @@ msgstr "Τα νέα PDF ανοίγουν με αυτή την επιλογή. Έ
 #: ink/board/sheets.lua
 msgid "New board"
 msgstr "Νέος πίνακας"
+
+#: ink/view/cards.lua
+msgid "New cards a day"
+msgstr "Νέες κάρτες τη μέρα"
+
+#: ink/view/cards.lua
+msgid "New cards a day…"
+msgstr "Νέες κάρτες τη μέρα…"
+
+#: ink/cards/ui/home.lua
+#: ink/view/cards.lua
+msgid "New deck"
+msgstr "Νέα τράπουλα"
+
+#: ink/view/cards.lua
+msgid "New deck…"
+msgstr "Νέα τράπουλα…"
 
 #: ink/view/document.lua
 msgid "New drawing"
@@ -3750,6 +4168,7 @@ msgstr "Απαιτείται νεότερη έκδοση"
 msgid "Newest first"
 msgstr "Πρώτα τα νεότερα"
 
+#: ink/reader/cardsbook.lua
 #: ink/view/imagebrowser.lua
 #: ink/view/stickers.lua
 #: ink/view/sync.lua
@@ -3772,6 +4191,18 @@ msgstr "Δεν υπάρχουν PDF ή φάκελοι εδώ."
 msgid "No camera? Open this address in any browser:"
 msgstr "Δεν έχετε κάμερα; Ανοίξτε αυτή τη διεύθυνση σε οποιοδήποτε πρόγραμμα περιήγησης:"
 
+#: ink/view/cards.lua
+msgid "No card was made."
+msgstr "Δεν φτιάχτηκε κάρτα."
+
+#: ink/cards/ui/deckview.lua
+msgid "No cards here."
+msgstr "Δεν υπάρχουν κάρτες εδώ."
+
+#: ink/cards/ui/deckview.lua
+msgid "No cards yet. Tap + Card to write one."
+msgstr "Δεν υπάρχουν ακόμη κάρτες. Πατήστε + Κάρτα για να γράψετε μία."
+
 #: ink/view/overview.lua
 msgid "No colour"
 msgstr "Χωρίς χρώμα"
@@ -3784,9 +4215,17 @@ msgstr "Καμία σύγκρουση."
 msgid "No connection"
 msgstr "Καμία σύνδεση"
 
+#: ink/cards/ui/home.lua
+msgid "No decks here."
+msgstr "Δεν υπάρχουν τράπουλες εδώ."
+
 #: ink/view/dialogs.lua
 msgid "No files or folders here."
 msgstr "Δεν υπάρχουν αρχεία ή φάκελοι εδώ."
+
+#: ink/cards/ui/home.lua
+msgid "No flashcards yet"
+msgstr "Δεν υπάρχουν ακόμη κάρτες μελέτης"
 
 #: ink/view/library.lua
 msgid "No folders here."
@@ -3875,6 +4314,10 @@ msgstr ""
 msgid "No pictures or folders here."
 msgstr "Δεν υπάρχουν εικόνες ή φάκελοι εδώ."
 
+#: ink/cards/ui/deckview.lua
+msgid "No question yet"
+msgstr "Δεν υπάρχει ακόμη ερώτηση"
+
 #: ink/view/updates.lua
 msgid "No release found on GitHub."
 msgstr "Δεν βρέθηκε έκδοση στο GitHub."
@@ -3948,6 +4391,7 @@ msgid "Note font"
 msgstr "Γραμματοσειρά σημειώσεων"
 
 #: ink/reader/notesview.lua
+#: ink/view/cards.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/links.lua
@@ -4013,6 +4457,10 @@ msgstr "Σημειώσεις, φούσκες διαλόγου, σήματα κα
 msgid "Nothing"
 msgstr "Τίποτα"
 
+#: ink/launcher.lua
+msgid "Nothing due today"
+msgstr "Τίποτα για σήμερα"
+
 #: ink/view/search.lua
 msgid "Nothing found."
 msgstr "Δεν βρέθηκε τίποτα."
@@ -4033,6 +4481,26 @@ msgstr "Ακόμα άδειο"
 #: ink/view/lasso.lua
 msgid "Nothing inside the loop."
 msgstr "Τίποτα μέσα στον βρόχο."
+
+#: ink/view/cards.lua
+msgid "Nothing is due now."
+msgstr "Τίποτα οφειλόμενο τώρα."
+
+#: ink/cards/ui/deckview.lua
+msgid "Nothing is due."
+msgstr "Τίποτα οφειλόμενο."
+
+#: ink/cards/ui/deckview.lua
+msgid "Nothing is due. Study all goes through every card anyway."
+msgstr "Τίποτα οφειλόμενο. Η Μελέτη όλων περνά πάντως από κάθε κάρτα."
+
+#: ink/cards/ui/home.lua
+msgid "Nothing is due. Well done!"
+msgstr "Τίποτα οφειλόμενο. Μπράβο!"
+
+#: ink/reader/cardsbook.lua
+msgid "Nothing is marked to hide. Put [square brackets] round the words to hide."
+msgstr "Τίποτα δεν έχει σημειωθεί για απόκρυψη. Βάλτε [αγκύλες] γύρω από τις λέξεις που θέλετε να κρύψετε."
 
 #: ink/view/sync.lua
 msgid "Nothing is removed. Both stay as separate notebooks, here and on the other reader."
@@ -4055,6 +4523,10 @@ msgstr "Δεν έχει σταλεί τίποτα ακόμη."
 msgid "Nothing to redo."
 msgstr "Τίποτα για επανάληψη."
 
+#: ink/cards/ui/review.lua
+msgid "Nothing to review"
+msgstr "Τίποτα για επανάληψη"
+
 #: ink/board/view.lua
 #: ink/view.lua
 msgid "Nothing to undo."
@@ -4072,6 +4544,10 @@ msgstr "Επίχρυσο Αρ Νουβό"
 #, lua-format
 msgid "Now in the copy, “%s”"
 msgstr "Τώρα στο αντίγραφο «%s»"
+
+#: ink/view/cards.lua
+msgid "Now lasso the answer, on this page or any other, and choose Use as the answer."
+msgstr "Τώρα περικυκλώστε την απάντηση με το λάσο, σε αυτή ή σε άλλη σελίδα, και διαλέξτε Χρήση ως απάντηση."
 
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
@@ -4119,9 +4595,17 @@ msgstr "Από μόνο του, το Ink Away ελέγχει μία φορά τ�
 msgid "On the board"
 msgstr "Στον πίνακα"
 
+#: ink/view/cards.lua
+msgid "On this screen colours show as greys."
+msgstr "Σε αυτή την οθόνη τα χρώματα φαίνονται γκρι."
+
 #: ink/view/export.lua
 msgid "One PNG per page, in a folder of its own."
 msgstr "Ένα PNG ανά σελίδα, σε δικό του φάκελο."
+
+#: ink/cards/ui/cover.lua
+msgid "One at a time"
+msgstr "Ένα κάθε φορά"
 
 #: ink/board/sheets.lua
 msgid "One large page"
@@ -4182,6 +4666,10 @@ msgstr "Άνοιγμα του Ink Away"
 msgid "Open as Ink Away notebook"
 msgstr "Άνοιγμα ως σημειωματάριο Ink Away"
 
+#: ink/view/cards.lua
+msgid "Open as notebook"
+msgstr "Άνοιγμα ως σημειωματάριο"
+
 #: main.lua
 msgid "Open every PDF this way"
 msgstr "Άνοιγμα κάθε PDF με αυτόν τον τρόπο"
@@ -4233,6 +4721,7 @@ msgstr "Ή περιστρέψτε το πλαίσιο σε οποιαδήποτ�
 
 #: ink/folderlook.lua
 #: ink/palette.lua
+#: ink/view/cards.lua
 msgid "Orange"
 msgstr "Πορτοκαλί"
 
@@ -4466,6 +4955,14 @@ msgstr "Μέρος ή όλο"
 msgid "Passage"
 msgstr "Απόσπασμα"
 
+#: ink/reader/cardsbook.lua
+msgid "Passage as the answer"
+msgstr "Απόσπασμα ως απάντηση"
+
+#: ink/reader/cardsbook.lua
+msgid "Passage as the question"
+msgstr "Απόσπασμα ως ερώτηση"
+
 #: ink/launcher.lua
 msgid "Passages and notes, tied with string"
 msgstr "Αποσπάσματα και σημειώσεις, δεμένα με κλωστή"
@@ -4496,6 +4993,14 @@ msgstr "Επικόλληση εκεί που ήταν"
 #, lua-format
 msgid "Pasted the first %d characters."
 msgstr "Επικολλήθηκαν οι πρώτοι %d χαρακτήρες."
+
+#: ink/cards/ui/deckview.lua
+msgid "Pause"
+msgstr "Παύση"
+
+#: ink/cards/ui/deckview.lua
+msgid "Paused"
+msgstr "Σε παύση"
 
 #: ink/notebookcover.lua
 msgid "Peacock"
@@ -4636,6 +5141,7 @@ msgstr "Τσιμπήστε για ζουμ και σύρετε με δύο δά�
 
 #: ink/folderlook.lua
 #: ink/palette.lua
+#: ink/view/cards.lua
 msgid "Pink"
 msgstr "Ροζ"
 
@@ -4677,6 +5183,7 @@ msgstr "Προετοιμασία του βιβλίου για χώρους…"
 msgid "Prerelease"
 msgstr "Προ-έκδοση"
 
+#: ink/cards/ui/base.lua
 #: ink/ui/thumbgrid.lua
 #: ink/view/imagebrowser.lua
 #: ink/view/stickers.lua
@@ -4705,8 +5212,13 @@ msgstr "Η Προστασία κειμένου από τη γόμα και το 
 
 #: ink/folderlook.lua
 #: ink/palette.lua
+#: ink/view/cards.lua
 msgid "Purple"
 msgstr "Μωβ"
+
+#: ink/reader/cardsbook.lua
+msgid "Put [square brackets] round each word or phrase to hide. Each one is a gap on the card."
+msgstr "Βάλτε [αγκύλες] γύρω από κάθε λέξη ή φράση που θέλετε να κρύψετε. Καθεμία γίνεται ένα κενό στην κάρτα."
 
 #: ink/view/trash.lua
 msgid "Put back"
@@ -4721,6 +5233,10 @@ msgstr "Επαναφορά στο %s"
 #, lua-format
 msgid "Put back on %s"
 msgstr "Επαναφορά στο %s"
+
+#: ink/view/cards.lua
+msgid "Question taken"
+msgstr "Η ερώτηση κρατήθηκε"
 
 #: ink/launcher.lua
 msgid "Quick notes for the book you're reading"
@@ -4783,6 +5299,7 @@ msgstr "Ανακτήθηκε"
 #: ink/folderlook.lua
 #: ink/framecover.lua
 #: ink/palette.lua
+#: ink/view/cards.lua
 msgid "Red"
 msgstr "Κόκκινο"
 
@@ -4800,6 +5317,11 @@ msgstr "Ανανέωση οθόνης"
 #: ink/view/updates.lua
 msgid "Release"
 msgstr "Έκδοση"
+
+#: ink/cards/ui/deckview.lua
+#, lua-format
+msgid "Remembered %d%% of reviews (30 days)"
+msgstr "Θυμηθήκατε το %d%% των επαναλήψεων (30 ημέρες)"
 
 #: ink/reader/inkview.lua
 #: ink/view/pencase.lua
@@ -4848,6 +5370,7 @@ msgstr "Να αφαιρεθούν αυτές οι επισημάνσεις;"
 msgid "Remove this highlight?"
 msgstr "Να αφαιρεθεί αυτή η επισήμανση;"
 
+#: ink/view/cards.lua
 #: ink/view/document.lua
 #: ink/view/layers.lua
 #: ink/view/library.lua
@@ -4870,6 +5393,7 @@ msgid "Rename one of them."
 msgstr "Μετονομάστε το ένα από τα δύο."
 
 #: ink/board/sheets.lua
+#: ink/view/cards.lua
 #: ink/view/document.lua
 #: ink/view/layers.lua
 #: ink/view/library.lua
@@ -4903,6 +5427,28 @@ msgstr "Επανεκκίνηση του KOReader"
 #, lua-format
 msgid "Restart KOReader to use %1"
 msgstr "Επανεκκινήστε το KOReader για να χρησιμοποιήσετε το %1"
+
+#: ink/cards/ui/deckview.lua
+msgid "Resume"
+msgstr "Συνέχεια"
+
+#: ink/cards/ui/review.lua
+#: ink/view/cards.lua
+msgid "Review"
+msgstr "Επανάληψη"
+
+#: ink/cards/ui/deckview.lua
+#, lua-format
+msgid "Review %d"
+msgstr "Επανάληψη %d"
+
+#: ink/cards/ui/home.lua
+msgid "Review all"
+msgstr "Επανάληψη όλων"
+
+#: ink/view/cards.lua
+msgid "Review now"
+msgstr "Επανάληψη τώρα"
 
 #: ink/board/sheets.lua
 #: ink/reader/inkview.lua
@@ -4947,6 +5493,7 @@ msgid "Sandpaper"
 msgstr "Γυαλόχαρτο"
 
 #: ink/board/sheets.lua
+#: ink/cards/ui/cover.lua
 #: ink/reader/hlcolour.lua
 #: ink/ui/brushmaker.lua
 #: ink/ui/colorpicker.lua
@@ -4956,6 +5503,15 @@ msgstr "Γυαλόχαρτο"
 #: ink/view/sync.lua
 msgid "Save"
 msgstr "Αποθήκευση"
+
+#: ink/cards/ui/cover.lua
+#, lua-format
+msgid "Save %d parts"
+msgstr "Αποθήκευση %d μερών"
+
+#: ink/cards/ui/cover.lua
+msgid "Save 1 part"
+msgstr "Αποθήκευση 1 μέρους"
 
 #: ink/view/export.lua
 msgid "Save as bookshelf ornament"
@@ -5258,6 +5814,10 @@ msgstr "Εμφάνιση"
 msgid "Show all stickers (%d hidden)"
 msgstr "Εμφάνιση όλων των αυτοκόλλητων (%d κρυμμένα)"
 
+#: ink/cards/ui/review.lua
+msgid "Show answer"
+msgstr "Εμφάνιση απάντησης"
+
 #: ink/reader/inkview.lua
 msgid "Show ink while reading"
 msgstr "Εμφάνιση μελανιού κατά την ανάγνωση"
@@ -5322,6 +5882,10 @@ msgstr "Μέγεθος"
 msgid "Sky"
 msgstr "Ουρανός"
 
+#: ink/view/cards.lua
+msgid "Slate"
+msgstr "Σχιστόλιθος"
+
 #: ink/reader/roomsui.lua
 msgid "Slower than ordinary rooms: when a room needs a line without a mark yet, the book is loaded again, which takes a while in a big book."
 msgstr "Πιο αργό από τους απλούς χώρους: όταν ένας χώρος χρειάζεται μια γραμμή που δεν έχει ακόμη σημάδι, το βιβλίο φορτώνεται ξανά, κάτι που αργεί σε ένα μεγάλο βιβλίο."
@@ -5366,6 +5930,10 @@ msgstr "Ορισμένες σελίδες δεν μπόρεσαν να διατ�
 #: ink/view/imagebrowser.lua
 msgid "Something went wrong adding that image. Please try another."
 msgstr "Κάτι πήγε στραβά κατά την προσθήκη αυτής της εικόνας. Δοκιμάστε άλλη."
+
+#: ink/cards/ui/base.lua
+msgid "Something went wrong drawing this screen."
+msgstr "Κάτι πήγε στραβά στη σχεδίαση αυτής της οθόνης."
 
 #: ink/sync/errors.lua
 msgid "Something went wrong inside Ink Away. Nothing was overwritten."
@@ -5438,7 +6006,13 @@ msgstr "Το αστέρι αφαιρέθηκε"
 msgid "Starred pages"
 msgstr "Σελίδες με αστέρι"
 
+#: ink/cards/ui/home.lua
+msgid "Start a streak today"
+msgstr "Ξεκινήστε ένα σερί σήμερα"
+
+#: ink/cards/ui/deckview.lua
 #: ink/guide.lua
+#: ink/view/cards.lua
 #: ink/view/sync.lua
 msgid "Start again"
 msgstr "Ξεκίνημα από την αρχή"
@@ -5462,6 +6036,10 @@ msgstr "Ξεκινήστε την ξανά όποτε θέλετε."
 #: ink/view/sync.lua
 msgid "Start syncing"
 msgstr "Έναρξη συγχρονισμού"
+
+#: ink/view/cards.lua
+msgid "Start this card again?"
+msgstr "Να ξεκινήσει ξανά αυτή η κάρτα;"
 
 #: ink/reader/hlcolour.lua
 msgid "Start ›"
@@ -5537,6 +6115,10 @@ msgstr "Να διακοπεί η εξαγωγή; Οι εικόνες που έχ
 msgid "Stop now?"
 msgstr "Να σταματήσει τώρα;"
 
+#: ink/cards/ui/review.lua
+msgid "Stop writing"
+msgstr "Τέλος γραφής"
+
 #: ink/sync/errors.lua
 msgid "Stopped"
 msgstr "Διακόπηκε"
@@ -5576,6 +6158,19 @@ msgstr "Κλωστή"
 #, lua-format
 msgid "Strings: %d"
 msgstr "Κλωστές: %d"
+
+#: ink/cards/ui/deckview.lua
+msgid "Struggling"
+msgstr "Δύσκολες"
+
+#: ink/cards/ui/home.lua
+#: ink/view/cards.lua
+msgid "Study ahead"
+msgstr "Μελέτη εκ των προτέρων"
+
+#: ink/cards/ui/deckview.lua
+msgid "Study all"
+msgstr "Μελέτη όλων"
 
 #: ink/view/settings.lua
 msgid "Support"
@@ -5729,6 +6324,10 @@ msgstr "Πατήστε τις σελίδες για να τις επιλέξετ
 msgid "Tap to open, hold for rename, move, duplicate, export or delete. + makes a drawing, a notebook or a folder."
 msgstr "Πατήστε για άνοιγμα, κρατήστε πατημένο για μετονομασία, μετακίνηση, διπλασιασμό, εξαγωγή ή διαγραφή. Το + φτιάχνει ένα σχέδιο, σημειωματάριο ή φάκελο."
 
+#: ink/cards/ui/review.lua
+msgid "Tap to see the answer"
+msgstr "Πατήστε για να δείτε την απάντηση"
+
 #: ink/guide.lua
 msgid "Tap where it should go. Format stays open while you pick styles, colours, highlights, lists, spacing and the font; on lined paper text sits on the lines."
 msgstr "Πατήστε εκεί που πρέπει να μπει. Η Μορφή μένει ανοιχτή όσο επιλέγετε στυλ, χρώματα, επισημάνσεις, λίστες, διαστήματα και γραμματοσειρά· σε χαρτί με γραμμές το κείμενο κάθεται στις γραμμές."
@@ -5744,6 +6343,7 @@ msgstr "Ταινία"
 
 #: ink/coverpicker.lua
 #: ink/folderlook.lua
+#: ink/view/cards.lua
 msgid "Teal"
 msgstr "Πετρόλ"
 
@@ -5843,6 +6443,7 @@ msgid "The book could not be put back."
 msgstr "Το βιβλίο δεν μπόρεσε να επαναφερθεί."
 
 #: ink/board/view.lua
+#: ink/view/cards.lua
 msgid "The book is not on this reader where it was."
 msgstr "Το βιβλίο δεν είναι πια εκεί που ήταν σε αυτή τη συσκευή."
 
@@ -6168,9 +6769,17 @@ msgstr "Τις σελίδες τους"
 msgid "Theme Color"
 msgstr "Χρώμα θέματος"
 
+#: ink/view/cards.lua
+msgid "Theme colour"
+msgstr "Χρώμα θέματος"
+
 #: ink/board/view.lua
 msgid "Then tie things together with string."
 msgstr "Μετά ένωσε πράγματα με κλωστή."
+
+#: ink/view/cards.lua
+msgid "There are no cards to study."
+msgstr "Δεν υπάρχουν κάρτες για μελέτη."
 
 #: ink/view/stickers.lua
 msgid "There is a folder of that name already."
@@ -6181,6 +6790,7 @@ msgstr "Υπάρχει ήδη φάκελος με αυτό το όνομα."
 msgid "There is already a file called “%s” here."
 msgstr "Υπάρχει ήδη ένα αρχείο με όνομα «%s» εδώ."
 
+#: ink/view/cards.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
 #, lua-format
@@ -6376,6 +6986,14 @@ msgstr "Για να μένουν μαζί σημειωματάρια και σχ
 #: ink/board/sheets.lua
 msgid "To pin a passage, select it in the book and choose Add to board."
 msgstr "Για να καρφιτσώσεις ένα απόσπασμα, επίλεξέ το στο βιβλίο και πάτησε «Στον πίνακα»."
+
+#: ink/cards/ui/deckview.lua
+msgid "To review"
+msgstr "Για επανάληψη"
+
+#: ink/cards/ui/deckview.lua
+msgid "Today"
+msgstr "Σήμερα"
 
 #: ink/sync/errors.lua
 msgid "Too large"
@@ -6643,6 +7261,10 @@ msgstr "Ενημερώσεις"
 msgid "Use"
 msgstr "Χρήση"
 
+#: ink/view/selection.lua
+msgid "Use as the answer"
+msgstr "Χρήση ως απάντηση"
+
 #: ink/coverpicker.lua
 msgid "Use for new notebooks"
 msgstr "Χρήση για νέα σημειωματάρια"
@@ -6682,6 +7304,10 @@ msgstr "Καρυδιά"
 #: ink/penset.lua
 msgid "Watercolor"
 msgstr "Νερομπογιά"
+
+#: ink/view/cards.lua
+msgid "Ways to make a card:"
+msgstr "Τρόποι να φτιάξετε κάρτα:"
 
 #: ink/view/notebook.lua
 #: ink/view/settings.lua
@@ -6745,6 +7371,10 @@ msgstr "Όταν η συσκευή μπαίνει σε αναστολή"
 msgid "When this is off, what you delete is gone at once."
 msgstr "Όταν είναι απενεργοποιημένο, ό,τι διαγράφεις χάνεται αμέσως."
 
+#: ink/view/cards.lua
+msgid "Where this card came from is not there any more."
+msgstr "Η προέλευση αυτής της κάρτας δεν υπάρχει πια."
+
 #: ink/guide.lua
 msgid "Where to start"
 msgstr "Από πού να ξεκινήσετε"
@@ -6807,6 +7437,10 @@ msgstr "Με το λάσο, πατήστε ένα σχήμα ή εικόνα γ�
 msgid "Write"
 msgstr "Γράψτε"
 
+#: ink/view/cards.lua
+msgid "Write a new card"
+msgstr "Γράψτε νέα κάρτα"
+
 #: ink/board/sheets.lua
 msgid "Write a word on it"
 msgstr "Γράψε μια λέξη πάνω της"
@@ -6819,6 +7453,15 @@ msgstr "Γράψτε και σχεδιάστε στις σελίδες του β
 msgid "Write and draw on this page"
 msgstr "Γράψτε και σχεδιάστε σε αυτή τη σελίδα"
 
+#: ink/cards/ui/review.lua
+msgid "Write first"
+msgstr "Πρώτα γραφή"
+
+#: ink/reader/cardsbook.lua
+#: ink/view/cards.lua
+msgid "Write it now"
+msgstr "Γράψτε την τώρα"
+
 #: ink/view/library.lua
 msgid "Write on a PDF from this reader…"
 msgstr "Γράψτε σε ένα PDF από αυτή τη συσκευή…"
@@ -6826,6 +7469,18 @@ msgstr "Γράψτε σε ένα PDF από αυτή τη συσκευή…"
 #: ink/view/stickers.lua
 msgid "Write on a note with the pen or the Text tool, and it moves with the note."
 msgstr "Γράψτε σε μια σημείωση με το στυλό ή το εργαλείο Κείμενο και μετακινείται μαζί της."
+
+#: ink/view/cards.lua
+msgid "Write straight into a deck: its paper has the question on the top half and the answer on the bottom half."
+msgstr "Γράψτε απευθείας σε μια τράπουλα: το χαρτί της έχει την ερώτηση στο πάνω μισό και την απάντηση στο κάτω."
+
+#: ink/view/cards.lua
+msgid "Write the answer later"
+msgstr "Γράψτε την απάντηση αργότερα"
+
+#: ink/cards/ui/review.lua
+msgid "Write your answer here, then show the answer."
+msgstr "Γράψτε εδώ την απάντησή σας και μετά δείτε την απάντηση."
 
 #: ink/folderlook.lua
 #: ink/palette.lua
@@ -6849,6 +7504,10 @@ msgstr "Έχετε αυτή την έκδοση."
 #: ink/view/pencase.lua
 msgid "Your brushes"
 msgstr "Τα πινέλα σας"
+
+#: main.lua
+msgid "Your decks of flashcards, and the cards due today. Select a passage and choose Flashcard to make one from the book."
+msgstr "Οι τράπουλές σας με κάρτες μελέτης και οι κάρτες για σήμερα. Επιλέξτε ένα απόσπασμα και διαλέξτε Κάρτα μελέτης για να φτιάξετε μία από το βιβλίο."
 
 #: ink/view/pencase.lua
 msgid "Your first four saved pens in a small strip at the bottom of the page, one tap away."
@@ -6886,6 +7545,10 @@ msgstr "Οι συντομεύσεις σας"
 #: ink/view/stickers.lua
 msgid "Your sticker"
 msgstr "Το αυτοκόλλητό σας"
+
+#: ink/cards/ui/review.lua
+msgid "Yours"
+msgstr "Η δική σας"
 
 #: ink/guide.lua
 msgid "Zoom"
@@ -6933,6 +7596,22 @@ msgstr "κενό"
 msgid "brother of, owes money to, leads to…"
 msgstr "αδελφός του, χρωστά σε, οδηγεί σε…"
 
+#: ink/cards/ui/review.lua
+msgid "card"
+msgstr "κάρτα"
+
+#: ink/cards/ui/home.lua
+msgid "card to review today"
+msgstr "κάρτα για επανάληψη σήμερα"
+
+#: ink/cards/ui/review.lua
+msgid "cards"
+msgstr "κάρτες"
+
+#: ink/cards/ui/home.lua
+msgid "cards to review today"
+msgstr "κάρτες για επανάληψη σήμερα"
+
 #: ink/view/settings.lua
 msgid "checklist"
 msgstr "λίστα ελέγχου"
@@ -6965,6 +7644,31 @@ msgstr "χειρόγραφο"
 msgid "hold to pick colour"
 msgstr "κρατήστε πατημένο για επιλογή χρώματος"
 
+#: ink/cards/ui/deckview.lua
+#, lua-format
+msgid "in %.1f y"
+msgstr "σε %.1f έτ."
+
+#: ink/cards/ui/deckview.lua
+#, lua-format
+msgid "in %d d"
+msgstr "σε %d ημ."
+
+#: ink/cards/ui/deckview.lua
+#, lua-format
+msgid "in %d h"
+msgstr "σε %d ώρ."
+
+#: ink/cards/ui/deckview.lua
+#, lua-format
+msgid "in %d min"
+msgstr "σε %d λεπ."
+
+#: ink/cards/ui/deckview.lua
+#, lua-format
+msgid "in %d mo"
+msgstr "σε %d μήν."
+
 #: ink/view/settings.lua
 msgid "isometric"
 msgstr "ισομετρικό"
@@ -6984,6 +7688,10 @@ msgstr "με περιθώριο"
 #: ink/view/settings.lua
 msgid "meeting notes"
 msgstr "σημειώσεις σύσκεψης"
+
+#: ink/cards/ui/review.lua
+msgid "minutes"
+msgstr "λεπτά"
 
 #: ink/view/settings.lua
 msgid "monthly"
@@ -7009,6 +7717,10 @@ msgstr "σελ. %s"
 #: ink/view/menus.lua
 msgid "px"
 msgstr "px"
+
+#: ink/cards/ui/review.lua
+msgid "remembered"
+msgstr "θυμηθήκατε"
 
 #: ink/view/menus.lua
 #: ink/view/pencase.lua
@@ -7054,6 +7766,7 @@ msgid "“%s” is in Library: Imported only holds what you sent"
 msgstr "Το «%s» είναι στη Βιβλιοθήκη: τα Εισαγμένα κρατούν μόνο ό,τι στείλατε"
 
 #: ink/board/view.lua
+#: ink/view/cards.lua
 #, lua-format
 msgid "“%s” is not on this reader where it was."
 msgstr "Το «%s» δεν είναι πια εκεί που ήταν σε αυτή τη συσκευή."

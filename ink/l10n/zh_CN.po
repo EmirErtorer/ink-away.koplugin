@@ -26,6 +26,11 @@ msgstr " · 仅名称"
 msgid " · this page"
 msgstr " · 当前页面"
 
+#: ink/cards/ui/review.lua
+#, lua-format
+msgid "%.1f y"
+msgstr "%.1f 年"
+
 #: ink/welcome.lua
 #, lua-format
 msgid "%1 (%2)"
@@ -40,6 +45,11 @@ msgstr "%1 和 %2"
 #, lua-format
 msgid "%1 and everything on it are deleted. Undo brings them back."
 msgstr "%1 及其上面所有内容已删除。撤销可以恢复。"
+
+#: ink/launcher.lua
+#, lua-format
+msgid "%1 cards due today"
+msgstr "今天有 %1 张卡片到期"
 
 #: ink/view/sync.lua
 #, lua-format
@@ -136,6 +146,39 @@ msgstr "%1 将等到关闭后再同步"
 msgid "%1, %2"
 msgstr "%1，%2"
 
+#: ink/cards/ui/home.lua
+#: ink/view/cards.lua
+#, lua-format
+msgid "%d cards"
+msgstr "%d 张卡片"
+
+#: ink/cards/ui/review.lua
+#, lua-format
+msgid "%d d"
+msgstr "%d 天"
+
+#: ink/cards/ui/home.lua
+#: ink/cards/ui/review.lua
+#, lua-format
+msgid "%d day in a row"
+msgstr "连续 %d 天"
+
+#: ink/cards/ui/home.lua
+#: ink/cards/ui/review.lua
+#, lua-format
+msgid "%d days in a row"
+msgstr "连续 %d 天"
+
+#: ink/cards/ui/review.lua
+#, lua-format
+msgid "%d done"
+msgstr "已完成 %d"
+
+#: ink/cards/ui/home.lua
+#, lua-format
+msgid "%d due"
+msgstr "%d 张到期"
+
 #: ink/view/share.lua
 #, lua-format
 msgid "%d files received"
@@ -145,6 +188,11 @@ msgstr "收到 %d 个文件"
 #, lua-format
 msgid "%d files sent"
 msgstr "发送 %d 个文件"
+
+#: ink/cards/ui/review.lua
+#, lua-format
+msgid "%d h"
+msgstr "%d 小时"
 
 #: ink/view/export.lua
 #, lua-format
@@ -161,10 +209,30 @@ msgstr "内含 %d 项内容"
 msgid "%d item(s) on the clipboard"
 msgstr "剪贴板内有 %d 项内容"
 
+#: ink/cards/ui/home.lua
+#, lua-format
+msgid "%d learning"
+msgstr "%d 张学习中"
+
+#: ink/cards/ui/review.lua
+#, lua-format
+msgid "%d min"
+msgstr "%d 分钟"
+
+#: ink/cards/ui/review.lua
+#, lua-format
+msgid "%d mo"
+msgstr "%d 个月"
+
 #: ink/view/share.lua
 #, lua-format
 msgid "%d more after it"
 msgstr "其后还有 %d 项"
+
+#: ink/cards/ui/home.lua
+#, lua-format
+msgid "%d new"
+msgstr "%d 张新卡"
 
 #: ink/view/receive.lua
 #, lua-format
@@ -196,6 +264,11 @@ msgstr "%d 页"
 msgid "%d pages…"
 msgstr "%d 页…"
 
+#: ink/cards/ui/deckview.lua
+#, lua-format
+msgid "%d paused"
+msgstr "%d 张暂停"
+
 #: ink/view/receive.lua
 #, lua-format
 msgid "%d pictures"
@@ -210,6 +283,16 @@ msgstr "找到 %d 条结果"
 #, lua-format
 msgid "%d strokes"
 msgstr "%d 条笔迹"
+
+#: ink/cards/ui/review.lua
+#, lua-format
+msgid "%d to go"
+msgstr "还剩 %d"
+
+#: ink/cards/ui/home.lua
+#, lua-format
+msgid "%d to review"
+msgstr "%d 张待复习"
 
 #: ink/view/gestures.lua
 #, lua-format
@@ -241,6 +324,11 @@ msgstr "等其余文件全部接收完成后打开 %s"
 msgid "%s · page %d"
 msgstr "%s · 第 %d 页"
 
+#: ink/view/cards.lua
+#, lua-format
+msgid "%s, page %d"
+msgstr "%s，第 %d 页"
+
 #: ink/reader/book.lua
 msgid "(Handwritten note)"
 msgstr "（手写笔记）"
@@ -256,6 +344,11 @@ msgstr "（部分）"
 #: ink/guide.lua
 msgid "+ in the pen menu asks for its kind (Fineliner, Ballpoint, Fountain, Pencil, Marker, Highlighter, Watercolor...), then its size and colour."
 msgstr "画笔菜单里的加号，可以选择笔类型（针管笔、圆珠笔、钢笔、铅笔、马克笔、荧光笔、水彩笔……），再设置粗细和颜色。"
+
+#: ink/cards/ui/home.lua
+#: ink/view/cards.lua
+msgid "1 card"
+msgstr "1 张卡片"
 
 #: ink/view/share.lua
 msgid "1 file received"
@@ -369,6 +462,10 @@ msgstr "5 分钟"
 #: ink/view/selection.lua
 msgid "90°"
 msgstr "90°"
+
+#: ink/cards/ui/review.lua
+msgid "<1 min"
+msgstr "<1 分钟"
 
 #: ink/view/export.lua
 #, lua-format
@@ -558,6 +655,10 @@ msgstr "加到看板"
 msgid "Add to the board (%d)"
 msgstr "加到看板（%d）"
 
+#: ink/view/cards.lua
+msgid "Add to which deck?"
+msgstr "添加到哪个卡组？"
+
 #: ink/board/book.lua
 msgid "Added to the board."
 msgstr "已加到看板。"
@@ -582,13 +683,34 @@ msgstr "停止绘图后"
 msgid "After closing a notebook"
 msgstr "关闭笔记本后"
 
+#: ink/cards/ui/review.lua
+msgid "Again"
+msgstr "重来"
+
 #: ink/view/textformat.lua
 msgid "Alignment"
 msgstr "对齐方式"
 
+#: ink/cards/ui/deckview.lua
 #: ink/view/export.lua
 msgid "All"
 msgstr "全部"
+
+#: ink/cards/ui/home.lua
+msgid "All caught up"
+msgstr "全部完成"
+
+#: ink/cards/ui/home.lua
+msgid "All decks"
+msgstr "所有卡组"
+
+#: ink/cards/ui/review.lua
+msgid "All done for now"
+msgstr "暂时完成"
+
+#: ink/cards/ui/deckview.lua
+msgid "All done today"
+msgstr "今天完成"
 
 #: ink/reader/inkview.lua
 msgid "All of this book's annotations will be deleted now, for good."
@@ -671,6 +793,10 @@ msgstr "本书批注"
 msgid "Another notebook…"
 msgstr "其他笔记本…"
 
+#: ink/cards/ui/review.lua
+msgid "Answer"
+msgstr "答案"
+
 #: ink/framecover.lua
 msgid "Antique gold"
 msgstr "古金色"
@@ -734,9 +860,21 @@ msgstr "工艺美术风"
 msgid "As drawn"
 msgstr "原样"
 
+#: ink/cards/ui/deckview.lua
+msgid "Ask both ways"
+msgstr "双向提问"
+
+#: ink/cards/ui/deckview.lua
+msgid "Ask one way"
+msgstr "单向提问"
+
 #: ink/view/share.lua
 msgid "Ask to open notebooks that arrive"
 msgstr "收到笔记本时询问是否打开"
+
+#: ink/cards/ui/deckview.lua
+msgid "Asked both ways"
+msgstr "双向提问中"
 
 #: ink/view/updates.lua
 msgid "Asking GitHub what there is…"
@@ -823,6 +961,7 @@ msgstr "空白"
 #: ink/folderlook.lua
 #: ink/framecover.lua
 #: ink/palette.lua
+#: ink/view/cards.lua
 msgid "Blue"
 msgstr "蓝色"
 
@@ -837,6 +976,7 @@ msgstr "浅粉"
 #: ink/board/sheets.lua
 #: ink/board/view.lua
 #: ink/launcher.lua
+#: ink/view/cards.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/share.lua
@@ -863,6 +1003,10 @@ msgstr "看板"
 #: ink/view/textformat.lua
 msgid "Bold"
 msgstr "粗体"
+
+#: ink/view/cards.lua
+msgid "Book"
+msgstr "书"
 
 #: ink/reader/inkview.lua
 msgid "Book ink"
@@ -972,11 +1116,14 @@ msgid "Calligraphy"
 msgstr "书法笔"
 
 #: ink/board/sheets.lua
+#: ink/cards/ui/cover.lua
 #: ink/reader/capture.lua
+#: ink/reader/cardsbook.lua
 #: ink/reader/notesview.lua
 #: ink/reader/roomtool.lua
 #: ink/ui/brushmaker.lua
 #: ink/ui/colorpicker.lua
+#: ink/view/cards.lua
 #: ink/view/dialogs.lua
 #: ink/view/export.lua
 #: ink/view/exportbook.lua
@@ -991,6 +1138,11 @@ msgstr "书法笔"
 msgid "Cancel"
 msgstr "取消"
 
+#: ink/view/cards.lua
+#: ink/view/selection.lua
+msgid "Cancel card"
+msgstr "取消卡片"
+
 #: ink/sync/errors.lua
 msgid "Cannot read a file"
 msgstr "无法读取文件"
@@ -1004,8 +1156,53 @@ msgid "Canvas Wrap"
 msgstr "帆布包边"
 
 #: ink/board/sheets.lua
+#: ink/cards/ui/deckview.lua
 msgid "Card"
 msgstr "卡片"
+
+#: ink/cards/ui/deckview.lua
+#, lua-format
+msgid "Card %d of %d"
+msgstr "第 %d 张，共 %d 张"
+
+#: ink/reader/cardsbook.lua
+#: ink/view/cards.lua
+#, lua-format
+msgid "Card added to “%s”"
+msgstr "卡片已添加到“%s”"
+
+#: ink/reader/cardsbook.lua
+#: ink/view/cards.lua
+#, lua-format
+msgid "Card added to “%s”."
+msgstr "卡片已添加到“%s”。"
+
+#: ink/view/cards.lua
+msgid "Card cancelled."
+msgstr "卡片已取消。"
+
+#: ink/cards/ui/home.lua
+#: ink/view/library.lua
+#: ink/view/notebook.lua
+msgid "Cards"
+msgstr "卡片"
+
+#: ink/view/cards.lua
+msgid "Cards are kept in decks. Name your first one."
+msgstr "卡片放在卡组里。给第一个卡组起个名字。"
+
+#: ink/view/cards.lua
+msgid "Cards come back just before you would forget them. Answer honestly: Again if you did not know it, Good if you did. The better you know a card, the longer it waits."
+msgstr "卡片会在你快要忘记时回来。如实作答：不记得选重来，记得选良好。你对一张卡片越熟，它等得越久。"
+
+#: ink/view/library.lua
+msgid "Cards to learn by heart, each asked again when it is due"
+msgstr "需要背下来的卡片，每张到期时会再次提问"
+
+#: ink/cards/ui/review.lua
+#, lua-format
+msgid "Cards you are still learning come back in %d min."
+msgstr "仍在学习的卡片会在 %d 分钟后回来。"
 
 #: ink/board/sheets.lua
 #, lua-format
@@ -1119,6 +1316,10 @@ msgstr "全不选"
 msgid "Choose the old folder again, or start syncing this folder as a new library."
 msgstr "重新选择旧文件夹，或者将此文件夹作为新库同步。"
 
+#: ink/cards/ui/review.lua
+msgid "Clear"
+msgstr "清除"
+
 #: ink/sync/config.lua
 msgid "Client ID"
 msgstr "客户端ID"
@@ -1137,6 +1338,7 @@ msgstr "已经粘贴到页面里的剪贴素材会保留。"
 
 #: ink/board/peek.lua
 #: ink/board/sheets.lua
+#: ink/cards/ui/base.lua
 #: ink/launcher.lua
 #: ink/reader/notesview.lua
 #: ink/reader/roomsui.lua
@@ -1168,6 +1370,10 @@ msgstr "云端同步…"
 msgid "Code %1"
 msgstr "验证码 %1"
 
+#: ink/cards/ui/home.lua
+msgid "Collections"
+msgstr "合集"
+
 #: ink/coverpicker.lua
 #: ink/guide.lua
 #: ink/view/selection.lua
@@ -1198,9 +1404,14 @@ msgstr "绘图时实时上色"
 msgid "Colour: %s"
 msgstr "颜色：%s"
 
+#: ink/view/cards.lua
 #: ink/view/overview.lua
 msgid "Colour…"
 msgstr "颜色…"
+
+#: ink/cards/ui/deckview.lua
+msgid "Coming up"
+msgstr "即将到来"
 
 #: ink/notebookcover.lua
 msgid "Composition book"
@@ -1348,6 +1559,10 @@ msgstr "批注删除失败。\n"
 msgid "Could not delete the page.\n"
 msgstr "页面删除失败。\n"
 
+#: ink/cards/ui/cover.lua
+msgid "Could not draw this card."
+msgstr "无法绘制这张卡片。"
+
 #: ink/view/document.lua
 #: ink/view/library.lua
 msgid "Could not duplicate.\n"
@@ -1367,6 +1582,7 @@ msgstr "导出失败。\n"
 msgid "Could not make the folder.\n"
 msgstr "文件夹创建失败。\n"
 
+#: ink/view/cards.lua
 #: ink/view/library.lua
 msgid "Could not move it.\n"
 msgstr "移动失败。\n"
@@ -1374,6 +1590,11 @@ msgstr "移动失败。\n"
 #: ink/view/notebook.lua
 msgid "Could not open that PDF."
 msgstr "无法打开该PDF。"
+
+#: ink/cards/ui/deckview.lua
+#: ink/view/cards.lua
+msgid "Could not open that deck."
+msgstr "无法打开这个卡组。"
 
 #: ink/board/view.lua
 #: ink/view/document.lua
@@ -1397,6 +1618,7 @@ msgstr "无法打开看板。"
 msgid "Could not put it back.\n"
 msgstr "恢复失败。\n"
 
+#: ink/view/cards.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
@@ -1433,6 +1655,8 @@ msgstr ""
 msgid "Could not save the template.\n"
 msgstr "模板保存失败。\n"
 
+#: ink/reader/cardsbook.lua
+#: ink/view/cards.lua
 #: ink/view/overview.lua
 msgid "Could not save.\n"
 msgstr "保存失败。\n"
@@ -1507,6 +1731,10 @@ msgstr "共享启动失败：阅读器没有可用端口。"
 #: ink/coverpicker.lua
 msgid "Cover colour"
 msgstr "封面颜色"
+
+#: ink/view/selection.lua
+msgid "Cover-up card"
+msgstr "遮挡卡"
 
 #: ink/view/library.lua
 msgid "Covers and frames"
@@ -1592,6 +1820,15 @@ msgstr "日期"
 msgid "Day"
 msgstr "天"
 
+#: ink/cards/ui/deckview.lua
+#: ink/cards/ui/home.lua
+msgid "Deck"
+msgstr "卡组"
+
+#: ink/view/cards.lua
+msgid "Deck colour"
+msgstr "卡组颜色"
+
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
 msgid "Default"
@@ -1603,6 +1840,7 @@ msgstr "默认（正文字体）"
 
 #: ink/board/sheets.lua
 #: ink/reader/inkview.lua
+#: ink/view/cards.lua
 #: ink/view/layers.lua
 #: ink/view/library.lua
 #: ink/view/menus.lua
@@ -1643,6 +1881,10 @@ msgstr "仍然删除？"
 msgid "Delete anyway…"
 msgstr "仍然删除…"
 
+#: ink/view/cards.lua
+msgid "Delete deck…"
+msgstr "删除卡组…"
+
 #: ink/view/trash.lua
 msgid "Delete for good"
 msgstr "永久删除"
@@ -1673,6 +1915,10 @@ msgstr "删除模板「%s」？"
 #, lua-format
 msgid "Delete these %d pages?"
 msgstr "删除这 %d 页？"
+
+#: ink/view/cards.lua
+msgid "Delete this card?"
+msgstr "删除这张卡片？"
 
 #: ink/view/layers.lua
 msgid "Delete this layer?"
@@ -1725,6 +1971,7 @@ msgstr "删除内容在此保留 %d 天。"
 msgid "Deleted things, a book's annotations too, wait 30 days and go back where they were."
 msgstr "删除内容（包括书本批注）保留30天，可恢复。"
 
+#: ink/cards/ui/deckview.lua
 #: ink/view/layers.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
@@ -1770,6 +2017,7 @@ msgid "Don't show this again"
 msgstr "不再提示"
 
 #: ink/board/sheets.lua
+#: ink/cards/ui/review.lua
 #: ink/coverpicker.lua
 #: ink/framepicker.lua
 #: ink/reader/hlcolour.lua
@@ -1826,9 +2074,17 @@ msgstr "正在下载并校验更新…"
 msgid "Downloading image…"
 msgstr "正在下载图片…"
 
+#: ink/cards/ui/deckview.lua
+msgid "Draft"
+msgstr "草稿"
+
 #: ink/view/export.lua
 msgid "Drag a box around the part to export. A single tap keeps the whole page."
 msgstr "拖动框选导出区域，单击直接选择整页。"
+
+#: ink/cards/ui/cover.lua
+msgid "Drag over what to hide. Tap a part to take it away."
+msgstr "在要遮挡的地方拖动。点按某个部分可将其移除。"
 
 #: ink/guide.lua
 msgid "Drag the ring above an open text box to turn it to any angle, or pick Reads down or Reads up in Format, Paragraph, for a book's margins."
@@ -1911,6 +2167,11 @@ msgstr "绘图作品"
 msgid "Drawings and notebooks from the old “drawing projects” and “notebook projects” folders are now in the library."
 msgstr "原「绘图项目」和「笔记本项目」文件夹里的绘图与笔记本现已移入资料库。"
 
+#: ink/cards/ui/deckview.lua
+#: ink/cards/ui/home.lua
+msgid "Due"
+msgstr "到期"
+
 #: ink/board/sheets.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
@@ -1935,6 +2196,10 @@ msgstr "每本笔记本都会同步备份到你的云账号。覆盖或删除前
 msgid "Each one is tried again at the next sync. Tap Details on the sync sheet for what to do."
 msgstr "这些条目会在下一次同步时重试。点击同步面板上的详情查看处理方案。"
 
+#: ink/cards/ui/cover.lua
+msgid "Each part is asked on its own; the others stay shown."
+msgstr "每个部分单独提问；其他部分保持可见。"
+
 #: ink/view/sync.lua
 msgid "Earlier versions"
 msgstr "历史版本"
@@ -1942,6 +2207,10 @@ msgstr "历史版本"
 #: ink/view/sync.lua
 msgid "Earlier versions of this notebook"
 msgstr "此笔记本的历史版本"
+
+#: ink/cards/ui/review.lua
+msgid "Easy"
+msgstr "简单"
 
 #: ink/framecover.lua
 msgid "Ebonised"
@@ -1951,6 +2220,7 @@ msgstr "乌木做旧"
 msgid "Ebony"
 msgstr "乌木"
 
+#: ink/cards/ui/deckview.lua
 #: ink/view/textformat.lua
 msgid "Edit"
 msgstr "编辑"
@@ -1975,6 +2245,7 @@ msgstr "无论哪种方式，文件都会保存在资料库 → 已导入。如�
 msgid "Emerald and gold"
 msgstr "翡翠鎏金"
 
+#: ink/cards/ui/home.lua
 #: ink/view/trash.lua
 msgid "Empty"
 msgstr "清空"
@@ -2040,6 +2311,10 @@ msgstr "所有绘图和笔记本都是实时自动保存的文件。文件菜单
 #: ink/view/overview.lua
 msgid "Every page is chosen: there is nowhere to move them."
 msgstr "已选择所有页面：没有可移动到的位置。"
+
+#: ink/cards/ui/cover.lua
+msgid "Every part stays hidden; one is asked at a time."
+msgstr "所有部分保持遮挡；每次问一个。"
 
 #: ink/guide.lua
 msgid "Everything besides ink"
@@ -2307,6 +2582,23 @@ msgstr "工具栏收纳到页边"
 msgid "Fix anything misread, then convert."
 msgstr "修正识别错误内容后再转换。"
 
+#: ink/board/sheets.lua
+#: ink/reader/cardsbook.lua
+msgid "Flashcard"
+msgstr "抽认卡"
+
+#: ink/view/library.lua
+msgid "Flashcard deck"
+msgstr "抽认卡组"
+
+#: ink/cards/ui/home.lua
+#: ink/launcher.lua
+#: ink/view/cards.lua
+#: ink/view/notebook.lua
+#: main.lua
+msgid "Flashcards"
+msgstr "抽认卡"
+
 #: ink/view/selection.lua
 msgid "Flip"
 msgstr "翻转"
@@ -2558,6 +2850,10 @@ msgstr "跳转目录页"
 msgid "Gold"
 msgstr "鎏金"
 
+#: ink/cards/ui/review.lua
+msgid "Good"
+msgstr "良好"
+
 #: ink/view/welcome.lua
 msgid "Got it"
 msgstr "知道了"
@@ -2572,6 +2868,7 @@ msgstr "石墨"
 
 #: ink/folderlook.lua
 #: ink/palette.lua
+#: ink/view/cards.lua
 msgid "Green"
 msgstr "绿色"
 
@@ -2619,6 +2916,10 @@ msgstr "手写"
 msgid "Handwritten note"
 msgstr "手写批注"
 
+#: ink/cards/ui/review.lua
+msgid "Hard"
+msgstr "困难"
+
 #: ink/notebookcover.lua
 msgid "Hardcover"
 msgstr "硬壳封面"
@@ -2643,13 +2944,34 @@ msgstr "隐藏模式下，书籍原样展示，分区内的内容一并隐藏。
 msgid "Hide"
 msgstr "隐藏"
 
+#: ink/cards/ui/cover.lua
+msgid "Hide all, ask one"
+msgstr "全部遮挡，问一个"
+
 #: ink/actions.lua
 msgid "Hide or show the toolbar"
 msgstr "显示/隐藏工具栏"
 
+#: ink/cards/ui/cover.lua
+msgid "Hide parts"
+msgstr "遮挡部分"
+
+#: ink/cards/ui/deckview.lua
+#: ink/view/notebook.lua
+msgid "Hide parts…"
+msgstr "遮挡部分…"
+
 #: ink/view/stickers.lua
 msgid "Hide this sticker?"
 msgstr "隐藏该贴纸？"
+
+#: ink/reader/cardsbook.lua
+msgid "Hide words"
+msgstr "遮挡词语"
+
+#: ink/reader/cardsbook.lua
+msgid "Hide words…"
+msgstr "遮挡词语…"
 
 #: ink/view/textformat.lua
 msgid "Highlight"
@@ -2753,6 +3075,10 @@ msgstr "横向"
 msgid "How big the arrowheads are, in canvas pixels."
 msgstr "箭头大小，单位为画布像素。"
 
+#: ink/view/cards.lua
+msgid "How many cards this deck starts each day. Cards already started keep coming back."
+msgstr "这个卡组每天开始多少张新卡。已开始的卡片会继续回来。"
+
 #: ink/view/settings.lua
 msgid "Icon in KOReader's top menu bar"
 msgstr "在KOReader顶部菜单栏显示图标"
@@ -2798,6 +3124,10 @@ msgstr "在“浏览”中点“选择”，再点按页面：一起移动，移
 #: ink/view/settings.lua
 msgid "In KOReader's night mode, ink, paper and pictures keep their colours: blue stays blue, a picture shows as itself, and dark ink turns light so it reads on the dark page."
 msgstr "KOReader夜间模式下墨迹、纸张和图片保留色彩：蓝色保持蓝色，图片按原样显示；深色墨迹自动变浅，方便在深色页面阅读。"
+
+#: ink/view/cards.lua
+msgid "In a book, select a passage and choose Flashcard: the passage as the question, as the answer, or with words hidden."
+msgstr "在书中选中一段文字，然后选择抽认卡：这段文字作为问题、作为答案，或遮挡其中的词语。"
 
 #: main.lua
 msgid "In landscape"
@@ -2917,6 +3247,10 @@ msgid "Ink Away: copy part of the screen"
 msgstr "Ink Away：截取屏幕区域"
 
 #: main.lua
+msgid "Ink Away: flashcards"
+msgstr "Ink Away：抽认卡"
+
+#: main.lua
 msgid "Ink Away: quick menu"
 msgstr "Ink Away：快捷菜单"
 
@@ -2971,6 +3305,7 @@ msgstr "铁艺卡纸"
 msgid "Isometric"
 msgstr "等轴测"
 
+#: ink/view/cards.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
 #: ink/view/trash.lua
@@ -2981,6 +3316,14 @@ msgstr "删除后无法恢复。"
 msgid "It can't go further that way."
 msgstr "无法再往这个方向移动。"
 
+#: ink/view/cards.lua
+msgid "It is asked as a new card, as if you had never seen it."
+msgstr "它会作为新卡片提问，就像你从未见过一样。"
+
+#: ink/view/cards.lua
+msgid "It is asked the other way round from tomorrow."
+msgstr "从明天起也会反向提问。"
+
 #: ink/board/view.lua
 msgid "It is not a board."
 msgstr "这不是看板。"
@@ -2988,6 +3331,10 @@ msgstr "这不是看板。"
 #: ink/board/book.lua
 msgid "It is on the board already."
 msgstr "已经在看板上了。"
+
+#: ink/reader/cardsbook.lua
+msgid "It needs a question: write it on the top half of the card. Until then it is not asked."
+msgstr "它还缺一个问题：把问题写在卡片上半部分。在那之前不会提问。"
 
 #: ink/view/sync.lua
 msgid "It replaces the other reader's version, here and on the other reader at the next sync. The version it replaces is kept in the backup folder."
@@ -2997,6 +3344,7 @@ msgstr "该版本将覆盖另一台设备版本，本地和另一台设备下次
 msgid "It saves itself"
 msgstr "自动保存"
 
+#: ink/view/cards.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
 #, lua-format
@@ -3026,6 +3374,11 @@ msgstr "斜体"
 #: ink/reader/roomsui.lua
 msgid "Items pinned to later pages may now sit over other text."
 msgstr "固定到靠后页面的内容，现在可能叠在其他文字上方。"
+
+#: ink/reader/cardsbook.lua
+#: ink/view/cards.lua
+msgid "Its answer side is empty. Write the answer on the bottom half of the card."
+msgstr "答案面是空的。把答案写在卡片下半部分。"
 
 #: ink/view/stickers.lua
 msgid "Its stickers are kept: they move up to where the folder was."
@@ -3105,6 +3458,10 @@ msgstr "密钥"
 msgid "Kind of pen"
 msgstr "画笔类型"
 
+#: ink/cards/ui/deckview.lua
+msgid "Known well"
+msgstr "已熟记"
+
 #: ink/palette.lua
 msgid "Kraft"
 msgstr "牛皮纸色"
@@ -3133,9 +3490,25 @@ msgstr "横向"
 msgid "Lasso"
 msgstr "套索"
 
+#: ink/view/cards.lua
+msgid "Lasso a diagram and choose Cover-up card, then drag over the parts to hide. Each part is asked on its own."
+msgstr "用套索圈出一张图，选择遮挡卡，然后在要遮挡的部分上拖动。每个部分单独提问。"
+
 #: ink/guide.lua
 msgid "Lasso printed handwriting and Convert to text makes it a text box. One undo brings the writing back."
 msgstr "套索选中手写笔迹，选择转为文字，生成文本框；撤销一次即可恢复原始笔迹。"
+
+#: ink/cards/ui/home.lua
+msgid "Lasso some writing on any page and choose Make card. Or start a deck and write cards on flashcard paper: the question on the top half, the answer below. In a book, select a passage and choose Flashcard."
+msgstr "在任意页面用套索圈出手写内容，然后选择制作卡片。或者新建卡组，在抽认卡纸上写卡片：上半部分写问题，下半部分写答案。在书中选中一段文字，然后选择抽认卡。"
+
+#: ink/view/cards.lua
+msgid "Lasso the answer"
+msgstr "用套索选答案"
+
+#: ink/view/cards.lua
+msgid "Lasso writing on any page and choose Make card. Choose the answer the same way, or write it later."
+msgstr "在任意页面用套索圈出手写内容，然后选择制作卡片。用同样的方法选答案，或稍后再写。"
 
 #: ink/view/updates.lua
 #, lua-format
@@ -3150,6 +3523,8 @@ msgstr "上次文档"
 msgid "Last page"
 msgstr "末页"
 
+#: ink/reader/cardsbook.lua
+#: ink/view/cards.lua
 #: ink/view/receive.lua
 msgid "Later"
 msgstr "稍后"
@@ -3171,6 +3546,15 @@ msgstr "图层"
 #: ink/reader/split.lua
 msgid "Layout"
 msgstr "布局"
+
+#: ink/launcher.lua
+msgid "Learn by heart, a few minutes a day"
+msgstr "背诵，每天几分钟"
+
+#: ink/cards/ui/deckview.lua
+#: ink/cards/ui/review.lua
+msgid "Learning"
+msgstr "学习中"
 
 #: ink/view/exportbook.lua
 msgid "Leave them out"
@@ -3387,6 +3771,7 @@ msgstr "已创建“%s”"
 msgid "Mahogany"
 msgstr "桃花心木"
 
+#: ink/view/cards.lua
 #: ink/view/overview.lua
 #: ink/view/stickers.lua
 msgid "Make"
@@ -3407,6 +3792,10 @@ msgstr "生成目录页"
 #: ink/view/pencase.lua
 msgid "Make a copy"
 msgstr "复制画笔"
+
+#: ink/view/selection.lua
+msgid "Make card"
+msgstr "制作卡片"
 
 #: ink/reader/roomsui.lua
 #: ink/reader/roomtool.lua
@@ -3521,6 +3910,7 @@ msgstr "模型"
 msgid "Monthly"
 msgstr "月度计划"
 
+#: ink/cards/ui/base.lua
 #: ink/ui/thumbgrid.lua
 msgid "More"
 msgstr "更多"
@@ -3536,6 +3926,10 @@ msgstr "扩大编辑区域"
 #: ink/reader/notesview.lua
 msgid "More settings…"
 msgstr "更多设置…"
+
+#: ink/cards/ui/home.lua
+msgid "More…"
+msgstr "更多…"
 
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
@@ -3603,6 +3997,7 @@ msgstr "将本页移至（1–%d）"
 msgid "Move to %s"
 msgstr "移至 %s"
 
+#: ink/view/cards.lua
 #: ink/view/stickers.lua
 msgid "Move to folder…"
 msgstr "移到文件夹…"
@@ -3664,6 +4059,10 @@ msgstr "本机设备名称"
 msgid "Name this brush"
 msgstr "命名这支笔刷"
 
+#: ink/view/cards.lua
+msgid "Name, e.g. Spanish verbs"
+msgstr "名称，例如 西班牙语动词"
+
 #: ink/view/sync.lua
 #, lua-format
 msgid "Name: %1"
@@ -3681,6 +4080,8 @@ msgstr "导航"
 msgid "Navy"
 msgstr "藏青"
 
+#: ink/cards/ui/deckview.lua
+#: ink/cards/ui/review.lua
 #: ink/view/library.lua
 msgid "New"
 msgstr "新建"
@@ -3692,6 +4093,23 @@ msgstr "新PDF默认使用该设置；单独配置过的PDF保留自身设置。
 #: ink/board/sheets.lua
 msgid "New board"
 msgstr "新看板"
+
+#: ink/view/cards.lua
+msgid "New cards a day"
+msgstr "每天新卡数"
+
+#: ink/view/cards.lua
+msgid "New cards a day…"
+msgstr "每天新卡数…"
+
+#: ink/cards/ui/home.lua
+#: ink/view/cards.lua
+msgid "New deck"
+msgstr "新建卡组"
+
+#: ink/view/cards.lua
+msgid "New deck…"
+msgstr "新建卡组…"
 
 #: ink/view/document.lua
 msgid "New drawing"
@@ -3750,6 +4168,7 @@ msgstr "需要更新版本"
 msgid "Newest first"
 msgstr "最新优先"
 
+#: ink/reader/cardsbook.lua
 #: ink/view/imagebrowser.lua
 #: ink/view/stickers.lua
 #: ink/view/sync.lua
@@ -3772,6 +4191,18 @@ msgstr "这里没有PDF或文件夹。"
 msgid "No camera? Open this address in any browser:"
 msgstr "没有摄像头？在浏览器打开该地址："
 
+#: ink/view/cards.lua
+msgid "No card was made."
+msgstr "没有制作卡片。"
+
+#: ink/cards/ui/deckview.lua
+msgid "No cards here."
+msgstr "这里没有卡片。"
+
+#: ink/cards/ui/deckview.lua
+msgid "No cards yet. Tap + Card to write one."
+msgstr "还没有卡片。点按 + 卡片 来写一张。"
+
 #: ink/view/overview.lua
 msgid "No colour"
 msgstr "无颜色"
@@ -3784,9 +4215,17 @@ msgstr "无冲突。"
 msgid "No connection"
 msgstr "无网络连接"
 
+#: ink/cards/ui/home.lua
+msgid "No decks here."
+msgstr "这里没有卡组。"
+
 #: ink/view/dialogs.lua
 msgid "No files or folders here."
 msgstr "这里没有文件或文件夹。"
+
+#: ink/cards/ui/home.lua
+msgid "No flashcards yet"
+msgstr "还没有抽认卡"
 
 #: ink/view/library.lua
 msgid "No folders here."
@@ -3875,6 +4314,10 @@ msgstr ""
 msgid "No pictures or folders here."
 msgstr "这里没有图片或文件夹。"
 
+#: ink/cards/ui/deckview.lua
+msgid "No question yet"
+msgstr "还没有问题"
+
 #: ink/view/updates.lua
 msgid "No release found on GitHub."
 msgstr "在GitHub未找到发布包。"
@@ -3948,6 +4391,7 @@ msgid "Note font"
 msgstr "笔记字体"
 
 #: ink/reader/notesview.lua
+#: ink/view/cards.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/links.lua
@@ -4013,6 +4457,10 @@ msgstr "便签、对话框、标记和自定义贴纸。"
 msgid "Nothing"
 msgstr "无"
 
+#: ink/launcher.lua
+msgid "Nothing due today"
+msgstr "今天没有到期卡片"
+
 #: ink/view/search.lua
 msgid "Nothing found."
 msgstr "未找到结果。"
@@ -4033,6 +4481,26 @@ msgstr "里面暂无内容"
 #: ink/view/lasso.lua
 msgid "Nothing inside the loop."
 msgstr "圈选区域为空。"
+
+#: ink/view/cards.lua
+msgid "Nothing is due now."
+msgstr "现在没有到期卡片。"
+
+#: ink/cards/ui/deckview.lua
+msgid "Nothing is due."
+msgstr "没有到期卡片。"
+
+#: ink/cards/ui/deckview.lua
+msgid "Nothing is due. Study all goes through every card anyway."
+msgstr "没有到期卡片。全部学习仍会过一遍每张卡片。"
+
+#: ink/cards/ui/home.lua
+msgid "Nothing is due. Well done!"
+msgstr "没有到期卡片。做得好！"
+
+#: ink/reader/cardsbook.lua
+msgid "Nothing is marked to hide. Put [square brackets] round the words to hide."
+msgstr "没有标记要遮挡的内容。用 [方括号] 括住要遮挡的词语。"
 
 #: ink/view/sync.lua
 msgid "Nothing is removed. Both stay as separate notebooks, here and on the other reader."
@@ -4055,6 +4523,10 @@ msgstr "尚未发送文件。"
 msgid "Nothing to redo."
 msgstr "没有可重做操作。"
 
+#: ink/cards/ui/review.lua
+msgid "Nothing to review"
+msgstr "没有要复习的"
+
 #: ink/board/view.lua
 #: ink/view.lua
 msgid "Nothing to undo."
@@ -4072,6 +4544,10 @@ msgstr "新艺术鎏金"
 #, lua-format
 msgid "Now in the copy, “%s”"
 msgstr "现在位于副本「%s」中"
+
+#: ink/view/cards.lua
+msgid "Now lasso the answer, on this page or any other, and choose Use as the answer."
+msgstr "现在用套索圈出答案，在本页或其他页都可以，然后选择用作答案。"
 
 #: ink/view/notebook.lua
 #: ink/view/overview.lua
@@ -4119,9 +4595,17 @@ msgstr "Ink Away仅在连接Wi-Fi打开时每日自动检查一次更新，不�
 msgid "On the board"
 msgstr "在看板上"
 
+#: ink/view/cards.lua
+msgid "On this screen colours show as greys."
+msgstr "在这块屏幕上颜色显示为灰色。"
+
 #: ink/view/export.lua
 msgid "One PNG per page, in a folder of its own."
 msgstr "每页单独导出PNG，存放在独立文件夹。"
+
+#: ink/cards/ui/cover.lua
+msgid "One at a time"
+msgstr "一次一个"
 
 #: ink/board/sheets.lua
 msgid "One large page"
@@ -4182,6 +4666,10 @@ msgstr "打开 Ink Away"
 msgid "Open as Ink Away notebook"
 msgstr "作为 Ink Away 笔记本打开"
 
+#: ink/view/cards.lua
+msgid "Open as notebook"
+msgstr "作为笔记本打开"
+
 #: main.lua
 msgid "Open every PDF this way"
 msgstr "所有PDF都以此方式打开"
@@ -4233,6 +4721,7 @@ msgstr "也可以拖动上方圆环旋转选框。"
 
 #: ink/folderlook.lua
 #: ink/palette.lua
+#: ink/view/cards.lua
 msgid "Orange"
 msgstr "橙色"
 
@@ -4466,6 +4955,14 @@ msgstr "局部或整体"
 msgid "Passage"
 msgstr "段落"
 
+#: ink/reader/cardsbook.lua
+msgid "Passage as the answer"
+msgstr "文字作为答案"
+
+#: ink/reader/cardsbook.lua
+msgid "Passage as the question"
+msgstr "文字作为问题"
+
 #: ink/launcher.lua
 msgid "Passages and notes, tied with string"
 msgstr "用线连起来的段落和笔记"
@@ -4496,6 +4993,14 @@ msgstr "原位粘贴"
 #, lua-format
 msgid "Pasted the first %d characters."
 msgstr "已粘贴前 %d 个字符。"
+
+#: ink/cards/ui/deckview.lua
+msgid "Pause"
+msgstr "暂停"
+
+#: ink/cards/ui/deckview.lua
+msgid "Paused"
+msgstr "已暂停"
 
 #: ink/notebookcover.lua
 msgid "Peacock"
@@ -4636,6 +5141,7 @@ msgstr "双指捏合缩放，双指拖动平移页面。"
 
 #: ink/folderlook.lua
 #: ink/palette.lua
+#: ink/view/cards.lua
 msgid "Pink"
 msgstr "粉色"
 
@@ -4677,6 +5183,7 @@ msgstr "正在为本书创建文本分区…"
 msgid "Prerelease"
 msgstr "预发布版"
 
+#: ink/cards/ui/base.lua
 #: ink/ui/thumbgrid.lua
 #: ink/view/imagebrowser.lua
 #: ink/view/stickers.lua
@@ -4705,8 +5212,13 @@ msgstr "橡皮擦菜单里的文字防擦除、擦除图片选项，用来控制
 
 #: ink/folderlook.lua
 #: ink/palette.lua
+#: ink/view/cards.lua
 msgid "Purple"
 msgstr "紫色"
+
+#: ink/reader/cardsbook.lua
+msgid "Put [square brackets] round each word or phrase to hide. Each one is a gap on the card."
+msgstr "用 [方括号] 括住每个要遮挡的词语或短语。每一个都会成为卡片上的空格。"
 
 #: ink/view/trash.lua
 msgid "Put back"
@@ -4721,6 +5233,10 @@ msgstr "恢复到 %s"
 #, lua-format
 msgid "Put back on %s"
 msgstr "恢复到 %s"
+
+#: ink/view/cards.lua
+msgid "Question taken"
+msgstr "已取问题"
 
 #: ink/launcher.lua
 msgid "Quick notes for the book you're reading"
@@ -4783,6 +5299,7 @@ msgstr "已恢复"
 #: ink/folderlook.lua
 #: ink/framecover.lua
 #: ink/palette.lua
+#: ink/view/cards.lua
 msgid "Red"
 msgstr "红色"
 
@@ -4800,6 +5317,11 @@ msgstr "刷新屏幕"
 #: ink/view/updates.lua
 msgid "Release"
 msgstr "正式版"
+
+#: ink/cards/ui/deckview.lua
+#, lua-format
+msgid "Remembered %d%% of reviews (30 days)"
+msgstr "复习记住了 %d%%（30 天）"
 
 #: ink/reader/inkview.lua
 #: ink/view/pencase.lua
@@ -4848,6 +5370,7 @@ msgstr "确定删除这些高亮？"
 msgid "Remove this highlight?"
 msgstr "确定删除该高亮？"
 
+#: ink/view/cards.lua
 #: ink/view/document.lua
 #: ink/view/layers.lua
 #: ink/view/library.lua
@@ -4870,6 +5393,7 @@ msgid "Rename one of them."
 msgstr "将其中一个重命名。"
 
 #: ink/board/sheets.lua
+#: ink/view/cards.lua
 #: ink/view/document.lua
 #: ink/view/layers.lua
 #: ink/view/library.lua
@@ -4903,6 +5427,28 @@ msgstr "重启 KOReader"
 #, lua-format
 msgid "Restart KOReader to use %1"
 msgstr "重启 KOReader 以启用 %1"
+
+#: ink/cards/ui/deckview.lua
+msgid "Resume"
+msgstr "继续"
+
+#: ink/cards/ui/review.lua
+#: ink/view/cards.lua
+msgid "Review"
+msgstr "复习"
+
+#: ink/cards/ui/deckview.lua
+#, lua-format
+msgid "Review %d"
+msgstr "复习 %d 张"
+
+#: ink/cards/ui/home.lua
+msgid "Review all"
+msgstr "全部复习"
+
+#: ink/view/cards.lua
+msgid "Review now"
+msgstr "立即复习"
 
 #: ink/board/sheets.lua
 #: ink/reader/inkview.lua
@@ -4947,6 +5493,7 @@ msgid "Sandpaper"
 msgstr "砂色"
 
 #: ink/board/sheets.lua
+#: ink/cards/ui/cover.lua
 #: ink/reader/hlcolour.lua
 #: ink/ui/brushmaker.lua
 #: ink/ui/colorpicker.lua
@@ -4956,6 +5503,15 @@ msgstr "砂色"
 #: ink/view/sync.lua
 msgid "Save"
 msgstr "保存"
+
+#: ink/cards/ui/cover.lua
+#, lua-format
+msgid "Save %d parts"
+msgstr "保存 %d 个部分"
+
+#: ink/cards/ui/cover.lua
+msgid "Save 1 part"
+msgstr "保存 1 个部分"
 
 #: ink/view/export.lua
 msgid "Save as bookshelf ornament"
@@ -5258,6 +5814,10 @@ msgstr "显示"
 msgid "Show all stickers (%d hidden)"
 msgstr "显示所有贴纸（%d 个已隐藏）"
 
+#: ink/cards/ui/review.lua
+msgid "Show answer"
+msgstr "显示答案"
+
 #: ink/reader/inkview.lua
 msgid "Show ink while reading"
 msgstr "阅读时显示笔迹"
@@ -5322,6 +5882,10 @@ msgstr "大小"
 msgid "Sky"
 msgstr "天蓝色"
 
+#: ink/view/cards.lua
+msgid "Slate"
+msgstr "石板灰"
+
 #: ink/reader/roomsui.lua
 msgid "Slower than ordinary rooms: when a room needs a line without a mark yet, the book is loaded again, which takes a while in a big book."
 msgstr "比普通文本框慢：当文本框需要获取尚未渲染的行时会重新加载书籍，大文件会比较耗时。"
@@ -5366,6 +5930,10 @@ msgstr "部分页面无法在PDF中保存为图片，页面上的元素已被省
 #: ink/view/imagebrowser.lua
 msgid "Something went wrong adding that image. Please try another."
 msgstr "添加图片失败，请换一张重试。"
+
+#: ink/cards/ui/base.lua
+msgid "Something went wrong drawing this screen."
+msgstr "绘制此屏幕时出错。"
 
 #: ink/sync/errors.lua
 msgid "Something went wrong inside Ink Away. Nothing was overwritten."
@@ -5438,7 +6006,13 @@ msgstr "已取消标星"
 msgid "Starred pages"
 msgstr "已标星页面"
 
+#: ink/cards/ui/home.lua
+msgid "Start a streak today"
+msgstr "今天开始连续学习"
+
+#: ink/cards/ui/deckview.lua
 #: ink/guide.lua
+#: ink/view/cards.lua
 #: ink/view/sync.lua
 msgid "Start again"
 msgstr "重新开始"
@@ -5462,6 +6036,10 @@ msgstr "你可以随时重新启动。"
 #: ink/view/sync.lua
 msgid "Start syncing"
 msgstr "开始同步"
+
+#: ink/view/cards.lua
+msgid "Start this card again?"
+msgstr "重新开始这张卡片？"
 
 #: ink/reader/hlcolour.lua
 msgid "Start ›"
@@ -5537,6 +6115,10 @@ msgstr "停止导出？已保存的图片将会被删除。"
 msgid "Stop now?"
 msgstr "立即停止？"
 
+#: ink/cards/ui/review.lua
+msgid "Stop writing"
+msgstr "停止书写"
+
 #: ink/sync/errors.lua
 msgid "Stopped"
 msgstr "已停止"
@@ -5576,6 +6158,19 @@ msgstr "线"
 #, lua-format
 msgid "Strings: %d"
 msgstr "线：%d"
+
+#: ink/cards/ui/deckview.lua
+msgid "Struggling"
+msgstr "难记"
+
+#: ink/cards/ui/home.lua
+#: ink/view/cards.lua
+msgid "Study ahead"
+msgstr "提前学习"
+
+#: ink/cards/ui/deckview.lua
+msgid "Study all"
+msgstr "全部学习"
 
 #: ink/view/settings.lua
 msgid "Support"
@@ -5729,6 +6324,10 @@ msgstr "点按页面以选择。"
 msgid "Tap to open, hold for rename, move, duplicate, export or delete. + makes a drawing, a notebook or a folder."
 msgstr "点击打开；长按可重命名、移动、复制、导出或删除。加号新建绘图、笔记本或文件夹。"
 
+#: ink/cards/ui/review.lua
+msgid "Tap to see the answer"
+msgstr "点按查看答案"
+
 #: ink/guide.lua
 msgid "Tap where it should go. Format stays open while you pick styles, colours, highlights, lists, spacing and the font; on lined paper text sits on the lines."
 msgstr "点击放置位置。格式面板保持打开，可设置样式、颜色、高亮、列表、间距、字体；横线纸模式文字会对齐横线。"
@@ -5744,6 +6343,7 @@ msgstr "胶带"
 
 #: ink/coverpicker.lua
 #: ink/folderlook.lua
+#: ink/view/cards.lua
 msgid "Teal"
 msgstr "青绿色"
 
@@ -5843,6 +6443,7 @@ msgid "The book could not be put back."
 msgstr "无法恢复书籍。"
 
 #: ink/board/view.lua
+#: ink/view/cards.lua
 msgid "The book is not on this reader where it was."
 msgstr "这本书已不在阅读器上原来的位置。"
 
@@ -6168,9 +6769,17 @@ msgstr "页面"
 msgid "Theme Color"
 msgstr "主题色"
 
+#: ink/view/cards.lua
+msgid "Theme colour"
+msgstr "主题颜色"
+
 #: ink/board/view.lua
 msgid "Then tie things together with string."
 msgstr "然后用线把它们连起来。"
+
+#: ink/view/cards.lua
+msgid "There are no cards to study."
+msgstr "没有可以学习的卡片。"
 
 #: ink/view/stickers.lua
 msgid "There is a folder of that name already."
@@ -6181,6 +6790,7 @@ msgstr "已存在同名文件夹。"
 msgid "There is already a file called “%s” here."
 msgstr "此处已有名为“%s”的文件。"
 
+#: ink/view/cards.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
 #, lua-format
@@ -6376,6 +6986,14 @@ msgstr "用来统一管理笔记本和绘图"
 #: ink/board/sheets.lua
 msgid "To pin a passage, select it in the book and choose Add to board."
 msgstr "要钉上一段文字，在书中选中它并选择“加到看板”。"
+
+#: ink/cards/ui/deckview.lua
+msgid "To review"
+msgstr "待复习"
+
+#: ink/cards/ui/deckview.lua
+msgid "Today"
+msgstr "今天"
 
 #: ink/sync/errors.lua
 msgid "Too large"
@@ -6643,6 +7261,10 @@ msgstr "更新"
 msgid "Use"
 msgstr "使用"
 
+#: ink/view/selection.lua
+msgid "Use as the answer"
+msgstr "用作答案"
+
 #: ink/coverpicker.lua
 msgid "Use for new notebooks"
 msgstr "用作新笔记本默认样式"
@@ -6682,6 +7304,10 @@ msgstr "胡桃木色"
 #: ink/penset.lua
 msgid "Watercolor"
 msgstr "水彩"
+
+#: ink/view/cards.lua
+msgid "Ways to make a card:"
+msgstr "制作卡片的方式："
 
 #: ink/view/notebook.lua
 #: ink/view/settings.lua
@@ -6745,6 +7371,10 @@ msgstr "设备休眠时"
 msgid "When this is off, what you delete is gone at once."
 msgstr "关闭后，删除的内容会立即消失。"
 
+#: ink/view/cards.lua
+msgid "Where this card came from is not there any more."
+msgstr "这张卡片的来源已不存在。"
+
 #: ink/guide.lua
 msgid "Where to start"
 msgstr "入门指引"
@@ -6807,6 +7437,10 @@ msgstr "套索工具：点击形状/图片选中，移动、缩放、旋转、�
 msgid "Write"
 msgstr "书写笔"
 
+#: ink/view/cards.lua
+msgid "Write a new card"
+msgstr "写一张新卡片"
+
 #: ink/board/sheets.lua
 msgid "Write a word on it"
 msgstr "在上面写字"
@@ -6819,6 +7453,15 @@ msgstr "在书页上书写绘图；更换字体时笔迹跟着文字位置保持
 msgid "Write and draw on this page"
 msgstr "在本页书写绘图"
 
+#: ink/cards/ui/review.lua
+msgid "Write first"
+msgstr "先写"
+
+#: ink/reader/cardsbook.lua
+#: ink/view/cards.lua
+msgid "Write it now"
+msgstr "现在写"
+
 #: ink/view/library.lua
 msgid "Write on a PDF from this reader…"
 msgstr "在本机PDF上书写…"
@@ -6826,6 +7469,18 @@ msgstr "在本机PDF上书写…"
 #: ink/view/stickers.lua
 msgid "Write on a note with the pen or the Text tool, and it moves with the note."
 msgstr "用手写笔或文字工具在便签上书写，文字会跟随便签移动。"
+
+#: ink/view/cards.lua
+msgid "Write straight into a deck: its paper has the question on the top half and the answer on the bottom half."
+msgstr "直接写在卡组里：它的纸上半部分是问题，下半部分是答案。"
+
+#: ink/view/cards.lua
+msgid "Write the answer later"
+msgstr "稍后写答案"
+
+#: ink/cards/ui/review.lua
+msgid "Write your answer here, then show the answer."
+msgstr "在这里写下你的答案，然后显示答案。"
 
 #: ink/folderlook.lua
 #: ink/palette.lua
@@ -6849,6 +7504,10 @@ msgstr "当前已是该版本。"
 #: ink/view/pencase.lua
 msgid "Your brushes"
 msgstr "你的画笔"
+
+#: main.lua
+msgid "Your decks of flashcards, and the cards due today. Select a passage and choose Flashcard to make one from the book."
+msgstr "你的抽认卡组和今天到期的卡片。选中一段文字并选择抽认卡，即可从书中制作一张。"
 
 #: ink/view/pencase.lua
 msgid "Your first four saved pens in a small strip at the bottom of the page, one tap away."
@@ -6886,6 +7545,10 @@ msgstr "快捷键"
 #: ink/view/stickers.lua
 msgid "Your sticker"
 msgstr "你的贴纸"
+
+#: ink/cards/ui/review.lua
+msgid "Yours"
+msgstr "你的"
 
 #: ink/guide.lua
 msgid "Zoom"
@@ -6933,6 +7596,22 @@ msgstr "空白"
 msgid "brother of, owes money to, leads to…"
 msgstr "兄弟、欠钱给、通向…"
 
+#: ink/cards/ui/review.lua
+msgid "card"
+msgstr "张卡片"
+
+#: ink/cards/ui/home.lua
+msgid "card to review today"
+msgstr "张卡片今天待复习"
+
+#: ink/cards/ui/review.lua
+msgid "cards"
+msgstr "张卡片"
+
+#: ink/cards/ui/home.lua
+msgid "cards to review today"
+msgstr "张卡片今天待复习"
+
 #: ink/view/settings.lua
 msgid "checklist"
 msgstr "清单"
@@ -6965,6 +7644,31 @@ msgstr "手写"
 msgid "hold to pick colour"
 msgstr "长按取色"
 
+#: ink/cards/ui/deckview.lua
+#, lua-format
+msgid "in %.1f y"
+msgstr "%.1f 年后"
+
+#: ink/cards/ui/deckview.lua
+#, lua-format
+msgid "in %d d"
+msgstr "%d 天后"
+
+#: ink/cards/ui/deckview.lua
+#, lua-format
+msgid "in %d h"
+msgstr "%d 小时后"
+
+#: ink/cards/ui/deckview.lua
+#, lua-format
+msgid "in %d min"
+msgstr "%d 分钟后"
+
+#: ink/cards/ui/deckview.lua
+#, lua-format
+msgid "in %d mo"
+msgstr "%d 个月后"
+
 #: ink/view/settings.lua
 msgid "isometric"
 msgstr "等轴测"
@@ -6984,6 +7688,10 @@ msgstr "页边距"
 #: ink/view/settings.lua
 msgid "meeting notes"
 msgstr "会议笔记"
+
+#: ink/cards/ui/review.lua
+msgid "minutes"
+msgstr "分钟"
 
 #: ink/view/settings.lua
 msgid "monthly"
@@ -7009,6 +7717,10 @@ msgstr "第 %s 页"
 #: ink/view/menus.lua
 msgid "px"
 msgstr "px"
+
+#: ink/cards/ui/review.lua
+msgid "remembered"
+msgstr "记住"
 
 #: ink/view/menus.lua
 #: ink/view/pencase.lua
@@ -7054,6 +7766,7 @@ msgid "“%s” is in Library: Imported only holds what you sent"
 msgstr "“%s”在资料库中：导入文件夹仅保存你主动导入的内容"
 
 #: ink/board/view.lua
+#: ink/view/cards.lua
 #, lua-format
 msgid "“%s” is not on this reader where it was."
 msgstr "《%s》已不在阅读器上原来的位置。"
