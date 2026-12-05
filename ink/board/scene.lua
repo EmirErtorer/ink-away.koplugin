@@ -378,7 +378,7 @@ local function clipped(bb, r, behind)
 end
 
 function Scene:paintString(bb, pts, rgb, r, behind)
-    Cards.string(pts, rgb, self.model.u, self.z, self.look, clipped(bb, r, behind))
+    Cards.string(pts, rgb, self.model.u, self.z, self.look, clipped(bb, r, behind), r)
 end
 
 local function blit(bb, src, x, y, r)
@@ -446,7 +446,13 @@ function Scene:region(bb, r, opts)
                 if x0 < bx1 and bx0 < x1 and y0 < by1 and by0 < y1 then
                     self:paintString(bb, self:curve(ax, ay, ex, ey), s.c, r)
                 end
-                if s.t and s.t ~= "" and not self.look.no_words and meets(self:stringBox(s), r) then words[#words + 1] = s end
+                if s.t and s.t ~= "" and not self.look.no_words then
+                    -- (the word sits on the curve: far from it, the word is too)
+                    local lw, lh = self:labelSize(s.t)
+                    local px, py = (lw / 2 + 4) / z, (lh / 2 + 4) / z
+                    if x0 - px < bx1 and bx0 < x1 + px and y0 - py < by1 and by0 < y1 + py
+                        and meets(self:stringBox(s), r) then words[#words + 1] = s end
+                end
             end
         end
     end

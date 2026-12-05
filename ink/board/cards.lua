@@ -469,15 +469,41 @@ function Cards.twine(look, rgb)
     return { { 1, tint(look, c, 0.62) }, { 0.66, tint(look, c) } }, tint(look, light)
 end
 
+-- The runs of a curve (flat px points) whose segments come within `m` of the box
+-- `c`, so a long string crossing a small part of the screen is drawn only there.
+-- Whole segments are kept, so the pixels are the ones the whole curve would give.
+local function near(pts, c, m)
+    if not c then return { pts } end
+    local x0, y0, x1, y1 = c.x0 - m, c.y0 - m, c.x1 + m, c.y1 + m
+    local runs, cur = {}, nil
+    for i = 1, #pts - 3, 2 do
+        local ax, ay, bx, by = pts[i], pts[i + 1], pts[i + 2], pts[i + 3]
+        if (ax < bx and ax or bx) <= x1 and (ax > bx and ax or bx) >= x0
+            and (ay < by and ay or by) <= y1 and (ay > by and ay or by) >= y0 then
+            if not cur then cur = { ax, ay }; runs[#runs + 1] = cur end
+            local n = #cur
+            cur[n + 1], cur[n + 2] = bx, by
+        else
+            cur = nil
+        end
+    end
+    return runs
+end
+Cards.near = near
+
 -- A string along `pts` (px), kept to `put`s of the caller: `writer(color)` gives a
--- span writer.
-function Cards.string(pts, rgb, u, z, look, writer)
+-- span writer. With `clip` (a px box), only what can show in it is drawn.
+function Cards.string(pts, rgb, u, z, look, writer, clip)
     local w = max(1.6, Rope.WIDTH * u * z)
     local layers, turn = Cards.twine(look, rgb)
-    for _i, l in ipairs(layers) do Raster.path(pts, max(0.5, w * l[1] / 2), writer(l[2])) end
-    if w >= 3.4 then
+    local runs = near(pts, clip, w + 2)
+    for _i, l in ipairs(layers) do
+        local put = writer(l[2])
+        for _j, run in ipairs(runs) do Raster.path(run, max(0.5, w * l[1] / 2), put) end
+    end
+    if w >= 3.4 and #runs > 0 then
         local put = writer(turn)
-        for _i, seg in ipairs(Rope.turns(pts, w * 0.72, w * 1.9)) do Raster.path(seg, max(0.5, w * 0.11), put) end
+        for _i, seg in ipairs(Rope.turns(pts, w * 0.72, w * 1.9, clip)) do Raster.path(seg, max(0.5, w * 0.11), put) end
     end
 end
 

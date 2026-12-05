@@ -1,0 +1,15 @@
+board.lua, Apple M3, PW4 size 1072x1448 grey, headless real blitter, window flip left out
+
+before drawing strings only where they show (41206d8):
+cards | open | slide step | drag step | zoom | whole | stroke kept | save | tile | PDF pages | one page | Lua MB | cards kept MB
+18 | 7 ms | 0.5 ms | 0.4 ms | 2 ms | 2 ms | 0.0 ms | 1.0 ms | 3 ms | 27 ms a page (1) | 24 ms | 10.8 | 0.6
+153 | 16 ms | 3.5 ms | 6.1 ms | 11 ms | 6 ms | 6.0 ms | 4.0 ms | 10 ms | 26 ms a page (13) | 247 ms | 9.3 | 0.7
+306 | 27 ms | 8.4 ms | 18.1 ms | 30 ms | 10 ms | 8.0 ms | 5.0 ms | 14 ms | 32 ms a page (23) | 563 ms | 11.2 | 0.4
+603 | 64 ms | 23.8 ms | 47.7 ms | 72 ms | 10 ms | 18.0 ms | 8.0 ms | 15 ms | 41 ms a page (46) | 1588 ms | 13.2 | 0.7
+
+after:
+cards | open | slide step | drag step | zoom | whole | stroke kept | save | tile | PDF pages | one page | Lua MB | cards kept MB
+18 | 8 ms | 0.8 ms | 0.4 ms | 2 ms | 2 ms | 1.0 ms | 1.0 ms | 2 ms | 29 ms a page (1) | 26 ms | 10.7 | 0.6
+153 | 13 ms | 4.7 ms | 3.5 ms | 8 ms | 7 ms | 4.0 ms | 3.0 ms | 9 ms | 27 ms a page (13) | 263 ms | 11.4 | 0.7
+306 | 17 ms | 6.3 ms | 6.8 ms | 10 ms | 10 ms | 6.0 ms | 4.0 ms | 15 ms | 28 ms a page (23) | 529 ms | 15.0 | 0.4
+603 | 21 ms | 6.1 ms | 11.5 ms | 15 ms | 12 ms | 5.0 ms | 8.0 ms | 21 ms | 31 ms a page (46) | 1182 ms | 15.8 | 0.7

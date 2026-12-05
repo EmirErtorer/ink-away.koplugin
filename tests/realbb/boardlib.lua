@@ -157,6 +157,38 @@ end
 ok(not seen, "a board is on neither shelf")
 v:closeCanvas(); pump()
 
+-- A long string drawn only where it can show gives the pixels the whole one gives:
+-- repaints of small parts meet without a seam, twine turns included.
+do
+    local Rope = require("ink/board/rope")
+    local look = { colour = true }
+    local same = true
+    math.randomseed(5)
+    for _t = 1, 40 do
+        local ax, ay = math.random(-4000, 4000), math.random(-3000, 3000)
+        local bx, by = math.random(-4000, 4000), math.random(-3000, 3000)
+        local z = ({ 0.5, 1, 2.5 })[math.random(3)]
+        local pts = Rope.points(ax, ay, bx, by, 1, z)
+        for i = 1, #pts do pts[i] = pts[i] * z end
+        local r = { x0 = math.random(-300, 300), y0 = math.random(-300, 300) }
+        r.x1, r.y1 = r.x0 + math.random(20, 600), r.y0 + math.random(20, 600)
+        local function into(t)
+            return function(color)
+                return function(x, y, len)
+                    if y < r.y0 or y >= r.y1 then return end
+                    for xx = math.max(x, r.x0), math.min(x + len, r.x1) - 1 do t[xx .. "," .. y] = tostring(color) end
+                end
+            end
+        end
+        local a, b = {}, {}
+        Cards.string(pts, { 30, 90, 200 }, 1, z, look, into(a))
+        Cards.string(pts, { 30, 90, 200 }, 1, z, look, into(b), r)
+        for k, c in pairs(a) do if b[k] ~= c then same = false end end
+        for k in pairs(b) do if not a[k] then same = false end end
+    end
+    ok(same, "a string drawn only where it shows has the same pixels")
+end
+
 os.execute("rm -rf '" .. tmp .. "'")
 print(string.format("board as a document: %d checks, %d failures", checks, failures))
 os.exit(failures == 0 and 0 or 1)

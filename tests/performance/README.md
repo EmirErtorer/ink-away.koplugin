@@ -3,8 +3,45 @@
 Scripts that time two versions of the plugin against each other
 (`run.sh`, `bench.lua`), the newer features on their own (`features.lua`), each
 pen (`pens.sh`, `pens.lua`), drawing as hatching fills a layered drawing
-(`hatch.sh`, `hatch.lua`), and the results of past runs. Like the rest of `tests/`, none of this ships with the
+(`hatch.sh`, `hatch.lua`), a board as it grows (`board.lua`), and the results of past runs. Like the rest of `tests/`, none of this ships with the
 plugin.
+
+## Results, 5 December 2026: the board as it grows
+
+`board.lua` builds boards of 18, 153, 306 and 603 cards (groups of a title and
+eight cards tied in a row, each group also tied to the first card, so the first
+card holds a string from every group) and times them on KOReader's real blitter
+at a Paperwhite's size (1072x1448, grey), headless:
+
+```bash
+cd ~/koreader-emulator/koreader-emulator-*/koreader && ./luajit <repo>/tests/performance/board.lua <repo>
+```
+
+The emulator's window flip waits for its 60 Hz, which put every step at about
+16.6 ms; the bench leaves the flip out, so the numbers are the board's own work.
+Apple M3: expect ten times as long or more on an e-reader. Raw numbers are in
+[`results/2026-12-05-board/`](results/2026-12-05-board/).
+
+| Mac M3, 603 cards | Before | After |
+|---|---|---|
+| Open | 64 ms | 21 ms |
+| Slide, a step | 23.8 ms | 6.1 ms |
+| Drag a card with 67 strings, a step | 47.7 ms | 11.5 ms |
+| Zoom, a step | 72 ms | 15 ms |
+
+- **Long strings were drawn whole on every repaint.** A string is up to 48
+  straight pieces, each stamped pixel by pixel, and a string across the board
+  was stamped along its whole length even when a corner of it was all that
+  showed. Now only the pieces that come near the part being drawn are stamped,
+  and the twine's turns keep their places, so the pixels are the same (a check
+  in `realbb/boardlib.lua` compares them on 40 random strings).
+- **Where a string's word goes** was worked out for every string with a word on
+  every repaint. Now it is only for strings whose box, widened by the word's
+  size, meets the part being drawn.
+- What is left grows with what shows: the bench's screen is on the card that
+  every group ties to, so more cards means more strings on screen.
+- A sheet of the whole board as one page (603 cards, 1.2 s) and the pages PDF
+  (about 30 ms a page) run in the background with the progress dialog.
 
 ## Results, 2 December 2026: hatching on a layer (#97)
 

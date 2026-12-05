@@ -97,15 +97,24 @@ function Rope.box(ax, ay, bx, by, u)
 end
 
 -- The short pieces of the twine's turns along a curve (flat points): pairs of
--- points, each a slanted tick across it. `step` is how far apart they are.
-function Rope.turns(pts, width, step)
+-- points, each a slanted tick across it. `step` is how far apart they are. With
+-- `clip` (a box), only the ticks of segments near it, at the same places.
+function Rope.turns(pts, width, step, clip)
     local out = {}
     local next_at, run = step / 2, 0
     local h = width * 0.5
+    local m = width + 2
     for i = 1, #pts - 3, 2 do
         local x0, y0, x1, y1 = pts[i], pts[i + 1], pts[i + 2], pts[i + 3]
         local dx, dy = x1 - x0, y1 - y0
         local len = sqrt(dx * dx + dy * dy)
+        if clip and len > 0 and (min(x0, x1) > clip.x1 + m or max(x0, x1) < clip.x0 - m
+            or min(y0, y1) > clip.y1 + m or max(y0, y1) < clip.y0 - m) then
+            -- (the ticks this segment would have, skipped)
+            if next_at <= run + len then next_at = next_at + (floor((run + len - next_at) / step) + 1) * step end
+            len = 0
+            run = run + sqrt(dx * dx + dy * dy)
+        end
         while len > 0 and next_at <= run + len do
             local f = (next_at - run) / len
             local x, y = x0 + dx * f, y0 + dy * f

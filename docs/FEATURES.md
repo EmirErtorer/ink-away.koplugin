@@ -88,6 +88,17 @@ reads depends on the service, the model and the handwriting.
 | **Toolbar** | On any side of the screen, and it folds away. It can also fit in the book's margin, clear of the text. |
 | **Kept with the book** | Annotations live beside the book's own KOReader data and follow it when it is moved or renamed. Deleting them puts them in Ink Away's trash for 30 days. |
 
+## Boards
+
+| | |
+|---|---|
+| **Open one** | Select a passage in a book and choose Add to board, or use Top menu, Tools tab, Ink Away, "Board: passages, notes and string". The board opens beside the book, stacked or side by side; hold the line between them and drag to give either more room. In the library, + New, Board makes one on its own. |
+| **Cards** | Passages from the book (with their page and chapter), sticky notes you write on, typed notes, titles and pictures. Write straight on any card with the pen. A passage card's menu (tap it) takes you back to its page, and a pin in the book's margin shows its card, with a button to open the board. |
+| **String** | Draw from one card to another, or tap one and then the other, to tie them. The string hangs between the two pins and follows when either card moves. Tap a string to write a word on it or to cut it; the eraser cuts it too. |
+| **No page size** | The board grows in every direction. Slide with a finger, zoom with the buttons or two fingers, and the frame button shows the whole board. |
+| **Export** | Pages: an overview of the whole board, then pages where every card is whole and as large as on the reader, with links between them where string leads off the page. Or the whole board as one large PDF page or a PNG. Passages and notes stay searchable as text. |
+| **Kept as a document** | A board is a file in the library like a notebook: rename, move, search, trash and cloud sync work the same. Older Ink Away versions cannot open a board and leave the file as it is. |
+
 ## Organize and find
 
 |             |                                                                                                                                          |
