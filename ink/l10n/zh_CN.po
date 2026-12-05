@@ -3793,6 +3793,10 @@ msgstr "便签贴纸"
 msgid "Notes page"
 msgstr "笔记页面"
 
+#: ink/reader/notesview.lua
+msgid "Notes side"
+msgstr "笔记位置"
+
 #: ink/view/images.lua
 msgid "Notes, speech bubbles, marks and your own."
 msgstr "便签、对话框、标记和自定义贴纸。"

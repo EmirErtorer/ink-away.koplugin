@@ -3763,6 +3763,10 @@ msgstr ""
 msgid "Notes page"
 msgstr ""
 
+#: ink/reader/notesview.lua
+msgid "Notes side"
+msgstr ""
+
 #: ink/view/images.lua
 msgid "Notes, speech bubbles, marks and your own."
 msgstr ""

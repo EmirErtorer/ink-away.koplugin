@@ -47,19 +47,21 @@ local NotesView = InkAwayView:extend{
     book = nil,          -- ink/reader/book.lua
     behind_bb = nil,     -- the book's page as it was, shown around the window
     highlight = nil,     -- opened on a highlight's note: Book:highlightKey
-    split = nil,         -- beside the book (#98): "right" or "bottom", the book in the rest
+    split = nil,         -- beside the book (#98): the notes' side, "right", "left" or "bottom"; the book in the rest
     other_path = nil,    -- beside the book: another notebook of the library instead of the book's notes
 }
 
 -- Beside the book (#98): the layout last chosen ("bottom": the book above the
--- notes, "right": the book on their left), the book's share of the screen in
--- each (the setting with "_bottom" or "_right" after it), the
+-- notes, "right": the book on their left, "left": on their right, for the
+-- left-handed), the book's share of the screen in each (the setting with
+-- "_bottom", "_right" or "_left" after it), the
 -- side of the notes the toolbar is on and the notes page's shape (each nil:
 -- what fits, see splitBarSide and splitPageClass).
 local SPLIT_SETTING = "inkaway_notes_split"
 local FRAC_SETTING = "inkaway_notes_split_frac"
 local BAR_SETTING = "inkaway_notes_split_bar"
 local PAGE_SETTING = "inkaway_notes_split_page"
+local LR_SETTING = "inkaway_notes_split_lr"   -- side by side: "left" for the notes on the left
 local FRAC_MIN, FRAC_MAX = 0.25, 0.75
 
 -- The window uses the narrow toolbar; once full screen, the canvas's own.
@@ -114,8 +116,9 @@ function NotesView:dividerSize()
 end
 
 -- Beside the book: the book's part of the screen, the notes' and the band
--- between them (the book at the top left, where the reader's tap zones start),
--- for layout `side` and the book's share `frac`.
+-- between them, for layout `side` and the book's share `frac`. The book is at
+-- the top left, but with the notes on the left (it is then drawn moved, see
+-- ink/reader/shift.lua).
 function NotesView:splitRects(side, frac)
     local W, H = self.screen_w, self.screen_h
     local D = self:dividerSize()
@@ -126,16 +129,24 @@ function NotesView:splitRects(side, frac)
             { x = 0, y = bh, w = W, h = D }
     end
     local bw = math.floor((W - D) * frac)
+    if (side or self.split) == "left" then
+        local nw = W - bw - D
+        return { x = nw + D, y = 0, w = bw, h = H }, { x = 0, y = 0, w = nw, h = H },
+            { x = nw, y = 0, w = D, h = H }
+    end
     return { x = 0, y = 0, w = bw, h = H }, { x = bw + D, y = 0, w = W - bw - D, h = H },
         { x = bw, y = 0, w = D, h = H }
 end
 
 -- The side of the notes the toolbar is on beside the book: the one chosen, else
--- across the top of notes under the book and down the left of notes beside it.
+-- across the top of notes under the book and down the side of notes beside it
+-- that is next to the book.
 function NotesView:splitBarSide(side)
     local saved = self:getSetting(BAR_SETTING)
     if saved == "top" or saved == "bottom" or saved == "left" or saved == "right" then return saved end
-    return (side or self.split) == "bottom" and "top" or "left"
+    side = side or self.split
+    if side == "bottom" then return "top" end
+    return side == "left" and "right" or "left"
 end
 
 -- The notes page's shape beside the book: the one chosen, else the shape of
@@ -450,8 +461,13 @@ end
 -- on a landscape screen and under the book on a portrait one.
 function NotesView:splitSide()
     local saved = self:getSetting(SPLIT_SETTING)
-    if saved == "right" or saved == "bottom" then return saved end
+    if saved == "right" or saved == "left" or saved == "bottom" then return saved end
     return self.screen_w > self.screen_h and "right" or "bottom"
+end
+
+-- The side of the book the notes go on side by side: the one last chosen there.
+function NotesView:splitLR()
+    return self:getSetting(LR_SETTING) == "left" and "left" or "right"
 end
 
 -- Can the notes page change shape beside the book? Not a page imported from a
@@ -499,7 +515,7 @@ function NotesView:setSplit(side, force)
     local book = self.book
     if side then
         local area = self:splitRects(side)
-        if not book:setReaderArea(area.w, area.h) then
+        if not book:setReaderArea(area.w, area.h, area.x) then
             self:showNotice(_("This book can't be shown beside its notes."), 2)
             return
         end
@@ -560,9 +576,23 @@ function NotesView:openSplitSheet()
             self:actionButton(self.other_path and Storage.stem(self.other_path) or _("Another notebook\u{2026}"), half,
                 function() close(); self:chooseOtherNotebook() end, self.other_path ~= nil, nil, "notebook")))
         table.insert(g, vspan(14))
+        local stacked = self.split == "bottom"
         table.insert(g, self:labelledRow(_("Layout"),
-            { { "bottom", _("Stacked") }, { "right", _("Side by side") } }, self.split, content_w,
-            relay(function(v) self:setSetting(SPLIT_SETTING, v); self.split = v end)))
+            { { "bottom", _("Stacked") }, { "side", _("Side by side") } }, stacked and "bottom" or "side", content_w,
+            relay(function(v)
+                if v == "side" then v = self:splitLR() end
+                self:setSetting(SPLIT_SETTING, v); self.split = v
+            end)))
+        if not stacked then
+            -- (the left for the left-handed: the arm then lies over the notes,
+            -- not over the book)
+            table.insert(g, vspan(12))
+            table.insert(g, self:labelledRow(_("Notes side"),
+                { { "left", _("Left") }, { "right", _("Right") } }, self.split, content_w,
+                relay(function(v)
+                    self:setSetting(LR_SETTING, v); self:setSetting(SPLIT_SETTING, v); self.split = v
+                end)))
+        end
         table.insert(g, vspan(12))
         -- (four sides: a row of their own, so each name fits)
         table.insert(g, self:sheetLabel(_("Toolbar side"), true))
@@ -668,7 +698,9 @@ function NotesView:fracAt(pos)
     local total, at
     if self.split == "bottom" then total, at = self.screen_h - D, pos.y - D / 2
     else total, at = self.screen_w - D, pos.x - D / 2 end
-    return math.max(FRAC_MIN, math.min(FRAC_MAX, at / total))
+    local f = at / total
+    if self.split == "left" then f = 1 - f end   -- (the book is on the line's right)
+    return math.max(FRAC_MIN, math.min(FRAC_MAX, f))
 end
 
 -- Where the line would be with the book's share `frac`, while it is dragged.
@@ -759,6 +791,8 @@ function NotesView:onGesture(ev)
         if palm then return true end
         if to_book then
             local Event = require("ui/event")
+            local dx = self.book.readerX and self.book:readerX() or 0
+            if dx ~= 0 then ev = require("ink/reader/shift").gesture(ev, dx) end
             self.book.ui:handleEvent(Event:new("Gesture", ev))
             return true
         end

@@ -14,6 +14,11 @@ versions marked *Prerelease* were test builds.
   trash (Library, its menu, Trash). When it is off, what you delete is gone at
   once, and the question before deleting says it can't be brought back. It is on
   by default, as before.
+- Notes on the left of the book in split screen, for left-handed writers, whose
+  arm otherwise lies over the book while writing. In the split screen settings,
+  Side by side now has "Notes side": Left or Right. With the notes on the left
+  the book is laid out in the right part; its taps, page turns, word selection
+  and footer work there as they do on the left. Reported on Reddit.
 
 ### Fixed
 

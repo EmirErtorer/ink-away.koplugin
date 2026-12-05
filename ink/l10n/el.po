@@ -3793,6 +3793,10 @@ msgstr "Σημειώσεις"
 msgid "Notes page"
 msgstr "Σελίδα σημειώσεων"
 
+#: ink/reader/notesview.lua
+msgid "Notes side"
+msgstr "Πλευρά σημειώσεων"
+
 #: ink/view/images.lua
 msgid "Notes, speech bubbles, marks and your own."
 msgstr "Σημειώσεις, φούσκες διαλόγου, σήματα και δικά σας."
