@@ -350,9 +350,9 @@ function ThumbGrid:paintTo(bb, x, y)
     local accent = Accent.get()
     -- a crowded bar (a narrow screen, a long path) gets the short forms of its
     -- buttons, so the folder's name keeps room to be read
-    local compact = false
+    local compact
     do
-        local used = 0
+        local used
         local function w(text, icon, labelled)
             local t = TextWidget:new{ text = text, face = pface, bold = true }
             local tw = t:getSize().w

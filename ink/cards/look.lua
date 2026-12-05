@@ -479,7 +479,7 @@ local function keepVisible(keeps, r, covers)
     for _, p in ipairs(parts) do keeps[#keeps + 1] = { p[1], p[2], p[3], p[4], 0 } end
 end
 
-function Look.stack(bb, x, y, w, h, c, name, thumb, due, keeps, bg)
+function Look.stack(bb, x, y, w, h, c, name, thumb, due, keeps, _bg)
     local d = max(S(5), floor(min(w, h) * 0.045))
     local cw, ch = w - 2 * d, h - 2 * d
     local r = max(S(8), floor(min(cw, ch) * 0.07))

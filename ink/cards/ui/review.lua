@@ -300,7 +300,6 @@ function Review:drawDone(bb, x, y, keeps)
         local mins = max(1, floor((self.comes_back - os.time()) / 60 + 0.5))
         Look.text(bb, string.format(_("Cards you are still learning come back in %d min."), mins), x + sw / 2, ly, 15,
             Look.MUTED, { align = "center", max_w = sw - 2 * pad })
-        ly = ly + S(30)
     end
     local bw = Look.pillWidth(_("Done"), 18, S(200))
     self:hit(Look.pill(bb, x + floor((sw - bw) / 2), y + sh - S(110), bw, S(56), _("Done"), "accent", nil, 18, keeps),
