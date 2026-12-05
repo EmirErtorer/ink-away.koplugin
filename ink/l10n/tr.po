@@ -375,6 +375,11 @@ msgstr "90°"
 msgid "A PNG holds the page shown, page %d."
 msgstr "PNG, gösterilen sayfayı, yani %d. sayfayı içerir."
 
+#: ink/board/sheets.lua
+#, lua-format
+msgid "A PNG of %d × %d pixels."
+msgstr "%d × %d piksellik bir PNG."
+
 #: ink/reader/roomtool.lua
 msgid "A band across the page, before the paragraph nearest the box's top."
 msgstr "Sayfa boyunca bir şerit, kutunun üst kenarına en yakın paragraftan önce."
@@ -477,6 +482,15 @@ msgstr "Bu okuyucudaki bir resim dosyası."
 msgid "A picture of each page takes about 0.3 MB, so this PDF will be around %d MB."
 msgstr "Her sayfanın resmi yaklaşık 0,3 MB yer kaplar, bu yüzden bu PDF yaklaşık %d MB olacak."
 
+#: ink/board/sheets.lua
+#, lua-format
+msgid "A pin marks the boards of “%s”."
+msgstr "Bir raptiye “%s” panolarını gösterir."
+
+#: main.lua
+msgid "A pinboard beside the book. Select a passage and choose Add to board, write on it, and tie things together with string."
+msgstr "Kitabın yanında bir pano. Bir alıntı seç ve Panoya ekle'ye dokun, üzerine yaz ve şeyleri iple birbirine bağla."
+
 #: ink/view/updates.lua
 msgid "A prerelease is a test build. You can go back to the latest release from Settings, Updates."
 msgstr "Ön sürüm bir deneme sürümüdür. En son sürüme Ayarlar, Güncellemeler bölümünden dönebilirsiniz."
@@ -498,6 +512,10 @@ msgstr "Bir sonraki sürümden önceki deneme sürümü: daha yeni özellikler, 
 msgid "A whole folder"
 msgstr "Tüm klasör"
 
+#: ink/board/sheets.lua
+msgid "A word on the string"
+msgstr "İpin üstünde bir söz"
+
 #: ink/view/textformat.lua
 msgid "Across"
 msgstr "Boyunca"
@@ -506,6 +524,7 @@ msgstr "Boyunca"
 msgid "Acrylic"
 msgstr "Akrilik"
 
+#: ink/board/sheets.lua
 #: ink/view/imagebrowser.lua
 msgid "Add"
 msgstr "Ekle"
@@ -525,6 +544,23 @@ msgstr "Resim ekle"
 #: ink/view/imagebrowser.lua
 msgid "Add this image?"
 msgstr "Bu resim eklensin mi?"
+
+#: ink/board/book.lua
+msgid "Add to board"
+msgstr "Panoya ekle"
+
+#: ink/board/sheets.lua
+msgid "Add to the board"
+msgstr "Panoya ekle"
+
+#: ink/board/sheets.lua
+#, lua-format
+msgid "Add to the board (%d)"
+msgstr "Panoya ekle (%d)"
+
+#: ink/board/book.lua
+msgid "Added to the board."
+msgstr "Panoya eklendi."
 
 #: ink/view/exportbook.lua
 msgid "Adding your annotations to the PDF"
@@ -593,6 +629,15 @@ msgstr "Her zaman"
 #: ink/view/exportbook.lua
 msgid "An editable PDF can't hold these as annotations:"
 msgstr "Düzenlenebilir bir PDF bunları ek açıklama olarak tutamaz:"
+
+#: ink/board/view.lua
+msgid "An empty board, as large as you need."
+msgstr "Boş bir pano, ihtiyacın kadar büyük."
+
+#: ink/board/sheets.lua
+#, lua-format
+msgid "An overview of the whole board, then %d pages where every card is whole and as large as on the reader. Strings say on which page they go on."
+msgstr "Panonun tamamına bir bakış, ardından her kartın bütün ve okuyucudaki kadar büyük olduğu %d sayfa. İpler hangi sayfada devam ettiklerini söyler."
 
 #: ink/view/stickers.lua
 msgid "Animals"
@@ -785,6 +830,28 @@ msgstr "Mavi kopya"
 msgid "Blush"
 msgstr "Pembe"
 
+#: ink/board/sheets.lua
+#: ink/board/view.lua
+#: ink/launcher.lua
+#: ink/view/document.lua
+#: ink/view/library.lua
+#: ink/view/share.lua
+msgid "Board"
+msgstr "Pano"
+
+#: ink/view/search.lua
+#, lua-format
+msgid "Board in %s"
+msgstr "%s içinde pano"
+
+#: main.lua
+msgid "Board: passages, notes and string"
+msgstr "Pano: alıntılar, notlar ve ip"
+
+#: ink/board/sheets.lua
+msgid "Boards"
+msgstr "Panolar"
+
 #: ink/view/textformat.lua
 msgid "Bold"
 msgstr "Koyu"
@@ -842,6 +909,7 @@ msgstr "İkisi de"
 msgid "Both are also in the reader menu: Tools, Ink Away."
 msgstr "İkisi de okuyucu menüsünde de var: Araçlar, Ink Away."
 
+#: ink/board/sheets.lua
 #: ink/reader/inkview.lua
 #: ink/reader/notesview.lua
 msgid "Bottom"
@@ -895,6 +963,7 @@ msgstr "Ada göre ya da yazılmış ve dönüştürülmüş metinde de aramak i�
 msgid "Calligraphy"
 msgstr "Kaligrafi"
 
+#: ink/board/sheets.lua
 #: ink/reader/capture.lua
 #: ink/reader/notesview.lua
 #: ink/reader/roomtool.lua
@@ -926,6 +995,15 @@ msgstr "Dosya yazılamıyor"
 msgid "Canvas Wrap"
 msgstr "Tuval kaplama"
 
+#: ink/board/sheets.lua
+msgid "Card"
+msgstr "Kart"
+
+#: ink/board/sheets.lua
+#, lua-format
+msgid "Cards: %d"
+msgstr "Kart: %d"
+
 #: ink/framecover.lua
 msgid "Carved Victorian"
 msgstr "Oymalı Viktorya"
@@ -949,6 +1027,10 @@ msgstr "Vurguyu değiştir"
 #: ink/view/selection.lua
 msgid "Change link…"
 msgstr "Bağlantıyı değiştir…"
+
+#: ink/board/sheets.lua
+msgid "Change the word"
+msgstr "Sözü değiştir"
 
 #: ink/sync/errors.lua
 msgid "Changed meanwhile"
@@ -1045,6 +1127,8 @@ msgstr "Sayfadan kırp"
 msgid "Clips already on a page stay there."
 msgstr "Zaten bir sayfada olan kırpıntılar orada kalır."
 
+#: ink/board/peek.lua
+#: ink/board/sheets.lua
 #: ink/launcher.lua
 #: ink/reader/notesview.lua
 #: ink/reader/roomsui.lua
@@ -1261,6 +1345,7 @@ msgstr "Sayfa silinemedi.\n"
 msgid "Could not duplicate.\n"
 msgstr "Çoğaltılamadı.\n"
 
+#: ink/board/sheets.lua
 #: ink/view/export.lua
 #: ink/view/exportbook.lua
 msgid "Could not export PDF.\n"
@@ -1282,10 +1367,12 @@ msgstr "Taşınamadı.\n"
 msgid "Could not open that PDF."
 msgstr "Bu PDF açılamadı."
 
+#: ink/board/view.lua
 #: ink/view/document.lua
 msgid "Could not open that file.\n"
 msgstr "Bu dosya açılamadı.\n"
 
+#: ink/board/sheets.lua
 #: ink/view/images.lua
 msgid "Could not open that image."
 msgstr "Bu resim açılamadı."
@@ -1293,6 +1380,10 @@ msgstr "Bu resim açılamadı."
 #: ink/view/notebook.lua
 msgid "Could not open that template."
 msgstr "Bu şablon açılamadı."
+
+#: ink/board/book.lua
+msgid "Could not open the board."
+msgstr "Pano açılamadı."
 
 #: ink/view/trash.lua
 msgid "Could not put it back.\n"
@@ -1303,6 +1394,10 @@ msgstr "Geri konamadı.\n"
 #: ink/view/overview.lua
 msgid "Could not rename.\n"
 msgstr "Yeniden adlandırılamadı.\n"
+
+#: ink/board/book.lua
+msgid "Could not save the board."
+msgstr "Pano kaydedilemedi."
 
 #: ink/view/export.lua
 #, lua-format
@@ -1334,6 +1429,7 @@ msgstr "Şablon kaydedilemedi.\n"
 msgid "Could not save.\n"
 msgstr "Kaydedilemedi.\n"
 
+#: ink/board/view.lua
 #: ink/view/document.lua
 #, lua-format
 msgid ""
@@ -1447,6 +1543,10 @@ msgstr "Kes"
 msgid "Cut %d item(s). Tap with the lasso to paste."
 msgstr "%d öğe kesildi. Yapıştırmak için kement ile dokunun."
 
+#: ink/board/sheets.lua
+msgid "Cut it"
+msgstr "Kes"
+
 #: ink/guide.lua
 msgid "Cut or copy, then on any page of any notebook: the page menu, Paste."
 msgstr "Kesin veya kopyalayın, sonra herhangi bir defterin herhangi bir sayfasında: sayfa menüsü, Yapıştır."
@@ -1493,6 +1593,7 @@ msgstr "Varsayılan"
 msgid "Default (content font)"
 msgstr "Varsayılan (içerik yazı tipi)"
 
+#: ink/board/sheets.lua
 #: ink/reader/inkview.lua
 #: ink/view/layers.lua
 #: ink/view/library.lua
@@ -1655,6 +1756,7 @@ msgstr "Hiçbir orijinali saklama"
 msgid "Don't show this again"
 msgstr "Bunu bir daha gösterme"
 
+#: ink/board/sheets.lua
 #: ink/coverpicker.lua
 #: ink/framepicker.lua
 #: ink/reader/hlcolour.lua
@@ -1743,6 +1845,14 @@ msgstr "Metnin çekilmesi gereken yere bir kutu çiz."
 msgid "Draw again"
 msgstr "Yeniden çiz"
 
+#: ink/board/view.lua
+msgid "Draw from one card to another to tie them with string."
+msgstr "İple bağlamak için bir karttan diğerine çiz."
+
+#: ink/board/sheets.lua
+msgid "Draw from one card to another, or tap one and then the other, to tie them."
+msgstr "Bağlamak için bir karttan diğerine çiz ya da önce birine, sonra ötekine dokun."
+
 #: ink/view/images.lua
 msgid "Draw over a photo or screenshot; your drawing sits on top. To write on a PDF, start a notebook from it: File, New, From PDF."
 msgstr "Bir fotoğrafın veya ekran görüntüsünün üstüne çizin; çiziminiz üstte durur. Bir PDF'e yazmak için ondan bir defter başlatın: Dosya, Yeni, PDF'den."
@@ -1788,6 +1898,7 @@ msgstr "Çizimler"
 msgid "Drawings and notebooks from the old “drawing projects” and “notebook projects” folders are now in the library."
 msgstr "Eski “çizim projeleri” ve “defter projeleri” klasörlerindeki çizimler ve defterler artık kitaplıkta."
 
+#: ink/board/sheets.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/notebook.lua
@@ -1831,6 +1942,10 @@ msgstr "Abanoz"
 msgid "Edit"
 msgstr "Düzenle"
 
+#: ink/board/sheets.lua
+msgid "Edit words"
+msgstr "Yazıyı düzenle"
+
 #: ink/view/export.lua
 msgid "Editable"
 msgstr "Düzenlenebilir"
@@ -1871,6 +1986,7 @@ msgstr "Bilgileri gir"
 msgid "Enter the code on your phone and tap Allow. This screen carries on by itself."
 msgstr "Kodu telefonunuza yazın ve İzin ver'e dokunun. Bu ekran kendiliğinden devam eder."
 
+#: ink/board/sheets.lua
 #: ink/reader/notesview.lua
 msgid "Equal halves"
 msgstr "Eşit yarılar"
@@ -1919,6 +2035,10 @@ msgstr "Mürekkep dışındaki her şey"
 #: ink/sync/errors.lua
 msgid "Everything else works as usual."
 msgstr "Geri kalan her şey her zamanki gibi çalışır."
+
+#: ink/board/sheets.lua
+msgid "Everything fits on one page."
+msgstr "Her şey tek sayfaya sığıyor."
 
 #: ink/view/trash.lua
 msgid "Everything in it is deleted for good."
@@ -1979,14 +2099,17 @@ msgstr "%d sayfayı PNG olarak dışa aktar"
 msgid "Export %d page(s) to PDF"
 msgstr "%d sayfayı PDF olarak dışa aktar"
 
+#: ink/board/sheets.lua
 #: ink/view/export.lua
 msgid "Export PDF"
 msgstr "PDF'yi dışa aktar"
 
+#: ink/board/sheets.lua
 #: ink/view/export.lua
 msgid "Export PNG"
 msgstr "PNG'yi dışa aktar"
 
+#: ink/board/sheets.lua
 #: ink/view/export.lua
 msgid "Export as PDF"
 msgstr "PDF olarak dışa aktar"
@@ -1996,6 +2119,7 @@ msgstr "PDF olarak dışa aktar"
 msgid "Export as PDF…"
 msgstr "PDF olarak dışa aktar…"
 
+#: ink/board/sheets.lua
 #: ink/view/export.lua
 msgid "Export as PNG"
 msgstr "PNG olarak dışa aktar"
@@ -2017,6 +2141,10 @@ msgstr "Dışa aktarma klasörü: %s"
 msgid "Export stopped."
 msgstr "Dışa aktarma durduruldu."
 
+#: ink/board/sheets.lua
+msgid "Export the board"
+msgstr "Panoyu dışa aktar"
+
 #: main.lua
 msgid "Export the book with its annotations…"
 msgstr "Kitabı ek açıklamalarıyla dışa aktar…"
@@ -2030,6 +2158,10 @@ msgstr "Klasörü PDF olarak dışa aktar"
 msgid "Exporting %d page(s) to PDF"
 msgstr "%d sayfa PDF olarak dışa aktarılıyor"
 
+#: ink/board/sheets.lua
+msgid "Exporting the board"
+msgstr "Pano dışa aktarılıyor"
+
 #: ink/sync/areas.lua
 msgid "Exports"
 msgstr "Dışa aktarılanlar"
@@ -2039,6 +2171,7 @@ msgstr "Dışa aktarılanlar"
 msgid "Exports: %s"
 msgstr "Dışa aktarılanlar: %s"
 
+#: ink/board/sheets.lua
 #: ink/reader/inkview.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
@@ -2201,6 +2334,15 @@ msgstr "Klasörler, arama ve çöp kutusu"
 msgid "Folder…"
 msgstr "Klasör…"
 
+#: ink/board/sheets.lua
+msgid "Follow the string"
+msgstr "İpi izle"
+
+#: ink/board/sheets.lua
+#, lua-format
+msgid "Follow the string (%d)"
+msgstr "İpi izle (%d)"
+
 #: ink/view/menus.lua
 msgid "Font size"
 msgstr "Yazı boyutu"
@@ -2360,6 +2502,10 @@ msgstr "%1 sürümüne geri dönülsün mü?"
 msgid "Go back to it"
 msgstr "Ona geri dön"
 
+#: ink/board/sheets.lua
+msgid "Go there in the book"
+msgstr "Kitapta oraya git"
+
 #: ink/view/library.lua
 msgid "Go to folder"
 msgstr "Klasöre git"
@@ -2371,6 +2517,11 @@ msgstr "Bağlantıya git"
 #: ink/view/notebook.lua
 msgid "Go to page"
 msgstr "Sayfaya git"
+
+#: ink/board/sheets.lua
+#, lua-format
+msgid "Go to page %s"
+msgstr "%s. sayfaya git"
 
 #: ink/view/notebook.lua
 #, lua-format
@@ -2445,6 +2596,7 @@ msgstr "Dövme bakır"
 msgid "Handwriting"
 msgstr "El yazısı"
 
+#: ink/board/sheets.lua
 #: ink/reader/hlcolour.lua
 #: ink/reader/hlnotes.lua
 msgid "Handwritten note"
@@ -2458,6 +2610,7 @@ msgstr "Hardcover"
 msgid "Hatch"
 msgstr "Tarama"
 
+#: ink/board/sheets.lua
 #: ink/reader/notesview.lua
 #: ink/reader/roomsui.lua
 #: ink/view/settings.lua
@@ -2534,6 +2687,10 @@ msgstr "Kayıtlı bir kalemi basılı tutun."
 msgid "Hold a sticker to move it into a folder."
 msgstr "Bir klasöre taşımak için çıkartmaya basılı tutun."
 
+#: ink/board/view.lua
+msgid "Hold anywhere to add a note, a title or a picture, or just write."
+msgstr "Not, başlık ya da resim eklemek için herhangi bir yere basılı tut ya da yazmaya başla."
+
 #: ink/guide.lua
 msgid "Hold inside the text box you are writing in."
 msgstr "Yazdığınız metin kutusunun içinde basılı tutun."
@@ -2541,6 +2698,10 @@ msgstr "Yazdığınız metin kutusunun içinde basılı tutun."
 #: ink/view/pencase.lua
 msgid "Hold still to straighten"
 msgstr "Düzeltmek için sabit tutun"
+
+#: ink/board/sheets.lua
+msgid "Hold the line between the book and the board, then drag it to give either more room."
+msgstr "Kitapla pano arasındaki çizgiye basılı tut, sonra birine daha çok yer açmak için sürükle."
 
 #: ink/reader/notesview.lua
 msgid "Hold the line between the book and the notes, then drag it to give either more room."
@@ -2624,6 +2785,10 @@ msgstr "KOReader'ın gece modunda mürekkep, kâğıt ve resimler renklerini kor
 #: main.lua
 msgid "In landscape"
 msgstr "Yatay konumda"
+
+#: ink/board/view.lua
+msgid "In the book, select a passage and choose Add to board."
+msgstr "Kitapta bir alıntı seç ve Panoya ekle'ye dokun."
 
 #: ink/reader/roomtool.lua
 msgid "In this render mode, rooms are made of whole paragraphs. The Book and Web modes make them exact."
@@ -2738,6 +2903,10 @@ msgstr "Ink Away: ekranın bir bölümünü kopyala"
 msgid "Ink Away: quick menu"
 msgstr "Ink Away: hızlı menü"
 
+#: main.lua
+msgid "Ink Away: the book's board"
+msgstr "Ink Away: kitabın panosu"
+
 #: ink/sync/areas.lua
 msgid "Ink on book pages"
 msgstr "Kitap sayfalarındaki mürekkep"
@@ -2792,6 +2961,14 @@ msgstr "Geri getirilemez."
 #: ink/reader/hlcolour.lua
 msgid "It can't go further that way."
 msgstr "O yöne daha fazla gidemez."
+
+#: ink/board/view.lua
+msgid "It is not a board."
+msgstr "Bu bir pano değil."
+
+#: ink/board/book.lua
+msgid "It is on the board already."
+msgstr "Zaten panoda."
 
 #: ink/view/sync.lua
 msgid "It replaces the other reader's version, here and on the other reader at the next sync. The version it replaces is kept in the backup folder."
@@ -2968,6 +3145,7 @@ msgstr "Katman %1 / %2. Yeni çizim bu katmana gider."
 msgid "Layers"
 msgstr "Katmanlar"
 
+#: ink/board/sheets.lua
 #: ink/reader/notesview.lua
 msgid "Layout"
 msgstr "Düzen"
@@ -2976,6 +3154,7 @@ msgstr "Düzen"
 msgid "Leave them out"
 msgstr "Dışarıda bırak"
 
+#: ink/board/sheets.lua
 #: ink/reader/inkview.lua
 #: ink/reader/notesview.lua
 #: ink/view/settings.lua
@@ -2987,6 +3166,10 @@ msgstr "Sol"
 #: ink/palette.lua
 msgid "Legal pad"
 msgstr "Hukuk bloknotu"
+
+#: ink/board/sheets.lua
+msgid "Let go over the empty board and a new note hangs there."
+msgstr "Panonun boş bir yerinde bırak, oraya yeni bir not asılır."
 
 #: ink/reader/roomtool.lua
 #: ink/view/selection.lua
@@ -3483,6 +3666,10 @@ msgstr "Yeni"
 msgid "New PDFs open with this choice. A PDF you set yourself keeps its own."
 msgstr "Yeni PDF'ler bu seçimle açılır. Kendi ayarladığınız bir PDF kendi seçimini korur."
 
+#: ink/board/sheets.lua
+msgid "New board"
+msgstr "Yeni pano"
+
 #: ink/view/document.lua
 msgid "New drawing"
 msgstr "Yeni çizim"
@@ -3626,6 +3813,10 @@ msgstr "Burada defter yok."
 msgid "No notes for this version."
 msgstr "Bu sürüm için not yok."
 
+#: ink/board/sheets.lua
+msgid "No other boards yet."
+msgstr "Henüz başka pano yok."
+
 #: ink/reader/notesview.lua
 #: ink/view/overview.lua
 msgid "No other notebook here"
@@ -3725,6 +3916,10 @@ msgstr "Oturum açılmadı"
 msgid "Not synced yet."
 msgstr "Henüz eşitlenmedi."
 
+#: ink/board/sheets.lua
+msgid "Note"
+msgstr "Not"
+
 #: ink/view/textformat.lua
 msgid "Note font"
 msgstr "Not yazı tipi"
@@ -3778,6 +3973,10 @@ msgstr "Notlar"
 msgid "Notes page"
 msgstr "Not sayfası"
 
+#: ink/view/library.lua
+msgid "Notes, pictures and passages, tied with string"
+msgstr "İple birbirine bağlı notlar, resimler ve alıntılar"
+
 #: ink/view/images.lua
 msgid "Notes, speech bubbles, marks and your own."
 msgstr "Notlar, konuşma balonları, işaretler ve kendi çıkartmalarınız."
@@ -3803,6 +4002,7 @@ msgstr "Burada bir şey yok. Gizlenen çıkartmalar çıkartma seçeneklerinde g
 msgid "Nothing in it yet"
 msgstr "Henüz boş"
 
+#: ink/board/touch.lua
 #: ink/view/lasso.lua
 msgid "Nothing inside the loop."
 msgstr "Kementin içinde bir şey yok."
@@ -3815,14 +4015,20 @@ msgstr "Hiçbir şey kaldırılmaz. İkisi de ayrı defterler olarak kalır, bur
 msgid "Nothing on this reader is replaced or removed without a safety copy first."
 msgstr "Bu okuyucuda hiçbir şey önce yedek alınmadan değiştirilmez veya kaldırılmaz."
 
+#: ink/board/sheets.lua
+msgid "Nothing picked"
+msgstr "Hiçbiri seçilmedi"
+
 #: ink/view/images.lua
 msgid "Nothing sent yet."
 msgstr "Henüz bir şey gönderilmedi."
 
+#: ink/board/view.lua
 #: ink/view.lua
 msgid "Nothing to redo."
 msgstr "Yinelenecek bir şey yok."
 
+#: ink/board/view.lua
 #: ink/view.lua
 msgid "Nothing to undo."
 msgstr "Geri alınacak bir şey yok."
@@ -3881,9 +4087,18 @@ msgstr "Android'de avuç içi reddi için 2026.07.1'den yeni bir KOReader gereki
 msgid "On its own Ink Away looks once a day, when it opens on Wi-Fi; it never turns Wi-Fi on."
 msgstr "Ink Away kendiliğinden günde bir kez, Wi-Fi'da açıldığında bakar; Wi-Fi'ı asla açmaz."
 
+#: ink/board/peek.lua
+#: ink/board/sheets.lua
+msgid "On the board"
+msgstr "Panoda"
+
 #: ink/view/export.lua
 msgid "One PNG per page, in a folder of its own."
 msgstr "Her sayfa için bir PNG, kendi klasöründe."
+
+#: ink/board/sheets.lua
+msgid "One large page"
+msgstr "Tek büyük sayfa"
 
 #: ink/guide.lua
 msgid "One shape or picture"
@@ -3952,6 +4167,14 @@ msgstr "Resmi arka plan olarak aç"
 msgid "Open the PDF now?"
 msgstr "PDF şimdi açılsın mı?"
 
+#: ink/board/peek.lua
+msgid "Open the board"
+msgstr "Panoyu aç"
+
+#: ink/board/sheets.lua
+msgid "Open the book"
+msgstr "Kitabı aç"
+
 #: ink/view/sync.lua
 msgid "Open the sign-in page"
 msgstr "Giriş sayfasını aç"
@@ -3959,6 +4182,11 @@ msgstr "Giriş sayfasını aç"
 #: ink/welcome.lua
 msgid "Open them from the reader menu: Tools, Ink Away. Or give them a gesture in Settings, Taps and gestures, Gesture manager: the actions are “Ink Away: annotate the book” and “Ink Away: book notes”."
 msgstr "Bunları okuyucu menüsünden açın: Araçlar, Ink Away. Ya da Ayarlar, Dokunuşlar ve hareketler, Hareket yöneticisi'nde onlara bir hareket verin: eylemler “Ink Away: kitabı not al” ve “Ink Away: kitap notları”dır."
+
+#: ink/board/sheets.lua
+#, lua-format
+msgid "Open “%s”"
+msgstr "“%s” kitabını aç"
 
 #: ink/view/sync.lua
 msgid "Opening a notebook or book can wait up to 6 seconds for the cloud."
@@ -3993,6 +4221,10 @@ msgstr "Yön"
 msgid "Ornament name"
 msgstr "Süs adı"
 
+#: ink/board/sheets.lua
+msgid "Other boards…"
+msgstr "Diğer panolar…"
+
 #: ink/view/images.lua
 msgid "Outline part of the page and copy it. Paste it with the lasso."
 msgstr "Sayfanın bir bölümünü çerçeveleyip kopyala. Kement ile yapıştır."
@@ -4010,6 +4242,10 @@ msgstr "Kitabın dışında, Ink Away'i açar."
 #: ink/view/export.lua
 msgid "PDF"
 msgstr "PDF"
+
+#: ink/board/sheets.lua
+msgid "PDF pages"
+msgstr "PDF sayfaları"
 
 #: ink/view/export.lua
 msgid "PDF saved"
@@ -4199,6 +4435,14 @@ msgstr "Bir çizginin bir kısmı ya da tamamı"
 msgid "Part or whole"
 msgstr "Parça veya bütün"
 
+#: ink/board/sheets.lua
+msgid "Passage"
+msgstr "Alıntı"
+
+#: ink/launcher.lua
+msgid "Passages and notes, tied with string"
+msgstr "İple birbirine bağlı alıntılar ve notlar"
+
 #: ink/view/lasso.lua
 #: ink/view/notebook.lua
 #: ink/view/textformat.lua
@@ -4287,6 +4531,10 @@ msgstr "Kurşun kalem"
 msgid "Pens"
 msgstr "Kalemler"
 
+#: ink/board/sheets.lua
+msgid "Pens and input…"
+msgstr "Kalemler ve giriş…"
+
 #: ink/sync/areas.lua
 msgid "Pens, colours and preferences"
 msgstr "Kalemler, renkler ve tercihler"
@@ -4312,10 +4560,19 @@ msgstr "Telefon veya bilgisayar paylaşımı durdu: %d dakikadır hiçbir şey o
 msgid "Pick a PDF that is already on this reader. It becomes a notebook in this folder."
 msgstr "Bu okuyucuda zaten bulunan bir PDF seçin. Bu klasörde bir defter olur."
 
+#: ink/board/sheets.lua
+msgid "Pick all"
+msgstr "Hepsini seç"
+
+#: ink/board/sheets.lua
+msgid "Pick none"
+msgstr "Hiçbirini seçme"
+
 #: ink/launcher.lua
 msgid "Pick up where you left off"
 msgstr "Kaldığınız yerden devam edin"
 
+#: ink/board/sheets.lua
 #: ink/view/share.lua
 msgid "Picture"
 msgstr "Resim"
@@ -4585,6 +4842,7 @@ msgstr "Katmanı yeniden adlandır"
 msgid "Rename one of them."
 msgstr "Birinin adını değiştirin."
 
+#: ink/board/sheets.lua
 #: ink/view/document.lua
 #: ink/view/layers.lua
 #: ink/view/library.lua
@@ -4619,6 +4877,7 @@ msgstr "KOReader'ı yeniden başlat"
 msgid "Restart KOReader to use %1"
 msgstr "%1 kullanmak için KOReader'ı yeniden başlatın"
 
+#: ink/board/sheets.lua
 #: ink/reader/inkview.lua
 #: ink/reader/notesview.lua
 #: ink/view/settings.lua
@@ -4659,6 +4918,7 @@ msgstr "Defterle aynı"
 msgid "Sandpaper"
 msgstr "Zımpara kâğıdı"
 
+#: ink/board/sheets.lua
 #: ink/reader/hlcolour.lua
 #: ink/ui/brushmaker.lua
 #: ink/ui/colorpicker.lua
@@ -4862,6 +5122,7 @@ msgstr "Tümünü seç"
 msgid "Select and edit"
 msgstr "Seç ve düzenle"
 
+#: ink/board/sheets.lua
 #: ink/view/export.lua
 msgid "Send to phone or computer (Wi-Fi)…"
 msgstr "Telefona veya bilgisayara gönder (Wi-Fi)…"
@@ -5001,6 +5262,7 @@ msgstr "İki sayfayı, açık bir basılı kitap gibi yan yana gösterir; tüm s
 msgid "Side button"
 msgstr "Yan düğme"
 
+#: ink/board/sheets.lua
 #: ink/reader/notesview.lua
 msgid "Side by side"
 msgstr "Yan yana"
@@ -5128,6 +5390,7 @@ msgstr "Kare"
 msgid "Stabilizer"
 msgstr "Sabitleyici"
 
+#: ink/board/sheets.lua
 #: ink/reader/notesview.lua
 msgid "Stacked"
 msgstr "Üst üste"
@@ -5208,6 +5471,10 @@ msgstr "Sayfa başına çıkartma"
 msgid "Stickers…"
 msgstr "Çıkartmalar…"
 
+#: ink/board/sheets.lua
+msgid "Sticky note"
+msgstr "Yapışkan not"
+
 #: ink/view/pencase.lua
 msgid "Still being tested. With Palm rejection on, Ballpoint, Fountain, Calligraphy and Pencil get wider the harder you press. If it misbehaves on your reader, I'd love to hear about it on GitHub."
 msgstr "Hâlâ deneniyor. Avuç içi reddi açıkken Tükenmez, Dolma, Kaligrafi ve Kurşun kalem ne kadar sert bastığınıza göre kalınlaşır. Okuyucunuzda sorun çıkarırsa GitHub'da duymak isterim."
@@ -5226,6 +5493,10 @@ msgstr "Durdur"
 #: ink/view/exportbook.lua
 msgid "Stop exporting? The PDF will not be saved."
 msgstr "Dışa aktarma durdurulsun mu? PDF kaydedilmeyecek."
+
+#: ink/board/sheets.lua
+msgid "Stop exporting? The file will not be saved."
+msgstr "Dışa aktarma durdurulsun mu? Dosya kaydedilmeyecek."
 
 #: ink/view/exportbook.lua
 msgid "Stop exporting? The images saved so far will be deleted."
@@ -5265,6 +5536,15 @@ msgstr "Güç"
 #: ink/view/textformat.lua
 msgid "Strike"
 msgstr "Üstü çizili"
+
+#: ink/board/sheets.lua
+msgid "String"
+msgstr "İp"
+
+#: ink/board/sheets.lua
+#, lua-format
+msgid "Strings: %d"
+msgstr "İp: %d"
 
 #: ink/view/settings.lua
 msgid "Support"
@@ -5370,6 +5650,10 @@ msgstr "Bir kalem alın"
 msgid "Tap a highlight to change its colour or move its start and end."
 msgstr "Rengini değiştirmek ya da başını ve sonunu kaydırmak için bir vurguya dokunun."
 
+#: ink/board/sheets.lua
+msgid "Tap a string to write a word on it or to cut it. The eraser cuts it too."
+msgstr "Üstüne bir söz yazmak ya da kesmek için bir ipe dokun. Silgi de keser."
+
 #: ink/guide.lua
 msgid "Tap a tool to use it, and tap it again for its settings."
 msgstr "Kullanmak için bir araca dokunun; ayarları için yeniden dokunun."
@@ -5389,6 +5673,10 @@ msgstr "Kalem menüsünde kayıtlı kalemlerinizden birine dokunun. Boyutunu vey
 #: ink/reader/roomsui.lua
 msgid "Tap one to go to it and change it."
 msgstr "Gitmek ve değiştirmek için birine dokun."
+
+#: ink/board/sheets.lua
+msgid "Tap the card to tie it to."
+msgstr "Bağlanacağı karta dokun."
 
 #: ink/guide.lua
 msgid "Tap the number beside a slider to type it in: a pen's size in mm, or any value, not only the steps."
@@ -5515,9 +5803,25 @@ msgstr ""
 "Arka plan resmi bulunamadı:\n"
 "%s"
 
+#: ink/board/sheets.lua
+msgid "The board is large, so small words may be hard to read in it. A PDF keeps them clear."
+msgstr "Pano büyük, bu yüzden küçük yazılar zor okunabilir. PDF onları net tutar."
+
 #: ink/reader/roomsui.lua
 msgid "The book could not be put back."
 msgstr "Kitap eski haline getirilemedi."
+
+#: ink/board/view.lua
+msgid "The book is not on this reader where it was."
+msgstr "Kitap bu okuyucuda eski yerinde değil."
+
+#: ink/board/sheets.lua
+msgid "The book's highlights"
+msgstr "Kitaptaki vurgular"
+
+#: ink/board/sheets.lua
+msgid "The book's highlights…"
+msgstr "Kitaptaki vurgular…"
 
 #: ink/launcher.lua
 msgid "The book's notes beside the book"
@@ -5816,6 +6120,11 @@ msgstr ""
 "\n"
 "Hiçbir şey değiştirilmedi."
 
+#: ink/board/sheets.lua
+#, lua-format
+msgid "The whole board on a single page of %d × %d cm, sharp when you zoom in. Best on a computer, a tablet or a phone."
+msgstr "Panonun tamamı %d × %d cm'lik tek bir sayfada, yakınlaştırınca da net. En iyisi bilgisayarda, tablette ya da telefonda."
+
 #: ink/view/handwriting.lua
 msgid "The word list could not be loaded."
 msgstr "Sözcük listesi yüklenemedi."
@@ -5827,6 +6136,10 @@ msgstr "Sayfalarını"
 #: ink/view/settings.lua
 msgid "Theme Color"
 msgstr "Tema rengi"
+
+#: ink/board/view.lua
+msgid "Then tie things together with string."
+msgstr "Sonra şeyleri iple birbirine bağla."
 
 #: ink/view/stickers.lua
 msgid "There is a folder of that name already."
@@ -5867,6 +6180,7 @@ msgstr "Henüz kopyalanacak bir şey yok."
 msgid "There is nothing to export in this folder."
 msgstr "Bu klasörde dışa aktarılacak bir şey yok."
 
+#: ink/board/sheets.lua
 #: ink/view/export.lua
 #: ink/view/exportbook.lua
 msgid "There is nothing to export yet."
@@ -5876,6 +6190,10 @@ msgstr "Henüz dışa aktarılacak bir şey yok."
 msgid "These notebooks were changed on two readers. Both versions were kept: the one already in the cloud under its own name, and the one from this reader as a copy."
 msgstr "Bu defterler iki okuyucuda değiştirildi. İki sürüm de saklandı: bulutta kendi adıyla duran ve bu okuyucudan kopya olarak gelen."
 
+#: ink/board/touch.lua
+msgid "These two are tied already."
+msgstr "Bu ikisi zaten bağlı."
+
 #: ink/view/overview.lua
 msgid "They stay in their order, the first of them at this page."
 msgstr "Sıraları korunur, ilki bu sayfaya gelir."
@@ -5883,6 +6201,10 @@ msgstr "Sıraları korunur, ilki bu sayfaya gelir."
 #: ink/view/settings.lua
 msgid "Thirds"
 msgstr "Üçte bir"
+
+#: ink/board/view.lua
+msgid "This book can't be shown beside its board."
+msgstr "Bu kitap panosunun yanında gösterilemiyor."
 
 #: ink/reader/notesview.lua
 msgid "This book can't be shown beside its notes."
@@ -5896,6 +6218,7 @@ msgstr "Bu kitabın notları Ink Away'in çöp kutusunda 30 gün bekler. Geri ko
 msgid "This book's annotations were saved by a newer Ink Away, so they can't be changed here."
 msgstr "Bu kitabın notları daha yeni bir Ink Away ile kaydedilmiş, bu yüzden burada değiştirilemez."
 
+#: ink/board/book.lua
 #: ink/reader/book.lua
 msgid "This book's ink was saved by a newer Ink Away. Update Ink Away to change it."
 msgstr "Bu kitabın mürekkebi daha yeni bir Ink Away tarafından kaydedildi. Değiştirmek için Ink Away'i güncelleyin."
@@ -5945,6 +6268,10 @@ msgstr "Bu sayfa"
 msgid "This paragraph already holds a room. Draw this one where another paragraph begins, or change that room."
 msgstr "Bu paragrafta zaten bir boşluk var. Bunu başka bir paragrafın başladığı yere çizin ya da o boşluğu değiştirin."
 
+#: ink/board/book.lua
+msgid "This passage is not on the board any more."
+msgstr "Bu alıntı artık panoda değil."
+
 #: ink/view/share.lua
 msgid "This reader can't share over Wi-Fi."
 msgstr "Bu okuyucu Wi-Fi üzerinden paylaşım yapamaz."
@@ -5978,6 +6305,18 @@ msgstr "Bu KOReader sürümü vurgu üzerinde kendi renklerini tutamaz."
 msgid "This works with Palm rejection on."
 msgstr "Bu, avuç içi reddi açıkken çalışır."
 
+#: ink/board/sheets.lua
+msgid "Tidy up"
+msgstr "Düzenle"
+
+#: ink/board/sheets.lua
+msgid "Tie to…"
+msgstr "Bağla…"
+
+#: ink/board/sheets.lua
+msgid "Tied to"
+msgstr "Bağlı olduğu"
+
 #: ink/view/textformat.lua
 msgid "Tight"
 msgstr "Sıkı"
@@ -5986,6 +6325,15 @@ msgstr "Sıkı"
 msgid "Tip"
 msgstr "Uç"
 
+#: ink/board/sheets.lua
+msgid "Title"
+msgstr "Başlık"
+
+#: ink/board/sheets.lua
+msgid "To back"
+msgstr "Arkaya gönder"
+
+#: ink/board/sheets.lua
 #: ink/view/selection.lua
 msgid "To front"
 msgstr "Öne getir"
@@ -5993,6 +6341,10 @@ msgstr "Öne getir"
 #: ink/view/library.lua
 msgid "To keep notebooks and drawings together"
 msgstr "Defterleri ve çizimleri bir arada tutmak için"
+
+#: ink/board/sheets.lua
+msgid "To pin a passage, select it in the book and choose Add to board."
+msgstr "Bir alıntıyı iğnelemek için kitapta seç ve Panoya ekle'ye dokun."
 
 #: ink/sync/errors.lua
 msgid "Too large"
@@ -6007,6 +6359,7 @@ msgstr "Çok fazla istek"
 msgid "Toolbar"
 msgstr "Araç çubuğu"
 
+#: ink/board/sheets.lua
 #: ink/guide.lua
 #: ink/reader/notesview.lua
 #: ink/view/settings.lua
@@ -6029,6 +6382,7 @@ msgstr "Araçlar, yakınlaştırma ve kaydetme"
 msgid "Tooth"
 msgstr "Kâğıt dokusu"
 
+#: ink/board/sheets.lua
 #: ink/reader/inkview.lua
 #: ink/reader/notesview.lua
 #: ink/view/settings.lua
@@ -6183,6 +6537,10 @@ msgstr "Sayfa numarası yazın…"
 msgid "Type a size"
 msgstr "Boyut yazın"
 
+#: ink/board/sheets.lua
+msgid "Type on it"
+msgstr "Üstüne yaz (klavye)"
+
 #: ink/view/sync.lua
 msgid "Type the code"
 msgstr "Kodu yaz"
@@ -6195,6 +6553,10 @@ msgstr "İzin ver'e dokunduktan sonra %1'in gösterdiği kodu yazın."
 #: ink/view/sync.lua
 msgid "Type the code instead"
 msgstr "Kodu yine de yazayım"
+
+#: ink/board/sheets.lua
+msgid "Typed note"
+msgstr "Klavyeyle not"
 
 #: ink/view/textformat.lua
 msgid "Underline"
@@ -6410,6 +6772,10 @@ msgstr "Kementle bir şekle veya resme dokunup seçin: taşıyın, boyutlandır�
 msgid "Write"
 msgstr "Yaz"
 
+#: ink/board/sheets.lua
+msgid "Write a word on it"
+msgstr "Üstüne bir söz yaz"
+
 #: ink/welcome.lua
 msgid "Write and draw on the book's pages. Your ink stays with the words when the font changes."
 msgstr "Kitabın sayfalarına yazın ve çizin. Yazı tipi değişince mürekkebiniz sözcüklerle birlikte kalır."
@@ -6495,6 +6861,10 @@ msgstr "Yakınlaştır"
 msgid "Zoom and Pan buttons"
 msgstr "Yakınlaştırma ve Kaydır düğmeleri"
 
+#: ink/board/sheets.lua
+msgid "Zoom buttons"
+msgstr "Yakınlaştırma düğmeleri"
+
 #: ink/view/updates.lua
 msgid "a check could not start"
 msgstr "bir denetim başlatılamadı"
@@ -6519,6 +6889,10 @@ msgstr "ve %1 tane daha, eşitleme günlüğüne bakın"
 #: ink/view/settings.lua
 msgid "blank"
 msgstr "boş"
+
+#: ink/board/sheets.lua
+msgid "brother of, owes money to, leads to…"
+msgstr "kardeşi, borçlu, şuna götürür…"
 
 #: ink/view/settings.lua
 msgid "checklist"
@@ -6588,6 +6962,11 @@ msgstr "şimdi"
 msgid "off"
 msgstr "Kapalı"
 
+#: ink/board/book.lua
+#, lua-format
+msgid "page %s"
+msgstr "s. %s"
+
 #: ink/view/menus.lua
 msgid "px"
 msgstr "px"
@@ -6629,6 +7008,11 @@ msgstr "“%s” çöp kutusuna taşınır ve orada %d gün kalır."
 #, lua-format
 msgid "“%s” is in Library: Imported only holds what you sent"
 msgstr "“%s” Kitaplık içinde: Alınanlar yalnızca gönderdiklerinizi tutar"
+
+#: ink/board/view.lua
+#, lua-format
+msgid "“%s” is not on this reader where it was."
+msgstr "“%s” bu okuyucuda eski yerinde değil."
 
 #: ink/view/overview.lua
 #, lua-format

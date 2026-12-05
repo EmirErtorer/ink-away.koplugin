@@ -374,6 +374,11 @@ msgstr ""
 msgid "A PNG holds the page shown, page %d."
 msgstr ""
 
+#: ink/board/sheets.lua
+#, lua-format
+msgid "A PNG of %d × %d pixels."
+msgstr ""
+
 #: ink/reader/roomtool.lua
 msgid "A band across the page, before the paragraph nearest the box's top."
 msgstr ""
@@ -476,6 +481,15 @@ msgstr ""
 msgid "A picture of each page takes about 0.3 MB, so this PDF will be around %d MB."
 msgstr ""
 
+#: ink/board/sheets.lua
+#, lua-format
+msgid "A pin marks the boards of “%s”."
+msgstr ""
+
+#: main.lua
+msgid "A pinboard beside the book. Select a passage and choose Add to board, write on it, and tie things together with string."
+msgstr ""
+
 #: ink/view/updates.lua
 msgid "A prerelease is a test build. You can go back to the latest release from Settings, Updates."
 msgstr ""
@@ -497,6 +511,10 @@ msgstr ""
 msgid "A whole folder"
 msgstr ""
 
+#: ink/board/sheets.lua
+msgid "A word on the string"
+msgstr ""
+
 #: ink/view/textformat.lua
 msgid "Across"
 msgstr ""
@@ -505,6 +523,7 @@ msgstr ""
 msgid "Acrylic"
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/view/imagebrowser.lua
 msgid "Add"
 msgstr ""
@@ -523,6 +542,23 @@ msgstr ""
 
 #: ink/view/imagebrowser.lua
 msgid "Add this image?"
+msgstr ""
+
+#: ink/board/book.lua
+msgid "Add to board"
+msgstr ""
+
+#: ink/board/sheets.lua
+msgid "Add to the board"
+msgstr ""
+
+#: ink/board/sheets.lua
+#, lua-format
+msgid "Add to the board (%d)"
+msgstr ""
+
+#: ink/board/book.lua
+msgid "Added to the board."
 msgstr ""
 
 #: ink/view/exportbook.lua
@@ -591,6 +627,15 @@ msgstr ""
 
 #: ink/view/exportbook.lua
 msgid "An editable PDF can't hold these as annotations:"
+msgstr ""
+
+#: ink/board/view.lua
+msgid "An empty board, as large as you need."
+msgstr ""
+
+#: ink/board/sheets.lua
+#, lua-format
+msgid "An overview of the whole board, then %d pages where every card is whole and as large as on the reader. Strings say on which page they go on."
 msgstr ""
 
 #: ink/view/stickers.lua
@@ -784,6 +829,28 @@ msgstr ""
 msgid "Blush"
 msgstr ""
 
+#: ink/board/sheets.lua
+#: ink/board/view.lua
+#: ink/launcher.lua
+#: ink/view/document.lua
+#: ink/view/library.lua
+#: ink/view/share.lua
+msgid "Board"
+msgstr ""
+
+#: ink/view/search.lua
+#, lua-format
+msgid "Board in %s"
+msgstr ""
+
+#: main.lua
+msgid "Board: passages, notes and string"
+msgstr ""
+
+#: ink/board/sheets.lua
+msgid "Boards"
+msgstr ""
+
 #: ink/view/textformat.lua
 msgid "Bold"
 msgstr ""
@@ -841,6 +908,7 @@ msgstr ""
 msgid "Both are also in the reader menu: Tools, Ink Away."
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/reader/inkview.lua
 #: ink/reader/notesview.lua
 msgid "Bottom"
@@ -894,6 +962,7 @@ msgstr ""
 msgid "Calligraphy"
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/reader/capture.lua
 #: ink/reader/notesview.lua
 #: ink/reader/roomtool.lua
@@ -925,6 +994,15 @@ msgstr ""
 msgid "Canvas Wrap"
 msgstr ""
 
+#: ink/board/sheets.lua
+msgid "Card"
+msgstr ""
+
+#: ink/board/sheets.lua
+#, lua-format
+msgid "Cards: %d"
+msgstr ""
+
 #: ink/framecover.lua
 msgid "Carved Victorian"
 msgstr ""
@@ -947,6 +1025,10 @@ msgstr ""
 
 #: ink/view/selection.lua
 msgid "Change link…"
+msgstr ""
+
+#: ink/board/sheets.lua
+msgid "Change the word"
 msgstr ""
 
 #: ink/sync/errors.lua
@@ -1044,6 +1126,8 @@ msgstr ""
 msgid "Clips already on a page stay there."
 msgstr ""
 
+#: ink/board/peek.lua
+#: ink/board/sheets.lua
 #: ink/launcher.lua
 #: ink/reader/notesview.lua
 #: ink/reader/roomsui.lua
@@ -1260,6 +1344,7 @@ msgstr ""
 msgid "Could not duplicate.\n"
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/view/export.lua
 #: ink/view/exportbook.lua
 msgid "Could not export PDF.\n"
@@ -1281,16 +1366,22 @@ msgstr ""
 msgid "Could not open that PDF."
 msgstr ""
 
+#: ink/board/view.lua
 #: ink/view/document.lua
 msgid "Could not open that file.\n"
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/view/images.lua
 msgid "Could not open that image."
 msgstr ""
 
 #: ink/view/notebook.lua
 msgid "Could not open that template."
+msgstr ""
+
+#: ink/board/book.lua
+msgid "Could not open the board."
 msgstr ""
 
 #: ink/view/trash.lua
@@ -1301,6 +1392,10 @@ msgstr ""
 #: ink/view/library.lua
 #: ink/view/overview.lua
 msgid "Could not rename.\n"
+msgstr ""
+
+#: ink/board/book.lua
+msgid "Could not save the board."
 msgstr ""
 
 #: ink/view/export.lua
@@ -1329,6 +1424,7 @@ msgstr ""
 msgid "Could not save.\n"
 msgstr ""
 
+#: ink/board/view.lua
 #: ink/view/document.lua
 #, lua-format
 msgid ""
@@ -1436,6 +1532,10 @@ msgstr ""
 msgid "Cut %d item(s). Tap with the lasso to paste."
 msgstr ""
 
+#: ink/board/sheets.lua
+msgid "Cut it"
+msgstr ""
+
 #: ink/guide.lua
 msgid "Cut or copy, then on any page of any notebook: the page menu, Paste."
 msgstr ""
@@ -1482,6 +1582,7 @@ msgstr ""
 msgid "Default (content font)"
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/reader/inkview.lua
 #: ink/view/layers.lua
 #: ink/view/library.lua
@@ -1644,6 +1745,7 @@ msgstr ""
 msgid "Don't show this again"
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/coverpicker.lua
 #: ink/framepicker.lua
 #: ink/reader/hlcolour.lua
@@ -1732,6 +1834,14 @@ msgstr ""
 msgid "Draw again"
 msgstr ""
 
+#: ink/board/view.lua
+msgid "Draw from one card to another to tie them with string."
+msgstr ""
+
+#: ink/board/sheets.lua
+msgid "Draw from one card to another, or tap one and then the other, to tie them."
+msgstr ""
+
 #: ink/view/images.lua
 msgid "Draw over a photo or screenshot; your drawing sits on top. To write on a PDF, start a notebook from it: File, New, From PDF."
 msgstr ""
@@ -1770,6 +1880,7 @@ msgstr ""
 msgid "Drawings and notebooks from the old “drawing projects” and “notebook projects” folders are now in the library."
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/notebook.lua
@@ -1813,6 +1924,10 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
+#: ink/board/sheets.lua
+msgid "Edit words"
+msgstr ""
+
 #: ink/view/export.lua
 msgid "Editable"
 msgstr ""
@@ -1853,6 +1968,7 @@ msgstr ""
 msgid "Enter the code on your phone and tap Allow. This screen carries on by itself."
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/reader/notesview.lua
 msgid "Equal halves"
 msgstr ""
@@ -1900,6 +2016,10 @@ msgstr ""
 
 #: ink/sync/errors.lua
 msgid "Everything else works as usual."
+msgstr ""
+
+#: ink/board/sheets.lua
+msgid "Everything fits on one page."
 msgstr ""
 
 #: ink/view/trash.lua
@@ -1961,14 +2081,17 @@ msgstr ""
 msgid "Export %d page(s) to PDF"
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/view/export.lua
 msgid "Export PDF"
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/view/export.lua
 msgid "Export PNG"
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/view/export.lua
 msgid "Export as PDF"
 msgstr ""
@@ -1978,6 +2101,7 @@ msgstr ""
 msgid "Export as PDF…"
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/view/export.lua
 msgid "Export as PNG"
 msgstr ""
@@ -1999,6 +2123,10 @@ msgstr ""
 msgid "Export stopped."
 msgstr ""
 
+#: ink/board/sheets.lua
+msgid "Export the board"
+msgstr ""
+
 #: main.lua
 msgid "Export the book with its annotations…"
 msgstr ""
@@ -2012,6 +2140,10 @@ msgstr ""
 msgid "Exporting %d page(s) to PDF"
 msgstr ""
 
+#: ink/board/sheets.lua
+msgid "Exporting the board"
+msgstr ""
+
 #: ink/sync/areas.lua
 msgid "Exports"
 msgstr ""
@@ -2021,6 +2153,7 @@ msgstr ""
 msgid "Exports: %s"
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/reader/inkview.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
@@ -2174,6 +2307,15 @@ msgstr ""
 
 #: ink/view/export.lua
 msgid "Folder…"
+msgstr ""
+
+#: ink/board/sheets.lua
+msgid "Follow the string"
+msgstr ""
+
+#: ink/board/sheets.lua
+#, lua-format
+msgid "Follow the string (%d)"
 msgstr ""
 
 #: ink/view/menus.lua
@@ -2335,6 +2477,10 @@ msgstr ""
 msgid "Go back to it"
 msgstr ""
 
+#: ink/board/sheets.lua
+msgid "Go there in the book"
+msgstr ""
+
 #: ink/view/library.lua
 msgid "Go to folder"
 msgstr ""
@@ -2345,6 +2491,11 @@ msgstr ""
 
 #: ink/view/notebook.lua
 msgid "Go to page"
+msgstr ""
+
+#: ink/board/sheets.lua
+#, lua-format
+msgid "Go to page %s"
 msgstr ""
 
 #: ink/view/notebook.lua
@@ -2420,6 +2571,7 @@ msgstr ""
 msgid "Handwriting"
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/reader/hlcolour.lua
 #: ink/reader/hlnotes.lua
 msgid "Handwritten note"
@@ -2433,6 +2585,7 @@ msgstr ""
 msgid "Hatch"
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/reader/notesview.lua
 #: ink/reader/roomsui.lua
 #: ink/view/settings.lua
@@ -2509,12 +2662,20 @@ msgstr ""
 msgid "Hold a sticker to move it into a folder."
 msgstr ""
 
+#: ink/board/view.lua
+msgid "Hold anywhere to add a note, a title or a picture, or just write."
+msgstr ""
+
 #: ink/guide.lua
 msgid "Hold inside the text box you are writing in."
 msgstr ""
 
 #: ink/view/pencase.lua
 msgid "Hold still to straighten"
+msgstr ""
+
+#: ink/board/sheets.lua
+msgid "Hold the line between the book and the board, then drag it to give either more room."
 msgstr ""
 
 #: ink/reader/notesview.lua
@@ -2598,6 +2759,10 @@ msgstr ""
 
 #: main.lua
 msgid "In landscape"
+msgstr ""
+
+#: ink/board/view.lua
+msgid "In the book, select a passage and choose Add to board."
 msgstr ""
 
 #: ink/reader/roomtool.lua
@@ -2713,6 +2878,10 @@ msgstr ""
 msgid "Ink Away: quick menu"
 msgstr ""
 
+#: main.lua
+msgid "Ink Away: the book's board"
+msgstr ""
+
 #: ink/sync/areas.lua
 msgid "Ink on book pages"
 msgstr ""
@@ -2766,6 +2935,14 @@ msgstr ""
 
 #: ink/reader/hlcolour.lua
 msgid "It can't go further that way."
+msgstr ""
+
+#: ink/board/view.lua
+msgid "It is not a board."
+msgstr ""
+
+#: ink/board/book.lua
+msgid "It is on the board already."
 msgstr ""
 
 #: ink/view/sync.lua
@@ -2943,6 +3120,7 @@ msgstr ""
 msgid "Layers"
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/reader/notesview.lua
 msgid "Layout"
 msgstr ""
@@ -2951,6 +3129,7 @@ msgstr ""
 msgid "Leave them out"
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/reader/inkview.lua
 #: ink/reader/notesview.lua
 #: ink/view/settings.lua
@@ -2961,6 +3140,10 @@ msgstr ""
 #: ink/notebookcover.lua
 #: ink/palette.lua
 msgid "Legal pad"
+msgstr ""
+
+#: ink/board/sheets.lua
+msgid "Let go over the empty board and a new note hangs there."
 msgstr ""
 
 #: ink/reader/roomtool.lua
@@ -3458,6 +3641,10 @@ msgstr ""
 msgid "New PDFs open with this choice. A PDF you set yourself keeps its own."
 msgstr ""
 
+#: ink/board/sheets.lua
+msgid "New board"
+msgstr ""
+
 #: ink/view/document.lua
 msgid "New drawing"
 msgstr ""
@@ -3599,6 +3786,10 @@ msgstr ""
 msgid "No notes for this version."
 msgstr ""
 
+#: ink/board/sheets.lua
+msgid "No other boards yet."
+msgstr ""
+
 #: ink/reader/notesview.lua
 #: ink/view/overview.lua
 msgid "No other notebook here"
@@ -3695,6 +3886,10 @@ msgstr ""
 msgid "Not synced yet."
 msgstr ""
 
+#: ink/board/sheets.lua
+msgid "Note"
+msgstr ""
+
 #: ink/view/textformat.lua
 msgid "Note font"
 msgstr ""
@@ -3748,6 +3943,10 @@ msgstr ""
 msgid "Notes page"
 msgstr ""
 
+#: ink/view/library.lua
+msgid "Notes, pictures and passages, tied with string"
+msgstr ""
+
 #: ink/view/images.lua
 msgid "Notes, speech bubbles, marks and your own."
 msgstr ""
@@ -3773,6 +3972,7 @@ msgstr ""
 msgid "Nothing in it yet"
 msgstr ""
 
+#: ink/board/touch.lua
 #: ink/view/lasso.lua
 msgid "Nothing inside the loop."
 msgstr ""
@@ -3785,14 +3985,20 @@ msgstr ""
 msgid "Nothing on this reader is replaced or removed without a safety copy first."
 msgstr ""
 
+#: ink/board/sheets.lua
+msgid "Nothing picked"
+msgstr ""
+
 #: ink/view/images.lua
 msgid "Nothing sent yet."
 msgstr ""
 
+#: ink/board/view.lua
 #: ink/view.lua
 msgid "Nothing to redo."
 msgstr ""
 
+#: ink/board/view.lua
 #: ink/view.lua
 msgid "Nothing to undo."
 msgstr ""
@@ -3851,8 +4057,17 @@ msgstr ""
 msgid "On its own Ink Away looks once a day, when it opens on Wi-Fi; it never turns Wi-Fi on."
 msgstr ""
 
+#: ink/board/peek.lua
+#: ink/board/sheets.lua
+msgid "On the board"
+msgstr ""
+
 #: ink/view/export.lua
 msgid "One PNG per page, in a folder of its own."
+msgstr ""
+
+#: ink/board/sheets.lua
+msgid "One large page"
 msgstr ""
 
 #: ink/guide.lua
@@ -3922,12 +4137,25 @@ msgstr ""
 msgid "Open the PDF now?"
 msgstr ""
 
+#: ink/board/peek.lua
+msgid "Open the board"
+msgstr ""
+
+#: ink/board/sheets.lua
+msgid "Open the book"
+msgstr ""
+
 #: ink/view/sync.lua
 msgid "Open the sign-in page"
 msgstr ""
 
 #: ink/welcome.lua
 msgid "Open them from the reader menu: Tools, Ink Away. Or give them a gesture in Settings, Taps and gestures, Gesture manager: the actions are “Ink Away: annotate the book” and “Ink Away: book notes”."
+msgstr ""
+
+#: ink/board/sheets.lua
+#, lua-format
+msgid "Open “%s”"
 msgstr ""
 
 #: ink/view/sync.lua
@@ -3963,6 +4191,10 @@ msgstr ""
 msgid "Ornament name"
 msgstr ""
 
+#: ink/board/sheets.lua
+msgid "Other boards…"
+msgstr ""
+
 #: ink/view/images.lua
 msgid "Outline part of the page and copy it. Paste it with the lasso."
 msgstr ""
@@ -3979,6 +4211,10 @@ msgstr ""
 #: ink/guide.lua
 #: ink/view/export.lua
 msgid "PDF"
+msgstr ""
+
+#: ink/board/sheets.lua
+msgid "PDF pages"
 msgstr ""
 
 #: ink/view/export.lua
@@ -4163,6 +4399,14 @@ msgstr ""
 msgid "Part or whole"
 msgstr ""
 
+#: ink/board/sheets.lua
+msgid "Passage"
+msgstr ""
+
+#: ink/launcher.lua
+msgid "Passages and notes, tied with string"
+msgstr ""
+
 #: ink/view/lasso.lua
 #: ink/view/notebook.lua
 #: ink/view/textformat.lua
@@ -4251,6 +4495,10 @@ msgstr ""
 msgid "Pens"
 msgstr ""
 
+#: ink/board/sheets.lua
+msgid "Pens and input…"
+msgstr ""
+
 #: ink/sync/areas.lua
 msgid "Pens, colours and preferences"
 msgstr ""
@@ -4276,10 +4524,19 @@ msgstr ""
 msgid "Pick a PDF that is already on this reader. It becomes a notebook in this folder."
 msgstr ""
 
+#: ink/board/sheets.lua
+msgid "Pick all"
+msgstr ""
+
+#: ink/board/sheets.lua
+msgid "Pick none"
+msgstr ""
+
 #: ink/launcher.lua
 msgid "Pick up where you left off"
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/view/share.lua
 msgid "Picture"
 msgstr ""
@@ -4549,6 +4806,7 @@ msgstr ""
 msgid "Rename one of them."
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/view/document.lua
 #: ink/view/layers.lua
 #: ink/view/library.lua
@@ -4583,6 +4841,7 @@ msgstr ""
 msgid "Restart KOReader to use %1"
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/reader/inkview.lua
 #: ink/reader/notesview.lua
 #: ink/view/settings.lua
@@ -4623,6 +4882,7 @@ msgstr ""
 msgid "Sandpaper"
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/reader/hlcolour.lua
 #: ink/ui/brushmaker.lua
 #: ink/ui/colorpicker.lua
@@ -4816,6 +5076,7 @@ msgstr ""
 msgid "Select and edit"
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/view/export.lua
 msgid "Send to phone or computer (Wi-Fi)…"
 msgstr ""
@@ -4955,6 +5216,7 @@ msgstr ""
 msgid "Side button"
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/reader/notesview.lua
 msgid "Side by side"
 msgstr ""
@@ -5082,6 +5344,7 @@ msgstr ""
 msgid "Stabilizer"
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/reader/notesview.lua
 msgid "Stacked"
 msgstr ""
@@ -5162,6 +5425,10 @@ msgstr ""
 msgid "Stickers…"
 msgstr ""
 
+#: ink/board/sheets.lua
+msgid "Sticky note"
+msgstr ""
+
 #: ink/view/pencase.lua
 msgid "Still being tested. With Palm rejection on, Ballpoint, Fountain, Calligraphy and Pencil get wider the harder you press. If it misbehaves on your reader, I'd love to hear about it on GitHub."
 msgstr ""
@@ -5179,6 +5446,10 @@ msgstr ""
 #: ink/view/export.lua
 #: ink/view/exportbook.lua
 msgid "Stop exporting? The PDF will not be saved."
+msgstr ""
+
+#: ink/board/sheets.lua
+msgid "Stop exporting? The file will not be saved."
 msgstr ""
 
 #: ink/view/exportbook.lua
@@ -5218,6 +5489,15 @@ msgstr ""
 
 #: ink/view/textformat.lua
 msgid "Strike"
+msgstr ""
+
+#: ink/board/sheets.lua
+msgid "String"
+msgstr ""
+
+#: ink/board/sheets.lua
+#, lua-format
+msgid "Strings: %d"
 msgstr ""
 
 #: ink/view/settings.lua
@@ -5324,6 +5604,10 @@ msgstr ""
 msgid "Tap a highlight to change its colour or move its start and end."
 msgstr ""
 
+#: ink/board/sheets.lua
+msgid "Tap a string to write a word on it or to cut it. The eraser cuts it too."
+msgstr ""
+
 #: ink/guide.lua
 msgid "Tap a tool to use it, and tap it again for its settings."
 msgstr ""
@@ -5342,6 +5626,10 @@ msgstr ""
 
 #: ink/reader/roomsui.lua
 msgid "Tap one to go to it and change it."
+msgstr ""
+
+#: ink/board/sheets.lua
+msgid "Tap the card to tie it to."
 msgstr ""
 
 #: ink/guide.lua
@@ -5467,8 +5755,24 @@ msgid ""
 "%s"
 msgstr ""
 
+#: ink/board/sheets.lua
+msgid "The board is large, so small words may be hard to read in it. A PDF keeps them clear."
+msgstr ""
+
 #: ink/reader/roomsui.lua
 msgid "The book could not be put back."
+msgstr ""
+
+#: ink/board/view.lua
+msgid "The book is not on this reader where it was."
+msgstr ""
+
+#: ink/board/sheets.lua
+msgid "The book's highlights"
+msgstr ""
+
+#: ink/board/sheets.lua
+msgid "The book's highlights…"
 msgstr ""
 
 #: ink/launcher.lua
@@ -5761,6 +6065,11 @@ msgid ""
 "Nothing was changed."
 msgstr ""
 
+#: ink/board/sheets.lua
+#, lua-format
+msgid "The whole board on a single page of %d × %d cm, sharp when you zoom in. Best on a computer, a tablet or a phone."
+msgstr ""
+
 #: ink/view/handwriting.lua
 msgid "The word list could not be loaded."
 msgstr ""
@@ -5771,6 +6080,10 @@ msgstr ""
 
 #: ink/view/settings.lua
 msgid "Theme Color"
+msgstr ""
+
+#: ink/board/view.lua
+msgid "Then tie things together with string."
 msgstr ""
 
 #: ink/view/stickers.lua
@@ -5812,6 +6125,7 @@ msgstr ""
 msgid "There is nothing to export in this folder."
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/view/export.lua
 #: ink/view/exportbook.lua
 msgid "There is nothing to export yet."
@@ -5821,12 +6135,20 @@ msgstr ""
 msgid "These notebooks were changed on two readers. Both versions were kept: the one already in the cloud under its own name, and the one from this reader as a copy."
 msgstr ""
 
+#: ink/board/touch.lua
+msgid "These two are tied already."
+msgstr ""
+
 #: ink/view/overview.lua
 msgid "They stay in their order, the first of them at this page."
 msgstr ""
 
 #: ink/view/settings.lua
 msgid "Thirds"
+msgstr ""
+
+#: ink/board/view.lua
+msgid "This book can't be shown beside its board."
 msgstr ""
 
 #: ink/reader/notesview.lua
@@ -5841,6 +6163,7 @@ msgstr ""
 msgid "This book's annotations were saved by a newer Ink Away, so they can't be changed here."
 msgstr ""
 
+#: ink/board/book.lua
 #: ink/reader/book.lua
 msgid "This book's ink was saved by a newer Ink Away. Update Ink Away to change it."
 msgstr ""
@@ -5890,6 +6213,10 @@ msgstr ""
 msgid "This paragraph already holds a room. Draw this one where another paragraph begins, or change that room."
 msgstr ""
 
+#: ink/board/book.lua
+msgid "This passage is not on the board any more."
+msgstr ""
+
 #: ink/view/share.lua
 msgid "This reader can't share over Wi-Fi."
 msgstr ""
@@ -5923,6 +6250,18 @@ msgstr ""
 msgid "This works with Palm rejection on."
 msgstr ""
 
+#: ink/board/sheets.lua
+msgid "Tidy up"
+msgstr ""
+
+#: ink/board/sheets.lua
+msgid "Tie to…"
+msgstr ""
+
+#: ink/board/sheets.lua
+msgid "Tied to"
+msgstr ""
+
 #: ink/view/textformat.lua
 msgid "Tight"
 msgstr ""
@@ -5931,12 +6270,25 @@ msgstr ""
 msgid "Tip"
 msgstr ""
 
+#: ink/board/sheets.lua
+msgid "Title"
+msgstr ""
+
+#: ink/board/sheets.lua
+msgid "To back"
+msgstr ""
+
+#: ink/board/sheets.lua
 #: ink/view/selection.lua
 msgid "To front"
 msgstr ""
 
 #: ink/view/library.lua
 msgid "To keep notebooks and drawings together"
+msgstr ""
+
+#: ink/board/sheets.lua
+msgid "To pin a passage, select it in the book and choose Add to board."
 msgstr ""
 
 #: ink/sync/errors.lua
@@ -5952,6 +6304,7 @@ msgstr ""
 msgid "Toolbar"
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/guide.lua
 #: ink/reader/notesview.lua
 #: ink/view/settings.lua
@@ -5974,6 +6327,7 @@ msgstr ""
 msgid "Tooth"
 msgstr ""
 
+#: ink/board/sheets.lua
 #: ink/reader/inkview.lua
 #: ink/reader/notesview.lua
 #: ink/view/settings.lua
@@ -6128,6 +6482,10 @@ msgstr ""
 msgid "Type a size"
 msgstr ""
 
+#: ink/board/sheets.lua
+msgid "Type on it"
+msgstr ""
+
 #: ink/view/sync.lua
 msgid "Type the code"
 msgstr ""
@@ -6139,6 +6497,10 @@ msgstr ""
 
 #: ink/view/sync.lua
 msgid "Type the code instead"
+msgstr ""
+
+#: ink/board/sheets.lua
+msgid "Typed note"
 msgstr ""
 
 #: ink/view/textformat.lua
@@ -6355,6 +6717,10 @@ msgstr ""
 msgid "Write"
 msgstr ""
 
+#: ink/board/sheets.lua
+msgid "Write a word on it"
+msgstr ""
+
 #: ink/welcome.lua
 msgid "Write and draw on the book's pages. Your ink stays with the words when the font changes."
 msgstr ""
@@ -6440,6 +6806,10 @@ msgstr ""
 msgid "Zoom and Pan buttons"
 msgstr ""
 
+#: ink/board/sheets.lua
+msgid "Zoom buttons"
+msgstr ""
+
 #: ink/view/updates.lua
 msgid "a check could not start"
 msgstr ""
@@ -6463,6 +6833,10 @@ msgstr ""
 
 #: ink/view/settings.lua
 msgid "blank"
+msgstr ""
+
+#: ink/board/sheets.lua
+msgid "brother of, owes money to, leads to…"
 msgstr ""
 
 #: ink/view/settings.lua
@@ -6533,6 +6907,11 @@ msgstr ""
 msgid "off"
 msgstr ""
 
+#: ink/board/book.lua
+#, lua-format
+msgid "page %s"
+msgstr ""
+
 #: ink/view/menus.lua
 msgid "px"
 msgstr ""
@@ -6573,6 +6952,11 @@ msgstr ""
 #: ink/view/document.lua
 #, lua-format
 msgid "“%s” is in Library: Imported only holds what you sent"
+msgstr ""
+
+#: ink/board/view.lua
+#, lua-format
+msgid "“%s” is not on this reader where it was."
 msgstr ""
 
 #: ink/view/overview.lua
