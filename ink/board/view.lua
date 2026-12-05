@@ -92,6 +92,13 @@ function BoardView:init()
     self:updateToolbarActive()
 end
 
+-- The first paint is all of it, whatever was asked of it before (a card shown at once,
+-- from a search).
+function BoardView:onShow()
+    self._paint_all = true
+    return InkAwayView.onShow(self)
+end
+
 -- Over a book the reader decides the orientation.
 function BoardView:applyStartupOrientation()
     if not self.over_book then return InkAwayView.applyStartupOrientation(self) end
@@ -1104,6 +1111,26 @@ function BoardView:takeModel(model)
         end
     end
     self:clampCam()
+    self:refreshLabels()
+end
+
+-- The pages a board's passages of this book say: as the reader counts them now (a
+-- larger font, another page). Not a change: no undo step, nothing to save.
+function BoardView:refreshLabels()
+    local book, m = self.book, self.model
+    if not book or #m.undo_stack > 0 then return end
+    for i, it in ipairs(m.items) do
+        local src = it.k == "quote" and it.src
+        if src and self:ofThisBook(src) then
+            local ok, label = pcall(book.passageLabel, book, src)
+            if ok and label and label ~= "" and label ~= src.label then
+                local new = {}
+                for k, v in pairs(src) do new[k] = v end
+                new.label = label
+                m.items[i] = Model.with(it, { src = new })
+            end
+        end
+    end
 end
 
 -- Where a board was last looked at, kept by its path: x, y and the zoom of its own
