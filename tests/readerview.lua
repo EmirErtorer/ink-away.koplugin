@@ -742,6 +742,31 @@ do
     view:nbAddPage()
     view:closeCanvas()
     ok(saved() == "3:1 -:1 7:0 -:1", "notes: an empty chapter page goes with the empty page added after it (" .. saved() .. ")")
+
+    -- notes written on a landscape tablet, opened in the window on this portrait
+    -- reader: the page keeps its size and shows whole, nothing cut off and no
+    -- band of nothing under it (Reddit: book notes from a tablet on a Scribe)
+    local Notebook = require("ink/notebook")
+    local data = Project.load(book.linked)
+    local TW, TH = 2560, 1600
+    data.w, data.h = TW, TH
+    data.pages[1].ops = { { kind = "ink", width = 6, alpha = 255, pts = { TW - 60, TH - 60, TW - 20, TH - 20 } } }
+    local tnb = Notebook.fromData(data)
+    ok(Project.saveNotebook(tnb, book.linked), "notes: a notebook from a tablet written")
+    chapter(3, "Chapter Three")
+    view = open()
+    local v = view.view
+    ok(view.nb_fit and v.canvas_w == TW and v.canvas_h == TH and view.canvas_bb:getWidth() == TW
+        and view.canvas_bb:getHeight() == TH,
+        "notes: a tablet's page keeps its size in the window (" .. v.canvas_w .. "x" .. v.canvas_h .. ")")
+    ok(math.abs(v.area_w / v.area_h - TW / TH) < 0.01 and v.area_x >= 0 and v.area_x + v.area_w <= W
+        and v.area_y >= 0 and v.area_y + v.area_h <= H,
+        "notes: the window has the page's shape, on the screen (" .. v.area_w .. "x" .. v.area_h .. ")")
+    local InkGeom = require("ink/geom")
+    local sx, sy = InkGeom.toScreen(v, TW - 20, TH - 20)
+    ok(sx <= v.area_x + v.area_w + 1 and sy <= v.area_y + v.area_h + 1,
+        "notes: its bottom right corner shows (" .. math.floor(sx) .. "," .. math.floor(sy) .. ")")
+    view:closeCanvas()
 end
 
 -- Book notes beside the book (#98): the notes take one half, the book is laid

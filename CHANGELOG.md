@@ -27,6 +27,10 @@ versions marked *Prerelease* were test builds.
   e-ink readers keep it on. With it on, a window of another format or size was
   sent once undrawn, showing an old frame, before the right one; it is now
   drawn first.
+- Book notes written on another reader (a tablet, say) fit the notes window on
+  this one. The window used this screen's page size, so the page was cut off on
+  the right and a black band showed under it. It now shows the page whole, in
+  its own shape, as the app and the split screen already did.
 
 ## [4.6.0] - 2026-12-02
 

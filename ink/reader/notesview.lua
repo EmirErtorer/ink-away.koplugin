@@ -4,7 +4,8 @@ page being read, with the book still showing around it. It is the canvas
 itself, laid out small:
 
   * the page is the notebook's real page (the size of the screen, as every Ink
-    Away page), shown whole at about two thirds of its size, so what is written
+    Away page, or its own size when the notebook came from another reader),
+    shown whole at about two thirds of the screen's size, so what is written
     in the window is the same page the app shows; Fullscreen turns this same
     view into the normal app, with nothing reopened;
   * the narrow toolbar down the left (ink/reader/vbar.lua), a strip with the
@@ -186,16 +187,19 @@ end
 function NotesView:layoutWindow()
     if self.split then return self:layoutSplit() end
     local W, H = self.screen_w, self.screen_h
+    -- the page: the screen's size, or its own when the notebook came from another
+    -- reader (it keeps its size, see pageNeedsFit), shown whole either way
+    local cw, ch = self.view and self.view.canvas_w or W, self.view and self.view.canvas_h or H
     local strip = Screen:scaleBySize(30)
-    local z = math.min(SCALE, (H * 0.94 - strip) / H)
+    local z = math.min(SCALE * W / cw, SCALE * H / ch, (H * 0.94 - strip) / ch)
     for _pass = 1, 2 do
-        self._panel_h = math.floor(H * z) + strip
+        self._panel_h = math.floor(ch * z) + strip
         self:buildToolbar()
-        local room = (W * 0.96 - self._bar_w) / W   -- the toolbar beside the page must fit too
+        local room = (W * 0.96 - self._bar_w) / cw   -- the toolbar beside the page must fit too
         if z <= room then break end
         z = room
     end
-    local aw, ah = math.floor(W * z), math.floor(H * z)
+    local aw, ah = math.floor(cw * z), math.floor(ch * z)
     local pw, ph = self._bar_w + aw, strip + ah
     local px, py = math.floor((W - pw) / 2), math.floor((H - ph) / 2)
     self._panel = { x = px, y = py, w = pw, h = ph }
@@ -203,8 +207,8 @@ function NotesView:layoutWindow()
     self._bar_x, self._bar_y = px, py
     self.view = {
         area_x = px + self._bar_w, area_y = py + strip, area_w = aw, area_h = ah,
-        canvas_w = W, canvas_h = H,
-        zoom = math.min(aw / W, ah / H), pan_x = 0, pan_y = 0,
+        canvas_w = cw, canvas_h = ch,
+        zoom = math.min(aw / cw, ah / ch), pan_x = 0, pan_y = 0,
     }
     self.zoom_min = self.view.zoom
     InkGeom.clampPan(self.view)
