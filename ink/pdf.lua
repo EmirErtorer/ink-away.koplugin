@@ -241,7 +241,7 @@ function Stream:writeOutline(items, parent)
         if it.kids and #it.kids > 0 then first, last, count = self:writeOutline(it.kids, nums[i]) end
         local page = math.max(1, math.min(self.n, it.page or 1))
         local parts = { nums[i] .. " 0 obj\n<< /Title " .. Pdf.text(it.title or "") ..
-            " /Parent " .. parent .. " 0 R /Dest [" .. (3 * page + 2) .. " 0 R /Fit]" }
+            " /Parent " .. parent .. " 0 R /Dest [" .. self:pageObj(page) .. " 0 R /Fit]" }
         if i > 1 then parts[#parts + 1] = " /Prev " .. nums[i - 1] .. " 0 R" end
         if i < #items then parts[#parts + 1] = " /Next " .. nums[i + 1] .. " 0 R" end
         if first then
