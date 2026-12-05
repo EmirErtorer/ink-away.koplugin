@@ -274,10 +274,12 @@ local long = string.rep("word ", 2000) .. "[end]"
 local lops = Make2.textOps(long, face, { hide = "front" })
 local shown = 0
 for _, sp in ipairs(lops[1].paras[1].spans) do shown = shown + #sp.t end
-ok(lops[1].size == 14 and shown < #long and lops[1].paras[1].spans[#lops[1].paras[1].spans].t:find("\u{2026}", 1, true),
+ok(lops[1].size <= 15 and shown < #long and lops[1].paras[1].spans[#lops[1].paras[1].spans].t:find("\u{2026}", 1, true),
     "passage: one too long for the card is cut short with an ellipsis")
 local sops = Make2.textOps("Short", face, {})
 ok(sops[1].size >= 38, "passage: a few words are set large")
+local wops = Make2.textOps("Short", { x = 0, y = 0, w = 1200, h = 800 }, {})
+ok(wops[1].size >= 2 * 38, "passage: the sizes grow with a wider card")
 
 print(string.format("cards: %d checks, %d failures", checks, failures))
 os.exit(failures == 0 and 0 or 1)

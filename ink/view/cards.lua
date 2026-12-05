@@ -222,11 +222,33 @@ function InkAwayView:cardsFaces(doc, page, fw, fh)
     return front, back, w / nb.w
 end
 
--- A small picture of a card's question side, fitted into w x h, for the grids:
--- drawn once and kept in the cache folder by the page's id and when it changed.
--- The caller frees it.
+-- The box of what is drawn on `bb` (anything not near white), looked for on
+-- every other pixel: x0, y0, x1, y1, or nil when it is blank.
+local function inkBox(bb)
+    local w, h = bb:getWidth(), bb:getHeight()
+    local x0, y0, x1, y1
+    for y = 0, h - 1, 2 do
+        for x = 0, w - 1, 2 do
+            local c = bb:getPixel(x, y):getColorRGB32()
+            if c.r + c.g + c.b < 700 then
+                if not x0 then x0, y0, x1, y1 = x, y, x, y
+                else
+                    if x < x0 then x0 = x end
+                    if x > x1 then x1 = x end
+                    if y > y1 then y1 = y end
+                end
+            end
+        end
+    end
+    return x0, y0, x1, y1
+end
+
+-- A small picture of a card's question side, fitted into w x h, for the grids
+-- and the decks' top cards: cut to what is written on it (a word in the middle
+-- of a wide side would be a speck), drawn once and kept in the cache folder by
+-- the page's id and when it changed. The caller frees it.
 function InkAwayView:cardsThumb(doc, page, w, h)
-    local name = string.format("%s-card%s-%d-%dx%d.png", Library.pathCode(doc.path), tostring(page.id),
+    local name = string.format("%s-card%s-%d-%dx%d-c.png", Library.pathCode(doc.path), tostring(page.id),
         page.modified or 0, w, h)
     local file = Storage.join(Storage.cacheDir(), name)
     if Storage.exists(file) then
@@ -239,12 +261,34 @@ function InkAwayView:cardsThumb(doc, page, w, h)
     if not index then return nil end
     local half = floor(nb.h / 2)
     local fw = floor(min(w, h * nb.w / half))
-    local img = self:cardsPageImage(nb, index, fw)
+    -- (drawn larger, so the part cut out is still sharp when it is scaled up)
+    local rw = floor(min(nb.w, fw * 2.5))
+    local img = self:cardsPageImage(nb, index, rw)
     if not img then return nil end
     local top = floor(img:getHeight() / 2)
-    local thumb = Blitbuffer.new(fw, top, img:getType())
-    thumb:blitFrom(img, 0, 0, 0, 0, fw, top)
+    local x0, y0, x1, y1 = inkBox(img:viewport(0, 0, rw, top))
+    local cx, cy, cw, ch = 0, 0, rw, top
+    if x0 then
+        -- the ink with a margin, in the shape of the space it goes in
+        local m = floor(min(rw, top) * 0.06)
+        cx, cy = max(0, x0 - m), max(0, y0 - m)
+        cw, ch = min(rw, x1 + m + 2) - cx, min(top, y1 + m + 2) - cy
+        local want = w / h
+        if cw / ch < want then
+            local nw = min(rw, floor(ch * want))
+            cx = max(0, min(rw - nw, cx - floor((nw - cw) / 2))); cw = nw
+        else
+            local nh = min(top, floor(cw / want))
+            cy = max(0, min(top - nh, cy - floor((nh - ch) / 2))); ch = nh
+        end
+    end
+    local s = min(w / cw, h / ch)
+    local tw, th = max(1, floor(cw * s)), max(1, floor(ch * s))
+    local crop = Blitbuffer.new(cw, ch, img:getType())
+    crop:blitFrom(img, 0, 0, cx, cy, cw, ch)
     img:free()
+    local thumb = RenderImage:scaleBlitBuffer(crop, tw, th, false)
+    if thumb ~= crop then crop:free() end
     pcall(function() thumb:writePNG(file) end)
     return thumb
 end

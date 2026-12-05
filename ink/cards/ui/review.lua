@@ -146,11 +146,12 @@ function Review:draw(bb, x, y, keeps)
         local face_h = floor((ch - band - S(26) - S(24)) / 2)
         local front, back = self.host:cardsFaces(it.doc, it.page, face_w, face_h)
         if it.rev then front, back = back, front end
-        local shown_back
+        -- (nothing under the pad or the side by side view: they are drawn there)
+        local shown_back = false
         if self.state == "front" then
-            shown_back = self.wpad and false or "covered"
-        else
-            shown_back = self.pad_used and false or back
+            if not self.wpad then shown_back = "covered" end
+        elseif not self.pad_used then
+            shown_back = back
         end
         out = Look.card(bb, cx, cy, cw, ch, { c = c, title = it.name, tag = tag, front = front, back = shown_back,
             letter = Look.initial(it.name), reveal = _("Tap to see the answer"), keeps = keeps, bg = Look.WHITE,
@@ -221,8 +222,7 @@ function Review:drawGrades(bb, x, y, h, keeps)
     local dots = Look.colourScreen() and { { 0xC6, 0x28, 0x28 }, { 0xD0, 0x8A, 0x00 }, nil, { 0x24, 0x57, 0xD6 } } or {}
     for g = 1, 4 do
         local bx = x + pad + (g - 1) * (bw + gap)
-        local style = g == 3 and "accent" or "outline"
-        local r = Look.pill(bb, bx, by, bw, bh, "", style, nil, 15, keeps)
+        local r = { x = bx, y = by, w = bw, h = bh }
         Look.rounded(bb, bx, by, bw, bh, S(18), Look.EDGE)
         if g == 3 then
             Accent.paintRounded(bb, bx, by, bw, bh, S(18))

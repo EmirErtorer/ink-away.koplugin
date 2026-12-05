@@ -154,13 +154,17 @@ function Make.textOps(text, face, o)
     end
     local paras = Make.passageParas(text, o.hide, o.italic)
     local lens = parasLength(paras)
+    -- (the sizes are for a face about 560 wide, and grow with a wider one, so a
+    -- short passage fills a large page as it does a small one)
+    local k = max(1, face.w / 560)
     local size
     for _, sz in ipairs({ 44, 38, 33, 29, 26, 23, 20, 18, 16, 14 }) do
+        sz = floor(sz * k)
         if linesAt(sz, lens) * sz * 1.4 <= room - label_h then size = sz; break end
     end
     if not size then
         -- too long for the card: as much as fits at the smallest size
-        size = 14
+        size = floor(14 * k)
         local per_line = max(1, floor(w / (size * 0.52)))
         local max_lines = max(1, floor((room - label_h) / (size * 1.4)))
         local keep = per_line * max_lines - 2

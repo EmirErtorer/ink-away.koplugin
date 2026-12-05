@@ -156,10 +156,15 @@ function Cover:onCdPan(_, ges)
 end
 Cover.onCdHoldPan = Cover.onCdPan
 
-function Cover:onCdPanRel()
+function Cover:onCdPanRel(_, ges)
     local d = self.drag
     self.drag = nil
     if not d then return true end
+    -- (where the finger came up: the last move seen may be short of it)
+    if ges and ges.pos then
+        local p = clampToFace(self, ges.pos)
+        d.x1, d.y1 = p.x, p.y
+    end
     local r = { x = min(d.x0, d.x1), y = min(d.y0, d.y1), w = abs(d.x1 - d.x0), h = abs(d.y1 - d.y0) }
     if r.w >= S(12) and r.h >= S(10) then
         local pr = self:toPage(r)
