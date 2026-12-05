@@ -92,9 +92,25 @@ function BoardBook:boardLayoutSeen()
     local key = tostring(ok and hash) .. "|" .. tostring(doc:getPageCount())
     if key == self._board_layout then return end
     self._board_layout = key
+    local keep = self._keep_shown
+    self._keep_shown = nil
     UIManager:nextTick(function()
         if view == self._board_view and not view.closing then view:labelsChanged() end
+        -- (the passage just pinned stays on the page the book narrowed to)
+        if keep and os.time() - keep.at < 10 then self:keepInView(keep.src) end
     end)
+end
+
+-- Is a passage on the page shown? If not, the book goes there.
+function BoardBook:keepInView(src)
+    local pos = self:passagePos(src)
+    if type(pos) ~= "string" then return end
+    local doc = self.ui.document
+    local h = (self._reader_area and self._reader_area.h) or Screen:getHeight()
+    local ok, y = pcall(doc.getScreenPositionFromXPointer, doc, pos)
+    if ok and y and y >= 0 and y < h - S(40) then return end
+    local Event = require("ui/event")
+    self.ui:handleEvent(Event:new("GotoXPointer", pos, pos))
 end
 
 -- The book's checksum, as KOReader keeps it.
@@ -247,6 +263,7 @@ function BoardBook:pinHighlight(index)
     end })
     path = require("ink/board/file").forBook(root, path, self:notesInfo())
     if not require("ink/storage").exists(path) then
+        self._keep_shown = { src = p.src, at = os.time() }
         view = self:openBoard(true)
         return view and view:addPassage(p)
     end
