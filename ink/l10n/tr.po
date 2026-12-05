@@ -642,6 +642,10 @@ msgstr "Resim ekle"
 msgid "Add this image?"
 msgstr "Bu resim eklensin mi?"
 
+#: ink/cards/fill.lua
+msgid "Add to a card…"
+msgstr "Bir karta ekle…"
+
 #: ink/board/book.lua
 msgid "Add to board"
 msgstr "Panoya ekle"
@@ -654,6 +658,10 @@ msgstr "Panoya ekle"
 #, lua-format
 msgid "Add to the board (%d)"
 msgstr "Panoya ekle (%d)"
+
+#: ink/cards/fill.lua
+msgid "Add to which card?"
+msgstr "Hangi karta?"
 
 #: ink/view/cards.lua
 msgid "Add to which deck?"
@@ -796,6 +804,20 @@ msgstr "Başka bir defter…"
 #: ink/cards/ui/review.lua
 msgid "Answer"
 msgstr "Cevap"
+
+#: ink/cards/fill.lua
+msgid "Answer added to the card."
+msgstr "Cevap karta eklendi."
+
+#: ink/cards/fill.lua
+#, lua-format
+msgid "Answer to the last card in %s"
+msgstr "%s destesindeki son kartın cevabı"
+
+#: ink/cards/fill.lua
+#, lua-format
+msgid "Answer to “%s”"
+msgstr "“%s” için cevap"
 
 #: ink/framecover.lua
 msgid "Antique gold"
@@ -1116,6 +1138,7 @@ msgid "Calligraphy"
 msgstr "Kaligrafi"
 
 #: ink/board/sheets.lua
+#: ink/cards/fill.lua
 #: ink/cards/ui/cover.lua
 #: ink/reader/capture.lua
 #: ink/reader/cardsbook.lua
@@ -1160,6 +1183,11 @@ msgstr "Tuval kaplama"
 msgid "Card"
 msgstr "Kart"
 
+#: ink/cards/fill.lua
+#, lua-format
+msgid "Card %d"
+msgstr "Kart %d"
+
 #: ink/cards/ui/deckview.lua
 #, lua-format
 msgid "Card %d of %d"
@@ -1178,10 +1206,15 @@ msgid "Card added to “%s”."
 msgstr "Kart “%s” destesine eklendi."
 
 #: ink/view/cards.lua
+msgid "Card added. To give it a question, select the question and choose Make card."
+msgstr "Kart eklendi. Sorusunu vermek için soruyu seçip Kart yap’a dokun."
+
+#: ink/view/cards.lua
 msgid "Card cancelled."
 msgstr "Kart iptal edildi."
 
 #: ink/cards/ui/home.lua
+#: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/notebook.lua
 msgid "Cards"
@@ -1655,6 +1688,7 @@ msgstr ""
 msgid "Could not save the template.\n"
 msgstr "Şablon kaydedilemedi.\n"
 
+#: ink/cards/fill.lua
 #: ink/reader/cardsbook.lua
 #: ink/view/cards.lua
 #: ink/view/overview.lua
@@ -2304,6 +2338,10 @@ msgstr "Silgi ucu"
 msgid "Erasing"
 msgstr "Silme"
 
+#: ink/cards/fill.lua
+msgid "Every card has both sides. A card made with one side shows here until the other is added."
+msgstr "Her kartın iki yüzü de var. Tek yüzü olan bir kart, diğeri eklenene kadar burada görünür."
+
 #: ink/guide.lua
 msgid "Every drawing and notebook is a file that saves as you go. File has Rename, Duplicate, Export and New."
 msgstr "Her çizim ve defter, siz çalışırken kaydedilen bir dosyadır. Dosya menüsünde Yeniden adlandır, Çoğalt, Dışa aktar ve Yeni var."
@@ -2598,6 +2636,10 @@ msgstr "Bilgi kartı destesi"
 #: main.lua
 msgid "Flashcards"
 msgstr "Bilgi kartları"
+
+#: ink/view/library.lua
+msgid "Flashcards holds decks only. Drawings and notebooks go in the rest of the library."
+msgstr "Flashcards yalnızca deste tutar. Çizimler ve defterler kütüphanenin geri kalanına gider."
 
 #: ink/view/selection.lua
 msgid "Flip"
@@ -3333,8 +3375,8 @@ msgid "It is on the board already."
 msgstr "Zaten panoda."
 
 #: ink/reader/cardsbook.lua
-msgid "It needs a question: write it on the top half of the card. Until then it is not asked."
-msgstr "Bir soruya ihtiyacı var: soruyu kartın üst yarısına yazın. O zamana kadar sorulmaz."
+msgid "It needs a question: write it on the top half of the card, or select the question and choose Flashcard. Until then it is not asked."
+msgstr "Bir soruya ihtiyacı var: soruyu kartın üst yarısına yaz ya da soruyu seçip Bilgi kartı’na dokun. O zamana kadar sorulmaz."
 
 #: ink/view/sync.lua
 msgid "It replaces the other reader's version, here and on the other reader at the next sync. The version it replaces is kept in the backup folder."
@@ -3376,9 +3418,12 @@ msgid "Items pinned to later pages may now sit over other text."
 msgstr "Sonraki sayfalara sabitlenmiş öğeler artık başka metnin üstünde kalabilir."
 
 #: ink/reader/cardsbook.lua
+msgid "Its answer side is empty. Write the answer on the bottom half of the card, or select the answer and choose Flashcard."
+msgstr "Cevap yüzü boş. Cevabı kartın alt yarısına yaz ya da cevabı seçip Bilgi kartı’na dokun."
+
 #: ink/view/cards.lua
-msgid "Its answer side is empty. Write the answer on the bottom half of the card."
-msgstr "Cevap yüzü boş. Cevabı kartın alt yarısına yazın."
+msgid "Its answer side is empty. Write the answer on the bottom half of the card, or select the answer and choose Make card."
+msgstr "Cevap yüzü boş. Cevabı kartın alt yarısına yaz ya da cevabı seçip Kart yap’a dokun."
 
 #: ink/view/stickers.lua
 msgid "Its stickers are kept: they move up to where the folder was."
@@ -3793,6 +3838,7 @@ msgstr "İçindekiler sayfası oluştur"
 msgid "Make a copy"
 msgstr "Kopya oluştur"
 
+#: ink/view/cards.lua
 #: ink/view/selection.lua
 msgid "Make card"
 msgstr "Kart yap"
@@ -5234,6 +5280,20 @@ msgstr "%s içine geri koy"
 msgid "Put back on %s"
 msgstr "%s üzerine geri koy"
 
+#: ink/cards/fill.lua
+msgid "Question added to the card."
+msgstr "Soru karta eklendi."
+
+#: ink/cards/fill.lua
+#, lua-format
+msgid "Question for the last card in %s"
+msgstr "%s destesindeki son kartın sorusu"
+
+#: ink/cards/fill.lua
+#, lua-format
+msgid "Question for “%s”"
+msgstr "“%s” için soru"
+
 #: ink/view/cards.lua
 msgid "Question taken"
 msgstr "Soru alındı"
@@ -5705,6 +5765,14 @@ msgstr "Tümünü seç"
 #: ink/guide.lua
 msgid "Select and edit"
 msgstr "Seç ve düzenle"
+
+#: ink/view/cards.lua
+msgid "Selection as the answer"
+msgstr "Seçim cevap olsun"
+
+#: ink/view/cards.lua
+msgid "Selection as the question"
+msgstr "Seçim soru olsun"
 
 #: ink/board/sheets.lua
 #: ink/view/export.lua
@@ -6377,6 +6445,18 @@ msgstr "Metin ve resimler"
 msgid "Text boxes: %d"
 msgstr "Metin kutuları: %d"
 
+#: ink/cards/fill.lua
+msgid "That card has its answer already."
+msgstr "O kartın cevabı zaten var."
+
+#: ink/cards/fill.lua
+msgid "That card has its question already."
+msgstr "O kartın sorusu zaten var."
+
+#: ink/cards/fill.lua
+msgid "That card is not in its deck any more."
+msgstr "O kart artık destesinde değil."
+
 #: ink/view/search.lua
 msgid "That document is no longer there."
 msgstr "O belge artık yok."
@@ -6980,6 +7060,10 @@ msgid "To front"
 msgstr "Öne getir"
 
 #: ink/view/library.lua
+msgid "To keep decks together"
+msgstr "Desteleri bir arada tutmak için"
+
+#: ink/view/library.lua
 msgid "To keep notebooks and drawings together"
 msgstr "Defterleri ve çizimleri bir arada tutmak için"
 
@@ -7509,6 +7593,10 @@ msgstr "Fırçalarınız"
 msgid "Your decks of flashcards, and the cards due today. Select a passage and choose Flashcard to make one from the book."
 msgstr "Bilgi kartı desteleriniz ve bugün sırası gelen kartlar. Kitaptan kart yapmak için bir alıntı seçip Bilgi kartı’na dokunun."
 
+#: ink/view/document.lua
+msgid "Your decks, and the cards due today"
+msgstr "Desteleriniz ve bugün sırası gelen kartlar"
+
 #: ink/view/pencase.lua
 msgid "Your first four saved pens in a small strip at the bottom of the page, one tap away."
 msgstr "İlk dört kayıtlı kaleminiz sayfanın altında küçük bir şeritte, tek dokunuş uzakta."
@@ -7700,6 +7788,14 @@ msgstr "aylık"
 #: ink/view/settings.lua
 msgid "music"
 msgstr "müzik"
+
+#: ink/cards/fill.lua
+msgid "needs a question"
+msgstr "soru gerekiyor"
+
+#: ink/cards/fill.lua
+msgid "needs an answer"
+msgstr "cevap gerekiyor"
 
 #: ink/view/sync.lua
 msgid "now"

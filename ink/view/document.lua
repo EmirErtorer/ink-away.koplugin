@@ -65,6 +65,13 @@ function InkAwayView:inImported(dir)
     return dir ~= nil and Storage.within(dir, self:importedFolder())
 end
 
+-- Is `dir` the Flashcards folder or inside it? It holds decks only: a drawing
+-- or notebook there would be taken for one.
+function InkAwayView:inDeckFolder(dir)
+    local Store = require("ink/cards/store")
+    return dir ~= nil and Storage.within(dir, Storage.join(self:libraryDir(), Store.FOLDER))
+end
+
 -- The folder something new or copied goes in when asked for `dir`: the library
 -- itself instead of anywhere in Imported. The second result is true when it
 -- moved there.
@@ -247,6 +254,7 @@ end
 function InkAwayView:beginDocument(kind, name, setup, dir)
     local moved
     dir, moved = self:writableDir(dir or self:docDir())
+    if self:inDeckFolder(dir) then dir = self:libraryDir() end
     self:leaveDocument()
     self.doc_path = Storage.uniquePath(dir, name or Library.defaultName(self:docKindLabel(kind)), Project.EXT)
     self.doc_written = false
@@ -330,7 +338,7 @@ function InkAwayView:showBoard(path, dir)
         self:tell(_("Could not open that file.\n") .. tostring(BoardView))
         return nil
     end
-    local view = BoardView:new{ open_path = path, new_dir = dir and (self:writableDir(dir)), kui = self.kui,
+    local view = BoardView:new{ open_path = path, new_dir = dir and not self:inDeckFolder(dir) and (self:writableDir(dir)) or nil, kui = self.kui,
         on_closed = function() if not self.closing then self:refreshLibrary() end end }
     UIManager:show(view, "full")
     return view
@@ -559,6 +567,12 @@ function InkAwayView:openDocumentSheet()
                 end })
         end
         add(vspan(16))
+        if self:inDeckFolder(self:docDir()) then
+            -- (the Flashcards folder holds decks only: no drawing or notebook is made here)
+            add(self:actionTile("cards", _("Cards"), _("Your decks, and the cards due today"), content_w,
+                function() closeSelf(); self:openCards({ deck = self.doc_written and self.doc_path or nil }) end))
+            return content
+        end
         add(self:actionTile("pen", _("New drawing"), _("A blank page. Hold to start from a picture."), content_w,
             function() closeSelf(); self:newDrawing() end,
             function() closeSelf(); self:newFromImage() end))

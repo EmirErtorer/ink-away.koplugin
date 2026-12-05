@@ -281,5 +281,26 @@ ok(sops[1].size >= 38, "passage: a few words are set large")
 local wops = Make2.textOps("Short", { x = 0, y = 0, w = 1200, h = 800 }, {})
 ok(wops[1].size >= 2 * 38, "passage: the sizes grow with a wider card")
 
+-- filling a card's empty side from a later selection
+do
+    local fnb = Make2.newDeck(600, 800)
+    local _p1, i1 = Make2.addCard(fnb, { front_text = { text = "Who said it?" }, link = "abc" })
+    local ff, fb = Deck.faces(fnb.w, fnb.h)
+    ok(fnb.pages[i1].card.link == "abc" and not Deck.faceHasInk(fnb.pages[i1], fb), "fill: a one-sided card keeps its link")
+    local pg, ix = Make2.addCard(fnb, { into = { link = "abc", side = "back" }, back_text = { text = "Orwell" } })
+    ok(pg and ix == i1 and Deck.faceHasInk(pg, fb) and pg.card.link == nil, "fill: the answer goes on that card")
+    local n0 = #fnb.pages
+    local again, err = Make2.addCard(fnb, { into = { id = pg.id, side = "back" }, back_text = { text = "x" } })
+    ok(again == nil and err == "filled" and #fnb.pages == n0, "fill: a side with ink is not written over")
+    local gone, gerr = Make2.addCard(fnb, { into = { link = "nope", side = "front" }, front_text = { text = "x" } })
+    ok(gone == nil and gerr == "gone", "fill: a card that is not there any more")
+    local ink = { ops = { { kind = "ink", width = 3, alpha = 255, pts = { 10, 10, 60, 40, 120, 20 } } },
+        box = { x0 = 10, y0 = 10, x1 = 120, y1 = 40 } }
+    local _p2, i2 = Make2.addCard(fnb, { back_text = { text = "Big Brother" }, link = "q" })
+    local qp = Make2.addCard(fnb, { into = { link = "q", side = "front" }, front = ink })
+    ok(qp and Deck.faceHasInk(qp, ff) and #Deck.keysOf(qp, true) > 0, "fill: lassoed ink is a question")
+    local _ = i2
+end
+
 print(string.format("cards: %d checks, %d failures", checks, failures))
 os.exit(failures == 0 and 0 or 1)

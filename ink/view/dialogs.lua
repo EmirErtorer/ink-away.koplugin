@@ -203,7 +203,7 @@ function InkAwayView:chooseFromList(o)
     local build = function()
         local g = VerticalGroup:new{ align = "left", self:sheetTitle(o.title, content_w, o.close_text or _("Close"), close) }
         local function add(w) table.insert(g, w) end
-        if o.note then add(vspan(6)); add(self:sheetLabel(o.note)) end
+        if o.note then add(vspan(6)); add(self:sheetHint(o.note, content_w, 14)) end
         local pages = math.max(1, math.ceil(#o.items / per))
         page = math.min(page, pages - 1)
         for i = page * per + 1, math.min(#o.items, (page + 1) * per) do

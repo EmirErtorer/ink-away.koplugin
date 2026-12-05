@@ -17,6 +17,7 @@ it (ink/launcher.lua), and the card is written straight into the deck's file.
 local UIManager = require("ui/uimanager")
 local logger = require("logger")
 local _ = require("ink/l10n")
+local Fill = require("ink/cards/fill")
 local Store = require("ink/cards/store")
 local Storage = require("ink/storage")
 
@@ -40,19 +41,27 @@ local function sourceOf(book, p)
 end
 
 -- Add the card to a deck the user picks, then offer to write its other side.
-local function addToDeck(h, o, spec, write_note)
+-- `empty` ("front" | "back"): the card has that side empty, and the next
+-- passage made into a card may fill it.
+local function addToDeck(h, o, spec, write_note, empty)
     h:cardsChooseDeck(nil, function(path)
+        local link = empty and Fill.newLink() or nil
+        spec.link = link
         local index, err = o.add(path, spec, write_note ~= nil)
         if not index then
             logger.warn("Ink Away cards: could not add the card:", err)
             return h:tell(_("Could not save.\n") .. tostring(err))
         end
         h:setSetting(Store.LAST, path)
+        Fill.remember(h, path, link, empty, Fill.short(o.text, 60))
         local name = Storage.stem(path)
         if write_note and o.open then
             h:ask{ title = string.format(_("Card added to \u{201C}%s\u{201D}"), name), text = write_note,
                 ok_text = _("Write it now"), cancel_text = _("Later"),
-                on_ok = function() o.open(path) end }
+                on_ok = function()
+                    h:setSetting(Store.OPEN, nil)   -- (written by hand instead)
+                    o.open(path)
+                end }
         else
             h:showNotice(string.format(_("Card added to \u{201C}%s\u{201D}."), name), 2)
         end
@@ -80,21 +89,28 @@ end
 -- write on the card; nil when it can't be from here).
 function CardsBook.choose(h, o)
     o.add = o.add or Store.addCard
-    local quote = o.text:gsub("%s+", " "):gsub("^%s+", ""):gsub("%s+$", "")
-    if #quote > 120 then quote = quote:sub(1, 117):gsub("[\192-\255][\128-\191]*$", "") .. "\u{2026}" end
+    local items = Fill.items(h, { add = o.add, part = function(side)
+        local text = { text = o.text, italic = true, label = o.label }
+        return side == "front" and { front_text = text } or { back_text = text }
+    end })
+    -- (the menu's own ways first, the cards to fill after the one waiting)
+    local fills = items
+    items = {}
+    if fills[2] then items[1] = fills[1] end
+    items[#items + 1] = { label = _("Passage as the question"), cb = function()
+        addToDeck(h, o, { front_text = { text = o.text, italic = true, label = o.label }, src = o.src },
+            _("Its answer side is empty. Write the answer on the bottom half of the card, or select the answer and choose Flashcard."),
+            "back")
+    end }
+    items[#items + 1] = { label = _("Passage as the answer"), cb = function()
+        addToDeck(h, o, { back_text = { text = o.text, italic = true, label = o.label }, src = o.src },
+            _("It needs a question: write it on the top half of the card, or select the question and choose Flashcard. Until then it is not asked."),
+            "front")
+    end }
+    items[#items + 1] = { label = _("Hide words\u{2026}"), cb = function() hideWords(h, o) end }
+    items[#items + 1] = fills[#fills]
     h:chooseFromList{ title = _("Flashcard"), field = "_cards_book", close_text = _("Cancel"),
-        note = "\u{201C}" .. quote .. "\u{201D}",
-        items = {
-            { label = _("Passage as the question"), cb = function()
-                addToDeck(h, o, { front_text = { text = o.text, italic = true, label = o.label }, src = o.src },
-                    _("Its answer side is empty. Write the answer on the bottom half of the card."))
-            end },
-            { label = _("Passage as the answer"), cb = function()
-                addToDeck(h, o, { back_text = { text = o.text, italic = true, label = o.label }, src = o.src },
-                    _("It needs a question: write it on the top half of the card. Until then it is not asked."))
-            end },
-            { label = _("Hide words\u{2026}"), cb = function() hideWords(h, o) end },
-        } }
+        note = "\u{201C}" .. Fill.short(o.text, 120) .. "\u{201D}", items = items }
 end
 
 -- The card's kinds for a passage of the book.

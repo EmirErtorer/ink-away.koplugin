@@ -212,8 +212,40 @@ end
 --   masks = { { x, y, w, h }, ... } in the front ops' space: a cover card
 --   mode = "one" | "all", rev = true, src = where it came from
 -- Returns the page and its index.
+-- Fill the empty side of a card made earlier with one side only: spec.into =
+-- { link or id, side = "front" | "back" } names it (its card.link, or its
+-- page's id), and front / front_text or back / back_text (as for addCard) is
+-- what goes there. Returns the page and its index, or nil and
+-- "gone" (no such card any more) or "filled" (that side has ink now).
+function Make.fillCard(nb, spec, now)
+    now = now or os.time()
+    local into = spec.into
+    local page, index
+    for i, p in ipairs(nb.pages) do
+        if (into.id ~= nil and p.id == into.id)
+            or (into.link and type(p.card) == "table" and p.card.link == into.link) then page, index = p, i end
+    end
+    if not page then return nil, "gone" end
+    local front_face, back_face = Deck.faces(nb.w, nb.h)
+    local face = into.side == "front" and front_face or back_face
+    local ink = into.side == "front" and spec.front or spec.back
+    local text = into.side == "front" and spec.front_text or spec.back_text
+    local add
+    if ink and ink.ops and #ink.ops > 0 and ink.box then add = Make.fit(ink.ops, ink.box, face)
+    elseif text then add = Make.textOps(text.text, face, text) end
+    if not add then return nil, "empty" end
+    if Deck.faceHasInk(page, face) then return nil, "filled" end
+    page.ops = page.ops or {}
+    for _, op in ipairs(add) do page.ops[#page.ops + 1] = op end
+    Deck.ensureCard(page, now)
+    page.modified = now
+    page.card.link = nil
+    return page, index
+end
+
 function Make.addCard(nb, spec, now)
     now = now or os.time()
+    if spec.into then return Make.fillCard(nb, spec, now) end
     local page, index = Make.newCardPage(nb)
     local front_face, back_face = Deck.faces(nb.w, nb.h)
     local ops = {}
@@ -236,6 +268,7 @@ function Make.addCard(nb, spec, now)
     page.created, page.modified = now, now
     local card = Deck.ensureCard(page, now)
     card.src = spec.src
+    card.link = spec.link   -- (one side only: the other may be filled from a later passage)
     card.rev = spec.rev or nil
     -- (words hidden in a passage: asked the other way round it would give itself away)
     if spec.front_text and spec.front_text.hide then card.hid = true; card.rev = nil end

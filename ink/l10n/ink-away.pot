@@ -641,6 +641,10 @@ msgstr ""
 msgid "Add this image?"
 msgstr ""
 
+#: ink/cards/fill.lua
+msgid "Add to a card…"
+msgstr ""
+
 #: ink/board/book.lua
 msgid "Add to board"
 msgstr ""
@@ -652,6 +656,10 @@ msgstr ""
 #: ink/board/sheets.lua
 #, lua-format
 msgid "Add to the board (%d)"
+msgstr ""
+
+#: ink/cards/fill.lua
+msgid "Add to which card?"
 msgstr ""
 
 #: ink/view/cards.lua
@@ -794,6 +802,20 @@ msgstr ""
 
 #: ink/cards/ui/review.lua
 msgid "Answer"
+msgstr ""
+
+#: ink/cards/fill.lua
+msgid "Answer added to the card."
+msgstr ""
+
+#: ink/cards/fill.lua
+#, lua-format
+msgid "Answer to the last card in %s"
+msgstr ""
+
+#: ink/cards/fill.lua
+#, lua-format
+msgid "Answer to “%s”"
 msgstr ""
 
 #: ink/framecover.lua
@@ -1115,6 +1137,7 @@ msgid "Calligraphy"
 msgstr ""
 
 #: ink/board/sheets.lua
+#: ink/cards/fill.lua
 #: ink/cards/ui/cover.lua
 #: ink/reader/capture.lua
 #: ink/reader/cardsbook.lua
@@ -1159,6 +1182,11 @@ msgstr ""
 msgid "Card"
 msgstr ""
 
+#: ink/cards/fill.lua
+#, lua-format
+msgid "Card %d"
+msgstr ""
+
 #: ink/cards/ui/deckview.lua
 #, lua-format
 msgid "Card %d of %d"
@@ -1177,10 +1205,15 @@ msgid "Card added to “%s”."
 msgstr ""
 
 #: ink/view/cards.lua
+msgid "Card added. To give it a question, select the question and choose Make card."
+msgstr ""
+
+#: ink/view/cards.lua
 msgid "Card cancelled."
 msgstr ""
 
 #: ink/cards/ui/home.lua
+#: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/notebook.lua
 msgid "Cards"
@@ -1650,6 +1683,7 @@ msgstr ""
 msgid "Could not save the template.\n"
 msgstr ""
 
+#: ink/cards/fill.lua
 #: ink/reader/cardsbook.lua
 #: ink/view/cards.lua
 #: ink/view/overview.lua
@@ -2286,6 +2320,10 @@ msgstr ""
 msgid "Erasing"
 msgstr ""
 
+#: ink/cards/fill.lua
+msgid "Every card has both sides. A card made with one side shows here until the other is added."
+msgstr ""
+
 #: ink/guide.lua
 msgid "Every drawing and notebook is a file that saves as you go. File has Rename, Duplicate, Export and New."
 msgstr ""
@@ -2572,6 +2610,10 @@ msgstr ""
 #: ink/view/notebook.lua
 #: main.lua
 msgid "Flashcards"
+msgstr ""
+
+#: ink/view/library.lua
+msgid "Flashcards holds decks only. Drawings and notebooks go in the rest of the library."
 msgstr ""
 
 #: ink/view/selection.lua
@@ -3308,7 +3350,7 @@ msgid "It is on the board already."
 msgstr ""
 
 #: ink/reader/cardsbook.lua
-msgid "It needs a question: write it on the top half of the card. Until then it is not asked."
+msgid "It needs a question: write it on the top half of the card, or select the question and choose Flashcard. Until then it is not asked."
 msgstr ""
 
 #: ink/view/sync.lua
@@ -3351,8 +3393,11 @@ msgid "Items pinned to later pages may now sit over other text."
 msgstr ""
 
 #: ink/reader/cardsbook.lua
+msgid "Its answer side is empty. Write the answer on the bottom half of the card, or select the answer and choose Flashcard."
+msgstr ""
+
 #: ink/view/cards.lua
-msgid "Its answer side is empty. Write the answer on the bottom half of the card."
+msgid "Its answer side is empty. Write the answer on the bottom half of the card, or select the answer and choose Make card."
 msgstr ""
 
 #: ink/view/stickers.lua
@@ -3768,6 +3813,7 @@ msgstr ""
 msgid "Make a copy"
 msgstr ""
 
+#: ink/view/cards.lua
 #: ink/view/selection.lua
 msgid "Make card"
 msgstr ""
@@ -5198,6 +5244,20 @@ msgstr ""
 msgid "Put back on %s"
 msgstr ""
 
+#: ink/cards/fill.lua
+msgid "Question added to the card."
+msgstr ""
+
+#: ink/cards/fill.lua
+#, lua-format
+msgid "Question for the last card in %s"
+msgstr ""
+
+#: ink/cards/fill.lua
+#, lua-format
+msgid "Question for “%s”"
+msgstr ""
+
 #: ink/view/cards.lua
 msgid "Question taken"
 msgstr ""
@@ -5658,6 +5718,14 @@ msgstr ""
 
 #: ink/guide.lua
 msgid "Select and edit"
+msgstr ""
+
+#: ink/view/cards.lua
+msgid "Selection as the answer"
+msgstr ""
+
+#: ink/view/cards.lua
+msgid "Selection as the question"
 msgstr ""
 
 #: ink/board/sheets.lua
@@ -6331,6 +6399,18 @@ msgstr ""
 msgid "Text boxes: %d"
 msgstr ""
 
+#: ink/cards/fill.lua
+msgid "That card has its answer already."
+msgstr ""
+
+#: ink/cards/fill.lua
+msgid "That card has its question already."
+msgstr ""
+
+#: ink/cards/fill.lua
+msgid "That card is not in its deck any more."
+msgstr ""
+
 #: ink/view/search.lua
 msgid "That document is no longer there."
 msgstr ""
@@ -6925,6 +7005,10 @@ msgid "To front"
 msgstr ""
 
 #: ink/view/library.lua
+msgid "To keep decks together"
+msgstr ""
+
+#: ink/view/library.lua
 msgid "To keep notebooks and drawings together"
 msgstr ""
 
@@ -7454,6 +7538,10 @@ msgstr ""
 msgid "Your decks of flashcards, and the cards due today. Select a passage and choose Flashcard to make one from the book."
 msgstr ""
 
+#: ink/view/document.lua
+msgid "Your decks, and the cards due today"
+msgstr ""
+
 #: ink/view/pencase.lua
 msgid "Your first four saved pens in a small strip at the bottom of the page, one tap away."
 msgstr ""
@@ -7644,6 +7732,14 @@ msgstr ""
 
 #: ink/view/settings.lua
 msgid "music"
+msgstr ""
+
+#: ink/cards/fill.lua
+msgid "needs a question"
+msgstr ""
+
+#: ink/cards/fill.lua
+msgid "needs an answer"
 msgstr ""
 
 #: ink/view/sync.lua

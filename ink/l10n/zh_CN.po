@@ -642,6 +642,10 @@ msgstr "添加图片"
 msgid "Add this image?"
 msgstr "添加这张图片？"
 
+#: ink/cards/fill.lua
+msgid "Add to a card…"
+msgstr "添加到卡片…"
+
 #: ink/board/book.lua
 msgid "Add to board"
 msgstr "加到看板"
@@ -654,6 +658,10 @@ msgstr "加到看板"
 #, lua-format
 msgid "Add to the board (%d)"
 msgstr "加到看板（%d）"
+
+#: ink/cards/fill.lua
+msgid "Add to which card?"
+msgstr "添加到哪张卡片？"
 
 #: ink/view/cards.lua
 msgid "Add to which deck?"
@@ -796,6 +804,20 @@ msgstr "其他笔记本…"
 #: ink/cards/ui/review.lua
 msgid "Answer"
 msgstr "答案"
+
+#: ink/cards/fill.lua
+msgid "Answer added to the card."
+msgstr "答案已添加到卡片。"
+
+#: ink/cards/fill.lua
+#, lua-format
+msgid "Answer to the last card in %s"
+msgstr "%s 中最后一张卡片的答案"
+
+#: ink/cards/fill.lua
+#, lua-format
+msgid "Answer to “%s”"
+msgstr "“%s”的答案"
 
 #: ink/framecover.lua
 msgid "Antique gold"
@@ -1116,6 +1138,7 @@ msgid "Calligraphy"
 msgstr "书法笔"
 
 #: ink/board/sheets.lua
+#: ink/cards/fill.lua
 #: ink/cards/ui/cover.lua
 #: ink/reader/capture.lua
 #: ink/reader/cardsbook.lua
@@ -1160,6 +1183,11 @@ msgstr "帆布包边"
 msgid "Card"
 msgstr "卡片"
 
+#: ink/cards/fill.lua
+#, lua-format
+msgid "Card %d"
+msgstr "卡片 %d"
+
 #: ink/cards/ui/deckview.lua
 #, lua-format
 msgid "Card %d of %d"
@@ -1178,10 +1206,15 @@ msgid "Card added to “%s”."
 msgstr "卡片已添加到“%s”。"
 
 #: ink/view/cards.lua
+msgid "Card added. To give it a question, select the question and choose Make card."
+msgstr "卡片已添加。要给它加问题，请选中问题后选择“制作卡片”。"
+
+#: ink/view/cards.lua
 msgid "Card cancelled."
 msgstr "卡片已取消。"
 
 #: ink/cards/ui/home.lua
+#: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/notebook.lua
 msgid "Cards"
@@ -1655,6 +1688,7 @@ msgstr ""
 msgid "Could not save the template.\n"
 msgstr "模板保存失败。\n"
 
+#: ink/cards/fill.lua
 #: ink/reader/cardsbook.lua
 #: ink/view/cards.lua
 #: ink/view/overview.lua
@@ -2304,6 +2338,10 @@ msgstr "橡皮擦端头"
 msgid "Erasing"
 msgstr "擦除操作"
 
+#: ink/cards/fill.lua
+msgid "Every card has both sides. A card made with one side shows here until the other is added."
+msgstr "每张卡片都有两面。只有一面的卡片会显示在这里，直到补上另一面。"
+
 #: ink/guide.lua
 msgid "Every drawing and notebook is a file that saves as you go. File has Rename, Duplicate, Export and New."
 msgstr "所有绘图和笔记本都是实时自动保存的文件。文件菜单提供重命名、复制、导出、新建功能。"
@@ -2598,6 +2636,10 @@ msgstr "抽认卡组"
 #: main.lua
 msgid "Flashcards"
 msgstr "抽认卡"
+
+#: ink/view/library.lua
+msgid "Flashcards holds decks only. Drawings and notebooks go in the rest of the library."
+msgstr "Flashcards 只存放卡组。绘图和笔记本放在资料库的其他位置。"
 
 #: ink/view/selection.lua
 msgid "Flip"
@@ -3333,8 +3375,8 @@ msgid "It is on the board already."
 msgstr "已经在看板上了。"
 
 #: ink/reader/cardsbook.lua
-msgid "It needs a question: write it on the top half of the card. Until then it is not asked."
-msgstr "它还缺一个问题：把问题写在卡片上半部分。在那之前不会提问。"
+msgid "It needs a question: write it on the top half of the card, or select the question and choose Flashcard. Until then it is not asked."
+msgstr "它需要一个问题：写在卡片的上半部分，或者选中问题后选择“抽认卡”。在此之前不会被提问。"
 
 #: ink/view/sync.lua
 msgid "It replaces the other reader's version, here and on the other reader at the next sync. The version it replaces is kept in the backup folder."
@@ -3376,9 +3418,12 @@ msgid "Items pinned to later pages may now sit over other text."
 msgstr "固定到靠后页面的内容，现在可能叠在其他文字上方。"
 
 #: ink/reader/cardsbook.lua
+msgid "Its answer side is empty. Write the answer on the bottom half of the card, or select the answer and choose Flashcard."
+msgstr "它的答案面是空的。把答案写在卡片的下半部分，或者选中答案后选择“抽认卡”。"
+
 #: ink/view/cards.lua
-msgid "Its answer side is empty. Write the answer on the bottom half of the card."
-msgstr "答案面是空的。把答案写在卡片下半部分。"
+msgid "Its answer side is empty. Write the answer on the bottom half of the card, or select the answer and choose Make card."
+msgstr "它的答案面是空的。把答案写在卡片的下半部分，或者选中答案后选择“制作卡片”。"
 
 #: ink/view/stickers.lua
 msgid "Its stickers are kept: they move up to where the folder was."
@@ -3793,6 +3838,7 @@ msgstr "生成目录页"
 msgid "Make a copy"
 msgstr "复制画笔"
 
+#: ink/view/cards.lua
 #: ink/view/selection.lua
 msgid "Make card"
 msgstr "制作卡片"
@@ -5234,6 +5280,20 @@ msgstr "恢复到 %s"
 msgid "Put back on %s"
 msgstr "恢复到 %s"
 
+#: ink/cards/fill.lua
+msgid "Question added to the card."
+msgstr "问题已添加到卡片。"
+
+#: ink/cards/fill.lua
+#, lua-format
+msgid "Question for the last card in %s"
+msgstr "%s 中最后一张卡片的问题"
+
+#: ink/cards/fill.lua
+#, lua-format
+msgid "Question for “%s”"
+msgstr "“%s”的问题"
+
 #: ink/view/cards.lua
 msgid "Question taken"
 msgstr "已取问题"
@@ -5705,6 +5765,14 @@ msgstr "全选"
 #: ink/guide.lua
 msgid "Select and edit"
 msgstr "选中并编辑"
+
+#: ink/view/cards.lua
+msgid "Selection as the answer"
+msgstr "选中内容作为答案"
+
+#: ink/view/cards.lua
+msgid "Selection as the question"
+msgstr "选中内容作为问题"
 
 #: ink/board/sheets.lua
 #: ink/view/export.lua
@@ -6377,6 +6445,18 @@ msgstr "文字与图片"
 msgid "Text boxes: %d"
 msgstr "文本框：%d"
 
+#: ink/cards/fill.lua
+msgid "That card has its answer already."
+msgstr "这张卡片已经有答案了。"
+
+#: ink/cards/fill.lua
+msgid "That card has its question already."
+msgstr "这张卡片已经有问题了。"
+
+#: ink/cards/fill.lua
+msgid "That card is not in its deck any more."
+msgstr "这张卡片已不在它的卡组里。"
+
 #: ink/view/search.lua
 msgid "That document is no longer there."
 msgstr "该文档已不存在。"
@@ -6980,6 +7060,10 @@ msgid "To front"
 msgstr "置于顶层"
 
 #: ink/view/library.lua
+msgid "To keep decks together"
+msgstr "用来统一管理卡组"
+
+#: ink/view/library.lua
 msgid "To keep notebooks and drawings together"
 msgstr "用来统一管理笔记本和绘图"
 
@@ -7509,6 +7593,10 @@ msgstr "你的画笔"
 msgid "Your decks of flashcards, and the cards due today. Select a passage and choose Flashcard to make one from the book."
 msgstr "你的抽认卡组和今天到期的卡片。选中一段文字并选择抽认卡，即可从书中制作一张。"
 
+#: ink/view/document.lua
+msgid "Your decks, and the cards due today"
+msgstr "你的卡组和今天到期的卡片"
+
 #: ink/view/pencase.lua
 msgid "Your first four saved pens in a small strip at the bottom of the page, one tap away."
 msgstr "页面底部小栏展示你保存的前四支笔，轻点即可选用。"
@@ -7700,6 +7788,14 @@ msgstr "每月"
 #: ink/view/settings.lua
 msgid "music"
 msgstr "乐谱"
+
+#: ink/cards/fill.lua
+msgid "needs a question"
+msgstr "需要问题"
+
+#: ink/cards/fill.lua
+msgid "needs an answer"
+msgstr "需要答案"
 
 #: ink/view/sync.lua
 msgid "now"

@@ -212,10 +212,37 @@ function InkAwayView:libraryNewSheet()
         if self._library then self._library:close() end
         if from_image then self:newFromImage(d) else self:newDrawing(d) end
     end
+    local function deck()
+        closeSelf()
+        local dir = self._lib_dir
+        self:cardsNewDeckPrompt(function(path)
+            self:refreshLibrary()
+            self:openCards({ deck = path })
+        end, dir)
+    end
+    local function folder()
+        closeSelf()
+        self:promptNewFolder(self._lib_dir, function() self:refreshLibrary() end)
+    end
+    local title = string.format(_("New in %s"), self:libraryTitle(self._lib_dir or self:libraryDir()))
+    if self:inDeckFolder(self._lib_dir) then
+        -- (decks only here: a drawing or notebook would be taken for one)
+        return self:showSheet(field, function()
+            return VerticalGroup:new{ align = "left",
+                self:sheetTitle(title, content_w, _("Cancel"), closeSelf),
+                VerticalSpan:new{ width = S(6) },
+                self:sheetHint(_("Flashcards holds decks only. Drawings and notebooks go in the rest of the library."),
+                    content_w, 14),
+                VerticalSpan:new{ width = S(12) },
+                self:actionTile("cards", _("Flashcard deck"), _("Cards to learn by heart, each asked again when it is due"),
+                    content_w, deck),
+                VerticalSpan:new{ width = gap },
+                self:actionTile("folder", _("Folder"), _("To keep decks together"), content_w, folder) }
+        end)
+    end
     local build = function()
         return VerticalGroup:new{ align = "left",
-            self:sheetTitle(string.format(_("New in %s"), self:libraryTitle(self._lib_dir or self:libraryDir())),
-                content_w, _("Cancel"), closeSelf),
+            self:sheetTitle(title, content_w, _("Cancel"), closeSelf),
             VerticalSpan:new{ width = S(14) },
             self:actionTile("pen", _("Drawing"), _("A blank page. Hold to start from a picture."), content_w,
                 function() drawing(false) end, function() drawing(true) end),
@@ -227,20 +254,9 @@ function InkAwayView:libraryNewSheet()
                 function() closeSelf(); self:showBoard(nil, self._lib_dir) end),
             VerticalSpan:new{ width = gap },
             self:actionTile("cards", _("Flashcard deck"), _("Cards to learn by heart, each asked again when it is due"),
-                content_w, function()
-                    closeSelf()
-                    local dir = self._lib_dir
-                    self:cardsNewDeckPrompt(function(path)
-                        self:refreshLibrary()
-                        self:openCards({ deck = path })
-                    end, dir)
-                end),
+                content_w, deck),
             VerticalSpan:new{ width = gap },
-            self:actionTile("folder", _("Folder"), _("To keep notebooks and drawings together"), content_w,
-                function()
-                    closeSelf()
-                    self:promptNewFolder(self._lib_dir, function() self:refreshLibrary() end)
-                end) }
+            self:actionTile("folder", _("Folder"), _("To keep notebooks and drawings together"), content_w, folder) }
     end
     self:showSheet(field, build)
 end

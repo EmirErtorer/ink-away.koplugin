@@ -384,6 +384,7 @@ function InkAwayView:cardsAddTo(path, spec)
         return nil
     end
     local page, index = Make.addCard(doc.nb, spec)
+    if not page then return nil, index end
     if doc.open then
         -- (the page shown may have been the empty one the card went on)
         if doc.nb.index == index then self:nbLoad() end
@@ -820,12 +821,38 @@ end
 -- "Make card" on a lasso selection: it is the question; then the answer is
 -- lassoed the same way (on this page or another), or left to write later.
 function InkAwayView:cardsFromSelection()
-    local front = self:cardsTakeSelection()
-    if not front then return end
+    local part = self:cardsTakeSelection()
+    if not part then return end
+    local src = self:cardsSelectionSource()
     self:closeSelectionMenu()
     self:dropSelection()
-    self._card_pending = { front = front, src = self:cardsSelectionSource() }
-    self:cardsPendingSheet()
+    local Fill = require("ink/cards/fill")
+    local fills = Fill.items(self, {
+        add = function(path, spec)
+            local index, err = self:cardsAddTo(path, spec)
+            self:cardsDone()
+            if index then return index end
+            return nil, type(err) == "string" and err or "gone"
+        end,
+        part = function(side) return side == "front" and { front = part } or { back = part } end })
+    local items = {}
+    if fills[2] then items[1] = fills[1] end
+    items[#items + 1] = { label = _("Selection as the question"), cb = function()
+        self._card_pending = { front = part, src = src }
+        self:cardsPendingSheet()
+    end }
+    items[#items + 1] = { label = _("Selection as the answer"), cb = function()
+        self:cardsChooseDeck(nil, function(path)
+            local link = Fill.newLink()
+            local index = self:cardsAddTo(path, { back = part, src = src, link = link })
+            self:cardsDone()
+            if not index then return end
+            Fill.remember(self, path, link, "front", nil)
+            self:showNotice(_("Card added. To give it a question, select the question and choose Make card."), 3)
+        end)
+    end }
+    items[#items + 1] = fills[#fills]
+    self:chooseFromList{ title = _("Make card"), field = "_cards_make", close_text = _("Cancel"), items = items }
 end
 
 -- What comes after the question was taken: lasso the answer, write it later, or
@@ -873,17 +900,20 @@ function InkAwayView:cardsFinishPending(back)
     if not p then return end
     self:cardsChooseDeck(nil, function(path)
         self._card_pending = nil
-        local index, doc = self:cardsAddTo(path, { front = p.front, back = back, src = p.src })
+        local link = not back and require("ink/cards/fill").newLink() or nil
+        local index, doc = self:cardsAddTo(path, { front = p.front, back = back, src = p.src, link = link })
         self:cardsDone()
         if not index then return end
+        if link then require("ink/cards/fill").remember(self, path, link, "back", nil) end
         local name = Storage.stem(path)
         if back then
             self:showNotice(string.format(_("Card added to \u{201C}%s\u{201D}."), name), 2)
         else
             self:ask{ title = string.format(_("Card added to \u{201C}%s\u{201D}"), name),
-                text = _("Its answer side is empty. Write the answer on the bottom half of the card."),
+                text = _("Its answer side is empty. Write the answer on the bottom half of the card, or select the answer and choose Make card."),
                 ok_text = _("Write it now"), cancel_text = _("Later"),
                 on_ok = function()
+                    self:setSetting(require("ink/cards/store").OPEN, nil)
                     local page = doc and doc.nb.pages[index]
                     self:cardsOpenAt(path, page and page.id)
                 end }

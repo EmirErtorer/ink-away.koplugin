@@ -173,6 +173,39 @@ function Base:icon(name, sz, bg)
     return img or nil
 end
 
+-- Icon `name` at size sz as a mask (white where it is drawn), for colorblitFrom
+-- in any colour. Kept, freed with the screen's icons.
+function Base:iconMask(name, sz)
+    local key = "mask|" .. name .. "|" .. sz
+    if self.icons[key] ~= nil then return self.icons[key] or nil end
+    local im = self:icon(name, sz, 255)
+    local mask = false
+    if im then
+        mask = Blitbuffer.new(im:getWidth(), im:getHeight(), Blitbuffer.TYPE_BB8)
+        mask:blitFrom(im, 0, 0, 0, 0, im:getWidth(), im:getHeight())
+        mask:invertRect(0, 0, mask:getWidth(), mask:getHeight())
+    end
+    self.icons[key] = mask
+    return mask or nil
+end
+
+-- A pill (Look.pill's styles) with icon `name` before its label, both centred.
+-- Returns the pill's rect.
+function Base:iconPill(bb, x, y, w, h, name, label, style, pt, keeps)
+    local r = Look.pill(bb, x, y, w, h, "", style, nil, pt, keeps)
+    local fg = style == "accent" and Accent.get().text or Look.BLACK
+    local isz = S(floor((pt or 15) * 1.45))
+    local gap = S(8)
+    local tw = math.min(Look.textWidth(label, pt or 15, true), w - isz - gap - S(20))
+    local ix = x + floor((w - isz - gap - tw) / 2)
+    local mask = self:iconMask(name, isz)
+    if mask then
+        bb:colorblitFrom(mask, ix, y + floor((h - mask:getHeight()) / 2), 0, 0, mask:getWidth(), mask:getHeight(), fg)
+    end
+    Look.text(bb, label, ix + isz + gap, y + h / 2, pt or 15, fg, { bold = true, max_w = tw })
+    return r
+end
+
 -- The top bar: a back arrow when `back` is set, the title, then pills from the
 -- right: Close (in the theme colour), then `actions` ({ label, fn, style, icon }).
 -- Returns the room the title had.

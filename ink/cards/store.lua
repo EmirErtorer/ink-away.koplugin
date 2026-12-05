@@ -18,6 +18,9 @@ local Store = {}
 
 Store.FOLDER = "Flashcards"
 Store.LAST = "inkaway_cards_last_deck"
+-- The card made last with one side only, waiting for its other side from a
+-- later passage: { path, link, side ("front" | "back", the empty one), quote }.
+Store.OPEN = "inkaway_cards_open_side"
 
 -- What was read of each file, by path, while it has not changed:
 -- { mtime, size, head } (head: the start of the file, or false for no deck).
@@ -110,7 +113,8 @@ function Store.addCard(path, spec, show)
         return nil, err or "not a notebook"
     end
     local nb = Notebook.fromData(data)
-    local _page, index = Make.addCard(nb, spec)
+    local page, index = Make.addCard(nb, spec)
+    if not page then return nil, index end
     if show then nb.index = index end
     local ok, werr = Project.saveNotebook(nb, path, nil, { export = data.export })
     if not ok then

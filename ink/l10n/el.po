@@ -642,6 +642,10 @@ msgstr "Προσθήκη εικόνας"
 msgid "Add this image?"
 msgstr "Να προστεθεί αυτή η εικόνα;"
 
+#: ink/cards/fill.lua
+msgid "Add to a card…"
+msgstr "Προσθήκη σε κάρτα…"
+
 #: ink/board/book.lua
 msgid "Add to board"
 msgstr "Στον πίνακα"
@@ -654,6 +658,10 @@ msgstr "Προσθήκη στον πίνακα"
 #, lua-format
 msgid "Add to the board (%d)"
 msgstr "Προσθήκη στον πίνακα (%d)"
+
+#: ink/cards/fill.lua
+msgid "Add to which card?"
+msgstr "Σε ποια κάρτα;"
 
 #: ink/view/cards.lua
 msgid "Add to which deck?"
@@ -796,6 +804,20 @@ msgstr "Άλλο σημειωματάριο…"
 #: ink/cards/ui/review.lua
 msgid "Answer"
 msgstr "Απάντηση"
+
+#: ink/cards/fill.lua
+msgid "Answer added to the card."
+msgstr "Η απάντηση προστέθηκε στην κάρτα."
+
+#: ink/cards/fill.lua
+#, lua-format
+msgid "Answer to the last card in %s"
+msgstr "Απάντηση στην τελευταία κάρτα του %s"
+
+#: ink/cards/fill.lua
+#, lua-format
+msgid "Answer to “%s”"
+msgstr "Απάντηση στο «%s»"
 
 #: ink/framecover.lua
 msgid "Antique gold"
@@ -1116,6 +1138,7 @@ msgid "Calligraphy"
 msgstr "Καλλιγραφία"
 
 #: ink/board/sheets.lua
+#: ink/cards/fill.lua
 #: ink/cards/ui/cover.lua
 #: ink/reader/capture.lua
 #: ink/reader/cardsbook.lua
@@ -1160,6 +1183,11 @@ msgstr "Καμβάς"
 msgid "Card"
 msgstr "Κάρτα"
 
+#: ink/cards/fill.lua
+#, lua-format
+msgid "Card %d"
+msgstr "Κάρτα %d"
+
 #: ink/cards/ui/deckview.lua
 #, lua-format
 msgid "Card %d of %d"
@@ -1178,10 +1206,15 @@ msgid "Card added to “%s”."
 msgstr "Η κάρτα προστέθηκε στο «%s»."
 
 #: ink/view/cards.lua
+msgid "Card added. To give it a question, select the question and choose Make card."
+msgstr "Η κάρτα προστέθηκε. Για ερώτηση, επιλέξτε την ερώτηση και πατήστε Νέα κάρτα."
+
+#: ink/view/cards.lua
 msgid "Card cancelled."
 msgstr "Η κάρτα ακυρώθηκε."
 
 #: ink/cards/ui/home.lua
+#: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/notebook.lua
 msgid "Cards"
@@ -1655,6 +1688,7 @@ msgstr ""
 msgid "Could not save the template.\n"
 msgstr "Δεν ήταν δυνατή η αποθήκευση του προτύπου.\n"
 
+#: ink/cards/fill.lua
 #: ink/reader/cardsbook.lua
 #: ink/view/cards.lua
 #: ink/view/overview.lua
@@ -2304,6 +2338,10 @@ msgstr "Άκρο γόμας"
 msgid "Erasing"
 msgstr "Σβήσιμο"
 
+#: ink/cards/fill.lua
+msgid "Every card has both sides. A card made with one side shows here until the other is added."
+msgstr "Όλες οι κάρτες έχουν και τις δύο πλευρές. Μια κάρτα με μία πλευρά εμφανίζεται εδώ μέχρι να προστεθεί η άλλη."
+
 #: ink/guide.lua
 msgid "Every drawing and notebook is a file that saves as you go. File has Rename, Duplicate, Export and New."
 msgstr "Κάθε σχέδιο και σημειωματάριο είναι ένα αρχείο που αποθηκεύεται καθώς δουλεύετε. Το Αρχείο έχει Μετονομασία, Διπλασιασμό, Εξαγωγή και Νέο."
@@ -2598,6 +2636,10 @@ msgstr "Τράπουλα καρτών μελέτης"
 #: main.lua
 msgid "Flashcards"
 msgstr "Κάρτες μελέτης"
+
+#: ink/view/library.lua
+msgid "Flashcards holds decks only. Drawings and notebooks go in the rest of the library."
+msgstr "Το Flashcards κρατά μόνο τράπουλες. Τα σχέδια και τα σημειωματάρια μπαίνουν στην υπόλοιπη βιβλιοθήκη."
 
 #: ink/view/selection.lua
 msgid "Flip"
@@ -3333,8 +3375,8 @@ msgid "It is on the board already."
 msgstr "Είναι ήδη στον πίνακα."
 
 #: ink/reader/cardsbook.lua
-msgid "It needs a question: write it on the top half of the card. Until then it is not asked."
-msgstr "Χρειάζεται ερώτηση: γράψτε την στο πάνω μισό της κάρτας. Μέχρι τότε δεν ερωτάται."
+msgid "It needs a question: write it on the top half of the card, or select the question and choose Flashcard. Until then it is not asked."
+msgstr "Χρειάζεται ερώτηση: γράψτε την στο πάνω μισό της κάρτας ή επιλέξτε την ερώτηση και πατήστε Κάρτα μελέτης. Μέχρι τότε δεν ερωτάται."
 
 #: ink/view/sync.lua
 msgid "It replaces the other reader's version, here and on the other reader at the next sync. The version it replaces is kept in the backup folder."
@@ -3376,9 +3418,12 @@ msgid "Items pinned to later pages may now sit over other text."
 msgstr "Στοιχεία καρφιτσωμένα σε επόμενες σελίδες μπορεί τώρα να βρίσκονται πάνω από άλλο κείμενο."
 
 #: ink/reader/cardsbook.lua
+msgid "Its answer side is empty. Write the answer on the bottom half of the card, or select the answer and choose Flashcard."
+msgstr "Η πλευρά της απάντησης είναι κενή. Γράψτε την απάντηση στο κάτω μισό της κάρτας ή επιλέξτε την απάντηση και πατήστε Κάρτα μελέτης."
+
 #: ink/view/cards.lua
-msgid "Its answer side is empty. Write the answer on the bottom half of the card."
-msgstr "Η πλευρά της απάντησης είναι κενή. Γράψτε την απάντηση στο κάτω μισό της κάρτας."
+msgid "Its answer side is empty. Write the answer on the bottom half of the card, or select the answer and choose Make card."
+msgstr "Η πλευρά της απάντησης είναι κενή. Γράψτε την απάντηση στο κάτω μισό της κάρτας ή επιλέξτε την απάντηση και πατήστε Νέα κάρτα."
 
 #: ink/view/stickers.lua
 msgid "Its stickers are kept: they move up to where the folder was."
@@ -3793,6 +3838,7 @@ msgstr "Δημιουργία σελίδας περιεχομένων"
 msgid "Make a copy"
 msgstr "Δημιουργία αντιγράφου"
 
+#: ink/view/cards.lua
 #: ink/view/selection.lua
 msgid "Make card"
 msgstr "Νέα κάρτα"
@@ -5234,6 +5280,20 @@ msgstr "Επαναφορά στο %s"
 msgid "Put back on %s"
 msgstr "Επαναφορά στο %s"
 
+#: ink/cards/fill.lua
+msgid "Question added to the card."
+msgstr "Η ερώτηση προστέθηκε στην κάρτα."
+
+#: ink/cards/fill.lua
+#, lua-format
+msgid "Question for the last card in %s"
+msgstr "Ερώτηση για την τελευταία κάρτα του %s"
+
+#: ink/cards/fill.lua
+#, lua-format
+msgid "Question for “%s”"
+msgstr "Ερώτηση για το «%s»"
+
 #: ink/view/cards.lua
 msgid "Question taken"
 msgstr "Η ερώτηση κρατήθηκε"
@@ -5705,6 +5765,14 @@ msgstr "Επιλογή όλων"
 #: ink/guide.lua
 msgid "Select and edit"
 msgstr "Επιλογή και επεξεργασία"
+
+#: ink/view/cards.lua
+msgid "Selection as the answer"
+msgstr "Επιλογή ως απάντηση"
+
+#: ink/view/cards.lua
+msgid "Selection as the question"
+msgstr "Επιλογή ως ερώτηση"
 
 #: ink/board/sheets.lua
 #: ink/view/export.lua
@@ -6377,6 +6445,18 @@ msgstr "Κείμενο και εικόνες"
 msgid "Text boxes: %d"
 msgstr "Πλαίσια κειμένου: %d"
 
+#: ink/cards/fill.lua
+msgid "That card has its answer already."
+msgstr "Αυτή η κάρτα έχει ήδη απάντηση."
+
+#: ink/cards/fill.lua
+msgid "That card has its question already."
+msgstr "Αυτή η κάρτα έχει ήδη ερώτηση."
+
+#: ink/cards/fill.lua
+msgid "That card is not in its deck any more."
+msgstr "Αυτή η κάρτα δεν είναι πια στην τράπουλά της."
+
 #: ink/view/search.lua
 msgid "That document is no longer there."
 msgstr "Αυτό το έγγραφο δεν υπάρχει πια."
@@ -6980,6 +7060,10 @@ msgid "To front"
 msgstr "Μπροστά"
 
 #: ink/view/library.lua
+msgid "To keep decks together"
+msgstr "Για να μένουν μαζί οι τράπουλες"
+
+#: ink/view/library.lua
 msgid "To keep notebooks and drawings together"
 msgstr "Για να μένουν μαζί σημειωματάρια και σχέδια"
 
@@ -7509,6 +7593,10 @@ msgstr "Τα πινέλα σας"
 msgid "Your decks of flashcards, and the cards due today. Select a passage and choose Flashcard to make one from the book."
 msgstr "Οι τράπουλές σας με κάρτες μελέτης και οι κάρτες για σήμερα. Επιλέξτε ένα απόσπασμα και διαλέξτε Κάρτα μελέτης για να φτιάξετε μία από το βιβλίο."
 
+#: ink/view/document.lua
+msgid "Your decks, and the cards due today"
+msgstr "Οι τράπουλές σας και οι κάρτες για σήμερα"
+
 #: ink/view/pencase.lua
 msgid "Your first four saved pens in a small strip at the bottom of the page, one tap away."
 msgstr "Τα πρώτα τέσσερα αποθηκευμένα στυλό σας σε μια μικρή λωρίδα στο κάτω μέρος της σελίδας, με ένα άγγιγμα."
@@ -7700,6 +7788,14 @@ msgstr "μηνιαίο"
 #: ink/view/settings.lua
 msgid "music"
 msgstr "μουσική"
+
+#: ink/cards/fill.lua
+msgid "needs a question"
+msgstr "χρειάζεται ερώτηση"
+
+#: ink/cards/fill.lua
+msgid "needs an answer"
+msgstr "χρειάζεται απάντηση"
 
 #: ink/view/sync.lua
 msgid "now"

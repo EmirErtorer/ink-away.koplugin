@@ -175,18 +175,18 @@ function DeckView:draw(bb, x, y, keeps)
     local ow = floor((sw - 2 * pad - 2 * S(10) - rw) / 2)
     local due = self.counts.due
     if due > 0 then
-        self:hit(Look.pill(bb, x + pad, cy, rw, bh, string.format(_("Review %d"), due), "accent", nil, 17, keeps),
+        self:hit(self:iconPill(bb, x + pad, cy, rw, bh, "refresh", string.format(_("Review %d"), due), "accent", 17, keeps),
             function() self.host:cardsStartReview({ self.path }, { from = self }) end)
     else
-        self:hit(Look.pill(bb, x + pad, cy, rw, bh, _("All done today"), "grey", nil, 16), function()
+        self:hit(self:iconPill(bb, x + pad, cy, rw, bh, "check", _("All done today"), "grey", 16), function()
             self.host:showNotice(self.counts.next and _("Nothing is due. Study all goes through every card anyway.")
                 or _("Nothing is due."))
         end)
     end
-    self:hit(Look.pill(bb, x + pad + rw + S(10), cy, ow, bh, _("Study all"), "outline", nil, 16), function()
+    self:hit(self:iconPill(bb, x + pad + rw + S(10), cy, ow, bh, "overview", _("Study all"), "outline", 16), function()
         self.host:cardsStartReview({ self.path }, { from = self, cram = true })
     end)
-    self:hit(Look.pill(bb, x + pad + rw + ow + S(20), cy, ow, bh, "+ " .. _("Card"), "outline", nil, 16), function()
+    self:hit(self:iconPill(bb, x + pad + rw + ow + S(20), cy, ow, bh, "addcard", _("Card"), "outline", 16), function()
         self.host:cardsWriteNew(self.path)
     end)
     cy = cy + bh + S(16)

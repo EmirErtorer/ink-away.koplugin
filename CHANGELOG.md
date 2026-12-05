@@ -16,7 +16,10 @@ versions marked *Prerelease* were test builds.
   lassoing a diagram and choosing Cover-up card to hide its labels one at a
   time, by writing straight into a deck on flashcard paper, from a book's
   selection menu (Flashcard: the passage as the question, as the answer, or
-  with words hidden), or from a card on the Board. Cards opens from the
+  with words hidden), or from a card on the Board. A card made with one side
+  can get the other from anything selected later: the next card menu offers
+  Answer to (or Question for) that card, and Add to a card lists every card
+  still missing a side. The Flashcards folder holds decks only. Cards opens from the
   library, the quick menu, a book's Ink Away menu or a gesture: today's
   reviews, a streak, decks as stacks in their own colour or the theme colour,
   grouped by folder, and each deck's cards, numbers and week ahead. Review
