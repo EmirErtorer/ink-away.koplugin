@@ -308,8 +308,10 @@ function Project.deserialize(str)
     if not chunk then return nil, err end
     local ok, data = pcall(chunk)
     if not ok or type(data) ~= "table" then return nil, "not a project" end
+    -- (a board's things are its items: see ink/board/model.lua)
     if type(data.w) ~= "number" or type(data.h) ~= "number"
-        or (type(data.ops) ~= "table" and type(data.pages) ~= "table") then
+        or (type(data.ops) ~= "table" and type(data.pages) ~= "table"
+            and not (data.kind == "board" and type(data.items) == "table")) then
         return nil, "missing fields"
     end
     -- a notebook from another reader names its pictures and PDF by that reader's paths
@@ -325,6 +327,11 @@ end
 -- Is this parsed project a multi-page notebook (v2) rather than a single canvas?
 function Project.isNotebook(data)
     return type(data) == "table" and type(data.pages) == "table"
+end
+
+-- Is this parsed project a board (see ink/board/model.lua)?
+function Project.isBoard(data)
+    return type(data) == "table" and data.kind == "board"
 end
 
 -- Write the canvas to a file at `path`. Returns ok, err.
