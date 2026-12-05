@@ -230,6 +230,46 @@ function PAGES.habits(w, h, size, put)
     for r = 1, rows - 1 do put(m, top + r * size, gw) end
 end
 
+-- Flashcards (see ink/cards/deck.lua): each page is a card, its question on the
+-- top half and its answer on the bottom one. A dashed fold between them, with a
+-- notch at each edge, and the corners of each half marked, so the halves read as
+-- the two sides of a card.
+function PAGES.flashcards(w, h, size, put)
+    local half = math.floor(h / 2)
+    local t = math.max(2, math.floor(size / 16))
+    -- the fold: dashes across, thicker than the rest
+    local dash, gap = math.max(6, math.floor(size * 0.45)), math.max(4, math.floor(size * 0.3))
+    local notch = math.max(6, math.floor(size * 0.35))
+    local x = notch + gap
+    while x < w - notch - gap do
+        local len = math.min(dash, w - notch - gap - x)
+        for k = 0, t - 1 do put(x, half - math.floor(t / 2) + k, len) end
+        x = x + dash + gap
+    end
+    -- a half circle cut into each edge at the fold
+    for dy = -notch, notch do
+        local r = math.floor(math.sqrt(notch * notch - dy * dy) + 0.5)
+        local y = half + dy
+        if r > 0 then
+            put(r, y, 1)
+            put(w - r - 1, y, 1)
+        end
+    end
+    -- the corners of each side
+    local m = math.max(8, math.floor(size * 0.6))
+    local arm = math.max(12, math.floor(size * 1.1))
+    local function corners(y0, y1)
+        for k = 0, t - 1 do
+            put(m, y0 + k, arm); put(w - m - arm, y0 + k, arm)
+            put(m, y1 - 1 - k, arm); put(w - m - arm, y1 - 1 - k, arm)
+        end
+        vrule(put, m, y0, y0 + arm, t); vrule(put, w - m - t, y0, y0 + arm, t)
+        vrule(put, m, y1 - arm, y1, t); vrule(put, w - m - t, y1 - arm, y1, t)
+    end
+    corners(m, half - m)
+    corners(half + m, h - m)
+end
+
 -- Is `style` one of the planner pages (rather than a plain ruling)?
 function Template.isPlanner(style)
     return PAGES[style] ~= nil

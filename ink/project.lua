@@ -229,6 +229,14 @@ local page_cost = setmetatable({}, { __mode = "k" })
 -- from the cache whenever that page changes.
 function Project.serializeNotebook(nb, cache, extra)
     local head = addExtra({ v = 2, w = nb.w, h = nb.h, template = nb.template, toc = Project.toc(nb.pages) }, extra)
+    -- a deck of flashcards: its settings, and its questions in short, so the
+    -- Cards screen counts what is due from the start of the file alone
+    if type(nb.deck) == "table" then head.deck = nb.deck end
+    local dok, Deck = pcall(require, "ink/cards/deck")
+    if dok then
+        local sok, sum = pcall(Deck.summary, nb)
+        if sok and sum then head.cards = sum end
+    end
     local out = { "return " }
     ser(head, out)
     out[#out] = "[\"pages\"]={"   -- reopen the root table: replace its closing brace

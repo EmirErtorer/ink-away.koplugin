@@ -857,6 +857,7 @@ function InkAwayView:notebookStyles()
         { "twocol", _("2 columns") }, { "storyboard", _("Storyboard") }, { "music", _("Music") },
         { "daily", _("Daily") }, { "weekly", _("Weekly") }, { "weekcols", _("Week columns") },
         { "monthly", _("Monthly") }, { "meeting", _("Meeting notes") }, { "habits", _("Habit tracker") },
+        { "flashcards", _("Flashcards") },
     }
 end
 

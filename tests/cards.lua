@@ -1,0 +1,264 @@
+-- Flashcards: the scheduler, decks, sittings, making cards and the deck file (ink/cards/), headless.
+--   luajit tests/cards.lua
+package.path = "./?.lua;./tests/mock/?.lua;" .. package.path
+
+local FSRS = require("ink/cards/fsrs")
+local Deck = require("ink/cards/deck")
+local Session = require("ink/cards/session")
+local Make = require("ink/cards/make")
+local Notebook = require("ink/notebook")
+local Project = require("ink/project")
+
+local checks, failures = 0, 0
+local function ok(cond, what)
+    checks = checks + 1
+    if not cond then failures = failures + 1; print("FAIL: " .. what) end
+end
+
+local DAY, MIN = 86400, 60
+local T0 = os.time({ year = 2026, month = 12, day = 5, hour = 12 })
+
+------------------------------------------------------------------------------
+-- FSRS
+------------------------------------------------------------------------------
+local new = FSRS.new()
+ok(FSRS.valid(new) and not FSRS.valid({ st = "review" }) and not FSRS.valid(nil) and not FSRS.valid({ st = "x" }),
+    "valid: a new card, not a broken one")
+local a = FSRS.answer(new, FSRS.AGAIN, T0)
+ok(a.st == "learn" and a.due == T0 + 60 and a.reps == 1 and new.st == "new", "new + Again: a minute, old state untouched")
+local h = FSRS.answer(new, FSRS.HARD, T0)
+ok(h.st == "learn" and h.due > T0 + 60 and h.due < T0 + 10 * MIN, "new + Hard: between the steps")
+local g = FSRS.answer(new, FSRS.GOOD, T0)
+ok(g.st == "learn" and g.due == T0 + 10 * MIN and g.step == 2, "new + Good: the second step")
+local e = FSRS.answer(new, FSRS.EASY, T0)
+ok(e.st == "review" and e.due >= T0 + DAY, "new + Easy: straight to days")
+local g2 = FSRS.answer(g, FSRS.GOOD, T0 + 10 * MIN)
+ok(g2.st == "review" and g2.due >= T0 + 10 * MIN + DAY, "learning + Good on the last step: graduates")
+local ag = FSRS.answer(g, FSRS.AGAIN, T0 + 10 * MIN)
+ok(ag.st == "learn" and ag.step == 1 and ag.due == T0 + 11 * MIN, "learning + Again: back to the first step")
+-- reviews: intervals grow, the three answers differ, Again lapses
+local c = g2
+local last_ivl = 0
+local grow = true
+local t = c.due
+for _ = 1, 6 do
+    local p = FSRS.preview(c, t, 0.5)
+    if not (p[2] < p[3] and p[3] < p[4] and p[1] < p[2]) then grow = false end
+    local nc = FSRS.answer(c, FSRS.GOOD, t, 0.5)
+    local ivl = nc.due - t
+    if ivl <= last_ivl then grow = false end
+    last_ivl = ivl
+    c, t = nc, nc.due
+end
+ok(grow and c.st == "review" and last_ivl > 30 * DAY, "reviews: Good keeps growing, Hard < Good < Easy")
+local lapse = FSRS.answer(c, FSRS.AGAIN, t)
+ok(lapse.st == "relearn" and lapse.lapses == 1 and lapse.s < c.s and lapse.due == t + 10 * MIN,
+    "review + Again: relearn in ten minutes, a lapse, less stable")
+local back = FSRS.answer(lapse, FSRS.GOOD, t + 10 * MIN)
+ok(back.st == "review" and back.due >= t + 10 * MIN + DAY, "relearn + Good: back to reviews")
+ok(FSRS.answer({ st = "review" }, 3, T0).st == "learn", "answer: a broken state starts fresh")
+ok(FSRS.fuzzOf("a") == FSRS.fuzzOf("a") and FSRS.fuzzOf("a") ~= FSRS.fuzzOf("b"), "fuzz: steady per key")
+local late = FSRS.answer(c, FSRS.GOOD, t + 300 * DAY, 0.5)
+ok(late.due - (t + 300 * DAY) <= FSRS.MAX_DAYS * DAY, "a very late review stays within the maximum")
+
+------------------------------------------------------------------------------
+-- Days
+------------------------------------------------------------------------------
+local night = os.time({ year = 2026, month = 12, day = 6, hour = 2 })
+ok(Deck.dayKey(night) == "2026-12-05", "dayKey: 2 am is still yesterday")
+ok(Deck.dayKey(T0) == "2026-12-05", "dayKey: noon")
+local de = Deck.dayEnd(T0)
+ok(os.date("%H", de) == "04" and de > T0 and de - T0 < DAY, "dayEnd: the next 4 am")
+
+------------------------------------------------------------------------------
+-- Decks
+------------------------------------------------------------------------------
+local W, H = 600, 800
+local function stroke(x0, y0, x1, y1)
+    return { kind = "ink", pts = { x0, y0, x1, y1 }, width = 3, color = { 0, 0, 0 } }
+end
+local nb = Make.newDeck(W, H, 40, 45, { new_per_day = 2 })
+ok(Deck.isDeck(nb) and Deck.isCardPage(nb, 1) and #Deck.items(nb) == 0, "a new deck: one empty card page, no questions")
+local plain = Notebook.new(W, H, { style = "lines", size = 40 })
+ok(not Deck.isDeck(plain) and Deck.summary(plain) == nil, "a plain notebook is no deck")
+-- a lasso card: small writing grows to fill its half, centred
+local front_ops = Make.copyOps({ stroke(100, 100, 160, 120), { kind = "link", x = 1, y = 1, w = 5, h = 5 } })
+ok(#front_ops == 1, "copyOps: links are left out")
+local back_ops = Make.copyOps({ stroke(10, 10, 300, 40) })
+local p1, i1 = Make.addCard(nb, { front = { ops = front_ops, box = Make.bounds(front_ops) },
+    back = { ops = back_ops, box = Make.bounds(back_ops) }, src = { kind = "page", path = "/n.inkaway", page = 3 } }, T0)
+ok(i1 == 1 and p1 == nb.pages[1], "the first card uses the empty page")
+local ff, bf = Deck.faces(W, H)
+local fb = Make.bounds(Deck.items(nb)[1].page.ops)
+ok(fb and fb.y0 >= 0 and fb.y1 <= H, "the card's ink is on the page")
+local frontbox = Make.bounds({ p1.ops[1] })
+ok(frontbox.y1 <= ff.h and frontbox.y0 >= 0, "the question is on the top half")
+local bb2 = Make.bounds({ p1.ops[2] })
+ok(bb2.y0 >= bf.y and bb2.y1 <= H, "the answer is on the bottom half")
+local fw = frontbox.x1 - frontbox.x0
+ok(fw > 60 * 2 and fw <= 63 * Make.MAX_GROW + 1, "small writing grows, up to MAX_GROW")
+local cx = (frontbox.x0 + frontbox.x1) / 2
+ok(math.abs(cx - W / 2) < 3, "the question is centred")
+ok(Deck.faceHasInk(p1, ff) and Deck.faceHasInk(p1, bf), "both sides have ink")
+-- a second card: a new page on the flashcard paper
+local p2 = Make.addCard(nb, { front_text = { text = "What is the powerhouse of the cell?" },
+    back_text = { text = "The mitochondrion", label = "Biology, p. 12" }, rev = true }, T0)
+ok(#nb.pages == 2 and p2.card.rev and #p2.ops == 3, "a card of words: a text box each side and a label")
+ok(p2.ops[1].kind == "text" and p2.ops[1].y < ff.h and p2.ops[2].y >= bf.y, "the words are on their halves")
+local items = Deck.items(nb)
+ok(#items == 3 and items[3].key == "r", "a card asked both ways has two questions")
+-- a cover card: two parts hidden, which move with the ink
+local cover_ops = Make.copyOps({ stroke(0, 0, 200, 100) })
+local p3 = Make.addCard(nb, { front = { ops = cover_ops, box = Make.bounds(cover_ops) },
+    masks = { { x = 10, y = 10, w = 20, h = 20 }, { x = 150, y = 60, w = 30, h = 20 } }, mode = "all" }, T0)
+ok(p3.card.kind == "cover" and #p3.card.masks == 2 and p3.card.mode == "all", "a cover card keeps its parts")
+local k = Deck.keysOf(p3, false)
+ok(#k == 2 and k[1] == "m1" and k[2] == "m2", "each part is a question")
+local m1 = p3.card.masks[1]
+local cb = Make.bounds(p3.ops)
+ok(m1.x >= cb.x0 - 2 and m1.y >= cb.y0 - 2 and m1.w > 20, "the parts are scaled and moved with the ink")
+-- a draft (only an answer written) asks nothing
+local draft = nb:newPage(); draft.paper = nil
+nb.pages[#nb.pages + 1] = draft
+draft.ops = { stroke(100, 600, 200, 650) }
+ok(#Deck.items(nb) == 5, "a page with only an answer asks nothing")
+-- a plain notes page in a deck asks nothing
+local notes = nb:newPage(); notes.paper = "lines"; notes.ops = { stroke(10, 10, 100, 100) }
+nb.pages[#nb.pages + 1] = notes
+ok(#Deck.items(nb) == 5 and #Deck.cardPages(nb) == 4, "a lined page in a deck is not a card")
+-- setMasks: memory kept by place, dropped for parts that go
+Deck.setState(p3, "m1", FSRS.answer(FSRS.new(), 3, T0), T0)
+Deck.setState(p3, "m2", FSRS.answer(FSRS.new(), 3, T0), T0)
+local keep = { x = p3.card.masks[1].x + 1, y = p3.card.masks[1].y, w = p3.card.masks[1].w, h = p3.card.masks[1].h }
+Deck.setMasks(p3, { keep, { x = 5, y = 5, w = 9, h = 9 } }, "one", T0)
+ok(p3.card.masks[1].id == 1 and p3.card.s.m1 and not p3.card.s.m2 and p3.card.masks[2].id == 3,
+    "setMasks: a part in the same place keeps its memory, a gone one forgets, a new one gets a new id")
+Deck.setMasks(p3, {}, "one", T0)
+ok(p3.card.kind == "basic" and p3.card.masks == nil and #Deck.keysOf(p3, false) == 1, "no parts: a plain card again")
+Deck.setMasks(p3, { keep }, "one", T0)
+Deck.setState(p3, "m1", FSRS.answer(FSRS.new(), 3, T0), T0)
+
+------------------------------------------------------------------------------
+-- The summary in the file
+------------------------------------------------------------------------------
+local sum = Deck.summary(nb)
+ok(sum and sum.n == #Deck.items(nb) and sum.np == 4, "summary: questions and card pages")
+local cnt = Deck.counts(sum, T0)
+ok(cnt.fresh == sum.n and cnt.new == 2 and cnt.due == 2, "counts: new limited to the day's allowance")
+local path = os.tmpname()
+local okw = Project.saveNotebook(nb, path)
+ok(okw, "save the deck")
+local f = io.open(path, "rb"); local text = f:read("*a"); f:close()
+local head_at = text:find('["pages"]=', 1, true)
+local cards_at = text:find('["cards"]=', 1, true)
+ok(cards_at and head_at and cards_at < head_at, "the summary is written before the pages")
+local Search = require("ink/search")
+local head = Search.readHead(path)
+ok(head and head.cards and head.cards.n == sum.n and head.deck and head.deck.new_per_day == 2,
+    "readHead: the summary and settings from the start of the file")
+local data = Project.load(path)
+local back_nb = Notebook.fromData(data)
+ok(back_nb.deck and back_nb.deck.new_per_day == 2 and back_nb.pages[3].card and back_nb.pages[3].card.kind == "cover",
+    "load: settings and card tables come back")
+ok(back_nb.pages[3].card.s.m1 and back_nb.pages[3].card.s.m1.st == "learn", "load: the memory comes back")
+os.remove(path)
+-- a duplicated card page forgets; a page moved to another deck keeps
+back_nb.index = 3
+back_nb:duplicatePage()
+ok(back_nb.pages[4].card and back_nb.pages[4].card.s == nil and back_nb.pages[4].card.kind == "cover",
+    "duplicate: a new card, what it asks kept, its memory not")
+local other = Make.newDeck(W, H)
+other:putPage(back_nb.pages[3])
+ok(other.pages[2].card and other.pages[2].card.s.m1, "putPage: a card moved to another deck keeps its memory")
+
+------------------------------------------------------------------------------
+-- Sittings
+------------------------------------------------------------------------------
+local function entry(deck, p, kk, st, due) return { deck = deck, p = p, k = kk, st = st, due = due } end
+local list = {
+    entry("A", 1, "f", "review", T0 - DAY), entry("A", 1, "r", "review", T0 - DAY),   -- siblings
+    entry("A", 2, "f", "learn", T0 + 5 * MIN),
+    entry("A", 3, "f", "new"), entry("A", 4, "f", "new"), entry("A", 5, "f", "new"),
+    entry("B", 1, "f", "review", T0 + 3 * DAY),   -- not due
+    entry("B", 2, "f", "review", T0 - 2 * DAY),
+    { deck = "B", p = 3, k = "f", st = "review", due = T0 - DAY, sus = true },
+}
+local s = Session.new(list, T0, { new_left = { A = 2, B = 20 } })
+local left = s:left()
+ok(left.review == 2 and left.new == 2 and left.learn == 1, "sitting: siblings buried, paused and later left out, new limited")
+local first, kind = s:next(T0)
+ok(kind == "review" or kind == "new", "next: a review or a new card while the learning one waits")
+local seen = {}
+local now = T0
+local guard = 0
+while guard < 40 do
+    guard = guard + 1
+    local it = s:next(now)
+    if not it then break end
+    seen[#seen + 1] = it
+    local st = FSRS.answer({ st = it.st == "new" and "new" or "review", s = 5, d = 5, due = it.due or now, last = now - 5 * DAY,
+        reps = 1, lapses = 0 }, FSRS.GOOD, now)
+    if it.st == "learn" then st = { st = "review", due = now + 3 * DAY } end
+    s:answered(it, st, FSRS.GOOD, now)
+    now = now + 30
+end
+ok(s:left().all == 0, "the sitting ends")
+local learn_shown = false
+for _, it in ipairs(seen) do if it.deck == "A" and it.p == 2 then learn_shown = true end end
+ok(learn_shown, "the learning card is shown early once nothing else is left")
+-- undo puts the question back
+local s2 = Session.new({ entry("A", 9, "f", "new") }, T0, {})
+local q = s2:next(T0)
+s2:answered(q, FSRS.answer(FSRS.new(), 1, T0), FSRS.AGAIN, T0)
+ok(s2:left().learn == 1 and s2.again == 1, "Again keeps it in the sitting")
+local back_e = s2:undo()
+ok(back_e == q and s2:left().new == 1 and s2:left().learn == 0 and q.st == "new" and s2.again == 0,
+    "undo: the card is new again, first in line")
+-- learning cards later today: the sitting says when
+local s3 = Session.new({ entry("A", 1, "f", "learn", T0 + 2 * 3600) }, T0, {})
+local none, when = s3:next(T0)
+ok(none == nil and when == T0 + 2 * 3600, "next: nothing now, and when the next one comes")
+-- cramming asks everything, a miss again at the end
+local s4 = Session.new({ entry("A", 1, "f", "review", T0 + 9 * DAY), entry("A", 1, "r", "review", T0 + 9 * DAY) }, T0,
+    { cram = true })
+ok(s4:left().all == 2, "cram: every card, siblings too")
+local c1 = s4:next(T0)
+s4:answered(c1, { st = "review", due = T0 }, FSRS.AGAIN, T0)
+ok(s4:left().all == 2, "cram: a miss comes again")
+
+-- new cards started today count against the day
+local d = { new_per_day = 3 }
+Deck.noteStarted(d, T0); Deck.noteStarted(d, T0)
+ok(Deck.newLeft(d, T0) == 1 and Deck.newLeft(d, T0 + DAY) == 3, "newLeft: today's, and a fresh allowance tomorrow")
+Deck.unnoteStarted(d, T0)
+ok(Deck.newLeft(d, T0) == 2, "unnoteStarted: one back")
+
+-- forecast
+local fsum = { list = { { st = "review", due = T0 - DAY }, { st = "review", due = Deck.dayEnd(T0) + 10 },
+    { st = "new" }, { st = "review", due = Deck.dayEnd(T0) + 3 * DAY + 5, sus = true } } }
+local fc = Deck.forecast(fsum, T0, 7)
+ok(fc[1] == 1 and fc[2] == 1 and fc[5] == 0, "forecast: today with the late ones, then by day")
+
+-- the review log
+local Log = require("ink/cards/log")
+local lp = os.tmpname()
+os.remove(lp)
+Log.setPath(lp)
+Log.add(T0 - 2 * DAY, 3, "review", 5)
+Log.add(T0 - DAY, 1, "review", 4)
+Log.add(T0, 3, "new", 9)
+Log.add(T0 + 10, 4, "review", 3)
+Log.setPath(nil); Log.setPath(lp)   -- read back from the file
+ok(#Log.lines() == 4 and Log.streak(T0) == 3, "log: lines read back, a three day streak")
+local td = Log.today(T0 + 20)
+ok(td.n == 2 and td.secs == 12 and td.again == 0, "log: today's answers")
+ok(math.abs(Log.retention(30, T0 + 20) - 2 / 3) < 1e-6, "log: reviews remembered")
+Log.dropLast()
+ok(#Log.lines() == 3, "log: an undone answer goes")
+local days7 = Log.lastDays(7, T0)
+ok(#days7 == 7 and days7[7].n == 1 and days7[6].n == 1, "log: the last days")
+ok(Log.streak(T0 + 3 * DAY) == 0, "log: a missed day ends the streak")
+os.remove(lp)
+
+print(string.format("cards: %d checks, %d failures", checks, failures))
+os.exit(failures == 0 and 0 or 1)

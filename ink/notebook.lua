@@ -26,6 +26,16 @@ local function deepcopy(v)
 end
 Notebook.deepcopy = deepcopy
 
+-- A copy of a flashcard's card table for a copied page: what it asks and where
+-- it came from, but not what was remembered of it (the copy is a new card).
+function Notebook.freshCard(card)
+    if type(card) ~= "table" then return nil end
+    local c = deepcopy(card)
+    c.s, c.sus = nil, nil
+    c.t = Notebook.now()
+    return c
+end
+
 -- A blank page with the next free id, tied to PDF page `src` if given.
 function Notebook:newPage(src)
     local id = self.next_id or 1
@@ -58,7 +68,7 @@ function Notebook.forPdf(w, h, template, count)
 end
 
 -- The fields a page keeps besides its ops.
-local PAGE_FIELDS = { "id", "src", "created", "modified", "title", "star", "paper", "book" }
+local PAGE_FIELDS = { "id", "src", "created", "modified", "title", "star", "paper", "book", "card" }
 
 -- Normalise a loaded page: older files store a page as a bare ops array, newer
 -- ones as { ops = ..., src = ... }, and only the newest carry ids and times.
@@ -86,6 +96,8 @@ function Notebook.fromData(data)
         end
         nb.pages = pages
     end
+    -- a deck's settings (see ink/cards/deck.lua)
+    if type(data.deck) == "table" then nb.deck = deepcopy(data.deck) end
     nb.index = 1
     return nb
 end
@@ -159,6 +171,7 @@ function Notebook:duplicatePage()
     local p = self.pages[self.index]
     local copy = self:newPage(p.src)
     copy.ops, copy.title, copy.paper = deepcopy(p.ops), p.title, deepcopy(p.paper)
+    copy.card = Notebook.freshCard(p.card)
     table.insert(self.pages, self.index + 1, copy)
     self.index = self.index + 1
     return self.index
@@ -236,6 +249,7 @@ function Notebook:putPage(page, same_pdf, style, at)
     local copy = self:newPage(same_pdf and page.src or nil)
     style = style or page.paper
     copy.ops, copy.title, copy.star = deepcopy(page.ops or {}), page.title, page.star
+    copy.card = deepcopy(page.card)   -- (a card moved to another deck keeps what was learnt)
     copy.paper = (style and style ~= self.template.style) and style or nil
     at = math.max(1, math.min(#self.pages + 1, at or #self.pages + 1))
     table.insert(self.pages, at, copy)
