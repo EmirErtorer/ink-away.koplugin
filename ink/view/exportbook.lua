@@ -453,7 +453,10 @@ function InkAwayView:reflowBookSpec(o)
     local W, H = self.view.canvas_w, self.view.canvas_h
     local Blitbuffer = require("ffi/blitbuffer")
     local shot
-    local home = doc:getXPointer()
+    -- a fixed-page document (a comic, a DjVu) has no xpointer: go back by page
+    local ok, home = pcall(doc.getXPointer, doc)
+    if not ok then home = nil end
+    local home_page = not home and book:currentPage() or nil
     local pt = 72 / (Screen:getDPI() or 160)   -- px to points: a page as big as the reader's own
     local spec = { n = #pages, quality = 75, numbers = o.numbers, w = W, h = H,
         template = self:exportDress({ style = "blank" }),
@@ -469,7 +472,13 @@ function InkAwayView:reflowBookSpec(o)
         end,
         done = function()
             if shot then shot:free(); shot = nil end
-            quietly(function() book.ui:handleEvent(Event:new("GotoXPointer", home)) end)
+            quietly(function()
+                if home then
+                    book.ui:handleEvent(Event:new("GotoXPointer", home))
+                elseif home_page then
+                    book.ui:handleEvent(Event:new("GotoPage", home_page))
+                end
+            end)
             book._placed = nil
             if self.loadBookPage then
                 self:loadBookPage()
