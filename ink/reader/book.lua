@@ -1835,7 +1835,21 @@ function Book:addHighlight(sel)
         if not ok then logger.warn("Ink Away: could not save the highlight:", index) end
         return nil
     end
-    return ui.annotation.annotations[index]
+    local item = ui.annotation.annotations[index]
+    -- KOReader before 2025.08 saves a highlight in its default colour, whatever
+    -- the selection says: the pen's colour, put back as its colour menu would
+    -- (a PDF's annotation written again)
+    if item and sel.color and item.color ~= sel.color then
+        local pdf = ui.paging and hl.writePdfAnnotation
+        local done, err = pcall(function()
+            if pdf then hl:writePdfAnnotation("delete", item) end
+            item.color = sel.color
+            if pdf then hl:writePdfAnnotation("save", item) end
+        end)
+        if not done then logger.warn("Ink Away: could not give the highlight the pen's colour:", err) end
+        if ui.view and ui.view.resetHighlightBoxesCache then pcall(ui.view.resetHighlightBoxesCache, ui.view) end
+    end
+    return item
 end
 
 -- Take a highlight away again (undo).

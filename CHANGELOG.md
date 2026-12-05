@@ -42,6 +42,12 @@ versions marked *Prerelease* were test builds.
   or just lifted, a finger touch on the book is kept from it for its whole
   length, as on the notes. The pen tapping the book and a finger with the pen
   away still work it. Reported on Reddit.
+- Highlights made with the highlighter coming out yellow whatever the pen's
+  colour. KOReader before 2025.08 saves a new highlight in its default colour
+  and ignores the one it is given; Ink Away now gives it the pen's colour
+  afterwards (writing a PDF's annotation again). Separately, a PDF exported
+  from a book drew grey highlights and ones in your own colours in yellow;
+  they keep their colour now. Reported on Reddit.
 
 ## [4.6.0] - 2026-12-02
 

@@ -210,7 +210,7 @@ function InkAwayView:editableWork()
             local w = page(p)
             for _j, g in ipairs(Annots.convert(ops, { s = 1, ox = 0, oy = 0 })) do w.groups[#w.groups + 1] = g end
             for _j, h in ipairs(marks[p] or {}) do
-                local _c, hex = BookExport.colour(h.color)
+                local _c, hex = BookExport.colour(h.color, book.customColours and book:customColours())
                 w.marks[#w.marks + 1] = { pboxes = h.pboxes, drawer = h.drawer, color = hex, note = h.note }
             end
             if #ops > 0 then
@@ -388,6 +388,7 @@ function InkAwayView:pdfBookSpec(o)
     local pages = self:exportPageList()
     local items, marks = BookExport.inkByPage(book), BookExport.marksByPage(book)
     local picture = function(path) return BookInk.picturePath(book.sidecar, path) end
+    local custom = book.customColours and book:customColours()
     local W, H = self.view.canvas_w, self.view.canvas_h
     local doc
     local ok, d = pcall(function() return require("document/documentregistry"):openDocument(BookExport.pdfPath(book)) end)
@@ -410,7 +411,7 @@ function InkAwayView:pdfBookSpec(o)
         box = function(i) local g = geom(i); return g.pw, g.ph end,
         pages = function(i)
             local g = geom(i)
-            return BookExport.pageOps(items[pages[i]], marks[pages[i]], g.z, picture)
+            return BookExport.pageOps(items[pages[i]], marks[pages[i]], g.z, picture, custom)
         end,
         done = function() if doc then pcall(function() doc:close() end); doc = nil end end }
     if o.include_bg and doc then

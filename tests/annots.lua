@@ -107,6 +107,17 @@ do
         "a highlight is a highlighter line along its box's middle, as tall as the box")
     local under = BookExport.pageOps({}, { { drawer = "underscore", color = "red", pboxes = { { x = 0, y = 0, w = 10, h = 10 } } } }, 1)[1]
     ok(under.style == "solid" and under.pts[2] == 10, "an underline is a line along the box's foot")
+    -- a highlight's colour in the exported PDF (Reddit: highlights on PDFs always
+    -- yellow): grey ones, custom ones and exact ones keep theirs
+    local function hex(name, custom) local _c, h = BookExport.colour(name, custom); return h end
+    ok(hex("blue") == "#0066FF", "a reader's colour is its own")
+    ok(hex("gray") ~= "#FFFF00" and hex("gray") == "#AAAAAA", "a grey highlight is grey, not yellow")
+    ok(hex("ia_3366cc") == "#3366CC", "a colour Ink Away made keeps it without the reader's table")
+    ok(hex("mine", { mine = { code = "#123456" } }) == "#123456", "a custom colour of the reader's is its own")
+    ok(hex("#AB12CD") == "#AB12CD", "an exact colour is itself")
+    ok(hex(nil) == "#FFFF00" and hex("nonsense") == "#FFFF00", "none, or one nothing knows, is yellow")
+    local grey = BookExport.pageOps({}, { { drawer = "lighten", color = "gray", pboxes = { { x = 0, y = 0, w = 10, h = 10 } } } }, 1)[1]
+    ok(grey.color[1] == 0xAA and grey.color[3] == 0xAA, "the grey highlight's line on the page is grey")
 end
 
 print(("annots: %d checks, %d failures"):format(checks, failures))

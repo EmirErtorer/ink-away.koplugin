@@ -87,13 +87,22 @@ function BookExport.pages(book, scope, range, stride)
     return out
 end
 
--- A highlight's colour from the reader's own colour names: { r, g, b }, and
--- "#RRGGBB".
-local function highlightColour(name)
-    local B = require("ffi/blitbuffer")
-    local hex = name and B.HIGHLIGHT_COLORS and B.HIGHLIGHT_COLORS[name]
-    local r, g, b = tostring(hex or "#FFFF00"):match("^#(%x%x)(%x%x)(%x%x)")
-    if not r then return { 255, 255, 0 }, "#FFFF00" end
+-- The grey the reader highlights in on a grey screen ("gray").
+local GRAY = "#AAAAAA"
+
+-- A highlight's colour: { r, g, b }, and "#RRGGBB". Its name is one of the
+-- reader's colours, "gray", a custom colour of the reader's (`custom`, its
+-- table; one Ink Away made is "ia_rrggbb") or an exact colour; only a highlight
+-- with none, or one nothing knows, is yellow, the reader's default.
+local function highlightColour(name, custom)
+    local Palette = require("ink/reader/hlpalette")
+    local hex = Palette.hexOf(name, custom) or Palette.hex(name)
+    if not hex and type(name) == "string" then
+        if name == "gray" then hex = GRAY
+        elseif name:sub(1, 3) == "ia_" then hex = Palette.hex("#" .. name:sub(4)) end
+    end
+    hex = hex or "#FFFF00"
+    local r, g, b = hex:match("^#(%x%x)(%x%x)(%x%x)")
     return { tonumber(r, 16), tonumber(g, 16), tonumber(b, 16) }, hex
 end
 BookExport.colour = highlightColour
@@ -102,8 +111,9 @@ BookExport.colour = highlightColour
 -- size the page is drawn at; 1 for the page's own units). `items` are the book's
 -- ink items on the page (see inkByPage), `marks` the page's highlights, and
 -- `picture(path)` gives a placed picture's file (the book keeps its pictures
--- beside its ink, see ink/reader/bookink.lua).
-function BookExport.pageOps(items, marks, s, picture)
+-- beside its ink, see ink/reader/bookink.lua); `custom` is the reader's custom
+-- highlight colours.
+function BookExport.pageOps(items, marks, s, picture, custom)
     local ops = {}
     for _i, item in ipairs(items or {}) do
         local a = item.a
@@ -112,7 +122,7 @@ function BookExport.pageOps(items, marks, s, picture)
         ops[#ops + 1] = op
     end
     for _i, h in ipairs(marks or {}) do
-        local c = highlightColour(h.color)
+        local c = highlightColour(h.color, custom)
         for _j, b in ipairs(h.pboxes or {}) do
             -- a highlight is a highlighter line along the box's middle; an underline
             -- a thin line along its foot; a strikeout one through its middle
