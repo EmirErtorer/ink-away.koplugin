@@ -7079,6 +7079,27 @@ do
     view:onIaPan(nil, pos(x + 40, y + 1))
     ok(view._straight_at.x == x + 40, "straighten: a real move starts it again")
     lift(x + 2, y + 1)
+
+    -- #105: a see-through pen stays see-through: its line and box stay ink in its
+    -- own style (only ink is blended with the page), with the clean points
+    for _, pen in ipairs({ "highlighter", "felttip" }) do
+        view.canvas:setOps({})
+        view:choosePenType(pen); view:setTool("pen")
+        x, y = draw(line, true)
+        op = view.canvas.ops[1]
+        ok(op and op.kind == "ink" and op.style == pen and #op.pts == 4 and not view.capturing,
+            "straighten: a " .. pen .. " line held at its end stays " .. pen .. " ink, straight ("
+            .. tostring(op and op.kind) .. ", " .. tostring(op and op.style) .. ", " .. tostring(op and #op.pts) .. ")")
+        ok(require("ink/wash").isWash(op), "straighten: and is still blended with the page (" .. pen .. ")")
+        lift(x, y)
+        view.canvas:setOps({})
+        x, y = draw(fine, true)
+        op = view.canvas.ops[1]
+        ok(op and op.kind == "ink" and op.style == pen and op.pts[1] == op.pts[#op.pts - 1],
+            "straighten: a " .. pen .. " box becomes a closed straight path of the same pen")
+        lift(x, y)
+    end
+    view:choosePenType("solid"); view:setTool("pen")
     UIManager:close(view)
     UIManager.reset()
 end

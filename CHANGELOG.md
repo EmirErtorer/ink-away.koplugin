@@ -8,6 +8,13 @@ versions marked *Prerelease* were test builds.
 
 ## [Unreleased]
 
+### Fixed
+
+- A highlighter or marker line held still to straighten stays see-through
+  (#105). It became a shape when it snapped straight, and shapes are drawn
+  solid, so it covered the text under it. A see-through pen's line, box or
+  ellipse now stays ink of the same pen, with the straightened points.
+
 ## [4.6.0] - 2026-12-02
 
 Split screen with a notebook beside the book, highlights that go on over a page

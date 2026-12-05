@@ -14,6 +14,7 @@ local Pens = require("ink/pens")
 local Raster = require("ink/raster")
 local Recognize = require("ink/recognize")
 local Symmetry = require("ink/symmetry")
+local Wash = require("ink/wash")
 
 local Screen = Device.screen
 local WHITE = Blitbuffer.COLOR_WHITE
@@ -405,7 +406,9 @@ function InkAwayView:beautifyStroke(raw, committed)
     local min_size = Screen:scaleBySize(20) / (zoom > 0 and zoom or 1)
     local pts, shape = Recognize.detect(raw, { min_size = min_size })
     if not pts then return false end
-    if shape then
+    -- A see-through pen (highlighter, marker, watercolour) stays ink: only ink is
+    -- blended with the page (ink/wash.lua), so as a shape it would come out solid.
+    if shape and not Wash.isWash(committed) then
         -- A line, rectangle, ellipse or triangle becomes a real shape op, so it gets
         -- the same edit menu as a shape drawn with the tool. It keeps the pen's
         -- width, colour, opacity and symmetry.
@@ -417,8 +420,9 @@ function InkAwayView:beautifyStroke(raw, committed)
         committed.angle = 0
         committed.style, committed.seed, committed.pr = nil, nil, nil   -- ink-only fields; a shape ignores them
     else
-        -- any other straightened path (an L, a polygon) stays ink with the same
-        -- brush; only its points change (a pressure per old point no longer fits)
+        -- any other straightened path (an L, a polygon), or any path of a
+        -- see-through pen, stays ink with the same brush; only its points change
+        -- (a pressure per old point no longer fits)
         committed.pts, committed.pr = pts, nil
     end
     self:markDirty()
