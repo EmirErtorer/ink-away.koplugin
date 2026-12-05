@@ -143,8 +143,7 @@ function InkAwayView:openEraserSettings()
         -- shows while erasing; one too big for the strip is shown smaller
         local strip = Strip:new{ w = content_w - 2 * Screen:scaleBySize(3), h = Screen:scaleBySize(96) }
         local function preview()
-            local zoom = (self.view and self.view.zoom) or 1
-            local real = math.max(1, self.eraser_width * zoom)
+            local real = math.max(1, self.eraser_width * self:penZoom())
             local shown = math.min(real, strip.h - Screen:scaleBySize(8))
             strip.note = shown < real and string.format(_("shown at %d%%"), math.floor(shown / real * 100 + 0.5)) or nil
             strip:setImage(self:eraserSample(strip.w, strip.h, shown))

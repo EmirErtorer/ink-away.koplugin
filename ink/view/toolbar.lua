@@ -329,7 +329,7 @@ function InkAwayView:ensureUserIcons()
         local dst_dir = DataStorage:getDataDir() .. "/icons"
         if lfs.attributes(dst_dir, "mode") ~= "directory" then lfs.mkdir(dst_dir) end
         local src_dir = self:pluginDir() .. "ink/icons/"
-        for _, name in ipairs({ "pen", "eraser", "shape", "text", "image", "pan",
+        for _, name in ipairs({ "board", "string", "addcard", "whole", "pin", "pen", "eraser", "shape", "text", "image", "pan",
                                 "undo", "redo", "menu", "library", "file", "exit",
                                 "sh_line", "sh_rect", "sh_ellipse", "sh_triangle",
                                 "sh_curve", "sh_arrow", "sh_darrow", "sh_carrow", "sh_cdarrow",

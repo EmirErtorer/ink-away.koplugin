@@ -92,6 +92,9 @@ function Portable.apply(data, root, has)
             if type(page) == "table" then ops(page.ops) end
         end
     end
+    for _i, it in ipairs(type(data.items) == "table" and data.items or {}) do   -- (a board's)
+        if type(it) == "table" and it.k == "image" then it.path = fix(it.path) end
+    end
     for _i, k in ipairs(ONE) do if data[k] then data[k] = fix(data[k]) end end
     if type(data.template) == "table" and data.template.pdf_path then
         data.template.pdf_path = fix(data.template.pdf_path)

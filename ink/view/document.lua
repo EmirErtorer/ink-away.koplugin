@@ -39,6 +39,7 @@ local InkAwayView = {}
 
 -- The name shown for a kind of document.
 function InkAwayView:docKindLabel(kind)
+    if kind == "board" then return _("Board") end
     return kind == "notebook" and _("Notebook") or _("Drawing")
 end
 
@@ -289,6 +290,7 @@ function InkAwayView:openDocument(path)
         self:tell(_("Could not open that file.\n") .. tostring(err))
         return false
     end
+    if Project.isBoard(data) then self:showBoard(path); return false end
     self:leaveDocument()
     self.save_area = nil
     self.export_opts = type(data.export) == "table" and data.export or nil
@@ -313,6 +315,24 @@ function InkAwayView:openDocument(path)
     self:rememberDoc(path)
     self:syncNoteOpened(path)   -- (cloud sync: it must not be replaced while it is open)
     return true
+end
+
+-- A board has a screen of its own (ink/board/view.lua), over this one: the board at
+-- `path`, or a new one in folder `dir`. The document open here stays as it is.
+-- Returns the board's view.
+function InkAwayView:showBoard(path, dir)
+    self:flushPending()
+    self:saveDocument()
+    local ok, BoardView = pcall(require, "ink/board/view")
+    if not ok then
+        logger.warn("Ink Away: the board is unavailable:", BoardView)
+        self:tell(_("Could not open that file.\n") .. tostring(BoardView))
+        return nil
+    end
+    local view = BoardView:new{ open_path = path, new_dir = dir and (self:writableDir(dir)), kui = self.kui,
+        on_closed = function() if not self.closing then self:refreshLibrary() end end }
+    UIManager:show(view, "full")
+    return view
 end
 
 -- The document to show when Ink Away opens: the old session file of an earlier

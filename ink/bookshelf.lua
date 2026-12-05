@@ -175,6 +175,7 @@ local function isNotebook(path, mtime)
     local k = kinds[path]
     if k and k.mtime == mtime then return k.notebook end
     local nb = Library.isNotebookFile(path)
+    if not nb and Library.isBoardFile(path) then nb = nil end   -- (a board is on neither shelf)
     kinds[path] = { mtime = mtime, notebook = nb }
     return nb
 end
@@ -196,7 +197,8 @@ function Shelf.documents(root, drawings)
     local function walk(dir, depth)
         local folders, docs = Library.list(dir, root)
         for _, e in ipairs(docs) do
-            if isNotebookNow(e.path, e.mtime) ~= (drawings == true) then
+            local nb = isNotebookNow(e.path, e.mtime)
+            if nb ~= nil and nb ~= (drawings == true) then
                 out[#out + 1] = { path = e.path, name = Storage.stem(e.path), mtime = e.mtime }
             end
         end

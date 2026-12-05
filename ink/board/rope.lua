@@ -11,7 +11,7 @@ local abs, floor, max, min, sqrt = math.abs, math.floor, math.max, math.min, mat
 
 Rope.WIDTH = 4        -- a string's thickness, in card units (see Model.u)
 Rope.PIN = 15         -- a pin's width
-Rope.PIN_Y = 13       -- a pin's centre under its card's top edge
+Rope.PIN_Y = 3        -- a pin's centre under its card's top edge
 
 -- Where the string is held on a card: the middle of its top, under the edge.
 function Rope.pin(item, u)
@@ -50,10 +50,33 @@ function Rope.points(ax, ay, bx, by, u, zoom)
     return pts
 end
 
--- The middle of the curve, where its word goes.
-function Rope.middle(ax, ay, bx, by, u)
+-- Where a string's word goes: the middle of the longest part of it that shows
+-- between its two cards (a and b: boxes with x, y, w, h). The middle of the whole
+-- curve when the cards hide it all.
+function Rope.middle(ax, ay, bx, by, u, a, b)
     local cx, cy = Rope.bend(ax, ay, bx, by, u)
-    return (ax + 2 * cx + bx) / 4, (ay + 2 * cy + by) / 4
+    local function at(t)
+        local s = 1 - t
+        return s * s * ax + 2 * s * t * cx + t * t * bx, s * s * ay + 2 * s * t * cy + t * t * by
+    end
+    local function under(c, x, y) return c and x >= c.x and x <= c.x + c.w and y >= c.y and y <= c.y + c.h end
+    local from, best0, best1 = nil, 0, 1
+    local best = 0
+    local N = 32
+    for i = 0, N + 1 do
+        local hid = i > N
+        if not hid then
+            local x, y = at(i / N)
+            hid = under(a, x, y) or under(b, x, y)
+        end
+        if not hid then
+            from = from or i
+        elseif from then
+            if i - 1 - from > best then best, best0, best1 = i - 1 - from, from / N, (i - 1) / N end
+            from = nil
+        end
+    end
+    return at((best0 + best1) / 2)
 end
 
 -- The box of the curve, with room for its thickness.

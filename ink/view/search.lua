@@ -120,8 +120,8 @@ function InkAwayView:searchRow(hit)
     if hit.kind == "folder" then
         return "folder", hit.name, { string.format(_("Folder in %s"), place) }
     elseif hit.kind == "doc" then
-        return hit.nb and "notebook" or "pen", hit.name,
-            { string.format(hit.nb and _("Notebook in %s") or _("Drawing in %s"), place) }
+        return hit.nb and "notebook" or hit.board and "board" or "pen", hit.name,
+            { string.format(hit.nb and _("Notebook in %s") or hit.board and _("Board in %s") or _("Drawing in %s"), place) }
     end
     -- a page: its title over where it is, or where it is over the words found
     local where = hit.nb and string.format(_("%s \u{00B7} page %d"), hit.name, hit.page) or hit.name
@@ -200,6 +200,12 @@ function InkAwayView:openSearchResult(hit, from)
     end
     if not Storage.exists(hit.path) then
         self:showNotice(_("That document is no longer there."), 3)
+        return
+    end
+    if hit.board then   -- (over the library; on the card found)
+        local view = self:showBoard(hit.path)
+        local card = view and hit.kind == "page" and view.model:get(hit.id)
+        if card then view:showItem(card, true) end
         return
     end
     if self._overview then self._overview:close() end

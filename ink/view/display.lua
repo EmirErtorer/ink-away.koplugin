@@ -437,7 +437,7 @@ function InkAwayView:booxInkWant()
         if okr and r and r.w and r.w > 0 then exclude[#exclude + 1] = r end
     end
     return { limit = { { x = v.area_x, y = v.area_y, w = v.area_w, h = v.area_h } }, exclude = exclude,
-        width = math.max(1, (self.pen_width or 3) * (v.zoom or 1)), color = -16777216, style = 0,
+        width = math.max(1, (self.pen_width or 3) * self:penZoom()), color = -16777216, style = 0,
         posts = not (self._boox_contact or self._boox_rest_task) }
 end
 

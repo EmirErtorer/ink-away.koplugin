@@ -61,6 +61,12 @@ function InkAway:onDispatcherRegisterActions()
         title = _("Ink Away: book notes beside the book"),
         reader = true,
     })
+    Dispatcher:registerAction("inkaway_board", {
+        category = "none",
+        event = "InkAwayBoard",
+        title = _("Ink Away: the book's board"),
+        reader = true,
+    })
 end
 
 -- The Ink Away module of each KOReader screen (the file browser, each open book),
@@ -153,6 +159,7 @@ function InkAway:init()
             -- handwritten notes on the reader's highlights (see there)
             local nok, HlNotes = pcall(require, "ink/reader/hlnotes")
             if nok then pcall(HlNotes.install, self) end
+            pcall(self.book.installBoard, self.book)
             -- highlighting with the pen's button while reading (see there)
             local hok, PenHighlight = pcall(require, "ink/reader/penhighlight")
             if hok then
@@ -242,6 +249,9 @@ function InkAway:addToMainMenu(menu_items)
                   callback = function() self:onInkAwayBookNotes() end },
                 { text = _("Split screen: notes beside the book"), keep_menu_open = false,
                   callback = function() self:onInkAwayBookNotesSplit() end },
+                { text = _("Board: passages, notes and string"), keep_menu_open = false,
+                  help_text = _("A pinboard beside the book. Select a passage and choose Add to board, write on it, and tie things together with string."),
+                  callback = function() self:onInkAwayBoard() end },
                 { text = _("Export the book with its annotations\u{2026}"), keep_menu_open = false,
                   callback = function() self:onInkAwayExportBook() end },
                 { text = _("Open Ink Away"), keep_menu_open = false,
@@ -482,6 +492,12 @@ function InkAway:onInkAwayBookNotesSplit()
     return true
 end
 
+-- The book's board beside the book, laid out as last time.
+function InkAway:onInkAwayBoard()
+    if self.book then self.book:openBoard(true) end
+    return true
+end
+
 -- The reader is going to sleep: cloud sync sends what is waiting, if the person asked for that.
 function InkAway:onSuspend()
     local ok, SyncManager = pcall(require, "ink/sync/manager")
@@ -526,6 +542,8 @@ function InkAway:onReaderReady()
     -- a book loaded again for rooms is ready (whatever became of KOReader's own callback)
     local bok, Book = pcall(require, "ink/reader/book")
     if bok and Book.pending_reload and self.book then pcall(Book.finishReload, self.ui) end
+    -- a passage asked for on a board while this book was closed
+    if self.book then UIManager:nextTick(function() if self.book then pcall(self.book.arrived, self.book) end end) end
     -- two pages, for a book that shows them (with them off, nothing is installed)
     local two = self:twoPage()
     if two and two.mode ~= "off" then two:apply(true) end
@@ -583,9 +601,14 @@ function InkAway:openCanvas(library, path)
     local existing = {}
     for i = 1, #stack do
         local w = stack[i] and stack[i].widget
-        if w and w.name == "inkaway_view" then existing[#existing + 1] = w end
+        if w and (w.name == "inkaway_view" or w.name == "inkaway_board" and not w.book) then existing[#existing + 1] = w end
     end
     for _, w in ipairs(existing) do UIManager:close(w) end
+    if path and require("ink/library").isBoardFile(path) then   -- (a board has a screen of its own)
+        local board = require("ink/board/view"):new{ open_path = path, kui = self.ui }
+        UIManager:show(board)
+        return board
+    end
     local InkAwayView = require("ink/view")
     local view = InkAwayView:new{ show_library = library or nil, open_path = path, kui = self.ui }
     UIManager:show(view)

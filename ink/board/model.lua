@@ -91,6 +91,21 @@ local function opsBox(ops)
 end
 Model.opsBox = opsBox
 
+-- A copy of `item` with one more stroke on it. (The list's box is worked out from
+-- the last one: a card with a page of writing on it takes the next stroke as fast
+-- as an empty one.)
+function Model.withOp(item, op)
+    local ops = {}
+    for i, o in ipairs(item.ops or {}) do ops[i] = o end
+    ops[#ops + 1] = op
+    local b = opsBox(item.ops)
+    local x0, y0, x1, y1 = Canvas.opBox(op)
+    if b and x0 then
+        op_boxes[ops] = { min(b[1], x0), min(b[2], y0), max(b[3], x1), max(b[4], y1) }
+    end
+    return Model.with(item, { ops = ops })
+end
+
 -- Everything an item draws: its card and the writing that runs over its edge.
 function Model.box(item)
     local x0, y0, x1, y1 = huge, huge, -huge, -huge
@@ -104,7 +119,7 @@ function Model.box(item)
     return x0, y0, x1, y1
 end
 
--- The two pins of a string: ax, ay, bx, by; nil when a card of it is missing.
+-- The two pins of a string: ax, ay, bx, by, and its two cards; nil when a card of it is missing.
 -- `at(item)` may give an item's place while it is dragged.
 function Model:ends(s, at)
     local a, b = self:get(s.a), self:get(s.b)
@@ -112,7 +127,7 @@ function Model:ends(s, at)
     if at then a, b = at(a), at(b) end
     local ax, ay = Rope.pin(a, self.u)
     local bx, by = Rope.pin(b, self.u)
-    return ax, ay, bx, by
+    return ax, ay, bx, by, a, b
 end
 
 -- The box around everything on the board, strings with their sag and words
@@ -124,11 +139,11 @@ function Model:bounds(pad)
         x0, y0, x1, y1 = min(x0, a0), min(y0, b0), max(x1, a1), max(y1, b1)
     end
     for _i, s in ipairs(self.strings) do
-        local ax, ay, bx, by = self:ends(s)
+        local ax, ay, bx, by, a, b = self:ends(s)
         if ax then
             local a0, b0, a1, b1 = Rope.box(ax, ay, bx, by, self.u)
             if s.t then
-                local mx, my = Rope.middle(ax, ay, bx, by, self.u)
+                local mx, my = Rope.middle(ax, ay, bx, by, self.u, a, b)
                 local lw, lh = Model.labelSize(s.t, self.u)
                 a0, b0 = min(a0, mx - lw / 2), min(b0, my - lh / 2)
                 a1, b1 = max(a1, mx + lw / 2), max(b1, my + lh / 2)
@@ -521,10 +536,12 @@ end
 function Model:words()
     local t = {}
     for _i, it in ipairs(self.items) do
-        if type(it.t) == "string" and it.t ~= "" then t[#t + 1] = it.t end
+        if type(it.t) == "string" and it.t ~= "" then t[#t + 1] = { id = it.id, t = it.t } end
     end
-    for _i, s in ipairs(self.strings) do if type(s.t) == "string" and s.t ~= "" then t[#t + 1] = s.t end end
-    return table.concat(t, "\n")
+    for _i, s in ipairs(self.strings) do   -- (a string's word is found at one of its cards)
+        if type(s.t) == "string" and s.t ~= "" then t[#t + 1] = { id = s.a, t = s.t } end
+    end
+    return t
 end
 
 return Model

@@ -10,7 +10,8 @@ markers its exact rooms need, see ink/reader/rooms.lua, and room_marks 2 when
 inline elements carry them too; exact_marks the words wrapped in the book's edited copy
 for Make room on exact lines, see ink/reader/exactbook.lua; hl_notes the reader's
 highlights that have a handwritten note in the book's notes, by their date and time,
-with the KOReader note Ink Away gave them, see ink/reader/hlnotes.lua).
+with the KOReader note Ink Away gave them, see ink/reader/hlnotes.lua; board is the
+path of the book's board and board_marks its passages pinned there, see ink/board/book.lua).
 
 The folder is KOReader's. Ink Away only adds its own file to it and never
 touches the reader's files, so a book that already has a folder keeps
@@ -145,7 +146,8 @@ local function recoverAside(p, data)
                         back = back + 1
                     end
                 end
-                for _j, k in ipairs({ "notes", "rooms", "rooms_off", "rooms_ready", "room_marks", "exact_marks", "hl_notes" }) do
+                for _j, k in ipairs({ "notes", "rooms", "rooms_off", "rooms_ready", "room_marks", "exact_marks", "hl_notes",
+                        "board", "board_marks" }) do
                     if data[k] == nil and old[k] ~= nil then data[k] = old[k] end
                 end
                 local kept, m = p .. ".recovered", 1
@@ -225,7 +227,8 @@ local function encode(data)
         rooms_off = rooms and data.rooms_off or nil, rooms_ready = data.rooms_ready or nil,
         room_marks = data.rooms_ready and data.room_marks or nil,
         exact_marks = data.exact_marks and #data.exact_marks > 0 and data.exact_marks or nil,
-        hl_notes = data.hl_notes and next(data.hl_notes) and data.hl_notes or nil })   -- "return {...,}"
+        hl_notes = data.hl_notes and next(data.hl_notes) and data.hl_notes or nil,
+        board = data.board, board_marks = data.board_marks and #data.board_marks > 0 and data.board_marks or nil })   -- "return {...,}"
     local parts, costs, total = {}, {}, 0
     for i, item in ipairs(data.items) do
         parts[i], costs[i] = itemText(item)
@@ -330,18 +333,19 @@ function BookInk.merge(first_path, second_path)
         rooms_off = b.rooms_off, rooms_ready = (a.rooms_ready or b.rooms_ready) or nil,
         room_marks = math.max(a.room_marks or 0, b.room_marks or 0) > 0 and math.max(a.room_marks or 0, b.room_marks or 0) or nil,
         exact_marks = BookInk.mergeExact(b.exact_marks, a.exact_marks),
-        hl_notes = mergeMarks(a.hl_notes, b.hl_notes) })
+        hl_notes = mergeMarks(a.hl_notes, b.hl_notes),
+        board = b.board or a.board, board_marks = b.board and b.board_marks or a.board_marks })
 end
 
--- Is there anything to keep: ink, book notes, room made in the text, the
+-- Is there anything to keep: ink, book notes, a board, room made in the text, the
 -- markers the book was laid out with for rooms (it keeps them once it had one:
 -- see ink/reader/rooms.lua), or highlights with a handwritten note?
 function BookInk.empty(data)
-    return #data.items == 0 and not data.notes and not (data.rooms and #data.rooms > 0) and not data.rooms_ready
+    return #data.items == 0 and not data.notes and not data.board and not (data.rooms and #data.rooms > 0) and not data.rooms_ready
         and not (data.hl_notes and next(data.hl_notes)) and not (data.exact_marks and #data.exact_marks > 0)
 end
 
--- Keep it. One with no ink, no book notes and no room removes the files, so such
+-- Keep it. One with no ink, no book notes, no board and no room removes the files, so such
 -- a book leaves none. Returns whether it is kept.
 function BookInk.save(sidecar_dir, data)
     local p = BookInk.path(sidecar_dir)
@@ -439,6 +443,7 @@ local function merge(into, from)
     if (from.room_marks or 0) > (into.room_marks or 0) then into.room_marks = from.room_marks end
     into.hl_notes = mergeMarks(into.hl_notes, from.hl_notes)
     into.exact_marks = BookInk.mergeExact(into.exact_marks, from.exact_marks)
+    if not into.board then into.board, into.board_marks = from.board, from.board_marks end
     return into
 end
 

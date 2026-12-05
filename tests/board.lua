@@ -161,7 +161,9 @@ do
     ok(#r.items == 3 and r.items[1].t == b.items[1].t and r.items[1].src.xp0 == "/body/p[1]" and r.u == 1.75, "its cards")
     ok(#r.strings == 1 and r.strings[1].t == "why?" and r.strings[1].c[1] == 200, "its strings")
     ok(r.cam.z == 0.5 and r.next == b.next and r.items[3].ops[1].pts[4] == 5, "where it was looked at, and its ink")
-    ok(r:words():find("bright", 1, true) and r:words():find("why?", 1, true), "its words, for the search")
+    local w = r:words()
+    ok(#w == 2 and w[1].id == 1 and w[1].t:find("bright", 1, true) and w[2].id == 1 and w[2].t == "why?",
+        "its words, for the search")
     ok(#r:serialize(1072, 1448) == #s, "saved again it is as long")
 end
 do   -- damaged and newer files

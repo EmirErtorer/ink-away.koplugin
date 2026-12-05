@@ -536,7 +536,17 @@ function InkAwayView:collectDocumentPages(path, acc)
     local pages, templates, sources = acc.pages, acc.templates, acc.sources
     acc.places = acc.places or {}
     local item = { title = Storage.stem(Storage.baseName(path)), page = #pages + 1, kids = {} }
-    if Project.isNotebook(data) then
+    if Project.isBoard(data) then   -- its pages are pictures (see ink/board/export.lua)
+        local spec = require("ink/board/export").pages(require("ink/board/model").fromData(data), item.title)
+        for i = 1, spec.n do
+            pages[#pages + 1] = {}
+            acc.places[#pages] = { path = path }
+            sources[#pages] = { board = spec, page = i, first = #pages - i }
+        end
+        for _i, k in ipairs(spec.outline and spec.outline[1].kids or {}) do
+            item.kids[#item.kids + 1] = { title = k.title, page = item.page + k.page - 1 }
+        end
+    elseif Project.isNotebook(data) then
         local nb = Notebook.fromData(data)
         for i, page in ipairs(nb.pages) do
             pages[#pages + 1] = page.ops
@@ -588,6 +598,14 @@ function InkAwayView:pagesPdfSpec(acc, outline)
         if p.id then at[p.path .. "\0" .. p.id] = j end
     end
     local function links(j)
+        local b = acc.sources[j] and acc.sources[j].board
+        if b then
+            local out = {}
+            for _i, l in ipairs(b.links(acc.sources[j].page) or {}) do
+                out[#out + 1] = { x0 = l.x0, y0 = l.y0, x1 = l.x1, y1 = l.y1, page = acc.sources[j].first + l.page }
+            end
+            return out
+        end
         local here = acc.places[j] and acc.places[j].path
         return Links.pdfAnnots(acc.pages[j], H, function(to)
             local p = to.path or here
@@ -601,6 +619,7 @@ function InkAwayView:pagesPdfSpec(acc, outline)
     local function bg(j, s)
         local b = sources[j]
         if not b then return nil end
+        if b.board then return b.board.bg(b.page) end
         s = s or 1
         local img
         if b.pdf then
@@ -621,8 +640,25 @@ function InkAwayView:pagesPdfSpec(acc, outline)
     local function closeDocs()
         for _, doc in pairs(docs_open) do if doc then pcall(function() doc:close() end) end end
         docs_open = {}
+        for _i, b in pairs(sources) do if b.board then b.board.done() end end
     end
-    return { pages = pages, w = W, h = H, bg = bg, outline = outline, links = links,
+    -- (a board's pages are of their own size, and their words can be found)
+    local size, box, text
+    for _i, b in pairs(sources) do
+        if b.board then
+            local function of(name, otherwise)
+                return function(j)
+                    local from = sources[j] and sources[j].board
+                    if from then return from[name](sources[j].page) end
+                    return otherwise(j)
+                end
+            end
+            size = of("size", function() return W, H end)
+            box, text = of("box", function() return W, H end), of("text", function() end)
+            break
+        end
+    end
+    return { pages = pages, w = W, h = H, bg = bg, outline = outline, links = links, size = size, box = box, text = text,
         template = function(j) return templates[j] end, done = closeDocs }
 end
 

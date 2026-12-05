@@ -439,7 +439,7 @@ function InkAwayView:chooseImage()
         end
         add(self:sheetTitle(_("Add image"), content_w, _("Cancel"), closeSelf))
         add(vspan(16))
-        if not self:stickersInToolbar() then   -- (Settings put the stickers under Image)
+        if not (self.board or self:stickersInToolbar()) then   -- (Settings put the stickers under Image)
             add(self:actionButton(_("Stickers"), content_w, function()
                 closeSelf(); self:openStickers() end, nil, nil, "sticker"))
             hint(_("Notes, speech bubbles, marks and your own."))
@@ -471,7 +471,7 @@ function InkAwayView:chooseImage()
                 closeSelf(); self:startPageClip() end, nil, nil, "crop"))
             hint(_("Outline part of the page and copy it. Paste it with the lasso."))
         end
-        if not (self.notebook or self.reader_mode) then   -- a notebook's paper, or the book, is the background
+        if not (self.notebook or self.reader_mode or self.board) then   -- a notebook's paper, or the book, is the background
             add(vspan(14))
             add(self:actionButton(_("Background\u{2026}"), content_w, function()
                 closeSelf(); self:openBackground() end, nil, nil, "background"))
