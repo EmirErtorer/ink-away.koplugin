@@ -473,8 +473,10 @@ end
 -- showing draws the control, both without a full redraw.
 function InkAwayView:refreshFabRegion(r)
     if not r then return end
-    self._blit_rect = nil   -- blit the whole area, so the canvas under the
-                            -- control is restored, not just a stroke's rect
+    -- blit the whole area, so the canvas under the control is restored, not just a
+    -- stroke's rect (_full_blit: a sample that comes before the paint starts a new
+    -- rect, and what the samples before it drew would not show)
+    self._blit_rect, self._full_blit = nil, true
     local m = Screen:scaleBySize(4)
     UIManager:setDirty(self, "ui", GeomUI:new{
         x = r.x - m, y = r.y - m, w = r.w + 2 * m, h = r.h + 2 * m })
