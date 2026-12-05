@@ -56,6 +56,12 @@ versions marked *Prerelease* were test builds.
   darker while drawn). The same holds for other opaque, dark pens there
   (Acrylic, hatching, your own brushes, dark colours). Not yet checked on a
   Scribe. Reported on Reddit.
+- Scrolling the book in split screen does less work: the notes are painted
+  again with every step of the book, and filled their whole part with white
+  before drawing over it. They now fill only around the page: about a third
+  less per step (4 to 6 ms down to 3 to 4 ms on a desktop), the same pixels.
+  Lag on a Boox was reported on Reddit; the crash reported with it has not
+  been reproduced.
 
 ## [4.6.0] - 2026-12-02
 

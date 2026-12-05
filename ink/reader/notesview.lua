@@ -339,8 +339,22 @@ function NotesView:paintSurround(bb, x, y)
     local b = Screen:scaleBySize(2)
     if self.split then
         -- beside the book: only the notes' part, the reader paints the book's,
-        -- and the band between them with its grip
-        bb:paintRect(x + p.x, y + p.y, p.w, p.h, Blitbuffer.COLOR_WHITE)
+        -- and the band between them with its grip. White only around the
+        -- drawing area, which is blitted whole over its own part: the notes are
+        -- painted again with every repaint of the book (each step of a scroll),
+        -- and filling all of their part first was half of that paint
+        local v = self.view
+        local ax0, ay0 = math.max(p.x, v.area_x), math.max(p.y, v.area_y)
+        local ax1, ay1 = math.min(p.x + p.w, v.area_x + v.area_w), math.min(p.y + p.h, v.area_y + v.area_h)
+        if ax1 <= ax0 or ay1 <= ay0 then
+            bb:paintRect(x + p.x, y + p.y, p.w, p.h, Blitbuffer.COLOR_WHITE)
+        else
+            local white = Blitbuffer.COLOR_WHITE
+            if ay0 > p.y then bb:paintRect(x + p.x, y + p.y, p.w, ay0 - p.y, white) end
+            if ay1 < p.y + p.h then bb:paintRect(x + p.x, y + ay1, p.w, p.y + p.h - ay1, white) end
+            if ax0 > p.x then bb:paintRect(x + p.x, y + ay0, ax0 - p.x, ay1 - ay0, white) end
+            if ax1 < p.x + p.w then bb:paintRect(x + ax1, y + ay0, p.x + p.w - ax1, ay1 - ay0, white) end
+        end
         self:paintDivider(bb, x, y, nil, false)
         if self._divider_frac then self:paintDivider(bb, x, y, self._divider_frac, true) end
     else
