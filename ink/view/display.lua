@@ -902,11 +902,14 @@ function InkAwayView:renderViewRect(cx0, cy0, cx1, cy1)
     local scy1 = math.max(0, math.min(H, sy + math.ceil((cy1 - oy) / v.zoom)))
     local sw, sh = scx1 - scx0, scy1 - scy0
     if sw < 1 or sh < 1 then return end
-    -- where those pixels land in the area
-    local dx = ox + math.floor((scx0 - sx) * v.zoom)
-    local dy = oy + math.floor((scy0 - sy) * v.zoom)
-    local dw = math.max(1, math.floor(sw * v.zoom))
-    local dh = math.max(1, math.floor(sh * v.zoom))
+    -- where those pixels land in the area: from where the first lands to where
+    -- the last ends, so the piece always reaches the far edge of the rect asked
+    -- for (sized floor(sw * zoom) it could stop a pixel short, and a stroke's
+    -- live ink stayed in that last row or column)
+    local ex0, ey0 = math.floor((scx0 - sx) * v.zoom), math.floor((scy0 - sy) * v.zoom)
+    local dx, dy = ox + ex0, oy + ey0
+    local dw = math.max(1, math.ceil((scx1 - sx) * v.zoom) - ex0)
+    local dh = math.max(1, math.ceil((scy1 - sy) * v.zoom) - ey0)
     local bw = math.min(dw, v.area_w - dx)
     local bh = math.min(dh, v.area_h - dy)
     if bw < 1 or bh < 1 then return end

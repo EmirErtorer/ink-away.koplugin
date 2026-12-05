@@ -62,6 +62,10 @@ versions marked *Prerelease* were test builds.
   less per step (4 to 6 ms down to 3 to 4 ms on a desktop), the same pixels.
   Lag on a Boox was reported on Reddit; the crash reported with it has not
   been reproduced.
+- A stray line of ink a pixel off the end of a Ballpoint or Fountain stroke
+  (and the eraser's path) on a page shown smaller or bigger than its own size.
+  The part of the page drawn again as the pen lifted could stop a pixel short
+  of its edge, leaving the stroke's last row or column as it was drawn live.
 
 ## [4.6.0] - 2026-12-02
 
