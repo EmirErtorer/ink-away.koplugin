@@ -4,8 +4,8 @@ the notes (ink/reader/notesview.lua) or a board (ink/board/view.lua). Which part
 is whose, the band between them that a hold and a drag move, the side the
 toolbar is on, and whose touch is whose. Both views share the layout: a reader
 who moved the line finds it where it was left.
-Mixed into a view class with Split.into(Class); the view has `split` ("right" or
-"bottom", nil when it has the screen), `book`, `_panel` (its part of the screen)
+Mixed into a view class with Split.into(Class); the view has `split` ("right",
+"left" or "bottom": the view's side; nil when it has the screen), `book`, `_panel` (its part of the screen)
 and setSplit(side, force), which lays it out again.
 ]]
 
@@ -16,12 +16,14 @@ local UIManager = require("ui/uimanager")
 local Screen = Device.screen
 
 -- The settings: the layout last chosen ("bottom": the book above, "right": the
--- book on the left), the book's share of the screen in each (with "_bottom" or
--- "_right" after it), and the side the toolbar is on.
+-- book on the left, "left": on the right, for the left-handed), the book's share
+-- of the screen in each (with "_bottom", "_right" or "_left" after it), the side
+-- the toolbar is on, and the side last chosen side by side.
 local Split = {
     SIDE = "inkaway_notes_split",
     FRAC = "inkaway_notes_split_frac",
     BAR = "inkaway_notes_split_bar",
+    LR = "inkaway_notes_split_lr",
 }
 local FRAC_MIN, FRAC_MAX = 0.25, 0.75
 
@@ -39,8 +41,9 @@ function Split:dividerSize()
 end
 
 -- Beside the book: the book's part of the screen, the notes' and the band
--- between them (the book at the top left, where the reader's tap zones start),
--- for layout `side` and the book's share `frac`.
+-- between them, for layout `side` and the book's share `frac`. The book is at
+-- the top left, but with the view on the left (it is then drawn moved, see
+-- ink/reader/shift.lua).
 function Split:splitRects(side, frac)
     local W, H = self.screen_w, self.screen_h
     local D = self:dividerSize()
@@ -51,24 +54,37 @@ function Split:splitRects(side, frac)
             { x = 0, y = bh, w = W, h = D }
     end
     local bw = math.floor((W - D) * frac)
+    if (side or self.split) == "left" then
+        local nw = W - bw - D
+        return { x = nw + D, y = 0, w = bw, h = H }, { x = 0, y = 0, w = nw, h = H },
+            { x = nw, y = 0, w = D, h = H }
+    end
     return { x = 0, y = 0, w = bw, h = H }, { x = bw + D, y = 0, w = W - bw - D, h = H },
         { x = bw, y = 0, w = D, h = H }
 end
 
 -- The side of the notes the toolbar is on beside the book: the one chosen, else
--- across the top of notes under the book and down the left of notes beside it.
+-- across the top of notes under the book and down the side of notes beside it
+-- that is next to the book.
 function Split:splitBarSide(side)
     local saved = self:getSetting(Split.BAR)
     if saved == "top" or saved == "bottom" or saved == "left" or saved == "right" then return saved end
-    return (side or self.split) == "bottom" and "top" or "left"
+    side = side or self.split
+    if side == "bottom" then return "top" end
+    return side == "left" and "right" or "left"
 end
 
 -- The layout beside the book: the one last chosen, else the notes on the right
 -- on a landscape screen and under the book on a portrait one.
 function Split:splitSide()
     local saved = self:getSetting(Split.SIDE)
-    if saved == "right" or saved == "bottom" then return saved end
+    if saved == "right" or saved == "left" or saved == "bottom" then return saved end
     return self.screen_w > self.screen_h and "right" or "bottom"
+end
+
+-- The side of the book the view goes on side by side: the one last chosen there.
+function Split:splitLR()
+    return self:getSetting(Split.LR) == "left" and "left" or "right"
 end
 
 -- The band between the book and its notes (with the book's share `frac`, the
@@ -107,7 +123,9 @@ function Split:fracAt(pos)
     local total, at
     if self.split == "bottom" then total, at = self.screen_h - D, pos.y - D / 2
     else total, at = self.screen_w - D, pos.x - D / 2 end
-    return math.max(FRAC_MIN, math.min(FRAC_MAX, at / total))
+    local f = at / total
+    if self.split == "left" then f = 1 - f end   -- (the book is on the line's right)
+    return math.max(FRAC_MIN, math.min(FRAC_MAX, f))
 end
 
 -- Where the line would be with the book's share `frac`, while it is dragged.
@@ -187,11 +205,47 @@ function Split:splitGesture(ev)
         self._book_touch = not (r and p.x >= r.x and p.x < r.x + r.w and p.y >= r.y and p.y < r.y + r.h)
     end
     local to_book = self._book_touch
-    if ENDS[ev.ges] then self._book_touch = nil end
+    -- the writing hand resting on the book: with the pen down, hovering or just
+    -- lifted (or a palm seen), a finger contact on the book is kept from it for
+    -- its whole length, as on the view; the pen working the book still reaches
+    -- it (see fingerRejected)
+    if to_book and (ev.ges == "touch" or self._book_palm == nil) then
+        self._book_palm = self:fingerRejected(ev.pos)
+    end
+    local palm = to_book and (self._book_palm or self:fingerRejected(ev.pos))
+    if ENDS[ev.ges] then self._book_touch, self._book_palm = nil, nil end
+    if palm then return true end
     if not to_book then return false end
     local Event = require("ui/event")
+    -- (with the view on the left the book is drawn moved: its touches moved back)
+    local dx = self.book.readerX and self.book:readerX() or 0
+    if dx ~= 0 then ev = require("ink/reader/shift").gesture(ev, dx) end
     self.book.ui:handleEvent(Event:new("Gesture", ev))
     return true
+end
+
+-- The Layout rows of a split sheet: Stacked or Side by side, and side by side,
+-- which side the view is on (`side_label`). `relay(fn)` wraps a change so the
+-- view is laid out again; returns the rows (one or two), to be spaced by the sheet.
+function Split:splitLayoutRows(content_w, relay, side_label)
+    local _ = require("ink/l10n")
+    local stacked = self.split == "bottom"
+    local rows = { self:labelledRow(_("Layout"),
+        { { "bottom", _("Stacked") }, { "side", _("Side by side") } }, stacked and "bottom" or "side", content_w,
+        relay(function(v)
+            if v == "side" then v = self:splitLR() end
+            self:setSetting(Split.SIDE, v); self.split = v
+        end)) }
+    if not stacked then
+        -- (the left for the left-handed: the arm then lies over the view, not
+        -- over the book)
+        rows[#rows + 1] = self:labelledRow(side_label,
+            { { "left", _("Left") }, { "right", _("Right") } }, self.split, content_w,
+            relay(function(v)
+                self:setSetting(Split.LR, v); self:setSetting(Split.SIDE, v); self.split = v
+            end))
+    end
+    return rows
 end
 
 -- Add these to a view class.

@@ -591,6 +591,10 @@ msgid "All"
 msgstr "Tümü"
 
 #: ink/reader/inkview.lua
+msgid "All of this book's annotations will be deleted now, for good."
+msgstr "Bu kitabın tüm notları şimdi kalıcı olarak silinecek."
+
+#: ink/reader/inkview.lua
 msgid "All of this book's annotations will be deleted now. They wait in Ink Away's trash for 30 days in case you want them back."
 msgstr "Bu kitabın tüm notları şimdi silinecek. Geri isterseniz 30 gün boyunca Ink Away'in çöp kutusunda beklerler."
 
@@ -843,6 +847,10 @@ msgstr "Pano"
 #, lua-format
 msgid "Board in %s"
 msgstr "%s içinde pano"
+
+#: ink/board/sheets.lua
+msgid "Board side"
+msgstr "Panonun tarafı"
 
 #: main.lua
 msgid "Board: passages, notes and string"
@@ -1698,6 +1706,11 @@ msgstr "“%s” silinsin mi?"
 msgid "Deleted %s · gone for good in %d days"
 msgstr "%s silindi · %d gün sonra kalıcı olarak gider"
 
+#: ink/reader/inkview.lua
+#: ink/view/trash.lua
+msgid "Deleted for good"
+msgstr "Kalıcı olarak silindi"
+
 #: ink/view/library.lua
 #, lua-format
 msgid "Deleted notebooks, drawings, pictures and folders wait here for %d days."
@@ -2444,6 +2457,10 @@ msgstr "Dumanlı meşe"
 msgid "Fun"
 msgstr "Eğlence"
 
+#: ink/penset.lua
+msgid "Gel pen"
+msgstr "Jel kalem"
+
 #: ink/guide.lua
 #: ink/reader/inkview.lua
 #: ink/view/gestures.lua
@@ -2954,6 +2971,8 @@ msgstr "Demir ve paspartu"
 msgid "Isometric"
 msgstr "İzometrik"
 
+#: ink/view/library.lua
+#: ink/view/overview.lua
 #: ink/view/trash.lua
 msgid "It can't be brought back."
 msgstr "Geri getirilemez."
@@ -3044,6 +3063,10 @@ msgstr "İki orijinali de sakla"
 #: ink/view/settings.lua
 msgid "Keep colours in night mode"
 msgstr "Gece modunda renkleri koru"
+
+#: ink/view/trash.lua
+msgid "Keep deleted things in the trash"
+msgstr "Silinenleri çöp kutusunda tut"
 
 #: ink/view/library.lua
 msgid "Keep for (days)"
@@ -3145,8 +3168,7 @@ msgstr "Katman %1 / %2. Yeni çizim bu katmana gider."
 msgid "Layers"
 msgstr "Katmanlar"
 
-#: ink/board/sheets.lua
-#: ink/reader/notesview.lua
+#: ink/reader/split.lua
 msgid "Layout"
 msgstr "Düzen"
 
@@ -3157,6 +3179,7 @@ msgstr "Dışarıda bırak"
 #: ink/board/sheets.lua
 #: ink/reader/inkview.lua
 #: ink/reader/notesview.lua
+#: ink/reader/split.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
 msgid "Left"
@@ -3972,6 +3995,10 @@ msgstr "Notlar"
 #: ink/reader/notesview.lua
 msgid "Notes page"
 msgstr "Not sayfası"
+
+#: ink/reader/notesview.lua
+msgid "Notes side"
+msgstr "Notların tarafı"
 
 #: ink/view/library.lua
 msgid "Notes, pictures and passages, tied with string"
@@ -4880,6 +4907,7 @@ msgstr "%1 kullanmak için KOReader'ı yeniden başlatın"
 #: ink/board/sheets.lua
 #: ink/reader/inkview.lua
 #: ink/reader/notesview.lua
+#: ink/reader/split.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
 msgid "Right"
@@ -5262,8 +5290,7 @@ msgstr "İki sayfayı, açık bir basılı kitap gibi yan yana gösterir; tüm s
 msgid "Side button"
 msgstr "Yan düğme"
 
-#: ink/board/sheets.lua
-#: ink/reader/notesview.lua
+#: ink/reader/split.lua
 msgid "Side by side"
 msgstr "Yan yana"
 
@@ -5390,8 +5417,7 @@ msgstr "Kare"
 msgid "Stabilizer"
 msgstr "Sabitleyici"
 
-#: ink/board/sheets.lua
-#: ink/reader/notesview.lua
+#: ink/reader/split.lua
 msgid "Stacked"
 msgstr "Üst üste"
 
@@ -5449,6 +5475,7 @@ msgstr "Değişen bir defteri her kapattığınızda arka planda bir eşitleme b
 msgid "Sticker options"
 msgstr "Çıkartma seçenekleri"
 
+#: ink/board/sheets.lua
 #: ink/view/images.lua
 #: ink/view/stickers.lua
 #: ink/view/toolbar.lua
@@ -6710,6 +6737,10 @@ msgstr "Sayfa ekrandan geniş yakınlaştırılmışsa yana kaydırmalar sayfay�
 msgid "When the reader goes to sleep"
 msgstr "Okuyucu uykuya geçtiğinde"
 
+#: ink/view/trash.lua
+msgid "When this is off, what you delete is gone at once."
+msgstr "Bu kapalıyken sildiğin her şey hemen gider."
+
 #: ink/guide.lua
 msgid "Where to start"
 msgstr "Nereden başlamalı"
@@ -7003,6 +7034,11 @@ msgstr "“%s” zaten var. Değiştirilsin mi?"
 #, lua-format
 msgid "“%s” goes to the trash for %d days."
 msgstr "“%s” çöp kutusuna taşınır ve orada %d gün kalır."
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "“%s” is deleted for good."
+msgstr "“%s” kalıcı olarak silinir."
 
 #: ink/view/document.lua
 #, lua-format

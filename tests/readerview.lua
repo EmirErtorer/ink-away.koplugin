@@ -742,6 +742,31 @@ do
     view:nbAddPage()
     view:closeCanvas()
     ok(saved() == "3:1 -:1 7:0 -:1", "notes: an empty chapter page goes with the empty page added after it (" .. saved() .. ")")
+
+    -- notes written on a landscape tablet, opened in the window on this portrait
+    -- reader: the page keeps its size and shows whole, nothing cut off and no
+    -- band of nothing under it (Reddit: book notes from a tablet on a Scribe)
+    local Notebook = require("ink/notebook")
+    local data = Project.load(book.linked)
+    local TW, TH = 2560, 1600
+    data.w, data.h = TW, TH
+    data.pages[1].ops = { { kind = "ink", width = 6, alpha = 255, pts = { TW - 60, TH - 60, TW - 20, TH - 20 } } }
+    local tnb = Notebook.fromData(data)
+    ok(Project.saveNotebook(tnb, book.linked), "notes: a notebook from a tablet written")
+    chapter(3, "Chapter Three")
+    view = open()
+    local v = view.view
+    ok(view.nb_fit and v.canvas_w == TW and v.canvas_h == TH and view.canvas_bb:getWidth() == TW
+        and view.canvas_bb:getHeight() == TH,
+        "notes: a tablet's page keeps its size in the window (" .. v.canvas_w .. "x" .. v.canvas_h .. ")")
+    ok(math.abs(v.area_w / v.area_h - TW / TH) < 0.01 and v.area_x >= 0 and v.area_x + v.area_w <= W
+        and v.area_y >= 0 and v.area_y + v.area_h <= H,
+        "notes: the window has the page's shape, on the screen (" .. v.area_w .. "x" .. v.area_h .. ")")
+    local InkGeom = require("ink/geom")
+    local sx, sy = InkGeom.toScreen(v, TW - 20, TH - 20)
+    ok(sx <= v.area_x + v.area_w + 1 and sy <= v.area_y + v.area_h + 1,
+        "notes: its bottom right corner shows (" .. math.floor(sx) .. "," .. math.floor(sy) .. ")")
+    view:closeCanvas()
 end
 
 -- Book notes beside the book (#98): the notes take one half, the book is laid
@@ -755,11 +780,19 @@ do
     function book:notesPath() return self.linked end
     function book:setNotesPath(path) self.linked = path end
     function book:snapshot(bb) bb:fill(BB.COLOR_WHITE) end
-    function book:setReaderArea(w, h) self.areas[#self.areas + 1] = w and (w .. "x" .. h) or "full"; return true end
+    function book:setReaderArea(w, h, x)
+        self.areas[#self.areas + 1] = w and (w .. "x" .. h) or "full"
+        self.x = w and x or 0
+        return true
+    end
+    function book:readerX() return self.x or 0 end
     function book:turn(dir) self.turns[#self.turns + 1] = dir end
     function book:setSplitNotebook(path) self.split_nb = path end
     book.ui = { got = {} }
-    function book.ui:handleEvent(ev) self.got[#self.got + 1] = ev.args and ev.args[1] and ev.args[1].ges or ev.handler end
+    function book.ui:handleEvent(ev)
+        self.got[#self.got + 1] = ev.args and ev.args[1] and ev.args[1].ges or ev.handler
+        self.last_pos = ev.args and ev.args[1] and ev.args[1].pos
+    end
     G_reader_settings.data.inkaway_notes_split = nil
     UIManager.reset()
     package.loaded["ink/view"] = nil
@@ -796,6 +829,27 @@ do
     view:onGesture({ ges = "tap", pos = { x = 300, y = 200 } })
     view:onGesture({ ges = "tap", pos = { x = v.area_x + 50, y = v.area_y + 50 } })
     ok(#book.ui.got == got0 + 2, "split: a tap on the notes right after one on the book is the notes'")
+    -- the writing hand resting on the book (Reddit: words looked up while
+    -- writing on a Scribe): kept from the reader while the pen is near, for the
+    -- whole contact, as on the notes; the pen itself still works the book
+    local pr0, rf0 = view.palm_reject, view._reject_finger
+    view.palm_reject, view._reject_finger = true, true
+    got0 = #book.ui.got
+    view:onGesture({ ges = "touch", pos = { x = 300, y = 200 } })
+    view._reject_finger = false   -- the pen lifts before the hold comes
+    view:onGesture({ ges = "hold", pos = { x = 300, y = 200 } })
+    view:onGesture({ ges = "hold_release", pos = { x = 300, y = 200 } })
+    ok(#book.ui.got == got0, "split: a palm on the book while writing never reaches the reader")
+    view._reject_finger = true
+    view._pen_ui = { x0 = 300, y0 = 200, x = 300, y = 200 }
+    view:onGesture({ ges = "touch", pos = { x = 300, y = 200 } })
+    view:onGesture({ ges = "tap", pos = { x = 300, y = 200 } })
+    ok(#book.ui.got == got0 + 2, "split: the pen tapping the book is the reader's")
+    view._pen_ui, view._reject_finger = nil, false
+    view:onGesture({ ges = "touch", pos = { x = 300, y = 200 } })
+    view:onGesture({ ges = "tap", pos = { x = 300, y = 200 } })
+    ok(#book.ui.got == got0 + 4, "split: with the pen away a finger on the book is the reader's")
+    view.palm_reject, view._reject_finger = pr0, rf0
     -- page buttons turn the book
     view:onIaKeyFwd(); view:onIaKeyBack()
     ok(book.turns[1] == 1 and book.turns[2] == -1, "split: the page turn buttons turn the book's pages")
@@ -860,9 +914,43 @@ do
     ok(view.view.canvas_w < view.view.canvas_h, "split: a tall half of notes gets a portrait page")
     ok(view.view.canvas_w * view.view.zoom <= view.view.area_w + 1, "split: never wider than its room")
     ok(G_reader_settings.data.inkaway_notes_split_frac_right == nil, "split: each layout keeps its own share")
-    view:openSplitSheet()
-    pressIn(view._split_sheet, "Right")
+    -- (the sheet has a Right for the notes' side too: the toolbar's chosen here)
+    G_reader_settings.data.inkaway_notes_split_bar = "right"
+    view:setSplit(view.split, true)
     ok(view._vb_side == "right" and view._bar_x + view._vb_thick == W, "split: the toolbar can go down the right")
+    G_reader_settings.data.inkaway_notes_split_bar = nil
+    -- the notes on the left, for the left-handed (Reddit): the book laid out
+    -- in the right part and drawn there, its touches moved back to it
+    view:openSplitSheet()
+    ok(hasText(view._split_sheet, "Notes side"), "split: side by side offers the notes' side")
+    view:closeSheet("_split_sheet")
+    G_reader_settings.data.inkaway_notes_split_lr = "left"
+    view:setSplit("left")
+    local nw = W - math.floor((W - D) / 2) - D
+    ok(view.split == "left" and book.areas[#book.areas] == math.floor((W - D) / 2) .. "x" .. H and book.x == nw + D,
+        "split: notes on the left lay the book out in the right half, drawn there")
+    ok(view.view.area_x + view.view.area_w <= nw and view._vb_side == "right",
+        "split: the notes on the left, their toolbar next to the book")
+    local gl = #book.ui.got
+    view:onGesture({ ges = "touch", pos = { x = W - 50, y = 300 } })
+    view:onGesture({ ges = "tap", pos = { x = W - 50, y = 300 } })
+    ok(#book.ui.got == gl + 2 and book.ui.last_pos and book.ui.last_pos.x == W - 50 - book.x
+        and book.ui.last_pos.y == 300, "split: a tap on the book reaches the reader where it is on its page")
+    view:onGesture({ ges = "tap", pos = { x = 60, y = 300 } })
+    ok(#book.ui.got == gl + 2, "split: a tap on the notes on the left is the notes'")
+    local _bl, _pl, band_l = view:splitRects()
+    ok(view:dividerHit({ x = band_l.x + 2, y = 400 }) and not view:dividerHit({ x = W - 50, y = 400 }),
+        "split: the line between them is where the notes end")
+    local fl = view:fracAt({ x = math.floor(W * 0.3), y = 400 })
+    ok(fl > 0.65 and fl < 0.75, "split: dragging the line left gives the book more (" .. fl .. ")")
+    -- Stacked and back: side by side comes back with the notes on the left
+    view:setSplit("bottom")
+    ok(book.x == 0, "split: stacked, the book is drawn at the left again")
+    view:openSplitSheet()
+    pressIn(view._split_sheet, "Side by side")
+    ok(view.split == "left", "split: side by side keeps the notes' side chosen")
+    G_reader_settings.data.inkaway_notes_split_lr = nil
+    view:setSplit("right")
     view:openSplitSheet()
     pressIn(view._split_sheet, "Landscape")
     ok(view.view.canvas_w > view.view.canvas_h, "split: the page can be turned landscape")

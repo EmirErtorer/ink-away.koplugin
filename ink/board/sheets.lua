@@ -758,8 +758,7 @@ function BoardView:openBoardSheet()
             add(self:actionButton(_("Pens and input\u{2026}"), content_w, function() close(); self:openPenInput() end, false, nil, "pen"))
         end
         if self.split then
-            add(self:labelledRow(_("Layout"), { { "bottom", _("Stacked") }, { "right", _("Side by side") } }, self.split, content_w,
-                relay(function(v) self:setSetting(Split.SIDE, v); self.split = v end)), 16)
+            for i, w in ipairs(self:splitLayoutRows(content_w, relay, _("Board side"))) do add(w, i == 1 and 16 or 12) end
         end
         add(self:sheetLabel(_("Toolbar side"), true), 12)
         if self.split then

@@ -487,7 +487,8 @@ end
 -- Ask before something goes to the trash: the item called `label` (a folder
 -- with `is_folder`), or the page shown when there is no label. on_ok() deletes.
 function InkAwayView:askDelete(label, is_folder, on_ok)
-    local days = string.format(_("It stays in the trash for %d days."), require("ink/trash").KEEP_DAYS)
+    local days = self:trashOn() and string.format(_("It stays in the trash for %d days."), require("ink/trash").KEEP_DAYS)
+        or _("It can't be brought back.")
     self:ask{
         title = not label and _("Delete this page?") or string.format(_("Delete \u{201C}%s\u{201D}?"), label),
         text = is_folder and (_("The folder and everything in it go.") .. " " .. days) or days,

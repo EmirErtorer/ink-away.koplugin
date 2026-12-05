@@ -604,7 +604,7 @@ function InkAwayView:openPenInput()
         -- any Android reader: only what changed goes to the screen (see ink/androidwindow.lua)
         if self:onAndroid() then
             add(vspan(10))
-            add(ToggleRow:new{ label = _("Lighter screen updates"), is_on = self:getSetting("inkaway_android_partial", true) ~= false,
+            add(ToggleRow:new{ label = _("Lighter screen updates"), is_on = self:androidPartialOn(),
                 width = content_w, parent = menu, callback = function(on)
                     self:setSetting("inkaway_android_partial", on)
                     if on then self:startAndroidWindow() else self:stopAndroidWindow() end

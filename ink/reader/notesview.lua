@@ -4,7 +4,8 @@ page being read, with the book still showing around it. It is the canvas
 itself, laid out small:
 
   * the page is the notebook's real page (the size of the screen, as every Ink
-    Away page), shown whole at about two thirds of its size, so what is written
+    Away page, or its own size when the notebook came from another reader),
+    shown whole at about two thirds of the screen's size, so what is written
     in the window is the same page the app shows; Fullscreen turns this same
     view into the normal app, with nothing reopened;
   * the narrow toolbar down the left (ink/reader/vbar.lua), a strip with the
@@ -47,7 +48,7 @@ local NotesView = InkAwayView:extend{
     book = nil,          -- ink/reader/book.lua
     behind_bb = nil,     -- the book's page as it was, shown around the window
     highlight = nil,     -- opened on a highlight's note: Book:highlightKey
-    split = nil,         -- beside the book (#98): "right" or "bottom", the book in the rest
+    split = nil,         -- beside the book (#98): the notes' side, "right", "left" or "bottom"; the book in the rest
     other_path = nil,    -- beside the book: another notebook of the library instead of the book's notes
 }
 
@@ -143,16 +144,19 @@ end
 function NotesView:layoutWindow()
     if self.split then return self:layoutSplit() end
     local W, H = self.screen_w, self.screen_h
+    -- the page: the screen's size, or its own when the notebook came from another
+    -- reader (it keeps its size, see pageNeedsFit), shown whole either way
+    local cw, ch = self.view and self.view.canvas_w or W, self.view and self.view.canvas_h or H
     local strip = Screen:scaleBySize(30)
-    local z = math.min(SCALE, (H * 0.94 - strip) / H)
+    local z = math.min(SCALE * W / cw, SCALE * H / ch, (H * 0.94 - strip) / ch)
     for _pass = 1, 2 do
-        self._panel_h = math.floor(H * z) + strip
+        self._panel_h = math.floor(ch * z) + strip
         self:buildToolbar()
-        local room = (W * 0.96 - self._bar_w) / W   -- the toolbar beside the page must fit too
+        local room = (W * 0.96 - self._bar_w) / cw   -- the toolbar beside the page must fit too
         if z <= room then break end
         z = room
     end
-    local aw, ah = math.floor(W * z), math.floor(H * z)
+    local aw, ah = math.floor(cw * z), math.floor(ch * z)
     local pw, ph = self._bar_w + aw, strip + ah
     local px, py = math.floor((W - pw) / 2), math.floor((H - ph) / 2)
     self._panel = { x = px, y = py, w = pw, h = ph }
@@ -160,8 +164,8 @@ function NotesView:layoutWindow()
     self._bar_x, self._bar_y = px, py
     self.view = {
         area_x = px + self._bar_w, area_y = py + strip, area_w = aw, area_h = ah,
-        canvas_w = W, canvas_h = H,
-        zoom = math.min(aw / W, ah / H), pan_x = 0, pan_y = 0,
+        canvas_w = cw, canvas_h = ch,
+        zoom = math.min(aw / cw, ah / ch), pan_x = 0, pan_y = 0,
     }
     self.zoom_min = self.view.zoom
     InkGeom.clampPan(self.view)
@@ -281,8 +285,22 @@ function NotesView:paintSurround(bb, x, y)
     local b = Screen:scaleBySize(2)
     if self.split then
         -- beside the book: only the notes' part, the reader paints the book's,
-        -- and the band between them with its grip
-        bb:paintRect(x + p.x, y + p.y, p.w, p.h, Blitbuffer.COLOR_WHITE)
+        -- and the band between them with its grip. White only around the
+        -- drawing area, which is blitted whole over its own part: the notes are
+        -- painted again with every repaint of the book (each step of a scroll),
+        -- and filling all of their part first was half of that paint
+        local v = self.view
+        local ax0, ay0 = math.max(p.x, v.area_x), math.max(p.y, v.area_y)
+        local ax1, ay1 = math.min(p.x + p.w, v.area_x + v.area_w), math.min(p.y + p.h, v.area_y + v.area_h)
+        if ax1 <= ax0 or ay1 <= ay0 then
+            bb:paintRect(x + p.x, y + p.y, p.w, p.h, Blitbuffer.COLOR_WHITE)
+        else
+            local white = Blitbuffer.COLOR_WHITE
+            if ay0 > p.y then bb:paintRect(x + p.x, y + p.y, p.w, ay0 - p.y, white) end
+            if ay1 < p.y + p.h then bb:paintRect(x + p.x, y + ay1, p.w, p.y + p.h - ay1, white) end
+            if ax0 > p.x then bb:paintRect(x + p.x, y + ay0, ax0 - p.x, ay1 - ay0, white) end
+            if ax1 < p.x + p.w then bb:paintRect(x + ax1, y + ay0, p.x + p.w - ax1, ay1 - ay0, white) end
+        end
         self:paintDivider(bb, x, y, nil, false)
         if self._divider_frac then self:paintDivider(bb, x, y, self._divider_frac, true) end
     else
@@ -417,7 +435,7 @@ function NotesView:setSplit(side, force)
     local book = self.book
     if side then
         local area = self:splitRects(side)
-        if not book:setReaderArea(area.w, area.h) then
+        if not book:setReaderArea(area.w, area.h, area.x) then
             self:showNotice(_("This book can't be shown beside its notes."), 2)
             return
         end
@@ -478,9 +496,10 @@ function NotesView:openSplitSheet()
             self:actionButton(self.other_path and Storage.stem(self.other_path) or _("Another notebook\u{2026}"), half,
                 function() close(); self:chooseOtherNotebook() end, self.other_path ~= nil, nil, "notebook")))
         table.insert(g, vspan(14))
-        table.insert(g, self:labelledRow(_("Layout"),
-            { { "bottom", _("Stacked") }, { "right", _("Side by side") } }, self.split, content_w,
-            relay(function(v) self:setSetting(Split.SIDE, v); self.split = v end)))
+        for i, w in ipairs(self:splitLayoutRows(content_w, relay, _("Notes side"))) do
+            if i > 1 then table.insert(g, vspan(12)) end
+            table.insert(g, w)
+        end
         table.insert(g, vspan(12))
         -- (four sides: a row of their own, so each name fits)
         table.insert(g, self:sheetLabel(_("Toolbar side"), true))

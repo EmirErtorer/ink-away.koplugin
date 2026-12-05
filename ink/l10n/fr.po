@@ -591,6 +591,10 @@ msgid "All"
 msgstr "Tout"
 
 #: ink/reader/inkview.lua
+msgid "All of this book's annotations will be deleted now, for good."
+msgstr "Toutes les annotations de ce livre vont être supprimées définitivement."
+
+#: ink/reader/inkview.lua
 msgid "All of this book's annotations will be deleted now. They wait in Ink Away's trash for 30 days in case you want them back."
 msgstr "Toutes les annotations de ce livre vont être supprimées. Elles restent 30 jours dans la corbeille d’Ink Away au cas où vous les voudriez."
 
@@ -843,6 +847,10 @@ msgstr "Tableau"
 #, lua-format
 msgid "Board in %s"
 msgstr "Tableau dans %s"
+
+#: ink/board/sheets.lua
+msgid "Board side"
+msgstr "Côté du tableau"
 
 #: main.lua
 msgid "Board: passages, notes and string"
@@ -1698,6 +1706,11 @@ msgstr "Supprimer « %s » ?"
 msgid "Deleted %s · gone for good in %d days"
 msgstr "%s supprimé · disparaît définitivement dans %d jours"
 
+#: ink/reader/inkview.lua
+#: ink/view/trash.lua
+msgid "Deleted for good"
+msgstr "Supprimé définitivement"
+
 #: ink/view/library.lua
 #, lua-format
 msgid "Deleted notebooks, drawings, pictures and folders wait here for %d days."
@@ -2444,6 +2457,10 @@ msgstr "Chêne fumé"
 msgid "Fun"
 msgstr "Détente"
 
+#: ink/penset.lua
+msgid "Gel pen"
+msgstr "Stylo gel"
+
 #: ink/guide.lua
 #: ink/reader/inkview.lua
 #: ink/view/gestures.lua
@@ -2954,6 +2971,8 @@ msgstr "Fer et passe-partout"
 msgid "Isometric"
 msgstr "Isométrique"
 
+#: ink/view/library.lua
+#: ink/view/overview.lua
 #: ink/view/trash.lua
 msgid "It can't be brought back."
 msgstr "Il est impossible de le récupérer."
@@ -3044,6 +3063,10 @@ msgstr "Garder les deux originaux"
 #: ink/view/settings.lua
 msgid "Keep colours in night mode"
 msgstr "Garder les couleurs en mode nuit"
+
+#: ink/view/trash.lua
+msgid "Keep deleted things in the trash"
+msgstr "Garder ce qui est supprimé dans la corbeille"
 
 #: ink/view/library.lua
 msgid "Keep for (days)"
@@ -3145,8 +3168,7 @@ msgstr "Calque %1 sur %2. Un nouveau dessin va sur ce calque."
 msgid "Layers"
 msgstr "Calques"
 
-#: ink/board/sheets.lua
-#: ink/reader/notesview.lua
+#: ink/reader/split.lua
 msgid "Layout"
 msgstr "Disposition"
 
@@ -3157,6 +3179,7 @@ msgstr "Les laisser de côté"
 #: ink/board/sheets.lua
 #: ink/reader/inkview.lua
 #: ink/reader/notesview.lua
+#: ink/reader/split.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
 msgid "Left"
@@ -3972,6 +3995,10 @@ msgstr "Notes"
 #: ink/reader/notesview.lua
 msgid "Notes page"
 msgstr "Page de notes"
+
+#: ink/reader/notesview.lua
+msgid "Notes side"
+msgstr "Côté des notes"
 
 #: ink/view/library.lua
 msgid "Notes, pictures and passages, tied with string"
@@ -4880,6 +4907,7 @@ msgstr "Redémarrez KOReader pour utiliser %1"
 #: ink/board/sheets.lua
 #: ink/reader/inkview.lua
 #: ink/reader/notesview.lua
+#: ink/reader/split.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
 msgid "Right"
@@ -5262,8 +5290,7 @@ msgstr "Affiche deux pages côte à côte, comme un livre imprimé ouvert, même
 msgid "Side button"
 msgstr "Bouton latéral"
 
-#: ink/board/sheets.lua
-#: ink/reader/notesview.lua
+#: ink/reader/split.lua
 msgid "Side by side"
 msgstr "Côte à côte"
 
@@ -5390,8 +5417,7 @@ msgstr "Carré"
 msgid "Stabilizer"
 msgstr "Stabilisateur"
 
-#: ink/board/sheets.lua
-#: ink/reader/notesview.lua
+#: ink/reader/split.lua
 msgid "Stacked"
 msgstr "Empilés"
 
@@ -5449,6 +5475,7 @@ msgstr "Lance une synchronisation en arrière-plan chaque fois que vous fermez u
 msgid "Sticker options"
 msgstr "Options des autocollants"
 
+#: ink/board/sheets.lua
 #: ink/view/images.lua
 #: ink/view/stickers.lua
 #: ink/view/toolbar.lua
@@ -6710,6 +6737,10 @@ msgstr "Quand la page est zoomée plus large que l’écran, les balayages laté
 msgid "When the reader goes to sleep"
 msgstr "Quand la liseuse se met en veille"
 
+#: ink/view/trash.lua
+msgid "When this is off, what you delete is gone at once."
+msgstr "Désactivé, ce que vous supprimez disparaît aussitôt."
+
 #: ink/guide.lua
 msgid "Where to start"
 msgstr "Par où commencer"
@@ -7003,6 +7034,11 @@ msgstr "« %s » existe déjà. Le remplacer ?"
 #, lua-format
 msgid "“%s” goes to the trash for %d days."
 msgstr "« %s » va dans la corbeille pour %d jours."
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "“%s” is deleted for good."
+msgstr "« %s » est supprimé définitivement."
 
 #: ink/view/document.lua
 #, lua-format

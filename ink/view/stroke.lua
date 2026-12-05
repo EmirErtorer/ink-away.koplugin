@@ -14,6 +14,7 @@ local Pens = require("ink/pens")
 local Raster = require("ink/raster")
 local Recognize = require("ink/recognize")
 local Symmetry = require("ink/symmetry")
+local Wash = require("ink/wash")
 
 local Screen = Device.screen
 local WHITE = Blitbuffer.COLOR_WHITE
@@ -60,6 +61,7 @@ function InkAwayView:setupLiveWriters()
     local st = style and Raster.STYLES[style]
     local textured = st and not st.solid
     local seed = self.live_seed or 0
+    if st and st.live == "solid" then st = nil end   -- (the Gel pen, see ink/wash.lua)
     if st and (st.engine or (st.pressure and self._live_pressured)) then
         -- a pen whose width changes: each segment with its two pressures
         local nib = st.engine == "nib" and Pens.nibAngle(self.pen_nib) or nil
@@ -383,7 +385,8 @@ function InkAwayView:beginStroke(sx, sy)
     self:setupLiveWriters()
     self._wl, self._sm = nil, nil
     local wst = (not is_erase) and self:washStyle(style)
-    if wst then self:washBegin(wst) end
+    -- (the Gel pen draws live as a solid pen; its smooth edges come at the lift)
+    if wst and wst.live ~= "solid" then self:washBegin(wst) end
     if smudge then self:smudgeBegin() end
     self:addScreenPoint(sx, sy, true)
 end
@@ -410,7 +413,9 @@ function InkAwayView:beautifyStroke(raw, committed)
     local min_size = Screen:scaleBySize(20) / (zoom > 0 and zoom or 1)
     local pts, shape = Recognize.detect(raw, { min_size = min_size })
     if not pts then return false end
-    if shape then
+    -- A see-through pen (highlighter, marker, watercolour) stays ink: only ink is
+    -- blended with the page (ink/wash.lua), so as a shape it would come out solid.
+    if shape and not Wash.isWash(committed) then
         -- A line, rectangle, ellipse or triangle becomes a real shape op, so it gets
         -- the same edit menu as a shape drawn with the tool. It keeps the pen's
         -- width, colour, opacity and symmetry.
@@ -422,8 +427,9 @@ function InkAwayView:beautifyStroke(raw, committed)
         committed.angle = 0
         committed.style, committed.seed, committed.pr = nil, nil, nil   -- ink-only fields; a shape ignores them
     else
-        -- any other straightened path (an L, a polygon) stays ink with the same
-        -- brush; only its points change (a pressure per old point no longer fits)
+        -- any other straightened path (an L, a polygon), or any path of a
+        -- see-through pen, stays ink with the same brush; only its points change
+        -- (a pressure per old point no longer fits)
         committed.pts, committed.pr = pts, nil
     end
     self:markDirty()

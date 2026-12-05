@@ -591,6 +591,10 @@ msgid "All"
 msgstr "Все"
 
 #: ink/reader/inkview.lua
+msgid "All of this book's annotations will be deleted now, for good."
+msgstr "Все пометки этой книги будут удалены сейчас навсегда."
+
+#: ink/reader/inkview.lua
 msgid "All of this book's annotations will be deleted now. They wait in Ink Away's trash for 30 days in case you want them back."
 msgstr "Все аннотации этой книги будут удалены сейчас. Они хранятся в корзине Ink Away 30 дней на случай, если понадобятся."
 
@@ -843,6 +847,10 @@ msgstr "Доска"
 #, lua-format
 msgid "Board in %s"
 msgstr "Доска в %s"
+
+#: ink/board/sheets.lua
+msgid "Board side"
+msgstr "Сторона доски"
 
 #: main.lua
 msgid "Board: passages, notes and string"
@@ -1698,6 +1706,11 @@ msgstr "Удалить «%s»?"
 msgid "Deleted %s · gone for good in %d days"
 msgstr "%s удалено · исчезнет навсегда через %d дн."
 
+#: ink/reader/inkview.lua
+#: ink/view/trash.lua
+msgid "Deleted for good"
+msgstr "Удалено навсегда"
+
 #: ink/view/library.lua
 #, lua-format
 msgid "Deleted notebooks, drawings, pictures and folders wait here for %d days."
@@ -2444,6 +2457,10 @@ msgstr "Морёный дуб"
 msgid "Fun"
 msgstr "Забавное"
 
+#: ink/penset.lua
+msgid "Gel pen"
+msgstr "Гелевая ручка"
+
 #: ink/guide.lua
 #: ink/reader/inkview.lua
 #: ink/view/gestures.lua
@@ -2954,6 +2971,8 @@ msgstr "Железо и паспарту"
 msgid "Isometric"
 msgstr "Изометрия"
 
+#: ink/view/library.lua
+#: ink/view/overview.lua
 #: ink/view/trash.lua
 msgid "It can't be brought back."
 msgstr "Это нельзя вернуть."
@@ -3044,6 +3063,10 @@ msgstr "Сохранить оба оригинала"
 #: ink/view/settings.lua
 msgid "Keep colours in night mode"
 msgstr "Сохранять цвета в ночном режиме"
+
+#: ink/view/trash.lua
+msgid "Keep deleted things in the trash"
+msgstr "Хранить удалённое в корзине"
 
 #: ink/view/library.lua
 msgid "Keep for (days)"
@@ -3145,8 +3168,7 @@ msgstr "Слой %1 из %2. Новый рисунок попадает на э�
 msgid "Layers"
 msgstr "Слои"
 
-#: ink/board/sheets.lua
-#: ink/reader/notesview.lua
+#: ink/reader/split.lua
 msgid "Layout"
 msgstr "Расположение"
 
@@ -3157,6 +3179,7 @@ msgstr "Не включать"
 #: ink/board/sheets.lua
 #: ink/reader/inkview.lua
 #: ink/reader/notesview.lua
+#: ink/reader/split.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
 msgid "Left"
@@ -3972,6 +3995,10 @@ msgstr "Заметки"
 #: ink/reader/notesview.lua
 msgid "Notes page"
 msgstr "Страница заметок"
+
+#: ink/reader/notesview.lua
+msgid "Notes side"
+msgstr "Сторона заметок"
 
 #: ink/view/library.lua
 msgid "Notes, pictures and passages, tied with string"
@@ -4880,6 +4907,7 @@ msgstr "Перезапустите KOReader, чтобы использовать
 #: ink/board/sheets.lua
 #: ink/reader/inkview.lua
 #: ink/reader/notesview.lua
+#: ink/reader/split.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
 msgid "Right"
@@ -5262,8 +5290,7 @@ msgstr "Показывает две страницы рядом, как раск
 msgid "Side button"
 msgstr "Боковая кнопка"
 
-#: ink/board/sheets.lua
-#: ink/reader/notesview.lua
+#: ink/reader/split.lua
 msgid "Side by side"
 msgstr "Рядом"
 
@@ -5390,8 +5417,7 @@ msgstr "Квадрат"
 msgid "Stabilizer"
 msgstr "Стабилизатор"
 
-#: ink/board/sheets.lua
-#: ink/reader/notesview.lua
+#: ink/reader/split.lua
 msgid "Stacked"
 msgstr "Друг над другом"
 
@@ -5449,6 +5475,7 @@ msgstr "Запускает синхронизацию в фоне каждый �
 msgid "Sticker options"
 msgstr "Настройки стикеров"
 
+#: ink/board/sheets.lua
 #: ink/view/images.lua
 #: ink/view/stickers.lua
 #: ink/view/toolbar.lua
@@ -6710,6 +6737,10 @@ msgstr "Если страница увеличена шире экрана, бо
 msgid "When the reader goes to sleep"
 msgstr "Когда устройство засыпает"
 
+#: ink/view/trash.lua
+msgid "When this is off, what you delete is gone at once."
+msgstr "Если выключено, всё удалённое сразу исчезает."
+
 #: ink/guide.lua
 msgid "Where to start"
 msgstr "С чего начать"
@@ -7003,6 +7034,11 @@ msgstr "«%s» уже существует. Заменить?"
 #, lua-format
 msgid "“%s” goes to the trash for %d days."
 msgstr "«%s» попадёт в корзину (дней: %d)."
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "“%s” is deleted for good."
+msgstr "«%s» удаляется навсегда."
 
 #: ink/view/document.lua
 #, lua-format

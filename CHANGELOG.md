@@ -10,11 +10,73 @@ versions marked *Prerelease* were test builds.
 
 ### Added
 
+- The Board: a pinboard for a book, beside it in split screen or over the whole
+  screen. Pin a passage from the book's selection menu (Add to board), add
+  sticky notes, typed notes, titles and pictures, write anywhere, and tie cards
+  together with string, with a word on it if you like. Pinned passages show a
+  pin in the book's margin; a tap peeks at the card, and a card leads back to
+  its page. Export a board as PDF pages, one large page or a picture. Boards
+  live in the library next to notebooks, and a board can be made without a book.
 - Stickers on the Board: Add (on the Board's toolbar) has Stickers, with the
   whole sticker sheet, your own stickers (Mine) included. A built-in sticker
   goes on as ink, to move, size and recolour; one of yours lies on the board as
   it is, with no frame, and takes a pin when a string is tied to it. New cards
   and stickers are put clear of the stickers already there.
+- The trash can be turned off (#104): "Keep deleted things in the trash" in the
+  trash (Library, its menu, Trash). When it is off, what you delete is gone at
+  once, and the question before deleting says it can't be brought back. It is on
+  by default, as before.
+- Notes on the left of the book in split screen, for left-handed writers, whose
+  arm otherwise lies over the book while writing. In the split screen settings,
+  Side by side now has "Notes side": Left or Right. With the notes on the left
+  the book is laid out in the right part; its taps, page turns, word selection
+  and footer work there as they do on the left. The Board beside a book has the
+  same choice, "Board side". Reported on Reddit.
+- Gel pen (Pens, Write): a fine pen with smooth, anti-aliased edges, for small
+  handwriting that looks stepped with the other pens. It draws live as a solid
+  pen does, as fast, and its edges are smoothed as the pen lifts; exports, the
+  lasso, layers and the eraser treat it as any pen. Not among the starting pens:
+  in the pen settings (tap the pen button again), add a pen or change a pen's
+  kind, and Gel pen is under Write, next to Fineliner. Asked for on Reddit.
+
+### Fixed
+
+- A highlighter or marker line held still to straighten stays see-through
+  (#105). It became a shape when it snapped straight, and shapes are drawn
+  solid, so it covered the text under it. A see-through pen's line, box or
+  ellipse now stays ink of the same pen, with the straightened points.
+- The screen flashing on Android phones and tablets, seen on the colour wheel
+  (#103). "Lighter screen updates" (Pens and input) now starts off on screens
+  that are not e-ink, where the whole window is drawn anyway; Boox and other
+  e-ink readers keep it on. With it on, a window of another format or size was
+  sent once undrawn, showing an old frame, before the right one; it is now
+  drawn first.
+- Book notes written on another reader (a tablet, say) fit the notes window on
+  this one. The window used this screen's page size, so the page was cut off on
+  the right and a black band showed under it. It now shows the page whole, in
+  its own shape, as the app and the split screen already did.
+- Words picked out and looked up in the book while writing beside it in split
+  screen (Scribe). Palm rejection only kept the hand off the notes: a touch on
+  the book went straight to the reader. Now, while the pen is down, hovering
+  or just lifted, a finger touch on the book is kept from it for its whole
+  length, as on the notes. The pen tapping the book and a finger with the pen
+  away still work it. Reported on Reddit.
+- Highlights made with the highlighter coming out yellow whatever the pen's
+  colour. KOReader before 2025.08 saves a new highlight in its default colour
+  and ignores the one it is given; Ink Away now gives it the pen's colour
+  afterwards (writing a PDF's annotation again). Separately, a PDF exported
+  from a book drew grey highlights and ones in your own colours in yellow;
+  they keep their colour now. Reported on Reddit.
+- Scrolling the book in split screen does less work: the notes are painted
+  again with every step of the book, and filled their whole part with white
+  before drawing over it. They now fill only around the page: about a third
+  less per step (4 to 6 ms down to 3 to 4 ms on a desktop), the same pixels.
+  Lag on a Boox was reported on Reddit; the crash reported with it has not
+  been reproduced.
+- A stray line of ink a pixel off the end of a Ballpoint or Fountain stroke
+  (and the eraser's path) on a page shown smaller or bigger than its own size.
+  The part of the page drawn again as the pen lifted could stop a pixel short
+  of its edge, leaving the stroke's last row or column as it was drawn live.
 
 ## [4.6.0] - 2026-12-02
 

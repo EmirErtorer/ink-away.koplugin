@@ -240,7 +240,7 @@ function BoardView:setSplit(side, force)
     self:flushPending()
     if side then
         local area = self:splitRects(side)
-        if not book:setReaderArea(area.w, area.h) then
+        if not book:setReaderArea(area.w, area.h, area.x) then
             self:showNotice(_("This book can't be shown beside its board."), 2)
             return
         end

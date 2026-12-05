@@ -26,14 +26,14 @@ Penset.VERSION = 2
 
 -- The kinds of pen, in the order the pen case shows them.
 Penset.GROUPS = {
-    { label = "Write", types = { "solid", "ballpoint", "fountain", "calligraphy", "pencil" } },
+    { label = "Write", types = { "solid", "gel", "ballpoint", "fountain", "calligraphy", "pencil" } },
     { label = "Mark",  types = { "highlighter", "felttip" } },
     -- Acrylic and Stipple are no longer offered; strokes drawn with them still
     -- draw (their styles stay in ink/raster.lua)
     { label = "Paint", types = { "wash", "hatch", "smudge" } },
 }
 Penset.LABELS = {
-    solid = "Fineliner", ballpoint = "Ballpoint", fountain = "Fountain", calligraphy = "Calligraphy",
+    solid = "Fineliner", gel = "Gel pen", ballpoint = "Ballpoint", fountain = "Fountain", calligraphy = "Calligraphy",
     pencil = "Pencil", highlighter = "Highlighter", felttip = "Marker", wash = "Watercolor",
     acrylic = "Acrylic", hatch = "Hatch", stipple = "Stipple", smudge = "Smudge",
 }
@@ -43,6 +43,7 @@ Penset.LABELS = {
 -- e-ink, where a hairline looks faint.
 Penset.DEFAULTS = {
     solid       = { mm = 1.8, alpha = 255, color = { 0, 0, 0 } },
+    gel         = { mm = 0.8, alpha = 255, color = { 20, 30, 90 }, grey = { 0, 0, 0 } },
     ballpoint   = { mm = 1.3, alpha = 255, color = { 25, 45, 130 }, grey = { 0, 0, 0 } },
     fountain    = { mm = 1.4, alpha = 255, color = { 0, 0, 0 } },
     calligraphy = { mm = 2.6, alpha = 255, color = { 0, 0, 0 }, nib = 45 },

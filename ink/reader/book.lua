@@ -1835,7 +1835,21 @@ function Book:addHighlight(sel)
         if not ok then logger.warn("Ink Away: could not save the highlight:", index) end
         return nil
     end
-    return ui.annotation.annotations[index]
+    local item = ui.annotation.annotations[index]
+    -- KOReader before 2025.08 saves a highlight in its default colour, whatever
+    -- the selection says: the pen's colour, put back as its colour menu would
+    -- (a PDF's annotation written again)
+    if item and sel.color and item.color ~= sel.color then
+        local pdf = ui.paging and hl.writePdfAnnotation
+        local done, err = pcall(function()
+            if pdf then hl:writePdfAnnotation("delete", item) end
+            item.color = sel.color
+            if pdf then hl:writePdfAnnotation("save", item) end
+        end)
+        if not done then logger.warn("Ink Away: could not give the highlight the pen's colour:", err) end
+        if ui.view and ui.view.resetHighlightBoxesCache then pcall(ui.view.resetHighlightBoxesCache, ui.view) end
+    end
+    return item
 end
 
 -- Take a highlight away again (undo).
@@ -2239,20 +2253,25 @@ function Book:setSplitNotebook(path)
     self:save()
 end
 
--- Lay the book out in the screen's top left `w` x `h` (#98: the book's notes
--- beside the book take the rest), or over the whole screen again with nil. A
+-- Lay the book out `w` x `h` (#98: the book's notes beside the book take the
+-- rest), drawn `x` px from the left (0 or nil: in the top left; the notes on
+-- its left), or over the whole screen again with nil. A
 -- reflowing book is laid out again for that size, as at a turn of the screen;
 -- a fixed page is fitted to it. The reader's tap zones follow, so its taps
 -- (turning pages, its menus) work in the book's part as on the whole screen.
 -- Returns whether it was done.
-function Book:setReaderArea(w, h)
+function Book:setReaderArea(w, h, x)
     local ui = self.ui
     if not (ui and ui.view and ui.document) or self.surface then return false end
     local Geom = require("ui/geometry")
     local Event = require("ui/event")
     local full = Screen:getSize()
     local d = Geom:new{ x = 0, y = 0, w = math.floor(w or full.w), h = math.floor(h or full.h) }
-    if self._reader_area and self._reader_area.w == d.w and self._reader_area.h == d.h then return true end
+    x = (w and h and x) and math.floor(x) or 0
+    if self._reader_area and self._reader_area.w == d.w and self._reader_area.h == d.h then
+        self:shiftReader(x, d)
+        return true
+    end
     local ok, err = pcall(function()
         if ui.rolling then
             local doc = ui.document
@@ -2283,8 +2302,27 @@ function Book:setReaderArea(w, h)
         return false
     end
     self._reader_area = (w and h) and d or nil
+    self:shiftReader(x, d)
     UIManager:setDirty(ui, "full")
     return true
+end
+
+-- The reader drawn `x` px from the screen's left (the notes on its left), its
+-- layout `d` unchanged; 0 puts it back. See ink/reader/shift.lua.
+function Book:shiftReader(x, d)
+    if (self._reader_x or 0) == x then return end
+    local Shift = require("ink/reader/shift")
+    if x == 0 then
+        Shift.set(self.ui, 0)
+    else
+        Shift.set(self.ui, x, { x = x, y = 0, w = d.w, h = d.h })
+    end
+    self._reader_x = x ~= 0 and x or nil
+end
+
+-- How far right the reader is drawn (0: at the left), for touches sent to it.
+function Book:readerX()
+    return self._reader_x or 0
 end
 
 -- Open the book's notes in a window over the page (once: a second call while

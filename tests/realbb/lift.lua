@@ -276,6 +276,34 @@ do
     view:onCloseWidget()
 end
 
+-- a rect drawn again from the page reaches its far edges at any zoom (sized
+-- floor(sw * zoom) it stopped a pixel short at 0.9, and the live ink of a Gel or
+-- Fountain stroke stayed in that last row or column); the scaler here hands
+-- back a blank (black) buffer, so every pixel of the rect is written over the grey
+do
+    local view = world()
+    for _, z in ipairs({ 0.9, 0.75, 1.7 }) do
+        local v = view.view
+        -- (below 1 the page is shown whole, beside a toolbar or #64's fit: the
+        -- view's zoom is set as that layout sets it; setZoom stops at 1)
+        if z < 1 then v.zoom, v.pan_x, v.pan_y = z, 0, 0 else view:setZoom(z) end
+        local miss, asked = 0, 0
+        for k = 0, 40 do
+            local x0, y0 = 60 + k * 13, 80 + k * 17
+            local x1, y1 = x0 + 20 + (k * 7) % 37, y0 + 30 + (k * 11) % 41
+            view.area_bb:paintRect(0, 0, v.area_w, v.area_h, BB.Color8(128))
+            view:renderViewRect(x0, y0, x1, y1)
+            for _, p in ipairs({ { x0, y0 }, { x1 - 1, y0 }, { x0, y1 - 1 }, { x1 - 1, y1 - 1 } }) do
+                asked = asked + 1
+                if view.area_bb:getPixel(p[1], p[2]):getColor8().a == 128 then miss = miss + 1 end
+            end
+        end
+        ok(math.abs(v.zoom - z) < 1e-6, ("zoom %.2f: the page is shown at that zoom (%.3f)"):format(z, v.zoom))
+        ok(miss == 0, ("zoom %.2f: a rect drawn again reaches all its corners (%d of %d missed)"):format(z, miss, asked))
+    end
+    view:onCloseWidget()
+end
+
 print(("realbb lift: %d checks, %d failures"):format(checks, failures))
 require("testenv").cleanup()
 os.exit(failures == 0 and 0 or 1)

@@ -57,13 +57,28 @@ local function post(s, fb, x, y, w, h)
     dirty[0].left, dirty[0].top, dirty[0].right, dirty[0].bottom = px, py, px + pw, py + ph
     local buffer = ffi.new("ANativeWindow_Buffer[1]")
     if android.lib.ANativeWindow_lock(window, buffer, dirty) < 0 then return false end
-    -- from here the window is locked: it is always posted
+    -- from here the window is locked: it is always posted, so it is always drawn
+    -- into (a buffer posted as it came would show an old frame for a moment)
     local C = ffi.C
     local b = buffer[0]
+    local rgb32 = b.format == C.WINDOW_FORMAT_RGBA_8888 or b.format == C.WINDOW_FORMAT_RGBX_8888
     local win
-    if (b.format == C.WINDOW_FORMAT_RGBA_8888 or b.format == C.WINDOW_FORMAT_RGBX_8888)
-            and b.width == ext.w and b.height == ext.h then
+    if rgb32 and b.width == ext.w and b.height == ext.h then
         win = BB.new(b.width, b.height, BB.TYPE_BBRGB32, b.bits, b.stride * 4, b.stride)
+    elseif rgb32 or b.format == C.WINDOW_FORMAT_RGB_565 then
+        -- a 16-bit window, or one of another size: the whole screen, as KOReader posts it
+        local whole = rgb32 and BB.new(b.width, b.height, BB.TYPE_BBRGB32, b.bits, b.stride * 4, b.stride)
+            or BB.new(b.width, b.height, BB.TYPE_BBRGB16, b.bits, b.stride * 2, b.stride)
+        whole:setInverse(ext:getInverse())
+        whole:setRotation(ext:getRotation())
+        if whole:getInverse() == 1 and BB:getUseCBB() and whole:getType() == ext:getType() then
+            whole:invertblitFrom(ext)
+        else
+            whole:blitFrom(ext)
+            if whole:getInverse() == 1 then whole:invertRect(0, 0, whole:getWidth(), whole:getHeight()) end
+        end
+        android.lib.ANativeWindow_unlockAndPost(window)
+        return true
     end
     if win then
         win:setInverse(ext:getInverse())
@@ -81,11 +96,8 @@ local function post(s, fb, x, y, w, h)
         s.partial = s.partial + 1
     end
     android.lib.ANativeWindow_unlockAndPost(window)
-    if not win then
-        -- a window this does not draw into: KOReader's own post, which locks it anew
-        return false
-    end
-    return true
+    -- (a format KOReader cannot draw into either: its own post, as before)
+    return win ~= nil
 end
 
 -- Hook `screen`'s refreshes (once): while held, a refresh with a rect posts only it.

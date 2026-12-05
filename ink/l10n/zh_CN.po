@@ -591,6 +591,10 @@ msgid "All"
 msgstr "全部"
 
 #: ink/reader/inkview.lua
+msgid "All of this book's annotations will be deleted now, for good."
+msgstr "这本书的所有批注将立即永久删除。"
+
+#: ink/reader/inkview.lua
 msgid "All of this book's annotations will be deleted now. They wait in Ink Away's trash for 30 days in case you want them back."
 msgstr "本书所有批注将被删除，会放在 Ink Away 回收站保留30天，可恢复。"
 
@@ -843,6 +847,10 @@ msgstr "看板"
 #, lua-format
 msgid "Board in %s"
 msgstr "%s 中的看板"
+
+#: ink/board/sheets.lua
+msgid "Board side"
+msgstr "看板位置"
 
 #: main.lua
 msgid "Board: passages, notes and string"
@@ -1698,6 +1706,11 @@ msgstr "删除「%s」？"
 msgid "Deleted %s · gone for good in %d days"
 msgstr "已删除 %s · %d 天后永久清除"
 
+#: ink/reader/inkview.lua
+#: ink/view/trash.lua
+msgid "Deleted for good"
+msgstr "已永久删除"
+
 #: ink/view/library.lua
 #, lua-format
 msgid "Deleted notebooks, drawings, pictures and folders wait here for %d days."
@@ -2444,6 +2457,10 @@ msgstr "熏橡木"
 msgid "Fun"
 msgstr "趣味"
 
+#: ink/penset.lua
+msgid "Gel pen"
+msgstr "中性笔"
+
 #: ink/guide.lua
 #: ink/reader/inkview.lua
 #: ink/view/gestures.lua
@@ -2954,6 +2971,8 @@ msgstr "铁艺卡纸"
 msgid "Isometric"
 msgstr "等轴测"
 
+#: ink/view/library.lua
+#: ink/view/overview.lua
 #: ink/view/trash.lua
 msgid "It can't be brought back."
 msgstr "删除后无法恢复。"
@@ -3044,6 +3063,10 @@ msgstr "保留两个原件"
 #: ink/view/settings.lua
 msgid "Keep colours in night mode"
 msgstr "夜间模式保留颜色"
+
+#: ink/view/trash.lua
+msgid "Keep deleted things in the trash"
+msgstr "删除的内容先放进回收站"
 
 #: ink/view/library.lua
 msgid "Keep for (days)"
@@ -3145,8 +3168,7 @@ msgstr "图层 %1 / %2。新绘制内容放在此图层。"
 msgid "Layers"
 msgstr "图层"
 
-#: ink/board/sheets.lua
-#: ink/reader/notesview.lua
+#: ink/reader/split.lua
 msgid "Layout"
 msgstr "布局"
 
@@ -3157,6 +3179,7 @@ msgstr "不包含"
 #: ink/board/sheets.lua
 #: ink/reader/inkview.lua
 #: ink/reader/notesview.lua
+#: ink/reader/split.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
 msgid "Left"
@@ -3972,6 +3995,10 @@ msgstr "便签贴纸"
 #: ink/reader/notesview.lua
 msgid "Notes page"
 msgstr "笔记页面"
+
+#: ink/reader/notesview.lua
+msgid "Notes side"
+msgstr "笔记位置"
 
 #: ink/view/library.lua
 msgid "Notes, pictures and passages, tied with string"
@@ -4880,6 +4907,7 @@ msgstr "重启 KOReader 以启用 %1"
 #: ink/board/sheets.lua
 #: ink/reader/inkview.lua
 #: ink/reader/notesview.lua
+#: ink/reader/split.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
 msgid "Right"
@@ -5262,8 +5290,7 @@ msgstr "双页并排显示，如同实体书翻开；也适用于单页PDF。笔
 msgid "Side button"
 msgstr "侧键"
 
-#: ink/board/sheets.lua
-#: ink/reader/notesview.lua
+#: ink/reader/split.lua
 msgid "Side by side"
 msgstr "左右并排"
 
@@ -5390,8 +5417,7 @@ msgstr "正方形"
 msgid "Stabilizer"
 msgstr "线条稳定器"
 
-#: ink/board/sheets.lua
-#: ink/reader/notesview.lua
+#: ink/reader/split.lua
 msgid "Stacked"
 msgstr "上下排列"
 
@@ -5449,6 +5475,7 @@ msgstr "每次关闭有修改的笔记本时，后台自动触发同步。"
 msgid "Sticker options"
 msgstr "贴纸选项"
 
+#: ink/board/sheets.lua
 #: ink/view/images.lua
 #: ink/view/stickers.lua
 #: ink/view/toolbar.lua
@@ -6710,6 +6737,10 @@ msgstr "页面放大超出屏幕时，左右滑动改为平移页面。"
 msgid "When the reader goes to sleep"
 msgstr "设备休眠时"
 
+#: ink/view/trash.lua
+msgid "When this is off, what you delete is gone at once."
+msgstr "关闭后，删除的内容会立即消失。"
+
 #: ink/guide.lua
 msgid "Where to start"
 msgstr "入门指引"
@@ -7003,6 +7034,11 @@ msgstr "“%s”已存在，是否覆盖？"
 #, lua-format
 msgid "“%s” goes to the trash for %d days."
 msgstr "“%s”将移到回收站，保留 %d 天。"
+
+#: ink/view/overview.lua
+#, lua-format
+msgid "“%s” is deleted for good."
+msgstr "“%s”将被永久删除。"
 
 #: ink/view/document.lua
 #, lua-format

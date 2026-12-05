@@ -58,7 +58,8 @@ local function screenAndWindow(W, H, rot, inverse, opts)
         if opts.fail then return -1 end
         win.locks[#win.locks + 1] = dirty ~= nil and { dirty[0].left, dirty[0].top, dirty[0].right, dirty[0].bottom } or "all"
         if dirty ~= nil and opts.whole then dirty[0].left, dirty[0].top, dirty[0].right, dirty[0].bottom = 0, 0, W, H end
-        buffer[0].width, buffer[0].height, buffer[0].stride = W, H, W
+        local bw = opts.size and opts.size[1] or W
+        buffer[0].width, buffer[0].height, buffer[0].stride = bw, opts.size and opts.size[2] or H, bw
         buffer[0].format = opts.format or ffi.C.WINDOW_FORMAT_RGBA_8888
         buffer[0].bits = mem
         return 0
@@ -138,12 +139,26 @@ do
     AndroidWindow.release()
     fb:refreshFastImp(10, 10, 20, 20)
     ok(fb.full == 2 and not AndroidWindow.active(), "window: released, the whole screen again")
-    -- a 16-bit window: unlocked, then KOReader's own post
+    -- a 16-bit window: one post, of the whole screen drawn into it (#103: it was
+    -- posted as it came, an old frame for a moment, then KOReader's post)
     AndroidWindow.reset()
     fb, win, android = screenAndWindow(W, H, 0, false, { format = ffi.C.WINDOW_FORMAT_RGB_565 })
     AndroidWindow.acquire(fb, { android = android, ffi = ffi, BB = BB })
     fb:refreshFastImp(10, 10, 20, 20)
-    ok(fb.full == 1 and win.posts == 1, "window: a 16-bit window gets KOReader's own post")
+    local w16 = BB.new(W, H, BB.TYPE_BBRGB16, win.mem, W * 2, W)
+    local ref16 = BB.new(W, H, BB.TYPE_BBRGB16); ref16:blitFrom(fb.bb)
+    local same16 = true
+    for yy = 0, H - 1, 7 do for xx = 0, W - 1, 7 do
+        if w16:getPixel(xx, yy):getColorRGB16().v ~= ref16:getPixel(xx, yy):getColorRGB16().v then same16 = false end
+    end end
+    ok(fb.full == 0 and win.posts == 1 and same16, "window: a 16-bit window is posted once, with the whole screen in it")
+    -- a window of another size: one post, the whole screen in it
+    AndroidWindow.reset()
+    fb, win, android = screenAndWindow(W, H, 0, false, { size = { W - 20, H } })
+    AndroidWindow.acquire(fb, { android = android, ffi = ffi, BB = BB })
+    fb:refreshFastImp(10, 10, 20, 20)
+    ok(fb.full == 0 and win.posts == 1 and win.mem[5 * (W - 20) + 290] ~= 0,
+        "window: a window of another size is posted once, drawn")
     -- a lock that fails: KOReader's own post
     AndroidWindow.reset()
     fb, win, android = screenAndWindow(W, H, 0, false, { fail = true })
