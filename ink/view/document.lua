@@ -293,6 +293,7 @@ function InkAwayView:openDocument(path)
     if Project.isBoard(data) then self:showBoard(path); return false end
     self:leaveDocument()
     self.save_area = nil
+    self._sharp_slow = nil   -- (another document: see view/sharpzoom.lua)
     self.export_opts = type(data.export) == "table" and data.export or nil
     if Project.isNotebook(data) then
         -- under its own path from the start: the page it opens on is kept as it

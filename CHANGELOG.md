@@ -22,6 +22,14 @@ versions marked *Prerelease* were test builds.
   goes on as ink, to move, size and recolour; one of yours lies on the board as
   it is, with no frame, and takes a pin when a string is tied to it. New cards
   and stickers are put clear of the stickers already there.
+- Sharp ink when zoomed in (#44), in Settings, Screen, off by default. Zoomed
+  in, the ink is drawn again at that size once the page stops moving, so lines,
+  shapes and text stay smooth instead of showing their pixels. Nothing saved
+  changes, so older notes get sharper too. Pens keep their look: Pencil and the
+  textured brushes keep their own grain. The paper, its ruling, PDF pages,
+  pictures and paint bucket fills are still scaled as before, and a page with a
+  smudge, or a see-through pen drawn with symmetry, stays scaled. It works the
+  processor harder, so it is left off for older readers to choose.
 - The trash can be turned off (#104): "Keep deleted things in the trash" in the
   trash (Library, its menu, Trash). When it is off, what you delete is gone at
   once, and the question before deleting says it can't be brought back. It is on

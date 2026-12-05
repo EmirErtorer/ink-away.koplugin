@@ -5245,6 +5245,10 @@ msgstr "Şekiller"
 msgid "Shapes, text and pictures"
 msgstr "Şekiller, metin ve resimler"
 
+#: ink/view/settings.lua
+msgid "Sharp ink when zoomed in"
+msgstr "Yakınlaştırınca keskin mürekkep"
+
 #: ink/view/layers.lua
 msgid "Show"
 msgstr "Göster"
@@ -6895,6 +6899,10 @@ msgstr "Yakınlaştırma ve Kaydır düğmeleri"
 #: ink/board/sheets.lua
 msgid "Zoom buttons"
 msgstr "Yakınlaştırma düğmeleri"
+
+#: ink/view/settings.lua
+msgid "Zoomed in, the ink is drawn again at that size once the page stops moving, so lines stay smooth. Works the processor harder: an older reader may feel slower."
+msgstr "Yakınlaştırınca, sayfa durduğunda mürekkep o boyutta yeniden çizilir, böylece çizgiler pürüzsüz kalır. İşlemciyi daha çok yorar: eski bir okuyucu daha yavaş gelebilir."
 
 #: ink/view/updates.lua
 msgid "a check could not start"

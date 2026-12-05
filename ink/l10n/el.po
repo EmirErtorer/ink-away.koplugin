@@ -5245,6 +5245,10 @@ msgstr "Σχήματα"
 msgid "Shapes, text and pictures"
 msgstr "Σχήματα, κείμενο και εικόνες"
 
+#: ink/view/settings.lua
+msgid "Sharp ink when zoomed in"
+msgstr "Καθαρό μελάνι στη μεγέθυνση"
+
 #: ink/view/layers.lua
 msgid "Show"
 msgstr "Εμφάνιση"
@@ -6895,6 +6899,10 @@ msgstr "Κουμπιά ζουμ και Μετακίνησης"
 #: ink/board/sheets.lua
 msgid "Zoom buttons"
 msgstr "Κουμπιά ζουμ"
+
+#: ink/view/settings.lua
+msgid "Zoomed in, the ink is drawn again at that size once the page stops moving, so lines stay smooth. Works the processor harder: an older reader may feel slower."
+msgstr "Σε μεγέθυνση, το μελάνι σχεδιάζεται ξανά σε αυτό το μέγεθος μόλις η σελίδα σταματήσει να κινείται, ώστε οι γραμμές να μένουν ομαλές. Επιβαρύνει περισσότερο τον επεξεργαστή: ένας παλαιότερος αναγνώστης μπορεί να φαίνεται πιο αργός."
 
 #: ink/view/updates.lua
 msgid "a check could not start"

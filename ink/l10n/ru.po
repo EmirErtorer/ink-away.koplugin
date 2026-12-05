@@ -5245,6 +5245,10 @@ msgstr "Фигуры"
 msgid "Shapes, text and pictures"
 msgstr "Фигуры, текст и изображения"
 
+#: ink/view/settings.lua
+msgid "Sharp ink when zoomed in"
+msgstr "Чёткие чернила при увеличении"
+
 #: ink/view/layers.lua
 msgid "Show"
 msgstr "Показать"
@@ -6895,6 +6899,10 @@ msgstr "Кнопки масштаба и перемещения"
 #: ink/board/sheets.lua
 msgid "Zoom buttons"
 msgstr "Кнопки масштаба"
+
+#: ink/view/settings.lua
+msgid "Zoomed in, the ink is drawn again at that size once the page stops moving, so lines stay smooth. Works the processor harder: an older reader may feel slower."
+msgstr "При увеличении чернила перерисовываются в этом масштабе, как только страница перестаёт двигаться, и линии остаются гладкими. Сильнее нагружает процессор: на старой читалке может работать медленнее."
 
 #: ink/view/updates.lua
 msgid "a check could not start"

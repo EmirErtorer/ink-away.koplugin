@@ -230,7 +230,15 @@ end
 -- colour, the open document's (see textInk) by default: white on a dark paper,
 -- where a highlight under it is dark grey too.
 function InkAwayView:stampTextInto(dst, op, region, ink)
-    local lay, ctx = self:layoutText(op, 1)
+    local lay, ctx
+    if op._sharp_zoom then
+        -- a sharp zoomed redraw's copy: its box in area pixels, its letters laid
+        -- out at the zoom, as the box being typed in is (see editTextLayout)
+        ctx = self:textCtx(op, op._sharp_zoom)
+        lay = Text.layout(op, ctx)
+    else
+        lay, ctx = self:layoutText(op, 1)
+    end
     if op.auto_h then op.h = lay.height end
     local rctx = self:textPaints(ink or self:textInk(), self:colorScreen(), self:paperRGB())
     if Text.turned(op) then
@@ -282,7 +290,9 @@ end
 -- How far a box's letters can reach past its edges (a slanted italic, a glyph's
 -- overhang), in canvas px: the margin a turned box is drawn with.
 function InkAwayView:textOverhang(op)
-    return 4 + math.floor((op.size or 32) * 0.3)
+    local o = 4 + math.floor((op.size or 32) * 0.3)
+    if op._sharp_zoom then o = math.ceil(o * op._sharp_zoom) end   -- (drawn at the zoom)
+    return o
 end
 
 -- Rasterise a text op at 1:1 for the exporter: drawn as on the screen, on the

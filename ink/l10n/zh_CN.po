@@ -5245,6 +5245,10 @@ msgstr "形状"
 msgid "Shapes, text and pictures"
 msgstr "形状、文字与图片"
 
+#: ink/view/settings.lua
+msgid "Sharp ink when zoomed in"
+msgstr "放大时墨迹清晰"
+
 #: ink/view/layers.lua
 msgid "Show"
 msgstr "显示"
@@ -6895,6 +6899,10 @@ msgstr "缩放与平移按钮"
 #: ink/board/sheets.lua
 msgid "Zoom buttons"
 msgstr "缩放按钮"
+
+#: ink/view/settings.lua
+msgid "Zoomed in, the ink is drawn again at that size once the page stops moving, so lines stay smooth. Works the processor harder: an older reader may feel slower."
+msgstr "放大后，页面停止移动时会按当前大小重新绘制墨迹，线条保持平滑。会更多占用处理器：较旧的阅读器可能感觉变慢。"
 
 #: ink/view/updates.lua
 msgid "a check could not start"

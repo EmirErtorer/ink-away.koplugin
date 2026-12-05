@@ -5245,6 +5245,10 @@ msgstr "Formes"
 msgid "Shapes, text and pictures"
 msgstr "Formes, texte et images"
 
+#: ink/view/settings.lua
+msgid "Sharp ink when zoomed in"
+msgstr "Encre nette en zoom"
+
 #: ink/view/layers.lua
 msgid "Show"
 msgstr "Afficher"
@@ -6895,6 +6899,10 @@ msgstr "Boutons Zoom et Déplacer"
 #: ink/board/sheets.lua
 msgid "Zoom buttons"
 msgstr "Boutons de zoom"
+
+#: ink/view/settings.lua
+msgid "Zoomed in, the ink is drawn again at that size once the page stops moving, so lines stay smooth. Works the processor harder: an older reader may feel slower."
+msgstr "En zoom, l’encre est redessinée à cette taille dès que la page ne bouge plus, pour que les traits restent lisses. Sollicite davantage le processeur : une liseuse ancienne peut sembler plus lente."
 
 #: ink/view/updates.lua
 msgid "a check could not start"

@@ -339,10 +339,21 @@ function Raster.registerStyle(key, params)
     Raster.STYLES[key] = st
 end
 
+-- The grain map of a sharp zoomed redraw (see ink/view/sharpzoom.lua): the
+-- pixels drawn are the screen's, but each picks its grain from the page pixel
+-- under it (x * k + gx, y * k + gy), so a zoomed stroke keeps its grain exactly
+-- and only its edge gets smoother. nil (the usual) picks from the pixel itself.
+local grain_k, grain_x, grain_y
+
+function Raster.setGrainMap(k, gx, gy)
+    grain_k, grain_x, grain_y = k, gx or 0, gy or 0
+end
+
 -- Is pixel (x, y) inked for this style, given d2 = (distance / r)^2? A square
 -- root is taken only for the fringe beyond the rim, keeping textured brushes fast.
 local function inked(st, x, y, d2, seed, outer)
     if d2 > outer then return false end
+    if grain_k then x, y = floor(x * grain_k + grain_x), floor(y * grain_k + grain_y) end
     local p = st.density or 1
     local tc2 = d2 < 1 and d2 or 1               -- min(t,1)^2
     if st.edge then p = p * (1 - st.edge * tc2) end

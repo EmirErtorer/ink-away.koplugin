@@ -5245,6 +5245,10 @@ msgstr "Formen"
 msgid "Shapes, text and pictures"
 msgstr "Formen, Text und Bilder"
 
+#: ink/view/settings.lua
+msgid "Sharp ink when zoomed in"
+msgstr "Scharfe Tinte beim Zoomen"
+
 #: ink/view/layers.lua
 msgid "Show"
 msgstr "Einblenden"
@@ -6895,6 +6899,10 @@ msgstr "Zoom- und Verschieben-Tasten"
 #: ink/board/sheets.lua
 msgid "Zoom buttons"
 msgstr "Zoom-Tasten"
+
+#: ink/view/settings.lua
+msgid "Zoomed in, the ink is drawn again at that size once the page stops moving, so lines stay smooth. Works the processor harder: an older reader may feel slower."
+msgstr "Beim Zoomen wird die Tinte in dieser Größe neu gezeichnet, sobald die Seite stillsteht, damit Linien glatt bleiben. Fordert den Prozessor mehr: Ein älterer Reader kann langsamer wirken."
 
 #: ink/view/updates.lua
 msgid "a check could not start"

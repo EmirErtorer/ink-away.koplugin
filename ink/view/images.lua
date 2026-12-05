@@ -279,6 +279,7 @@ end
 -- Blit an image op into the canvas-space master `dst`, at its (rotated) top-left,
 -- clipped to the canvas, or to `region` (a canvas rect) when given.
 function InkAwayView:blitImageInto(dst, op, region)
+    if op._sharp_src then return self:blitImageSharp(dst, op, region) end   -- (see view/sharpzoom.lua)
     local bb, ox, oy = self:imageRendered(op)
     if not bb then return end
     if self:nightPictures() then bb = self:imageNight(op, bb) end

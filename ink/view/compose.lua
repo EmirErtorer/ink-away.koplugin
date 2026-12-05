@@ -137,7 +137,7 @@ end
 -- not needed); otherwise composeInto builds its own, as the thumbnails do. With
 -- `region` only that rect of dst is rebuilt (see composeRegion). With `keep` the
 -- ops are drawn over what dst already holds (the layer caches, view/layers.lua).
-function InkAwayView:composeInto(dst, ops, bg_bb, template, reveal_text, reveal_pic, reveal_resolved, bare, region, keep)
+function InkAwayView:composeInto(dst, ops, bg_bb, template, reveal_text, reveal_pic, reveal_resolved, bare, region, keep, refs)
     local W, H = self.view.canvas_w, self.view.canvas_h
     local found = Canvas.scanOps(ops)
     -- the paper, and the text on it: black, or white on a dark paper
@@ -204,7 +204,9 @@ function InkAwayView:composeInto(dst, ops, bg_bb, template, reveal_text, reveal_
     -- the page without ink, for a smudge to tell ink from paper (see ink/smudge.lua)
     local smudge_base
     if found.smudge then smudge_base = self:smudgeBase(dst, ops, text_ink) end
-    local refx, refy = Symmetry.canvasRefs(W, H)
+    -- (a sharp zoomed redraw passes the canvas's mirror lines in area pixels)
+    local refx, refy
+    if refs then refx, refy = refs[1], refs[2] else refx, refy = Symmetry.canvasRefs(W, H) end
     -- a selection being moved or resized is lifted off the page (it follows the
     -- finger on its own card, see view/selection.lua)
     local lifted = self._lifted
@@ -268,7 +270,10 @@ end
 -- `region` when given. Its mask comes from the cache (see Wash.cachedMask).
 function InkAwayView:washInto(dst, op, st, region)
     local W, H = self.view.canvas_w, self.view.canvas_h
-    local m = Wash.cachedMask(op, st, W, H)
+    -- (a sharp zoomed redraw's copy is drawn once: not kept, so the screen's
+    -- masks stay in the cache)
+    local m
+    if op._sharp then m = Wash.buildMask(op, st, W, H) else m = Wash.cachedMask(op, st, W, H) end
     if not m then return end
     local shown = self:shownWash(op)
     if region then Wash.blendBB(dst, m, shown, st, region.x0, region.y0, region.x1, region.y1)
@@ -468,6 +473,7 @@ function InkAwayView:renderCommittedOp(op, sx0, sy0, sx1, sy1)
     local ax1 = math.max(sx0, sx1) - v.area_x + pad
     local ay1 = math.max(sy0, sy1) - v.area_y + pad
     self:renderViewRect(ax0, ay0, ax1, ay1)   -- small rotated write, not the whole area
+    self:sharpNow({ x0 = ax0, y0 = ay0, x1 = ax1, y1 = ay1 })   -- (when Sharp ink when zoomed in is on)
     self:refreshAreaBox("ui", v.area_x + ax0, v.area_y + ay0, v.area_x + ax1, v.area_y + ay1)
 end
 

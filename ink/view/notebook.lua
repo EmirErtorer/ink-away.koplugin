@@ -158,6 +158,7 @@ function InkAwayView:nbLoad()
     -- pages; composeCanvas decodes what this page uses (the bar icon cache stays)
     self:freeImageCache()
     self:loadNotebookPageBackground()   -- swap in this page's PDF image (if any)
+    self._sharp_slow = nil   -- (another page: sharp zoom may be quick enough here)
     self.canvas:setOps(self.notebook:currentOps())
     self._page_rev = self.canvas.rev
     self:resetLasso()

@@ -332,6 +332,14 @@ function InkAwayView:openSettings()
                 add(vspan(14))
             end
 
+            -- the page drawn again from its strokes at the zoom (see view/sharpzoom.lua)
+            add(ToggleRow:new{ label = _("Sharp ink when zoomed in"), is_on = self:sharpZoomOn(),
+                width = content_w, parent = menu,
+                callback = function(on) self:setSharpZoom(on) end })
+            add(vspan(4))
+            add(self:sheetHint(_("Zoomed in, the ink is drawn again at that size once the page stops moving, so lines stay smooth. Works the processor harder: an older reader may feel slower."), content_w))
+            add(vspan(14))
+
             -- ghosting cleanup: a full refresh every N strokes, 0 (off) to 50 in steps of 5
             add(SliderRow:new{ label = _("Ghosting"), value = math.min(50, self.ghost_clean or 0), min = 0, max = 50, step = 5,
                 width = content_w, parent = menu,

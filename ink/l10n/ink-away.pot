@@ -5199,6 +5199,10 @@ msgstr ""
 msgid "Shapes, text and pictures"
 msgstr ""
 
+#: ink/view/settings.lua
+msgid "Sharp ink when zoomed in"
+msgstr ""
+
 #: ink/view/layers.lua
 msgid "Show"
 msgstr ""
@@ -6839,6 +6843,10 @@ msgstr ""
 
 #: ink/board/sheets.lua
 msgid "Zoom buttons"
+msgstr ""
+
+#: ink/view/settings.lua
+msgid "Zoomed in, the ink is drawn again at that size once the page stops moving, so lines stay smooth. Works the processor harder: an older reader may feel slower."
 msgstr ""
 
 #: ink/view/updates.lua

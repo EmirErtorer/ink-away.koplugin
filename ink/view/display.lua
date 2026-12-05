@@ -877,6 +877,7 @@ function InkAwayView:renderView()
     self:blitScaledPanel(sx, sy, sw, sh, dw, dh, ox, oy, bw, bh)
     -- the grid is painted over the screen in paintTo (see drawGrid), never into
     -- area_bb, so the eraser cannot remove it and the export never contains it
+    self:sharpSchedule()   -- drawn again sharp once it rests, when that is on
 end
 
 -- Re-render just an area-local rect from the master, the way renderView does the
@@ -915,6 +916,7 @@ function InkAwayView:renderViewRect(cx0, cy0, cx1, cy1)
     if bw < 1 or bh < 1 then return end
     self.area_bb:paintRect(dx, dy, bw, bh, WHITE)
     self:blitScaledPanel(scx0, scy0, sw, sh, dw, dh, dx, dy, bw, bh)
+    self:sharpSchedule({ x0 = dx, y0 = dy, x1 = dx + bw, y1 = dy + bh })
 end
 
 -- A one-pixel line into `bb` at screen offset (ox, oy), clipped to the box
