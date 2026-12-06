@@ -18,6 +18,8 @@ local Topbar = {}
 Topbar.SETTING = "inkaway_topbar_icon"   -- settings: show the icon (on unless false)
 Topbar.ICON = "inkaway.tab"              -- the icon's name, a file inkaway.tab.svg in an icons folder
 Topbar.SOURCE = "ink/icons/tab.svg"      -- where the plugin keeps it
+Topbar.USER_ICON = "ink_away"            -- an icon pack's ink_away.svg in the icons folder wins
+Topbar.icon = Topbar.ICON                -- the name the tab uses now (see installIcon)
 
 -- Is the icon wanted? `get(key)` reads a setting.
 function Topbar.enabled(get)
@@ -47,11 +49,22 @@ local function copyIfChanged(lfs, src, dst)
     return true
 end
 
+-- The plugin's own icon is written back on every start, so an icon pack could
+-- never replace it. A pack's ink_away.svg in `data_dir`/icons is used by name
+-- instead, and the plugin's icon stays as the fallback.
+function Topbar.iconName(lfs, data_dir)
+    if data_dir and lfs.attributes(data_dir .. "/icons/" .. Topbar.USER_ICON .. ".svg", "mode") == "file" then
+        return Topbar.USER_ICON
+    end
+    return Topbar.ICON
+end
+
 -- Put the icon where KOReader looks for it: `data_dir`/icons (the persistent home,
 -- picked up from the next start) and `cwd`/resources/icons (picked up at once).
 -- Either may be missing or read-only: each is tried on its own. `lfs` is the file
 -- system library. Returns how many copies are in place.
 function Topbar.installIcon(lfs, plugin_dir, data_dir, cwd)
+    Topbar.icon = Topbar.iconName(lfs, data_dir)
     local src = plugin_dir .. Topbar.SOURCE
     if not lfs.attributes(src) then return 0 end
     local n = 0
@@ -75,10 +88,10 @@ end
 function Topbar.insertTab(tabs, callback)
     if type(tabs) ~= "table" then return false end
     for _i, t in ipairs(tabs) do
-        if t.icon == Topbar.ICON then return false end
+        if t.icon == Topbar.ICON or t.icon == Topbar.USER_ICON then return false end
     end
     table.insert(tabs, math.max(1, #tabs), {
-        icon = Topbar.ICON,
+        icon = Topbar.icon,
         remember = false,   -- the menu never opens on this tab
         callback = callback,
     })

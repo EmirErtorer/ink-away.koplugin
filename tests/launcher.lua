@@ -110,6 +110,19 @@ do -- an old icon left by an earlier version is replaced even when its file time
 end
 eq(Topbar.installIcon(lfs, plugin_dir, BASE .. "/none/at/all", nil), 0, "an unwritable place is skipped, not an error")
 eq(Topbar.installIcon(lfs, "/no/such/plugin/", BASE .. "/data", nil), 0, "a missing source is skipped")
+do -- an icon pack's ink_away.svg in the icons folder is used by name, not overwritten
+    eq(Topbar.icon, Topbar.ICON, "without a pack icon the plugin's own icon is used")
+    local f = io.open(BASE .. "/data/icons/" .. Topbar.USER_ICON .. ".svg", "wb"); f:write("<svg>pack</svg>"); f:close()
+    Topbar.installIcon(lfs, plugin_dir, BASE .. "/data", BASE .. "/cwd")
+    eq(Topbar.icon, Topbar.USER_ICON, "a pack's ink_away.svg is the tab's icon")
+    local t = { { icon = "a" }, { icon = "b" } }
+    Topbar.insertTab(t, function() end)
+    eq(t[2].icon, Topbar.USER_ICON, "the tab is added with the pack's icon")
+    ok(not Topbar.insertTab(t, function() end) and #t == 3, "it is still added only once")
+    os.remove(BASE .. "/data/icons/" .. Topbar.USER_ICON .. ".svg")
+    Topbar.installIcon(lfs, plugin_dir, BASE .. "/data", BASE .. "/cwd")
+    eq(Topbar.icon, Topbar.ICON, "and the plugin's icon is back when the pack's is removed")
+end
 ok(not svg:find("png", 1, true) and not svg:find("<image", 1, true), "no raster in it, so no colour depth to go wrong")
 
 ------------------------------------------------------------------------------
