@@ -54,6 +54,7 @@ function Snap.hits(op, wordAt, reach, key)
     if len < Snap.MIN_LEN then return nil end
     reach = reach or 0
     local words, seen, on, n = {}, {}, 0, 0
+    local order = {}   -- the words in the order the stroke came onto them
     for i = 1, #pts - 1, 2 do
         local x, y = pts[i], pts[i + 1]
         n = n + 1
@@ -81,9 +82,21 @@ function Snap.hits(op, wordAt, reach, key)
                 words[#words + 1] = w
             end
             seen[k] = seen[k] + 1
+            if order[#order] ~= w then order[#order + 1] = w end
         end
     end
-    return Snap.oneLine(op, words, seen, key), n > 0 and on / n or 0
+    local kept = Snap.oneLine(op, words, seen, key)
+    -- the word the stroke is on last (of those kept): where a highlight run from
+    -- its first word ends (see Snap.rangeEnds)
+    local latest
+    if kept and #kept > 0 then
+        local in_kept = {}
+        for _i, w in ipairs(kept) do in_kept[key(w)] = true end
+        for i = #order, 1, -1 do
+            if in_kept[key(order[i])] then latest = order[i]; break end
+        end
+    end
+    return kept, n > 0 and on / n or 0, latest
 end
 
 -- A stroke that stays within a line's height is on one line: of the words it
@@ -131,6 +144,17 @@ function Snap.ends(words, before)
         if before(w, first) then first = w end
         if before(last, w) then last = w end
     end
+    return first, last
+end
+
+-- The ends of a highlight run as a selection is made (#114, as KOReader and a
+-- Kobo's pen select): from the word the stroke began on (the first of `words`,
+-- in the order it came onto them) to the word it is on last (`latest`, from
+-- Snap.hits), in reading order. Going back over words takes them off again,
+-- which the first and last of everything touched (Snap.ends) never did.
+function Snap.rangeEnds(words, latest, before)
+    local first, last = words[1], latest or words[#words]
+    if before(last, first) then first, last = last, first end
     return first, last
 end
 

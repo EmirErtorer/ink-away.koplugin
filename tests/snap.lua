@@ -207,5 +207,28 @@ do
         "colour: only colours the reader has")
 end
 
+-- #114: the run goes from the word the stroke began on to the word it is on
+-- last, so going back takes words off again (Snap.ends kept them all)
+do
+    local function run(pts)
+        local words, share, latest = Snap.hits(stroke(pts), under, 15, key)
+        if not Snap.snaps(words, share) then return nil end
+        local a, b = Snap.rangeEnds(words, latest, before)
+        return a.line .. "." .. a.n .. "-" .. b.line .. "." .. b.n
+    end
+    local y, l = midY(3), lines[3]
+    local x1 = l[1].box.x + 5
+    local x5 = l[5].box.x + l[5].box.w / 2
+    local x2 = l[2].box.x + l[2].box.w / 2
+    ok(run({ x1, y, x5, y }) == "3.1-3.5", "range: forward, first word to the last")
+    ok(run({ x1, y, x5, y, x2, y }) == "3.1-3.2", "range: forward then back takes the words off again (" .. tostring(run({ x1, y, x5, y, x2, y })) .. ")")
+    ok(run({ x5, y, x1, y }) == "3.1-3.5", "range: drawn right to left, the same words")
+    ok(run({ x5, y, x1, y, x2 + 30, y }) ~= "3.1-3.5", "range: right to left then back again shortens it too")
+    -- down to line 5 and back up to line 4: the run ends on line 4
+    local y4, y5 = midY(4), midY(5)
+    local r = run({ x1, y, lines[3][#lines[3]].box.x + 5, y, lines[5][3].box.x + 5, y5, lines[4][2].box.x + 5, y4 })
+    ok(r and r:match("^3%.1%-4%.") ~= nil, "range: down a line too far and back up ends on the line it came back to (" .. tostring(r) .. ")")
+end
+
 print(("snap: %d checks, %d failures"):format(checks, failures))
 os.exit(failures == 0 and 0 or 1)

@@ -1450,6 +1450,7 @@ msgstr "Коллекции"
 
 #: ink/coverpicker.lua
 #: ink/guide.lua
+#: ink/reader/hlcolour.lua
 #: ink/view/selection.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
@@ -3130,10 +3131,6 @@ msgstr "Текстовыделитель"
 #: ink/reader/inkview.lua
 msgid "Highlighter snaps to the text"
 msgstr "Текстовыделитель прилипает к тексту"
-
-#: ink/reader/hlcolour.lua
-msgid "Hold a colour to take it off this list. The wheel adds colours of your own."
-msgstr "Нажмите и удерживайте цвет, чтобы убрать его из списка. Цветовой круг добавляет ваши цвета."
 
 #: ink/view/textformat.lua
 msgid "Hold a colour you added to remove it."
@@ -6831,6 +6828,10 @@ msgstr "Название одной из моделей сервиса, умею
 #: ink/view/document.lua
 msgid "The new document is in Library: Imported only holds what you sent"
 msgstr "Новый документ в разделе «Библиотека»: «Полученные» хранит только то, что вы отправили"
+
+#: ink/reader/hlcolour.lua
+msgid "The next highlight takes the colour you pick. Hold a colour to take it off this list; the wheel adds colours of your own."
+msgstr "Следующее выделение будет того цвета, который вы выберете. Удерживайте цвет, чтобы убрать его из списка; круг добавляет ваши собственные цвета."
 
 #: ink/view/sync.lua
 #, lua-format

@@ -14,6 +14,16 @@ versions marked *Prerelease* were test builds.
   settings, Ink Away's settings and KOReader's Ink Away menu. Turned off, a
   highlight simply appears when the pen lifts, as before 4.6.
 
+- Highlighting goes forward and back as a Kobo's pen selects (#114): a
+  highlight runs from the word the stroke began on to the word the pen is on
+  now, so going back over words takes them off again, over a page turn too.
+  Highlighting with the pen's button now shows the underline while you draw.
+- Moving a highlight's start or end turns its sheet into a narrow bar on the
+  other half of the screen, so the words it takes or leaves stay in sight
+  (#114).
+- The highlighter keeps the last colour picked for a highlight (#114): the
+  next highlight is in it, with the pen's button too.
+
 ### Fixed
 
 - A slow highlighter stroke broke into pieces, with gaps between words and the

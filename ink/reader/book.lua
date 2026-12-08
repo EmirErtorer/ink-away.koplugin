@@ -1671,10 +1671,10 @@ end
 function Book:flowSelection(op, reach, memo)
     local document = self.ui.document
     local doc = self:doc()
-    local words, share = Snap.hits(op, remembered(function(x, y) return doc:wordAt(x, y) end, memo), reach,
+    local words, share, latest = Snap.hits(op, remembered(function(x, y) return doc:wordAt(x, y) end, memo), reach,
         function(w) return w.xp0 end)
     if not Snap.snaps(words, share) then return nil end
-    local first, last = Snap.ends(words, function(a, b)
+    local first, last = Snap.rangeEnds(words, latest, function(a, b)
         local ok, c = pcall(document.compareXPointers, document, a.xp0, b.xp0)
         return ok and c == 1
     end)
@@ -1719,7 +1719,7 @@ end
 function Book:pageSelection(op, reach, memo)
     local document = self.ui.document
     local function wordAt(x, y) return self:pageWordAt(x, y) end
-    local words, share = Snap.hits(op, remembered(wordAt, memo), reach,
+    local words, share, latest = Snap.hits(op, remembered(wordAt, memo), reach,
         function(w) return w.page .. ":" .. w.pbox.x .. ":" .. w.pbox.y end)
     if not Snap.snaps(words, share) then return nil end
     local count, page = {}, nil
@@ -1729,7 +1729,8 @@ function Book:pageSelection(op, reach, memo)
     end
     local on = {}
     for _i, w in ipairs(words) do if w.page == page then on[#on + 1] = w end end
-    local first, last = Snap.ends(on, Snap.pageBefore)
+    local on_latest = latest and latest.page == page and latest or nil
+    local first, last = Snap.rangeEnds(on, on_latest, Snap.pageBefore)
     local a = { page = page, x = first.pbox.x + 1, y = first.pbox.y + first.pbox.h / 2 }
     local b = { page = page, x = last.pbox.x + last.pbox.w - 1, y = last.pbox.y + last.pbox.h / 2 }
     local ok, sel = pcall(document.getTextFromPositions, document, a, b)
@@ -2011,6 +2012,9 @@ function Book:overlay()
         hidden = false,
         paintTo = function(this, bb, x, y)
             if book._board_view then pcall(book.boardLayoutSeen, book) end
+            -- a highlight being drawn with the pen's button: its line and underline
+            -- (see PenHighlight:preview), kept when the page is drawn again under them
+            if book._pen_preview then pcall(book.paintPenPreview, book, bb, book._pen_preview) end
             if this.hidden or not (book:hasInk() or book._data) then return end
             local G = rawget(_G, "G_reader_settings")
             if G and G.readSetting and G:readSetting("inkaway_book_ink") == false then return end
@@ -2023,6 +2027,22 @@ function Book:overlay()
         end,
     }
     return self._overlay
+end
+
+-- The line and underline of a highlight being drawn with the pen's button
+-- (`s`: PenHighlight's stroke, in screen pixels).
+function Book:paintPenPreview(bb, s)
+    local black = Blitbuffer.COLOR_BLACK
+    for _i, r in ipairs(s.strips or {}) do bb:paintRect(r.x0, r.y0, r.x1 - r.x0, r.y1 - r.y0, black) end
+    local pts = s.pts or {}
+    local t = math.max(2, math.floor(Screen:scaleBySize(2) + 0.5))
+    for i = 3, #pts - 1, 2 do
+        local px, py, x, y = pts[i - 2], pts[i - 1], pts[i], pts[i + 1]
+        local steps = math.max(1, math.ceil(math.max(math.abs(x - px), math.abs(y - py)) / 2))
+        for k = 0, steps do
+            bb:paintRect(math.floor(px + (x - px) * k / steps - t / 2), math.floor(py + (y - py) * k / steps - t / 2), t, t, black)
+        end
+    end
 end
 
 -- (`on`: as pageOps; the reader's view paints with false)

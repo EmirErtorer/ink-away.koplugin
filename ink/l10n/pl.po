@@ -1450,6 +1450,7 @@ msgstr "Kolekcje"
 
 #: ink/coverpicker.lua
 #: ink/guide.lua
+#: ink/reader/hlcolour.lua
 #: ink/view/selection.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
@@ -3130,10 +3131,6 @@ msgstr "Zakreślacz"
 #: ink/reader/inkview.lua
 msgid "Highlighter snaps to the text"
 msgstr "Zakreślacz przyciąga się do tekstu"
-
-#: ink/reader/hlcolour.lua
-msgid "Hold a colour to take it off this list. The wheel adds colours of your own."
-msgstr "Przytrzymaj kolor, aby usunąć go z tej listy. Koło kolorów dodaje twoje własne kolory."
 
 #: ink/view/textformat.lua
 msgid "Hold a colour you added to remove it."
@@ -6831,6 +6828,10 @@ msgstr "Nazwa jednego z modeli usługi, które czytają obrazy, zapisana tak jak
 #: ink/view/document.lua
 msgid "The new document is in Library: Imported only holds what you sent"
 msgstr "Nowy dokument jest w Biblioteka: Zaimportowane zawiera tylko to, co wysłałeś"
+
+#: ink/reader/hlcolour.lua
+msgid "The next highlight takes the colour you pick. Hold a colour to take it off this list; the wheel adds colours of your own."
+msgstr "Następne zaznaczenie przyjmie wybrany kolor. Przytrzymaj kolor, aby usunąć go z tej listy; koło dodaje własne kolory."
 
 #: ink/view/sync.lua
 #, lua-format

@@ -37,6 +37,14 @@ local logger = require("logger")
 local Actions = require("ink/actions")
 local Stylus = require("ink/stylus")
 local Carry = require("ink/reader/hlcarry")
+local Underline = require("ink/reader/underline")
+-- milliseconds now (KOReader's clock; plain Lua's in the headless tests)
+local nowMs
+do
+    local ok, time = pcall(require, "ui/time")
+    if ok and time then nowMs = function() return time.to_ms(time.now()) end
+    else nowMs = function() return os.clock() * 1000 end end
+end
 
 local Screen = Device.screen
 local BLACK = Blitbuffer.COLOR_BLACK
@@ -45,6 +53,7 @@ local SETTING = "inkaway_reader_pen_highlight"
 local ERASE_SETTING = "inkaway_reader_pen_erase"
 local ERASER_WIDTH = 40   -- the annotation mode's eraser, as it starts
 local BRIDGE_S = 0.2      -- how long a lift waits for the pen to come back
+local PREVIEW_MS = 300    -- the underline of what will be highlighted, asked at most this often
 
 local PenHighlight = {}
 PenHighlight.__index = PenHighlight
@@ -245,7 +254,7 @@ function PenHighlight:frame(inp, slot)
     end
     self:finishCarry()
     self.stroke = { slot = sn, pts = {}, width = pen.width, color = pen.color, erase = erase, carry = carry,
-        x0 = math.huge, y0 = math.huge, x1 = -math.huge, y1 = -math.huge }
+        x0 = math.huge, y0 = math.huge, x1 = -math.huge, y1 = -math.huge, memo = {}, at = nowMs() }
     self:addPoint(Stylus.screenXY(slot, Screen))
     return true
 end
@@ -354,6 +363,62 @@ function PenHighlight:addPoint(x, y)
     s.x1, s.y1 = math.max(s.x1, rx1), math.max(s.y1, ry1)
     UIManager:setDirty(nil, "fast", Geom:new{ x = rx0, y = ry0, w = rx1 - rx0, h = ry1 - ry0 })
     if not turned then self:checkCorner(x, y) end
+    if not s.erase and self.stroke == s then self:preview(s, x, y) end
+end
+
+-- Is the underline of what a stroke will highlight on (the annotation mode's
+-- setting, see ReaderInkView:highlightPreviewOn)?
+function PenHighlight.previewOn()
+    return setting("inkaway_hl_preview") ~= false
+end
+
+-- The underline under the words the stroke would highlight were it lifted now
+-- (#114: going back takes words off, and it shows), drawn by the book's
+-- overlay with the stroke's line (see Book:overlay); only what changed is
+-- drawn again.
+function PenHighlight:preview(s, x, y)
+    if not PenHighlight.previewOn() then return end
+    local now = nowMs()
+    if now - s.at < PREVIEW_MS then return end
+    s.at = now
+    local book = self.book
+    local ok, r
+    if s.turned then
+        if not s.turned.left then return end
+        ok, r = pcall(book.carryRunBoxes, book, s.turned.carry, x, y)
+    elseif #s.pts >= 4 and book.highlightPreview then
+        ok, r = pcall(book.highlightPreview, book,
+            { kind = "ink", style = "highlighter", width = s.width, color = s.color, pts = s.pts }, s.memo)
+    end
+    local boxes = ok and r or nil
+    local W, H = Screen:getWidth(), Screen:getHeight()
+    local t = math.max(2, Screen:scaleBySize(3))
+    local strips = boxes and Underline.strips(boxes, t, 0, 0, W, H) or nil
+    if strips and #strips == 0 then strips = nil end
+    self:showStrips(s, strips)
+end
+
+-- Show `strips` (nil: none) as the stroke's underline, refreshing what changed.
+function PenHighlight:showStrips(s, strips)
+    local book = self.book
+    local changed = Underline.changed(s.strips, strips)
+    s.strips = strips
+    book._pen_preview = (strips or s.pts) and s or nil
+    for _i, r in ipairs(changed) do
+        UIManager:setDirty(self.ui, "fast", Geom:new{ x = r.x0 - 2, y = r.y0 - 2, w = r.x1 - r.x0 + 4, h = r.y1 - r.y0 + 4 })
+    end
+end
+
+-- Take the underline away (the stroke is done): its strips are drawn again
+-- with the page.
+function PenHighlight:clearPreview(s)
+    if self.book._pen_preview == s then self.book._pen_preview = nil end
+    if s and s.strips then
+        for _i, r in ipairs(s.strips) do
+            UIManager:setDirty(self.ui, "ui", Geom:new{ x = r.x0 - 2, y = r.y0 - 2, w = r.x1 - r.x0 + 4, h = r.y1 - r.y0 + 4 })
+        end
+        s.strips = nil
+    end
 end
 
 -- The pen left the glass: the stroke waits BRIDGE_S for it to come back (see
@@ -384,6 +449,7 @@ function PenHighlight:finish()
     if s.turned then
         -- it turned the page: the highlight ends where it lifted, or waits
         local item = self:endTurnedTouch(s.turned, s.turned.x, s.turned.y)
+        self:clearPreview(s)
         self:repaint(s)
         return item
     end
@@ -400,8 +466,9 @@ function PenHighlight:finish()
             pcall(self.book.finishCarry, self.book, c)
         end
     end
-    local ok, item = pcall(self.book.highlight, self.book, op, earlier)
+    local ok, item = pcall(self.book.highlight, self.book, op, earlier, s.memo)
     if not ok then logger.warn("Ink Away: pen highlight:", item) end
+    self:clearPreview(s)
     self:repaint(s)
     return ok and item or nil
 end
@@ -411,6 +478,7 @@ function PenHighlight:dropStroke()
     local s = self.stroke
     self.stroke = nil
     UIManager:unschedule(self.bridge_cb)
+    if s then self:clearPreview(s) end
     if s then self:repaint(s) end
 end
 

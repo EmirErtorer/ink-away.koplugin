@@ -1450,6 +1450,7 @@ msgstr "Sammlungen"
 
 #: ink/coverpicker.lua
 #: ink/guide.lua
+#: ink/reader/hlcolour.lua
 #: ink/view/selection.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
@@ -3130,10 +3131,6 @@ msgstr "Textmarker"
 #: ink/reader/inkview.lua
 msgid "Highlighter snaps to the text"
 msgstr "Der Textmarker rastet am Text ein"
-
-#: ink/reader/hlcolour.lua
-msgid "Hold a colour to take it off this list. The wheel adds colours of your own."
-msgstr "Halte eine Farbe gedrückt, um sie aus dieser Liste zu nehmen. Mit dem Farbrad fügst du eigene Farben hinzu."
 
 #: ink/view/textformat.lua
 msgid "Hold a colour you added to remove it."
@@ -6831,6 +6828,10 @@ msgstr "Der Name eines der Modelle des Dienstes, die Bilder lesen können, so ge
 #: ink/view/document.lua
 msgid "The new document is in Library: Imported only holds what you sent"
 msgstr "Das neue Dokument liegt in Bibliothek: Importiert enthält nur, was Sie gesendet haben"
+
+#: ink/reader/hlcolour.lua
+msgid "The next highlight takes the colour you pick. Hold a colour to take it off this list; the wheel adds colours of your own."
+msgstr "Die nächste Markierung bekommt die Farbe, die Sie wählen. Halten Sie eine Farbe gedrückt, um sie aus dieser Liste zu entfernen; das Farbrad fügt eigene Farben hinzu."
 
 #: ink/view/sync.lua
 #, lua-format

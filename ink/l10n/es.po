@@ -1450,6 +1450,7 @@ msgstr "Colecciones"
 
 #: ink/coverpicker.lua
 #: ink/guide.lua
+#: ink/reader/hlcolour.lua
 #: ink/view/selection.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
@@ -3130,10 +3131,6 @@ msgstr "Resaltador"
 #: ink/reader/inkview.lua
 msgid "Highlighter snaps to the text"
 msgstr "El resaltador se ajusta al texto"
-
-#: ink/reader/hlcolour.lua
-msgid "Hold a colour to take it off this list. The wheel adds colours of your own."
-msgstr "Mantén pulsado un color para quitarlo de esta lista. La rueda añade colores propios."
 
 #: ink/view/textformat.lua
 msgid "Hold a colour you added to remove it."
@@ -6831,6 +6828,10 @@ msgstr "El nombre de uno de los modelos del servicio que pueden leer imágenes, 
 #: ink/view/document.lua
 msgid "The new document is in Library: Imported only holds what you sent"
 msgstr "El documento nuevo está en Biblioteca: Importados solo guarda lo que enviaste"
+
+#: ink/reader/hlcolour.lua
+msgid "The next highlight takes the colour you pick. Hold a colour to take it off this list; the wheel adds colours of your own."
+msgstr "El siguiente resaltado toma el color que elijas. Mantén pulsado un color para quitarlo de esta lista; la rueda añade colores propios."
 
 #: ink/view/sync.lua
 #, lua-format

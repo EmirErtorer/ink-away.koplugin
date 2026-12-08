@@ -1450,6 +1450,7 @@ msgstr "Συλλογές"
 
 #: ink/coverpicker.lua
 #: ink/guide.lua
+#: ink/reader/hlcolour.lua
 #: ink/view/selection.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
@@ -3130,10 +3131,6 @@ msgstr "Υπογραμμιστής"
 #: ink/reader/inkview.lua
 msgid "Highlighter snaps to the text"
 msgstr "Ο υπογραμμιστής προσαρμόζεται στο κείμενο"
-
-#: ink/reader/hlcolour.lua
-msgid "Hold a colour to take it off this list. The wheel adds colours of your own."
-msgstr "Κράτα πατημένο ένα χρώμα για να το βγάλεις από τη λίστα. Ο τροχός χρωμάτων προσθέτει δικά σου χρώματα."
 
 #: ink/view/textformat.lua
 msgid "Hold a colour you added to remove it."
@@ -6831,6 +6828,10 @@ msgstr "Το όνομα ενός από τα μοντέλα της υπηρεσ�
 #: ink/view/document.lua
 msgid "The new document is in Library: Imported only holds what you sent"
 msgstr "Το νέο έγγραφο είναι στη Βιβλιοθήκη: τα Εισαγμένα κρατούν μόνο ό,τι στείλατε"
+
+#: ink/reader/hlcolour.lua
+msgid "The next highlight takes the colour you pick. Hold a colour to take it off this list; the wheel adds colours of your own."
+msgstr "Η επόμενη επισήμανση παίρνει το χρώμα που επιλέγετε. Κρατήστε πατημένο ένα χρώμα για να το αφαιρέσετε από τη λίστα· ο τροχός προσθέτει δικά σας χρώματα."
 
 #: ink/view/sync.lua
 #, lua-format

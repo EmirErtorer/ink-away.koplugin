@@ -369,14 +369,16 @@ for _, wh in ipairs({ { 1072, 1448 }, { 600, 800 }, { 800, 600 } }) do
     local sheet = view._hl_colours
     ok(sheet and findIn(sheet, "End \u{203A}") and findIn(sheet, "\u{2039} Start"), tag .. ": the sheet of one highlight moves its ends")
     pressIn(sheet, "End \u{203A}")
-    pressIn(view._hl_colours, "End \u{203A}")
-    ok(item.pos1 == "b++" and view._hl_colours ~= nil, tag .. ": a tap moves the end a word, the sheet stays open")
+    -- (#114: the sheet gives way to a narrow bar of the four, away from the highlight)
+    ok(view._hl_colours == nil and view._hl_ends ~= nil and findIn(view._hl_ends, "Done"), tag .. ": the sheet becomes the narrow bar")
+    pressIn(view._hl_ends, "End \u{203A}")
+    ok(item.pos1 == "b++" and view._hl_ends ~= nil, tag .. ": a tap moves the end a word, the bar stays open")
     local notices = {}
     view.showNotice = function(_s, t2) notices[#notices + 1] = t2 end
-    pressIn(view._hl_colours, "\u{2039} Start")
+    pressIn(view._hl_ends, "\u{2039} Start")
     ok(item.pos0 == "a" and notices[1] == "It can't go further that way.", tag .. ": past the start it says so")
     view.showNotice = nil
-    view:closeSheet("_hl_colours")
+    view:closeSheet("_hl_ends")
     view:undo()
     ok(item.pos1 == "b+", tag .. ": undo takes one word back")
     view:redo()

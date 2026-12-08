@@ -1449,6 +1449,7 @@ msgstr ""
 
 #: ink/coverpicker.lua
 #: ink/guide.lua
+#: ink/reader/hlcolour.lua
 #: ink/view/selection.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
@@ -3104,10 +3105,6 @@ msgstr ""
 
 #: ink/reader/inkview.lua
 msgid "Highlighter snaps to the text"
-msgstr ""
-
-#: ink/reader/hlcolour.lua
-msgid "Hold a colour to take it off this list. The wheel adds colours of your own."
 msgstr ""
 
 #: ink/view/textformat.lua
@@ -6782,6 +6779,10 @@ msgstr ""
 
 #: ink/view/document.lua
 msgid "The new document is in Library: Imported only holds what you sent"
+msgstr ""
+
+#: ink/reader/hlcolour.lua
+msgid "The next highlight takes the colour you pick. Hold a colour to take it off this list; the wheel adds colours of your own."
 msgstr ""
 
 #: ink/view/sync.lua

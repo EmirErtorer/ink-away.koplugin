@@ -1450,6 +1450,7 @@ msgstr "Koleksiyonlar"
 
 #: ink/coverpicker.lua
 #: ink/guide.lua
+#: ink/reader/hlcolour.lua
 #: ink/view/selection.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
@@ -3130,10 +3131,6 @@ msgstr "Vurgulayıcı"
 #: ink/reader/inkview.lua
 msgid "Highlighter snaps to the text"
 msgstr "Vurgulayıcı metne yapışır"
-
-#: ink/reader/hlcolour.lua
-msgid "Hold a colour to take it off this list. The wheel adds colours of your own."
-msgstr "Bir rengi listeden çıkarmak için basılı tut. Renk çarkı kendi renklerini ekler."
 
 #: ink/view/textformat.lua
 msgid "Hold a colour you added to remove it."
@@ -6831,6 +6828,10 @@ msgstr "Hizmetin resim okuyabilen modellerinden birinin adı, model listesinde y
 #: ink/view/document.lua
 msgid "The new document is in Library: Imported only holds what you sent"
 msgstr "Yeni belge Kitaplık içinde: Alınanlar yalnızca gönderdiklerinizi tutar"
+
+#: ink/reader/hlcolour.lua
+msgid "The next highlight takes the colour you pick. Hold a colour to take it off this list; the wheel adds colours of your own."
+msgstr "Sonraki vurgu seçtiğiniz rengi alır. Bir rengi bu listeden çıkarmak için basılı tutun; renk çarkı kendi renklerinizi ekler."
 
 #: ink/view/sync.lua
 #, lua-format

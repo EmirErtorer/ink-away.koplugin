@@ -1450,6 +1450,7 @@ msgstr "合集"
 
 #: ink/coverpicker.lua
 #: ink/guide.lua
+#: ink/reader/hlcolour.lua
 #: ink/view/selection.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
@@ -3130,10 +3131,6 @@ msgstr "荧光笔"
 #: ink/reader/inkview.lua
 msgid "Highlighter snaps to the text"
 msgstr "荧光笔自动贴合文字边缘"
-
-#: ink/reader/hlcolour.lua
-msgid "Hold a colour to take it off this list. The wheel adds colours of your own."
-msgstr "长按颜色可从列表移除，调色盘可以自定义添加颜色。"
 
 #: ink/view/textformat.lua
 msgid "Hold a colour you added to remove it."
@@ -6831,6 +6828,10 @@ msgstr "该服务支持图像识别的模型名称，和模型列表一致，例
 #: ink/view/document.lua
 msgid "The new document is in Library: Imported only holds what you sent"
 msgstr "新文档保存在资料库：导入文件夹仅存放本次发送文件"
+
+#: ink/reader/hlcolour.lua
+msgid "The next highlight takes the colour you pick. Hold a colour to take it off this list; the wheel adds colours of your own."
+msgstr "下一个高亮会使用您选的颜色。长按某个颜色可将其从列表中移除；色轮可添加您自己的颜色。"
 
 #: ink/view/sync.lua
 #, lua-format

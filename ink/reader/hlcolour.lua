@@ -29,6 +29,7 @@ local Palette = require("ink/reader/hlpalette")
 local Screen = Device.screen
 
 local FIELD = "_hl_colours"
+local ENDS_FIELD = "_hl_ends"
 local LABELS_FIELD = "_hl_labels"
 local GREY = { 176, 176, 176 }   -- "gray": the reader's own highlight in a light grey
 
@@ -109,11 +110,36 @@ function HLColour:setHighlightsColour(items, entry)
             changes[#changes + 1] = { item = it, from = from, to = name }
         end
     end
+    -- the highlighter takes this colour from now on (#114): the next
+    -- highlight is in it, until another colour is picked
+    pcall(self.rememberHighlighterColour, self, entryRgb(entry, custom))
     if #changes == 0 then return false end
     self.canvas.redo_stack = {}
     self.canvas:pushMark({ recolour = changes })
     self:pageChanged()
     return true
+end
+
+-- Make `rgb` the highlighter's colour: the highlighter kind as kept in the pen
+-- case (what the highlighter button and the pen's button take up), and the pen
+-- in hand when it is a highlighter.
+function HLColour:rememberHighlighterColour(rgb)
+    if not rgb then return end
+    local Penset = require("ink/penset")
+    local st = self:penset()
+    local hp = st.types.highlighter or Penset.default("highlighter", st.opts)
+    local c = { rgb[1], rgb[2], rgb[3] }
+    local same = hp.color and hp.color[1] == c[1] and hp.color[2] == c[2] and hp.color[3] == c[3]
+    if same and st.cur.style ~= "highlighter" then return end
+    local copy = {}
+    for k, v in pairs(hp) do copy[k] = v end
+    copy.color = c
+    st.types.highlighter = copy
+    if st.cur.style == "highlighter" then
+        Penset.set(st, "color", c)
+        if self.pen_style == "highlighter" and not self._pen_held_pen then self:applyPen(st.cur) end
+    end
+    self:savePens()
 end
 
 -- Undo or redo a recolour: each highlight back to one colour, those since taken
@@ -232,7 +258,7 @@ function HLColour:openHighlightColours(items)
                 add(row)
             end
             add(vspan(10))
-            add(self:sheetHint(_("Hold a colour to take it off this list. The wheel adds colours of your own."), content_w, 14))
+            add(self:sheetHint(_("The next highlight takes the colour you pick. Hold a colour to take it off this list; the wheel adds colours of your own."), content_w, 14))
         else
             -- a screen with no colours shows them as shades: the names say which is which
             local half = math.floor((content_w - gap) / 2)
@@ -260,9 +286,14 @@ function HLColour:openHighlightColours(items)
             add(self:sheetLabel(_("Start and end, a word at a time")))
             add(vspan(6))
             local quarter = math.floor((content_w - 3 * gap) / 4)
+            -- (a tap moves the end and makes the sheet a narrow bar away from
+            -- the highlight, so the words it takes or leaves stay in sight, #114)
             local function nudge(label, side, dir)
-                return self:actionButton(label, quarter, function() self:nudgeHighlight(items[1], side, dir) end,
-                    nil, "small")
+                return self:actionButton(label, quarter, function()
+                    close()
+                    self:nudgeHighlight(items[1], side, dir)
+                    self:openHighlightEnds(items[1])
+                end, nil, "small")
             end
             add(HorizontalGroup:new{ align = "center",
                 nudge(_("\u{2039} Start"), 0, -1), HorizontalSpan:new{ width = gap },
@@ -302,6 +333,57 @@ function HLColour:openHighlightColours(items)
         return g
     end
     self:showSheet(FIELD, build)
+    return true
+end
+
+-- Where highlight `item` is on the screen: the middle of its first and last
+-- line's height, or nil (a fixed page's, or a reader that can't say).
+function HLColour:highlightScreenSpan(item)
+    local doc = self.book and self.book.ui and self.book.ui.document
+    if not (doc and doc.getScreenBoxesFromPositions and item and type(item.pos0) == "string") then return nil end
+    local ok, boxes = pcall(doc.getScreenBoxesFromPositions, doc, item.pos0, item.pos1, true)
+    if not (ok and type(boxes) == "table" and #boxes > 0) then return nil end
+    local y0, y1 = math.huge, -math.huge
+    for _i, b in ipairs(boxes) do y0 = math.min(y0, b.y); y1 = math.max(y1, b.y + b.h) end
+    return y0, y1
+end
+
+-- The start and end of highlight `item` a word at a time, in a narrow bar on the
+-- half of the screen away from it (#114: the sheet with the colours covered
+-- the words being taken or left out). The bar stays while its buttons are
+-- tapped; Done or a tap outside closes it.
+function HLColour:openHighlightEnds(item)
+    self:closeSheet(ENDS_FIELD)
+    local content_w, gap = self:sheetWidth(4)
+    local quarter = math.floor((content_w - 3 * gap) / 4)
+    local function close() self:closeSheet(ENDS_FIELD) end
+    local build = function()
+        local g = VerticalGroup:new{ align = "left" }
+        local function nudge(label, side, dir)
+            return self:actionButton(label, quarter, function() self:nudgeHighlight(item, side, dir) end, nil, "small")
+        end
+        table.insert(g, HorizontalGroup:new{ align = "center",
+            nudge(_("\u{2039} Start"), 0, -1), HorizontalSpan:new{ width = gap },
+            nudge(_("Start \u{203A}"), 0, 1), HorizontalSpan:new{ width = gap },
+            nudge(_("\u{2039} End"), 1, -1), HorizontalSpan:new{ width = gap },
+            nudge(_("End \u{203A}"), 1, 1) })
+        table.insert(g, vspan(8))
+        local half = math.floor((content_w - gap) / 2)
+        table.insert(g, HorizontalGroup:new{ align = "center",
+            self:actionButton(_("Colour"), half, function() close(); self:openHighlightColours({ item }) end, nil, "small"),
+            HorizontalSpan:new{ width = gap },
+            self:actionButton(_("Done"), half, close, true, "small") })
+        return g
+    end
+    local y0, y1 = self:highlightScreenSpan(item)
+    local H = Screen:getHeight()
+    local opts
+    if y0 and (y0 + y1) / 2 < H / 2 then
+        opts = { bottom_y = H - Screen:scaleBySize(8) }   -- (the highlight in the top half: the bar at the bottom)
+    else
+        opts = { top = true }
+    end
+    self:showSheet(ENDS_FIELD, build, opts)
     return true
 end
 

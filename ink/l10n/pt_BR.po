@@ -1450,6 +1450,7 @@ msgstr "Coleções"
 
 #: ink/coverpicker.lua
 #: ink/guide.lua
+#: ink/reader/hlcolour.lua
 #: ink/view/selection.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
@@ -3130,10 +3131,6 @@ msgstr "Marca-texto"
 #: ink/reader/inkview.lua
 msgid "Highlighter snaps to the text"
 msgstr "O marca-texto se ajusta ao texto"
-
-#: ink/reader/hlcolour.lua
-msgid "Hold a colour to take it off this list. The wheel adds colours of your own."
-msgstr "Segure uma cor para tirá-la desta lista. A roda adiciona cores suas."
 
 #: ink/view/textformat.lua
 msgid "Hold a colour you added to remove it."
@@ -6831,6 +6828,10 @@ msgstr "O nome de um dos modelos do serviço que leem imagens, como a lista de m
 #: ink/view/document.lua
 msgid "The new document is in Library: Imported only holds what you sent"
 msgstr "O novo documento está em Biblioteca: Importados guarda só o que você enviou"
+
+#: ink/reader/hlcolour.lua
+msgid "The next highlight takes the colour you pick. Hold a colour to take it off this list; the wheel adds colours of your own."
+msgstr "O próximo destaque usa a cor que você escolher. Segure uma cor para tirá-la desta lista; a roda adiciona cores suas."
 
 #: ink/view/sync.lua
 #, lua-format

@@ -1450,6 +1450,7 @@ msgstr "Raccolte"
 
 #: ink/coverpicker.lua
 #: ink/guide.lua
+#: ink/reader/hlcolour.lua
 #: ink/view/selection.lua
 #: ink/view/settings.lua
 #: ink/view/textformat.lua
@@ -3130,10 +3131,6 @@ msgstr "Evidenziatore"
 #: ink/reader/inkview.lua
 msgid "Highlighter snaps to the text"
 msgstr "L’evidenziatore si aggancia al testo"
-
-#: ink/reader/hlcolour.lua
-msgid "Hold a colour to take it off this list. The wheel adds colours of your own."
-msgstr "Tieni premuto un colore per toglierlo da questo elenco. La ruota aggiunge colori tuoi."
 
 #: ink/view/textformat.lua
 msgid "Hold a colour you added to remove it."
@@ -6831,6 +6828,10 @@ msgstr "Il nome di uno dei modelli del servizio che sanno leggere le immagini, s
 #: ink/view/document.lua
 msgid "The new document is in Library: Imported only holds what you sent"
 msgstr "Il nuovo documento è in Libreria: Importati contiene solo ciò che hai inviato"
+
+#: ink/reader/hlcolour.lua
+msgid "The next highlight takes the colour you pick. Hold a colour to take it off this list; the wheel adds colours of your own."
+msgstr "La prossima evidenziazione prende il colore che scegli. Tieni premuto un colore per toglierlo da questo elenco; la ruota aggiunge colori tuoi."
 
 #: ink/view/sync.lua
 #, lua-format
