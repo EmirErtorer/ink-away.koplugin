@@ -252,8 +252,10 @@ function InkAwayView:openUpdates()
         return content
     end
     self:showSheet("_updates", build)
-    -- nothing known this session: look now when already online
-    if not Updater.offers and not Updater.busy and not Updater.installed then
+    -- nothing known this session: look now when already online, but only for
+    -- someone who lets Ink Away check by itself (#111: with the daily check off,
+    -- nothing goes online until Check now is tapped)
+    if Updater.autoOn() and not Updater.offers and not Updater.busy and not Updater.installed then
         local ok, NetworkMgr = pcall(require, "ui/network/manager")
         if ok and NetworkMgr and NetworkMgr:isWifiOn() and NetworkMgr:isConnected() then self:checkUpdatesNow() end
     end

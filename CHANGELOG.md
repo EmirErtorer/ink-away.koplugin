@@ -26,6 +26,8 @@ versions marked *Prerelease* were test builds.
 
 ### Fixed
 
+- Opening Updates checked online even with "Check once a day" turned off. With
+  it off, Ink Away now goes online only when you tap Check now (#111).
 - A slow highlighter stroke broke into pieces, with gaps between words and the
   same word highlighted twice: a pen moved slowly and lightly can leave the
   glass for a frame or two, and each piece became a highlight of its own. A

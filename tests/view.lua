@@ -7532,6 +7532,31 @@ do
     UIManager.reset()
 end
 
+-- #111: opening Updates goes online by itself only when the daily check is on
+do
+    UIManager.reset()
+    local view = dofile("ink/view.lua"):new{}
+    local Updater = require("ink/update/updater")
+    local net = { isWifiOn = function() return true end, isConnected = function() return true end }
+    local was_net = package.loaded["ui/network/manager"]
+    package.loaded["ui/network/manager"] = net
+    local was_offers, was_busy, was_inst = Updater.offers, Updater.busy, Updater.installed
+    Updater.offers, Updater.busy, Updater.installed = nil, nil, nil
+    local checked = 0
+    local was_now = view.checkUpdatesNow
+    view.checkUpdatesNow = function() checked = checked + 1 end
+    G_reader_settings.data.inkaway_update_auto = false
+    view:openUpdates(); view:closeSheet("_updates")
+    ok(checked == 0, "updates: with the daily check off, opening Updates does not check (#111)")
+    G_reader_settings.data.inkaway_update_auto = nil
+    view:openUpdates(); view:closeSheet("_updates")
+    ok(checked == 1, "updates: with it on, opening Updates checks when online")
+    view.checkUpdatesNow = was_now
+    Updater.offers, Updater.busy, Updater.installed = was_offers, was_busy, was_inst
+    package.loaded["ui/network/manager"] = was_net
+    UIManager.reset()
+end
+
 print(("view: %d checks, %d failures"):format(checks, failures))
 require("testenv").cleanup()
 os.exit(failures == 0 and 0 or 1)
