@@ -125,6 +125,7 @@ end
 function Manager.beginSignIn(id)
     local mod = Providers.get(id)
     if not mod then return nil, Errors.make("IA-S503", "no such service") end
+    if mod.AUTH == "form" then return { provider = id, kind = "form", fields = mod.FORM } end
     local key, secret = Config.appKey(id, Manager.get)
     if not key then return nil, Errors.make("IA-S204", "no app key") end
     local a, err = mod.beginAuth(key, secret)
@@ -173,6 +174,17 @@ function Manager.pollSignIn(pending)
     local acct, err = mod.pollAuth(key, pending, secret)
     if not acct then return nil, err end
     return signedIn(mod, acct, key, secret)
+end
+
+-- Connect to a service whose sign-in is a form (WebDAV, git) with what the person
+-- typed, `values` by the ids of its FORM. Blocks for a moment (a few requests).
+-- Returns { name, email } of the account, or nil and an error.
+function Manager.connectForm(pending, values)
+    local mod = Providers.get(pending.provider)
+    if not (mod and mod.connect) then return nil, Errors.make("IA-S503", "no such service") end
+    local acct, err = mod.connect(values or {})
+    if not acct then return nil, err end
+    return signedIn(mod, acct)
 end
 
 -- Disconnect: forget the account and what was agreed. The notebooks on this reader
@@ -605,6 +617,7 @@ function Manager.status()
     local s = {
         connected = acct ~= nil,
         provider = acct and acct.provider, provider_name = acct and Providers.name(acct.provider),
+        versions = not (acct and Providers.get(acct.provider) and Providers.get(acct.provider).VERSIONS == false),
         name = acct and acct.name or "", email = acct and acct.email or "",
         enabled = Manager.options().enabled,
         running = now_state.running, progress = now_state.progress,

@@ -419,6 +419,10 @@ msgid "2 min"
 msgstr ""
 
 #: ink/view/sync.lua
+msgid "2. Fill in the details on the page and tap Send. This screen carries on by itself."
+msgstr ""
+
+#: ink/view/sync.lua
 #, lua-format
 msgid "2. On the page, tap Open %1, tap Allow, then paste the code there. This screen carries on by itself."
 msgstr ""
@@ -609,6 +613,10 @@ msgstr ""
 msgid "A prerelease is a test build. You can go back to the latest release from Settings, Updates."
 msgstr ""
 
+#: ink/sync/providers/git.lua
+msgid "A repository on GitHub, Codeberg or another Gitea or Forgejo server. Each notebook sent is a commit, so any earlier version can be brought back. Ink Away keeps its files in an \"Ink Away\" folder there."
+msgstr ""
+
 #: ink/reader/roomtool.lua
 msgid "A room can only start where a paragraph lets it on this page, so the box moved to the nearest such place."
 msgstr ""
@@ -628,6 +636,10 @@ msgstr ""
 
 #: ink/board/sheets.lua
 msgid "A word on the string"
+msgstr ""
+
+#: ink/sync/providers/git.lua
+msgid "Access token"
 msgstr ""
 
 #: ink/view/textformat.lua
@@ -1341,7 +1353,15 @@ msgid "Check the address in the Text sheet: it has to be a full address starting
 msgstr ""
 
 #: ink/sync/errors.lua
+msgid "Check the address, and that the token may read and write that repository's contents."
+msgstr ""
+
+#: ink/sync/errors.lua
 msgid "Check the date and time on this reader, then try again."
+msgstr ""
+
+#: ink/sync/errors.lua
+msgid "Check the user name and password, or the access token, and try again. Many servers want an app password made in their security settings."
 msgstr ""
 
 #: ink/view/sync.lua
@@ -1581,6 +1601,10 @@ msgstr ""
 #: ink/launcher.lua
 #: main.lua
 msgid "Copy part of the screen"
+msgstr ""
+
+#: ink/sync/errors.lua
+msgid "Copy the WebDAV address from your server's settings. It must start with https://."
 msgstr ""
 
 #: ink/view/overview.lua
@@ -2333,6 +2357,10 @@ msgstr ""
 msgid "Enter the code on your phone and tap Allow. This screen carries on by itself."
 msgstr ""
 
+#: ink/view/sync.lua
+msgid "Enter the details"
+msgstr ""
+
 #: ink/board/sheets.lua
 #: ink/reader/notesview.lua
 msgid "Equal halves"
@@ -2752,6 +2780,11 @@ msgstr ""
 
 #: main.lua
 msgid "For a book with a cover: the pairs then start from its second page."
+msgstr ""
+
+#: ink/view/sync.lua
+#, lua-format
+msgid "For example: %1"
 msgstr ""
 
 #: ink/guide.lua
@@ -3332,7 +3365,7 @@ msgid "Ink Away notebooks"
 msgstr ""
 
 #: ink/view/sync.lua
-msgid "Ink Away only uses its own folder in your account and cannot see anything else in it. Syncing stays off until you connect."
+msgid "Ink Away only uses its own \"Ink Away\" folder in your account or on your server. Syncing stays off until you connect."
 msgstr ""
 
 #: main.lua
@@ -4302,6 +4335,10 @@ msgstr ""
 msgid "Next page"
 msgstr ""
 
+#: ink/sync/providers/webdav.lua
+msgid "Nextcloud, ownCloud, a NAS or any WebDAV server. Ink Away keeps its notebooks in an \"Ink Away\" folder there."
+msgstr ""
+
 #: ink/view/pencase.lua
 msgid "Nib angle"
 msgstr ""
@@ -4462,6 +4499,14 @@ msgstr ""
 
 #: ink/view/textformat.lua
 msgid "Normal"
+msgstr ""
+
+#: ink/sync/errors.lua
+msgid "Not a WebDAV folder"
+msgstr ""
+
+#: ink/sync/errors.lua
+msgid "Not accepted"
 msgstr ""
 
 #: ink/sync/errors.lua
@@ -4718,6 +4763,10 @@ msgstr ""
 
 #: ink/view/pencase.lua
 msgid "On Android, palm rejection needs a KOReader newer than 2026.07.1 (a nightly build from August 2026 or later). Earlier versions report the pen as a finger, so Ink Away can't tell it from your hand. Your pen draws as it is."
+msgstr ""
+
+#: ink/sync/providers/webdav.lua
+msgid "On Nextcloud, the WebDAV address is in Files settings, at the bottom left, and an app password is made under Settings, Security."
 msgstr ""
 
 #: ink/view/updates.lua
@@ -5093,6 +5142,10 @@ msgstr ""
 
 #: ink/launcher.lua
 msgid "Passages and notes, tied with string"
+msgstr ""
+
+#: ink/sync/providers/webdav.lua
+msgid "Password or app password"
 msgstr ""
 
 #: ink/view/lasso.lua
@@ -5552,6 +5605,14 @@ msgstr ""
 
 #: ink/notebookcover.lua
 msgid "Reporter pad"
+msgstr ""
+
+#: ink/sync/providers/git.lua
+msgid "Repository address"
+msgstr ""
+
+#: ink/sync/errors.lua
+msgid "Repository not found"
 msgstr ""
 
 #: ink/reader/hlcolour.lua
@@ -6607,6 +6668,10 @@ msgstr ""
 msgid "The PDFs and pictures you brought into Ink Away."
 msgstr ""
 
+#: ink/sync/errors.lua
+msgid "The address does not lead to a WebDAV folder Ink Away can use."
+msgstr ""
+
 #: ink/view/trash.lua
 #, lua-format
 msgid "The annotations of %s are back where the book was. They show again when the book is back in that place."
@@ -6872,6 +6937,10 @@ msgstr ""
 msgid "The recognition preview could not be opened. Your handwriting was kept."
 msgstr ""
 
+#: ink/sync/errors.lua
+msgid "The repository was not found, or the access token cannot see it."
+msgstr ""
+
 #: ink/reader/roomsui.lua
 msgid "The rooms are hidden: tap one to show them and go to it."
 msgstr ""
@@ -6882,6 +6951,10 @@ msgstr ""
 
 #: ink/view/handwriting.lua
 msgid "The selection changed. Please read the writing again."
+msgstr ""
+
+#: ink/sync/errors.lua
+msgid "The server did not accept the details you entered to connect."
 msgstr ""
 
 #: ink/sync/errors.lua
@@ -7410,6 +7483,10 @@ msgstr ""
 msgid "Type the code instead"
 msgstr ""
 
+#: ink/view/sync.lua
+msgid "Type them on the reader instead"
+msgstr ""
+
 #: ink/board/sheets.lua
 msgid "Typed note"
 msgstr ""
@@ -7478,6 +7555,10 @@ msgstr ""
 msgid "Use"
 msgstr ""
 
+#: ink/sync/providers/git.lua
+msgid "Use a private repository. On GitHub, make a fine-grained token for that repository only, with Contents set to Read and write. On Gitea or Forgejo, make a token that may read and write repositories."
+msgstr ""
+
 #: ink/view/selection.lua
 msgid "Use as the answer"
 msgstr ""
@@ -7488,6 +7569,10 @@ msgstr ""
 
 #: ink/view/dialogs.lua
 msgid "Use this folder"
+msgstr ""
+
+#: ink/sync/providers/webdav.lua
+msgid "User name"
 msgstr ""
 
 #: ink/notebookcover.lua
@@ -7524,6 +7609,10 @@ msgstr ""
 
 #: ink/view/cards.lua
 msgid "Ways to make a card:"
+msgstr ""
+
+#: ink/sync/providers/webdav.lua
+msgid "WebDAV address"
 msgstr ""
 
 #: ink/view/notebook.lua

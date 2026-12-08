@@ -39,6 +39,12 @@ def("IA-S206", _("Waiting for you"), _("The sign-in has not been allowed yet."),
     _("Enter the code on your phone and tap Allow. This screen carries on by itself."), true, false)
 def("IA-S207", _("The sign-in timed out"), _("Nobody allowed the sign-in in time, or it was refused."),
     _("Start again to get a new code."), false, true)
+def("IA-S208", _("Not accepted"), _("The server did not accept the details you entered to connect."),
+    _("Check the user name and password, or the access token, and try again. Many servers want an app password made in their security settings."), false, true)
+def("IA-S209", _("Not a WebDAV folder"), _("The address does not lead to a WebDAV folder Ink Away can use."),
+    _("Copy the WebDAV address from your server's settings. It must start with https://."), false, true)
+def("IA-S210", _("Repository not found"), _("The repository was not found, or the access token cannot see it."),
+    _("Check the address, and that the token may read and write that repository's contents."), false, true)
 def("IA-S301", _("The cloud is full"), _("There is no room left in the cloud account."),
     _("Free some space in your account or buy more. Nothing was lost on this reader."), false, true)
 def("IA-S302", _("Too many requests"), _("The cloud asked Ink Away to slow down."),

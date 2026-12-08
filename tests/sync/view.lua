@@ -132,6 +132,83 @@ view:closeSheet("_sync_error")
 view.startCodePage, view.stopCodePage = nil, nil
 G_reader_settings.data.inkaway_sync_dropbox_key = nil
 
+-- WebDAV and git: a form, typed on the phone or on the reader, and no app key
+do
+    local function inputOf(w)
+        local seen = {}
+        local function walk(n)
+            if type(n) ~= "table" or seen[n] then return nil end
+            seen[n] = true
+            if n.getText and n.setText then return n end
+            for k, c in pairs(n) do
+                if k ~= "parent" then
+                    local f = walk(c)
+                    if f then return f end
+                end
+            end
+        end
+        return walk(w)
+    end
+    local function typeIn(w, text) inputOf(w):setText(text) end
+    local function inputText(w) local i = inputOf(w); return i and i:getText() end
+    ok(findButton(sheet, "Connect WebDAV") and findButton(sheet, "Connect Git"), "WebDAV and Git are offered with no app key")
+    local real_connect, got = Manager.connectForm, nil
+    Manager.connectForm = function(pending, values) got = { provider = pending.provider, values = values }; return { name = "me" } end
+    local real_preview, previewed = view.syncPreview, false
+    view.syncPreview = function() previewed = true end
+    local served = {}
+    view.startCodePage = function(_self, name, url, on_code, form)
+        served = { name = name, form = form, stopped = false }
+        return "http://192.168.1.20:8642/formformform/"
+    end
+    view.stopCodePage = function() served.stopped = true end
+    press(view._sync, "Connect WebDAV")
+    local si = view._sync_signin
+    ok(si and textIn(si):find("Nextcloud", 1, true) and textIn(si):find("app password", 1, true), "the WebDAV screen says what it is for and where the details are")
+    ok(served.form and #served.form.fields == 3 and served.form.fields[3].secret, "the phone gets a form with the three details, the password hidden")
+    ok(textIn(si):find("http://192.168.1.20:8642/formformform/", 1, true) and findButton(si, "Type them on the reader instead"),
+        "a QR code for the phone, and typing on the reader as a way out")
+    served.form.on_values({ url = "https://h/dav/", user = "me", password = "pw" })
+    UIManager.fireScheduled()
+    UIManager.fireScheduled()
+    ok(served.stopped and view._sync_signin == nil, "details from the phone stop the page and close the screen")
+    ok(got and got.provider == "webdav" and got.values.password == "pw" and previewed, "and connect, then show what will sync")
+    -- typed on the reader, one detail after the other
+    got, previewed = nil, false
+    press(view._sync, "Connect Git")
+    press(view._sync_signin, "Type them on the reader instead")
+    ok(view._prompt and textIn(view._prompt):find("Repository address", 1, true) and textIn(view._prompt):find("For example", 1, true),
+        "first the repository, with an example")
+    typeIn(view._prompt, "github.com/me/notes")
+    press(view._prompt, "Next")
+    ok(view._prompt and textIn(view._prompt):find("Access token", 1, true), "then the token")
+    typeIn(view._prompt, "tok")
+    press(view._prompt, "Connect")
+    UIManager.fireScheduled()
+    ok(got and got.provider == "git" and got.values.repo == "github.com/me/notes" and got.values.token == "tok", "and it connects with both")
+    -- a failure says why and starts again with the address kept, not the token
+    Manager.connectForm = function() return nil, { code = "IA-S210" } end
+    view.startCodePage = function() return nil end
+    press(view._sync, "Connect Git")
+    press(view._sync_signin, "Enter the details")
+    press(view._prompt, "Next")
+    press(view._prompt, "Connect")
+    ok(view._prompt and textIn(view._prompt):find("Access token", 1, true), "a blank token is asked again")
+    typeIn(view._prompt, "tok")
+    press(view._prompt, "Connect")
+    UIManager.fireScheduled()
+    ok(view._sync_error and textIn(view._sync_error):find("Repository not found", 1, true), "a repository it can't use says so")
+    view:closeSheet("_sync_error")
+    view:syncAskForm({ provider = "git", fields = require("ink/sync/providers/git").FORM })
+    local first = view._prompt
+    ok(inputText(first) == "github.com/me/notes", "the address typed before is filled in again")
+    press(view._prompt, "Next")
+    ok(inputText(view._prompt) == "", "but never the token")
+    view:closeSheet("_prompt")
+    Manager.connectForm, view.syncPreview = real_connect, real_preview
+    view.startCodePage, view.stopCodePage = nil, nil
+end
+
 -- the other services are offered too, and sign in by showing a code on the reader
 ok(findButton(sheet, "Connect Google Drive") and not findButton(sheet, "Connect OneDrive"), "Google Drive is offered, OneDrive stays hidden until it has a key")
 G_reader_settings.data.inkaway_sync_onedrive_key = "12345678-1234-1234-1234-123456789abc"

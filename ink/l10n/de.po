@@ -420,6 +420,10 @@ msgid "2 min"
 msgstr "2 Min."
 
 #: ink/view/sync.lua
+msgid "2. Fill in the details on the page and tap Send. This screen carries on by itself."
+msgstr "2. Fülle die Angaben auf der Seite aus und tippe auf Send. Dieser Bildschirm macht von selbst weiter."
+
+#: ink/view/sync.lua
 #, lua-format
 msgid "2. On the page, tap Open %1, tap Allow, then paste the code there. This screen carries on by itself."
 msgstr "2. Tippe auf der Seite auf \"Open %1\", dann auf Zulassen und füge den Code dort ein. Dieser Bildschirm macht von selbst weiter."
@@ -610,6 +614,10 @@ msgstr "Eine Pinnwand für ein Buch"
 msgid "A prerelease is a test build. You can go back to the latest release from Settings, Updates."
 msgstr "Eine Vorabversion ist ein Testbuild. Zur letzten Version können Sie unter Einstellungen, Updates zurückkehren."
 
+#: ink/sync/providers/git.lua
+msgid "A repository on GitHub, Codeberg or another Gitea or Forgejo server. Each notebook sent is a commit, so any earlier version can be brought back. Ink Away keeps its files in an \"Ink Away\" folder there."
+msgstr "Ein Repository auf GitHub, Codeberg oder einem anderen Gitea- oder Forgejo-Server. Jedes gesendete Notizbuch wird ein Commit, so lässt sich jede frühere Version zurückholen. Ink Away legt seine Dateien dort in einem Ordner \"Ink Away\" ab."
+
 #: ink/reader/roomtool.lua
 msgid "A room can only start where a paragraph lets it on this page, so the box moved to the nearest such place."
 msgstr "Ein Freiraum kann auf dieser Seite nur dort beginnen, wo ein Absatz es zulässt, also ist der Rahmen an die nächste solche Stelle gerückt."
@@ -630,6 +638,10 @@ msgstr "Ein ganzer Ordner"
 #: ink/board/sheets.lua
 msgid "A word on the string"
 msgstr "Ein Wort auf dem Faden"
+
+#: ink/sync/providers/git.lua
+msgid "Access token"
+msgstr "Zugriffstoken"
 
 #: ink/view/textformat.lua
 msgid "Across"
@@ -1342,8 +1354,16 @@ msgid "Check the address in the Text sheet: it has to be a full address starting
 msgstr "Prüfen Sie die Adresse im Blatt „Text“: Es muss eine vollständige Adresse sein, die mit https:// beginnt."
 
 #: ink/sync/errors.lua
+msgid "Check the address, and that the token may read and write that repository's contents."
+msgstr "Prüfe die Adresse und ob das Token den Inhalt dieses Repositorys lesen und schreiben darf."
+
+#: ink/sync/errors.lua
 msgid "Check the date and time on this reader, then try again."
 msgstr "Prüfe Datum und Uhrzeit dieses Lesegeräts und versuche es dann erneut."
+
+#: ink/sync/errors.lua
+msgid "Check the user name and password, or the access token, and try again. Many servers want an app password made in their security settings."
+msgstr "Prüfe Benutzername und Passwort oder das Zugriffstoken und versuche es erneut. Viele Server verlangen ein App-Passwort aus ihren Sicherheitseinstellungen."
 
 #: ink/view/sync.lua
 msgid "Checking the cloud…"
@@ -1583,6 +1603,10 @@ msgstr "Einen Teil der Seite als Bild kopieren"
 #: main.lua
 msgid "Copy part of the screen"
 msgstr "Einen Bildschirmausschnitt kopieren"
+
+#: ink/sync/errors.lua
+msgid "Copy the WebDAV address from your server's settings. It must start with https://."
+msgstr "Kopiere die WebDAV-Adresse aus den Einstellungen deines Servers. Sie muss mit https:// beginnen."
 
 #: ink/view/overview.lua
 msgid "Copy the page to"
@@ -2351,6 +2375,10 @@ msgstr "Angaben eingeben"
 msgid "Enter the code on your phone and tap Allow. This screen carries on by itself."
 msgstr "Gib den Code auf deinem Handy ein und tippe auf „Zulassen“. Dieser Bildschirm geht von selbst weiter."
 
+#: ink/view/sync.lua
+msgid "Enter the details"
+msgstr "Angaben eingeben"
+
 #: ink/board/sheets.lua
 #: ink/reader/notesview.lua
 msgid "Equal halves"
@@ -2778,6 +2806,11 @@ msgstr "Für ein PDF oder einen Comic, im Menü von Ink Away im Buch: immer oder
 #: main.lua
 msgid "For a book with a cover: the pairs then start from its second page."
 msgstr "Für ein Buch mit Umschlag: Die Paare beginnen dann mit der zweiten Seite."
+
+#: ink/view/sync.lua
+#, lua-format
+msgid "For example: %1"
+msgstr "Zum Beispiel: %1"
 
 #: ink/guide.lua
 msgid "For left-handed writers: the split screen's gear, Side by side, Notes side."
@@ -3357,8 +3390,8 @@ msgid "Ink Away notebooks"
 msgstr "Notizbücher von Ink Away"
 
 #: ink/view/sync.lua
-msgid "Ink Away only uses its own folder in your account and cannot see anything else in it. Syncing stays off until you connect."
-msgstr "Ink Away verwendet nur seinen eigenen Ordner in deinem Konto und kann nichts anderes darin sehen. Die Synchronisierung bleibt aus, bis du dich verbindest."
+msgid "Ink Away only uses its own \"Ink Away\" folder in your account or on your server. Syncing stays off until you connect."
+msgstr "Ink Away nutzt nur seinen eigenen Ordner \"Ink Away\" in deinem Konto oder auf deinem Server. Die Synchronisierung bleibt aus, bis du dich verbindest."
 
 #: main.lua
 msgid "Ink Away's icon in this bar opens a quick menu from any screen. It shows the next time the menu is opened."
@@ -4327,6 +4360,10 @@ msgstr "Weiter"
 msgid "Next page"
 msgstr "Nächste Seite"
 
+#: ink/sync/providers/webdav.lua
+msgid "Nextcloud, ownCloud, a NAS or any WebDAV server. Ink Away keeps its notebooks in an \"Ink Away\" folder there."
+msgstr "Nextcloud, ownCloud, ein NAS oder ein beliebiger WebDAV-Server. Ink Away legt seine Notizbücher dort in einem Ordner \"Ink Away\" ab."
+
 #: ink/view/pencase.lua
 msgid "Nib angle"
 msgstr "Federwinkel"
@@ -4493,6 +4530,14 @@ msgstr "Keine der Seiten enthält Tinte."
 #: ink/view/textformat.lua
 msgid "Normal"
 msgstr "Normal"
+
+#: ink/sync/errors.lua
+msgid "Not a WebDAV folder"
+msgstr "Kein WebDAV-Ordner"
+
+#: ink/sync/errors.lua
+msgid "Not accepted"
+msgstr "Nicht angenommen"
 
 #: ink/sync/errors.lua
 msgid "Not allowed"
@@ -4749,6 +4794,10 @@ msgstr "Aus: Farbige Tinte erscheint schwarz, bis der Stift ruht; das lässt sic
 #: ink/view/pencase.lua
 msgid "On Android, palm rejection needs a KOReader newer than 2026.07.1 (a nightly build from August 2026 or later). Earlier versions report the pen as a finger, so Ink Away can't tell it from your hand. Your pen draws as it is."
 msgstr "Unter Android braucht die Handballenerkennung ein KOReader, das neuer ist als 2026.07.1 (ein Nightly-Build von August 2026 oder später). Frühere Versionen melden den Stift als Finger, sodass Ink Away ihn nicht von Ihrer Hand unterscheiden kann. Ihr Stift zeichnet, wie er ist."
+
+#: ink/sync/providers/webdav.lua
+msgid "On Nextcloud, the WebDAV address is in Files settings, at the bottom left, and an app password is made under Settings, Security."
+msgstr "Bei Nextcloud steht die WebDAV-Adresse in den Dateien-Einstellungen unten links, und ein App-Passwort wird unter Einstellungen, Sicherheit erstellt."
 
 #: ink/view/updates.lua
 msgid "On its own Ink Away looks once a day, when it opens on Wi-Fi; it never turns Wi-Fi on."
@@ -5130,6 +5179,10 @@ msgstr "Stelle als Frage"
 #: ink/launcher.lua
 msgid "Passages and notes, tied with string"
 msgstr "Textstellen und Notizen, mit Fäden verbunden"
+
+#: ink/sync/providers/webdav.lua
+msgid "Password or app password"
+msgstr "Passwort oder App-Passwort"
 
 #: ink/view/lasso.lua
 #: ink/view/notebook.lua
@@ -5589,6 +5642,14 @@ msgstr "Ersetzen?"
 #: ink/notebookcover.lua
 msgid "Reporter pad"
 msgstr "Reporterblock"
+
+#: ink/sync/providers/git.lua
+msgid "Repository address"
+msgstr "Repository-Adresse"
+
+#: ink/sync/errors.lua
+msgid "Repository not found"
+msgstr "Repository nicht gefunden"
 
 #: ink/reader/hlcolour.lua
 msgid "Reset colours"
@@ -6653,6 +6714,10 @@ msgstr "Die Bibliothek"
 msgid "The PDFs and pictures you brought into Ink Away."
 msgstr "Die PDFs und Bilder, die du in Ink Away geholt hast."
 
+#: ink/sync/errors.lua
+msgid "The address does not lead to a WebDAV folder Ink Away can use."
+msgstr "Die Adresse führt zu keinem WebDAV-Ordner, den Ink Away nutzen kann."
+
 #: ink/view/trash.lua
 #, lua-format
 msgid "The annotations of %s are back where the book was. They show again when the book is back in that place."
@@ -6920,6 +6985,10 @@ msgstr "Das Lesegerät konnte die Cloud nicht erreichen."
 msgid "The recognition preview could not be opened. Your handwriting was kept."
 msgstr "Die Erkennungsvorschau konnte nicht geöffnet werden. Ihre Handschrift blieb erhalten."
 
+#: ink/sync/errors.lua
+msgid "The repository was not found, or the access token cannot see it."
+msgstr "Das Repository wurde nicht gefunden, oder das Zugriffstoken kann es nicht sehen."
+
 #: ink/reader/roomsui.lua
 msgid "The rooms are hidden: tap one to show them and go to it."
 msgstr "Die Freiräume sind ausgeblendet: tippe auf einen, um sie zu zeigen und hinzugehen."
@@ -6931,6 +7000,10 @@ msgstr "Die Suche konnte nicht abgeschlossen werden."
 #: ink/view/handwriting.lua
 msgid "The selection changed. Please read the writing again."
 msgstr "Die Auswahl hat sich geändert. Bitte lesen Sie die Schrift noch einmal."
+
+#: ink/sync/errors.lua
+msgid "The server did not accept the details you entered to connect."
+msgstr "Der Server hat die Angaben zum Verbinden nicht angenommen."
 
 #: ink/sync/errors.lua
 msgid "The sign-in has not been allowed yet."
@@ -7465,6 +7538,10 @@ msgstr "Gib den Code ein, den %1 nach „Zulassen“ angezeigt hat."
 msgid "Type the code instead"
 msgstr "Code stattdessen eintippen"
 
+#: ink/view/sync.lua
+msgid "Type them on the reader instead"
+msgstr "Lieber auf dem Reader eingeben"
+
 #: ink/board/sheets.lua
 msgid "Typed note"
 msgstr "Getippte Notiz"
@@ -7533,6 +7610,10 @@ msgstr "Updates"
 msgid "Use"
 msgstr "Verwenden"
 
+#: ink/sync/providers/git.lua
+msgid "Use a private repository. On GitHub, make a fine-grained token for that repository only, with Contents set to Read and write. On Gitea or Forgejo, make a token that may read and write repositories."
+msgstr "Nutze ein privates Repository. Erstelle auf GitHub ein Fine-grained-Token nur für dieses Repository, mit Contents auf Read and write. Erstelle auf Gitea oder Forgejo ein Token, das Repositorys lesen und schreiben darf."
+
 #: ink/view/selection.lua
 msgid "Use as the answer"
 msgstr "Als Antwort nehmen"
@@ -7544,6 +7625,10 @@ msgstr "Für neue Notizbücher verwenden"
 #: ink/view/dialogs.lua
 msgid "Use this folder"
 msgstr "Diesen Ordner verwenden"
+
+#: ink/sync/providers/webdav.lua
+msgid "User name"
+msgstr "Benutzername"
 
 #: ink/notebookcover.lua
 msgid "Verdure"
@@ -7580,6 +7665,10 @@ msgstr "Aquarell"
 #: ink/view/cards.lua
 msgid "Ways to make a card:"
 msgstr "So machst du eine Karte:"
+
+#: ink/sync/providers/webdav.lua
+msgid "WebDAV address"
+msgstr "WebDAV-Adresse"
 
 #: ink/view/notebook.lua
 #: ink/view/settings.lua

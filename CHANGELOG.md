@@ -10,6 +10,16 @@ versions marked *Prerelease* were test builds.
 
 ### Added
 
+- Cloud sync to your own WebDAV server: Nextcloud, ownCloud, a NAS or any
+  WebDAV server (#113). Connect with the server's address, a user name and a
+  password (an app password where the server has them), typed on the reader or
+  on your phone through a page the reader shows as a QR code. Notebooks go into
+  an "Ink Away" folder there.
+- Cloud sync to a git repository on GitHub, Codeberg or another Gitea or
+  Forgejo server (#110). Connect with the repository's address and an access
+  token. Each notebook sent is a commit, so the repository's history keeps
+  every version, and "Earlier versions" brings one back.
+
 - Underline the words while highlighting, a setting in the annotation mode's
   settings, Ink Away's settings and KOReader's Ink Away menu. Turned off, a
   highlight simply appears when the pen lifts, as before 4.6.

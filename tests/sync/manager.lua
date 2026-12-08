@@ -228,6 +228,28 @@ local again = Manager.writePrefs()
 ok(again and again:find("blue", 1, true), "and the next run writes what the settings now say")
 SETTINGS.inkaway_sync_area_settings = nil
 
+-- connecting with a form (WebDAV here): no app key, the account kept, syncing on
+do
+    package.path = "./tests/?.lua;" .. package.path
+    local Http = require("ink/sync/http")
+    local fake = dofile("tests/sync/fakewebdav.lua").new()
+    local real = Http.transport
+    Http.transport = fake.transport
+    Manager.signOut()
+    local pending = Manager.beginSignIn("webdav")
+    ok(pending and pending.kind == "form" and #pending.fields == 3, "a WebDAV sign-in starts as a form, with no app key")
+    local who, err = Manager.connectForm(pending, { url = "https://cloud.example.com/remote.php/dav/files/me/", user = "me", password = "nope" })
+    ok(not who and err.code == "IA-S208" and not Manager.connected(), "wrong details connect nothing")
+    who = Manager.connectForm(pending, { url = "https://cloud.example.com/remote.php/dav/files/me/", user = "me", password = "app-pass" })
+    ok(who and who.name:find("cloud.example.com", 1, true), "right ones connect, and say to what")
+    local acct = Manager.account()
+    ok(acct and acct.provider == "webdav" and acct.secret == "app-pass" and Manager.options().enabled, "the account is kept and syncing turned on")
+    eq(Manager.status().versions, false, "the screens are told WebDAV keeps no earlier versions")
+    Manager.signOut()
+    ok(not Manager.connected(), "disconnecting forgets it, password and all")
+    Http.transport = real
+end
+
 print(string.format("manager: %d checks, %d failed", checks, fails))
 os.execute("rm -rf '" .. BASE .. "'")
 os.exit(fails == 0 and 0 or 1)

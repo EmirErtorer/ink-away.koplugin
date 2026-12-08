@@ -8,7 +8,13 @@ settings and the screens do not change.
     id, name                     "dropbox", "Dropbox"
     AUTH                         "code": the person types a code from the phone into
                                  the reader; "device": the reader shows a code, the
-                                 person types it on the phone, the reader waits
+                                 person types it on the phone, the reader waits;
+                                 "form": the person types the details asked in FORM
+                                 (on the reader or on a phone), and connect(values)
+                                 checks them and makes the account record (no app
+                                 key: WebDAV, git)
+    FORM                         ("form" only) { { id, label, hint, secret } }
+    VERSIONS                     false when the service keeps no earlier versions
     HOSTS                        the hosts it may speak to ("*.example.com" for any below)
     beginAuth(app_key, app_secret) -> pending: { url, verifier } for "code" (an address
                                  to open on a phone), or { kind = "device", url,
@@ -41,6 +47,8 @@ local LIST = {
     { id = "dropbox", name = "Dropbox", module = "ink/sync/providers/dropbox" },
     { id = "gdrive", name = "Google Drive", module = "ink/sync/providers/gdrive" },
     { id = "onedrive", name = "OneDrive", module = "ink/sync/providers/onedrive" },
+    { id = "webdav", name = "WebDAV", module = "ink/sync/providers/webdav" },
+    { id = "git", name = "Git", module = "ink/sync/providers/git" },
 }
 
 -- The services that can be chosen: { { id, name } }.
@@ -61,7 +69,9 @@ function Providers.offered(get)
     local Config = require("ink/sync/config")
     local out = {}
     for _i, p in ipairs(Providers.list()) do
-        if not Providers.HIDDEN[p.id] or Config.appKey(p.id, get) then out[#out + 1] = p end
+        local mod = Providers.get(p.id)
+        local form = mod and mod.AUTH == "form"
+        if form or not Providers.HIDDEN[p.id] or Config.appKey(p.id, get) then out[#out + 1] = p end
     end
     return out
 end

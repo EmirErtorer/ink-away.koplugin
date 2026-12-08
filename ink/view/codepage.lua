@@ -1,6 +1,6 @@
 --[[
-The reader's end of the paste page for a long sign-in code (see
-ink/share/codepage.lua): a small web server on the home Wi-Fi, running only
+The reader's end of the paste page for a long sign-in code, or the form for a
+service's details (see ink/share/codepage.lua): a small web server on the home Wi-Fi, running only
 while the cloud sign-in screen is open. It is the Send-over-Wi-Fi server
 (ink/share/server.lua) with one page. When the reader has no Wi-Fi address,
 or no port is free, nothing starts and the sign-in falls back to typing the code.
@@ -35,8 +35,10 @@ end
 
 -- Start serving the paste page for the sign-in to `name`, whose address is
 -- `auth_url`. `on_code(code)` is called once, with the code the phone sent.
+-- With `form` ({ intro, fields, on_values(values) }) it serves a form for the
+-- details a service asks instead (WebDAV, git), and on_values gets them once.
 -- Returns the page's address, or nil when it can't be served here.
-function InkAwayView:startCodePage(name, auth_url, on_code)
+function InkAwayView:startCodePage(name, auth_url, on_code, form)
     self:stopCodePage()
     local oks, socket = pcall(require, "socket")
     if not oks then return nil end
@@ -47,7 +49,8 @@ function InkAwayView:startCodePage(name, auth_url, on_code)
     local Event = require("ui/event")
     local kindle = isKindle()
     local st = { token = Http.token(Http.randomBytes(12), 12), nonce = Http.token(Http.randomBytes(16), 16),
-        name = name, auth_url = auth_url, on_code = on_code, done = false, accent = pageAccent(self) }
+        name = name, auth_url = auth_url, on_code = on_code, done = false, accent = pageAccent(self),
+        fields = form and form.fields, intro = form and form.intro, on_values = form and form.on_values }
     local server = Server.new{
         socket = socket,
         handler = function(req, reply) CodePage.route(req, reply, st) end,

@@ -234,5 +234,41 @@ ok(sent.code == 200 and st.got[1] == L, "a code goes to the reader")
 ok(ask("GET", "/secret123456/code", { c = L }).code == 409 and #st.got == 1, "and only once")
 ok(ask("GET", "/secret123456/other").code == 404, "no other page")
 
+-- the form for a service's details (WebDAV, git): typed on the phone, sent by POST
+do
+    local fields = { { id = "url", label = "WebDAV address", hint = "https://x/" }, { id = "user", label = "User name" },
+        { id = "password", label = "Password", secret = true } }
+    local v = CodePage.parseForm("url=https%3A%2F%2Fh%2Fd%2F&user=me+you&password=p%26w%3Dx", fields)
+    ok(v and v.url == "https://h/d/" and v.user == "me you" and v.password == "p&w=x", "a form body is read, every value decoded")
+    ok(CodePage.parseForm("url=a&user=b", fields) == nil, "a field left out is refused")
+    ok(CodePage.parseForm("url=a&user=%20&password=c", fields) == nil, "and one left blank")
+    ok(CodePage.parseForm("url=" .. ("a"):rep(1001) .. "&user=b&password=c", fields) == nil, "and one too long")
+    local fst = { token = "formsecret1234", name = "WebDAV", intro = "Nextcloud & co", fields = fields, nonce = "n0nce1234567890", got = {} }
+    fst.on_values = function(vals) fst.got[#fst.got + 1] = vals end
+    local function req(method, path, body)
+        local out = {}
+        local reply = { send = function(code, _t, b2, extra) out.code, out.body, out.extra = code, b2, extra end }
+        function reply.receive(sink, length)
+            out.length = length
+            sink.write(body)
+            sink.finish(reply)
+        end
+        CodePage.route({ method = method, path = path, query = {},
+            headers = { ["content-length"] = body and tostring(#body) or nil } }, reply, fst)
+        return out
+    end
+    local page = req("GET", "/formsecret1234/")
+    ok(page.code == 200 and page.body:find('type="password"', 1, true) and page.body:find("Nextcloud &amp; co", 1, true)
+        and page.body:find('placeholder="https://x/"', 1, true), "the form page has the fields, the password hidden, the text escaped")
+    ok(page.body:find('nonce="n0nce1234567890"', 1, true), "its script has the nonce")
+    ok(req("GET", "/wrong/").code == 404, "without the secret there is nothing")
+    ok(req("GET", "/formsecret1234/form").code == 404 and #fst.got == 0, "the details are never taken from an address")
+    ok(req("POST", "/formsecret1234/form", "url=a").code == 400 and #fst.got == 0, "a form with fields missing is turned away")
+    ok(req("POST", "/formsecret1234/form", ("x"):rep(9000)).code == 413, "and one too big, before it is read")
+    local good = req("POST", "/formsecret1234/form", "url=https%3A%2F%2Fh%2F&user=me&password=pw")
+    ok(good.code == 200 and fst.got[1] and fst.got[1].password == "pw", "the details go to the reader")
+    ok(req("POST", "/formsecret1234/form", "url=b&user=c&password=d").code == 409 and #fst.got == 1, "and only once")
+end
+
 print(("share: %d checks, %d failures"):format(checks, failures))
 os.exit(failures == 0 and 0 or 1)

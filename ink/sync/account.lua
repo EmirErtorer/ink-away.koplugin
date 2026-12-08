@@ -1,7 +1,8 @@
 --[[
 The signed-in account of the cloud sync, kept in the sync's own folder (see
 ink/sync/manager.lua): which service, the refresh token the service gave
-(never a password), the name to show, and this reader's name for the others. The
+(never the account's password) or, for a WebDAV server or a git service, the
+password or access token typed when connecting, the name to show, and this reader's name for the others. The
 file is for this reader's owner only. Plain Lua apart from the files.
 ]]
 
@@ -21,7 +22,10 @@ function Account.load(dir)
     local text = f:read("*a")
     f:close()
     local v = Project.decode(text)
-    if type(v) ~= "table" or type(v.provider) ~= "string" or type(v.refresh_token) ~= "string" then return nil end
+    -- (a refresh token for a service signed in on a phone; a password or an access
+    -- token, `secret`, for a WebDAV server or a git service)
+    if type(v) ~= "table" or type(v.provider) ~= "string" then return nil end
+    if type(v.refresh_token) ~= "string" and type(v.secret) ~= "string" then return nil end
     return v
 end
 

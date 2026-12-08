@@ -95,6 +95,20 @@ function Hash.md5(path) return feedFile(path, "md5") end
 -- The SHA-1 of the file at `path`, as hex (OneDrive's, where it gives one).
 function Hash.sha1(path) return feedFile(path, "sha1") end
 
+-- The file at `path` as git names it (the SHA-1 of "blob <size>\0" and the
+-- bytes), as hex, the id a git service gives a file. Or nil and why not.
+function Hash.gitBlob(path)
+    local f, err = io.open(path, "rb")
+    if not f then return nil, err end
+    local size = f:seek("end")
+    f:close()
+    local feed = sha().sha1()
+    feed("blob " .. size .. "\0")
+    local total, rerr = eachBlock(path, Hash.CHUNK, function(blk) feed(blk) end)
+    if not total then return nil, rerr end
+    return feed(), total
+end
+
 local B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
 
 -- Bytes as standard base64 with padding.

@@ -146,7 +146,7 @@ function InkAwayView:openSync()
                 add(self:actionButton(T(_("Connect %1"), p.name), content_w, function() self:syncSignIn(p.id) end, true, nil, "cloud"))
                 add(vspan(6))
             end
-            add(self:sheetHint(_("Ink Away only uses its own folder in your account and cannot see anything else in it. Syncing stays off until you connect."), content_w, 13))
+            add(self:sheetHint(_("Ink Away only uses its own \"Ink Away\" folder in your account or on your server. Syncing stays off until you connect."), content_w, 13))
             return g
         end
         -- the account and how things stand
@@ -192,7 +192,7 @@ function InkAwayView:openSync()
             add(vspan(4))
             add(self:sheetHint(_("Notebooks changed on two readers. Both versions are kept."), content_w, 13))
         end
-        if self.doc_path and Manager.relOf(self.doc_path) then
+        if s.versions and self.doc_path and Manager.relOf(self.doc_path) then
             add(vspan(8))
             add(self:actionButton(_("Earlier versions of this notebook"), content_w, function() self:syncVersions() end, nil, nil, "page"))
         end
@@ -310,6 +310,7 @@ function InkAwayView:syncSignIn(id)
         end
         return self:syncErrorSheet(err and err.code or "IA-S503", { again = function() self:syncSignIn(id) end })
     end
+    if pending.kind == "form" then return self:syncSignInForm(pending) end
     if pending.kind == "device" then return self:syncSignInDevice(pending) end
     if self:syncSignInPaste(pending) then return end
     return self:syncSignInTyped(pending)
@@ -462,6 +463,97 @@ function InkAwayView:syncSignInDevice(pending)
         self:syncErrorSheet(perr and perr.code or "IA-S503", { again = function() self:syncSignIn(pending.provider) end })
     end
     UIManager:scheduleIn(pending.interval or 5, poll)
+end
+
+-- The sign-in where the person types details (a WebDAV server, a git repository):
+-- on the phone, through a form the reader serves on the Wi-Fi, or on the reader.
+function InkAwayView:syncSignInForm(pending)
+    local mod = Providers.get(pending.provider)
+    local name = Providers.name(pending.provider)
+    local field = "_sync_signin"
+    local token = {}
+    self:closeSheet(field)
+    local url = self:startCodePage(name, nil, nil, { intro = mod.INTRO, fields = pending.fields, on_values = function(values)
+        UIManager:nextTick(function()
+            if self._sync_pending ~= token then return end
+            self._sync_pending = nil
+            self:stopCodePage()
+            self:closeSheet(field)
+            self:syncFinishForm(pending, values)
+        end)
+    end })
+    if url then self._sync_pending = token end
+    local content_w = self:sheetWidth()
+    local function close() self._sync_pending = nil; self:stopCodePage(); self:closeSheet(field) end
+    local build = function()
+        local g = VerticalGroup:new{ align = "center", self:sheetTitle(T(_("Connect %1"), name), content_w, _("Cancel"), close) }
+        local function add(w) table.insert(g, w) end
+        add(vspan(10))
+        if mod.INTRO then add(para(self, mod.INTRO, content_w, 16)); add(vspan(10)) end
+        if url then
+            add(para(self, _("1. Scan this with your phone's camera. The phone must be on the same Wi-Fi as the reader."), content_w, 16))
+            add(vspan(10))
+            add(qrCode(url, content_w) or vspan(0))
+            add(vspan(10))
+            add(para(self, _("2. Fill in the details on the page and tap Send. This screen carries on by itself."), content_w, 16))
+            add(vspan(12))
+            add(self:actionButton(_("Type them on the reader instead"), content_w, function()
+                close()
+                self:syncAskForm(pending)
+            end, false, nil, "text"))
+            add(vspan(8))
+            add(self:sheetHint(_("No camera? Open this address in any browser:") .. "\n" .. url, content_w, 11))
+        else
+            add(self:actionButton(_("Enter the details"), content_w, function()
+                close()
+                self:syncAskForm(pending)
+            end, true, nil, "text"))
+        end
+        if mod.HELP then add(vspan(10)); add(self:sheetHint(mod.HELP, content_w, 13)) end
+        return g
+    end
+    self:showSheet(field, build)
+end
+
+-- The details of a form sign-in typed on the reader, one after the other. What
+-- was typed before (but a password or token) is filled in again.
+function InkAwayView:syncAskForm(pending)
+    local fields, got = pending.fields, {}
+    self._sync_form_saved = self._sync_form_saved or {}
+    local saved = self._sync_form_saved[pending.provider] or {}
+    local function ask(i)
+        local f = fields[i]
+        self:promptText{
+            title = f.label, input = not f.secret and saved[f.id] or nil,
+            description = f.hint and T(_("For example: %1"), f.hint) or nil,
+            text_type = f.secret and "password" or nil,
+            ok_text = i < #fields and _("Next") or _("Connect"),
+            on_ok = function(text)
+                text = text or ""
+                if text:gsub("%s", "") == "" then return ask(i) end
+                got[f.id] = text
+                if not f.secret then saved[f.id] = text end
+                self._sync_form_saved[pending.provider] = saved
+                if i < #fields then return ask(i + 1) end
+                self:syncFinishForm(pending, got)
+            end,
+        }
+    end
+    ask(1)
+end
+
+-- Connect with the details typed (on the reader or on the phone).
+function InkAwayView:syncFinishForm(pending, values)
+    local name = Providers.name(pending.provider)
+    local close_wait = self:tell(T(_("Connecting to %1\u{2026}"), name), { wait = true, field = "_sync_wait" })
+    UIManager:scheduleIn(0.3, function()
+        local who, err = Manager.connectForm(pending, values)
+        close_wait()
+        if not who then
+            return self:syncErrorSheet(err and err.code or "IA-S503", { again = function() self:syncSignIn(pending.provider) end })
+        end
+        self:syncPreview()
+    end)
 end
 
 -- The code from the cloud service, typed on the reader's keyboard.

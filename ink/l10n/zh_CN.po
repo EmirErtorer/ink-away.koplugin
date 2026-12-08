@@ -420,6 +420,10 @@ msgid "2 min"
 msgstr "2 分钟"
 
 #: ink/view/sync.lua
+msgid "2. Fill in the details on the page and tap Send. This screen carries on by itself."
+msgstr "2. 在网页上填写信息并点按 Send。此界面会自动继续。"
+
+#: ink/view/sync.lua
 #, lua-format
 msgid "2. On the page, tap Open %1, tap Allow, then paste the code there. This screen carries on by itself."
 msgstr "2. 在页面上点打开 %1，选择允许，然后粘贴验证码。本页面会自动继续。"
@@ -610,6 +614,10 @@ msgstr "一本书的软木看板"
 msgid "A prerelease is a test build. You can go back to the latest release from Settings, Updates."
 msgstr "预发布版是测试版本，你可以在设置-更新里切回正式版。"
 
+#: ink/sync/providers/git.lua
+msgid "A repository on GitHub, Codeberg or another Gitea or Forgejo server. Each notebook sent is a commit, so any earlier version can be brought back. Ink Away keeps its files in an \"Ink Away\" folder there."
+msgstr "GitHub、Codeberg 或其他 Gitea、Forgejo 服务器上的仓库。每次发送的笔记本都是一次提交，因此任何早先版本都可以找回。Ink Away 把文件放在那里的 \"Ink Away\" 文件夹中。"
+
 #: ink/reader/roomtool.lua
 msgid "A room can only start where a paragraph lets it on this page, so the box moved to the nearest such place."
 msgstr "文本占位区域只能从段落起始位置创建，选区已自动移动到最近的段落起点。"
@@ -630,6 +638,10 @@ msgstr "整个文件夹"
 #: ink/board/sheets.lua
 msgid "A word on the string"
 msgstr "线上的字"
+
+#: ink/sync/providers/git.lua
+msgid "Access token"
+msgstr "访问令牌"
 
 #: ink/view/textformat.lua
 msgid "Across"
@@ -1342,8 +1354,16 @@ msgid "Check the address in the Text sheet: it has to be a full address starting
 msgstr "检查文本设置页里的接口地址，必须是以 https:// 开头的完整网址。"
 
 #: ink/sync/errors.lua
+msgid "Check the address, and that the token may read and write that repository's contents."
+msgstr "请检查地址，以及该令牌是否可以读写这个仓库的内容。"
+
+#: ink/sync/errors.lua
 msgid "Check the date and time on this reader, then try again."
 msgstr "检查阅读器系统时间，然后重试。"
+
+#: ink/sync/errors.lua
+msgid "Check the user name and password, or the access token, and try again. Many servers want an app password made in their security settings."
+msgstr "请检查用户名和密码，或访问令牌，然后重试。很多服务器需要在其安全设置中创建的应用密码。"
 
 #: ink/view/sync.lua
 msgid "Checking the cloud…"
@@ -1583,6 +1603,10 @@ msgstr "截取页面局部为图片"
 #: main.lua
 msgid "Copy part of the screen"
 msgstr "截取屏幕局部"
+
+#: ink/sync/errors.lua
+msgid "Copy the WebDAV address from your server's settings. It must start with https://."
+msgstr "请从服务器设置中复制 WebDAV 地址。它必须以 https:// 开头。"
 
 #: ink/view/overview.lua
 msgid "Copy the page to"
@@ -2351,6 +2375,10 @@ msgstr "填写信息"
 msgid "Enter the code on your phone and tap Allow. This screen carries on by itself."
 msgstr "在手机上输入验证码并点击允许，本页面会自动继续。"
 
+#: ink/view/sync.lua
+msgid "Enter the details"
+msgstr "输入信息"
+
 #: ink/board/sheets.lua
 #: ink/reader/notesview.lua
 msgid "Equal halves"
@@ -2778,6 +2806,11 @@ msgstr "PDF 或漫画，在书的 Ink Away 菜单里：始终，或仅在横屏�
 #: main.lua
 msgid "For a book with a cover: the pairs then start from its second page."
 msgstr "带封面的书籍，分页配对从第二页开始。"
+
+#: ink/view/sync.lua
+#, lua-format
+msgid "For example: %1"
+msgstr "例如：%1"
 
 #: ink/guide.lua
 msgid "For left-handed writers: the split screen's gear, Side by side, Notes side."
@@ -3357,8 +3390,8 @@ msgid "Ink Away notebooks"
 msgstr "Ink Away笔记本"
 
 #: ink/view/sync.lua
-msgid "Ink Away only uses its own folder in your account and cannot see anything else in it. Syncing stays off until you connect."
-msgstr "Ink Away仅访问云账号内专属文件夹，无法读取账号其他文件。未登录前同步功能保持关闭。"
+msgid "Ink Away only uses its own \"Ink Away\" folder in your account or on your server. Syncing stays off until you connect."
+msgstr "Ink Away 只使用你账户或服务器中它自己的 \"Ink Away\" 文件夹。在你连接之前，同步保持关闭。"
 
 #: main.lua
 msgid "Ink Away's icon in this bar opens a quick menu from any screen. It shows the next time the menu is opened."
@@ -4327,6 +4360,10 @@ msgstr "下一个"
 msgid "Next page"
 msgstr "下一页"
 
+#: ink/sync/providers/webdav.lua
+msgid "Nextcloud, ownCloud, a NAS or any WebDAV server. Ink Away keeps its notebooks in an \"Ink Away\" folder there."
+msgstr "Nextcloud、ownCloud、NAS 或任何 WebDAV 服务器。Ink Away 把笔记本放在那里的 \"Ink Away\" 文件夹中。"
+
 #: ink/view/pencase.lua
 msgid "Nib angle"
 msgstr "笔尖角度"
@@ -4493,6 +4530,14 @@ msgstr "所有页面都没有笔迹。"
 #: ink/view/textformat.lua
 msgid "Normal"
 msgstr "常规"
+
+#: ink/sync/errors.lua
+msgid "Not a WebDAV folder"
+msgstr "不是 WebDAV 文件夹"
+
+#: ink/sync/errors.lua
+msgid "Not accepted"
+msgstr "未被接受"
 
 #: ink/sync/errors.lua
 msgid "Not allowed"
@@ -4749,6 +4794,10 @@ msgstr "关闭：彩色笔迹落笔时先显示黑色，笔尖停稳后再上色
 #: ink/view/pencase.lua
 msgid "On Android, palm rejection needs a KOReader newer than 2026.07.1 (a nightly build from August 2026 or later). Earlier versions report the pen as a finger, so Ink Away can't tell it from your hand. Your pen draws as it is."
 msgstr "Android端防误触需要 KOReader 2026.07.1 之后版本（2026年8月及以后的开发版）。旧版本会把笔识别成手指，Ink Away无法区分，直接按手指处理。"
+
+#: ink/sync/providers/webdav.lua
+msgid "On Nextcloud, the WebDAV address is in Files settings, at the bottom left, and an app password is made under Settings, Security."
+msgstr "在 Nextcloud 中，WebDAV 地址位于“文件”设置的左下角，应用密码在“设置”的“安全”中创建。"
 
 #: ink/view/updates.lua
 msgid "On its own Ink Away looks once a day, when it opens on Wi-Fi; it never turns Wi-Fi on."
@@ -5130,6 +5179,10 @@ msgstr "文字作为问题"
 #: ink/launcher.lua
 msgid "Passages and notes, tied with string"
 msgstr "用线连起来的段落和笔记"
+
+#: ink/sync/providers/webdav.lua
+msgid "Password or app password"
+msgstr "密码或应用密码"
 
 #: ink/view/lasso.lua
 #: ink/view/notebook.lua
@@ -5589,6 +5642,14 @@ msgstr "是否替换？"
 #: ink/notebookcover.lua
 msgid "Reporter pad"
 msgstr "记者稿纸"
+
+#: ink/sync/providers/git.lua
+msgid "Repository address"
+msgstr "仓库地址"
+
+#: ink/sync/errors.lua
+msgid "Repository not found"
+msgstr "找不到仓库"
 
 #: ink/reader/hlcolour.lua
 msgid "Reset colours"
@@ -6653,6 +6714,10 @@ msgstr "资料库"
 msgid "The PDFs and pictures you brought into Ink Away."
 msgstr "导入Ink Away的PDF和图片。"
 
+#: ink/sync/errors.lua
+msgid "The address does not lead to a WebDAV folder Ink Away can use."
+msgstr "该地址没有指向 Ink Away 可用的 WebDAV 文件夹。"
+
 #: ink/view/trash.lua
 #, lua-format
 msgid "The annotations of %s are back where the book was. They show again when the book is back in that place."
@@ -6920,6 +6985,10 @@ msgstr "设备无法连接云端。"
 msgid "The recognition preview could not be opened. Your handwriting was kept."
 msgstr "识别预览窗口无法打开，你的手写内容已保留。"
 
+#: ink/sync/errors.lua
+msgid "The repository was not found, or the access token cannot see it."
+msgstr "找不到该仓库，或访问令牌无法看到它。"
+
 #: ink/reader/roomsui.lua
 msgid "The rooms are hidden: tap one to show them and go to it."
 msgstr "文本框已隐藏：点击即可显示并跳转。"
@@ -6931,6 +7000,10 @@ msgstr "搜索未能完成。"
 #: ink/view/handwriting.lua
 msgid "The selection changed. Please read the writing again."
 msgstr "选中区域已变更，请重新识别手写。"
+
+#: ink/sync/errors.lua
+msgid "The server did not accept the details you entered to connect."
+msgstr "服务器不接受你为连接而输入的信息。"
 
 #: ink/sync/errors.lua
 msgid "The sign-in has not been allowed yet."
@@ -7465,6 +7538,10 @@ msgstr "输入点击允许后 %1 展示的验证码。"
 msgid "Type the code instead"
 msgstr "改用手动输入验证码"
 
+#: ink/view/sync.lua
+msgid "Type them on the reader instead"
+msgstr "改在阅读器上输入"
+
 #: ink/board/sheets.lua
 msgid "Typed note"
 msgstr "打字笔记"
@@ -7533,6 +7610,10 @@ msgstr "更新"
 msgid "Use"
 msgstr "使用"
 
+#: ink/sync/providers/git.lua
+msgid "Use a private repository. On GitHub, make a fine-grained token for that repository only, with Contents set to Read and write. On Gitea or Forgejo, make a token that may read and write repositories."
+msgstr "请使用私有仓库。在 GitHub 上，仅为该仓库创建细粒度令牌，并将 Contents 设为 Read and write。在 Gitea 或 Forgejo 上，创建可读写仓库的令牌。"
+
 #: ink/view/selection.lua
 msgid "Use as the answer"
 msgstr "用作答案"
@@ -7544,6 +7625,10 @@ msgstr "用作新笔记本默认样式"
 #: ink/view/dialogs.lua
 msgid "Use this folder"
 msgstr "使用该文件夹"
+
+#: ink/sync/providers/webdav.lua
+msgid "User name"
+msgstr "用户名"
 
 #: ink/notebookcover.lua
 msgid "Verdure"
@@ -7580,6 +7665,10 @@ msgstr "水彩"
 #: ink/view/cards.lua
 msgid "Ways to make a card:"
 msgstr "制作卡片的方式："
+
+#: ink/sync/providers/webdav.lua
+msgid "WebDAV address"
+msgstr "WebDAV 地址"
 
 #: ink/view/notebook.lua
 #: ink/view/settings.lua

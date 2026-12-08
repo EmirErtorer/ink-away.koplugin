@@ -78,6 +78,22 @@ function Common.body(reply)
     return type(v) == "table" and v or {}
 end
 
+-- What an answer's HTTP status means as an error, for a service that says no more
+-- than its status (WebDAV, git services).
+function Common.statusError(reply)
+    local code = reply.code
+    local detail = string.format("HTTP %s %s", tostring(code), tostring(reply.body or ""):sub(1, 120))
+    if code == 429 then return Errors.make("IA-S302", detail, tonumber(reply.headers and reply.headers["retry-after"]) or 30) end
+    if code == 401 then return Errors.make("IA-S202", detail) end
+    if code == 403 then return Errors.make("IA-S204", detail) end
+    if code == 404 or code == 410 then return Errors.make("IA-S307", detail) end
+    if code == 409 or code == 412 or code == 422 then return Errors.make("IA-S305", detail) end
+    if code == 413 then return Errors.make("IA-S306", detail) end
+    if code == 507 then return Errors.make("IA-S301", detail) end
+    if code == 423 or (code and code >= 500) then return Errors.make("IA-S303", detail) end
+    return Errors.make("IA-S304", detail)
+end
+
 -- Give `Class` the signed-in client: :refresh() and :call(spec).
 function Common.client(Class)
     -- Renew the access token from the refresh token.
