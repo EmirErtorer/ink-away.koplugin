@@ -19,9 +19,14 @@ the lift, cut as the annotation mode's eraser cuts them (see Book:eraseAlong).
 A highlight goes on over a page turn (#60), as a finger's selection does in
 KOReader, by the rules of ink/reader/hlcarry.lua: a stroke along the page's
 last line that comes into the bottom right corner turns the page (the top left
-and the first line, back a page), and the next highlighter stroke, if it starts
-on the new page's first line within Carry.WAIT_S seconds, ends that same
-highlight. The rest of the stroke that turned the page counts for nothing.
+and the first line, back a page). The same touch then goes on over the new
+page and the highlight ends at the word where it lifts (#109); a touch lifted
+in the corner leaves it for the next highlighter stroke, which ends it if it
+starts on the new page's first lines within Carry.WAIT_S seconds.
+
+A lift is held for BRIDGE_S (a pen moved slowly and lightly can lose the glass
+for a frame or two): a contact back near where it left goes on with the same
+stroke, so it never makes two highlights a word apart or the same word twice.
 ]]
 
 local Blitbuffer = require("ffi/blitbuffer")
@@ -39,6 +44,7 @@ local BLACK = Blitbuffer.COLOR_BLACK
 local SETTING = "inkaway_reader_pen_highlight"
 local ERASE_SETTING = "inkaway_reader_pen_erase"
 local ERASER_WIDTH = 40   -- the annotation mode's eraser, as it starts
+local BRIDGE_S = 0.2      -- how long a lift waits for the pen to come back
 
 local PenHighlight = {}
 PenHighlight.__index = PenHighlight
@@ -100,6 +106,7 @@ end
 function PenHighlight.new(book, input)
     local o = setmetatable({ book = book, ui = book.ui, input = input or Device.input }, PenHighlight)
     o.cb = function(inp, slot) return o:onSlot(inp, slot) end
+    o.bridge_cb = function() o:finish() end
     return o
 end
 
@@ -182,10 +189,36 @@ function PenHighlight:frame(inp, slot)
         self.learned_slot = slot.slot
     end
     local s = self.stroke
+    if s and s.lifted then
+        -- a lift held a moment: the pen back on the glass near where it left,
+        -- with the same part of it, goes on with the stroke
+        local touching = role == Stylus.ROLE_PEN and slot.id ~= nil and slot.id >= 0
+        if not touching then
+            if role == Stylus.ROLE_PEN_OUT then self:finish() end   -- (out of range: no coming back)
+            return false   -- (hovering, or another contact: goes on as before)
+        end
+        if not (slot.x and slot.y) then return true end   -- (a frame before its first point)
+        local x, y = Stylus.screenXY(slot, Screen)
+        local same = (self:action(slot, facts) == "eraser") == (s.erase == true)
+        local d = math.max(24, Screen:scaleBySize(24))
+        if same and math.abs(x - s.lifted.x) <= d and math.abs(y - s.lifted.y) <= d then
+            UIManager:unschedule(self.bridge_cb)
+            s.lifted = nil
+            s.slot = sn
+            self:addPoint(x, y)
+            return true
+        end
+        self:finish()   -- a stroke of its own: the held one is taken first
+        s = nil
+    end
     if s then
         if sn ~= s.slot then return false end   -- (another contact: not ours)
-        if role == Stylus.ROLE_PEN_OUT or slot.id == nil or slot.id < 0 then
+        if role == Stylus.ROLE_PEN_OUT then
             self:finish()
+            return true
+        end
+        if slot.id == nil or slot.id < 0 then
+            self:liftStroke()
             return true
         end
         if slot.x and slot.y then self:addPoint(Stylus.screenXY(slot, Screen)) end
@@ -218,12 +251,12 @@ function PenHighlight:frame(inp, slot)
 end
 
 -- A highlight stroke that came into a corner from along the page's last line
--- (back: its first): the page turns, what it highlighted is kept, and the rest
--- of the stroke counts for nothing (see Book:carryAtCorner, which turns
--- nothing for any other stroke).
+-- (back: its first): the page turns and what it highlighted is kept; the rest
+-- of the touch ends the highlight where it lifts (see Book:carryAtCorner,
+-- which turns nothing for any other stroke).
 function PenHighlight:checkCorner(x, y)
     local s = self.stroke
-    if not s or s.erase or s.dead then return end
+    if not s or s.erase or s.turned then return end
     local book = self.book
     if not (book.canCarryHighlight and book:canCarryHighlight()) then return end
     local W, H = Screen:getWidth(), Screen:getHeight()
@@ -242,11 +275,35 @@ function PenHighlight:checkCorner(x, y)
     s.carry = nil
     local ok, carry = pcall(book.carryAtCorner, book, op, dir, earlier)
     if not (ok and carry) then return end
-    s.dead = true
     self:repaint(s)
     carry.timer = function() if self.carry == carry then self:finishCarry() end end
     self.carry = carry
     UIManager:scheduleIn(Carry.WAIT_S, carry.timer)
+    -- the rest of the touch goes on over the new page: from the corner it is
+    -- in, its line drawn afresh, the highlight ending where it lifts (#109)
+    s.turned = { carry = carry, left = false }
+    s.pts = {}
+    s.x0, s.y0, s.x1, s.y1 = math.huge, math.huge, -math.huge, -math.huge
+end
+
+-- The touch that turned the page lifted at (x, y): once it has left the
+-- corner, the highlight ends at the word there. Returns the highlight, or nil
+-- (it then waits for the next stroke, see frame).
+function PenHighlight:endTurnedTouch(t, x, y)
+    local carry = t.carry
+    if self.carry ~= carry or not (t.left and x) then return nil end
+    local book = self.book
+    local ok, run = pcall(book.carryRunTo, book, carry, x, y)
+    if not (ok and run) then
+        logger.info("Ink Away #109: the pen lifted on no word at", x, y, "- the next stroke can end the highlight")
+        return nil
+    end
+    self.carry = nil
+    UIManager:unschedule(carry.timer)
+    local ok2, item = pcall(book.finishCarryWith, book, carry, run)
+    if not ok2 then logger.warn("Ink Away: pen highlight:", item) end
+    logger.info("Ink Away #109: the highlight ends where the pen lifted")
+    return ok2 and item or nil
 end
 
 -- A highlight carried over a page that got no end: the words of the pages it
@@ -268,7 +325,16 @@ local function lineWidth() return math.max(2, math.floor(Screen:scaleBySize(2) +
 -- straight on the screen (the page is drawn again at the lift).
 function PenHighlight:addPoint(x, y)
     local s = self.stroke
-    if s.dead then return end   -- (it turned the page: the rest counts for nothing)
+    local turned = s.turned
+    if turned then
+        -- (after the turn: nothing is drawn until the pen leaves the corner)
+        if not turned.left then
+            local W, H = Screen:getWidth(), Screen:getHeight()
+            if Carry.zone(x, y, { x = 0, y = 0, w = W, h = H }, W, H) then return end
+            turned.left = true
+        end
+        turned.x, turned.y = x, y
+    end
     local pts = s.pts
     local n = #pts
     local px, py = pts[n - 1], pts[n]
@@ -287,7 +353,19 @@ function PenHighlight:addPoint(x, y)
     s.x0, s.y0 = math.min(s.x0, rx0), math.min(s.y0, ry0)
     s.x1, s.y1 = math.max(s.x1, rx1), math.max(s.y1, ry1)
     UIManager:setDirty(nil, "fast", Geom:new{ x = rx0, y = ry0, w = rx1 - rx0, h = ry1 - ry0 })
-    self:checkCorner(x, y)
+    if not turned then self:checkCorner(x, y) end
+end
+
+-- The pen left the glass: the stroke waits BRIDGE_S for it to come back (see
+-- frame) before it is taken.
+function PenHighlight:liftStroke()
+    local s = self.stroke
+    if not s then return end
+    local pts = s.pts
+    local n = #pts
+    s.lifted = { x = pts[n - 1] or (s.turned and s.turned.x) or 0, y = pts[n] or (s.turned and s.turned.y) or 0 }
+    UIManager:unschedule(self.bridge_cb)
+    UIManager:scheduleIn(BRIDGE_S, self.bridge_cb)
 end
 
 -- The pen lifted: make the stroke the highlight of the text it ran over (or
@@ -295,6 +373,7 @@ end
 function PenHighlight:finish()
     local s = self.stroke
     self.stroke = nil
+    UIManager:unschedule(self.bridge_cb)
     if not s then return end
     if s.erase then
         local ok, gone = pcall(self.book.eraseAlong, self.book, s.pts, s.width / 2)
@@ -302,7 +381,12 @@ function PenHighlight:finish()
         self:repaint(s)
         return ok and gone or nil
     end
-    if s.dead then return nil end   -- (it turned the page: the highlight waits for its end)
+    if s.turned then
+        -- it turned the page: the highlight ends where it lifted, or waits
+        local item = self:endTurnedTouch(s.turned, s.turned.x, s.turned.y)
+        self:repaint(s)
+        return item
+    end
     local op = { kind = "ink", style = "highlighter", width = s.width, color = s.color, pts = s.pts }
     -- the end of a highlight carried over the page, if it starts on the page's
     -- first line (else the carried words are a highlight on their own first)
@@ -326,6 +410,7 @@ end
 function PenHighlight:dropStroke()
     local s = self.stroke
     self.stroke = nil
+    UIManager:unschedule(self.bridge_cb)
     if s then self:repaint(s) end
 end
 

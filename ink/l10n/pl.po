@@ -548,6 +548,12 @@ msgstr "Pociągnięcie zakreślaczem po tekście staje się zakreśleniem czytni
 msgid "A large part of your notebooks will be removed in the cloud or on this reader. A safety copy is kept on this reader for 30 days."
 msgstr "Duża część twoich notatników zostanie usunięta z chmury lub z tego czytnika. Kopia zapasowa pozostanie na tym czytniku przez 30 dni."
 
+#: ink/reader/inkview.lua
+#: ink/view/settings.lua
+#: main.lua
+msgid "A line under the words shows what a highlighter stroke will highlight while you draw it, so you can carry on or go back before you lift. Turned off, the highlight simply appears when you lift the pen, as before 4.6, which is lighter on slower readers."
+msgstr "Linia pod słowami pokazuje, co zaznaczy pociągnięcie zakreślacza, gdy je rysujesz, więc możesz kontynuować lub się cofnąć, zanim podniesiesz rysik. Po wyłączeniu zaznaczenie po prostu pojawia się po podniesieniu rysika, jak przed wersją 4.6, co odciąża wolniejsze czytniki."
+
 #: ink/guide.lua
 msgid "A new pen"
 msgstr "Nowe pióro"
@@ -7469,6 +7475,12 @@ msgstr "W Notatkach książki: notatki lub dowolny notatnik obok lub pod książ
 #: ink/view/textformat.lua
 msgid "Underline"
 msgstr "Podkreślenie"
+
+#: ink/reader/inkview.lua
+#: ink/view/settings.lua
+#: main.lua
+msgid "Underline the words while highlighting"
+msgstr "Podkreślaj słowa podczas zaznaczania"
 
 #: ink/actions.lua
 #: ink/view/toolbar.lua

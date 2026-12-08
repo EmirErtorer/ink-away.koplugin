@@ -451,6 +451,14 @@ function InkAwayView:openSettings()
                 callback = function(on) self:setSetting(Topbar.SETTING, on) end })
             add(vspan(4))
             add(self:sheetHint(_("Opens Ink Away's quick menu from any screen. It shows the next time KOReader's menu is opened."), content_w))
+            -- the highlighter's underline on books (also in the annotation mode's settings)
+            add(vspan(14))
+            add(ToggleRow:new{ label = _("Underline the words while highlighting"),
+                is_on = self:getSetting("inkaway_hl_preview", true) ~= false,
+                width = content_w, parent = menu,
+                callback = function(on) self:setSetting("inkaway_hl_preview", on) end })
+            add(vspan(4))
+            add(self:sheetHint(_("A line under the words shows what a highlighter stroke will highlight while you draw it, so you can carry on or go back before you lift. Turned off, the highlight simply appears when you lift the pen, as before 4.6, which is lighter on slower readers."), content_w))
             -- (palm rejection, the stabilizer and the pen test are in the Pen
             -- sheet's Pen and input, set from where the pen is)
         end

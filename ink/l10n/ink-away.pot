@@ -547,6 +547,12 @@ msgstr ""
 msgid "A large part of your notebooks will be removed in the cloud or on this reader. A safety copy is kept on this reader for 30 days."
 msgstr ""
 
+#: ink/reader/inkview.lua
+#: ink/view/settings.lua
+#: main.lua
+msgid "A line under the words shows what a highlighter stroke will highlight while you draw it, so you can carry on or go back before you lift. Turned off, the highlight simply appears when you lift the pen, as before 4.6, which is lighter on slower readers."
+msgstr ""
+
 #: ink/guide.lua
 msgid "A new pen"
 msgstr ""
@@ -7413,6 +7419,12 @@ msgstr ""
 
 #: ink/view/textformat.lua
 msgid "Underline"
+msgstr ""
+
+#: ink/reader/inkview.lua
+#: ink/view/settings.lua
+#: main.lua
+msgid "Underline the words while highlighting"
 msgstr ""
 
 #: ink/actions.lua

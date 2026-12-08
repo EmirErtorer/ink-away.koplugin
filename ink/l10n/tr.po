@@ -548,6 +548,12 @@ msgstr "Metnin üstüne çekilen vurgulayıcı çizgisi okuyucunun kendi vurgusu
 msgid "A large part of your notebooks will be removed in the cloud or on this reader. A safety copy is kept on this reader for 30 days."
 msgstr "Defterlerinizin büyük bir kısmı bulutta veya bu okuyucuda kaldırılacak. Bu okuyucuda 30 gün boyunca bir yedek tutulur."
 
+#: ink/reader/inkview.lua
+#: ink/view/settings.lua
+#: main.lua
+msgid "A line under the words shows what a highlighter stroke will highlight while you draw it, so you can carry on or go back before you lift. Turned off, the highlight simply appears when you lift the pen, as before 4.6, which is lighter on slower readers."
+msgstr "Kelimelerin altındaki çizgi, fosforlu kalem çizgisinin neyi vurgulayacağını siz çizerken gösterir; böylece kalemi kaldırmadan önce devam edebilir ya da geri dönebilirsiniz. Kapalıyken vurgu, 4.6 öncesinde olduğu gibi kalemi kaldırdığınızda belirir; bu da yavaş okuyucuları rahatlatır."
+
 #: ink/guide.lua
 msgid "A new pen"
 msgstr "Yeni bir kalem"
@@ -7469,6 +7475,12 @@ msgstr "Kitap notları altında: notlar ya da herhangi bir defter, kitabın yan�
 #: ink/view/textformat.lua
 msgid "Underline"
 msgstr "Altı çizili"
+
+#: ink/reader/inkview.lua
+#: ink/view/settings.lua
+#: main.lua
+msgid "Underline the words while highlighting"
+msgstr "Vurgularken kelimelerin altını çiz"
 
 #: ink/actions.lua
 #: ink/view/toolbar.lua

@@ -548,6 +548,12 @@ msgstr "Un trait de surligneur sur du texte devient un surlignage de la liseuse.
 msgid "A large part of your notebooks will be removed in the cloud or on this reader. A safety copy is kept on this reader for 30 days."
 msgstr "Une grande partie de vos carnets sera supprimée dans le cloud ou sur cette liseuse. Une copie de sécurité est conservée sur cette liseuse pendant 30 jours."
 
+#: ink/reader/inkview.lua
+#: ink/view/settings.lua
+#: main.lua
+msgid "A line under the words shows what a highlighter stroke will highlight while you draw it, so you can carry on or go back before you lift. Turned off, the highlight simply appears when you lift the pen, as before 4.6, which is lighter on slower readers."
+msgstr "Une ligne sous les mots montre ce qu'un trait de surligneur va surligner pendant que vous le tracez, pour continuer ou revenir en arrière avant de lever le stylet. Désactivé, le surlignage apparaît simplement quand vous levez le stylet, comme avant la 4.6, ce qui allège les liseuses plus lentes."
+
 #: ink/guide.lua
 msgid "A new pen"
 msgstr "Un nouveau stylo"
@@ -7469,6 +7475,12 @@ msgstr "Sous Notes du livre : les notes, ou n’importe quel carnet, à côté o
 #: ink/view/textformat.lua
 msgid "Underline"
 msgstr "Souligner"
+
+#: ink/reader/inkview.lua
+#: ink/view/settings.lua
+#: main.lua
+msgid "Underline the words while highlighting"
+msgstr "Souligner les mots pendant le surlignage"
 
 #: ink/actions.lua
 #: ink/view/toolbar.lua

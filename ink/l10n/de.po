@@ -548,6 +548,12 @@ msgstr "Ein Textmarker-Strich über Text wird zur Markierung des Readers. Zieh i
 msgid "A large part of your notebooks will be removed in the cloud or on this reader. A safety copy is kept on this reader for 30 days."
 msgstr "Ein großer Teil deiner Notizbücher wird in der Cloud oder auf diesem Lesegerät entfernt. Eine Sicherheitskopie bleibt 30 Tage auf diesem Lesegerät."
 
+#: ink/reader/inkview.lua
+#: ink/view/settings.lua
+#: main.lua
+msgid "A line under the words shows what a highlighter stroke will highlight while you draw it, so you can carry on or go back before you lift. Turned off, the highlight simply appears when you lift the pen, as before 4.6, which is lighter on slower readers."
+msgstr "Eine Linie unter den Wörtern zeigt beim Zeichnen, was ein Textmarker-Strich markieren wird, damit Sie vor dem Absetzen weitermachen oder zurückgehen können. Ausgeschaltet erscheint die Markierung einfach, wenn Sie den Stift absetzen, wie vor 4.6, was langsamere Reader entlastet."
+
 #: ink/guide.lua
 msgid "A new pen"
 msgstr "Ein neuer Stift"
@@ -7469,6 +7475,12 @@ msgstr "Unter Buchnotizen: die Notizen oder ein beliebiges Notizbuch neben oder 
 #: ink/view/textformat.lua
 msgid "Underline"
 msgstr "Unterstreichen"
+
+#: ink/reader/inkview.lua
+#: ink/view/settings.lua
+#: main.lua
+msgid "Underline the words while highlighting"
+msgstr "Wörter beim Markieren unterstreichen"
 
 #: ink/actions.lua
 #: ink/view/toolbar.lua

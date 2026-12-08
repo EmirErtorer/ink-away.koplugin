@@ -249,18 +249,21 @@ end
 -- (unless the setting is off): the stroke goes, the highlight shows, and undo
 -- and redo take it away and put it back like any stroke.
 function ReaderInkView:takeStroke(op)
+    -- (the words the preview already looked up: the highlight is made from the
+    -- same ones, so the lift is quick and takes what the underline showed)
+    local memo = self._hlp and self._hlp.memo or nil
     self._hlp, self._hlc = nil, nil
     -- the preview goes with no refresh of its own: a highlight draws the page
     -- again whole (pageChanged), which takes it away in the same update; a
     -- separate refresh of its box would show as a flash of its own
     local strips = self:clearHighlightPreview(true)
     self._page_redrawn = false
-    local r = self:takeStrokeNow(op)
+    local r = self:takeStrokeNow(op, memo)
     if strips and not self._page_redrawn then self:refreshStrips(strips, "ui") end
     return r
 end
 
-function ReaderInkView:takeStrokeNow(op)
+function ReaderInkView:takeStrokeNow(op, memo)
     -- a highlight carried over the page: ended by this highlighter stroke if it
     -- starts on the page's first line (back: ends on its last), else its words
     -- are a highlight on their own (after this stroke leaves the history)
@@ -292,7 +295,7 @@ function ReaderInkView:takeStrokeNow(op)
         return self:highlightTap({ x = op.pts[1], y = op.pts[2] })
     end
     if self:getSetting("inkaway_snap_text", true) == false then return false end
-    local ok, item = pcall(self.book.highlight, self.book, op, earlier)
+    local ok, item = pcall(self.book.highlight, self.book, op, earlier, memo)
     if not (ok and item) then
         if not ok then logger.warn("Ink Away: highlight failed:", item) end
         return false
@@ -318,10 +321,26 @@ end
 -- remembered for the stroke (see Book:highlightPreview).
 local PREVIEW_MS = 300
 
+-- Is the underline on (the setting; off, a highlight shows only at the lift,
+-- as before 4.6)?
+function ReaderInkView:highlightPreviewOn()
+    return self:getSetting("inkaway_hl_preview", true) ~= false
+end
+
 function ReaderInkView:wantsHighlightPreview()
     return self.capturing and self.tool == "pen" and self.pen_style == "highlighter"
         and not self.book.surface and self:getSetting("inkaway_snap_text", true) ~= false
-        and self.book.highlightPreview ~= nil
+        and self.book.highlightPreview ~= nil and self:highlightPreviewOn()
+end
+
+-- Does a pen lift wait a moment before the stroke is taken (see
+-- InkAwayView:penUp)? For a highlighter stroke that becomes a highlight: a pen
+-- can lose the glass for a frame or two when it moves slowly and lightly, and
+-- each piece was a highlight of its own, words apart or the same word twice. A
+-- highlight never needs a lift for its letters to stay apart, as writing does.
+function ReaderInkView:penBridgesLift()
+    return self.capturing and self.tool == "pen" and self.pen_style == "highlighter"
+        and not self.book.surface and self:getSetting("inkaway_snap_text", true) ~= false
 end
 
 function ReaderInkView:beginStroke(sx, sy)
@@ -464,6 +483,7 @@ function ReaderInkView:swallowedPan(pos)
         t.left = true
     end
     t.x, t.y = pos.x, pos.y
+    if not self:highlightPreviewOn() then return end
     local now = self:nowMs()
     if now - t.at < PREVIEW_MS then return end
     t.at = now
@@ -1263,6 +1283,12 @@ function ReaderInkView:openReaderSettings()
             callback = function(on) self:setSetting("inkaway_snap_text", on) end })
         add(VerticalSpan:new{ width = Screen:scaleBySize(4) })
         add(self:sheetHint(_("A highlighter stroke over text becomes the reader's own highlight of it, in the pen's colour: in your highlights list, and with the text at any font size. Over empty space it stays ink."), content_w))
+        add(VerticalSpan:new{ width = Screen:scaleBySize(10) })
+        add(ToggleRow:new{ label = _("Underline the words while highlighting"), is_on = self:highlightPreviewOn(),
+            width = content_w, parent = menu,
+            callback = function(on) self:setSetting("inkaway_hl_preview", on) end })
+        add(VerticalSpan:new{ width = Screen:scaleBySize(4) })
+        add(self:sheetHint(_("A line under the words shows what a highlighter stroke will highlight while you draw it, so you can carry on or go back before you lift. Turned off, the highlight simply appears when you lift the pen, as before 4.6, which is lighter on slower readers."), content_w))
         add(VerticalSpan:new{ width = Screen:scaleBySize(14) })
         add(self:sheetLabel(_("Toolbar")))
         add(VerticalSpan:new{ width = Screen:scaleBySize(6) })

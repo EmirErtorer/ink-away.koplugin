@@ -21,6 +21,9 @@ local Screen = Device.screen
 -- usually lifts a fraction of a second after the pen, so this stops it landing a
 -- stray mark or tap in the gap.
 local PEN_LIFT_DEBOUNCE = 0.35
+-- A lift the view asks to wait for (see penBridgesLift) is held this long: a
+-- pen that comes back near where it left goes on with the same stroke.
+local PEN_BRIDGE_SEC = 0.2
 local PEN_KOBOS = Stylus.PEN_KOBOS
 
 -- Raw finger tracking (see installRawFinger): the tools drawn straight from touch
@@ -673,6 +676,8 @@ end
 -- Discard anything a palm or finger began just before the pen touched down, so a
 -- hand that rests on the screen before writing leaves no stray mark.
 function InkAwayView:penDropFingerOps()
+    -- (the pen's own stroke, held over a lift: it may go on, see penUp)
+    if self._pen_bridge and self.capturing and self.pending_lift then return end
     if self.capturing then
         UIManager:unschedule(self._finalize)
         self.pending_lift = nil
@@ -708,6 +713,12 @@ function InkAwayView:penDown(slot, facts)
     -- survives the restore and can be moved by holding the button again.
     local act = Stylus.penAction(slot, facts)
     if act ~= Stylus.ACT_DRAW then self:holdAction(act) end
+    -- a stroke held over the last lift goes on only with the same tool in hand
+    -- (the pen back with its button let go draws a stroke of its own)
+    if self._pen_bridge then
+        self._pen_bridge = nil
+        if not (self.penBridgesLift and self:penBridgesLift()) then self:flushPending() end
+    end
     self:booxInkContact()
     self:penMove(slot)             -- if this frame already carries coordinates, open here
 end
@@ -771,7 +782,15 @@ function InkAwayView:penUp()
     end
     if self._pen_started then
         self:feedPen("up", self._pen_last_x or 0, self._pen_last_y or 0)
-        self:flushPending()      -- the pen lift is clean; commit now, no coalesce wait
+        if self.pending_lift and self.penBridgesLift and self:penBridgesLift() then
+            -- a stroke the view keeps open a moment: the pen that lost the glass
+            -- for a frame or two goes on with it (see penBridgesLift)
+            self._pen_bridge = true
+            UIManager:unschedule(self._finalize)
+            UIManager:scheduleIn(PEN_BRIDGE_SEC, self._finalize)
+        else
+            self:flushPending()      -- the pen lift is clean; commit now, no coalesce wait
+        end
         self._pen_started = false
     end
     self:booxInkSweep()

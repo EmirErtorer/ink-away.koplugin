@@ -548,6 +548,12 @@ msgstr "荧光笔划过文字会变成阅读器自己的高亮。划到右下角
 msgid "A large part of your notebooks will be removed in the cloud or on this reader. A safety copy is kept on this reader for 30 days."
 msgstr "云端或本机将删除大量笔记本内容，本机已生成安全备份，保留30天。"
 
+#: ink/reader/inkview.lua
+#: ink/view/settings.lua
+#: main.lua
+msgid "A line under the words shows what a highlighter stroke will highlight while you draw it, so you can carry on or go back before you lift. Turned off, the highlight simply appears when you lift the pen, as before 4.6, which is lighter on slower readers."
+msgstr "绘制荧光笔笔画时，文字下方的线会显示它将高亮哪些文字，这样您可以在抬笔前继续或退回。关闭后，高亮会在抬笔时直接出现，与 4.6 之前一样，对较慢的阅读器更轻松。"
+
 #: ink/guide.lua
 msgid "A new pen"
 msgstr "新建画笔"
@@ -7469,6 +7475,12 @@ msgstr "在“书本笔记”下：笔记或任意笔记本，放在书旁或书
 #: ink/view/textformat.lua
 msgid "Underline"
 msgstr "下划线"
+
+#: ink/reader/inkview.lua
+#: ink/view/settings.lua
+#: main.lua
+msgid "Underline the words while highlighting"
+msgstr "高亮时为文字加下划线"
 
 #: ink/actions.lua
 #: ink/view/toolbar.lua

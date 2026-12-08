@@ -8,7 +8,23 @@ versions marked *Prerelease* were test builds.
 
 ## [Unreleased]
 
+### Added
+
+- Underline the words while highlighting, a setting in the annotation mode's
+  settings, Ink Away's settings and KOReader's Ink Away menu. Turned off, a
+  highlight simply appears when the pen lifts, as before 4.6.
+
 ### Fixed
+
+- A slow highlighter stroke broke into pieces, with gaps between words and the
+  same word highlighted twice: a pen moved slowly and lightly can leave the
+  glass for a frame or two, and each piece became a highlight of its own. A
+  highlighter stroke now goes on when the pen comes back near where it left,
+  in the annotation mode and with the pen's button. The highlight at the lift
+  also reuses the words the underline already found, so it shows sooner.
+- Highlighting over a page turn with the pen's button held (#109): the same
+  touch now goes on over the new page and the highlight ends where the pen
+  lifts, as it already did in the annotation mode.
 
 - An icon pack can now change Ink Away's icon in KOReader's top menu bar. Ink
   Away wrote its own icon back on every start; a pack's `ink_away.svg` (or

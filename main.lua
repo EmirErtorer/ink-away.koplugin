@@ -289,6 +289,14 @@ function InkAway:addToMainMenu(menu_items)
         if two then
             table.insert(menu_items.inkaway.sub_item_table, self:twoPageMenu(two))
         end
+        table.insert(menu_items.inkaway.sub_item_table, {
+            text = _("Underline the words while highlighting"), keep_menu_open = true,
+            help_text = _("A line under the words shows what a highlighter stroke will highlight while you draw it, so you can carry on or go back before you lift. Turned off, the highlight simply appears when you lift the pen, as before 4.6, which is lighter on slower readers."),
+            checked_func = function() return G_reader_settings:readSetting("inkaway_hl_preview") ~= false end,
+            callback = function()
+                G_reader_settings:saveSetting("inkaway_hl_preview", G_reader_settings:readSetting("inkaway_hl_preview") == false)
+            end,
+        })
         local PenHighlight = self.pen_highlight and require("ink/reader/penhighlight")
         if PenHighlight and PenHighlight.penReader() then
             table.insert(menu_items.inkaway.sub_item_table, {

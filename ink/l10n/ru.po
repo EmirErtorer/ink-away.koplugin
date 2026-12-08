@@ -548,6 +548,12 @@ msgstr "Штрих текстовыделителя по тексту стано
 msgid "A large part of your notebooks will be removed in the cloud or on this reader. A safety copy is kept on this reader for 30 days."
 msgstr "Значительная часть ваших блокнотов будет удалена из облака или с этого устройства. Резервная копия хранится на этом устройстве 30 дней."
 
+#: ink/reader/inkview.lua
+#: ink/view/settings.lua
+#: main.lua
+msgid "A line under the words shows what a highlighter stroke will highlight while you draw it, so you can carry on or go back before you lift. Turned off, the highlight simply appears when you lift the pen, as before 4.6, which is lighter on slower readers."
+msgstr "Линия под словами показывает, что выделит штрих маркера, пока вы его рисуете, чтобы можно было продолжить или вернуться до того, как поднять стилус. Если выключено, выделение просто появляется, когда вы поднимаете стилус, как до версии 4.6, что легче для медленных читалок."
+
 #: ink/guide.lua
 msgid "A new pen"
 msgstr "Новая ручка"
@@ -7469,6 +7475,12 @@ msgstr "В «Заметках в книге»: заметки или любой 
 #: ink/view/textformat.lua
 msgid "Underline"
 msgstr "Подчёркивание"
+
+#: ink/reader/inkview.lua
+#: ink/view/settings.lua
+#: main.lua
+msgid "Underline the words while highlighting"
+msgstr "Подчёркивать слова при выделении"
 
 #: ink/actions.lua
 #: ink/view/toolbar.lua

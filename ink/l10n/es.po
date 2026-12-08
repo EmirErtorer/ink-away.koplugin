@@ -548,6 +548,12 @@ msgstr "Un trazo de resaltador sobre el texto se vuelve un resaltado del lector.
 msgid "A large part of your notebooks will be removed in the cloud or on this reader. A safety copy is kept on this reader for 30 days."
 msgstr "Una gran parte de tus libretas se eliminará en la nube o en este lector. Se guarda una copia de seguridad en este lector durante 30 días."
 
+#: ink/reader/inkview.lua
+#: ink/view/settings.lua
+#: main.lua
+msgid "A line under the words shows what a highlighter stroke will highlight while you draw it, so you can carry on or go back before you lift. Turned off, the highlight simply appears when you lift the pen, as before 4.6, which is lighter on slower readers."
+msgstr "Una línea bajo las palabras muestra lo que va a resaltar un trazo del resaltador mientras lo dibujas, para que puedas seguir o retroceder antes de levantar el lápiz. Desactivado, el resaltado simplemente aparece al levantar el lápiz, como antes de la 4.6, lo que aligera los lectores más lentos."
+
 #: ink/guide.lua
 msgid "A new pen"
 msgstr "Crea una pluma nueva"
@@ -7469,6 +7475,12 @@ msgstr "En Notas del libro: las notas, o cualquier libreta, junto al libro o deb
 #: ink/view/textformat.lua
 msgid "Underline"
 msgstr "Subrayar"
+
+#: ink/reader/inkview.lua
+#: ink/view/settings.lua
+#: main.lua
+msgid "Underline the words while highlighting"
+msgstr "Subrayar las palabras al resaltar"
 
 #: ink/actions.lua
 #: ink/view/toolbar.lua

@@ -89,6 +89,42 @@ local function pathStroke(w, kobo, code, x0, y0, x1, y1, n)
     H.tick(w, 400)
 end
 
+-- One touch with the side button held through the points {x, y, ...}; `drops`:
+-- step numbers where the contact leaves the glass for one frame (10 ms) and
+-- comes back where it was, as a pen moved slowly and lightly can.
+local function touchPath(w, kobo, code, pts, drops)
+    local dropAt = {}
+    for _i, d in ipairs(drops or {}) do dropAt[d] = true end
+    button(w, kobo and H.PANEL_FD or H.PEN_FD, code, true)
+    if kobo then tid = tid + 1; panel.down(w, 0, tid, pts[1], pts[2], 1, 300)
+    else pen.enterTouch(w, pts[1], pts[2], 300) end
+    for i = 3, #pts - 1, 2 do
+        local step = (i - 1) / 2
+        if dropAt[step] then
+            if kobo then
+                panel.up(w, 0, 10)
+                tid = tid + 1
+                panel.down(w, 0, tid, pts[i], pts[i + 1], 1, 10)
+            else
+                pen.lift(w, 10)
+                pen.touch(w, pts[i], pts[i + 1], 10)
+            end
+        elseif kobo then panel.move(w, { { 0, pts[i], pts[i + 1] } }, 10)
+        else pen.move(w, pts[i], pts[i + 1], 10) end
+    end
+    if kobo then panel.up(w, 0, 10) else pen.liftLeave(w, 10) end
+    button(w, kobo and H.PANEL_FD or H.PEN_FD, code, false)
+    H.tick(w, 400)
+end
+local function line(x0, y0, x1, y1, n, out)
+    out = out or {}
+    for i = (#out > 0 and 1 or 0), n do
+        out[#out + 1] = math.floor(x0 + (x1 - x0) * i / n)
+        out[#out + 1] = math.floor(y0 + (y1 - y0) * i / n)
+    end
+    return out
+end
+
 for _, kobo in ipairs({ true, false }) do
     local tag = kobo and "kobo" or "scribe"
     local w, ph, book, other, ui = world(kobo)
@@ -213,7 +249,46 @@ for _, kobo in ipairs({ true, false }) do
         ok(ph.carry ~= nil, tag .. ": carried again")
         if kobo then stroke(w, 800, C.BTN_STYLUS) else stroke(w, 800, nil, true) end
         ok(ph.carry == nil and book.made[#book.made].earlier ~= nil, tag .. ": the eraser ends it with the first page's words")
+        -- #109: the touch that turned the page goes on over the new page, and
+        -- the highlight ends at the word where it lifts (no second stroke)
+        function book:carryRunTo(c, _x, y)
+            if c.page ~= self.page then return nil end
+            return { pos0 = "top" .. self.page, pos1 = "y" .. math.floor(y / 100) }
+        end
+        function book:finishCarryWith(c, run)
+            local sels = {}
+            for i, e in ipairs(c.sels) do sels[i] = e end
+            sels[#sels + 1] = run
+            return self:highlight({ pts = {} }, sels)
+        end
+        local n3, t3 = #book.made, #book.turns
+        local pts = line(500, LAST_Y, 1040, LAST_Y + 5, 12)
+        line(1040, LAST_Y + 5, 400, 320, 14, pts)
+        touchPath(w, kobo, SIDE, pts)
+        op = book.made[n3 + 1]
+        ok(#book.turns == t3 + 1 and #book.made == n3 + 1, tag .. ": #109 one touch over the turn makes one highlight")
+        ok(op and op.earlier and op.earlier[1].pos0 ~= nil and op.earlier[#op.earlier].pos1 == "y3",
+            tag .. ": #109 from the first page to where the pen lifted on the new one")
+        ok(ph.carry == nil, tag .. ": #109 nothing is left waiting for a next stroke")
+        -- lifted in the corner: it still waits for the next stroke, as before
+        pts = line(500, LAST_Y, 1040, LAST_Y + 5, 12)
+        touchPath(w, kobo, SIDE, pts)
+        ok(ph.carry ~= nil, tag .. ": #109 a touch lifted in the corner leaves it for the next stroke")
+        H.tick(w, 21000)
+        book.carryRunTo, book.finishCarryWith = nil, nil
         book.canCarryHighlight, book.carryAtCorner, book.continuesCarry, book.finishCarry = nil, nil, nil, nil
+    end
+    -- a slow stroke whose contact drops for a frame twice is still one highlight,
+    -- not three pieces a word apart (Reddit, Kindle Scribe)
+    do
+        local n0 = #book.made
+        touchPath(w, kobo, SIDE, line(150, 800, 900, 802, 30), { 10, 20 })
+        ok(#book.made == n0 + 1 and #book.made[n0 + 1].pts >= 40,
+            tag .. ": contact drops mid-stroke make one highlight (" .. (#book.made - n0) .. ")")
+        -- a real lift and a stroke elsewhere are two highlights
+        touchPath(w, kobo, SIDE, line(150, 900, 600, 902, 10))
+        touchPath(w, kobo, SIDE, line(150, 1100, 600, 1102, 10))
+        ok(#book.made == n0 + 3, tag .. ": two strokes apart are two highlights")
     end
     -- with a menu over the page the button does nothing of ours
     local menu = { name = "menu" }

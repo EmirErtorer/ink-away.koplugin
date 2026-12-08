@@ -548,6 +548,12 @@ msgstr "Μια γραμμή υπογραμμιστή πάνω σε κείμεν�
 msgid "A large part of your notebooks will be removed in the cloud or on this reader. A safety copy is kept on this reader for 30 days."
 msgstr "Μεγάλο μέρος των σημειωματαρίων σας θα αφαιρεθεί από το cloud ή από αυτή τη συσκευή. Ένα αντίγραφο ασφαλείας φυλάσσεται σε αυτή τη συσκευή για 30 ημέρες."
 
+#: ink/reader/inkview.lua
+#: ink/view/settings.lua
+#: main.lua
+msgid "A line under the words shows what a highlighter stroke will highlight while you draw it, so you can carry on or go back before you lift. Turned off, the highlight simply appears when you lift the pen, as before 4.6, which is lighter on slower readers."
+msgstr "Μια γραμμή κάτω από τις λέξεις δείχνει τι θα επισημάνει μια πινελιά του μαρκαδόρου όσο τη σχεδιάζετε, ώστε να συνεχίσετε ή να γυρίσετε πίσω πριν σηκώσετε τη γραφίδα. Όταν είναι απενεργοποιημένο, η επισήμανση απλώς εμφανίζεται όταν σηκώνετε τη γραφίδα, όπως πριν από την 4.6, κάτι πιο ελαφρύ για πιο αργές συσκευές."
+
 #: ink/guide.lua
 msgid "A new pen"
 msgstr "Ένα νέο στυλό"
@@ -7469,6 +7475,12 @@ msgstr "Στις Σημειώσεις βιβλίου: οι σημειώσεις 
 #: ink/view/textformat.lua
 msgid "Underline"
 msgstr "Υπογράμμιση"
+
+#: ink/reader/inkview.lua
+#: ink/view/settings.lua
+#: main.lua
+msgid "Underline the words while highlighting"
+msgstr "Υπογράμμιση των λέξεων κατά την επισήμανση"
 
 #: ink/actions.lua
 #: ink/view/toolbar.lua

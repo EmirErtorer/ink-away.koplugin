@@ -548,6 +548,12 @@ msgstr "Um traço de marca-texto sobre o texto vira um destaque do leitor. Leve-
 msgid "A large part of your notebooks will be removed in the cloud or on this reader. A safety copy is kept on this reader for 30 days."
 msgstr "Grande parte dos seus cadernos será removida da nuvem ou deste leitor. Uma cópia de segurança fica neste leitor por 30 dias."
 
+#: ink/reader/inkview.lua
+#: ink/view/settings.lua
+#: main.lua
+msgid "A line under the words shows what a highlighter stroke will highlight while you draw it, so you can carry on or go back before you lift. Turned off, the highlight simply appears when you lift the pen, as before 4.6, which is lighter on slower readers."
+msgstr "Uma linha sob as palavras mostra o que um traço do marca-texto vai destacar enquanto você desenha, para você continuar ou voltar antes de levantar a caneta. Desligado, o destaque simplesmente aparece quando você levanta a caneta, como antes da 4.6, o que deixa leitores mais lentos mais leves."
+
 #: ink/guide.lua
 msgid "A new pen"
 msgstr "Uma caneta nova"
@@ -7469,6 +7475,12 @@ msgstr "Em Notas do livro: as notas, ou qualquer caderno, ao lado ou embaixo do 
 #: ink/view/textformat.lua
 msgid "Underline"
 msgstr "Sublinhado"
+
+#: ink/reader/inkview.lua
+#: ink/view/settings.lua
+#: main.lua
+msgid "Underline the words while highlighting"
+msgstr "Sublinhar as palavras ao destacar"
 
 #: ink/actions.lua
 #: ink/view/toolbar.lua

@@ -1351,7 +1351,8 @@ end
 -- A highlighter stroke over text, made the reader's own highlight of that text
 -- (in the reader's highlight style, in the pen's colour as the reader names it).
 -- Returns the highlight, or nil when it is not over text (it stays ink).
-function Book:highlight(op, earlier)
+-- `memo`: the words the preview looked up for this stroke (see flowSelection).
+function Book:highlight(op, earlier, memo)
     local ui = self.ui
     local hl, document = ui.highlight, ui.document
     if not (hl and hl.saveHighlight and ui.annotation and document.getTextFromPositions) then return nil end
@@ -1363,9 +1364,9 @@ function Book:highlight(op, earlier)
         -- carried over a page (#60): from the first page's words to this one's
         local sels = {}
         for i, e in ipairs(earlier) do sels[i] = e end
-        if #op.pts >= 2 then sels[#sels + 1] = self:flowSelection(op, reach) end
+        if #op.pts >= 2 then sels[#sels + 1] = self:flowSelection(op, reach, memo) end
         sel = self:joinSelections(sels)
-    elseif ui.paging then sel = self:pageSelection(op, reach) else sel = self:flowSelection(op, reach) end
+    elseif ui.paging then sel = self:pageSelection(op, reach, memo) else sel = self:flowSelection(op, reach, memo) end
     if not sel then return nil end
     local hv = ui.view.highlight or {}
     sel.drawer = hv.saved_drawer

@@ -548,6 +548,12 @@ msgstr "Un tratto di evidenziatore sul testo diventa un’evidenziazione del let
 msgid "A large part of your notebooks will be removed in the cloud or on this reader. A safety copy is kept on this reader for 30 days."
 msgstr "Una gran parte dei tuoi quaderni verrà rimossa dal cloud o da questo lettore. Una copia di sicurezza resta su questo lettore per 30 giorni."
 
+#: ink/reader/inkview.lua
+#: ink/view/settings.lua
+#: main.lua
+msgid "A line under the words shows what a highlighter stroke will highlight while you draw it, so you can carry on or go back before you lift. Turned off, the highlight simply appears when you lift the pen, as before 4.6, which is lighter on slower readers."
+msgstr "Una linea sotto le parole mostra cosa evidenzierà un tratto dell'evidenziatore mentre lo disegni, così puoi continuare o tornare indietro prima di sollevare la penna. Disattivato, l'evidenziazione compare semplicemente quando sollevi la penna, come prima della 4.6, il che alleggerisce i lettori più lenti."
+
 #: ink/guide.lua
 msgid "A new pen"
 msgstr "Una nuova penna"
@@ -7469,6 +7475,12 @@ msgstr "Sotto Note del libro: le note, o qualsiasi quaderno, accanto o sotto il 
 #: ink/view/textformat.lua
 msgid "Underline"
 msgstr "Sottolineato"
+
+#: ink/reader/inkview.lua
+#: ink/view/settings.lua
+#: main.lua
+msgid "Underline the words while highlighting"
+msgstr "Sottolinea le parole mentre evidenzi"
 
 #: ink/actions.lua
 #: ink/view/toolbar.lua
