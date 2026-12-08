@@ -18,7 +18,7 @@ local Topbar = {}
 Topbar.SETTING = "inkaway_topbar_icon"   -- settings: show the icon (on unless false)
 Topbar.ICON = "inkaway.tab"              -- the icon's name, a file inkaway.tab.svg in an icons folder
 Topbar.SOURCE = "ink/icons/tab.svg"      -- where the plugin keeps it
-Topbar.USER_ICON = "ink_away"            -- an icon pack's ink_away.svg in the icons folder wins
+Topbar.USER_ICON = "ink_away"            -- an icon pack's ink_away.svg (or .png) in the icons folder wins
 Topbar.icon = Topbar.ICON                -- the name the tab uses now (see installIcon)
 
 -- Is the icon wanted? `get(key)` reads a setting.
@@ -51,10 +51,14 @@ end
 
 -- The plugin's own icon is written back on every start, so an icon pack could
 -- never replace it. A pack's ink_away.svg in `data_dir`/icons is used by name
--- instead, and the plugin's icon stays as the fallback.
+-- instead (or ink_away.png: KOReader takes either), and the plugin's icon stays
+-- as the fallback.
 function Topbar.iconName(lfs, data_dir)
-    if data_dir and lfs.attributes(data_dir .. "/icons/" .. Topbar.USER_ICON .. ".svg", "mode") == "file" then
-        return Topbar.USER_ICON
+    if not data_dir then return Topbar.ICON end
+    for _i, ext in ipairs({ ".svg", ".png" }) do
+        if lfs.attributes(data_dir .. "/icons/" .. Topbar.USER_ICON .. ext, "mode") == "file" then
+            return Topbar.USER_ICON
+        end
     end
     return Topbar.ICON
 end

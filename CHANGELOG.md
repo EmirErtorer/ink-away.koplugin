@@ -10,9 +10,10 @@ versions marked *Prerelease* were test builds.
 
 ### Fixed
 
-- The icon in KOReader's top menu bar can be changed by an icon pack again. It
-  was written back over on every start; a pack's `ink_away.svg` in KOReader's
-  icons folder is now used instead, and Ink Away's own icon stays the fallback.
+- An icon pack can now change Ink Away's icon in KOReader's top menu bar. Ink
+  Away wrote its own icon back on every start; a pack's `ink_away.svg` (or
+  `ink_away.png`) in KOReader's icons folder is now used instead, and Ink Away's
+  own icon stays the fallback.
 
 ## [4.7.0] - 2026-12-05
 

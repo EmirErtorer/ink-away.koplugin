@@ -122,6 +122,11 @@ do -- an icon pack's ink_away.svg in the icons folder is used by name, not overw
     os.remove(BASE .. "/data/icons/" .. Topbar.USER_ICON .. ".svg")
     Topbar.installIcon(lfs, plugin_dir, BASE .. "/data", BASE .. "/cwd")
     eq(Topbar.icon, Topbar.ICON, "and the plugin's icon is back when the pack's is removed")
+    f = io.open(BASE .. "/data/icons/" .. Topbar.USER_ICON .. ".png", "wb"); f:write("png"); f:close()
+    Topbar.installIcon(lfs, plugin_dir, BASE .. "/data", BASE .. "/cwd")
+    eq(Topbar.icon, Topbar.USER_ICON, "a pack's ink_away.png is used too")
+    os.remove(BASE .. "/data/icons/" .. Topbar.USER_ICON .. ".png")
+    Topbar.installIcon(lfs, plugin_dir, BASE .. "/data", BASE .. "/cwd")
 end
 ok(not svg:find("png", 1, true) and not svg:find("<image", 1, true), "no raster in it, so no colour depth to go wrong")
 
