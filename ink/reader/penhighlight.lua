@@ -378,8 +378,24 @@ end
 -- drawn again.
 function PenHighlight:preview(s, x, y)
     if not PenHighlight.previewOn() then return end
+    if self.stroke ~= s then return end
     local now = nowMs()
-    if now - s.at < PREVIEW_MS then return end
+    if now - s.at < PREVIEW_MS then
+        -- asked too soon: once more when the time is up, with where the pen is
+        -- then, so a pen that stops still has the underline reach where it stopped
+        s.want_x, s.want_y = x, y
+        if not s.trail then
+            s.trail = function()
+                s.trail = nil
+                local wx, wy = s.want_x, s.want_y
+                s.want_x, s.want_y = nil, nil
+                if wx then self:preview(s, wx, wy) end
+            end
+            UIManager:scheduleIn((PREVIEW_MS - (now - s.at)) / 1000 + 0.01, s.trail)
+        end
+        return
+    end
+    s.want_x, s.want_y = nil, nil
     s.at = now
     local book = self.book
     local ok, r

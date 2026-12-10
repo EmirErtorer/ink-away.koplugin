@@ -377,11 +377,25 @@ function ReaderInkView:addScreenPoint(sx, sy, fresh, lift)
         end
     end
     local p = self._hlp
-    if not p or lift or not self:wantsHighlightPreview() then return end
+    if not p or lift then return end
+    self:highlightPreviewStep(p)
+end
+
+-- The preview of stroke `p`, when it has grown since it was last asked and
+-- PREVIEW_MS has gone by. Asked too soon, it is asked once more when that time
+-- is up, so a pen that stops still has the underline reach where it stopped.
+function ReaderInkView:highlightPreviewStep(p)
+    if self._hlp ~= p or not self:wantsHighlightPreview() then return end
     local live = self.canvas.live
-    if not (live and live.pts) then return end
+    if not (live and live.pts) or #live.pts <= p.n then return end
     local now = self:nowMs()
-    if #live.pts <= p.n or now - p.at < PREVIEW_MS then return end
+    if now - p.at < PREVIEW_MS then
+        if not p.trail then
+            p.trail = function() p.trail = nil; self:highlightPreviewStep(p) end
+            UIManager:scheduleIn((PREVIEW_MS - (now - p.at)) / 1000 + 0.01, p.trail)
+        end
+        return
+    end
     p.n, p.at = #live.pts, now
     local ok, boxes = pcall(self.book.highlightPreview, self.book, live, p.memo)
     self:showHighlightPreview(ok and boxes or nil)
@@ -483,11 +497,25 @@ function ReaderInkView:swallowedPan(pos)
         t.left = true
     end
     t.x, t.y = pos.x, pos.y
-    if not self:highlightPreviewOn() then return end
+    self:carryPreviewStep(t)
+end
+
+-- The underline of touch `t` going on with a carried highlight, at most every
+-- PREVIEW_MS; asked too soon, once more when that time is up (with where the
+-- touch is then), so it reaches where the pen stopped.
+function ReaderInkView:carryPreviewStep(t)
+    if self._carry_touch ~= t or self._hl_carry ~= t.carry or not t.left or not self:highlightPreviewOn() then return end
     local now = self:nowMs()
-    if now - t.at < PREVIEW_MS then return end
-    t.at = now
-    local ok, boxes = pcall(self.book.carryRunBoxes, self.book, t.carry, pos.x, pos.y)
+    if now - t.at < PREVIEW_MS then
+        if not t.trail then
+            t.trail = function() t.trail = nil; self:carryPreviewStep(t) end
+            UIManager:scheduleIn((PREVIEW_MS - (now - t.at)) / 1000 + 0.01, t.trail)
+        end
+        return
+    end
+    if t.shown_x == t.x and t.shown_y == t.y then return end
+    t.at, t.shown_x, t.shown_y = now, t.x, t.y
+    local ok, boxes = pcall(self.book.carryRunBoxes, self.book, t.carry, t.x, t.y)
     self:showHighlightPreview(ok and boxes or nil)
 end
 
