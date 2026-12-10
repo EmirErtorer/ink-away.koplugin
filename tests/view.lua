@@ -5345,6 +5345,34 @@ do
     ok(#moved == 2 and clearOf(moved, 300, 20 + 3 - 1, 450, 550), "#102: moved, the rubbed-out part stays gone")
     view:clearSelection()
 
+    -- #115: ink moved onto a place rubbed out earlier is not rubbed out there
+    view.canvas:setOps({ line(400), rub(300, 150, 250) })
+    lassoBox(50, 380, 550, 420)
+    view:transformSelection(function(op) Canvas.translateOp(op, 0, -200) end, true)
+    local ops115 = view.canvas.ops
+    ok(#ops115 == 2 and ops115[1].kind == "erase" and ops115[2].kind == "ink" and ops115[2].pts[2] == 200,
+        "#115: the moved line is put above the eraser stroke it lands on")
+    view:clearSelection()
+    view:undo()
+    ok(view.canvas.ops[1].kind == "ink" and view.canvas.ops[1].pts[2] == 400 and view.canvas.ops[2].kind == "erase",
+        "#115: one undo puts it back where it was, under the eraser in the list")
+    -- partly rubbed out and then moved: still as it showed
+    view.canvas:setOps({ line(200), rub(300, 150, 250), rub(800, 500, 700) })
+    lassoBox(50, 150, 550, 250)
+    view:transformSelection(function(op) Canvas.translateOp(op, 400, 400) end, true)
+    local m115 = view:selectionOps()
+    local all = view.canvas.ops
+    ok(#m115 == 2 and all[1].kind == "erase" and all[2].kind == "erase" and all[3].kind == "ink" and all[4].kind == "ink",
+        "#115: moved where a later eraser went, it is above both eraser strokes")
+    local spans = false
+    for _, op in ipairs(m115) do
+        local x0, _y0, x1 = Canvas.opBox(op)
+        if x0 < 790 and x1 > 810 then spans = true end
+    end
+    ok(spans, "#115: so it goes on unbroken across that place")
+    ok(clearOf(m115, 300 + 400, 20 + 3 - 1, 550, 650), "#115: and the part rubbed out before stays gone")
+    view:clearSelection()
+
     -- Bring to front: above the eraser, the rubbed-out part stays gone
     view.canvas:setOps({ line(200), rub(300, 150, 250) })
     lassoBox(50, 150, 550, 250)

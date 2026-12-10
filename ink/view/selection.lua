@@ -432,16 +432,16 @@ function InkAwayView:endSelectionDrag(drop)
         if d.kind == "move" then
             local dx, dy = (d.x - d.sx) / v.zoom, (d.y - d.sy) / v.zoom
             if math.abs(dx) >= 0.5 or math.abs(dy) >= 0.5 then
-                rx0, ry0, rx1, ry1 = self:transformSelection(function(op) translateOp(op, dx, dy) end)
+                rx0, ry0, rx1, ry1 = self:transformSelection(function(op) translateOp(op, dx, dy) end, true)
                 changed = true
             end
         elseif d.kind == "resize" and math.abs(d.s - 1) > 1e-3 then
-            rx0, ry0, rx1, ry1 = self:transformSelection(function(op) Transform.scale(op, d.ax, d.ay, d.s) end)
+            rx0, ry0, rx1, ry1 = self:transformSelection(function(op) Transform.scale(op, d.ax, d.ay, d.s) end, true)
             changed = true
         elseif d.kind == "turn" and math.abs(d.a) > 1e-3 then
             local b = self.selection.bbox
             local cx, cy = (b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2
-            rx0, ry0, rx1, ry1 = self:transformSelection(function(op) Transform.rotate(op, cx, cy, d.a) end)
+            rx0, ry0, rx1, ry1 = self:transformSelection(function(op) Transform.rotate(op, cx, cy, d.a) end, true)
             changed = true
         end
     end
@@ -536,11 +536,56 @@ end
 
 -- Change every selected op through fn(copy), as one undo step, and repaint the
 -- old and new boxes. Returns the screen box refreshed, as repaintCanvasBoxes.
-function InkAwayView:transformSelection(fn)
+-- Before the selection moves (`fn` changes where it is): on a page that keeps its
+-- eraser strokes over the ink, an eraser stroke drawn after it would rub it out
+-- wherever it lands, where it never was (#115). So it is cut to what shows (as
+-- the lasso does, quietly), and then (in the move's own undo step) put above the
+-- eraser strokes. Returns the index of the last eraser stroke it is under, or nil.
+function InkAwayView:selCutForMove()
+    local c, sel = self.canvas, self.selection
+    if c.layers or not (sel and sel.idxs and #sel.idxs > 0) then return nil end
+    local Cut = require("ink/cut")
+    local hidden = function(op) return not self:editableOp(op) end
+    local erasers = Cut.erasers(c.ops, self.view.canvas_w, self.view.canvas_h, hidden)
+    local last = erasers[#erasers] and erasers[#erasers].i
+    if not last then return nil end
+    local cuts, under = {}, false
+    for _, idx in ipairs(sel.idxs) do
+        if idx < last then
+            under = true
+            local seen = Cut.asSeen(c.ops, idx, erasers)
+            if seen then cuts[idx] = { pieces = seen } end
+        end
+    end
+    if not under then return nil end
+    if next(cuts) then sel.idxs = self:cutToSeen(sel.idxs, cuts) end
+    return #sel.idxs > 0 and true or nil
+end
+
+-- The selection to the top of the page, its own order kept (no undo step).
+function InkAwayView:selLiftToTop()
+    local c, sel = self.canvas, self.selection
+    local idxs = {}
+    for i, idx in ipairs(sel.idxs) do idxs[i] = idx end
+    table.sort(idxs)
+    local moved = {}
+    for k = #idxs, 1, -1 do table.insert(moved, 1, table.remove(c.ops, idxs[k])) end
+    local new = {}
+    for _, op in ipairs(moved) do
+        local _op, at = c:placeOp(op)
+        new[#new + 1] = at
+    end
+    sel.idxs = new
+end
+
+-- `moves`: fn changes where the selection is (see selAboveErasers).
+function InkAwayView:transformSelection(fn, moves)
     local sel = self.selection
     if not sel then return end
     local before = sel.bbox
+    local lift = moves and self:selCutForMove()
     self.canvas:pushHistory()
+    if lift then self:selLiftToTop() end
     for _, idx in ipairs(sel.idxs) do
         local op = self.canvas.ops[idx]
         if op then
@@ -593,7 +638,7 @@ function InkAwayView:selTurn90()
     local b = self.selection and self.selection.bbox
     if not b then return end
     local cx, cy = (b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2
-    self:transformSelection(function(op) Transform.rotate(op, cx, cy, math.pi / 2) end)
+    self:transformSelection(function(op) Transform.rotate(op, cx, cy, math.pi / 2) end, true)
 end
 
 -- Mirror the selection across its middle, side to side ("h") or up and down.
@@ -601,7 +646,7 @@ function InkAwayView:selFlip(axis)
     local b = self.selection and self.selection.bbox
     if not b then return end
     local mid = axis == "h" and (b.x0 + b.x1) / 2 or (b.y0 + b.y1) / 2
-    self:transformSelection(function(op) Transform.flip(op, axis, mid) end)
+    self:transformSelection(function(op) Transform.flip(op, axis, mid) end, true)
 end
 
 -- Move the selection above everything else, keeping its own order.
