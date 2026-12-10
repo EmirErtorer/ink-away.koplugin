@@ -12,6 +12,7 @@ local Accent = require("ink/accent")
 local Base = require("ink/cards/ui/base")
 local Deck = require("ink/cards/deck")
 local Look = require("ink/cards/look")
+local UIManager = require("ui/uimanager")
 
 local S = Look.S
 local floor, max, min = math.floor, math.max, math.min
@@ -75,9 +76,13 @@ function DeckView:freeThumbs()
         if t then t:free() end
         self.thumbs[k] = nil
     end
+    self.pending_thumbs = nil
 end
 
-function DeckView:cleanup() self:freeThumbs() end
+function DeckView:cleanup()
+    if self._fill then UIManager:unschedule(self._fill); self._fill = nil end
+    self:freeThumbs()
+end
 
 function DeckView:shown()
     local out = {}
@@ -107,12 +112,72 @@ local function when(c, now)
 end
 DeckView.when = when
 
-function DeckView:thumbOf(c, w, h)
+-- A card's small picture. One already in the cache folder is shown at once; one
+-- that has to be drawn is left blank, and drawn after the screen is up (fillThumbs),
+-- so a deck opens without waiting for every card on the page to be drawn.
+-- `rect`: where it goes, to show it there when it is ready.
+function DeckView:thumbOf(c, w, h, rect)
     local key = tostring(c.page.id) .. "|" .. w .. "x" .. h .. "|" .. tostring(c.page.modified)
     if self.thumbs[key] ~= nil then return self.thumbs[key] or nil end
-    local ok, t = pcall(self.host.cardsThumb, self.host, self.doc, c.page, w, h)
-    self.thumbs[key] = ok and t or false
-    return self.thumbs[key] or nil
+    local ok, t = pcall(self.host.cardsThumb, self.host, self.doc, c.page, w, h, true)
+    if ok and t then
+        self.thumbs[key] = t
+        return t
+    end
+    self.pending_thumbs = self.pending_thumbs or {}
+    if not self.pending_thumbs[key] then
+        self._pending_n = (self._pending_n or 0) + 1
+        self.pending_thumbs[key] = { c = c, w = w, h = h, rect = rect, n = self._pending_n }
+    end
+    return nil
+end
+
+-- Draw the waiting pictures a few at a time (as many as fit in a short while), and
+-- show each batch where its cards are, until none is left.
+local FILL_BUDGET = 0.12   -- seconds of drawing between two screen updates
+function DeckView:fillThumbs()
+    self._fill = nil
+    local list = self.pending_thumbs
+    if not list or not next(list) then return end
+    local t0 = os.clock()
+    local area
+    -- (in the order they are on the screen)
+    local order = {}
+    for key, e in pairs(list) do order[#order + 1] = { key = key, e = e } end
+    table.sort(order, function(a, b) return a.e.n < b.e.n end)
+    for _i, o in ipairs(order) do
+        local key, e = o.key, o.e
+        list[key] = nil
+        local ok, t = pcall(self.host.cardsThumb, self.host, self.doc, e.c.page, e.w, e.h)
+        self.thumbs[key] = ok and t or false
+        local r = e.rect
+        if r then
+            if area then
+                local x1, y1 = max(area.x + area.w, r.x + r.w), max(area.y + area.h, r.y + r.h)
+                area.x, area.y = min(area.x, r.x), min(area.y, r.y)
+                area.w, area.h = x1 - area.x, y1 - area.y
+            else
+                area = { x = r.x, y = r.y, w = r.w, h = r.h }
+            end
+        end
+        if os.clock() - t0 > FILL_BUDGET then break end
+    end
+    if area then
+        local Geom = require("ui/geometry")
+        local g = Geom:new(area)
+        UIManager:setDirty(self, function() return "ui", g end)
+    else
+        self:refresh()
+    end
+end
+
+-- After a paint that left pictures blank: draw them next.
+function DeckView:paintTo(bb, x, y)
+    Base.paintTo(self, bb, x, y)
+    if self.pending_thumbs and next(self.pending_thumbs) and not self._fill then
+        self._fill = function() self:fillThumbs() end
+        UIManager:scheduleIn(0.05, self._fill)
+    end
 end
 
 function DeckView:draw(bb, x, y, keeps)
@@ -134,7 +199,8 @@ function DeckView:draw(bb, x, y, keeps)
     local stack_h = floor(stack_w * 0.8)
     local first = self.cards[1]
     local band = max(S(24), floor((stack_h - S(12)) * 0.2))
-    local thumb = first and self:thumbOf(first, stack_w - S(30), stack_h - band - S(40)) or nil
+    local thumb = first and self:thumbOf(first, stack_w - S(30), stack_h - band - S(40),
+        { x = x + pad, y = cy, w = stack_w, h = stack_h }) or nil
     Look.stack(bb, x + pad, cy, stack_w, stack_h, self.colour, self.name, thumb, self.counts.due, keeps)
     local gx = x + pad + stack_w + S(20)
     local gw = sw - pad - gx + x
@@ -227,7 +293,7 @@ function DeckView:draw(bb, x, y, keeps)
         local tx = x + pad + col * (cw + gap)
         local ty = cy + row * (ch_ + label_h + gap)
         local band_h = max(S(14), floor(ch_ * 0.14))
-        local img = self:thumbOf(c, cw - S(10), ch_ - band_h - S(10))
+        local img = self:thumbOf(c, cw - S(10), ch_ - band_h - S(10), { x = tx, y = ty, w = cw, h = ch_ })
         Look.card(bb, tx, ty, cw, ch_, { c = self.colour, front = img, flat = true, band_h = band_h,
             radius = S(10), border = max(1, S(1)), keeps = keeps })
         if c.sus then

@@ -246,8 +246,9 @@ end
 -- A small picture of a card's question side, fitted into w x h, for the grids
 -- and the decks' top cards: cut to what is written on it (a word in the middle
 -- of a wide side would be a speck), drawn once and kept in the cache folder by
--- the page's id and when it changed. The caller frees it.
-function InkAwayView:cardsThumb(doc, page, w, h)
+-- the page's id and when it changed. The caller frees it. `kept_only`: only one
+-- already in the cache folder (nil when it would have to be drawn).
+function InkAwayView:cardsThumb(doc, page, w, h, kept_only)
     local name = string.format("%s-card%s-%d-%dx%d-c.png", Library.pathCode(doc.path), tostring(page.id),
         page.modified or 0, w, h)
     local file = Storage.join(Storage.cacheDir(), name)
@@ -255,6 +256,7 @@ function InkAwayView:cardsThumb(doc, page, w, h)
         local ok, bb = pcall(function() return RenderImage:renderImageFile(file, false) end)
         if ok and bb then return bb end
     end
+    if kept_only then return nil end
     local nb = doc.nb
     local index
     for i, p in ipairs(nb.pages) do if p == page then index = i end end
