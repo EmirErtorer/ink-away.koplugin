@@ -378,6 +378,7 @@ end
 
 function Review:dropPad()
     if self.wpad and self.wpad.bb then self.wpad.bb:free() end
+    if self.wpad and self.wpad._mask then self.wpad._mask:free() end
     self.wpad, self.pad_used, self._shot = nil, false, nil
     if self._shot_bb then self._shot_bb:free(); self._shot_bb = nil end
 end
@@ -387,6 +388,7 @@ function Review:drawPad(bb, box)
     local p = self.wpad
     if not (p.bb and p.w == box.w and p.h == box.h) then
         if p.bb then p.bb:free() end
+        if p._mask then p._mask:free(); p._mask = nil end
         p.bb = Blitbuffer.new(box.w, box.h, Blitbuffer.TYPE_BB8)
         p.bb:fill(Blitbuffer.COLOR_WHITE)
         p.w, p.h = box.w, box.h
@@ -408,6 +410,7 @@ function Review:drawPad(bb, box)
     local cw = Look.pillWidth(_("Clear"), 13, S(64))
     self:hit(Look.pill(bb, box.x + box.w - cw - S(10), box.y + S(10), cw, S(30), _("Clear"), "grey", nil, 13), function()
         p.bb:fill(Blitbuffer.COLOR_WHITE)
+        if p._mask then p._mask:fill(Blitbuffer.COLOR_BLACK) end
         p.strokes = 0
         self:refresh("ui")
     end)
@@ -459,7 +462,11 @@ local function stamp(self, px, py)
         local yy = y + dy
         if yy >= 0 and yy < p.h then
             local x0, x1 = max(0, x - half), min(p.w - 1, x + half)
-            if x1 >= x0 then p.bb:paintRect(x0, yy, x1 - x0 + 1, 1, Blitbuffer.COLOR_BLACK) end
+            if x1 >= x0 then
+                p.bb:paintRect(x0, yy, x1 - x0 + 1, 1, Blitbuffer.COLOR_BLACK)
+                -- (the mask follows the ink as it goes, so it is never made again)
+                p._mask:paintRect(x0, yy, x1 - x0 + 1, 1, Blitbuffer.COLOR_WHITE)
+            end
         end
     end
 end
@@ -467,6 +474,7 @@ end
 -- A line of the pen from the last point to (x, y), drawn on the screen at once.
 function Review:padTo(pos)
     local p = self.wpad
+    self:padMask()   -- (made once; stamp keeps it up to date)
     local last = p.last
     p.last = { x = pos.x, y = pos.y }
     if not last then
@@ -479,7 +487,15 @@ function Review:padTo(pos)
     local r = S(4)
     local x0, y0 = min(last.x, pos.x) - r, min(last.y, pos.y) - r
     local rect = Geom:new{ x = floor(x0), y = floor(y0), w = floor(abs(dx) + 2 * r + 1), h = floor(abs(dy) + 2 * r + 1) }
-    self._pad_dirty = true
+    -- only this part of the pad is painted again (see paintTo)
+    local d = self._pad_dirty
+    if d then
+        local x1, y1 = max(d.x + d.w, rect.x + rect.w), max(d.y + d.h, rect.y + rect.h)
+        d.x, d.y = min(d.x, rect.x), min(d.y, rect.y)
+        d.w, d.h = x1 - d.x, y1 - d.y
+    else
+        self._pad_dirty = { x = rect.x, y = rect.y, w = rect.w, h = rect.h }
+    end
     UIManager:setDirty(self, function() return "fast", rect end)
 end
 
@@ -505,15 +521,22 @@ Review.onCdHoldRel = Review.onCdPanRel
 
 -- While writing, only the pad is drawn again: the rest of the screen is kept.
 function Review:paintTo(bb, x, y)
-    if self._pad_dirty and self._shot_bb and self.wpad and self.wpad.bb then
-        self._pad_dirty = false
-        bb:blitFrom(self._shot_bb, x, y, 0, 0, self.sw, self.sh)
+    local d = self._pad_dirty
+    if d and self._shot_bb and self.wpad and self.wpad.bb then
+        -- a few pen samples: only the part they touched, the screen kept from the
+        -- last whole paint under it and the pad's ink over it
+        self._pad_dirty = nil
         local p = self.wpad
-        bb:colorblitFrom(self:padMask(), x + p.x, y + p.y, 0, 0, p.w, p.h,
-            Theme.invert() and Blitbuffer.COLOR_WHITE or Blitbuffer.COLOR_BLACK)
+        local x0, y0 = max(d.x, p.x), max(d.y, p.y)
+        local x1, y1 = min(d.x + d.w, p.x + p.w), min(d.y + d.h, p.y + p.h)
+        if x1 > x0 and y1 > y0 then
+            bb:blitFrom(self._shot_bb, x + x0, y + y0, x0, y0, x1 - x0, y1 - y0)
+            bb:colorblitFrom(self:padMask(), x + x0, y + y0, x0 - p.x, y0 - p.y, x1 - x0, y1 - y0,
+                Theme.invert() and Blitbuffer.COLOR_WHITE or Blitbuffer.COLOR_BLACK)
+        end
         return
     end
-    self._pad_dirty = false
+    self._pad_dirty = nil
     Base.paintTo(self, bb, x, y)
     -- kept for the pad's quick redraws
     if self.wpad and self.state == "front" then
@@ -528,19 +551,20 @@ function Review:paintTo(bb, x, y)
 end
 
 -- The pad's ink as a mask (ink 0xFF, paper 0) for colorblitFrom.
+-- Made from the ink once; the pen's stamps then paint both, so a pen sample
+-- never copies the whole pad.
 function Review:padMask()
     local p = self.wpad
     if not (p._mask and p._mask:getWidth() == p.w and p._mask:getHeight() == p.h) then
         if p._mask then p._mask:free() end
         p._mask = Blitbuffer.new(p.w, p.h, Blitbuffer.TYPE_BB8)
+        p._mask:blitFrom(p.bb, 0, 0, 0, 0, p.w, p.h)
+        p._mask:invertRect(0, 0, p.w, p.h)
     end
-    p._mask:blitFrom(p.bb, 0, 0, 0, 0, p.w, p.h)
-    p._mask:invertRect(0, 0, p.w, p.h)
     return p._mask
 end
 
 function Review:cleanup()
-    if self.wpad and self.wpad._mask then self.wpad._mask:free() end
     self:dropPad()
     if self.on_done then pcall(self.on_done, self.session.done) end
 end
