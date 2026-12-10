@@ -834,6 +834,9 @@ function InkAwayView:cardsFromSelection()
             if index then return index end
             return nil, type(err) == "string" and err or "gone"
         end,
+        -- this sheet closes before "Add to a card..." opens its own: coming back
+        -- rebuilds this one from the same part, rather than leaving the canvas
+        back = function() self:cardsFromSelection(part) end,
         part = function(side) return side == "front" and { front = part } or { back = part } end })
     local items = {}
     if fills[2] then items[1] = fills[1] end

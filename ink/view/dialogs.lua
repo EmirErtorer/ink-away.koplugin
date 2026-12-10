@@ -196,7 +196,12 @@ function InkAwayView:chooseFromList(o)
     local content_w, gap = self:sheetWidth()
     local per = o.per or 7
     local page = 0
-    local function close() self:closeSheet(field) end
+    local function close()
+        self:closeSheet(field)
+        -- (a sheet opened from another one: going back reopens that one, which
+        --  was closed to make room: see o.close_text == "Back")
+        if o.on_back then o.on_back() end
+    end
     local function button(it)
         return self:actionButton(it.label, content_w, function() close(); it.cb() end, it.dark, nil, it.icon)
     end

@@ -76,7 +76,8 @@ function Fill.oneSided(decks)
                     if f or b then n = n + 1 end
                     local masked = type(page.card) == "table" and page.card.masks and #page.card.masks > 0
                     if f ~= b and not masked then
-                        out[#out + 1] = { path = d.path, deck = d.name, id = page.id, n = n,
+                        out[#out + 1] = { path = d.path, deck = d.name, id = page.id,
+                            link = type(page.card) == "table" and page.card.link or nil, n = n,
                             side = f and "back" or "front", quote = faceText(page, f and front or back),
                             modified = page.modified or 0 }
                     end
@@ -120,11 +121,17 @@ local function pick(h, o)
             or string.format(_("Card %d"), c.n)
         local need = c.side == "front" and _("needs a question") or _("needs an answer")
         items[#items + 1] = { label = string.format("%s  \u{00B7}  %s  \u{00B7}  %s", c.deck, what, need),
-            cb = function() fillInto(h, o, c.path, { id = c.id }, c.side) end }
+            -- (link too: it is how fillInto tells whether this is the card the
+            --  card menu is still offering to fill, see below)
+            cb = function() fillInto(h, o, c.path, { id = c.id, link = c.link }, c.side) end }
     end
+    -- Nothing to fill: the sheet says so and, its only way out being the way back,
+    -- goes back to the menu it was opened from rather than leaving a bare screen.
+    local empty = #items == 0
     h:chooseFromList{ title = _("Add to which card?"), items = items, field = "_cards_fill",
-        close_text = _("Cancel"), per = 6,
-        empty = _("Every card has both sides. A card made with one side shows here until the other is added.") }
+        close_text = empty and _("Back") or _("Cancel"), per = 6,
+        empty = _("Every card has both sides. A card made with one side shows here until the other is added."),
+        on_back = empty and o.back or nil }
 end
 
 -- The card menu's items for filling a card: the card made last with one side

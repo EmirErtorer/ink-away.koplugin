@@ -89,10 +89,14 @@ end
 -- write on the card; nil when it can't be from here).
 function CardsBook.choose(h, o)
     o.add = o.add or Store.addCard
-    local items = Fill.items(h, { add = o.add, part = function(side)
-        local text = { text = o.text, italic = true, label = o.label }
-        return side == "front" and { front_text = text } or { back_text = text }
-    end })
+    local items = Fill.items(h, { add = o.add,
+        -- (the sheet that opens from this one closes it first: this is how it
+        --  comes back when there is nothing in it)
+        back = function() CardsBook.choose(h, o) end,
+        part = function(side)
+            local text = { text = o.text, italic = true, label = o.label }
+            return side == "front" and { front_text = text } or { back_text = text }
+        end })
     -- (the menu's own ways first, the cards to fill after the one waiting)
     local fills = items
     items = {}
