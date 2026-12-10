@@ -36,6 +36,11 @@ versions marked *Prerelease* were test builds.
 
 ### Fixed
 
+- Ink moved with the lasso onto a place erased earlier came out erased there
+  too (#115). Moved ink now keeps what showed and stays whole where it lands.
+- On KOReader 2026.07 and older releases, a tapped highlight's colour sheet had
+  no colour wheel, and a colour of your own could not be put on a highlight.
+  Your own colours now work there too.
 - Opening Updates checked online even with "Check once a day" turned off. With
   it off, Ink Away now goes online only when you tap Check now (#111).
 - A slow highlighter stroke broke into pieces, with gaps between words and the

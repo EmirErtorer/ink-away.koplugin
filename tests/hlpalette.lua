@@ -52,7 +52,23 @@ ok(P.nameFor("gray", nil) == "gray", "gray goes as it is")
 ok(P.nameFor("#ff8800", custom) == "orange" and next(custom) == nil, "an exact colour the reader has by name uses that name")
 ok(P.nameFor("#12AB34", custom) == "ia_12ab34" and custom.ia_12ab34.code == "#12AB34", "an own colour is kept as a custom colour")
 ok(P.nameFor("#12AB34", custom) == "ia_12ab34", "and once")
-ok(P.nameFor("#12AB34", nil) == nil, "a reader with no custom colours cannot keep one: nil, nothing raised")
+-- a 2026.07 KOReader (no custom colours): an own colour joins the reader's list of
+-- colours, so it draws like the reader's own; with no list at all, nil
+do
+    local real = package.loaded["ffi/blitbuffer"]
+    local list = { red = "#FF3300", orange = "#FF8800" }
+    package.loaded["ffi/blitbuffer"] = { HIGHLIGHT_COLORS = list }
+    ok(P.nameFor("#12AB34", nil) == "ia_12ab34" and list.ia_12ab34 == "#12AB34",
+        "a reader with no custom colours: an own colour joins its list of colours")
+    ok(P.canKeepOwn(nil), "so colours of one's own can be kept there")
+    P.drawAll({ { color = "ia_00ff00" }, { color = "red" }, { color = "ia_bad" }, "x" }, nil)
+    ok(list.ia_00ff00 == "#00FF00" and list.ia_bad == nil and list.red == "#FF3300",
+        "a book's own colours are added when it opens, nothing else")
+    package.loaded["ffi/blitbuffer"] = {}
+    ok(P.nameFor("#12AB35", nil) == nil and not P.canKeepOwn(nil),
+        "a reader with neither cannot keep one: nil, nothing raised")
+    package.loaded["ffi/blitbuffer"] = real
+end
 ok(P.nameFor("bogus", custom) == nil and P.nameFor(nil, custom) == nil, "nothing for an unknown entry")
 ok(P.hexOf("ia_12ab34", custom) == "#12AB34" and P.hexOf("red", custom) == "#FF3300", "the colour a name stands for")
 custom.red = { code = "#AA0000" }

@@ -559,6 +559,12 @@ function InkAway:onReaderReady()
     -- a book read from its edited copy: its xpointers in crengine's own style, and any
     -- left in the original book's terms moved (before KOReader sorts its highlights)
     if self.book and self.book.settleXPointers then pcall(self.book.settleXPointers, self.book) end
+    -- colours of one's own on its highlights, on a KOReader without custom colours
+    pcall(function()
+        local hl = self.ui and self.ui.highlight
+        require("ink/reader/hlpalette").drawAll(self.ui.annotation and self.ui.annotation.annotations,
+            hl and hl.custom_colors)
+    end)
     -- a book loaded again for rooms is ready (whatever became of KOReader's own callback)
     local bok, Book = pcall(require, "ink/reader/book")
     if bok and Book.pending_reload and self.book then pcall(Book.finishReload, self.ui) end

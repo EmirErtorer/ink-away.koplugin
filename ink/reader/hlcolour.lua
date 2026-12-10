@@ -243,7 +243,7 @@ function HLColour:openHighlightColours(items)
                 end
             end
             -- the wheel, as the last tile (where the reader keeps colours of one's own)
-            if custom then
+            if Palette.canKeepOwn(custom) then
                 local wheel = self:wheelTile(col, swh, function() close(); self:openHighlightWheel(items) end)
                 if labelled then wheel = self:labelledTile(wheel, nil, col) end
                 tiles[#tiles + 1] = wheel

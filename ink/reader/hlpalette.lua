@@ -123,10 +123,45 @@ function Palette.hexOf(name, custom)
     return Palette.hex(named()[name])
 end
 
+-- A KOReader older than custom highlight colours (before the 2026-08 nightlies,
+-- so every 2026.07 release) knows only the colours of its own list
+-- (Blitbuffer.HIGHLIGHT_COLORS). There a colour of the person's own ("ia_ff8800")
+-- is added to that list for as long as the reader runs, so it draws like the
+-- others; the name says the colour, so a book's highlights can be added again when
+-- it opens (Palette.drawAll). Without Ink Away such a highlight is drawn grey, as
+-- the reader draws any colour it does not know. Returns whether it can be drawn.
+function Palette.drawable(name)
+    if type(name) ~= "string" or name:sub(1, 3) ~= "ia_" then return false end
+    local hex = Palette.hex("#" .. name:sub(4))
+    if not hex then return false end
+    local ok, B = pcall(require, "ffi/blitbuffer")
+    local list = ok and type(B) == "table" and B.HIGHLIGHT_COLORS
+    if type(list) ~= "table" then return false end
+    if not list[name] then list[name] = hex end
+    return true
+end
+
+-- Can colours of one's own be kept on highlights: in the reader's custom colours
+-- (`custom`), or else in its list of colours (Palette.drawable).
+function Palette.canKeepOwn(custom)
+    if type(custom) == "table" then return true end
+    local ok, B = pcall(require, "ffi/blitbuffer")
+    return ok and type(B) == "table" and type(B.HIGHLIGHT_COLORS) == "table"
+end
+
+-- Make every colour of one's own on `items` (annotations) drawable, on a reader
+-- without custom colours (see Palette.drawable).
+function Palette.drawAll(items, custom)
+    if type(custom) == "table" then return end
+    for _i, a in ipairs(items or {}) do
+        if type(a) == "table" then Palette.drawable(a.color) end
+    end
+end
+
 -- The name to put on a highlight for a palette entry. A colour of the person's
 -- own is kept as a custom colour of the reader's (`custom`, its table), once;
--- where the reader has no such table (an old one) it gives nil and the colour
--- cannot be used. Returns the name, or nil.
+-- where the reader has no such table (a 2026.07 one) it joins the reader's list
+-- of colours (Palette.drawable). Returns the name, or nil.
 function Palette.nameFor(entry, custom)
     if entry == "gray" or named()[entry] then return entry end
     local hex = Palette.hex(entry)
@@ -135,8 +170,8 @@ function Palette.nameFor(entry, custom)
     for n, code in pairs(named()) do
         if Palette.hex(code) == hex then return n end
     end
-    if type(custom) ~= "table" then return nil end
     local key = Palette.keyFor(hex)
+    if type(custom) ~= "table" then return Palette.drawable(key) and key or nil end
     local have = custom[key]
     if type(have) ~= "table" or Palette.hex(have.code) ~= hex then
         custom[key] = { code = hex }
