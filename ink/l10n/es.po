@@ -1798,6 +1798,10 @@ msgstr "No se pudo abrir %s como libreta"
 msgid "Couldn't prepare a folder for the image."
 msgstr "No se pudo preparar una carpeta para la imagen."
 
+#: ink/reader/capture.lua
+msgid "Couldn't prepare the card."
+msgstr "No se pudo preparar la tarjeta."
+
 #: ink/view/images.lua
 msgid "Couldn't process that image."
 msgstr "No se pudo procesar esa imagen."

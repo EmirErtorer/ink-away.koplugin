@@ -820,8 +820,11 @@ end
 
 -- "Make card" on a lasso selection: it is the question; then the answer is
 -- lassoed the same way (on this page or another), or left to write later.
-function InkAwayView:cardsFromSelection()
-    local part = self:cardsTakeSelection()
+-- `part` ("Make card" on something that is not a lasso selection: a copied part
+-- of the screen, see ink/reader/capture.lua) is the card's side; without it the
+-- lasso selection is.
+function InkAwayView:cardsFromSelection(part)
+    part = part or self:cardsTakeSelection()
     if not part then return end
     local src = self:cardsSelectionSource()
     self:closeSelectionMenu()
@@ -926,8 +929,9 @@ end
 
 -- "Cover-up card" on a lasso selection: the selection is the card, and the parts
 -- to hide are marked on it next. Left without a part, no card is made.
-function InkAwayView:cardsCoverFromSelection()
-    local front = self:cardsTakeSelection()
+-- `front` as for cardsFromSelection: a part handed in, or else the lasso selection.
+function InkAwayView:cardsCoverFromSelection(front)
+    front = front or self:cardsTakeSelection()
     if not front then return end
     local src = self:cardsSelectionSource()
     self:closeSelectionMenu()

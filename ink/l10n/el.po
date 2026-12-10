@@ -1798,6 +1798,10 @@ msgstr "Δεν ήταν δυνατό το άνοιγμα του %s ως σημε
 msgid "Couldn't prepare a folder for the image."
 msgstr "Δεν ήταν δυνατή η προετοιμασία φακέλου για την εικόνα."
 
+#: ink/reader/capture.lua
+msgid "Couldn't prepare the card."
+msgstr "Δεν ήταν δυνατή η προετοιμασία της κάρτας."
+
 #: ink/view/images.lua
 msgid "Couldn't process that image."
 msgstr "Δεν ήταν δυνατή η επεξεργασία αυτής της εικόνας."

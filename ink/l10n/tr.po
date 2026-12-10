@@ -1798,6 +1798,10 @@ msgstr "%s bir defter olarak açılamadı"
 msgid "Couldn't prepare a folder for the image."
 msgstr "Resim için klasör hazırlanamadı."
 
+#: ink/reader/capture.lua
+msgid "Couldn't prepare the card."
+msgstr "Kart hazırlanamadı."
+
 #: ink/view/images.lua
 msgid "Couldn't process that image."
 msgstr "Bu resim işlenemedi."

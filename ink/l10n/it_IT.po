@@ -1798,6 +1798,10 @@ msgstr "Impossibile aprire %s come quaderno"
 msgid "Couldn't prepare a folder for the image."
 msgstr "Impossibile preparare una cartella per l’immagine."
 
+#: ink/reader/capture.lua
+msgid "Couldn't prepare the card."
+msgstr "Impossibile preparare la carta."
+
 #: ink/view/images.lua
 msgid "Couldn't process that image."
 msgstr "Impossibile elaborare quell’immagine."

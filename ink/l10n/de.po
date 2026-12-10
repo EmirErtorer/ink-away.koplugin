@@ -1798,6 +1798,10 @@ msgstr "%s konnte nicht als Notizbuch geöffnet werden"
 msgid "Couldn't prepare a folder for the image."
 msgstr "Ein Ordner für das Bild konnte nicht vorbereitet werden."
 
+#: ink/reader/capture.lua
+msgid "Couldn't prepare the card."
+msgstr "Die Karte konnte nicht vorbereitet werden."
+
 #: ink/view/images.lua
 msgid "Couldn't process that image."
 msgstr "Dieses Bild konnte nicht verarbeitet werden."

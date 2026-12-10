@@ -1798,6 +1798,10 @@ msgstr "Не удалось открыть %s как блокнот"
 msgid "Couldn't prepare a folder for the image."
 msgstr "Не удалось подготовить папку для изображения."
 
+#: ink/reader/capture.lua
+msgid "Couldn't prepare the card."
+msgstr "Не удалось подготовить карточку."
+
 #: ink/view/images.lua
 msgid "Couldn't process that image."
 msgstr "Не удалось обработать это изображение."

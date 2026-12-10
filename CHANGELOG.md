@@ -20,6 +20,11 @@ versions marked *Prerelease* were test builds.
   token. Each notebook sent is a commit, so the repository's history keeps
   every version, and "Earlier versions" brings one back.
 
+- Make a card straight from a copied part of the screen. The sheet that confirms
+  the selection now has "Make card" and "Cover-up card" beside "Copy", so a
+  diagram or a passage goes into a deck without copying it, opening a notebook,
+  pasting it there and choosing what to make of it.
+
 - Underline the words while highlighting, a setting in the annotation mode's
   settings, Ink Away's settings and KOReader's Ink Away menu. Turned off, a
   highlight simply appears when the pen lifts, as before 4.6.

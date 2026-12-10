@@ -1798,6 +1798,10 @@ msgstr "Impossible d’ouvrir %s comme carnet"
 msgid "Couldn't prepare a folder for the image."
 msgstr "Impossible de préparer un dossier pour l’image."
 
+#: ink/reader/capture.lua
+msgid "Couldn't prepare the card."
+msgstr "Impossible de préparer la carte."
+
 #: ink/view/images.lua
 msgid "Couldn't process that image."
 msgstr "Impossible de traiter cette image."

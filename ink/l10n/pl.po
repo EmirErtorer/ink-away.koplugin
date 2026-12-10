@@ -1798,6 +1798,10 @@ msgstr "Nie udało się otworzyć %s jako notatnika"
 msgid "Couldn't prepare a folder for the image."
 msgstr "Nie udało się przygotować folderu na obraz."
 
+#: ink/reader/capture.lua
+msgid "Couldn't prepare the card."
+msgstr "Nie udało się przygotować karty."
+
 #: ink/view/images.lua
 msgid "Couldn't process that image."
 msgstr "Nie udało się przetworzyć tego obrazu."

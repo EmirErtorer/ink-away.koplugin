@@ -1798,6 +1798,10 @@ msgstr "Não foi possível abrir %s como caderno"
 msgid "Couldn't prepare a folder for the image."
 msgstr "Não foi possível preparar uma pasta para a imagem."
 
+#: ink/reader/capture.lua
+msgid "Couldn't prepare the card."
+msgstr "Não foi possível preparar o cartão."
+
 #: ink/view/images.lua
 msgid "Couldn't process that image."
 msgstr "Não foi possível processar essa imagem."

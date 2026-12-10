@@ -1798,6 +1798,10 @@ msgstr "无法将 %s 作为笔记本打开"
 msgid "Couldn't prepare a folder for the image."
 msgstr "无法为图片创建文件夹。"
 
+#: ink/reader/capture.lua
+msgid "Couldn't prepare the card."
+msgstr "无法准备卡片。"
+
 #: ink/view/images.lua
 msgid "Couldn't process that image."
 msgstr "图片处理失败。"
