@@ -156,6 +156,14 @@ function Cover:onCdPan(_, ges)
 end
 Cover.onCdHoldPan = Cover.onCdPan
 
+-- A pen's drag is often taken for a swipe (fast and far enough), which does not
+-- end a pan: the box being dragged would be left behind and never kept. A swipe
+-- during a drag finishes it where the drag last was, as a pan release would.
+function Cover:onSwipe()
+    if self.drag then return self:onCdPanRel(nil) end
+    return true
+end
+
 function Cover:onCdPanRel(_, ges)
     local d = self.drag
     self.drag = nil
