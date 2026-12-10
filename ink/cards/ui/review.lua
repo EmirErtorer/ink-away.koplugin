@@ -138,10 +138,19 @@ function Review:draw(bb, x, y, keeps)
     local face_w = cw - S(24)
     local out
     if cover then
-        local front, _b, scale = self.host:cardsFaces(it.doc, it.page, face_w, ch - band - S(24) - S(26))
-        out = Look.card(bb, cx, cy, cw, ch, { c = c, title = it.name, tag = tag, front = front, keeps = keeps,
-            bg = Look.WHITE, foot = foot })
+        -- writing first: the picture on the top half, the pad (then what was
+        -- written) on the bottom half
+        local split = (self.state == "front" and self.wpad) or (self.state == "back" and self.pad_used)
+        local face_h = split and floor((ch - band - S(26) - S(24)) / 2) or (ch - band - S(24) - S(26))
+        local front, _b, scale = self.host:cardsFaces(it.doc, it.page, face_w, face_h)
+        local o = { c = c, title = it.name, tag = tag, front = front, keeps = keeps, bg = Look.WHITE, foot = foot }
+        if split then o.back = false end   -- (an empty bottom half)
+        out = Look.card(bb, cx, cy, cw, ch, o)
         if out.front and scale then self:drawMasks(bb, out.front, scale, keeps) end
+        if split and out.back_box then
+            if self.state == "front" then self:drawPad(bb, out.back_box)
+            else self:drawCompare(bb, out.back_box, nil, keeps) end
+        end
     else
         local face_h = floor((ch - band - S(26) - S(24)) / 2)
         local front, back = self.host:cardsFaces(it.doc, it.page, face_w, face_h)
@@ -169,7 +178,7 @@ function Review:draw(bb, x, y, keeps)
     self.card_rect = { x = cx, y = cy, w = cw, h = ch }
     -- the bottom bar
     local by = y + sh - bar_h - S(10)
-    if self.state == "front" then self:drawFrontBar(bb, x, by, bar_h, keeps, cover)
+    if self.state == "front" then self:drawFrontBar(bb, x, by, bar_h, keeps)
     else self:drawGrades(bb, x, by, bar_h, keeps) end
 end
 
@@ -191,16 +200,12 @@ function Review:drawMasks(bb, face, scale, keeps)
     end
 end
 
-function Review:drawFrontBar(bb, x, y, h, keeps, cover)
+function Review:drawFrontBar(bb, x, y, h, keeps)
     local pad = self.pad
     local bh = S(58)
     local by = y + floor((h - bh) / 2)
     local gap = S(12)
     local w = self.sw - 2 * pad
-    if cover then
-        self:hit(Look.pill(bb, x + pad, by, w, bh, _("Show answer"), "accent", nil, 18, keeps), function() self:show() end)
-        return
-    end
     local lw = floor(w * 0.36)
     local label = self.wpad and _("Stop writing") or _("Write first")
     self:hit(Look.pill(bb, x + pad, by, lw, bh, label, "outline", nil, 16), function() self:togglePad() end)
@@ -420,6 +425,21 @@ end
 -- Shown: what was written and the answer, side by side.
 function Review:drawCompare(bb, box, back, keeps)
     local p = self.wpad
+    if not back then
+        -- (a cover card: the answer is the picture above)
+        Look.text(bb, _("Yours"), box.x + S(8), box.y + S(12), 12, Look.MUTED, { bold = true })
+        local top = box.y + S(24)
+        local bh = box.h - S(26)
+        if p and p.bb then
+            local RenderImage = require("ui/renderimage")
+            local s = min(box.w / p.w, bh / p.h)
+            local w2, h2 = max(1, floor(p.w * s)), max(1, floor(p.h * s))
+            local small = RenderImage:scaleBlitBuffer(p.bb, w2, h2, false)
+            bb:blitFrom(small, box.x + floor((box.w - w2) / 2), top + floor((bh - h2) / 2), 0, 0, w2, h2)
+            if small ~= p.bb then small:free() end
+        end
+        return
+    end
     local half = floor((box.w - S(12)) / 2)
     Look.text(bb, _("Yours"), box.x + S(8), box.y + S(12), 12, Look.MUTED, { bold = true })
     Look.text(bb, _("Answer"), box.x + half + S(20), box.y + S(12), 12, Look.MUTED, { bold = true })
@@ -504,6 +524,13 @@ function Review:onCdTouch(_, ges)
         self.wpad.last = nil
         self.wpad.strokes = self.wpad.strokes + 1
         self:padTo(ges.pos)
+        -- the first stroke: the whole pad once, without the hint under the ink
+        if self.wpad.strokes == 1 then
+            self._pad_full = true
+            local r = self.pad_rect
+            local g = Geom:new{ x = r.x, y = r.y, w = r.w, h = r.h }
+            UIManager:setDirty(self, function() return "ui", g end)
+        end
         return true
     end
 end
@@ -522,7 +549,7 @@ Review.onCdHoldRel = Review.onCdPanRel
 -- While writing, only the pad is drawn again: the rest of the screen is kept.
 function Review:paintTo(bb, x, y)
     local d = self._pad_dirty
-    if d and self._shot_bb and self.wpad and self.wpad.bb then
+    if d and self._shot_bb and self.wpad and self.wpad.bb and not self._pad_full then
         -- a few pen samples: only the part they touched, the screen kept from the
         -- last whole paint under it and the pad's ink over it
         self._pad_dirty = nil
@@ -536,7 +563,7 @@ function Review:paintTo(bb, x, y)
         end
         return
     end
-    self._pad_dirty = nil
+    self._pad_dirty, self._pad_full = nil, nil
     Base.paintTo(self, bb, x, y)
     -- kept for the pad's quick redraws
     if self.wpad and self.state == "front" then
