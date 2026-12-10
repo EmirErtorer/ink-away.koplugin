@@ -29,6 +29,11 @@ local WHITE = Blitbuffer.COLOR_WHITE
 -- A full garbage collection, run shortly after the canvas closes.
 local function deferredCollect() collectgarbage("collect") end
 
+-- The views not yet freed: the images they share (the accent's icons, the colour
+-- wheel) are freed with the last of them, never under one still showing (the
+-- notes beside the book while annotation mode on it closes).
+local live_views = setmetatable({}, { __mode = "k" })
+
 -- Sheets the emulator can open by name for scripted screenshots (INKAWAY_AUTOSHEET).
 local function inNotebook(open)
     return function(v)
@@ -118,9 +123,10 @@ function InkAwayView:init()
     -- before anything is sized, so a landscape session gets a landscape page.
     self.orig_rotation = self:currentRotation()
     self:applyStartupOrientation()
-    local W, H = Screen:getWidth(), Screen:getHeight()
+    local W, H = self:viewSize()
     self.screen_w, self.screen_h = W, H
     self.dimen = GeomUI:new{ x = 0, y = 0, w = W, h = H }
+    live_views[self] = true
     self.closing = false
     self.tool = "pen"          -- pen | erase | shape | text | fill | lasso | pan
     self.capturing = false     -- a pen or eraser stroke is in progress
@@ -381,9 +387,12 @@ function InkAwayView:free()
     self:freeWaveCache()
     self:freePageThumbs()
     self:freeHandwriting()
-    Accent.free()
-    local ok_cp, ColorPicker = pcall(require, "ink/ui/colorpicker")   -- its colour wheel
-    if ok_cp and ColorPicker.freeCache then ColorPicker.freeCache() end
+    live_views[self] = nil
+    if next(live_views) == nil then
+        Accent.free()
+        local ok_cp, ColorPicker = pcall(require, "ink/ui/colorpicker")   -- its colour wheel
+        if ok_cp and ColorPicker.freeCache then ColorPicker.freeCache() end
+    end
     if self._reveal_text_bb then self._reveal_text_bb:free(); self._reveal_text_bb = nil end
     if self._reveal_pic_bb then self._reveal_pic_bb:free(); self._reveal_pic_bb = nil end
     self:layerCachesDrop()
@@ -987,6 +996,12 @@ end
 ------------------------------------------------------------------------------
 -- Painting
 ------------------------------------------------------------------------------
+
+-- The size of the screen the view works in: all of it, unless a view keeps to
+-- a part (annotation mode on the book beside its notes, see ReaderInkView).
+function InkAwayView:viewSize()
+    return Screen:getWidth(), Screen:getHeight()
+end
 
 function InkAwayView:paintTo(bb, x, y)
     local v = self.view

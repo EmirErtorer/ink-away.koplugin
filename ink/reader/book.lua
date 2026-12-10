@@ -2071,9 +2071,25 @@ function Book:annotate()
     end
     local ok, ReaderInkView = pcall(require, "ink/reader/inkview")
     if not ok then logger.warn("Ink Away: annotation mode unavailable:", ReaderInkView); return end
+    -- beside its notes (#98): on the book's part only, the notes left showing
+    -- (and quiet: what was in hand there is kept first)
+    local notes, bounds = self._notes_view, nil
+    if notes and notes.split and shown(notes) then
+        local area = notes:splitRects(notes.split)
+        if area.x ~= 0 then
+            local _ = require("ink/l10n")
+            require("ink/view").tellAnywhere(_("To write on the book beside its notes, put the notes on the right or at the bottom (Split screen settings)."))
+            return
+        end
+        if notes.editing_text then pcall(notes.finishTextEdit, notes, true) end
+        pcall(notes.flushPending, notes)
+        pcall(notes.resetLasso, notes)
+        if notes.selection and notes.clearSelection then pcall(notes.clearSelection, notes) end
+        bounds = { x = 0, y = 0, w = area.w, h = area.h }
+    end
     -- a viewer plugin showing the page (PanelsPlus...) gives its surface: annotation
     -- mode draws on it, over it (modal, as the viewer is), else on the reader's page
-    local surface = self.integration and self.integration:select(self.ui)
+    local surface = not bounds and self.integration and self.integration:select(self.ui)
     if surface and surface.begin then
         local begun, err = pcall(surface.begin, surface)
         if not begun then
@@ -2099,7 +2115,7 @@ function Book:annotate()
         view = v
         self._view = view
     else
-        view = ReaderInkView:new{ book = self }
+        view = ReaderInkView:new{ book = self, bounds = bounds, covers_fullscreen = not bounds }
         self._view = view
         UIManager:show(view)
     end

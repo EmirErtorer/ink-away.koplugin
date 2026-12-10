@@ -1332,5 +1332,39 @@ do
     G_reader_settings.data.inkaway_lasso_group = nil
 end
 
+-- Writing on the book beside its notes (Reddit): annotation mode keeps to the
+-- book's part, its toolbar down the side of a narrow part, its exit back to
+-- the notes; the shared tinted icons outlive it while another view is open.
+do
+    local W, H = 1072, 1448
+    Screen:setSize(W, H)
+    UIManager.reset()
+    package.loaded["ink/view"] = nil
+    package.loaded["ink/reader/inkview"] = nil
+    local ReaderInkView = require("ink/reader/inkview")
+    local wide = ReaderInkView:new{ book = standInBook(), bounds = { x = 0, y = 0, w = W, h = 700 }, covers_fullscreen = false }
+    ok(wide.screen_w == W and wide.screen_h == 700 and wide.dimen.h == 700 and wide.view.canvas_h == 700,
+        "beside the notes: the view is the book's part")
+    local v = wide.view
+    ok(v.area_y + v.area_h <= 700 and v.pan_x == v.area_x and v.pan_y == v.area_y,
+        "beside the notes: the drawing area is in it, 1:1 with the screen")
+    local exit
+    for _i, e in ipairs(wide._toolbar_icons) do if e.id == "exit" then exit = e end end
+    ok(exit and exit.path and exit.path:find("booknotes"), "beside the notes: the exit shows the notes' icon")
+    G_reader_settings.data.inkaway_book_toolbar_side = "top"
+    local narrow = ReaderInkView:new{ book = standInBook(), bounds = { x = 0, y = 0, w = 520, h = H }, covers_fullscreen = false }
+    ok(narrow._bar_side == "left", "beside the notes, narrow: the toolbar down the side, not squeezed across")
+    G_reader_settings.data.inkaway_book_toolbar_side = nil
+    -- (one closing leaves the other's tinted icons alone)
+    local Accent = require("ink/accent")
+    local freed = 0
+    local real = Accent.free
+    Accent.free = function() freed = freed + 1 end
+    narrow:closeCanvas()
+    ok(freed == 0, "a view closing keeps the icons another view still shows")
+    wide:closeCanvas()
+    Accent.free = real
+end
+
 print(("readerview: %d checks, %d failures"):format(checks, failures))
 os.exit(failures == 0 and 0 or 1)

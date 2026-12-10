@@ -42,6 +42,8 @@ local ReaderInkView = InkAwayView:extend{
     reader_mode = true,
     over_book = true,    -- opened over a book: the reader keeps its orientation
     book = nil,          -- ink/reader/book.lua
+    bounds = nil,        -- beside its notes (#98): the book's part of the screen, at
+                         -- the top left; the view keeps to it, the notes showing
 }
 VBar.into(ReaderInkView)
 HLColour.into(ReaderInkView)
@@ -50,6 +52,15 @@ RoomsUI.into(ReaderInkView)
 ------------------------------------------------------------------------------
 -- Start and layout
 ------------------------------------------------------------------------------
+
+-- Beside the notes, the view is the size of the book's part: its page, toolbar,
+-- corners and touches are those of that part, and the notes beside it are
+-- left as they are (painted by themselves, no touch reaching them).
+function ReaderInkView:viewSize()
+    local b = self.bounds
+    if b then return b.w, b.h end
+    return InkAwayView.viewSize(self)
+end
 
 -- The reader decides the orientation.
 function ReaderInkView:applyStartupOrientation() end
@@ -60,7 +71,12 @@ function ReaderInkView:orientationSupported() return false end
 local SIDES = { left = true, right = true, top = true, bottom = true }
 function ReaderInkView:toolbarSide()
     local s = self:getSetting("inkaway_book_toolbar_side", "left")
-    return SIDES[s] and s or "left"
+    s = SIDES[s] and s or "left"
+    -- (beside the notes, on a part narrower than tall: a bar across it would
+    -- squeeze its buttons, so it runs down the left)
+    local b = self.bounds
+    if b and b.w < b.h and (s == "top" or s == "bottom") then return "left" end
+    return s
 end
 
 -- The toolbar along its side, the area beside it, the page at 1:1 under them:
@@ -1073,6 +1089,12 @@ function ReaderInkView:onCloseWidget()
     -- (a viewer plugin's surface let go and those listening told, after the ink is kept)
     if owned then book:finishAnnotation() end
     if book then book:repaint() end
+    -- (beside the notes: they are painted whole again, under where this was)
+    local notes = self.bounds and book and book._notes_view
+    if notes and not notes.closing then
+        notes._paint_all = true
+        UIManager:setDirty(notes, "ui")
+    end
     if not ok then error(err) end
 end
 
@@ -1129,13 +1151,14 @@ function ReaderInkView:buildToolbar()
         { id = "prev", icon = "nav_prev", cb = function() self:turnArrow("left") end },
         { id = "next", icon = "nav_next", cb = function() self:turnArrow("right") end },
         { id = "menu", icon = "menu", cb = function() self:openReaderSettings() end },
-        { id = "exit", icon = "exit", cb = function() self:closeCanvas() end },
+        -- (beside the notes: back to them, the book's ink kept)
+        { id = "exit", icon = self.bounds and "booknotes" or "exit", cb = function() self:closeCanvas() end },
     }
     if not self:stickersInToolbar() then
         for i, s in ipairs(specs) do if s.id == "sticker" then table.remove(specs, i); break end end
     end
     local across = self._bar_side == "top" or self._bar_side == "bottom"
-    self:buildVBar(specs, across and Screen:getWidth() or Screen:getHeight(), self._bar_side, self:toolbarFit())
+    self:buildVBar(specs, across and self.screen_w or self.screen_h, self._bar_side, self:toolbarFit())
 end
 
 -- A selection can be pinned to its page: it then stays at its spot on that page

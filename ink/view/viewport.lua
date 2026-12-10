@@ -219,7 +219,7 @@ end
 -- Rebuild the toolbar and drawing area for the current screen size and refit the
 -- view. The page itself is left alone (see reshapeToScreen).
 function InkAwayView:relayout()
-    local W, H = Screen:getWidth(), Screen:getHeight()
+    local W, H = self:viewSize()
     self.screen_w, self.screen_h = W, H
     self.dimen.w, self.dimen.h = W, H     -- mutate in place; GestureRanges hold it
     self:buildToolbar()

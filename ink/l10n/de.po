@@ -8156,3 +8156,7 @@ msgstr "‹ Ende"
 #: ink/reader/hlcolour.lua
 msgid "‹ Start"
 msgstr "‹ Anfang"
+
+#: ink/reader/book.lua
+msgid "To write on the book beside its notes, put the notes on the right or at the bottom (Split screen settings)."
+msgstr "Um neben den Notizen ins Buch zu schreiben, lege die Notizen nach rechts oder unten (Einstellungen von Geteilter Bildschirm)."

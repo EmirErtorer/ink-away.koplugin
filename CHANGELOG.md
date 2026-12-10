@@ -10,6 +10,12 @@ versions marked *Prerelease* were test builds.
 
 ### Added
 
+- Write and highlight on the book itself while its notes are beside it in split
+  screen. The new pen-on-page button in the notes' toolbar opens annotation mode
+  on the book's part only, with the notes still showing; its notes button goes
+  back to them. Only one side takes the pen at a time, so palm rejection is the
+  same as anywhere else, and a hand on the notes meanwhile does nothing.
+  Asked for on Reddit.
 - Cloud sync to your own WebDAV server: Nextcloud, ownCloud, a NAS or any
   WebDAV server (#113). Connect with the server's address, a user name and a
   password (an app password where the server has them), typed on the reader or
@@ -42,6 +48,9 @@ versions marked *Prerelease* were test builds.
 
 ### Fixed
 
+- Icons in the notes' toolbar turned to noise after annotation mode was closed
+  over them: closing one Ink Away view freed the coloured icons another still
+  showed.
 - Ink moved with the lasso onto a place erased earlier came out erased there
   too (#115). Moved ink now keeps what showed and stays whole where it lands.
 - On KOReader 2026.07 and older releases, a tapped highlight's colour sheet had
