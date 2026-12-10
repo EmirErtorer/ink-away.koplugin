@@ -1022,7 +1022,11 @@ function InkAwayView:paintTo(bb, x, y)
         self:paintSurround(bb, x, y)
         -- the toolbar and its hairline, unless collapsed (it sits at the top left,
         -- or where a mode puts it)
-        if not self._toolbar_hidden then
+        if self._bar_lent and self.toolbar then
+            -- (lent to annotation mode beside it: blank, the one toolbar is its)
+            local sz = self.toolbar:getSize()
+            bb:paintRect(x + (self._bar_x or 0), y + (self._bar_y or 0), sz.w, sz.h, WHITE)
+        elseif not self._toolbar_hidden then
             local tx, ty = x + (self._bar_x or 0), y + (self._bar_y or 0)
             self:paintBarMarks(bb, tx, ty)   -- black pill behind the active tool
             self.toolbar:paintTo(bb, tx, ty)

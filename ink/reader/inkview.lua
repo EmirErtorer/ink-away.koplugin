@@ -42,8 +42,14 @@ local ReaderInkView = InkAwayView:extend{
     reader_mode = true,
     over_book = true,    -- opened over a book: the reader keeps its orientation
     book = nil,          -- ink/reader/book.lua
-    bounds = nil,        -- beside its notes (#98): the book's part of the screen, at
-                         -- the top left; the view keeps to it, the notes showing
+    -- beside its notes (#98): `bounds`, the part of the screen the view keeps to
+    -- (at the top left), the notes showing beside it; `page_rect`, the book's
+    -- part, where it draws; `bar_side` and `bar_thick`, its toolbar in the notes'
+    -- toolbar's place, which the notes lend it (bounds then reach over it)
+    bounds = nil,
+    page_rect = nil,
+    bar_side = nil,
+    bar_thick = nil,
 }
 VBar.into(ReaderInkView)
 HLColour.into(ReaderInkView)
@@ -62,6 +68,20 @@ function ReaderInkView:viewSize()
     return InkAwayView.viewSize(self)
 end
 
+-- Beside the notes nothing is painted round the page: the band between them and
+-- the notes are theirs, and the toolbar covers its place.
+function ReaderInkView:paintSurround(bb, x, y)
+    if self.page_rect then
+        -- (in the notes' toolbar's place: their buttons cleared from under it)
+        if self.bar_side and self.toolbar and not self._toolbar_hidden then
+            local sz = self.toolbar:getSize()
+            bb:paintRect(x + (self._bar_x or 0), y + (self._bar_y or 0), sz.w, sz.h, Blitbuffer.COLOR_WHITE)
+        end
+        return
+    end
+    return InkAwayView.paintSurround(self, bb, x, y)
+end
+
 -- The reader decides the orientation.
 function ReaderInkView:applyStartupOrientation() end
 function ReaderInkView:orientationSupported() return false end
@@ -70,6 +90,7 @@ function ReaderInkView:orientationSupported() return false end
 -- across the top or bottom.
 local SIDES = { left = true, right = true, top = true, bottom = true }
 function ReaderInkView:toolbarSide()
+    if self.bar_side then return self.bar_side end
     local s = self:getSetting("inkaway_book_toolbar_side", "left")
     s = SIDES[s] and s or "left"
     -- (beside the notes, on a part narrower than tall: a bar across it would
@@ -103,6 +124,13 @@ function ReaderInkView:placeToolbar()
         elseif side == "right" then v.area_w = W - t; self._bar_x = W - t
         elseif side == "top" then v.area_y, v.area_h = t, H - t
         else v.area_h = H - t; self._bar_y = H - t end
+    end
+    -- (beside the notes: only the book's part, not the band between them)
+    local pr = self.page_rect
+    if pr then
+        local x1, y1 = math.min(v.area_x + v.area_w, pr.x + pr.w), math.min(v.area_y + v.area_h, pr.y + pr.h)
+        v.area_x, v.area_y = math.max(v.area_x, pr.x), math.max(v.area_y, pr.y)
+        v.area_w, v.area_h = math.max(1, x1 - v.area_x), math.max(1, y1 - v.area_y)
     end
     v.pan_x, v.pan_y = v.area_x, v.area_y
     if self.book and self.book.surface then self:fitSurface() else self._reader_viewport = nil end
@@ -1092,6 +1120,7 @@ function ReaderInkView:onCloseWidget()
     -- (beside the notes: they are painted whole again, under where this was)
     local notes = self.bounds and book and book._notes_view
     if notes and not notes.closing then
+        notes._bar_lent = nil
         notes._paint_all = true
         UIManager:setDirty(notes, "ui")
     end
@@ -1204,6 +1233,7 @@ end
 -- the text (VBar.fitGap), or nil for the usual size (the setting off, or a book
 -- without margins).
 function ReaderInkView:toolbarFit()
+    if self.bar_thick then return self.bar_thick end
     if not self:fitsMargin() then return nil end
     local m = self:bookMargin(self._bar_side or "left")
     return m and VBar.fitThickness(m - VBar.fitGap()) or nil
@@ -1235,6 +1265,7 @@ end
 -- toolbar, near the right end of one across the top or bottom. No zoom or Pan
 -- buttons.
 function ReaderInkView:fabRect(which)
+    if self.page_rect and which == "bar" then return nil end   -- (beside the notes it stays)
     if which ~= "bar" or not self.view then return nil end
     local W, H = self.screen_w, self.screen_h
     local gap, len, wid, inset = Screen:scaleBySize(2), Screen:scaleBySize(40), Screen:scaleBySize(24), Screen:scaleBySize(8)

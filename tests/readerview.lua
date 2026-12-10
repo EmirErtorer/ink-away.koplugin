@@ -1355,6 +1355,14 @@ do
     local narrow = ReaderInkView:new{ book = standInBook(), bounds = { x = 0, y = 0, w = 520, h = H }, covers_fullscreen = false }
     ok(narrow._bar_side == "left", "beside the notes, narrow: the toolbar down the side, not squeezed across")
     G_reader_settings.data.inkaway_book_toolbar_side = nil
+    -- the notes' toolbar next to the book (under it, along their top): the book's
+    -- takes its place, as thick, and the book's page keeps clear of it
+    local lent = ReaderInkView:new{ book = standInBook(), bounds = { x = 0, y = 0, w = W, h = 700 + 14 + 60 },
+        page_rect = { x = 0, y = 0, w = W, h = 700 }, bar_side = "bottom", bar_thick = 60, covers_fullscreen = false }
+    local lv = lent.view
+    ok(lent._bar_y == 714 and lent._vb_thick == 60 and lv.area_y + lv.area_h <= 700 and lent:fabRect("bar") == nil,
+        "beside the notes: one toolbar, in the notes' toolbar's place")
+    lent:closeCanvas()
     -- (one closing leaves the other's tinted icons alone)
     local Accent = require("ink/accent")
     local freed = 0

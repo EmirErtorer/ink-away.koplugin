@@ -12,8 +12,8 @@ versions marked *Prerelease* were test builds.
 
 - Write and highlight on the book itself while its notes are beside it in split
   screen. The new pen-on-page button in the notes' toolbar opens annotation mode
-  on the book's part only, with the notes still showing; its notes button goes
-  back to them. Only one side takes the pen at a time, so palm rejection is the
+  on the book's part only, with the notes still showing. Its toolbar takes the
+  notes' toolbar's place while you write, and its notes button brings theirs back. Only one side takes the pen at a time, so palm rejection is the
   same as anywhere else, and a hand on the notes meanwhile does nothing.
   Asked for on Reddit.
 - Cloud sync to your own WebDAV server: Nextcloud, ownCloud, a NAS or any

@@ -2073,7 +2073,7 @@ function Book:annotate()
     if not ok then logger.warn("Ink Away: annotation mode unavailable:", ReaderInkView); return end
     -- beside its notes (#98): on the book's part only, the notes left showing
     -- (and quiet: what was in hand there is kept first)
-    local notes, bounds = self._notes_view, nil
+    local notes, bounds, page_rect, bar_side, bar_thick = self._notes_view, nil, nil, nil, nil
     if notes and notes.split and shown(notes) then
         local area = notes:splitRects(notes.split)
         if area.x ~= 0 then
@@ -2086,6 +2086,19 @@ function Book:annotate()
         pcall(notes.resetLasso, notes)
         if notes.selection and notes.clearSelection then pcall(notes.clearSelection, notes) end
         bounds = { x = 0, y = 0, w = area.w, h = area.h }
+        page_rect = { x = 0, y = 0, w = area.w, h = area.h }
+        -- one toolbar: the book's takes the notes' place when it is next to the
+        -- book (as it is unless moved), else runs inside the book, and the notes'
+        -- is left blank meanwhile
+        local t, bar = notes._vb_thick, notes._split_bar
+        if t and notes.split == "bottom" and bar == "top" then
+            bounds.h, bar_side, bar_thick = (notes._bar_y or 0) + t, "bottom", t
+        elseif t and notes.split == "right" and bar == "left" then
+            bounds.w, bar_side, bar_thick = (notes._bar_x or 0) + t, "right", t
+        end
+        notes._bar_lent = true
+        notes._paint_all = true
+        UIManager:setDirty(notes, "ui")
     end
     -- a viewer plugin showing the page (PanelsPlus...) gives its surface: annotation
     -- mode draws on it, over it (modal, as the viewer is), else on the reader's page
@@ -2115,7 +2128,8 @@ function Book:annotate()
         view = v
         self._view = view
     else
-        view = ReaderInkView:new{ book = self, bounds = bounds, covers_fullscreen = not bounds }
+        view = ReaderInkView:new{ book = self, bounds = bounds, page_rect = page_rect, bar_side = bar_side,
+            bar_thick = bar_thick, covers_fullscreen = not bounds }
         self._view = view
         UIManager:show(view)
     end
