@@ -306,14 +306,21 @@ function InkAwayView:cardsItem(e)
     local page, index = self:cardsPage(doc, e.p)
     if not (page and Deck.isCardPage(doc.nb, index)) then return nil end
     local card = type(page.card) == "table" and page.card or {}
-    local masks, asked
-    if e.k:sub(1, 1) == "m" then
+    local masks, group
+    if e.k:sub(1, 1) == "g" then
+        -- a cover card question: every part of the group is hidden together
+        group = Deck.group(page, e.k:sub(2))
+        if not group then return nil end
         masks = card.masks
-        asked = Deck.mask(page, e.k:sub(2))
-        if not asked then return nil end
+    elseif e.k:sub(1, 1) == "m" then
+        -- a question saved before groups existed
+        local m = Deck.mask(page, e.k:sub(2))
+        if not m then return nil end
+        masks = card.masks
+        group = { g = m.id, masks = { m } }
     end
     return { doc = doc, page = page, index = index, key = e.k, state = Deck.stateOf(page, e.k),
-        masks = masks, asked = asked, mode = card.mode, rev = e.k == "r", src = card.src,
+        masks = masks, group = group, mode = card.mode, rev = e.k == "r", src = card.src,
         name = Storage.stem(e.deck), colour = self:cardsColour(doc.nb.deck), deck = doc.nb.deck }
 end
 

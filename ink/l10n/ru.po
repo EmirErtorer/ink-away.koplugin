@@ -3229,6 +3229,10 @@ msgstr "Удерживайте боковую кнопку ручки во вр�
 msgid "Hold the previous or next arrow."
 msgstr "Удерживайте стрелку «назад» или «вперёд»."
 
+#: ink/cards/ui/cover.lua
+msgid "Hold to group. Parts with the same number are one question."
+msgstr "Удерживайте, чтобы сгруппировать. Части с одним номером — один вопрос."
+
 #: ink/launcher.lua
 #, lua-format
 msgid "Hold: %1"
@@ -3561,6 +3565,10 @@ msgstr "Стикеры сохранятся: они переместятся т�
 #: ink/framecover.lua
 msgid "Ivory and silver"
 msgstr "Слоновая кость и серебро"
+
+#: ink/cards/ui/cover.lua
+msgid "Join into 1 question"
+msgstr "Объединить в 1 вопрос"
 
 #: ink/welcome.lua
 msgid "KOReader's gesture manager is off, so Ink Away couldn't give these a gesture."
@@ -4041,6 +4049,10 @@ msgstr "Средний"
 msgid "Meeting notes"
 msgstr "Заметки о встрече"
 
+#: ink/cards/ui/cover.lua
+msgid "Memory goes with the group: a moved part takes the new group's."
+msgstr "Память следует за группой: перемещённая часть берёт память новой."
+
 #: ink/view/layers.lua
 msgid "Merge"
 msgstr "Объединить"
@@ -4219,6 +4231,14 @@ msgstr "Перемещено в корзину"
 msgid "Moved to “%s”"
 msgstr "Перемещено в «%s»"
 
+#: ink/cards/ui/cover.lua
+msgid "Moved, this part takes group %d's memory."
+msgstr "Перемещённая, эта часть берёт память группы %d."
+
+#: ink/cards/ui/cover.lua
+msgid "Moved, this part takes the new group's memory."
+msgstr "Перемещённая, эта часть берёт память новой группы."
+
 #: ink/view/notebook.lua
 msgid "Move…"
 msgstr "Переместить…"
@@ -4308,6 +4328,11 @@ msgstr "Новая папка"
 #: ink/view/stickers.lua
 msgid "New folder…"
 msgstr "Новая папка…"
+
+#: ink/cards/ui/cover.lua
+#, lua-format
+msgid "New group %d"
+msgstr "Новая группа %d"
 
 #: ink/view/library.lua
 #, lua-format
@@ -5456,6 +5481,10 @@ msgstr "Вернуть в %s"
 msgid "Put back on %s"
 msgstr "Вернуть на %s"
 
+#: ink/cards/ui/cover.lua
+msgid "Put this part in group"
+msgstr "Поместить эту часть в группу"
+
 #: ink/cards/fill.lua
 msgid "Question added to the card."
 msgstr "Вопрос добавлен к карточке."
@@ -5755,12 +5784,12 @@ msgstr "Сохранить"
 
 #: ink/cards/ui/cover.lua
 #, lua-format
-msgid "Save %d parts"
-msgstr "Сохранить части: %d"
+msgid "Save %d questions"
+msgstr "Сохранить %d вопросов"
 
 #: ink/cards/ui/cover.lua
-msgid "Save 1 part"
-msgstr "Сохранить 1 часть"
+msgid "Save as 1 question"
+msgstr "Сохранить как 1 вопрос"
 
 #: ink/view/export.lua
 msgid "Save as bookshelf ornament"

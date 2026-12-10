@@ -3229,6 +3229,10 @@ msgstr "Κρατήστε πατημένο το πλαϊνό κουμπί του 
 msgid "Hold the previous or next arrow."
 msgstr "Κρατήστε πατημένο το προηγούμενο ή το επόμενο βέλος."
 
+#: ink/cards/ui/cover.lua
+msgid "Hold to group. Parts with the same number are one question."
+msgstr "Πατήστε για ομάδες. Μέρη με τον ίδιο αριθμό είναι μια ερώτηση."
+
 #: ink/launcher.lua
 #, lua-format
 msgid "Hold: %1"
@@ -3561,6 +3565,10 @@ msgstr "Τα αυτοκόλλητά του κρατιούνται: μετακι�
 #: ink/framecover.lua
 msgid "Ivory and silver"
 msgstr "Ελεφαντόδοντο και ασήμι"
+
+#: ink/cards/ui/cover.lua
+msgid "Join into 1 question"
+msgstr "Ένωση σε 1 ερώτηση"
 
 #: ink/welcome.lua
 msgid "KOReader's gesture manager is off, so Ink Away couldn't give these a gesture."
@@ -4041,6 +4049,10 @@ msgstr "Μεσαίο"
 msgid "Meeting notes"
 msgstr "Σημειώσεις σύσκεψης"
 
+#: ink/cards/ui/cover.lua
+msgid "Memory goes with the group: a moved part takes the new group's."
+msgstr "Η μνήμη ακολουθεί την ομάδα: ένα μετακινούμενο μέρος παίρνει της νέας."
+
 #: ink/view/layers.lua
 msgid "Merge"
 msgstr "Συγχώνευση"
@@ -4219,6 +4231,14 @@ msgstr "Μετακινήθηκε στον κάδο"
 msgid "Moved to “%s”"
 msgstr "Μετακινήθηκε στο «%s»"
 
+#: ink/cards/ui/cover.lua
+msgid "Moved, this part takes group %d's memory."
+msgstr "Μετακινημένο, αυτό το μέρος παίρνει τη μνήμη της ομάδας %d."
+
+#: ink/cards/ui/cover.lua
+msgid "Moved, this part takes the new group's memory."
+msgstr "Μετακινημένο, αυτό το μέρος παίρνει τη μνήμη της νέας ομάδας."
+
 #: ink/view/notebook.lua
 msgid "Move…"
 msgstr "Μετακίνηση…"
@@ -4308,6 +4328,11 @@ msgstr "Νέος φάκελος"
 #: ink/view/stickers.lua
 msgid "New folder…"
 msgstr "Νέος φάκελος…"
+
+#: ink/cards/ui/cover.lua
+#, lua-format
+msgid "New group %d"
+msgstr "Νέα ομάδα %d"
 
 #: ink/view/library.lua
 #, lua-format
@@ -5456,6 +5481,10 @@ msgstr "Επαναφορά στο %s"
 msgid "Put back on %s"
 msgstr "Επαναφορά στο %s"
 
+#: ink/cards/ui/cover.lua
+msgid "Put this part in group"
+msgstr "Βάλε αυτό το μέρος σε ομάδα"
+
 #: ink/cards/fill.lua
 msgid "Question added to the card."
 msgstr "Η ερώτηση προστέθηκε στην κάρτα."
@@ -5755,12 +5784,12 @@ msgstr "Αποθήκευση"
 
 #: ink/cards/ui/cover.lua
 #, lua-format
-msgid "Save %d parts"
-msgstr "Αποθήκευση %d μερών"
+msgid "Save %d questions"
+msgstr "Αποθήκευση %d ερωτήσεων"
 
 #: ink/cards/ui/cover.lua
-msgid "Save 1 part"
-msgstr "Αποθήκευση 1 μέρους"
+msgid "Save as 1 question"
+msgstr "Αποθήκευση ως 1 ερώτηση"
 
 #: ink/view/export.lua
 msgid "Save as bookshelf ornament"

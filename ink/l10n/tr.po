@@ -3229,6 +3229,10 @@ msgstr "Çizerken kalemin yan düğmesini basılı tutun."
 msgid "Hold the previous or next arrow."
 msgstr "Önceki veya sonraki okunu basılı tutun."
 
+#: ink/cards/ui/cover.lua
+msgid "Hold to group. Parts with the same number are one question."
+msgstr "Gruplamak için basılı tutun. Aynı numaralı parçalar tek sorudur."
+
 #: ink/launcher.lua
 #, lua-format
 msgid "Hold: %1"
@@ -3561,6 +3565,10 @@ msgstr "Çıkartmaları kalır: klasörün olduğu yere taşınır."
 #: ink/framecover.lua
 msgid "Ivory and silver"
 msgstr "Fildişi ve gümüş"
+
+#: ink/cards/ui/cover.lua
+msgid "Join into 1 question"
+msgstr "1 soruda birleştir"
 
 #: ink/welcome.lua
 msgid "KOReader's gesture manager is off, so Ink Away couldn't give these a gesture."
@@ -4041,6 +4049,10 @@ msgstr "Orta"
 msgid "Meeting notes"
 msgstr "Toplantı notları"
 
+#: ink/cards/ui/cover.lua
+msgid "Memory goes with the group: a moved part takes the new group's."
+msgstr "Bellek grupla gider: taşınan parça yeni grubunkini alır."
+
 #: ink/view/layers.lua
 msgid "Merge"
 msgstr "Birleştir"
@@ -4219,6 +4231,14 @@ msgstr "Çöp kutusuna taşındı"
 msgid "Moved to “%s”"
 msgstr "“%s” içine taşındı"
 
+#: ink/cards/ui/cover.lua
+msgid "Moved, this part takes group %d's memory."
+msgstr "Taşındığında bu parça %d. grubun belleğini alır."
+
+#: ink/cards/ui/cover.lua
+msgid "Moved, this part takes the new group's memory."
+msgstr "Taşındığında bu parça yeni grubun belleğini alır."
+
 #: ink/view/notebook.lua
 msgid "Move…"
 msgstr "Taşı…"
@@ -4308,6 +4328,11 @@ msgstr "Yeni klasör"
 #: ink/view/stickers.lua
 msgid "New folder…"
 msgstr "Yeni klasör…"
+
+#: ink/cards/ui/cover.lua
+#, lua-format
+msgid "New group %d"
+msgstr "Yeni grup %d"
 
 #: ink/view/library.lua
 #, lua-format
@@ -5456,6 +5481,10 @@ msgstr "%s içine geri koy"
 msgid "Put back on %s"
 msgstr "%s üzerine geri koy"
 
+#: ink/cards/ui/cover.lua
+msgid "Put this part in group"
+msgstr "Bu parçayı bir gruba koy"
+
 #: ink/cards/fill.lua
 msgid "Question added to the card."
 msgstr "Soru karta eklendi."
@@ -5755,12 +5784,12 @@ msgstr "Kaydet"
 
 #: ink/cards/ui/cover.lua
 #, lua-format
-msgid "Save %d parts"
-msgstr "%d parçayı kaydet"
+msgid "Save %d questions"
+msgstr "%d soruyu kaydet"
 
 #: ink/cards/ui/cover.lua
-msgid "Save 1 part"
-msgstr "1 parçayı kaydet"
+msgid "Save as 1 question"
+msgstr "1 soru olarak kaydet"
 
 #: ink/view/export.lua
 msgid "Save as bookshelf ornament"

@@ -3229,6 +3229,10 @@ msgstr "绘图时按住笔侧键。"
 msgid "Hold the previous or next arrow."
 msgstr "长按上一页/下一页箭头。"
 
+#: ink/cards/ui/cover.lua
+msgid "Hold to group. Parts with the same number are one question."
+msgstr "长按可分组，编号相同的部位属于同一组，共用一个问题。"
+
 #: ink/launcher.lua
 #, lua-format
 msgid "Hold: %1"
@@ -3561,6 +3565,10 @@ msgstr "其中的贴纸会保留：移到文件夹原来所在的位置。"
 #: ink/framecover.lua
 msgid "Ivory and silver"
 msgstr "象牙银饰"
+
+#: ink/cards/ui/cover.lua
+msgid "Join into 1 question"
+msgstr "合并为 1 个问题"
 
 #: ink/welcome.lua
 msgid "KOReader's gesture manager is off, so Ink Away couldn't give these a gesture."
@@ -4041,6 +4049,10 @@ msgstr "中等粗细"
 msgid "Meeting notes"
 msgstr "会议笔记"
 
+#: ink/cards/ui/cover.lua
+msgid "Memory goes with the group: a moved part takes the new group's."
+msgstr "记忆随组走：移动后跟随目标组。"
+
 #: ink/view/layers.lua
 msgid "Merge"
 msgstr "合并图层"
@@ -4219,6 +4231,14 @@ msgstr "已移至回收站"
 msgid "Moved to “%s”"
 msgstr "已移至“%s”"
 
+#: ink/cards/ui/cover.lua
+msgid "Moved, this part takes group %d's memory."
+msgstr "移动后，此部位将继承第 %d 组的记忆。"
+
+#: ink/cards/ui/cover.lua
+msgid "Moved, this part takes the new group's memory."
+msgstr "移动后，此部位将继承新建组的记忆。"
+
 #: ink/view/notebook.lua
 msgid "Move…"
 msgstr "移动…"
@@ -4308,6 +4328,11 @@ msgstr "新建文件夹"
 #: ink/view/stickers.lua
 msgid "New folder…"
 msgstr "新建文件夹…"
+
+#: ink/cards/ui/cover.lua
+#, lua-format
+msgid "New group %d"
+msgstr "新建第 %d 组"
 
 #: ink/view/library.lua
 #, lua-format
@@ -5456,6 +5481,10 @@ msgstr "恢复到 %s"
 msgid "Put back on %s"
 msgstr "恢复到 %s"
 
+#: ink/cards/ui/cover.lua
+msgid "Put this part in group"
+msgstr "把这一块放进哪一组"
+
 #: ink/cards/fill.lua
 msgid "Question added to the card."
 msgstr "问题已添加到卡片。"
@@ -5755,12 +5784,12 @@ msgstr "保存"
 
 #: ink/cards/ui/cover.lua
 #, lua-format
-msgid "Save %d parts"
-msgstr "保存 %d 个部分"
+msgid "Save %d questions"
+msgstr "保存 %d 个问题"
 
 #: ink/cards/ui/cover.lua
-msgid "Save 1 part"
-msgstr "保存 1 个部分"
+msgid "Save as 1 question"
+msgstr "保存为 1 个问题"
 
 #: ink/view/export.lua
 msgid "Save as bookshelf ornament"

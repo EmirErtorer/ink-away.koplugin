@@ -1,10 +1,20 @@
---[[
+﻿--[[
 Hiding parts of a card (a cover card, as Anki's image occlusion): the card's
 question side large, and a box dragged over each part to hide; a tap on a box
-takes it away. Each box becomes a question of its own: in review the part asked
-is covered in the deck's colour, the others shown ("One at a time") or covered
-in grey ("Hide all"). Saved, the card asks the boxes; with none left, it asks
-its question side as before.
+takes it away. Saved, the card asks the boxes; with none left, it asks its
+question side as before.
+
+Each box starts as a question of its own. Holding a box opens a small list of
+groups: boxes that share a group are hidden and shown together and count as one
+question, so a diagram whose parts belong together can be asked as a whole. The
+boxes of a group are numbered alike -- the number is the group's place among the
+groups, 1..n, not something a group keeps: a group is kept by an id of its own,
+which never changes, so what it knows stays with it (see Deck.groupsOf). A box
+moved to another group follows that group. "Join into 1 question" puts every box
+in one group in a single tap.
+
+In review the group asked is covered in the deck's colour, the others shown
+("One at a time") or covered in grey ("Hide all").
 ]]
 
 local Geom = require("ui/geometry")
@@ -30,11 +40,15 @@ function Cover:setup()
     local card = type(self.page.card) == "table" and self.page.card or {}
     self.rects = {}
     for _i, m in ipairs(card.masks or {}) do
-        self.rects[#self.rects + 1] = { x = m.x, y = m.y, w = m.w, h = m.h, id = m.id }
+        -- `g` is the group: parts sharing one are asked together, as one question
+        self.rects[#self.rects + 1] = { x = m.x, y = m.y, w = m.w, h = m.h, id = m.id, g = m.g or m.id }
     end
     self.mode = card.mode == "all" and "all" or "one"
     self.history = {}
     self.colour = self.host:cardsColour(self.doc.nb.deck)
+    -- The title bar carries a second line of help here (how to group), so it is
+    -- taller than elsewhere. Only this screen, not Base:topBar's callers.
+    self.top_h = S(100)
 end
 
 -- Page rect to screen rect, and back.
@@ -52,8 +66,19 @@ function Cover:draw(bb, x, y, keeps)
     local sw, sh, pad = self.sw, self.sh, self.pad
     local acts = {}
     if #self.history > 0 then acts[1] = { nil, function() self:undo() end, icon = "undo" } end
-    self:topBar(bb, x, y, _("Hide parts"), acts, function() self:cancel() end, keeps,
+    local room = self:topBar(bb, x, y, _("Hide parts"), acts, function() self:cancel() end, keeps,
         _("Drag over what to hide. Tap a part to take it away."))
+    -- The help lines under the title: how grouping works, and what moving a part
+    -- does to what it is asked on. topBar drew the title and the first line; these
+    -- start at the same x, which is the left padding plus the back arrow's box
+    -- (topBar does x + pad + S(42) when it draws a back arrow), and step down a
+    -- line each from the same first line.
+    local help_x = x + pad + S(42)
+    local help_y = y + self.top_h / 2 + S(13) + S(19)
+    Look.text(bb, _("Hold to group. Parts with the same number are one question."),
+        help_x, help_y, 12, Look.MUTED, { max_w = room })
+    Look.text(bb, _("Memory goes with the group: a moved part takes the new group's."),
+        help_x, help_y + S(20), 12, Look.MUTED, { max_w = room })
     local bar_h = S(150)
     local top = y + self.top_h + pad
     local area_h = sh - self.top_h - bar_h - 2 * pad
@@ -72,15 +97,35 @@ function Cover:draw(bb, x, y, keeps)
     bb:blitFrom(front, fx, fy, 0, 0, fw, fh)
     keeps[#keeps + 1] = { fx, fy, fw, fh, 0 }
     self.face = { ox = fx, oy = fy, s = scale, w = fw, h = fh }
-    -- the parts, numbered
+    -- The parts, marked with their group: parts sharing a group are asked as one
+    -- question. Tap a part to take it away; hold it to move it to a group.
+    --
+    -- The number shown is the group's place among the groups (1..n), as the part
+    -- numbers were places, not ids: a group keeps its own id for what it knows, so
+    -- no id has to move when one is taken away.
+    local numbers = self:groupNumbers()
+    local group_count = self:groupCount()
     for i, r in ipairs(self.rects) do
         local s = self:toScreen(r)
         Look.mask(bb, s.x, s.y, s.w, s.h, true, self.colour, keeps)
-        if s.w >= S(26) and s.h >= S(22) then
-            Look.disc(bb, s.x + S(11), s.y + S(11), S(9), Look.WHITE)
-            Look.text(bb, tostring(i), s.x + S(11), s.y + S(11), 10, Look.BLACK, { align = "center", bold = true })
+        -- The number only says something when there is more than one group.
+        local gnum = numbers[tonumber(r.g)]
+        if group_count > 1 and gnum then
+            -- Same disc and glyph size as the numbered parts always had: the
+            -- radius is scaled for the screen, the font size is not (S() on the
+            -- point size would blow it up on a high-DPI screen).
+            local r_disc = S(9)
+            local cap = floor(min(s.w, s.h) / 2)
+            if cap < r_disc then r_disc = cap end
+            if r_disc >= S(5) then
+                -- At the part's top-left corner, as the part numbers were.
+                local cx = s.x + r_disc
+                local cy = s.y + r_disc
+                Look.disc(bb, cx, cy, r_disc, Look.WHITE)
+                Look.text(bb, tostring(gnum), cx, cy, 10, Look.BLACK, { align = "center" })
+            end
         end
-        self:hit(s, function() self:remove(i) end)
+        self:hit(s, function() self:remove(i) end, function() self:askGroup(i) end)
     end
     if self.drag then
         local d = self.drag
@@ -101,24 +146,165 @@ function Cover:draw(bb, x, y, keeps)
         or _("Every part stays hidden; one is asked at a time.")
     Look.text(bb, note, x + sw / 2, by + seg_h + S(16), 12, Look.MUTED, { align = "center", max_w = sw - 2 * pad })
     local bh = S(52)
-    local bw = floor((sw - 2 * pad - S(12)) / 2)
     local yb = y + sh - bh - S(14)
+    local gap = S(10)
+    -- One button puts every part in a single group, so a card drawn with many
+    -- parts asks one question without holding each part in turn.
+    if group_count > 1 then
+        local w3 = floor((sw - 2 * pad - 2 * gap) / 3)
+        self:hit(Look.pill(bb, x + pad, yb, w3, bh, _("Cancel"), "outline", nil, 16),
+            function() self:cancel() end)
+        self:hit(Look.pill(bb, x + pad + w3 + gap, yb, w3, bh, _("Join into 1 question"), "outline", nil, 14),
+            function() self:joinAll() end)
+        self:hit(Look.pill(bb, x + pad + 2 * (w3 + gap), yb, w3, bh,
+            string.format(_("Save %d questions"), group_count), "accent", nil, 14, keeps),
+            function() self:save() end)
+        return
+    end
+    local bw = floor((sw - 2 * pad - S(12)) / 2)
     self:hit(Look.pill(bb, x + pad, yb, bw, bh, _("Cancel"), "outline", nil, 16), function() self:cancel() end)
-    local save = #self.rects > 0 and string.format(_("Save %d parts"), #self.rects) or _("Save")
-    if #self.rects == 1 then save = _("Save 1 part") end
-    self:hit(Look.pill(bb, x + pad + bw + S(12), yb, bw, bh, save, "accent", nil, 16, keeps), function() self:save() end)
+    local save
+    if #self.rects == 0 then
+        save = _("Save")
+    else
+        save = _("Save as 1 question")
+    end
+    self:hit(Look.pill(bb, x + pad + bw + S(12), yb, bw, bh, save, "accent", nil, 16, keeps),
+        function() self:save() end)
+end
+
+-- What group `g` knows: its own state, the one every part of it shares. A part
+-- with no group yet is a question of its own, which is what the card asks for it.
+local function groupState(self, g)
+    local Deck = require("ink/cards/deck")
+    return Deck.stateOf(self.page, "g" .. tostring(g))
+end
+
+-- Do groups `a` and `b` know the same thing? Two gaps between answers that are
+-- close enough not to be worth telling anyone about count as the same.
+local function sameState(a, b)
+    if a.st ~= b.st then return false end
+    if a.st == "new" then return true end
+    local da, db = a.due or 0, b.due or 0
+    return math.abs(da - db) < 60 and (a.reps or 0) == (b.reps or 0)
+end
+
+-- How many questions this card asks (one per group).
+function Cover:groupCount()
+    local seen, n = {}, 0
+    for i, r in ipairs(self.rects) do
+        local g = tonumber(r.g) or -i      -- a part with no group yet stands alone
+        if not seen[g] then seen[g] = true; n = n + 1 end
+    end
+    return n
+end
+
+-- The distinct groups, by their ids: a group made later has a higher id than one
+-- made before, so this is the order a person reads them in, and the order the
+-- review screen names them (Deck.groupsOf).
+function Cover:groupList()
+    local seen, out = {}, {}
+    for i, r in ipairs(self.rects) do
+        local g = tonumber(r.g) or -i
+        if not seen[g] then seen[g] = true; out[#out + 1] = g end
+    end
+    table.sort(out, function(a, b)
+        local na, nb = tonumber(a), tonumber(b)
+        if na and nb then return na < nb end
+        if na then return true end
+        if nb then return false end
+        return tostring(a) < tostring(b)
+    end)
+    return out
+end
+
+-- The number each group is read as: its id mapped to its place in the order the
+-- groups appear (1, 2, ...), so taking one away leaves no gap to look at while the
+-- ids, which are what a group's memory is kept under, stay as they are.
+function Cover:groupNumbers()
+    local map = {}
+    for n, g in ipairs(self:groupList()) do map[g] = n end
+    return map
+end
+
+-- Put every part in one group: the card then asks a single question.
+function Cover:joinAll()
+    if #self.rects < 2 then return end
+    local g = self.rects[1] and self.rects[1].g or 1
+    for _, r in ipairs(self.rects) do r.g = g end
+    self:refresh()
+end
+
+-- Put part `i` in another group. Choosing an existing one merges it there;
+-- starting a new one leaves it as a question of its own. The choice is Ink Away's
+-- own sheet (see ink/view/sheetkit.lua), the one the other Cards screens open,
+-- not KOReader's dialog.
+function Cover:askGroup(i)
+    local r = self.rects[i]
+    if not r then return end
+    local groups = self:groupList()
+    local numbers = self:groupNumbers()
+    local host = self.host
+    local function pick(g, is_new)
+        -- A part moved to another group follows that group: what the group knows is
+        -- what the part will be asked on, and it brings nothing of its own. A part
+        -- made a group of its own starts afresh, as a new question. Say so when what
+        -- it is asked on is not what it was asked on before; when the two agree --
+        -- both new, both due the same -- there is nothing to say.
+        local here, there = groupState(self, r.g), groupState(self, g)
+        local differing = not sameState(here, there)
+        r.g = g
+        self:refresh()
+        if differing then
+            if is_new then
+                host:showNotice(_("Moved, this part takes the new group's memory."), 3)
+            else
+                host:showNotice(string.format(_("Moved, this part takes group %d's memory."), numbers[g] or g), 3)
+            end
+        end
+    end
+    -- A group made now gets an id of its own, one past every id there has been (the
+    -- counter `gid` is kept with the card, as `mid` is for parts): an id is never
+    -- given to two groups one after the other. Its number, the one a person reads,
+    -- is simply the next place in the list.
+    local fresh_id = max(tonumber(self.page.card and self.page.card.gid) or 1, 1)
+    for _k, g in ipairs(groups) do
+        if tonumber(g) and g >= fresh_id then fresh_id = g + 1 end
+    end
+    -- a new group first, on its own row: with many groups it must not be pushed
+    -- off the end of the list
+    local rows = { { { string.format(_("New group %d"), #groups + 1),
+        function() pick(fresh_id, true) end, true } } }
+    -- the numbers are short, so six fit in a row once there are many groups; with
+    -- a handful four reads better
+    local per_row = #groups > 8 and 6 or 4
+    local row = {}
+    for _k, g in ipairs(groups) do
+        local target = g
+        row[#row + 1] = { tostring(numbers[g] or g), function() pick(target) end }
+        if #row == per_row then rows[#rows + 1] = row; row = {} end
+    end
+    if #row > 0 then rows[#rows + 1] = row end
+    host:openActionSheet("_cards_group", _("Put this part in group"), nil, rows)
 end
 
 function Cover:remove(i)
     local r = table.remove(self.rects, i)
-    if r then self.history[#self.history + 1] = { add = r, at = i } end
+    if r then
+        self.history[#self.history + 1] = { add = r, at = i, g = r.g }
+    end
     self:refresh()
 end
 
 function Cover:undo()
     local h = table.remove(self.history)
     if not h then return end
-    if h.add then table.insert(self.rects, h.at, h.add) else table.remove(self.rects, h.at) end
+    if h.add then
+        h.add.g = h.g          -- back to the group it had
+        table.insert(self.rects, h.at, h.add)
+    else
+        table.remove(self.rects, h.at)
+    end
     self:refresh()
 end
 
@@ -176,6 +362,13 @@ function Cover:onCdPanRel(_, ges)
     local r = { x = min(d.x0, d.x1), y = min(d.y0, d.y1), w = abs(d.x1 - d.x0), h = abs(d.y1 - d.y0) }
     if r.w >= S(12) and r.h >= S(10) then
         local pr = self:toPage(r)
+        -- a new part is its own group: drawing 5 parts gives 5 questions until
+        -- they are grouped together
+        local next_g = 1
+        for _, other in ipairs(self.rects) do
+            next_g = max(next_g, (tonumber(other.g) or 0) + 1)
+        end
+        pr.g = next_g
         self.rects[#self.rects + 1] = pr
         self.history[#self.history + 1] = { at = #self.rects }
     end

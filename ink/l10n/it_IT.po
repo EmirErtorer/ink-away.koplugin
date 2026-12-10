@@ -3229,6 +3229,10 @@ msgstr "Tieni premuto il pulsante laterale della penna mentre disegni."
 msgid "Hold the previous or next arrow."
 msgstr "Tieni premuta la freccia precedente o successiva."
 
+#: ink/cards/ui/cover.lua
+msgid "Hold to group. Parts with the same number are one question."
+msgstr "Tieni premuto per raggruppare. Le parti con lo stesso numero sono una domanda."
+
 #: ink/launcher.lua
 #, lua-format
 msgid "Hold: %1"
@@ -3561,6 +3565,10 @@ msgstr "I suoi adesivi restano: salgono dove si trovava la cartella."
 #: ink/framecover.lua
 msgid "Ivory and silver"
 msgstr "Avorio e argento"
+
+#: ink/cards/ui/cover.lua
+msgid "Join into 1 question"
+msgstr "Unisci in 1 domanda"
 
 #: ink/welcome.lua
 msgid "KOReader's gesture manager is off, so Ink Away couldn't give these a gesture."
@@ -4041,6 +4049,10 @@ msgstr "Medio"
 msgid "Meeting notes"
 msgstr "Note di riunione"
 
+#: ink/cards/ui/cover.lua
+msgid "Memory goes with the group: a moved part takes the new group's."
+msgstr "La memoria segue il gruppo: una parte spostata prende quella del nuovo."
+
 #: ink/view/layers.lua
 msgid "Merge"
 msgstr "Unisci"
@@ -4219,6 +4231,14 @@ msgstr "Spostato nel cestino"
 msgid "Moved to “%s”"
 msgstr "Spostato in «%s»"
 
+#: ink/cards/ui/cover.lua
+msgid "Moved, this part takes group %d's memory."
+msgstr "Spostata, questa parte prende la memoria del gruppo %d."
+
+#: ink/cards/ui/cover.lua
+msgid "Moved, this part takes the new group's memory."
+msgstr "Spostata, questa parte prende la memoria del nuovo gruppo."
+
 #: ink/view/notebook.lua
 msgid "Move…"
 msgstr "Sposta…"
@@ -4308,6 +4328,11 @@ msgstr "Nuova cartella"
 #: ink/view/stickers.lua
 msgid "New folder…"
 msgstr "Nuova cartella…"
+
+#: ink/cards/ui/cover.lua
+#, lua-format
+msgid "New group %d"
+msgstr "Nuovo gruppo %d"
 
 #: ink/view/library.lua
 #, lua-format
@@ -5456,6 +5481,10 @@ msgstr "Rimetti in %s"
 msgid "Put back on %s"
 msgstr "Rimetti su %s"
 
+#: ink/cards/ui/cover.lua
+msgid "Put this part in group"
+msgstr "Metti questa parte in un gruppo"
+
 #: ink/cards/fill.lua
 msgid "Question added to the card."
 msgstr "Domanda aggiunta alla carta."
@@ -5755,12 +5784,12 @@ msgstr "Salva"
 
 #: ink/cards/ui/cover.lua
 #, lua-format
-msgid "Save %d parts"
-msgstr "Salva %d parti"
+msgid "Save %d questions"
+msgstr "Salva %d domande"
 
 #: ink/cards/ui/cover.lua
-msgid "Save 1 part"
-msgstr "Salva 1 parte"
+msgid "Save as 1 question"
+msgstr "Salva come 1 domanda"
 
 #: ink/view/export.lua
 msgid "Save as bookshelf ornament"

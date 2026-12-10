@@ -955,6 +955,7 @@ msgstr ""
 msgid "Automatic sync can slow the reader and use battery. \"Sync now\" runs only when you ask."
 msgstr ""
 
+#: ink/cards/fill.lua
 #: ink/reader/roomtool.lua
 #: ink/view/gestures.lua
 #: ink/view/guide.lua
@@ -1826,6 +1827,7 @@ msgid "Cover colour"
 msgstr ""
 
 #: ink/guide.lua
+#: ink/reader/capture.lua
 #: ink/view/selection.lua
 msgid "Cover-up card"
 msgstr ""
@@ -3204,6 +3206,10 @@ msgstr ""
 msgid "Hold the previous or next arrow."
 msgstr ""
 
+#: ink/cards/ui/cover.lua
+msgid "Hold to group. Parts with the same number are one question."
+msgstr ""
+
 #: ink/launcher.lua
 #, lua-format
 msgid "Hold: %1"
@@ -3535,6 +3541,10 @@ msgstr ""
 
 #: ink/framecover.lua
 msgid "Ivory and silver"
+msgstr ""
+
+#: ink/cards/ui/cover.lua
+msgid "Join into 1 question"
 msgstr ""
 
 #: ink/welcome.lua
@@ -3951,6 +3961,7 @@ msgid "Make a copy"
 msgstr ""
 
 #: ink/guide.lua
+#: ink/reader/capture.lua
 #: ink/view/cards.lua
 #: ink/view/selection.lua
 msgid "Make card"
@@ -4014,6 +4025,10 @@ msgstr ""
 #: ink/view/notebook.lua
 #: ink/view/settings.lua
 msgid "Meeting notes"
+msgstr ""
+
+#: ink/cards/ui/cover.lua
+msgid "Memory goes with the group: a moved part takes the new group's."
 msgstr ""
 
 #: ink/view/layers.lua
@@ -4194,6 +4209,15 @@ msgstr ""
 msgid "Moved to “%s”"
 msgstr ""
 
+#: ink/cards/ui/cover.lua
+#, lua-format
+msgid "Moved, this part takes group %d's memory."
+msgstr ""
+
+#: ink/cards/ui/cover.lua
+msgid "Moved, this part takes the new group's memory."
+msgstr ""
+
 #: ink/view/notebook.lua
 msgid "Move…"
 msgstr ""
@@ -4282,6 +4306,11 @@ msgstr ""
 
 #: ink/view/stickers.lua
 msgid "New folder…"
+msgstr ""
+
+#: ink/cards/ui/cover.lua
+#, lua-format
+msgid "New group %d"
 msgstr ""
 
 #: ink/view/library.lua
@@ -5420,6 +5449,10 @@ msgstr ""
 msgid "Put back on %s"
 msgstr ""
 
+#: ink/cards/ui/cover.lua
+msgid "Put this part in group"
+msgstr ""
+
 #: ink/cards/fill.lua
 msgid "Question added to the card."
 msgstr ""
@@ -5719,11 +5752,11 @@ msgstr ""
 
 #: ink/cards/ui/cover.lua
 #, lua-format
-msgid "Save %d parts"
+msgid "Save %d questions"
 msgstr ""
 
 #: ink/cards/ui/cover.lua
-msgid "Save 1 part"
+msgid "Save as 1 question"
 msgstr ""
 
 #: ink/view/export.lua
