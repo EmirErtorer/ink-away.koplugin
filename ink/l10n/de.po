@@ -6300,10 +6300,6 @@ msgstr "Beginne von vorn, um einen neuen Code zu erhalten, und gib ihn genau so 
 msgid "Start again to get a new code."
 msgstr "Starte neu, um einen neuen Code zu bekommen."
 
-#: ink/reader/hlcolour.lua
-msgid "Start and end, a word at a time"
-msgstr "Anfang und Ende, wortweise"
-
 #: ink/sync/errors.lua
 msgid "Start it again whenever you like."
 msgstr "Starte sie jederzeit erneut."

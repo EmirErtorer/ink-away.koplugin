@@ -204,10 +204,16 @@ function HLColour:openNoteOfHighlight(anno)
     end)
 end
 
--- The sheet of colours for the highlights `items`.
-function HLColour:openHighlightColours(items)
+-- A tap on a highlight: a small bar on the half of the screen away from it, so
+-- the page stays in sight: Colour (with the colour it has), Handwritten note
+-- (one highlight), Remove highlight, and for one highlight its start and end a
+-- word at a time (#95), the bar kept open while they are tapped. Colour opens
+-- the sheet of colours (`colours` true): the person's list, the wheel, Labels
+-- and Reset colours.
+function HLColour:openHighlightColours(items, colours)
     if not (items and #items > 0 and self.book) then return false end
     self:closeSheet(FIELD)
+    if not colours then return self:openHighlightBar(items) end
     local colour = self:colorScreen()
     local content_w, gap, col = self:sheetWidth(5)
     local function close() self:closeSheet(FIELD) end
@@ -280,44 +286,9 @@ function HLColour:openHighlightColours(items)
         local function pair(a, b)
             add(HorizontalGroup:new{ align = "center", a, HorizontalSpan:new{ width = gap }, b })
         end
-        -- one highlight: its start and end, a word at a time (#95), the sheet kept
-        -- open so it can be tapped again while the page shows the change
-        if self:canAdjustHighlight(items) then
-            add(self:sheetLabel(_("Start and end, a word at a time")))
-            add(vspan(6))
-            local quarter = math.floor((content_w - 3 * gap) / 4)
-            -- (a tap moves the end and makes the sheet a narrow bar away from
-            -- the highlight, so the words it takes or leaves stay in sight, #114)
-            local function nudge(label, side, dir)
-                return self:actionButton(label, quarter, function()
-                    close()
-                    self:nudgeHighlight(items[1], side, dir)
-                    self:openHighlightEnds(items[1])
-                end, nil, "small")
-            end
-            add(HorizontalGroup:new{ align = "center",
-                nudge(_("\u{2039} Start"), 0, -1), HorizontalSpan:new{ width = gap },
-                nudge(_("Start \u{203A}"), 0, 1), HorizontalSpan:new{ width = gap },
-                nudge(_("\u{2039} End"), 1, -1), HorizontalSpan:new{ width = gap },
-                nudge(_("End \u{203A}"), 1, 1) })
-            add(vspan(14))
-        end
-        local remove = function(w)
-            return self:actionButton(_("Remove highlight"), w, function()
-                close(); self:removeHighlights(items)
-            end, nil, nil, "trash")
-        end
         local reset = not Palette.isDefault(get)
-        local note = self:highlightNoteIndex(items)
-        -- the buttons, two to a row: a handwritten note (one highlight), removing
-        -- it, the colours' labels, and putting the reader's colours back
+        -- the colours' labels, and putting the reader's colours back
         local buttons = {}
-        if note then
-            buttons[#buttons + 1] = function(w) return self:actionButton(_("Handwritten note"), w, function()
-                close(); self:openNoteOfHighlight(items[1])
-            end) end
-        end
-        buttons[#buttons + 1] = remove
         buttons[#buttons + 1] = function(w) return self:actionButton(_("Labels"), w, function()
             close(); self:openHighlightLabels(items)
         end) end
@@ -332,8 +303,75 @@ function HLColour:openHighlightColours(items)
         end
         return g
     end
-    self:showSheet(FIELD, build)
+    self:showSheet(FIELD, build, self:awayFrom(items[1]))
     return true
+end
+
+-- The small bar of a tapped highlight (see openHighlightColours).
+function HLColour:openHighlightBar(items)
+    local colour = self:colorScreen()
+    local content_w, gap = self:sheetWidth(4)
+    local function close() self:closeSheet(FIELD) end
+    local build = function()
+        local g = VerticalGroup:new{ align = "left" }
+        local note = self:highlightNoteIndex(items)
+        -- Colour, with a swatch of the colour it has (on a screen with colours)
+        local sw = Screen:scaleBySize(40)
+        local custom = self.book:customColours()
+        local rgb = colour and entryRgb(Palette.entryOf(items[1].color, custom) or "yellow", custom) or nil
+        local function openColours() close(); self:openHighlightColours(items, true) end
+        -- (the swatch is the Colour button; a screen with no colours names it)
+        local n = (note and 2 or 1) + (rgb and 0 or 1)
+        local each = math.floor((content_w - (n - 1) * gap - (rgb and (sw + gap) or 0)) / n)
+        local row = HorizontalGroup:new{ align = "center" }
+        if rgb then
+            table.insert(row, self:swatchTile(rgb, false, sw, openColours, nil, sw))
+        else
+            table.insert(row, self:actionButton(_("Colour"), each, openColours, nil, "small"))
+        end
+        if note then
+            table.insert(row, HorizontalSpan:new{ width = gap })
+            table.insert(row, self:actionButton(_("Handwritten note"), each, function()
+                close(); self:openNoteOfHighlight(items[1])
+            end, nil, "small"))
+        end
+        table.insert(row, HorizontalSpan:new{ width = gap })
+        table.insert(row, self:actionButton(_("Remove highlight"), each, function()
+            close(); self:removeHighlights(items)
+        end, nil, "small", "trash"))
+        table.insert(g, row)
+        -- one highlight: its start and end, a word at a time; the bar stays, away
+        -- from the highlight, so the words it takes or leaves stay in sight (#114)
+        if self:canAdjustHighlight(items) then
+            local quarter = math.floor((content_w - 3 * gap) / 4)
+            local function nudge(label, side, dir)
+                return self:actionButton(label, quarter, function() self:nudgeHighlight(items[1], side, dir) end,
+                    nil, "small")
+            end
+            table.insert(g, vspan(8))
+            table.insert(g, HorizontalGroup:new{ align = "center",
+                nudge(_("\u{2039} Start"), 0, -1), HorizontalSpan:new{ width = gap },
+                nudge(_("Start \u{203A}"), 0, 1), HorizontalSpan:new{ width = gap },
+                nudge(_("\u{2039} End"), 1, -1), HorizontalSpan:new{ width = gap },
+                nudge(_("End \u{203A}"), 1, 1) })
+        end
+        return g
+    end
+    self:showSheet(FIELD, build, self:awayFrom(items[1]))
+    return true
+end
+
+-- Where a bar goes so it does not cover highlight `item`: at the bottom when it
+-- is in the top half of the screen, else at the top.
+function HLColour:awayFrom(item)
+    local y0, y1 = self:highlightScreenSpan(item)
+    local H = Screen:getHeight()
+    if y0 and (y0 + y1) / 2 < H / 2 then
+        -- (above the reader's status bar, so the page number stays in sight)
+        local foot = self.pageNumberRect and self:pageNumberRect()
+        return { bottom_y = self:sheetBottomY() or ((foot and foot.y or H) - Screen:scaleBySize(8)) }
+    end
+    return { top = true }
 end
 
 -- Where highlight `item` is on the screen: the middle of its first and last
@@ -370,20 +408,12 @@ function HLColour:openHighlightEnds(item)
         table.insert(g, vspan(8))
         local half = math.floor((content_w - gap) / 2)
         table.insert(g, HorizontalGroup:new{ align = "center",
-            self:actionButton(_("Colour"), half, function() close(); self:openHighlightColours({ item }) end, nil, "small"),
+            self:actionButton(_("Colour"), half, function() close(); self:openHighlightColours({ item }, true) end, nil, "small"),
             HorizontalSpan:new{ width = gap },
             self:actionButton(_("Done"), half, close, true, "small") })
         return g
     end
-    local y0, y1 = self:highlightScreenSpan(item)
-    local H = Screen:getHeight()
-    local opts
-    if y0 and (y0 + y1) / 2 < H / 2 then
-        opts = { bottom_y = H - Screen:scaleBySize(8) }   -- (the highlight in the top half: the bar at the bottom)
-    else
-        opts = { top = true }
-    end
-    self:showSheet(ENDS_FIELD, build, opts)
+    self:showSheet(ENDS_FIELD, build, self:awayFrom(item))
     return true
 end
 
@@ -435,7 +465,7 @@ function HLColour:openHighlightLabels(items)
     local function again() self:rebuildSheet(LABELS_FIELD) end
     local function back()
         self:closeSheet(LABELS_FIELD)
-        if items then self:openHighlightColours(items) end
+        if items then self:openHighlightColours(items, true) end
     end
     local function ask(entry)
         self:promptText({ title = _("Label for this colour"), input = Palette.label(get, entry) or "", ok_text = _("Save"),

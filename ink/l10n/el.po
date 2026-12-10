@@ -6300,10 +6300,6 @@ msgstr "Ξεκινήστε από την αρχή για να πάρετε νέ�
 msgid "Start again to get a new code."
 msgstr "Ξεκινήστε ξανά για να πάρετε νέο κωδικό."
 
-#: ink/reader/hlcolour.lua
-msgid "Start and end, a word at a time"
-msgstr "Αρχή και τέλος, ανά λέξη"
-
 #: ink/sync/errors.lua
 msgid "Start it again whenever you like."
 msgstr "Ξεκινήστε την ξανά όποτε θέλετε."

@@ -6300,10 +6300,6 @@ msgstr "重新获取新验证码，并原样输入。"
 msgid "Start again to get a new code."
 msgstr "重新获取新验证码。"
 
-#: ink/reader/hlcolour.lua
-msgid "Start and end, a word at a time"
-msgstr "起点和终点，逐词调整"
-
 #: ink/sync/errors.lua
 msgid "Start it again whenever you like."
 msgstr "你可以随时重新启动。"

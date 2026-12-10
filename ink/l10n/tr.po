@@ -6300,10 +6300,6 @@ msgstr "Yeni bir kod almak için baştan başlayın ve kodu gösterildiği gibi 
 msgid "Start again to get a new code."
 msgstr "Yeni bir kod almak için baştan başlayın."
 
-#: ink/reader/hlcolour.lua
-msgid "Start and end, a word at a time"
-msgstr "Baş ve son, sözcük sözcük"
-
 #: ink/sync/errors.lua
 msgid "Start it again whenever you like."
 msgstr "İstediğiniz zaman yeniden başlatın."

@@ -34,6 +34,12 @@ versions marked *Prerelease* were test builds.
 - The highlighter keeps the last colour picked for a highlight (#114): the
   next highlight is in it, with the pen's button too.
 
+### Changed
+
+- Tapping a highlight now opens a small bar away from it instead of a large
+  sheet over the page: its colour (tap for all colours, the wheel and labels),
+  Handwritten note, Remove highlight, and its start and end a word at a time.
+
 ### Fixed
 
 - Ink moved with the lasso onto a place erased earlier came out erased there

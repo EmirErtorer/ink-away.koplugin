@@ -6254,10 +6254,6 @@ msgstr ""
 msgid "Start again to get a new code."
 msgstr ""
 
-#: ink/reader/hlcolour.lua
-msgid "Start and end, a word at a time"
-msgstr ""
-
 #: ink/sync/errors.lua
 msgid "Start it again whenever you like."
 msgstr ""
