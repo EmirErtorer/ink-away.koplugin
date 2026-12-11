@@ -130,7 +130,7 @@ function InkAwayView:init()
     -- Shapes: the chosen shape, whether it is filled, and the drag/preview state.
     self.shape = "rect"        -- line | curve | rect | ellipse | triangle
     self.shape_fill = false
-    self.shape_dash = nil                                              -- nil | "dash" | "dot"
+    self.shape_dash = nil                                              -- nil | a dash name (ink/shapes.lua)
     self.shape_drag = nil      -- {x0, y0, x1, y1} in screen coords while stretching
     self.curve_stage = nil     -- "bend" during a curve's second drag
     self.shape_preview = nil   -- the op being placed (screen coords), drawn by paintTo

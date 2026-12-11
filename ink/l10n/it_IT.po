@@ -1917,11 +1917,6 @@ msgstr "Modalità scura"
 msgid "Dark turns Ink Away's toolbars and menus dark; the page stays as it is. System follows KOReader's night mode."
 msgstr "Scuro rende scure le barre degli strumenti e i menu di Ink Away; la pagina resta com’è. Sistema segue la modalità notturna di KOReader."
 
-#: ink/view/menus.lua
-#: ink/view/selection.lua
-msgid "Dashed"
-msgstr "Tratteggiato"
-
 #: ink/view/textformat.lua
 msgid "Date"
 msgstr "Data"
@@ -2163,9 +2158,7 @@ msgstr "Punti"
 msgid "Dots show where each contact lands: black for the pen, grey for fingers, light grey for the eraser end and resting hands."
 msgstr "I punti mostrano dove cade ogni contatto: neri per la penna, grigi per le dita, grigio chiaro per l’estremità gomma e le mani appoggiate."
 
-#: ink/view/menus.lua
 #: ink/view/notebook.lua
-#: ink/view/selection.lua
 msgid "Dotted"
 msgstr "Puntinato"
 
@@ -4990,8 +4983,8 @@ msgstr "Nome dell’ornamento"
 msgid "Other boards…"
 msgstr "Altre bacheche…"
 
-#: ink/view/menus.lua
 #: ink/view/selection.lua
+#: ink/view/sheetkit.lua
 msgid "Outline"
 msgstr "Contorno"
 
@@ -6237,11 +6230,6 @@ msgstr "Aggancia alla griglia"
 #: ink/brushes.lua
 msgid "Soft edge"
 msgstr "Bordo morbido"
-
-#: ink/view/menus.lua
-#: ink/view/selection.lua
-msgid "Solid"
-msgstr "Continuo"
 
 #: ink/view/exportbook.lua
 msgid "Some items can't stay editable"

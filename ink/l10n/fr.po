@@ -1917,11 +1917,6 @@ msgstr "Mode sombre"
 msgid "Dark turns Ink Away's toolbars and menus dark; the page stays as it is. System follows KOReader's night mode."
 msgstr "Sombre assombrit les barres d’outils et les menus d’Ink Away ; la page reste telle quelle. Système suit le mode nuit de KOReader."
 
-#: ink/view/menus.lua
-#: ink/view/selection.lua
-msgid "Dashed"
-msgstr "Tirets"
-
 #: ink/view/textformat.lua
 msgid "Date"
 msgstr "Date"
@@ -2163,9 +2158,7 @@ msgstr "Points"
 msgid "Dots show where each contact lands: black for the pen, grey for fingers, light grey for the eraser end and resting hands."
 msgstr "Les points montrent où chaque contact se pose : noir pour le stylo, gris pour les doigts, gris clair pour le bout gomme et les mains posées."
 
-#: ink/view/menus.lua
 #: ink/view/notebook.lua
-#: ink/view/selection.lua
 msgid "Dotted"
 msgstr "Pointillé"
 
@@ -4990,8 +4983,8 @@ msgstr "Nom de l’ornement"
 msgid "Other boards…"
 msgstr "Autres tableaux…"
 
-#: ink/view/menus.lua
 #: ink/view/selection.lua
+#: ink/view/sheetkit.lua
 msgid "Outline"
 msgstr "Contour"
 
@@ -6237,11 +6230,6 @@ msgstr "Aligner sur la grille"
 #: ink/brushes.lua
 msgid "Soft edge"
 msgstr "Bord doux"
-
-#: ink/view/menus.lua
-#: ink/view/selection.lua
-msgid "Solid"
-msgstr "Continu"
 
 #: ink/view/exportbook.lua
 msgid "Some items can't stay editable"

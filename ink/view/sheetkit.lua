@@ -378,6 +378,49 @@ function InkAwayView:labelledRow(label, options, current, width, onpick)
         self:segmentedRow(options, current, width - lw, onpick) }
 end
 
+-- A shape's outline to pick (see ink/shapes.lua): its name as a switch's is
+-- written, then a tile for each, one line and the broken ones, drawn as it will
+-- be. `current` is "solid" or a dash name; a tap calls onpick with one.
+function InkAwayView:outlinePicker(current, width, onpick)
+    local S = function(px) return Screen:scaleBySize(px) end
+    local a = Accent.get()
+    local Shapes = require("ink/shapes")
+    local label = TextWidget:new{ text = _("Outline"), face = Font:getFace("cfont", 18) }
+    local gap = S(12)
+    local kinds = { "solid" }
+    for _i, d in ipairs(Shapes.DASHES) do kinds[#kinds + 1] = d end
+    local w = math.floor((width - label:getSize().w - #kinds * gap) / #kinds)
+    local h, pad, lw = S(52), S(12), math.max(2, S(3))
+    local row = HorizontalGroup:new{ align = "center", label }
+    for _i, kind in ipairs(kinds) do
+        local sel = kind == current
+        local bw, bh = math.max(8, w - 2 * pad), lw + 4
+        local bb = Blitbuffer.new(bw, bh, Blitbuffer.TYPE_BB8A)   -- starts fully clear
+        local ink = sel and a.text or BLACK
+        Shapes.render({ kind = "shape", shape = "line", width = lw, dash = kind ~= "solid" and kind or nil,
+            pts = { lw, bh / 2, bw - lw, bh / 2 } }, function(x, y, len)
+                if y < 0 or y >= bh then return end
+                if x < 0 then len, x = len + x, 0 end
+                if x + len > bw then len = bw - x end
+                if len > 0 then bb:paintRect(x, y, len, 1, ink) end
+            end)
+        local sample = imageLabel(bb, bw, bh, true)
+        local b
+        if sel and a.chromatic then
+            b = self:accentButton(w, h, S(12), sample, function() onpick(kind) end)
+        else
+            b = Button:new{ icon = "inkaway.pen", icon_width = 1, icon_height = 1, width = w, height = h,
+                bordersize = 0, radius = S(12), background = sel and a.fill or TILE_BG, margin = 0, padding = 0,
+                callback = function() onpick(kind) end, show_parent = self }
+            self:setButtonLabel(b, sample)
+        end
+        b.outline_kind = kind   -- (for whoever looks for it)
+        table.insert(row, HorizontalSpan:new{ width = gap })
+        table.insert(row, b)
+    end
+    return row
+end
+
 -- A grey explanation under a control, wrapped to `width`.
 function InkAwayView:sheetHint(text, width, size)
     return TextBoxWidget:new{ text = text, width = width, face = Font:getFace("cfont", size or 13),

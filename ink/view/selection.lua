@@ -588,7 +588,7 @@ function InkAwayView:selSetSize(w)
     end)
 end
 
--- Give the selected shapes' outlines a style: "dash", "dot", or nil for one line
+-- Give the selected shapes' outlines a style: a dash name, or nil for one line
 -- (a filled shape has no outline to break).
 function InkAwayView:selSetDash(dash)
     self:transformSelection(function(op)
@@ -774,9 +774,7 @@ function InkAwayView:openSelectionMenu(panel)
             for _i, op in ipairs(self:selectionOps()) do
                 if op.kind == "shape" and not op.fill then current = op.dash or "solid"; break end
             end
-            add(self:labelledRow(_("Outline"),
-                { { "solid", _("Solid") }, { "dash", _("Dashed") }, { "dot", _("Dotted") } },
-                current, content_w, function(v)
+            add(self:outlinePicker(current, content_w, function(v)
                     self:selSetDash((v ~= "solid") and v or nil); again("outline")
                 end))
         elseif panel == "opacity" or panel == "size" then

@@ -163,41 +163,42 @@ function Shapes.outlines(op)
     return out
 end
 
--- A broken outline (op.dash): "dash" strokes it in dashes, "dot" in dots, both
--- measured in line widths, so a shape looks the same at any zoom and in the
--- preview drawn while it is stretched. A dash is three widths between its round
--- ends and the next starts four further on; dots are three apart.
-Shapes.DASHES = { "dash", "dot" }
+-- A broken outline (op.dash): "dash" strokes it in dashes, "dot" in dots and
+-- "dashdot" in a dash and a dot by turns. Each pattern is lengths in line
+-- widths, inked and not by turns (an inked length of none is a dot), measured
+-- between the round ends, so a shape looks the same at any zoom and in the
+-- preview drawn while it is stretched.
+Shapes.DASHES = { "dash", "dot", "dashdot" }
+local PATTERNS = {
+    dash = { 3, 4 },
+    dot = { 0, 3 },
+    dashdot = { 4, 3, 0, 3 },
+}
 
-local function broken(line, r, put, dash)
+local function broken(line, r, put, pat)
     local u = max(2 * r, 2)
-    local on, step = 3 * u, 7 * u
-    if dash == "dot" then on, step = 0, 3 * u end
-    local n = floor(#line / 2)
-    local at = 0            -- how far along the current dash, or the gap after it
+    local k, left = 1, pat[1] * u     -- the part of the pattern in hand, and what is left of it
     local piece = { line[1], line[2] }
-    for i = 2, n do
+    local function nextPart(x, y)
+        if k % 2 == 1 then Raster.path(piece, r, put); piece = nil end
+        k = k % #pat + 1
+        left = pat[k] * u
+        if k % 2 == 1 then piece = { x, y } end
+    end
+    if left == 0 then nextPart(line[1], line[2]) end   -- (it starts with a dot)
+    for i = 2, floor(#line / 2) do
         local ax, ay, bx, by = line[2 * i - 3], line[2 * i - 2], line[2 * i - 1], line[2 * i]
         local dx, dy = bx - ax, by - ay
         local len = sqrt(dx * dx + dy * dy)
         local done = 0
         while len - done > 1e-6 do
-            local inked = at < on or (on == 0 and at == 0)
-            local till = inked and on or step
-            local go = min(till - at, len - done)
-            done, at = done + go, at + go
-            local k = done / len
-            local x, y = ax + dx * k, ay + dy * k
-            if inked and go > 0 then piece[#piece + 1] = x; piece[#piece + 1] = y end
-            if at >= till - 1e-9 then
-                if inked then
-                    Raster.path(piece, r, put)
-                    piece = nil
-                    if on == 0 then at = 1e-9 end   -- (a dot is done: the gap after it)
-                else
-                    at = 0
-                    piece = { x, y }
-                end
+            local go = min(left, len - done)
+            done, left = done + go, left - go
+            local x, y = ax + dx * done / len, ay + dy * done / len
+            if piece then piece[#piece + 1] = x; piece[#piece + 1] = y end
+            if left <= 1e-9 then
+                nextPart(x, y)
+                if left == 0 then nextPart(x, y) end   -- (a dot, where the gap ended)
             end
         end
     end
@@ -219,8 +220,9 @@ function Shapes.render(op, put)
             line[#line + 1] = poly[1]
             line[#line + 1] = poly[2]
         end
-        if op.dash == "dash" or op.dash == "dot" then
-            broken(line, r, put, op.dash)
+        local pat = op.dash and PATTERNS[op.dash]
+        if pat then
+            broken(line, r, put, pat)
         else
             Raster.path(line, r, put)
         end

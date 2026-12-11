@@ -1917,11 +1917,6 @@ msgstr "深色模式"
 msgid "Dark turns Ink Away's toolbars and menus dark; the page stays as it is. System follows KOReader's night mode."
 msgstr "深色模式：Ink Away工具栏和菜单变为深色，页面底色不变；系统模式跟随KOReader夜间模式。"
 
-#: ink/view/menus.lua
-#: ink/view/selection.lua
-msgid "Dashed"
-msgstr "虚线"
-
 #: ink/view/textformat.lua
 msgid "Date"
 msgstr "日期"
@@ -2163,9 +2158,7 @@ msgstr "点阵"
 msgid "Dots show where each contact lands: black for the pen, grey for fingers, light grey for the eraser end and resting hands."
 msgstr "触点标记：黑色=笔，灰色=手指，浅灰=笔尾橡皮、手掌误触。"
 
-#: ink/view/menus.lua
 #: ink/view/notebook.lua
-#: ink/view/selection.lua
 msgid "Dotted"
 msgstr "点线"
 
@@ -4990,8 +4983,8 @@ msgstr "装饰名称"
 msgid "Other boards…"
 msgstr "其他看板…"
 
-#: ink/view/menus.lua
 #: ink/view/selection.lua
+#: ink/view/sheetkit.lua
 msgid "Outline"
 msgstr "轮廓"
 
@@ -6237,11 +6230,6 @@ msgstr "吸附到网格"
 #: ink/brushes.lua
 msgid "Soft edge"
 msgstr "柔边"
-
-#: ink/view/menus.lua
-#: ink/view/selection.lua
-msgid "Solid"
-msgstr "实线"
 
 #: ink/view/exportbook.lua
 msgid "Some items can't stay editable"

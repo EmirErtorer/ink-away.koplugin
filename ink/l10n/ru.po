@@ -1917,11 +1917,6 @@ msgstr "Тёмный режим"
 msgid "Dark turns Ink Away's toolbars and menus dark; the page stays as it is. System follows KOReader's night mode."
 msgstr "«Тёмная» затемняет панели инструментов и меню Ink Away; страница не меняется. «Система» следует ночному режиму KOReader."
 
-#: ink/view/menus.lua
-#: ink/view/selection.lua
-msgid "Dashed"
-msgstr "Штриховой"
-
 #: ink/view/textformat.lua
 msgid "Date"
 msgstr "Дата"
@@ -2163,9 +2158,7 @@ msgstr "Точки"
 msgid "Dots show where each contact lands: black for the pen, grey for fingers, light grey for the eraser end and resting hands."
 msgstr "Точки показывают, куда попало каждое касание: чёрные — ручка, серые — пальцы, светло-серые — ластик на конце ручки и лежащие руки."
 
-#: ink/view/menus.lua
 #: ink/view/notebook.lua
-#: ink/view/selection.lua
 msgid "Dotted"
 msgstr "В точку"
 
@@ -4990,8 +4983,8 @@ msgstr "Название украшения"
 msgid "Other boards…"
 msgstr "Другие доски…"
 
-#: ink/view/menus.lua
 #: ink/view/selection.lua
+#: ink/view/sheetkit.lua
 msgid "Outline"
 msgstr "Контур"
 
@@ -6237,11 +6230,6 @@ msgstr "Привязка к сетке"
 #: ink/brushes.lua
 msgid "Soft edge"
 msgstr "Мягкий край"
-
-#: ink/view/menus.lua
-#: ink/view/selection.lua
-msgid "Solid"
-msgstr "Сплошной"
 
 #: ink/view/exportbook.lua
 msgid "Some items can't stay editable"

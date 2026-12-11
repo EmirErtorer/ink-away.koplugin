@@ -292,9 +292,7 @@ function InkAwayView:openShapePicker()
         local snap45Row = toggle(_("Snap to 45\u{00B0}"), self.snap_angle, function(on)
             self.snap_angle = on; self:setSetting("inkaway_snap_angle", on) end)
         -- the outline: one line, or broken into dashes or dots
-        local dashRow = self:labelledRow(_("Outline"),
-            { { "solid", _("Solid") }, { "dash", _("Dashed") }, { "dot", _("Dotted") } },
-            self.shape_dash or "solid", content_w, function(v)
+        local dashRow = self:outlinePicker(self.shape_dash or "solid", content_w, function(v)
                 self:flushShape()
                 self.shape_dash = (v ~= "solid") and v or nil
                 self:openShapePicker()

@@ -300,6 +300,24 @@ for _, wh in ipairs(SIZES) do
         local w, d, t = inked(whole), inked(dashed), inked(dotted)
         ok(d > w * 0.4 and d < w * 0.8, tag .. ": dashes ink somewhat over half of the outline")
         ok(t > w * 0.15 and t < d, tag .. ": dots less")
+        local both = { kind = "shape", shape = "rect", width = 4, dash = "dashdot", pts = { 0, 0, 300, 200 } }
+        ok(inked(both) > t and inked(both) < w * 0.8, tag .. ": a dash and a dot by turns, more than dots and less than the line")
+        both.dash = "nonsense"
+        ok(inked(both) == w, tag .. ": an outline unknown here is one line")
+        -- the Shapes sheet draws each to pick
+        view:openShapePicker()
+        local seen = {}
+        local function look(wd)
+            if type(wd) ~= "table" then return end
+            if wd.outline_kind then seen[wd.outline_kind] = wd end
+            for _i, c in ipairs(wd) do look(c) end
+        end
+        look(view._shape_dialog)
+        ok(seen.solid and seen.dash and seen.dot and seen.dashdot, tag .. ": the Shapes sheet shows each outline")
+        if seen.dashdot then seen.dashdot.callback() end
+        ok(view.shape_dash == "dashdot", tag .. ": and a tap picks one")
+        view.shape_dash = nil
+        if view._shape_dialog then view._shape_dialog:onCloseMenu() end
         local big = { kind = "shape", shape = "line", width = 8, dash = "dash", pts = { 0, 0, 800, 0 } }
         local small = { kind = "shape", shape = "line", width = 4, dash = "dash", pts = { 0, 0, 400, 0 } }
         ok(math.abs(inked(big) / inked(small) - 4) < 0.5, tag .. ": the pattern grows with the line's width")
