@@ -296,6 +296,11 @@ function InkAwayView:libraryMenu()
             _("Pick a PDF that is already on this reader. It becomes a notebook in this folder."),
             function() self:openPdfAsNotebook(self._lib_dir) end, nil, "pdfpen")
         option(_("Cloud sync\u{2026}"), self:syncMenuHint(), function() self:openSync() end, nil, "cloud")
+        option(_("Book annotations\u{2026}"),
+            _("What you wrote, drew and stuck on your books' pages, book by book. Find them by kind, pen colour or words, and tap one to open the book there."),
+            function()
+                require("ink/annot/browser").open({ scope = "all", before_go = function() self:closeCanvas() end })
+            end, nil, "booknotes")
         if Clips.isClipsDir(self._lib_dir) then self:clipsMenuRows(content, content_w, menu, field) end
         add(VerticalSpan:new{ width = S(16) })
         add(self:sheetLabel(_("Order"), true))

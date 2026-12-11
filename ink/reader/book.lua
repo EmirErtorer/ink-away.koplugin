@@ -76,6 +76,7 @@ function Book:save()
     if kept then
         local ok, Sync = pcall(require, "ink/sync/manager")   -- (cloud sync: a change is waiting to be sent)
         if ok then pcall(Sync.bookSaved) end
+        pcall(self.annSave, self)   -- (its annotations index, see ink/reader/annbuild.lua)
     end
     return kept ~= nil
 end
@@ -406,6 +407,9 @@ function Book:setPageOps(ops, came_from, shown)
     self._index = idx
     if idx and self._ikey_base then self._index_key = self._ikey_base .. "#" .. self.rev end
     self._placed = nil
+    -- the annotations of these pages, grouped again from where they are now
+    local aok, aerr = pcall(self.annPagesChanged, self, ops, map)
+    if not aok then logger.warn("Ink Away: annotations index:", aerr) end
     return map, keep
 end
 
@@ -2050,6 +2054,17 @@ function Book:paintInk(bb, x, y, on)
     local placed = self:pageOps(on)
     if not (placed and #placed.ops > 0) then return end
     require("ink/reader/paint").ops(bb, placed.ops, x, y, self)
+    if self._ann_flash and not on then pcall(self.annPaintFlash, self, bb, placed) end
+    -- ink with no annotation yet, shown now: grouped from the screen, after the
+    -- paint; and with "Ink over the book", the page pictures still missing
+    local crops = not on and self:annCropsOn()
+    if not on and (self._ann_missing or crops) then
+        require("ui/uimanager"):scheduleIn(self._ann_missing and 0 or 1, function()
+            if self._closed or self._placed ~= placed then return end
+            if self._ann_missing then pcall(self.annSeen, self, placed) end
+            if crops then pcall(self.annCropsSeen, self, placed) end
+        end)
+    end
 end
 
 -- Open the annotation mode over the page shown (once: a second call while it is
@@ -2159,6 +2174,9 @@ function Book:close()
     -- bring one back while the book was open)
     if self._data and not self._data.read_only then pcall(BookInk.prunePictures, self.sidecar, self._data.items) end
     self._placed, self._index, self._painter, self._placed_s = nil, nil, nil, nil
+    self._closed = true
+    self._ann_backfill = nil
+    if self._ann_dirty then pcall(self.annSave, self) end
     require("ink/wash").clearCache()
 end
 
@@ -2713,6 +2731,8 @@ function Book:paintSurface(s, bb, force_ink)
 end
 
 require("ink/reader/exactrooms").into(Book)
+-- its annotations index, for the annotations browser (ink/reader/annbuild.lua)
+require("ink/reader/annbuild").into(Book)
 -- its board (ink/board/book.lua)
 for name, fn in pairs(require("ink/board/book")) do
     assert(Book[name] == nil, "two definitions of Book." .. name)

@@ -10,6 +10,20 @@ versions marked *Prerelease* were test builds.
 
 ### Added
 
+- Annotations: everything written, drawn and stuck on a book's pages, as cards
+  that show the ink itself, grouped by chapter. Strokes close together are one
+  annotation (a circled word and its note, a Post-it with the writing on it).
+  Find them by kind (handwriting, highlighter, Post-its, stickers, pictures,
+  text), by pen colour, or by searching the book's words they sit on; tap one to
+  go there, where it is outlined for a moment, or hold it to delete it. All
+  books shows every annotated book, and a tap opens the book at that place.
+  Open it from "This book's annotations" in the reader's Ink Away menu, a
+  gesture, a long press on a book in the file browser, or Book annotations in
+  the library's menu. Previews are ink only by default; "Ink over the book"
+  shows the page under each one, for a small picture saved with it. The list
+  reads a small index kept beside the book's ink, so it opens at once; ink from
+  older versions is listed the first time its book is opened. Asked for on
+  Reddit.
 - On to the next page from a notebook's last page (a two-finger swipe or a page
   turn button) adds a new page on the same paper, as on a Kindle Scribe. A blank
   last page adds none, so a repeated swipe leaves no trail of empty pages. Add a

@@ -67,6 +67,12 @@ function InkAway:onDispatcherRegisterActions()
         title = _("Ink Away: flashcards"),
         general = true,
     })
+    Dispatcher:registerAction("inkaway_annotations", {
+        category = "none",
+        event = "InkAwayAnnotations",
+        title = _("Ink Away: annotations (this book's, or every book's)"),
+        general = true,
+    })
     Dispatcher:registerAction("inkaway_board", {
         category = "none",
         event = "InkAwayBoard",
@@ -182,6 +188,22 @@ function InkAway:init()
             end
         end
     end
+    -- a long press on a book with annotations in the file browser: its annotations
+    if not self.ui.document and self.ui.addFileDialogButtons then
+        self.ui:addFileDialogButtons("inkaway_annotations", function(file, is_file)
+            if not is_file then return nil end
+            local ok, has = pcall(function()
+                return require("ink/annot/source").listed(file) or require("ink/reader/bookink").find(file) ~= nil
+            end)
+            if not (ok and has) then return nil end
+            return { { text = _("Ink Away annotations"), callback = function()
+                local FileManager = require("apps/filemanager/filemanager")
+                local fm = FileManager.instance
+                if fm and fm.file_dialog then UIManager:close(fm.file_dialog) end
+                self:openAnnotations({ file = file })
+            end } }
+        end)
+    end
     -- a long press on a PDF in the file browser offers it as an Ink Away notebook
     if not self.ui.document and self.ui.addFileDialogButtons then
         self.ui:addFileDialogButtons("inkaway_pdf", function(file, is_file)
@@ -264,6 +286,9 @@ function InkAway:addToMainMenu(menu_items)
                 { text = _("Flashcards"), keep_menu_open = false,
                   help_text = _("Your decks of flashcards, and the cards due today. Select a passage and choose Flashcard to make one from the book."),
                   callback = function() self:onInkAwayCards() end },
+                { text = _("This book's annotations"), keep_menu_open = false,
+                  help_text = _("Everything you wrote, drew and stuck on this book's pages, as cards that show the ink itself, by chapter. Find them by kind, pen colour or the book's words they are on, and tap one to go there."),
+                  callback = function() self:onInkAwayAnnotations() end },
                 { text = _("Export the book with its annotations\u{2026}"), keep_menu_open = false,
                   callback = function() self:onInkAwayExportBook() end },
                 { text = _("Open Ink Away"), keep_menu_open = false,
@@ -513,6 +538,25 @@ function InkAway:onInkAwayBookNotesSplit()
 end
 
 -- The book's board beside the book, laid out as last time.
+-- The annotations browser (ink/annot/browser.lua): this book's in a book, else every book's.
+function InkAway:onInkAwayAnnotations()
+    self:openAnnotations()
+    return true
+end
+
+-- o: { file (a book not open), scope, before_go }.
+function InkAway:openAnnotations(o)
+    o = o or {}
+    local Browser = require("ink/annot/browser")
+    if self.book and not o.file then
+        local page
+        pcall(function() page = self.book:readerPage() end)
+        return Browser.open({ book = self.book, scope = o.scope, start_at = page, before_go = o.before_go })
+    end
+    if o.file then return Browser.open({ file = o.file, before_go = o.before_go }) end
+    return Browser.open({ scope = "all", before_go = o.before_go })
+end
+
 function InkAway:onInkAwayBoard()
     if self.book then self.book:openBoard(true) end
     return true
@@ -576,6 +620,21 @@ function InkAway:onReaderReady()
     if self.book and self.book.checkMarkers then
         UIManager:scheduleIn(0.5, function()
             if self.book then pcall(self.book.checkMarkers, self.book) end
+        end)
+    end
+    -- the annotations index: ink no annotation has yet, grouped while the reader is idle
+    if self.book and self.book:hasInk() then
+        local book = self.book
+        -- opened from the annotations browser: go to the annotation chosen
+        local file = self.ui.document and self.ui.document.file
+        local jump = file and require("ink/annot/jump").take(file)
+        if jump then
+            UIManager:scheduleIn(0.3, function()
+                if self.book == book then pcall(book.annGoto, book, jump) end
+            end)
+        end
+        UIManager:scheduleIn(3, function()
+            if self.book == book then pcall(book.annBackfill, book) end
         end)
     end
 end

@@ -8197,3 +8197,105 @@ msgstr "要在笔记旁边的书上书写，请把笔记放在右侧或下方（
 #: ink/actions.lua
 msgid "Add a page"
 msgstr "添加页面"
+
+msgid "%d annotations"
+msgstr "%d 条批注"
+
+msgid "1 annotation"
+msgstr "1 条批注"
+
+msgid "All annotations"
+msgstr "所有批注"
+
+msgid "All books"
+msgstr "所有书"
+
+msgid "Annotations"
+msgstr "批注"
+
+msgid "Book annotations…"
+msgstr "书中的批注…"
+
+msgid "Delete the annotation"
+msgstr "删除批注"
+
+msgid "Delete this annotation? Its ink is removed from the book's pages."
+msgstr "删除这条批注？它的笔迹会从书页上移除。"
+
+msgid "Everything you wrote, drew and stuck on this book's pages, as cards that show the ink itself, by chapter. Find them by kind, pen colour or the book's words they are on, and tap one to go there."
+msgstr "你在这本书页面上写下、画下和贴上的一切，按章节以显示笔迹本身的卡片呈现。按类型、笔的颜色或它所在的书中文字查找，轻点一张即可跳转过去。"
+
+msgid "Finding the rest of this book's annotations…"
+msgstr "正在查找这本书的其余批注…"
+
+msgid "Finding this book's annotations…"
+msgstr "正在查找这本书的批注…"
+
+msgid "Go to the annotation"
+msgstr "前往批注"
+
+msgid "How annotations are previewed"
+msgstr "批注的预览方式"
+
+msgid "Ink Away annotations"
+msgstr "Ink Away 批注"
+
+msgid "Ink Away: annotations (this book's, or every book's)"
+msgstr "Ink Away：批注（本书或所有书）"
+
+msgid "Ink only"
+msgstr "仅笔迹"
+
+msgid "Ink only: your ink on plain paper, drawn from the strokes themselves. Nothing more is saved, and the list opens at once."
+msgstr "仅笔迹：你的笔迹显示在白纸上，由笔画本身绘制。不额外保存任何内容，列表立即打开。"
+
+msgid "Ink over the book"
+msgstr "书页上的笔迹"
+
+msgid "Ink over the book: your ink on the page it was written on. Each annotation keeps a small picture of its page (about 10 to 30 KB), putting the pen away takes a moment longer, and an annotation written before this is chosen gets its picture the next time its page is shown."
+msgstr "书页上的笔迹：你的笔迹显示在书写它的书页上。每条批注会保存一张所在页面的小图（约 10 到 30 KB），收起笔时会稍慢一些；在选择此项之前写下的批注，会在其页面下次显示时获得图片。"
+
+msgid "No annotations in this book yet. Write on its pages with Ink Away's pen, and they show here."
+msgstr "这本书还没有批注。用 Ink Away 的笔在书页上书写，它们就会显示在这里。"
+
+msgid "No annotations match."
+msgstr "没有匹配的批注。"
+
+msgid "No annotations yet. Write on a book's pages with Ink Away's pen, and they show here, book by book."
+msgstr "还没有批注。用 Ink Away 的笔在书页上书写，它们就会按书显示在这里。"
+
+msgid "Post-its"
+msgstr "便利贴"
+
+msgid "Search your annotations"
+msgstr "搜索批注"
+
+msgid "Show all"
+msgstr "全部显示"
+
+msgid "Some books have ink not listed yet. Open them once to list it."
+msgstr "有些书的笔迹尚未列出。打开一次即可列出。"
+
+msgid "Some of this book's ink is not listed yet. Open the book once to list it."
+msgstr "这本书的部分笔迹尚未列出。打开一次即可列出。"
+
+msgid "The annotation could not be deleted."
+msgstr "无法删除批注。"
+
+msgid "This book"
+msgstr "本书"
+
+msgid "This book's annotations"
+msgstr "本书的批注"
+
+msgid "This book's ink is not listed yet. Open the book once to list it."
+msgstr "这本书的笔迹尚未列出。打开一次即可列出。"
+
+msgid "What you wrote, drew and stuck on your books' pages, book by book. Find them by kind, pen colour or words, and tap one to open the book there."
+msgstr "你在各本书页面上写下、画下和贴上的内容，按书排列。按类型、笔的颜色或文字查找，轻点即可在该处打开书。"
+
+msgid "Words of the book, or a chapter"
+msgstr "书中文字或章节"
+
+msgid "p. %d"
+msgstr "第 %d 页"

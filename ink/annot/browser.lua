@@ -1,0 +1,559 @@
+--[[
+The annotations browser: the ink written on a book (or on every book) as cards,
+each a preview of the annotation itself with its chapter, page and the book's
+words it sits on. Grouped under chapters (or books), found by kind, pen colour
+and words, a tap goes there (opening the book if need be) and outlines it.
+
+Opened from the reader's Ink Away menu, a gesture, a long press on a book in the
+file browser, and the Ink Away library's menu (see InkAway:openAnnotations in
+main.lua). It reads only the annotations index (ink/annot/source.lua), so it opens
+at once; a card's preview is drawn the first time it is shown and kept while the
+browser is open.
+
+It is drawn as the Cards screens are (ink/cards/ui/base.lua): one paint, Ink
+Away's top bar and pills, pages turned by swipe or the page keys.
+]]
+
+local UIManager = require("ui/uimanager")
+local _ = require("ink/l10n")
+local AnnIndex = require("ink/reader/annindex")
+local Base = require("ink/cards/ui/base")
+local Look = require("ink/cards/look")
+local Preview = require("ink/annot/preview")
+local Source = require("ink/annot/source")
+
+local S = Look.S
+local floor, max, min = math.floor, math.max, math.min
+
+local CROPS_KEY = "inkaway_annot_crops"
+
+local KIND_LABEL = {
+    ink = function() return _("Handwriting") end,
+    highlight = function() return _("Highlighter") end,
+    note = function() return _("Post-its") end,
+    sticker = function() return _("Stickers") end,
+    picture = function() return _("Pictures") end,
+    text = function() return _("Text") end,
+}
+local KIND_ICON = { ink = "pen", highlight = "highlighter", note = "booknotes", sticker = "sticker",
+    picture = "image", text = "text" }
+
+local plugin_dir = (debug.getinfo(1, "S").source:match("^@(.*/)ink/annot/browser%.lua$") or "./")
+
+-- What the Cards screens ask of the Ink Away view, for a browser opened without one.
+local Host = {}
+function Host:iconPath(name) return plugin_dir .. "ink/icons/" .. name .. ".svg" end
+function Host:colourPanel() return Look.colourScreen() end
+
+local function setting(k)
+    local G = rawget(_G, "G_reader_settings")
+    return G and G.readSetting and G:readSetting(k)
+end
+
+local Browser = Base:extend{
+    name = "inkaway_annotations",
+    sources = nil,     -- { Source, ... }
+    scope = "book",    -- "book": one book, grouped by chapter; "all": every book
+    book = nil,        -- the Book open in the reader, if any
+    file = nil,        -- the one book shown, when not open
+    kind = nil,        -- the kind of annotation shown, or all
+    colour = nil,      -- the pen colour shown, or all
+    query = nil,       -- words searched
+    page = 1,
+    no_hold_tap = true,
+}
+
+function Browser:setup()
+    self.host = self.host or Host
+    self.thumbs = {}
+    self:load()
+end
+
+-- Read the books' annotations (again).
+function Browser:load()
+    if self.scope == "all" then
+        self.sources = Source.all(self.book)
+    elseif self.book then
+        self.sources = { Source.fromBook(self.book) }
+    else
+        self.sources = { Source.fromFile(self.file) }
+    end
+    self.entries, self.pending = {}, 0
+    for _i, src in ipairs(self.sources) do
+        local list, pending = src:entries()
+        for _j, e in ipairs(list) do self.entries[#self.entries + 1] = e end
+        self.pending = self.pending + (pending or 0)
+    end
+    self.counts = AnnIndex.counts(self.entries)
+    if self.kind and not self.counts.kinds[self.kind] then self.kind = nil end
+    self.layout_for = nil
+    -- the open book: its ink not grouped yet is grouped now, and the cards follow
+    if self.book and self.pending > 0 and not self._filling then
+        self._filling = true
+        self.book:annBackfill(function()
+            self._filling = false
+            if self._closed then return end
+            for _i, src in ipairs(self.sources) do src:reload() end
+            self:freeThumbs()
+            self:load()
+            self:refresh()
+        end)
+    end
+end
+
+function Browser:freeThumbs()
+    for k, t in pairs(self.thumbs or {}) do
+        if t then t:free() end
+        self.thumbs[k] = nil
+    end
+end
+
+function Browser:cleanup()
+    self._closed = true
+    self:freeThumbs()
+    Look.free()
+end
+
+-- The annotations shown, with the filters.
+function Browser:shown()
+    return AnnIndex.filter(self.entries, { kind = self.kind, colour = self.colour, query = self.query })
+end
+
+------------------------------------------------------------------------------
+-- Layout: headings and rows of cards, cut into screens
+------------------------------------------------------------------------------
+
+-- The cards' sizes: as many rows as fit `avail` (the height for cards), each
+-- preview about half as tall as the card is wide.
+function Browser:grid(avail)
+    local sw, sh = self.sw, self.sh
+    local gap = S(16)
+    -- (cards about S(170) wide at least: three across a reader held upright)
+    local cols = max(2, min(5, floor((sw - 2 * self.pad + gap) / (S(170) + gap))))
+    local cell_w = floor((sw - 2 * self.pad - (cols - 1) * gap) / cols)
+    local cap_h = S(58)
+    local head_h = S(44)
+    local room = (avail or sh) - head_h
+    local rows = max(1, floor(room / (floor(cell_w * 0.55) + cap_h + gap)))
+    local prev_h = floor(room / rows) - cap_h - gap
+    prev_h = max(floor(cell_w * 0.34), min(floor(cell_w * 0.62), prev_h))
+    return { cols = cols, gap = gap, cell_w = cell_w, prev_h = prev_h, cap_h = cap_h, cell_h = prev_h + cap_h,
+        head_h = head_h }
+end
+
+-- The heading an annotation goes under.
+function Browser:headOf(e)
+    if self.scope == "all" then return e.src.file, e.src.title end
+    return tostring(e.chi or e.ch or ""), e.ch
+end
+
+function Browser:layout(top, bottom)
+    local key = table.concat({ top, bottom, self.kind or "", self.colour or "", self.query or "", #self.entries }, "|")
+    if self.layout_for == key then return self.screens end
+    local g = self:grid(bottom - top)
+    local list = self:shown()
+    local blocks = {}
+    local row, last_head
+    for _i, e in ipairs(list) do
+        local hk, title = self:headOf(e)
+        if hk ~= last_head then
+            last_head = hk
+            row = nil
+            if title and title ~= "" then
+                local sub
+                if self.scope == "all" then sub = e.src end
+                blocks[#blocks + 1] = { head = title, src = sub, h = g.head_h }
+            end
+        end
+        if not row or #row.cards >= g.cols then
+            row = { cards = {}, h = g.cell_h + g.gap }
+            blocks[#blocks + 1] = row
+        end
+        row.cards[#row.cards + 1] = e
+    end
+    -- cut into screens; a heading never ends one
+    local screens, cur, used = {}, {}, 0
+    local room = bottom - top
+    for i, b in ipairs(blocks) do
+        local need = b.h
+        if b.head and blocks[i + 1] then need = need + blocks[i + 1].h end
+        if used + need > room and #cur > 0 then
+            screens[#screens + 1] = cur
+            cur, used = {}, 0
+        end
+        cur[#cur + 1] = b
+        used = used + b.h
+    end
+    if #cur > 0 then screens[#screens + 1] = cur end
+    self.screens, self.layout_for, self.g = screens, key, g
+    self.page = max(1, min(self.page, max(1, #screens)))
+    if self.start_at then
+        -- the screen with the first annotation from the page being read
+        for si, sc in ipairs(screens) do
+            for _j, b in ipairs(sc) do
+                for _k, e in ipairs(b.cards or {}) do
+                    if (e.src:pageOf(e) or 0) >= self.start_at then self.page = si; self.start_at = nil; break end
+                end
+                if not self.start_at then break end
+            end
+            if not self.start_at then break end
+        end
+        self.start_at = nil
+    end
+    return screens
+end
+
+------------------------------------------------------------------------------
+-- Drawing
+------------------------------------------------------------------------------
+
+function Browser:title()
+    if self.scope == "all" then return _("All annotations"), nil end
+    local src = self.sources[1]
+    return _("Annotations"), src and src.title
+end
+
+function Browser:draw(bb, x, y, keeps)
+    local sw, sh, pad = self.sw, self.sh, self.pad
+    local title, subtitle = self:title()
+    local actions = {
+        { nil, function() self:askSearch() end, icon = "search" },
+        { nil, function() self:previewSheet() end, icon = "sliders" },
+    }
+    if self.book or self.scope == "all" then
+        -- one book or every book
+        if self.scope == "all" and (self.book or self.file) then
+            table.insert(actions, 1, { _("This book"), function() self:setScope("book") end })
+        elseif self.scope ~= "all" then
+            table.insert(actions, 1, { _("All books"), function() self:setScope("all") end })
+        end
+    end
+    self:topBar(bb, x, y, title, actions, nil, keeps, subtitle)
+    local cy = y + self.top_h + S(12)
+    if #self.entries == 0 then return self:drawEmpty(bb, x, cy) end
+    cy = self:drawChips(bb, x, cy, keeps) + S(12)
+    local bottom = y + sh - S(62)
+    local screens = self:layout(cy, bottom)
+    if #screens == 0 then
+        Look.text(bb, _("No annotations match."), x + sw / 2, cy + S(60), 17, Look.MUTED, { align = "center" })
+        self:hit(Look.pill(bb, x + sw / 2 - S(90), cy + S(100), S(180), S(40), _("Show all"), "outline", nil, 15, keeps),
+            function() self.kind, self.colour, self.query = nil, nil, nil; self.page = 1; self:refresh() end)
+        return
+    end
+    local g = self.g
+    for _i, b in ipairs(screens[self.page] or {}) do
+        if b.head then
+            self:drawHead(bb, x + pad, cy, sw - 2 * pad, b)
+        else
+            for c, e in ipairs(b.cards) do
+                local tx = x + pad + (c - 1) * (g.cell_w + g.gap)
+                self:drawCard(bb, tx, cy, g, e, keeps)
+            end
+        end
+        cy = cy + b.h
+    end
+    if self.pending > 0 then
+        local msg = self._filling and _("Finding the rest of this book's annotations\u{2026}")
+            or (self.scope == "all" and _("Some books have ink not listed yet. Open them once to list it.")
+                or _("Some of this book's ink is not listed yet. Open the book once to list it."))
+        Look.text(bb, msg, x + sw / 2, y + sh - S(70), 13, Look.MUTED, { align = "center", max_w = sw - 2 * pad })
+    end
+    self:pager(bb, x, y + sh - S(52), self.page, #screens, function(dir) self:turn(dir) end)
+end
+
+function Browser:drawHead(bb, x, y, w, b)
+    local cy = y + floor(b.h / 2) + S(2)
+    local tw
+    if b.src then
+        local n = b.src.count or 0
+        local count = n == 1 and _("1 annotation") or string.format(_("%d annotations"), n)
+        local cw = Look.textWidth(count, 13)
+        tw = Look.text(bb, b.head, x, cy, 17, Look.BLACK, { bold = true, max_w = w - cw - S(24) })
+        Look.text(bb, count, x + w, cy, 13, Look.MUTED, { align = "right" })
+    else
+        tw = Look.text(bb, b.head, x, cy, 16, Look.BLACK, { bold = true, max_w = w })
+    end
+    local lx = x + tw + S(12)
+    if not b.src and lx < x + w then bb:paintRect(lx, cy, x + w - lx, 1, Look.LINE) end
+end
+
+-- A card: the preview, its page on a tab, its kinds and colours; under it the
+-- chapter and the book's words.
+function Browser:drawCard(bb, x, y, g, e, keeps)
+    local w, ph = g.cell_w, g.prev_h
+    local r = S(14)
+    Look.shadow(bb, x, y, w, g.cell_h - S(4), r, S(5))
+    Look.rounded(bb, x, y, w, g.cell_h - S(4), r, Look.EDGE)
+    Look.rounded(bb, x + 1, y + 1, w - 2, g.cell_h - S(4) - 2, r - 1, Look.WHITE)
+    -- the preview
+    local inset = S(6)
+    local tw, th = w - 2 * inset, ph - inset
+    local thumb = self:thumbOf(e, tw, th)
+    if thumb then bb:blitFrom(thumb, x + inset, y + inset, 0, 0, tw, th) end
+    bb:paintRect(x + inset, y + ph, tw, 1, Look.LINE)
+    -- its page, on a tab at the top left
+    local page = e.src:pageOf(e)
+    if page then
+        local label = string.format(_("p. %d"), page)
+        local lw = Look.textWidth(label, 12, true) + S(16)
+        Look.rounded(bb, x + S(8), y + S(8), lw, S(24), S(12), Look.PANEL)
+        Look.text(bb, label, x + S(8) + lw / 2, y + S(20), 12, Look.BLACK, { align = "center", bold = true })
+    end
+    -- its kinds, small, at the top right
+    local ix = x + w - S(10)
+    local isz = S(18)
+    for k in (e.kinds or ""):gmatch("[^,]+") do
+        local mask = self:iconMask(KIND_ICON[k] or "pen", isz)
+        if mask then
+            ix = ix - isz - S(4)
+            bb:colorblitFrom(mask, ix, y + S(11), 0, 0, mask:getWidth(), mask:getHeight(), Look.MUTED)
+        end
+    end
+    -- under it: the chapter (or the book), and the words it is on
+    local ty = y + ph + S(18)
+    local line1, line2 = e.ch, e.words
+    if not line1 or line1 == "" then
+        -- (a book without chapters: its words alone)
+        line1, line2 = line2 and ("\u{201C}" .. line2 .. "\u{201D}") or e.src.title, nil
+    elseif line2 and line2 ~= "" then
+        line2 = "\u{201C}" .. line2 .. "\u{201D}"
+    end
+    local dots = e.cols or {}
+    local dots_w = min(#dots, 4) * S(16)
+    Look.text(bb, line1, x + S(12), ty, 13, Look.BLACK, { bold = e.ch ~= nil, max_w = w - S(24) - dots_w })
+    for i = 1, min(#dots, 4) do
+        local c = dots[i]
+        local cx = x + w - S(14) - (i - 1) * S(16)
+        local rgb = { tonumber(c:sub(1, 2), 16), tonumber(c:sub(3, 4), 16), tonumber(c:sub(5, 6), 16) }
+        local col = Look.colour(rgb)
+        Look.disc(bb, cx, ty, S(6), col.fill, col.chromatic)
+        if col.chromatic then keeps[#keeps + 1] = { cx - S(6), ty - S(6), S(13), S(13), S(6) } end
+    end
+    if line2 then
+        Look.text(bb, line2, x + S(12), ty + S(22), 12, Look.MUTED, { max_w = w - S(24) })
+    end
+    self:hit({ x = x, y = y, w = w, h = g.cell_h }, function() self:goTo(e) end, function() self:cardMenu(e) end)
+end
+
+function Browser:thumbOf(e, w, h)
+    local crop = setting(CROPS_KEY) and true or false
+    local key = tostring(e) .. "|" .. w .. "|" .. h .. "|" .. tostring(crop)
+    local t = self.thumbs[key]
+    if t == nil then
+        local ok, bb = pcall(Preview.render, e.src, e, w, h, crop)
+        t = ok and bb or false
+        self.thumbs[key] = t
+    end
+    return t or nil
+end
+
+-- Kinds to show, with their counts; then the pen colours.
+function Browser:drawChips(bb, x, y, keeps)
+    local pad, h = self.pad, S(38)
+    local cx, room = x + pad, x + self.sw - pad
+    local chips = { { key = nil, label = string.format("%s  %d", _("All"), #self.entries) } }
+    for _i, k in ipairs(AnnIndex.KINDS) do
+        local n = self.counts.kinds[k]
+        if n then chips[#chips + 1] = { key = k, label = string.format("%s  %d", KIND_LABEL[k](), n) } end
+    end
+    local pt = 14
+    local total = 0
+    for _i, c in ipairs(chips) do total = total + Look.pillWidth(c.label, pt, S(50)) + S(8) end
+    if total > room - cx then pt = 12 end
+    for _i, c in ipairs(chips) do
+        local w = Look.pillWidth(c.label, pt, S(50))
+        if cx + w > room then break end
+        local on = self.kind == c.key
+        local r = Look.pill(bb, cx, y, w, h, c.label, on and "accent" or "outline", nil, pt, keeps)
+        self:hit(r, function() self.kind = c.key; self.page = 1; self:refresh() end)
+        cx = cx + w + S(8)
+    end
+    local cols = self.counts.cols
+    if #cols < 2 and not (self.query and self.query ~= "") then return y + h end
+    -- the second row: pen colours, and the words searched
+    y = y + h + S(10)
+    cx = x + pad
+    for i = 1, min(#cols, 10) do
+        local c = cols[i][1]
+        local rgb = { tonumber(c:sub(1, 2), 16), tonumber(c:sub(3, 4), 16), tonumber(c:sub(5, 6), 16) }
+        local col = Look.colour(rgb)
+        local rr = S(15)
+        local mx, my = cx + rr, floor(y + h / 2)
+        if self.colour == c then Look.ring(bb, mx, my, rr + S(2), S(3), Look.BLACK, Look.WHITE) end
+        Look.disc(bb, mx, my, rr - S(3), col.fill, col.chromatic)
+        if col.chromatic then keeps[#keeps + 1] = { mx - rr, my - rr, 2 * rr, 2 * rr, rr } end
+        self:hit({ x = cx, y = y, w = 2 * rr, h = h }, function()
+            self.colour = (self.colour ~= c) and c or nil
+            self.page = 1
+            self:refresh()
+        end)
+        cx = cx + 2 * rr + S(10)
+    end
+    if self.query and self.query ~= "" then
+        local label = "\u{201C}" .. self.query .. "\u{201D}  \u{2715}"
+        local w = min(Look.pillWidth(label, 14, S(80)), room - cx)
+        if w > S(60) then
+            self:hit(Look.pill(bb, room - w, y, w, h, label, "accent", nil, 14, keeps), function()
+                self.query = nil; self.page = 1; self:refresh()
+            end)
+        end
+    end
+    return y + h
+end
+
+function Browser:drawEmpty(bb, x, y)
+    local sw, pad = self.sw, self.pad
+    local msg
+    if self.pending > 0 then
+        msg = self._filling and _("Finding this book's annotations\u{2026}")
+            or _("This book's ink is not listed yet. Open the book once to list it.")
+    elseif self.scope == "all" then
+        msg = _("No annotations yet. Write on a book's pages with Ink Away's pen, and they show here, book by book.")
+    else
+        msg = _("No annotations in this book yet. Write on its pages with Ink Away's pen, and they show here.")
+    end
+    Look.textBox(bb, msg, x + pad * 3, y + S(60), sw - 6 * pad, S(160), 17, Look.MUTED, { align = "center" })
+    local icon = self:iconMask("pen", S(64))
+    if icon then
+        bb:colorblitFrom(icon, x + floor((sw - icon:getWidth()) / 2), y + S(230), 0, 0, icon:getWidth(), icon:getHeight(),
+            Look.SOFT)
+    end
+end
+
+------------------------------------------------------------------------------
+-- Doing
+------------------------------------------------------------------------------
+
+function Browser:turn(dir)
+    local n = self.screens and #self.screens or 1
+    local p = max(1, min(n, self.page + dir))
+    if p == self.page then return end
+    self.page = p
+    self:freeThumbs()
+    self:refresh()
+end
+
+function Browser:onSwipe(dir)
+    if dir == "west" then self:turn(1) elseif dir == "east" then self:turn(-1)
+    elseif dir == "south" then self:close() end
+end
+function Browser:onKeyFwd() self:turn(1) end
+function Browser:onKeyPrev() self:turn(-1) end
+
+function Browser:setScope(scope)
+    self.scope = scope
+    self.kind, self.colour, self.page = nil, nil, 1
+    self:freeThumbs()
+    self:load()
+    self:refresh()
+end
+
+function Browser:askSearch()
+    local InputDialog = require("ui/widget/inputdialog")
+    local dlg
+    dlg = InputDialog:new{
+        title = _("Search your annotations"),
+        input = self.query or "",
+        input_hint = _("Words of the book, or a chapter"),
+        buttons = { {
+            { text = _("Cancel"), id = "close", callback = function() UIManager:close(dlg) end },
+            { text = _("Search"), is_enter_default = true, callback = function()
+                local q = dlg:getInputText()
+                UIManager:close(dlg)
+                self.query = (q and q:match("%S")) and q:gsub("^%s+", ""):gsub("%s+$", "") or nil
+                self.page = 1
+                self:refresh()
+            end },
+        } },
+    }
+    UIManager:show(dlg)
+    dlg:onShowKeyboard()
+end
+
+-- How the previews look: ink only, or ink over the book (and what that costs).
+function Browser:previewSheet()
+    local ButtonDialog = require("ui/widget/buttondialog")
+    local on = setting(CROPS_KEY) and true or false
+    local dlg
+    local function pick(v)
+        UIManager:close(dlg)
+        if v ~= on then
+            G_reader_settings:saveSetting(CROPS_KEY, v or nil)
+            self:freeThumbs()
+            self:refresh()
+        end
+    end
+    dlg = ButtonDialog:new{
+        title = _("How annotations are previewed") .. "\n\n"
+            .. _("Ink only: your ink on plain paper, drawn from the strokes themselves. Nothing more is saved, and the list opens at once.") .. "\n\n"
+            .. _("Ink over the book: your ink on the page it was written on. Each annotation keeps a small picture of its page (about 10 to 30 KB), putting the pen away takes a moment longer, and an annotation written before this is chosen gets its picture the next time its page is shown."),
+        title_align = "left",
+        buttons = {
+            { { text = (on and "" or "\u{2713} ") .. _("Ink only"), callback = function() pick(false) end } },
+            { { text = (on and "\u{2713} " or "") .. _("Ink over the book"), callback = function() pick(true) end } },
+        },
+    }
+    UIManager:show(dlg)
+end
+
+-- Go to an annotation: in the book open, or opening its book.
+function Browser:goTo(e)
+    local src = e.src
+    self:closeAll()
+    if self.before_go then pcall(self.before_go) end
+    if src.book then
+        src.book:annGoto(e)
+        return
+    end
+    require("ink/annot/jump").open(src.file, e)
+end
+
+function Browser:cardMenu(e)
+    local ButtonDialog = require("ui/widget/buttondialog")
+    local dlg
+    local page = e.src:pageOf(e)
+    local title = e.ch or e.src.title
+    if page then title = (title and (title .. " \u{00B7} ") or "") .. string.format(_("p. %d"), page) end
+    dlg = ButtonDialog:new{
+        title = title,
+        buttons = {
+            { { text = _("Go to the annotation"), callback = function() UIManager:close(dlg); self:goTo(e) end } },
+            { { text = _("Delete the annotation"), callback = function()
+                UIManager:close(dlg)
+                self:confirmDelete(e)
+            end } },
+        },
+    }
+    UIManager:show(dlg)
+end
+
+function Browser:confirmDelete(e)
+    local ConfirmBox = require("ui/widget/confirmbox")
+    UIManager:show(ConfirmBox:new{
+        text = _("Delete this annotation? Its ink is removed from the book's pages."),
+        ok_text = _("Delete"),
+        ok_callback = function()
+            local ok, done = pcall(e.src.delete, e.src, e)
+            if not (ok and done) then
+                require("ink/view").tellAnywhere(_("The annotation could not be deleted."))
+            end
+            e.src:reload()
+            self:freeThumbs()
+            self:load()
+            self:refresh()
+        end,
+    })
+end
+
+-- Open the browser. o: { book (the Book open), file (a book not open), scope,
+-- start_at (the page being read: the browser opens at its annotations),
+-- before_go (called before going to an annotation: an Ink Away view over the
+-- book closes) }.
+function Browser.open(o)
+    local b = Browser:new{ book = o.book, file = o.file, scope = o.scope or "book", start_at = o.start_at,
+        before_go = o.before_go }
+    UIManager:show(b)
+    return b
+end
+
+return Browser
