@@ -194,11 +194,19 @@ function Capture:confirmSelection()
     host.copy = function() self:copySelection() end
     host.again = function() self:selectAgain() end
     host.cancel = function() self:onCancel() end
+    host.makecard = function() self:makeCard() end
+    host.makecover = function() self:makeCoverCard() end
     local build = function()
         local half = math.floor((content_w - gap) / 2)
         return VerticalGroup:new{ align = "left",
             host:sheetTitle(_("Copy this area?"), content_w, _("Cancel"), host.cancel),
             VerticalSpan:new{ width = Screen:scaleBySize(14) },
+            -- a card straight from the clip, without copying it and pasting it by hand
+            HorizontalGroup:new{ align = "center",
+                host:actionButton(_("Make card"), half, host.makecard, false, "small", "cards"),
+                HorizontalSpan:new{ width = gap },
+                host:actionButton(_("Cover-up card"), half, host.makecover, false, "small", "hideparts") },
+            VerticalSpan:new{ width = Screen:scaleBySize(10) },
             HorizontalGroup:new{ align = "center",
                 host:actionButton(_("Copy"), half, host.copy, true),
                 HorizontalSpan:new{ width = gap },
@@ -214,10 +222,9 @@ function Capture:confirmSelection()
         end })
 end
 
--- Save and copy only an explicitly confirmed rectangle, without its outline.
-function Capture:copySelection()
-    if not (self.page and self.selection) then return true end
-    self:closeConfirmation()
+-- Crop the confirmed rectangle out of the page and save it as a clip. Returns
+-- the path, its width and height, or nil and what went wrong.
+function Capture:_saveClip()
     local x, y, w, h = self.selection.x, self.selection.y, self.selection.w, self.selection.h
     local dir = Clips.dir()
     local path
@@ -241,24 +248,120 @@ function Capture:copySelection()
         -- (old clips go as the person's settings say, with each new one)
         local G = rawget(_G, "G_reader_settings")
         pcall(Clips.sweepAuto, function(k) return G and G.readSetting and G:readSetting(k) end)
+        return path, w, h
+    end
+    if path then os.remove(path) end
+    logger.warn("Ink Away: screen clip save failed:", path, detail)
+    -- The reason is handed on as well, so what went wrong is shown and not only
+    -- written to the log. It goes in the fourth place, where a caller reading the
+    -- result of a save that worked finds the height: on a failure there is none, and
+    -- a caller that does not want the reason can leave it out.
+    return nil, path and _("Couldn't save the image.") or _("Couldn't prepare a folder for the image."),
+        nil, detail
+end
+
+-- Save and copy only an explicitly confirmed rectangle, without its outline.
+function Capture:copySelection()
+    if not (self.page and self.selection) then return true end
+    self:closeConfirmation()
+    local path, w, h, detail = self:_saveClip()
+    local saved = path ~= nil
+    if saved then
         Clipboard.put({ { kind = "image", path = path, x = 0, y = 0,
             w = w, h = h, natw = w, nath = h } }, { x0 = 0, y0 = 0, x1 = w, y1 = h })
-    elseif path then os.remove(path) end
+    end
     UIManager:close(self)
     local message
-    if ok and saved then
+    if saved then
         message = string.format(_("Copied %d item(s). Tap with the lasso to paste."), 1)
     else
-        logger.warn("Ink Away: screen clip save failed:", path, detail)
-        message = path and _("Couldn't save the image.") or _("Couldn't prepare a folder for the image.")
+        message = tostring(w or _("Couldn't save the image."))
         if detail then message = message .. "\n\n" .. tostring(detail) end
     end
     require("ink/view").tellAnywhere(message)
     return true
 end
 
+-- The card content for the confirmed rectangle: the clip as an image op, in the
+-- shape Make.addCard expects of a card's front ({ ops, box }).
+function Capture:_clipAsPart()
+    local path, w, h, detail = self:_saveClip()
+    if not path then
+        local message = tostring(w or _("Couldn't save the image."))
+        if detail then message = message .. "\n\n" .. tostring(detail) end
+        require("ink/view").tellAnywhere(message)
+        return nil
+    end
+    return { ops = { { kind = "image", path = path, x = 0, y = 0,
+                       w = w, h = h, natw = w, nath = h } },
+             box = { x0 = 0, y0 = 0, x1 = w, y1 = h } }
+end
+
+-- A canvas to make the card on, built the way annotation mode builds it but
+-- never shown: the Cards screens draw the card through the canvas (cardsFaces
+-- composes the page into a bitmap), so they need a real one, not a stand-in.
+-- The reader keeps its screen; the notebook is not opened in front of anyone.
+function Capture:_cardsHost()
+    local ok, ReaderInkView = pcall(require, "ink/reader/inkview")
+    if not (ok and ReaderInkView) then return nil end
+    local created, view = pcall(ReaderInkView.new, ReaderInkView, { book = self.book })
+    if not created or not view then
+        logger.warn("Ink Away: could not build a canvas for the card:", view)
+        return nil
+    end
+    -- The canvas is only needed while the Cards screens are up: they call
+    -- cardsEnd once the last of them closes, which is when this one can go.
+    -- (left behind, it keeps a whole canvas, its bitmaps and toolbar, alive --
+    -- every card made made the next screen capture slower.)
+    local orig_end = view.cardsEnd
+    view.cardsEnd = function(host)
+        if orig_end then pcall(orig_end, host) end
+        if self._cards_view == host then self:_dropCardsHost() end
+    end
+    self._cards_view = view
+    return view
+end
+
+-- Let go of the canvas made for a card.
+function Capture:_dropCardsHost()
+    local view = self._cards_view
+    self._cards_view = nil
+    if view and view.closeCanvas then pcall(view.closeCanvas, view) end
+end
+
+-- A card from the confirmed rectangle. What it is made into is the Cards
+-- screens' own business: the call below is the one the lasso menu's "Make card"
+-- and "Cover-up card" make, with the clip standing in for the lasso selection.
+local function onCards(what)
+    return function(self)
+        if not (self.page and self.selection) then return true end
+        self:closeConfirmation()
+        local part = self:_clipAsPart()
+        if not part then return true end
+        local host = self:_cardsHost()
+        if not host then
+            require("ink/view").tellAnywhere(_("Couldn't prepare the card."))
+            UIManager:close(self)
+            return true
+        end
+        self._keep_cards_view = true       -- (onCloseWidget must not free it below)
+        UIManager:close(self)
+        self._keep_cards_view = nil
+        host[what](host, part)
+        return true
+    end
+end
+
+-- "Make card" on the clip: the question or the answer, as the Cards screens ask.
+Capture.makeCard = onCards("cardsFromSelection")
+
+-- "Cover-up card" on the clip: it is the card, and the parts to hide are dragged
+-- over it straight away.
+Capture.makeCoverCard = onCards("cardsCoverFromSelection")
+
 -- Cancel or Back leaves the previous clipboard untouched.
 function Capture:onCancel()
+    self:_dropCardsHost()
     UIManager:close(self)
     return true
 end
@@ -270,6 +373,10 @@ Capture.onCloseDocument = Capture.onCancel
 -- Release the sole full-page buffer on every way out.
 function Capture:onCloseWidget()
     self:closeConfirmation()
+    -- (the canvas made for a card survives this close: makeCard / makeCoverCard
+    --  close the capture first and go on using it; it is let go when the card is
+    --  made, or when the capture is cancelled)
+    if not self._keep_cards_view then self:_dropCardsHost() end
     if self.page then self.page:free(); self.page = nil end
     if self.book._capture == self then self.book._capture = nil end
     UIManager:setDirty(nil, "ui")
