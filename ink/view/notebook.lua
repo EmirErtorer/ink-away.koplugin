@@ -162,6 +162,7 @@ function InkAwayView:nbLoad()
     self.canvas:setOps(self.notebook:currentOps())
     self._page_rev = self.canvas.rev
     self:resetLasso()
+    self:nbShapePage()   -- a larger page, or back from one
     self:composeCanvas(); self:renderView()
     self._shown_page = self.notebook.pages[self.notebook.index]   -- the page the canvas shows
     self:rememberLastPage()
@@ -407,6 +408,10 @@ function InkAwayView:openPageMenu()
         add(row2(act(_("Move\u{2026}"), halfW, function() self:nbMovePrompt() end, "move"),
                  act(_("Paper\u{2026}"), halfW, function() self:nbPagePaper() end, "page")))
         add(vspan(8))
+        if not nb.template.pdf_path and not nb.deck then
+            add(act(_("Size\u{2026}"), content_w, function() self:nbPageSizeSheet() end, "page"))
+            add(vspan(8))
+        end
         add(row2(act(_("Save as template\u{2026}"), halfW, function() self:nbSaveTemplate() end, "template"),
                  act(_("From template\u{2026}"), halfW, function() self:nbFromTemplate() end, "template")))
         add(vspan(8))
@@ -494,6 +499,54 @@ function InkAwayView:nbPagePaper()
         end }
 end
 
+-- The steps a page's width and height are picked from, as a row's options.
+function InkAwayView:pageSizeSteps()
+    local steps = {}
+    for _i, s in ipairs(Notebook.SIZE_STEPS) do steps[#steps + 1] = { s, tostring(s) .. "\u{00D7}" } end
+    return steps
+end
+
+-- Choose the size of the current page: the notebook's, or one of its own.
+function InkAwayView:nbPageSizeSheet()
+    local nb = self.notebook
+    if not (nb and nb.pages[nb.index]) then return end
+    self:closeSheet("_page_size")
+    local content_w = self:sheetWidth()
+    local closeSelf = function() self:closeSheet("_page_size") end
+    local function size(wx, hx, other)
+        if self:nbSetPageTimes(wx, hx) then
+            self:nbPageSizeSheet()
+        else
+            self:tell(other)
+        end
+    end
+    local build = function(menu)
+        local content = VerticalGroup:new{ align = "left" }
+        local function add(w) table.insert(content, w) end
+        local own = nb:pageHasOwnSize()
+        local wx, hx = nb:pageTimes()
+        add(self:sheetTitle(_("Size of this page"), content_w, _("Close"), closeSelf))
+        add(vspan(12))
+        add(require("ink/ui/controls").ToggleRow:new{ label = _("Same as the notebook"), is_on = not own,
+            width = content_w, parent = menu, callback = function(on)
+                if on then size(nil, nil) else size(wx, hx) end
+            end })
+        if own then
+            add(vspan(12))
+            add(self:labelledRow(_("Page width"), self:pageSizeSteps(), wx, content_w, function(v)
+                size(v, hx, _("That is too large for this reader. Reduce the page's height first.")) end))
+            add(vspan(8))
+            add(self:labelledRow(_("Page height"), self:pageSizeSteps(), hx, content_w, function(v)
+                size(wx, v, _("That is too large for this reader. Reduce the page's width first.")) end))
+        end
+        add(vspan(6))
+        add(self:sheetHint(_("Only this page changes. Nothing is erased when it is made smaller again."), content_w))
+        return content
+    end
+    local v = self.view
+    self:showSheet("_page_size", build, { bottom_y = v.area_y + v.area_h })
+end
+
 -- Save the current page as a template, under a name asked for (its title by
 -- default), asking before replacing one of the same name.
 function InkAwayView:nbSaveTemplate()
@@ -564,7 +617,7 @@ end
 function InkAwayView:renderPageThumb(index, maxw, maxh)
     local nb = self.notebook
     if not nb or not nb.pages[index] then return nil end
-    local W, H = self.view.canvas_w, self.view.canvas_h
+    local W, H = self:nbPageSize(index)
     local bbtype = self.canvas_bb and self.canvas_bb:getType() or Screen.bb:getType()
     local scratch = Blitbuffer.new(W, H, bbtype)
     local page = nb.pages[index]
@@ -573,7 +626,9 @@ function InkAwayView:renderPageThumb(index, maxw, maxh)
         self:ensureNotebookPDF()
         bg = self:renderPdfPage(self._nb_pdf_doc, page.src)
     end
-    self:trueColours(function() self:composeInto(scratch, page.ops, bg, nb:pageTemplate(index)) end)
+    self:withPageSize(W, H, function()
+        self:trueColours(function() self:composeInto(scratch, page.ops, bg, nb:pageTemplate(index)) end)
+    end)
     if bg then bg:free() end
     local scale = math.min(maxw / W, maxh / H)
     local tw = math.max(1, math.floor(W * scale))
@@ -614,6 +669,7 @@ end
 function InkAwayView:enterNotebook(nb, fit)
     self.notebook = nb
     self.nb_fit = fit and true or nil
+    self._base_size = nil
     -- the page is the notebook's own size when fitted, else the screen's
     local W, H = nb.w, nb.h
     if not fit then W, H = self.screen_w, self.screen_h end
@@ -690,8 +746,8 @@ function InkAwayView:exitNotebook()
     self:closeNotebookPDF()
     self.notebook = nil
     self.nb_bar_h = 0
-    if self.nb_fit then   -- back to a page the size of the screen
-        self.nb_fit = nil
+    if self.nb_fit or self._base_size then   -- back to a page the size of the screen
+        self.nb_fit, self._base_size = nil, nil
         self:resizePage(self.screen_w, self.screen_h)
         self:composeCanvas()
     end

@@ -3642,6 +3642,10 @@ msgstr ""
 msgid "Landscape"
 msgstr ""
 
+#: ink/view/settings.lua
+msgid "Larger pages for drawings that need the room: zoom in to work on them. Every page of the notebook changes, except those given a size of their own from the page menu. Nothing is erased when pages are made smaller again."
+msgstr ""
+
 #: ink/actions.lua
 #: ink/guide.lua
 #: ink/reader/roomsui.lua
@@ -4839,6 +4843,10 @@ msgstr ""
 msgid "Only this one"
 msgstr ""
 
+#: ink/view/notebook.lua
+msgid "Only this page changes. Nothing is erased when it is made smaller again."
+msgstr ""
+
 #: ink/view/export.lua
 msgid "Only your ink, on white pages."
 msgstr ""
@@ -5031,6 +5039,11 @@ msgstr ""
 msgid "Page %d of %s"
 msgstr ""
 
+#: ink/view/notebook.lua
+#: ink/view/settings.lua
+msgid "Page height"
+msgstr ""
+
 #: ink/view/export.lua
 msgid "Page numbers"
 msgstr ""
@@ -5059,6 +5072,11 @@ msgstr ""
 
 #: ink/view/gestures.lua
 msgid "Page turn buttons"
+msgstr ""
+
+#: ink/view/notebook.lua
+#: ink/view/settings.lua
+msgid "Page width"
 msgstr ""
 
 #: ink/view/export.lua
@@ -6142,6 +6160,14 @@ msgstr ""
 msgid "Size"
 msgstr ""
 
+#: ink/view/notebook.lua
+msgid "Size of this page"
+msgstr ""
+
+#: ink/view/notebook.lua
+msgid "Size…"
+msgstr ""
+
 #: ink/folderlook.lua
 #: ink/palette.lua
 msgid "Sky"
@@ -6669,6 +6695,16 @@ msgstr ""
 #: ink/view/sync.lua
 #, lua-format
 msgid "That does not look right. Copy it exactly as the %1 developer site shows it."
+msgstr ""
+
+#: ink/view/notebook.lua
+#: ink/view/settings.lua
+msgid "That is too large for this reader. Reduce the page's height first."
+msgstr ""
+
+#: ink/view/notebook.lua
+#: ink/view/settings.lua
+msgid "That is too large for this reader. Reduce the page's width first."
 msgstr ""
 
 #: ink/view/sync.lua

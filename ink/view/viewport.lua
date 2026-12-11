@@ -153,6 +153,17 @@ function InkAwayView:reshapeToScreen()
     -- a notebook from a reader with another screen keeps its own page size: it is
     -- fitted to the screen instead (see pageNeedsFit)
     if self.nb_fit and self.notebook then return false end
+    -- a larger page (see nbShapePage) stays that many times the screen's
+    local base = self.notebook and self._base_size
+    if base then
+        if self.notebook.template and self.notebook.template.pdf_path then return false end
+        if base[1] == W and base[2] == H then return false end
+        base[1], base[2] = W, H
+        self.notebook.w, self.notebook.h = W, H
+        self:resizePage(self.notebook:pageSize(nil, W, H))
+        self:composeCanvas()
+        return true
+    end
     if v.canvas_w == W and v.canvas_h == H then return false end   -- already that shape
     -- a PDF-backed notebook's pages are the imported PDF at its own size
     if self.notebook and self.notebook.template and self.notebook.template.pdf_path then
@@ -171,6 +182,92 @@ function InkAwayView:resizePage(W, H)
     self.canvas.w, self.canvas.h = W, H
     if self.canvas_bb then self.canvas_bb:free() end
     self.canvas_bb = Blitbuffer.new(W, H, Screen.bb:getType())
+end
+
+-- The size of the open notebook's ordinary pages as they are shown: the canvas's,
+-- unless the page on it is a larger one.
+function InkAwayView:nbBaseSize()
+    local base = self._base_size
+    if base then return base[1], base[2] end
+    return self.view.canvas_w, self.view.canvas_h
+end
+
+-- The size page i of notebook `nb` (the open one by default) is drawn at here.
+function InkAwayView:nbPageSize(i, nb)
+    local bw, bh = self:nbBaseSize()
+    return (nb or self.notebook):pageSize(i, bw, bh)
+end
+
+-- Give the canvas the size of the open notebook's current page, when that is a
+-- larger page or the one before it was, and show it whole. Returns true if the
+-- canvas changed size; the caller composes.
+function InkAwayView:nbShapePage()
+    local nb, v = self.notebook, self.view
+    if not (nb and v) then return false end
+    local large = nb:pageIsLarge()
+    if not large and not self._base_size then return false end
+    local bw, bh = self:nbBaseSize()
+    local W, H = nb:pageSize(nil, bw, bh)
+    self._base_size = large and { bw, bh } or nil
+    if v.canvas_w == W and v.canvas_h == H then return false end
+    self:resizePage(W, H)
+    self.zoom_min = self:minZoom()
+    v.zoom = self.zoom_min
+    v.pan_x, v.pan_y = 0, 0
+    InkGeom.clampPan(v)
+    return true
+end
+
+-- Show the current page again after its size may have changed.
+function InkAwayView:nbSizeChanged()
+    self:resetLasso()
+    if self:nbShapePage() then self:composeCanvas() end
+    self:renderView()
+    self._paint_all = true
+    UIManager:setDirty(self, "ui")
+end
+
+-- Give the current page a size of its own, wx by hx times the screen's, or with
+-- neither the notebook's again (the page menu's Size). What is drawn keeps its
+-- place; past a nearer edge it is kept, and not shown until the page is that
+-- large again. False when that is too large.
+function InkAwayView:nbSetPageTimes(wx, hx)
+    local nb = self.notebook
+    if not nb then return false end
+    self:flushPending()
+    self:nbSyncOut()
+    local page = nb.pages[nb.index]
+    if not nb:setPageTimes(nil, wx, hx) then return false end
+    self:nbPageChanged(page)
+    self:dropPageThumb(page)
+    self:nbSizeChanged()
+    return true
+end
+
+-- Make the notebook's pages wx by hx times the screen's (Settings > Page): all
+-- but those with a size of their own. False when that is too large.
+function InkAwayView:nbSetBookTimes(wx, hx)
+    local nb = self.notebook
+    if not nb then return false end
+    self:flushPending()
+    self:nbSyncOut()
+    if not nb:setBookTimes(wx, hx) then return false end
+    self:markDirty()
+    self:freePageThumbs()
+    self:nbSizeChanged()
+    return true
+end
+
+-- Run fn with the page taken to be W x H, for drawing a page of another size
+-- than the one shown into a bitmap of its own.
+function InkAwayView:withPageSize(W, H, fn)
+    local v = self.view
+    local cw, ch = v.canvas_w, v.canvas_h
+    if cw == W and ch == H then return fn() end
+    v.canvas_w, v.canvas_h = W, H
+    local ok, err = pcall(fn)
+    v.canvas_w, v.canvas_h = cw, ch
+    if not ok then error(err, 0) end
 end
 
 -- Does a page of w x h belong to another screen than this one (neither this
@@ -203,7 +300,8 @@ end
 -- The smallest zoom: the whole page in the area for a notebook (with margins
 -- where the shapes differ; see nbFitsPage), else the page covering the area.
 function InkAwayView:minZoom()
-    if self.notebook and (self.nb_fit or self:nbFitsPage()) then return InkGeom.fitZoom(self.view) end
+    -- (a larger page is always shown whole: it is there to be zoomed into)
+    if self.notebook and (self.nb_fit or self._base_size or self:nbFitsPage()) then return InkGeom.fitZoom(self.view) end
     return InkGeom.coverZoom(self.view)
 end
 

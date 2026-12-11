@@ -394,7 +394,7 @@ end
 -- PDF (the PDF's own size) nor a notebook from another reader (fitted as it is).
 function NotesView:canTurnPage()
     local nb = self.notebook
-    return nb ~= nil and not self.nb_fit and not (nb.template and nb.template.pdf_path)
+    return nb ~= nil and not self.nb_fit and not self._base_size and not (nb.template and nb.template.pdf_path)
 end
 
 -- The page in the shape beside the book (see splitPageClass), as the app's

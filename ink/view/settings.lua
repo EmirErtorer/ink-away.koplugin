@@ -405,6 +405,26 @@ function InkAwayView:openSettings()
                     end })
                 add(vspan(4))
                 add(self:sheetHint(_("The page never slides up or down while you write. Off: it fills the screen's width and scrolls a little."), content_w))
+                -- pages larger than the screen, for drawings that need the room
+                if not t.pdf_path and not self.notebook.deck then
+                    local nb = self.notebook
+                    local wx, hx = nb:bookTimes()
+                    local function size(nwx, nhx, other)
+                        if self:nbSetBookTimes(nwx, nhx) then
+                            self:openSettings()
+                        else
+                            self:tell(other)   -- (a sheet: a notice is one line, and cuts this short)
+                        end
+                    end
+                    add(vspan(14))
+                    add(self:labelledRow(_("Page width"), self:pageSizeSteps(), wx, content_w, function(v)
+                        size(v, hx, _("That is too large for this reader. Reduce the page's height first.")) end))
+                    add(vspan(8))
+                    add(self:labelledRow(_("Page height"), self:pageSizeSteps(), hx, content_w, function(v)
+                        size(wx, v, _("That is too large for this reader. Reduce the page's width first.")) end))
+                    add(vspan(4))
+                    add(self:sheetHint(_("Larger pages for drawings that need the room: zoom in to work on them. Every page of the notebook changes, except those given a size of their own from the page menu. Nothing is erased when pages are made smaller again."), content_w))
+                end
         else
                 -- one button to the grid sub-sheet, labelled with the current grid
                 local GRID_LABEL = { off = _("Off"), square = _("Square"), dots = _("Dots"),

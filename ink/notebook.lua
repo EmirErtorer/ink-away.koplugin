@@ -68,7 +68,7 @@ function Notebook.forPdf(w, h, template, count)
 end
 
 -- The fields a page keeps besides its ops.
-local PAGE_FIELDS = { "id", "src", "created", "modified", "title", "star", "paper", "book", "card" }
+local PAGE_FIELDS = { "id", "src", "created", "modified", "title", "star", "paper", "book", "card", "wx", "hx" }
 
 -- Normalise a loaded page: older files store a page as a bare ops array, newer
 -- ones as { ops = ..., src = ... }, and only the newest carry ids and times.
@@ -98,6 +98,7 @@ function Notebook.fromData(data)
     end
     -- a deck's settings (see ink/cards/deck.lua)
     if type(data.deck) == "table" then nb.deck = deepcopy(data.deck) end
+    nb.wx, nb.hx = tonumber(data.wx), tonumber(data.hx)
     nb.index = 1
     return nb
 end
@@ -123,6 +124,75 @@ function Notebook:hasInk()
 end
 
 -- Move to page i (1-based). Returns true if it moved.
+-- Pages can be larger than the screen that shows them (a wiring diagram that
+-- needs more room than one): the notebook keeps how many times wider and taller
+-- its pages are, wx and hx, and a page given a size of its own keeps its own
+-- two, as it keeps its own paper. Each is one of SIZE_STEPS, and a page is no
+-- more than SIZE_AREA times the area, as its bitmaps are that many times a
+-- screen's.
+Notebook.SIZE_STEPS = { 1, 1.5, 2, 3 }
+Notebook.SIZE_AREA = 6
+
+local function times(v)
+    v = tonumber(v) or 1
+    if v ~= v or v < 1 then return 1 end
+    return math.min(v, Notebook.SIZE_STEPS[#Notebook.SIZE_STEPS])
+end
+
+-- How many times wider and taller the notebook's pages are.
+function Notebook:bookTimes()
+    return times(self.wx), times(self.hx)
+end
+
+-- Make the notebook's pages wx by hx times. False when that is too large.
+function Notebook:setBookTimes(wx, hx)
+    wx, hx = times(wx), times(hx)
+    if wx * hx > Notebook.SIZE_AREA then return false end
+    self.wx, self.hx = wx > 1 and wx or nil, hx > 1 and hx or nil
+    return true
+end
+
+-- Has page i (the current one by default) a size of its own?
+function Notebook:pageHasOwnSize(i)
+    local page = self.pages[i or self.index]
+    return page ~= nil and (page.wx ~= nil or page.hx ~= nil)
+end
+
+-- How many times wider and taller page i is: its own, or the notebook's.
+function Notebook:pageTimes(i)
+    local page = self.pages[i or self.index]
+    if page and (page.wx ~= nil or page.hx ~= nil) then return times(page.wx), times(page.hx) end
+    return self:bookTimes()
+end
+
+function Notebook:pageIsLarge(i)
+    local wx, hx = self:pageTimes(i)
+    return wx > 1 or hx > 1
+end
+
+-- Page i's size, for pages that are w x h at one time (the notebook's own by
+-- default: the screen showing it may give another, see the view's nbShapePage).
+function Notebook:pageSize(i, w, h)
+    local wx, hx = self:pageTimes(i)
+    w, h = w or self.w, h or self.h
+    return math.floor(w * wx + 0.5), math.floor(h * hx + 0.5)
+end
+
+-- Give page i a size of its own, wx by hx times, or with neither the
+-- notebook's again. False when that is too large.
+function Notebook:setPageTimes(i, wx, hx)
+    local page = self.pages[i or self.index]
+    if not page then return false end
+    if wx == nil and hx == nil then
+        page.wx, page.hx = nil, nil
+        return true
+    end
+    wx, hx = times(wx), times(hx)
+    if wx * hx > Notebook.SIZE_AREA then return false end
+    page.wx, page.hx = wx, hx
+    return true
+end
+
 function Notebook:gotoPage(i)
     if not i or i < 1 or i > #self.pages or i == self.index then return false end
     self.index = i
@@ -171,6 +241,7 @@ function Notebook:duplicatePage()
     local p = self.pages[self.index]
     local copy = self:newPage(p.src)
     copy.ops, copy.title, copy.paper = deepcopy(p.ops), p.title, deepcopy(p.paper)
+    copy.wx, copy.hx = p.wx, p.hx
     copy.card = Notebook.freshCard(p.card)
     table.insert(self.pages, self.index + 1, copy)
     self.index = self.index + 1
@@ -220,6 +291,7 @@ end
 function Notebook:extract(list)
     local template = deepcopy(self.template)
     local nb = Notebook.new(self.w, self.h, template)
+    nb.wx, nb.hx = self.wx, self.hx
     nb.pages, nb.next_id = {}, 1
     for _, page in ipairs(list) do
         local i

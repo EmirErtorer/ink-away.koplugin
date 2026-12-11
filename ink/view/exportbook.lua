@@ -342,11 +342,19 @@ function InkAwayView:notebookSpec(o)
     local spec = { pages = pages_ops, n = #sel, w = nb.w, h = nb.h, quality = 85, numbers = o.numbers,
         outline = self:titledPages(pages),
         template = function(j) return self:exportTemplate(sel[j]) end }
+    -- a larger page is a larger page of the file
+    for j = 1, #sel do
+        if nb:pageIsLarge(sel[j]) then
+            spec.size = function(i) return nb:pageSize(sel[i]) end
+            break
+        end
+    end
     -- links between the exported pages become links in the PDF
     local at = {}
     for j, p in ipairs(pages) do if p.id then at[p.id] = j end end
     spec.links = function(j)
-        return Links.pdfAnnots(pages_ops[j], nb.h, function(to)
+        local _w, h = nb:pageSize(sel[j])
+        return Links.pdfAnnots(pages_ops[j], h, function(to)
             if to.path and to.path ~= self.doc_path then return nil end
             return to.id and at[to.id]
         end)
