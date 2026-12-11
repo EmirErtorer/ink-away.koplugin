@@ -66,6 +66,10 @@ versions marked *Prerelease* were test builds.
   `ink_away.png`) in KOReader's icons folder is now used instead, and Ink Away's
   own icon stays the fallback.
 
+- Kindle Scribe: a selection dragged across other ink left marks on it until
+  something else redrew that part of the page. They are now cleared when the
+  selection is dropped.
+
 ## [4.7.0] - 2026-12-05
 
 Handwritten flashcards with spaced repetition, the Board (a pinboard beside your book), stickers on the board, sharp ink when zoomed in, notes on the left in split screen, the Gel pen, a trash you can turn off, a new Guide, and fixes for Android flashing, see-through highlighter lines and highlight colours.
