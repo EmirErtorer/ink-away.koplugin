@@ -977,10 +977,6 @@ msgstr "Вернуться к исходной книге"
 msgid "Back to the usual"
 msgstr "Вернуть обычное"
 
-#: ink/reader/notesview.lua
-msgid "Back to the window"
-msgstr "Вернуть в окно"
-
 #: ink/view/images.lua
 msgid "Background image"
 msgstr "Фоновое изображение"
@@ -3209,10 +3205,6 @@ msgstr "Удерживайте кнопку Лассо для «Освободи
 msgid "Hold the line between the book and the board, then drag it to give either more room."
 msgstr "Удерживайте линию между книгой и доской и перетащите её, чтобы дать больше места книге или доске."
 
-#: ink/reader/notesview.lua
-msgid "Hold the line between the book and the notes, then drag it to give either more room."
-msgstr "Удерживайте линию между книгой и заметками и перетащите её, чтобы дать больше места одной из частей."
-
 #: ink/guide.lua
 msgid "Hold the pen still at the end of a stroke: a rough line, box, ellipse or triangle snaps clean. Writing is left alone."
 msgstr "Задержите ручку в конце штриха: неровная линия, прямоугольник, эллипс или треугольник станет ровным. Письмо не затрагивается."
@@ -4665,14 +4657,6 @@ msgstr "Заметки и картинки"
 #: ink/guide.lua
 msgid "Notes on the left"
 msgstr "Заметки слева"
-
-#: ink/reader/notesview.lua
-msgid "Notes page"
-msgstr "Страница заметок"
-
-#: ink/reader/notesview.lua
-msgid "Notes side"
-msgstr "Сторона заметок"
 
 #: ink/view/library.lua
 msgid "Notes, pictures and passages, tied with string"
@@ -8198,38 +8182,17 @@ msgstr "Чтобы писать в книге рядом с заметками, 
 msgid "Add a page"
 msgstr "Добавить страницу"
 
-msgid "A document beside the book"
-msgstr "Документ рядом с книгой"
-
 msgid "Another document, or another place in this one, beside the book. Its settings in split screen can show your notes with it."
 msgstr "Другой документ или другое место этого рядом с книгой. В настройках разделённого экрана рядом можно показать и заметки."
-
-msgid "Another document…"
-msgstr "Другой документ…"
-
-msgid "Bigger"
-msgstr "Крупнее"
 
 msgid "Browse files…"
 msgstr "Обзор файлов…"
 
-msgid "By the notes"
-msgstr "У заметок"
-
-msgid "Close the document"
-msgstr "Закрыть документ"
-
 msgid "Document"
 msgstr "Документ"
 
-msgid "Full width"
-msgstr "Во всю ширину"
-
 msgid "Ink Away: a document beside the book"
 msgstr "Ink Away: документ рядом с книгой"
-
-msgid "Letter size"
-msgstr "Размер букв"
 
 msgid "No documents here."
 msgstr "Здесь нет документов."
@@ -8246,9 +8209,6 @@ msgstr "Настройки разделённого экрана…"
 msgid "Split screen: a document beside the book"
 msgstr "Разделённый экран: документ рядом с книгой"
 
-msgid "This book, at another place"
-msgstr "Эта книга, в другом месте"
-
 msgid "This document can't be opened beside the book."
 msgstr "Этот документ нельзя открыть рядом с книгой."
 
@@ -8257,3 +8217,60 @@ msgstr "Вся страница"
 
 msgid "Write on the book"
 msgstr "Писать на книге"
+
+msgid "Across the screen"
+msgstr "Во всю ширину экрана"
+
+msgid "Book position"
+msgstr "Положение книги"
+
+msgid "Both: a document and your notes, one above the other or side by side."
+msgstr "Оба: документ и ваши заметки, один над другим или рядом."
+
+msgid "Change document…"
+msgstr "Сменить документ…"
+
+msgid "Close document"
+msgstr "Закрыть документ"
+
+msgid "Close split screen"
+msgstr "Закрыть разделённый экран"
+
+msgid "Document: %s"
+msgstr "Документ: %s"
+
+msgid "Drag the bar between the parts to change their sizes."
+msgstr "Перетащите полосу между частями, чтобы изменить их размер."
+
+msgid "Equal sizes"
+msgstr "Равные размеры"
+
+msgid "Fit"
+msgstr "Вписать"
+
+msgid "Larger"
+msgstr "Крупнее"
+
+msgid "Next to the book"
+msgstr "Рядом с книгой"
+
+msgid "Next to the notes"
+msgstr "Рядом с заметками"
+
+msgid "Open next to the book"
+msgstr "Открыть рядом с книгой"
+
+msgid "Page orientation"
+msgstr "Ориентация страницы"
+
+msgid "Show notes in a window"
+msgstr "Заметки в окне"
+
+msgid "Text size"
+msgstr "Размер текста"
+
+msgid "This book, another page"
+msgstr "Эта книга, другая страница"
+
+msgid "Toolbar position"
+msgstr "Положение панели"

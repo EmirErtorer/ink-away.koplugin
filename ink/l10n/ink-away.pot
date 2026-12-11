@@ -514,10 +514,6 @@ msgstr ""
 msgid "A deck is a notebook on flashcard paper: the question on the top half, the answer below. Decks live in Library, Flashcards."
 msgstr ""
 
-#: ink/reader/docpane.lua
-msgid "A document beside the book"
-msgstr ""
-
 #: ink/view/layers.lua
 #, lua-format
 msgid "A drawing can have up to %1 layers."
@@ -648,6 +644,10 @@ msgstr ""
 
 #: ink/view/textformat.lua
 msgid "Across"
+msgstr ""
+
+#: ink/reader/notesview.lua
+msgid "Across the screen"
 msgstr ""
 
 #: ink/penset.lua
@@ -841,10 +841,6 @@ msgstr ""
 msgid "Another document, or another place in this one, beside the book. Its settings in split screen can show your notes with it."
 msgstr ""
 
-#: ink/reader/docpane.lua
-msgid "Another document…"
-msgstr ""
-
 #: ink/reader/notesview.lua
 #: ink/view/links.lua
 msgid "Another notebook…"
@@ -993,10 +989,6 @@ msgstr ""
 msgid "Back to the usual"
 msgstr ""
 
-#: ink/reader/notesview.lua
-msgid "Back to the window"
-msgstr ""
-
 #: ink/view/images.lua
 msgid "Background image"
 msgstr ""
@@ -1018,12 +1010,7 @@ msgid "Band across the page"
 msgstr ""
 
 #: ink/guide.lua
-#: ink/reader/notesview.lua
 msgid "Beside the book"
-msgstr ""
-
-#: ink/reader/docpane.lua
-msgid "Bigger"
 msgstr ""
 
 #: ink/framecover.lua
@@ -1122,6 +1109,10 @@ msgstr ""
 msgid "Book notes"
 msgstr ""
 
+#: ink/reader/notesview.lua
+msgid "Book position"
+msgstr ""
+
 #: ink/guide.lua
 msgid "Bookmark"
 msgstr ""
@@ -1149,6 +1140,10 @@ msgstr ""
 
 #: ink/view/welcome.lua
 msgid "Both are also in the reader menu: Tools, Ink Away."
+msgstr ""
+
+#: ink/reader/notesview.lua
+msgid "Both: a document and your notes, one above the other or side by side."
 msgstr ""
 
 #: ink/board/sheets.lua
@@ -1203,10 +1198,6 @@ msgstr ""
 
 #: ink/guide.lua
 msgid "By name, or tick look inside pages to search typed and converted text too."
-msgstr ""
-
-#: ink/reader/notesview.lua
-msgid "By the notes"
 msgstr ""
 
 #: ink/penset.lua
@@ -1342,6 +1333,10 @@ msgstr ""
 
 #: ink/guide.lua
 msgid "Change a highlight"
+msgstr ""
+
+#: ink/reader/docpane.lua
+msgid "Change document…"
 msgstr ""
 
 #: ink/view/selection.lua
@@ -1482,7 +1477,11 @@ msgid "Close"
 msgstr ""
 
 #: ink/reader/docpane.lua
-msgid "Close the document"
+msgid "Close document"
+msgstr ""
+
+#: ink/reader/notesview.lua
+msgid "Close split screen"
 msgstr ""
 
 #: ink/guide.lua
@@ -2140,6 +2139,11 @@ msgstr ""
 msgid "Document"
 msgstr ""
 
+#: ink/reader/notesview.lua
+#, lua-format
+msgid "Document: %s"
+msgstr ""
+
 #: ink/view/receive.lua
 msgid "Don't ask again"
 msgstr ""
@@ -2220,6 +2224,10 @@ msgstr ""
 
 #: ink/cards/ui/cover.lua
 msgid "Drag over what to hide. Tap a part to take it away."
+msgstr ""
+
+#: ink/reader/notesview.lua
+msgid "Drag the bar between the parts to change their sizes."
 msgstr ""
 
 #: ink/guide.lua
@@ -2408,8 +2416,11 @@ msgid "Enter the details"
 msgstr ""
 
 #: ink/board/sheets.lua
-#: ink/reader/notesview.lua
 msgid "Equal halves"
+msgstr ""
+
+#: ink/reader/notesview.lua
+msgid "Equal sizes"
 msgstr ""
 
 #: ink/view/toolbar.lua
@@ -2723,6 +2734,10 @@ msgstr ""
 msgid "First page on its own"
 msgstr ""
 
+#: ink/reader/docpane.lua
+msgid "Fit"
+msgstr ""
+
 #: ink/actions.lua
 msgid "Fit the page"
 msgstr ""
@@ -2922,10 +2937,6 @@ msgstr ""
 
 #: ink/view/imagebrowser.lua
 msgid "Full resolution"
-msgstr ""
-
-#: ink/reader/notesview.lua
-msgid "Full width"
 msgstr ""
 
 #: ink/framecover.lua
@@ -3231,10 +3242,6 @@ msgstr ""
 
 #: ink/board/sheets.lua
 msgid "Hold the line between the book and the board, then drag it to give either more room."
-msgstr ""
-
-#: ink/reader/notesview.lua
-msgid "Hold the line between the book and the notes, then drag it to give either more room."
 msgstr ""
 
 #: ink/guide.lua
@@ -3693,6 +3700,10 @@ msgstr ""
 msgid "Landscape"
 msgstr ""
 
+#: ink/reader/docpane.lua
+msgid "Larger"
+msgstr ""
+
 #: ink/actions.lua
 #: ink/guide.lua
 #: ink/reader/roomsui.lua
@@ -3803,10 +3814,6 @@ msgstr ""
 
 #: ink/reader/roomsui.lua
 msgid "Lets a room start on any line, not only at a paragraph. Works on a private copy of the book; the book's file is never changed."
-msgstr ""
-
-#: ink/reader/docpane.lua
-msgid "Letter size"
 msgstr ""
 
 #: ink/actions.lua
@@ -4423,6 +4430,14 @@ msgstr ""
 msgid "Next page"
 msgstr ""
 
+#: ink/reader/notesview.lua
+msgid "Next to the book"
+msgstr ""
+
+#: ink/reader/notesview.lua
+msgid "Next to the notes"
+msgstr ""
+
 #: ink/sync/providers/webdav.lua
 msgid "Nextcloud, ownCloud, a NAS or any WebDAV server. Ink Away keeps its notebooks in an \"Ink Away\" folder there."
 msgstr ""
@@ -4700,14 +4715,6 @@ msgstr ""
 msgid "Notes on the left"
 msgstr ""
 
-#: ink/reader/notesview.lua
-msgid "Notes page"
-msgstr ""
-
-#: ink/reader/notesview.lua
-msgid "Notes side"
-msgstr ""
-
 #: ink/view/library.lua
 msgid "Notes, pictures and passages, tied with string"
 msgstr ""
@@ -4954,6 +4961,10 @@ msgstr ""
 msgid "Open image as background"
 msgstr ""
 
+#: ink/reader/docpane.lua
+msgid "Open next to the book"
+msgstr ""
+
 #: ink/view/export.lua
 msgid "Open the PDF now?"
 msgstr ""
@@ -5067,7 +5078,6 @@ msgstr ""
 msgid "PNG images"
 msgstr ""
 
-#: ink/reader/docpane.lua
 #: ink/view/settings.lua
 msgid "Page"
 msgstr ""
@@ -5094,6 +5104,10 @@ msgstr ""
 
 #: ink/view/export.lua
 msgid "Page numbers"
+msgstr ""
+
+#: ink/reader/notesview.lua
+msgid "Page orientation"
 msgstr ""
 
 #: ink/view/export.lua
@@ -6156,6 +6170,10 @@ msgstr ""
 msgid "Show me"
 msgstr ""
 
+#: ink/reader/notesview.lua
+msgid "Show notes in a window"
+msgstr ""
+
 #: ink/view/menus.lua
 msgid "Show the eraser while erasing"
 msgstr ""
@@ -6723,6 +6741,10 @@ msgstr ""
 msgid "Text boxes: %d"
 msgstr ""
 
+#: ink/reader/docpane.lua
+msgid "Text size"
+msgstr ""
+
 #: ink/cards/fill.lua
 msgid "That card has its answer already."
 msgstr ""
@@ -7246,7 +7268,7 @@ msgid "This book's notes"
 msgstr ""
 
 #: ink/reader/docpane.lua
-msgid "This book, at another place"
+msgid "This book, another page"
 msgstr ""
 
 #: ink/sync/errors.lua
@@ -7405,14 +7427,16 @@ msgid "Too many requests"
 msgstr ""
 
 #: ink/reader/inkview.lua
-#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Toolbar"
 msgstr ""
 
+#: ink/reader/notesview.lua
+msgid "Toolbar position"
+msgstr ""
+
 #: ink/board/sheets.lua
 #: ink/guide.lua
-#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Toolbar side"
 msgstr ""
@@ -7999,12 +8023,12 @@ msgstr ""
 msgid "Zoom"
 msgstr ""
 
-#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Zoom and Pan buttons"
 msgstr ""
 
 #: ink/board/sheets.lua
+#: ink/reader/notesview.lua
 msgid "Zoom buttons"
 msgstr ""
 

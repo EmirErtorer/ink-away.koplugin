@@ -905,13 +905,16 @@ do
     ok(findIn(view._split_sheet, "This book's notes") and findIn(view._split_sheet, "Another notebook\u{2026}")
         and findIn(view._split_sheet, "More settings\u{2026}") and findIn(view._split_sheet, "Hidden"),
         "split: the notebook, the zoom and Pan buttons and the app's settings are there too")
-    ok(findIn(view._split_sheet, "Stacked") and findIn(view._split_sheet, "Back to the window")
-        and findIn(view._split_sheet, "Landscape"), "split: layout, toolbar, page and the window are offered")
-    pressIn(view._split_sheet, "Equal halves")
+    ok(hasText(view._split_sheet, "Book position") and hasText(view._split_sheet, "Toolbar position")
+        and findIn(view._split_sheet, "Show notes in a window") and findIn(view._split_sheet, "Landscape"),
+        "split: layout, toolbar, page and the window are offered")
+    ok(hasText(view._split_sheet, "Next to the book") and findIn(view._split_sheet, "Both"),
+        "split: what is next to the book is offered first")
+    pressIn(view._split_sheet, "Equal sizes")
     ok(G_reader_settings.data.inkaway_notes_split_frac_bottom == nil
-        and book.areas[#book.areas] == W .. "x" .. math.floor((H - view:dividerSize()) / 2), "split: Equal halves")
+        and book.areas[#book.areas] == W .. "x" .. math.floor((H - view:dividerSize()) / 2), "split: Equal sizes")
     view:openSplitSheet()
-    pressIn(view._split_sheet, "Side by side")
+    pressIn(view._split_sheet, "Left")   -- (Book position, the first row with it)
     local D = view:dividerSize()
     ok(view.split == "right" and book.areas[#book.areas] == math.floor((W - D) / 2) .. "x" .. H,
         "split: Book on the left lays the book out in the left half")
@@ -927,7 +930,8 @@ do
     -- the notes on the left, for the left-handed (Reddit): the book laid out
     -- in the right part and drawn there, its touches moved back to it
     view:openSplitSheet()
-    ok(hasText(view._split_sheet, "Notes side"), "split: side by side offers the notes' side")
+    ok(hasText(view._split_sheet, "Book position") and hasText(view._split_sheet, "Right"),
+        "split: side by side offers the book on either side")
     view:closeSheet("_split_sheet")
     G_reader_settings.data.inkaway_notes_split_lr = "left"
     view:setSplit("left")
@@ -952,8 +956,8 @@ do
     view:setSplit("bottom")
     ok(book.x == 0, "split: stacked, the book is drawn at the left again")
     view:openSplitSheet()
-    pressIn(view._split_sheet, "Side by side")
-    ok(view.split == "left", "split: side by side keeps the notes' side chosen")
+    pressIn(view._split_sheet, "Right")   -- (Book position)
+    ok(view.split == "left", "split: the book on the right puts the notes on the left")
     G_reader_settings.data.inkaway_notes_split_lr = nil
     view:setSplit("right")
     view:openSplitSheet()
@@ -963,7 +967,7 @@ do
     G_reader_settings.data.inkaway_notes_split_page = nil
     -- back in the window: the page the size of the screen again
     view:openSplitSheet()
-    pressIn(view._split_sheet, "Back to the window")
+    pressIn(view._split_sheet, "Show notes in a window")
     ok(view.split == nil and book.areas[#book.areas] == "full" and view.covers_fullscreen, "split: back in the window over the book")
     ok(view.view.canvas_w == W and view.view.canvas_h == H and view.notebook.w == W,
         "split: the page is the size of the screen again")

@@ -977,10 +977,6 @@ msgstr "Özgün kitaba dön"
 msgid "Back to the usual"
 msgstr "Olağan haline dön"
 
-#: ink/reader/notesview.lua
-msgid "Back to the window"
-msgstr "Pencereye dön"
-
 #: ink/view/images.lua
 msgid "Background image"
 msgstr "Arka plan resmi"
@@ -3209,10 +3205,6 @@ msgstr "Yer aç için Kement düğmesini basılı tut: bir kutu çiz, metin bir 
 msgid "Hold the line between the book and the board, then drag it to give either more room."
 msgstr "Kitapla pano arasındaki çizgiye basılı tut, sonra birine daha çok yer açmak için sürükle."
 
-#: ink/reader/notesview.lua
-msgid "Hold the line between the book and the notes, then drag it to give either more room."
-msgstr "Kitapla notlar arasındaki çizgiye basılı tutun, sonra birine daha çok yer açmak için sürükleyin."
-
 #: ink/guide.lua
 msgid "Hold the pen still at the end of a stroke: a rough line, box, ellipse or triangle snaps clean. Writing is left alone."
 msgstr "Çizginin sonunda kalemi sabit tutun: kaba bir çizgi, kutu, elips veya üçgen düzelir. Yazıya dokunulmaz."
@@ -4665,14 +4657,6 @@ msgstr "Notlar ve resimler"
 #: ink/guide.lua
 msgid "Notes on the left"
 msgstr "Notlar solda"
-
-#: ink/reader/notesview.lua
-msgid "Notes page"
-msgstr "Not sayfası"
-
-#: ink/reader/notesview.lua
-msgid "Notes side"
-msgstr "Notların tarafı"
 
 #: ink/view/library.lua
 msgid "Notes, pictures and passages, tied with string"
@@ -8198,38 +8182,17 @@ msgstr "Kitaba notlarının yanında yazmak için notları sağa ya da alta al (
 msgid "Add a page"
 msgstr "Sayfa ekle"
 
-msgid "A document beside the book"
-msgstr "Kitabın yanında bir belge"
-
 msgid "Another document, or another place in this one, beside the book. Its settings in split screen can show your notes with it."
 msgstr "Kitabın yanında başka bir belge ya da bu kitabın başka bir yeri. Bölünmüş ekran ayarlarından notlarını da yanında gösterebilirsin."
-
-msgid "Another document…"
-msgstr "Başka bir belge…"
-
-msgid "Bigger"
-msgstr "Büyüt"
 
 msgid "Browse files…"
 msgstr "Dosyalara göz at…"
 
-msgid "By the notes"
-msgstr "Notların yanında"
-
-msgid "Close the document"
-msgstr "Belgeyi kapat"
-
 msgid "Document"
 msgstr "Belge"
 
-msgid "Full width"
-msgstr "Tam genişlik"
-
 msgid "Ink Away: a document beside the book"
 msgstr "Ink Away: kitabın yanında bir belge"
-
-msgid "Letter size"
-msgstr "Harf boyutu"
 
 msgid "No documents here."
 msgstr "Burada belge yok."
@@ -8246,9 +8209,6 @@ msgstr "Bölünmüş ekran ayarları…"
 msgid "Split screen: a document beside the book"
 msgstr "Bölünmüş ekran: kitabın yanında bir belge"
 
-msgid "This book, at another place"
-msgstr "Bu kitap, başka bir yerinde"
-
 msgid "This document can't be opened beside the book."
 msgstr "Bu belge kitabın yanında açılamıyor."
 
@@ -8257,3 +8217,60 @@ msgstr "Tüm sayfa"
 
 msgid "Write on the book"
 msgstr "Kitabın üstüne yaz"
+
+msgid "Across the screen"
+msgstr "Ekran boyunca"
+
+msgid "Book position"
+msgstr "Kitabın yeri"
+
+msgid "Both: a document and your notes, one above the other or side by side."
+msgstr "İkisi: bir belge ve notların, üst üste ya da yan yana."
+
+msgid "Change document…"
+msgstr "Belgeyi değiştir…"
+
+msgid "Close document"
+msgstr "Belgeyi kapat"
+
+msgid "Close split screen"
+msgstr "Bölünmüş ekranı kapat"
+
+msgid "Document: %s"
+msgstr "Belge: %s"
+
+msgid "Drag the bar between the parts to change their sizes."
+msgstr "Boyutlarını değiştirmek için parçalar arasındaki çubuğu sürükle."
+
+msgid "Equal sizes"
+msgstr "Eşit boyutlar"
+
+msgid "Fit"
+msgstr "Sığdır"
+
+msgid "Larger"
+msgstr "Büyüt"
+
+msgid "Next to the book"
+msgstr "Kitabın yanında"
+
+msgid "Next to the notes"
+msgstr "Notların yanında"
+
+msgid "Open next to the book"
+msgstr "Kitabın yanında aç"
+
+msgid "Page orientation"
+msgstr "Sayfa yönü"
+
+msgid "Show notes in a window"
+msgstr "Notları pencerede göster"
+
+msgid "Text size"
+msgstr "Yazı boyutu"
+
+msgid "This book, another page"
+msgstr "Bu kitap, başka bir sayfa"
+
+msgid "Toolbar position"
+msgstr "Araç çubuğunun yeri"

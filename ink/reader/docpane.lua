@@ -286,19 +286,6 @@ function DocPane:closeSideDoc()
     self._doc_rect, self._doc_page, self._doc_strip, self._doc_gap = nil, nil, nil, nil
 end
 
--- The split button held: a document beside the book with the notes (from the
--- window, split screen opens with them), or another document.
-function DocPane:holdSplit()
-    if not self.split then
-        self._want_side = DocPane.BOTH
-        self:toggleSplit()
-    elseif self._side_doc then
-        self:chooseSideDoc()
-    else
-        self:setSideMode(DocPane.BOTH)
-    end
-end
-
 -- The documents to choose from: the ones read last (this book first, for another
 -- place in it), then Browse.
 function DocPane:chooseSideDoc(mode)
@@ -311,7 +298,7 @@ function DocPane:chooseSideDoc(mode)
     local here = self.book and self.book.ui and self.book.ui.document and self.book.ui.document.file
     local seen = {}
     if here then
-        items[1] = { label = _("This book, at another place"), icon = "reader", cb = function() pick(here) end }
+        items[1] = { label = _("This book, another page"), icon = "reader", cb = function() pick(here) end }
         seen[here] = true
     end
     local ok, History = pcall(require, "readhistory")
@@ -331,7 +318,7 @@ function DocPane:chooseSideDoc(mode)
             accept = function(name) return name:sub(-4) ~= ".sdr" and SideDoc.opens(name) end,
             on_pick = pick }
     end }
-    self:chooseFromList{ field = "_side_pick", title = _("A document beside the book"), items = items,
+    self:chooseFromList{ field = "_side_pick", title = _("Open next to the book"), items = items,
         per = 7, close_text = _("Cancel") }
 end
 
@@ -353,7 +340,7 @@ function DocPane:openDocMenu()
         local g = require("ui/widget/verticalgroup"):new{ align = "left",
             self:sheetTitle(d:title(), content_w, _("Close"), close), vspan(10) }
         table.insert(g, pair(
-            self:actionButton(_("Another document\u{2026}"), half, function() close(); self:chooseSideDoc() end,
+            self:actionButton(_("Change document\u{2026}"), half, function() close(); self:chooseSideDoc() end,
                 false, nil, "file"),
             self:actionButton(_("Go to page\u{2026}"), half, function()
                 close()
@@ -363,13 +350,13 @@ function DocPane:openDocMenu()
             end, false, nil, "page")))
         table.insert(g, vspan(12))
         if d.reflow then
-            table.insert(g, self:sheetLabel(_("Letter size"), true))
+            table.insert(g, self:sheetLabel(_("Text size"), true))
             table.insert(g, vspan(6))
             table.insert(g, pair(
                 self:actionButton(_("Smaller"), half, function() if d:changeFont(-2) then self:docPaneChanged(); self:rebuildSheet(field) end end),
-                self:actionButton(_("Bigger"), half, function() if d:changeFont(2) then self:docPaneChanged(); self:rebuildSheet(field) end end)))
+                self:actionButton(_("Larger"), half, function() if d:changeFont(2) then self:docPaneChanged(); self:rebuildSheet(field) end end)))
         else
-            table.insert(g, self:labelledRow(_("Page"),
+            table.insert(g, self:labelledRow(_("Fit"),
                 { { SideDoc.FIT_PAGE, _("Whole page") }, { SideDoc.FIT_WIDTH, _("Page width") } }, d.fit, content_w,
                 function(v) if d:setFit(v) then self:docPaneChanged() end; self:rebuildSheet(field) end))
         end
@@ -380,10 +367,10 @@ function DocPane:openDocMenu()
                 false, nil, "pdfpen"))
         end
         table.insert(g, vspan(12))
-        table.insert(g, pair(
-            self:actionButton(_("Split screen settings\u{2026}"), half, function() close(); self:openSplitSheet() end,
-                false, nil, "menu"),
-            self:actionButton(_("Close the document"), half, function()
+        table.insert(g, self:actionButton(_("Split screen settings\u{2026}"), content_w, function() close(); self:openSplitSheet() end,
+            false, nil, "menu"))
+        table.insert(g, vspan(10))
+        table.insert(g, self:actionButton(_("Close document"), content_w, function()
                 close()
                 if self:sideMode() == DocPane.DOC then
                     self:closeSideDoc()
@@ -393,7 +380,7 @@ function DocPane:openDocMenu()
                 else
                     self:setSideMode(DocPane.NOTES)
                 end
-            end, true, nil, "exit")))
+            end, true, nil, "exit"))
         return g
     end
     self:showSheet(field, build, self:docSheetPlace())

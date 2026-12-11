@@ -239,9 +239,7 @@ function NotesView:buildToolbar()
         table.insert(specs, { id = "annotate", icon = "pdfpen", cb = function() self:writeOnBook() end })
         table.insert(specs, { id = "settings", icon = "menu", cb = function() self:openSplitSheet() end })
     end
-    -- (held: a document beside the book too, see ink/reader/docpane.lua)
-    table.insert(specs, { id = "split", icon = "split", cb = function() self:toggleSplit() end,
-        hold = function() self:holdSplit() end })
+    table.insert(specs, { id = "split", icon = "split", cb = function() self:toggleSplit() end })
     table.insert(specs, { id = "full", icon = "fullscreen", cb = function() self:expand() end })
     table.insert(specs, { id = "exit", icon = "exit", cb = function() self:closeCanvas() end })
     self:buildVBar(specs, self._panel_h or self.screen_h, self.split and self._split_bar or nil)
@@ -581,82 +579,80 @@ function NotesView:openSplitSheet()
         local VerticalGroup = require("ui/widget/verticalgroup")
         local g = VerticalGroup:new{ align = "left",
             self:sheetTitle(_("Split screen"), content_w, _("Close"), close), vspan(10) }
-        -- what goes beside the book: the notes, a document, or both
-        local mode = self:sideMode()
-        table.insert(g, self:sheetLabel(_("Beside the book"), true))
-        table.insert(g, vspan(6))
-        table.insert(g, self:segmentedRow(
-            { { "notes", _("Notes") }, { "doc", _("Document") }, { "both", _("Both") } }, mode, content_w,
-            function(v) close(); self:setSideMode(v) end))
-        if self._side_doc then
-            table.insert(g, vspan(8))
-            table.insert(g, self:actionButton(self._side_doc:title(), content_w, function() close(); self:chooseSideDoc() end,
-                false, nil, "file"))
-            if self:hasNotes() then
-                -- the toolbar over the document and the notes, along the divider
-                table.insert(g, vspan(8))
-                table.insert(g, self:labelledRow(_("Toolbar"),
-                    { { "notes", _("By the notes") }, { "wide", _("Full width") } },
-                    self:getSetting(Split.WIDE) == "wide" and "wide" or "notes",
-                    content_w, relay(function(v) self:setSetting(Split.WIDE, v) end)))
-            end
+        local function add(w, space)
+            if space then table.insert(g, vspan(space)) end
+            table.insert(g, w)
         end
-        table.insert(g, vspan(14))
-        -- the notebook: the book's notes, or any other of the library
-        if self:hasNotes() then
-            table.insert(g, self:sheetLabel(_("Notebook"), true))
-            table.insert(g, vspan(6))
-            table.insert(g, pair(
+        -- what is next to the book: the notes, a document, or both
+        add(self:sheetLabel(_("Next to the book"), true))
+        add(self:segmentedRow(
+            { { "notes", _("Notes") }, { "doc", _("Document") }, { "both", _("Both") } },
+            self:sideMode(), content_w, function(v) close(); self:setSideMode(v) end), 6)
+        add(self:sheetHint(_("Both: a document and your notes, one above the other or side by side."), content_w, 14), 6)
+        if self._side_doc then
+            -- (the document shown, a tap away from another)
+            add(self:actionButton(string.format(_("Document: %s"), self._side_doc:title()), content_w,
+                function() close(); self:chooseSideDoc() end, false, nil, "file"), 8)
+        end
+        -- where the book is, and the toolbar
+        local where = self.split == "bottom" and "top" or (self.split == "right" and "left" or "right")
+        add(self:labelledRow(_("Book position"),
+            { { "top", _("Top") }, { "left", _("Left") }, { "right", _("Right") } }, where, content_w,
+            relay(function(v)
+                local side = v == "top" and "bottom" or (v == "left" and "right" or "left")
+                if side ~= "bottom" then self:setSetting(Split.LR, side) end
+                self:setSetting(Split.SIDE, side); self.split = side
+            end)), 14)
+        local notes = self:hasNotes()
+        if notes and self._side_doc then
+            -- (along the divider, over the document and the notes both)
+            add(self:sheetLabel(_("Toolbar position"), true), 12)
+            add(self:segmentedRow(
+                { { "notes", _("Next to the notes") }, { "wide", _("Across the screen") } },
+                self:getSetting(Split.WIDE) == "wide" and "wide" or "notes",
+                content_w, relay(function(v) self:setSetting(Split.WIDE, v) end)), 6)
+        elseif notes then
+            add(self:sheetLabel(_("Toolbar position"), true), 12)
+            add(self:segmentedRow(
+                { { "top", _("Top") }, { "left", _("Left") }, { "right", _("Right") }, { "bottom", _("Bottom") } },
+                self:splitBarSide(), content_w, relay(function(v) self:setSetting(Split.BAR, v) end)), 6)
+        end
+        if notes then
+            -- the notebook: the book's notes, or any other of the library
+            add(self:sheetLabel(_("Notebook"), true), 14)
+            add(pair(
                 self:actionButton(_("This book's notes"), half, function() close(); self:useNotebook(nil) end,
                     not self.other_path, nil, "booknotes"),
                 self:actionButton(self.other_path and Storage.stem(self.other_path) or _("Another notebook\u{2026}"), half,
-                    function() close(); self:chooseOtherNotebook() end, self.other_path ~= nil, nil, "notebook")))
-            table.insert(g, vspan(14))
+                    function() close(); self:chooseOtherNotebook() end, self.other_path ~= nil, nil, "notebook")), 6)
+            if self:canTurnPage() then
+                add(self:labelledRow(_("Page orientation"),
+                    { { "portrait", _("Portrait") }, { "landscape", _("Landscape") } },
+                    self:splitPageClass(), content_w, relay(function(v) self:setSetting(PAGE_SETTING, v) end)), 12)
+            end
+            add(self:labelledRow(_("Zoom buttons"),
+                { { "right", _("Right") }, { "left", _("Left") }, { "hidden", _("Hidden") } }, self.fab_side, content_w,
+                function(side)
+                    self.fab_side = side
+                    self:setSetting("inkaway_fab_side", side)
+                    self._paint_all = true
+                    UIManager:setDirty(self, "ui")
+                    self:rebuildSheet(field)
+                end), 12)
         end
-        for i, w in ipairs(self:splitLayoutRows(content_w, relay, _("Notes side"))) do
-            if i > 1 then table.insert(g, vspan(12)) end
-            table.insert(g, w)
-        end
-        local notes_rows = self:hasNotes()
-        -- (with a document beside them, the toolbar runs along the notes' longer side)
-        if notes_rows and not self._side_doc then
-        table.insert(g, vspan(12))
-        -- (four sides: a row of their own, so each name fits)
-        table.insert(g, self:sheetLabel(_("Toolbar side"), true))
-        table.insert(g, vspan(6))
-        table.insert(g, self:segmentedRow(
-            { { "top", _("Top") }, { "left", _("Left") }, { "right", _("Right") }, { "bottom", _("Bottom") } },
-            self:splitBarSide(), content_w, relay(function(v) self:setSetting(Split.BAR, v) end)))
-        end
-        if notes_rows and self:canTurnPage() then
-            table.insert(g, vspan(12))
-            table.insert(g, self:labelledRow(_("Notes page"),
-                { { "portrait", _("Portrait") }, { "landscape", _("Landscape") } },
-                self:splitPageClass(), content_w, relay(function(v) self:setSetting(PAGE_SETTING, v) end)))
-        end
-        if notes_rows then
-        table.insert(g, vspan(12))
-        table.insert(g, self:labelledRow(_("Zoom and Pan buttons"),
-            { { "right", _("Right") }, { "left", _("Left") }, { "hidden", _("Hidden") } }, self.fab_side, content_w,
-            function(side)
-                self.fab_side = side
-                self:setSetting("inkaway_fab_side", side)
-                self._paint_all = true
-                UIManager:setDirty(self, "ui")
-                self:rebuildSheet(field)
-            end))
-        end
-        table.insert(g, vspan(8))
-        table.insert(g, self:sheetHint(_("Hold the line between the book and the notes, then drag it to give either more room."), content_w, 14))
-        table.insert(g, vspan(14))
-        table.insert(g, pair(
-            self:actionButton(_("Equal halves"), half, relay(function() self:setSetting(Split.FRAC .. "_" .. self.split, nil) end),
+        add(self:sheetHint(_("Drag the bar between the parts to change their sizes."), content_w, 14), 10)
+        add(pair(
+            self:actionButton(_("Equal sizes"), half, relay(function() self:setSetting(Split.FRAC .. "_" .. self.split, nil) end),
                 false, nil, "split"),
             self:actionButton(_("More settings\u{2026}"), half, function() close(); self:openSettings() end,
-                false, nil, "menu")))
-        table.insert(g, vspan(10))
-        table.insert(g, self:actionButton(_("Back to the window"), content_w, function() close(); self:setSplit(nil) end,
-            true, nil, "booknotes"))
+                false, nil, "menu")), 14)
+        if self:docOnly() then
+            add(self:actionButton(_("Close split screen"), content_w, function() close(); self:closeCanvas() end,
+                true, nil, "exit"), 10)
+        else
+            add(self:actionButton(_("Show notes in a window"), content_w, function() close(); self:setSplit(nil) end,
+                true, nil, "booknotes"), 10)
+        end
         return g
     end
     self:showSheet(field, build, { top = self.split == "bottom" })

@@ -977,10 +977,6 @@ msgstr "回到原书"
 msgid "Back to the usual"
 msgstr "恢复默认"
 
-#: ink/reader/notesview.lua
-msgid "Back to the window"
-msgstr "回到窗口"
-
 #: ink/view/images.lua
 msgid "Background image"
 msgstr "背景图片"
@@ -3209,10 +3205,6 @@ msgstr "长按套索按钮选“腾出空间”：画一个框，文字就会让
 msgid "Hold the line between the book and the board, then drag it to give either more room."
 msgstr "长按书和看板之间的分隔线，然后拖动它，给其中一边更多空间。"
 
-#: ink/reader/notesview.lua
-msgid "Hold the line between the book and the notes, then drag it to give either more room."
-msgstr "长按书与笔记之间的分隔线，然后拖动，为任一侧留出更多空间。"
-
 #: ink/guide.lua
 msgid "Hold the pen still at the end of a stroke: a rough line, box, ellipse or triangle snaps clean. Writing is left alone."
 msgstr "一笔画完后保持笔静止：手绘线条、矩形、椭圆、三角形会自动规整；手写文字不会改动。"
@@ -4665,14 +4657,6 @@ msgstr "笔记与图片"
 #: ink/guide.lua
 msgid "Notes on the left"
 msgstr "笔记在左边"
-
-#: ink/reader/notesview.lua
-msgid "Notes page"
-msgstr "笔记页面"
-
-#: ink/reader/notesview.lua
-msgid "Notes side"
-msgstr "笔记位置"
 
 #: ink/view/library.lua
 msgid "Notes, pictures and passages, tied with string"
@@ -8198,38 +8182,17 @@ msgstr "要在笔记旁边的书上书写，请把笔记放在右侧或下方（
 msgid "Add a page"
 msgstr "添加页面"
 
-msgid "A document beside the book"
-msgstr "书本旁边的文档"
-
 msgid "Another document, or another place in this one, beside the book. Its settings in split screen can show your notes with it."
 msgstr "在书本旁边打开另一个文档，或本书的另一处。在分屏设置中还可以同时显示你的笔记。"
-
-msgid "Another document…"
-msgstr "其他文档…"
-
-msgid "Bigger"
-msgstr "放大"
 
 msgid "Browse files…"
 msgstr "浏览文件…"
 
-msgid "By the notes"
-msgstr "笔记旁"
-
-msgid "Close the document"
-msgstr "关闭文档"
-
 msgid "Document"
 msgstr "文档"
 
-msgid "Full width"
-msgstr "全宽"
-
 msgid "Ink Away: a document beside the book"
 msgstr "Ink Away：书本旁边的文档"
-
-msgid "Letter size"
-msgstr "字号"
 
 msgid "No documents here."
 msgstr "这里没有文档。"
@@ -8246,9 +8209,6 @@ msgstr "分屏设置…"
 msgid "Split screen: a document beside the book"
 msgstr "分屏：书本旁边的文档"
 
-msgid "This book, at another place"
-msgstr "本书的另一处"
-
 msgid "This document can't be opened beside the book."
 msgstr "无法在书本旁边打开此文档。"
 
@@ -8257,3 +8217,60 @@ msgstr "整页"
 
 msgid "Write on the book"
 msgstr "在书上书写"
+
+msgid "Across the screen"
+msgstr "横跨屏幕"
+
+msgid "Book position"
+msgstr "书本位置"
+
+msgid "Both: a document and your notes, one above the other or side by side."
+msgstr "两者：一个文档和你的笔记，上下或左右排列。"
+
+msgid "Change document…"
+msgstr "更换文档…"
+
+msgid "Close document"
+msgstr "关闭文档"
+
+msgid "Close split screen"
+msgstr "关闭分屏"
+
+msgid "Document: %s"
+msgstr "文档：%s"
+
+msgid "Drag the bar between the parts to change their sizes."
+msgstr "拖动各部分之间的分隔条来调整大小。"
+
+msgid "Equal sizes"
+msgstr "等分"
+
+msgid "Fit"
+msgstr "适应"
+
+msgid "Larger"
+msgstr "放大"
+
+msgid "Next to the book"
+msgstr "书本旁边"
+
+msgid "Next to the notes"
+msgstr "笔记旁边"
+
+msgid "Open next to the book"
+msgstr "在书本旁边打开"
+
+msgid "Page orientation"
+msgstr "页面方向"
+
+msgid "Show notes in a window"
+msgstr "在窗口中显示笔记"
+
+msgid "Text size"
+msgstr "文字大小"
+
+msgid "This book, another page"
+msgstr "本书，另一页"
+
+msgid "Toolbar position"
+msgstr "工具栏位置"

@@ -977,10 +977,6 @@ msgstr "Volver al libro original"
 msgid "Back to the usual"
 msgstr "Restaurar configuración"
 
-#: ink/reader/notesview.lua
-msgid "Back to the window"
-msgstr "Volver a la ventana"
-
 #: ink/view/images.lua
 msgid "Background image"
 msgstr "Imagen de fondo"
@@ -3209,10 +3205,6 @@ msgstr "Mantén pulsado el botón Lazo para Hacer espacio: dibuja un recuadro y 
 msgid "Hold the line between the book and the board, then drag it to give either more room."
 msgstr "Mantén pulsada la línea entre el libro y el tablero y arrástrala para dar más espacio a uno u otro."
 
-#: ink/reader/notesview.lua
-msgid "Hold the line between the book and the notes, then drag it to give either more room."
-msgstr "Mantén pulsada la línea entre el libro y las notas y arrástrala para dar más espacio a uno u otro."
-
 #: ink/guide.lua
 msgid "Hold the pen still at the end of a stroke: a rough line, box, ellipse or triangle snaps clean. Writing is left alone."
 msgstr "Mantén el Stylus quieto al final de un trazo: una línea, un rectángulo, una elipse o un triángulo irregulares se ajustan limpios. La escritura no se toca."
@@ -4665,14 +4657,6 @@ msgstr "Notas e imágenes"
 #: ink/guide.lua
 msgid "Notes on the left"
 msgstr "Notas a la izquierda"
-
-#: ink/reader/notesview.lua
-msgid "Notes page"
-msgstr "Página de notas"
-
-#: ink/reader/notesview.lua
-msgid "Notes side"
-msgstr "Lado de las notas"
 
 #: ink/view/library.lua
 msgid "Notes, pictures and passages, tied with string"
@@ -8198,38 +8182,17 @@ msgstr "Para escribir en el libro junto a sus notas, pon las notas a la derecha 
 msgid "Add a page"
 msgstr "Añadir una página"
 
-msgid "A document beside the book"
-msgstr "Un documento junto al libro"
-
 msgid "Another document, or another place in this one, beside the book. Its settings in split screen can show your notes with it."
 msgstr "Otro documento, u otro lugar de este, junto al libro. Sus ajustes en pantalla dividida pueden mostrar también tus notas."
-
-msgid "Another document…"
-msgstr "Otro documento…"
-
-msgid "Bigger"
-msgstr "Más grande"
 
 msgid "Browse files…"
 msgstr "Explorar archivos…"
 
-msgid "By the notes"
-msgstr "Junto a las notas"
-
-msgid "Close the document"
-msgstr "Cerrar el documento"
-
 msgid "Document"
 msgstr "Documento"
 
-msgid "Full width"
-msgstr "Todo el ancho"
-
 msgid "Ink Away: a document beside the book"
 msgstr "Ink Away: un documento junto al libro"
-
-msgid "Letter size"
-msgstr "Tamaño de letra"
 
 msgid "No documents here."
 msgstr "Aquí no hay documentos."
@@ -8246,9 +8209,6 @@ msgstr "Ajustes de pantalla dividida…"
 msgid "Split screen: a document beside the book"
 msgstr "Pantalla dividida: un documento junto al libro"
 
-msgid "This book, at another place"
-msgstr "Este libro, en otro lugar"
-
 msgid "This document can't be opened beside the book."
 msgstr "Este documento no se puede abrir junto al libro."
 
@@ -8257,3 +8217,60 @@ msgstr "Página entera"
 
 msgid "Write on the book"
 msgstr "Escribir en el libro"
+
+msgid "Across the screen"
+msgstr "A lo ancho de la pantalla"
+
+msgid "Book position"
+msgstr "Posición del libro"
+
+msgid "Both: a document and your notes, one above the other or side by side."
+msgstr "Ambos: un documento y tus notas, uno encima del otro o uno al lado del otro."
+
+msgid "Change document…"
+msgstr "Cambiar documento…"
+
+msgid "Close document"
+msgstr "Cerrar documento"
+
+msgid "Close split screen"
+msgstr "Cerrar pantalla dividida"
+
+msgid "Document: %s"
+msgstr "Documento: %s"
+
+msgid "Drag the bar between the parts to change their sizes."
+msgstr "Arrastra la barra entre las partes para cambiar su tamaño."
+
+msgid "Equal sizes"
+msgstr "Mismo tamaño"
+
+msgid "Fit"
+msgstr "Ajuste"
+
+msgid "Larger"
+msgstr "Más grande"
+
+msgid "Next to the book"
+msgstr "Junto al libro"
+
+msgid "Next to the notes"
+msgstr "Junto a las notas"
+
+msgid "Open next to the book"
+msgstr "Abrir junto al libro"
+
+msgid "Page orientation"
+msgstr "Orientación de página"
+
+msgid "Show notes in a window"
+msgstr "Notas en una ventana"
+
+msgid "Text size"
+msgstr "Tamaño del texto"
+
+msgid "This book, another page"
+msgstr "Este libro, otra página"
+
+msgid "Toolbar position"
+msgstr "Posición de la barra"
