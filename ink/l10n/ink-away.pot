@@ -514,6 +514,10 @@ msgstr ""
 msgid "A deck is a notebook on flashcard paper: the question on the top half, the answer below. Decks live in Library, Flashcards."
 msgstr ""
 
+#: ink/reader/docpane.lua
+msgid "A document beside the book"
+msgstr ""
+
 #: ink/view/layers.lua
 #, lua-format
 msgid "A drawing can have up to %1 layers."
@@ -833,6 +837,14 @@ msgstr ""
 msgid "Annotations on this book"
 msgstr ""
 
+#: main.lua
+msgid "Another document, or another place in this one, beside the book. Its settings in split screen can show your notes with it."
+msgstr ""
+
+#: ink/reader/docpane.lua
+msgid "Another document…"
+msgstr ""
+
 #: ink/reader/notesview.lua
 #: ink/view/links.lua
 msgid "Another notebook…"
@@ -1006,7 +1018,12 @@ msgid "Band across the page"
 msgstr ""
 
 #: ink/guide.lua
+#: ink/reader/notesview.lua
 msgid "Beside the book"
+msgstr ""
+
+#: ink/reader/docpane.lua
+msgid "Bigger"
 msgstr ""
 
 #: ink/framecover.lua
@@ -1125,6 +1142,7 @@ msgstr ""
 msgid "Bookshelf"
 msgstr ""
 
+#: ink/reader/notesview.lua
 #: ink/view/gestures.lua
 msgid "Both"
 msgstr ""
@@ -1159,6 +1177,10 @@ msgstr ""
 msgid "Browse"
 msgstr ""
 
+#: ink/reader/docpane.lua
+msgid "Browse files…"
+msgstr ""
+
 #: ink/view/imagebrowser.lua
 msgid "Browse images"
 msgstr ""
@@ -1183,6 +1205,10 @@ msgstr ""
 msgid "By name, or tick look inside pages to search typed and converted text too."
 msgstr ""
 
+#: ink/reader/notesview.lua
+msgid "By the notes"
+msgstr ""
+
 #: ink/penset.lua
 msgid "Calligraphy"
 msgstr ""
@@ -1192,6 +1218,7 @@ msgstr ""
 #: ink/cards/ui/cover.lua
 #: ink/reader/capture.lua
 #: ink/reader/cardsbook.lua
+#: ink/reader/docpane.lua
 #: ink/reader/notesview.lua
 #: ink/reader/roomtool.lua
 #: ink/ui/brushmaker.lua
@@ -1437,6 +1464,7 @@ msgstr ""
 #: ink/board/sheets.lua
 #: ink/cards/ui/base.lua
 #: ink/launcher.lua
+#: ink/reader/docpane.lua
 #: ink/reader/notesview.lua
 #: ink/reader/roomsui.lua
 #: ink/reader/roomtool.lua
@@ -1451,6 +1479,10 @@ msgstr ""
 #: ink/view/sync.lua
 #: ink/view/trash.lua
 msgid "Close"
+msgstr ""
+
+#: ink/reader/docpane.lua
+msgid "Close the document"
 msgstr ""
 
 #: ink/guide.lua
@@ -2102,6 +2134,10 @@ msgstr ""
 
 #: ink/view/overview.lua
 msgid "Do you also want to keep the notebooks as they are now?"
+msgstr ""
+
+#: ink/reader/notesview.lua
+msgid "Document"
 msgstr ""
 
 #: ink/view/receive.lua
@@ -2888,6 +2924,10 @@ msgstr ""
 msgid "Full resolution"
 msgstr ""
 
+#: ink/reader/notesview.lua
+msgid "Full width"
+msgstr ""
+
 #: ink/framecover.lua
 msgid "Fumed oak"
 msgstr ""
@@ -2936,6 +2976,7 @@ msgstr ""
 msgid "Ginkgo"
 msgstr ""
 
+#: ink/reader/docpane.lua
 #: ink/view/notebook.lua
 msgid "Go"
 msgstr ""
@@ -2979,11 +3020,13 @@ msgstr ""
 msgid "Go to page %s"
 msgstr ""
 
+#: ink/reader/docpane.lua
 #: ink/view/notebook.lua
 #, lua-format
 msgid "Go to page (1–%d)"
 msgstr ""
 
+#: ink/reader/docpane.lua
 #: ink/view/notebook.lua
 msgid "Go to page…"
 msgstr ""
@@ -3387,6 +3430,10 @@ msgid "Ink Away's icon in this bar opens a quick menu from any screen. It shows 
 msgstr ""
 
 #: main.lua
+msgid "Ink Away: a document beside the book"
+msgstr ""
+
+#: main.lua
 msgid "Ink Away: annotate the book"
 msgstr ""
 
@@ -3756,6 +3803,10 @@ msgstr ""
 
 #: ink/reader/roomsui.lua
 msgid "Lets a room start on any line, not only at a paragraph. Works on a private copy of the book; the book's file is never changed."
+msgstr ""
+
+#: ink/reader/docpane.lua
+msgid "Letter size"
 msgstr ""
 
 #: ink/actions.lua
@@ -4416,6 +4467,10 @@ msgstr ""
 msgid "No decks here."
 msgstr ""
 
+#: ink/reader/docpane.lua
+msgid "No documents here."
+msgstr ""
+
 #: ink/view/dialogs.lua
 msgid "No files or folders here."
 msgstr ""
@@ -4632,6 +4687,7 @@ msgstr ""
 msgid "Notebooks on this reader and in the cloud stay as they are. This reader stops syncing. You can connect again at any time."
 msgstr ""
 
+#: ink/reader/notesview.lua
 #: ink/view/stickers.lua
 msgid "Notes"
 msgstr ""
@@ -5011,6 +5067,7 @@ msgstr ""
 msgid "PNG images"
 msgstr ""
 
+#: ink/reader/docpane.lua
 #: ink/view/settings.lua
 msgid "Page"
 msgstr ""
@@ -5063,6 +5120,10 @@ msgstr ""
 
 #: ink/view/gestures.lua
 msgid "Page turn buttons"
+msgstr ""
+
+#: ink/reader/docpane.lua
+msgid "Page width"
 msgstr ""
 
 #: ink/view/export.lua
@@ -6159,6 +6220,10 @@ msgstr ""
 msgid "Slower than ordinary rooms: when a room needs a line without a mark yet, the book is loaded again, which takes a while in a big book."
 msgstr ""
 
+#: ink/reader/docpane.lua
+msgid "Smaller"
+msgstr ""
+
 #: ink/view/pencase.lua
 msgid "Smooths shaky lines. Higher values steady the stroke but trail your finger slightly."
 msgstr ""
@@ -6241,6 +6306,14 @@ msgstr ""
 #: ink/launcher.lua
 #: ink/reader/notesview.lua
 msgid "Split screen"
+msgstr ""
+
+#: ink/reader/docpane.lua
+msgid "Split screen settings…"
+msgstr ""
+
+#: main.lua
+msgid "Split screen: a document beside the book"
 msgstr ""
 
 #: main.lua
@@ -7172,6 +7245,10 @@ msgstr ""
 msgid "This book's notes"
 msgstr ""
 
+#: ink/reader/docpane.lua
+msgid "This book, at another place"
+msgstr ""
+
 #: ink/sync/errors.lua
 msgid "This cloud service does not offer that."
 msgstr ""
@@ -7179,6 +7256,10 @@ msgstr ""
 #: ink/view/sync.lua
 #, lua-format
 msgid "This copy of Ink Away is not registered with %1 yet. If you made an app of your own at the %1 developer site, enter its details to continue."
+msgstr ""
+
+#: ink/reader/docpane.lua
+msgid "This document can't be opened beside the book."
 msgstr ""
 
 #: ink/sync/errors.lua
@@ -7324,6 +7405,7 @@ msgid "Too many requests"
 msgstr ""
 
 #: ink/reader/inkview.lua
+#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Toolbar"
 msgstr ""
@@ -7744,6 +7826,10 @@ msgstr ""
 msgid "White sides"
 msgstr ""
 
+#: ink/reader/docpane.lua
+msgid "Whole page"
+msgstr ""
+
 #: ink/view/settings.lua
 msgid "Whole page on screen"
 msgstr ""
@@ -7819,6 +7905,10 @@ msgstr ""
 
 #: ink/view/stickers.lua
 msgid "Write on a note with the pen or the Text tool, and it moves with the note."
+msgstr ""
+
+#: ink/reader/docpane.lua
+msgid "Write on the book"
 msgstr ""
 
 #: ink/view/cards.lua

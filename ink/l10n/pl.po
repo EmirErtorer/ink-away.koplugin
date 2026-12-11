@@ -8197,3 +8197,63 @@ msgstr "Aby pisać w książce obok notatek, umieść notatki po prawej lub na d
 #: ink/actions.lua
 msgid "Add a page"
 msgstr "Dodaj stronę"
+
+msgid "A document beside the book"
+msgstr "Dokument obok książki"
+
+msgid "Another document, or another place in this one, beside the book. Its settings in split screen can show your notes with it."
+msgstr "Inny dokument albo inne miejsce tego, obok książki. W ustawieniach podzielonego ekranu można pokazać przy nim też notatki."
+
+msgid "Another document…"
+msgstr "Inny dokument…"
+
+msgid "Bigger"
+msgstr "Większe"
+
+msgid "Browse files…"
+msgstr "Przeglądaj pliki…"
+
+msgid "By the notes"
+msgstr "Przy notatkach"
+
+msgid "Close the document"
+msgstr "Zamknij dokument"
+
+msgid "Document"
+msgstr "Dokument"
+
+msgid "Full width"
+msgstr "Pełna szerokość"
+
+msgid "Ink Away: a document beside the book"
+msgstr "Ink Away: dokument obok książki"
+
+msgid "Letter size"
+msgstr "Rozmiar liter"
+
+msgid "No documents here."
+msgstr "Brak dokumentów."
+
+msgid "Page width"
+msgstr "Szerokość strony"
+
+msgid "Smaller"
+msgstr "Mniejsze"
+
+msgid "Split screen settings…"
+msgstr "Ustawienia podzielonego ekranu…"
+
+msgid "Split screen: a document beside the book"
+msgstr "Podzielony ekran: dokument obok książki"
+
+msgid "This book, at another place"
+msgstr "Ta książka, w innym miejscu"
+
+msgid "This document can't be opened beside the book."
+msgstr "Tego dokumentu nie można otworzyć obok książki."
+
+msgid "Whole page"
+msgstr "Cała strona"
+
+msgid "Write on the book"
+msgstr "Pisz na książce"

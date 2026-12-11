@@ -8197,3 +8197,63 @@ msgstr "Kitaba notlarının yanında yazmak için notları sağa ya da alta al (
 #: ink/actions.lua
 msgid "Add a page"
 msgstr "Sayfa ekle"
+
+msgid "A document beside the book"
+msgstr "Kitabın yanında bir belge"
+
+msgid "Another document, or another place in this one, beside the book. Its settings in split screen can show your notes with it."
+msgstr "Kitabın yanında başka bir belge ya da bu kitabın başka bir yeri. Bölünmüş ekran ayarlarından notlarını da yanında gösterebilirsin."
+
+msgid "Another document…"
+msgstr "Başka bir belge…"
+
+msgid "Bigger"
+msgstr "Büyüt"
+
+msgid "Browse files…"
+msgstr "Dosyalara göz at…"
+
+msgid "By the notes"
+msgstr "Notların yanında"
+
+msgid "Close the document"
+msgstr "Belgeyi kapat"
+
+msgid "Document"
+msgstr "Belge"
+
+msgid "Full width"
+msgstr "Tam genişlik"
+
+msgid "Ink Away: a document beside the book"
+msgstr "Ink Away: kitabın yanında bir belge"
+
+msgid "Letter size"
+msgstr "Harf boyutu"
+
+msgid "No documents here."
+msgstr "Burada belge yok."
+
+msgid "Page width"
+msgstr "Sayfa genişliği"
+
+msgid "Smaller"
+msgstr "Küçült"
+
+msgid "Split screen settings…"
+msgstr "Bölünmüş ekran ayarları…"
+
+msgid "Split screen: a document beside the book"
+msgstr "Bölünmüş ekran: kitabın yanında bir belge"
+
+msgid "This book, at another place"
+msgstr "Bu kitap, başka bir yerinde"
+
+msgid "This document can't be opened beside the book."
+msgstr "Bu belge kitabın yanında açılamıyor."
+
+msgid "Whole page"
+msgstr "Tüm sayfa"
+
+msgid "Write on the book"
+msgstr "Kitabın üstüne yaz"

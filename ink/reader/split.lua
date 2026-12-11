@@ -23,6 +23,9 @@ local Split = {
     SIDE = "inkaway_notes_split",
     FRAC = "inkaway_notes_split_frac",
     BAR = "inkaway_notes_split_bar",
+    -- with a document beside the book too: the toolbar along the divider, the
+    -- screen's whole width (or height), over the document and the notes both
+    WIDE = "inkaway_notes_split_bar_wide",
     LR = "inkaway_notes_split_lr",
 }
 local FRAC_MIN, FRAC_MAX = 0.25, 0.75

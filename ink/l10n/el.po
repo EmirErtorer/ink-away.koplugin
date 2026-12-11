@@ -8197,3 +8197,63 @@ msgstr "Για να γράψεις στο βιβλίο δίπλα στις ση�
 #: ink/actions.lua
 msgid "Add a page"
 msgstr "Προσθήκη σελίδας"
+
+msgid "A document beside the book"
+msgstr "Ένα έγγραφο δίπλα στο βιβλίο"
+
+msgid "Another document, or another place in this one, beside the book. Its settings in split screen can show your notes with it."
+msgstr "Ένα άλλο έγγραφο, ή άλλο σημείο αυτού, δίπλα στο βιβλίο. Οι ρυθμίσεις του διαχωρισμού οθόνης μπορούν να δείξουν και τις σημειώσεις σου."
+
+msgid "Another document…"
+msgstr "Άλλο έγγραφο…"
+
+msgid "Bigger"
+msgstr "Μεγαλύτερα"
+
+msgid "Browse files…"
+msgstr "Περιήγηση αρχείων…"
+
+msgid "By the notes"
+msgstr "Δίπλα στις σημειώσεις"
+
+msgid "Close the document"
+msgstr "Κλείσιμο εγγράφου"
+
+msgid "Document"
+msgstr "Έγγραφο"
+
+msgid "Full width"
+msgstr "Σε όλο το πλάτος"
+
+msgid "Ink Away: a document beside the book"
+msgstr "Ink Away: ένα έγγραφο δίπλα στο βιβλίο"
+
+msgid "Letter size"
+msgstr "Μέγεθος γραμμάτων"
+
+msgid "No documents here."
+msgstr "Δεν υπάρχουν έγγραφα εδώ."
+
+msgid "Page width"
+msgstr "Πλάτος σελίδας"
+
+msgid "Smaller"
+msgstr "Μικρότερα"
+
+msgid "Split screen settings…"
+msgstr "Ρυθμίσεις διαχωρισμού οθόνης…"
+
+msgid "Split screen: a document beside the book"
+msgstr "Διαχωρισμός οθόνης: ένα έγγραφο δίπλα στο βιβλίο"
+
+msgid "This book, at another place"
+msgstr "Αυτό το βιβλίο, σε άλλο σημείο"
+
+msgid "This document can't be opened beside the book."
+msgstr "Αυτό το έγγραφο δεν μπορεί να ανοίξει δίπλα στο βιβλίο."
+
+msgid "Whole page"
+msgstr "Ολόκληρη σελίδα"
+
+msgid "Write on the book"
+msgstr "Γράψε πάνω στο βιβλίο"

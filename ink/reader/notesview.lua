@@ -38,6 +38,7 @@ local Search = require("ink/search")
 local Split = require("ink/reader/split")
 local Storage = require("ink/storage")
 local VBar = require("ink/reader/vbar")
+local DocPane = require("ink/reader/docpane")
 
 local Screen = Device.screen
 
@@ -57,6 +58,7 @@ local NotesView = InkAwayView:extend{
 local PAGE_SETTING = "inkaway_notes_split_page"
 
 Split.into(NotesView)
+DocPane.into(NotesView)   -- (a document beside the book, with the notes or alone)
 
 -- The window uses the narrow toolbar; once full screen, the canvas's own.
 NotesView.buildVBar = VBar.buildVBar
@@ -109,19 +111,47 @@ end
 -- another shape then stays empty).
 function NotesView:layoutSplit()
     local strip = Screen:scaleBySize(30)
-    local _book, panel = self:splitRects()
-    local bar = self:splitBarSide()
-    local across = bar == "top" or bar == "bottom"
-    self._panel_h = across and panel.w or panel.h
-    self._split_bar = bar
-    self:buildToolbar()
-    local t = self._vb_thick
-    local room = { x = panel.x, y = panel.y, w = panel.w, h = panel.h }
-    self._bar_x, self._bar_y = panel.x, panel.y
-    if bar == "left" then room.x, room.w = room.x + t, room.w - t
-    elseif bar == "right" then self._bar_x = panel.x + panel.w - t; room.w = room.w - t
-    elseif bar == "top" then room.y, room.h = room.y + t, room.h - t
-    else self._bar_y = panel.y + panel.h - t; room.h = room.h - t end
+    local _book, other = self:splitRects()
+    -- with a document: its part, and the notes' (a quarter of the screen each);
+    -- a document alone takes it all, and the notes are laid out under it unseen
+    -- (the toolbar along the divider over both, when chosen: next to the book,
+    --  so writing on the book can take its place, see Book:annotate)
+    local wide = self._side_doc ~= nil and self:hasNotes() and self:getSetting(Split.WIDE) == "wide"
+    self._bar_wide = wide or nil
+    self._bar_strip = nil
+    local doc_r, panel, gap, bar, t, room
+    if wide then
+        bar = self.split == "bottom" and "top" or (self.split == "left" and "right" or "left")
+        local across = bar == "top"
+        self._panel_h = across and other.w or other.h
+        self._split_bar = bar
+        self:buildToolbar()
+        t = math.min(self._vb_thick, across and math.floor(other.h / 4) or math.floor(other.w / 4))
+        local rest = { x = other.x, y = other.y, w = other.w, h = other.h }
+        self._bar_x, self._bar_y = other.x, other.y
+        if bar == "top" then rest.y, rest.h = rest.y + t, rest.h - t
+        elseif bar == "left" then rest.x, rest.w = rest.x + t, rest.w - t
+        else self._bar_x = other.x + other.w - t; rest.w = rest.w - t end
+        self._bar_strip = { x = self._bar_x, y = self._bar_y, w = across and other.w or t, h = across and t or other.h }
+        doc_r, panel, gap = self:sideRects(rest)
+        room = { x = panel.x, y = panel.y, w = panel.w, h = panel.h }
+    else
+        doc_r, panel, gap = self:sideRects(other)
+        panel = panel or doc_r
+        bar = self:splitBarSide()
+        if doc_r and self:hasNotes() then bar = panel.h > panel.w and "left" or "top" end
+        local across = bar == "top" or bar == "bottom"
+        self._panel_h = across and panel.w or panel.h
+        self._split_bar = bar
+        self:buildToolbar()
+        t = self._vb_thick
+        room = { x = panel.x, y = panel.y, w = panel.w, h = panel.h }
+        self._bar_x, self._bar_y = panel.x, panel.y
+        if bar == "left" then room.x, room.w = room.x + t, room.w - t
+        elseif bar == "right" then self._bar_x = panel.x + panel.w - t; room.w = room.w - t
+        elseif bar == "top" then room.y, room.h = room.y + t, room.h - t
+        else self._bar_y = panel.y + panel.h - t; room.h = room.h - t end
+    end
     self._panel = { x = panel.x, y = panel.y, w = panel.w, h = panel.h }
     self._strip = { x = room.x, y = room.y, w = room.w, h = strip }
     local pad = Screen:scaleBySize(6)
@@ -137,6 +167,10 @@ function NotesView:layoutSplit()
     self.view.zoom = math.max(self.zoom_min, self.view.area_w / self.view.canvas_w)
     InkGeom.clampPan(self.view)
     self[1] = self.toolbar
+    if doc_r then
+        if self:docOnly() then self[1] = nil end   -- (no notes, no toolbar)
+        self:placeDocPane(doc_r, self:hasNotes() and gap or nil)
+    end
 end
 
 -- The window: the toolbar, then the strip over the page shown whole, centred
@@ -205,7 +239,9 @@ function NotesView:buildToolbar()
         table.insert(specs, { id = "annotate", icon = "pdfpen", cb = function() self:writeOnBook() end })
         table.insert(specs, { id = "settings", icon = "menu", cb = function() self:openSplitSheet() end })
     end
-    table.insert(specs, { id = "split", icon = "split", cb = function() self:toggleSplit() end })
+    -- (held: a document beside the book too, see ink/reader/docpane.lua)
+    table.insert(specs, { id = "split", icon = "split", cb = function() self:toggleSplit() end,
+        hold = function() self:holdSplit() end })
     table.insert(specs, { id = "full", icon = "fullscreen", cb = function() self:expand() end })
     table.insert(specs, { id = "exit", icon = "exit", cb = function() self:closeCanvas() end })
     self:buildVBar(specs, self._panel_h or self.screen_h, self.split and self._split_bar or nil)
@@ -253,16 +289,41 @@ function NotesView:panByScreen(...)
     if not self.floating or self.split then return InkAwayView.panByScreen(self, ...) end
 end
 
+-- Beside the book with a document: the document's part painted too, whenever the
+-- notes' chrome is, or it turned; a document alone is all there is.
+function NotesView:paintTo(bb, x, y)
+    if self:docOnly() then
+        self:paintDivider(bb, x, y, nil, false)
+        if self._divider_frac then self:paintDivider(bb, x, y, self._divider_frac, true) end
+        self:paintDocPane(bb, x, y)
+        self._doc_dirty = false
+        return
+    end
+    local pane = self.split and self._side_doc
+    local chrome = self._full_blit or self._paint_all or not (self._blit_rect or self._area_only)
+    InkAwayView.paintTo(self, bb, x, y)
+    if pane and (chrome or self._doc_dirty) then self:paintDocPane(bb, x, y) end
+    self._doc_dirty = false
+end
+
+-- A document alone beside the book: nothing of the notes to draw on.
+function NotesView:inArea(x, y)
+    if self:docOnly() then return false end
+    return InkAwayView.inArea(self, x, y)
+end
+
 -- No floating buttons in the window; beside the book, the app's zoom pill and
 -- Pan button, in the notes' corner (their side as set in the app).
 local SPLIT_FABS = { zoom = true, pan = true }
 function NotesView:fabRect(which)
     if self.floating and not (self.split and SPLIT_FABS[which]) then return nil end
+    if self:docOnly() then return nil end
     return InkAwayView.fabRect(self, which)
 end
 
 function NotesView:fabHit(px, py)
     if self.floating and not self.split then return nil end
+    if self:docOnly() then return nil end
     return InkAwayView.fabHit(self, px, py)
 end
 
@@ -304,6 +365,9 @@ function NotesView:paintSurround(bb, x, y)
             if ax0 > p.x then bb:paintRect(x + p.x, y + ay0, ax0 - p.x, ay1 - ay0, white) end
             if ax1 < p.x + p.w then bb:paintRect(x + ax1, y + ay0, p.x + p.w - ax1, ay1 - ay0, white) end
         end
+        -- (the toolbar along the divider: on white, whatever was there before)
+        local bs = self._bar_strip
+        if bs then bb:paintRect(x + bs.x, y + bs.y, bs.w, bs.h, Blitbuffer.COLOR_WHITE) end
         self:paintDivider(bb, x, y, nil, false)
         if self._divider_frac then self:paintDivider(bb, x, y, self._divider_frac, true) end
     else
@@ -436,6 +500,7 @@ function NotesView:setSplit(side, force)
     self:flushPending()
     self:resetLasso()
     local book = self.book
+    if side and not self.split then self:restoreSide() end
     if side then
         local area = self:splitRects(side)
         if not book:setReaderArea(area.w, area.h, area.x) then
@@ -446,6 +511,9 @@ function NotesView:setSplit(side, force)
         self.split = side
         self:applySplitPage(side)
     else
+        -- (the window shows the notes alone: the document is kept to come back to)
+        if self._side_doc then self:closeSideDoc() end
+        self._side_mode = nil
         book:setReaderArea(nil)
         self.split = nil
         self:restoreSplitPage()
@@ -456,6 +524,22 @@ function NotesView:setSplit(side, force)
     self:relayout()
     self._paint_all = true
     UIManager:setDirty(side and "all" or self, "full")
+end
+
+-- Entering split screen: what was beside the book last comes back with it (the
+-- notes and a document both; a document alone when asked for, see Book:openNotes).
+function NotesView:restoreSide()
+    local want = self._want_side
+    self._want_side = nil
+    local s = self:savedSide()
+    local mode = want or (s and s.mode == DocPane.BOTH and DocPane.BOTH) or DocPane.NOTES
+    if mode == DocPane.NOTES then return end
+    local path = s and s.path
+    if path and self:openSideDoc(path) then
+        self._side_mode = mode
+    else
+        UIManager:nextTick(function() if not self.closing and self.split then self:chooseSideDoc(mode) end end)
+    end
 end
 
 -- Beside the book: write on it (annotation mode on its part of the screen, the
@@ -497,19 +581,45 @@ function NotesView:openSplitSheet()
         local VerticalGroup = require("ui/widget/verticalgroup")
         local g = VerticalGroup:new{ align = "left",
             self:sheetTitle(_("Split screen"), content_w, _("Close"), close), vspan(10) }
-        -- the notebook: the book's notes, or any other of the library
-        table.insert(g, self:sheetLabel(_("Notebook"), true))
+        -- what goes beside the book: the notes, a document, or both
+        local mode = self:sideMode()
+        table.insert(g, self:sheetLabel(_("Beside the book"), true))
         table.insert(g, vspan(6))
-        table.insert(g, pair(
-            self:actionButton(_("This book's notes"), half, function() close(); self:useNotebook(nil) end,
-                not self.other_path, nil, "booknotes"),
-            self:actionButton(self.other_path and Storage.stem(self.other_path) or _("Another notebook\u{2026}"), half,
-                function() close(); self:chooseOtherNotebook() end, self.other_path ~= nil, nil, "notebook")))
+        table.insert(g, self:segmentedRow(
+            { { "notes", _("Notes") }, { "doc", _("Document") }, { "both", _("Both") } }, mode, content_w,
+            function(v) close(); self:setSideMode(v) end))
+        if self._side_doc then
+            table.insert(g, vspan(8))
+            table.insert(g, self:actionButton(self._side_doc:title(), content_w, function() close(); self:chooseSideDoc() end,
+                false, nil, "file"))
+            if self:hasNotes() then
+                -- the toolbar over the document and the notes, along the divider
+                table.insert(g, vspan(8))
+                table.insert(g, self:labelledRow(_("Toolbar"),
+                    { { "notes", _("By the notes") }, { "wide", _("Full width") } },
+                    self:getSetting(Split.WIDE) == "wide" and "wide" or "notes",
+                    content_w, relay(function(v) self:setSetting(Split.WIDE, v) end)))
+            end
+        end
         table.insert(g, vspan(14))
+        -- the notebook: the book's notes, or any other of the library
+        if self:hasNotes() then
+            table.insert(g, self:sheetLabel(_("Notebook"), true))
+            table.insert(g, vspan(6))
+            table.insert(g, pair(
+                self:actionButton(_("This book's notes"), half, function() close(); self:useNotebook(nil) end,
+                    not self.other_path, nil, "booknotes"),
+                self:actionButton(self.other_path and Storage.stem(self.other_path) or _("Another notebook\u{2026}"), half,
+                    function() close(); self:chooseOtherNotebook() end, self.other_path ~= nil, nil, "notebook")))
+            table.insert(g, vspan(14))
+        end
         for i, w in ipairs(self:splitLayoutRows(content_w, relay, _("Notes side"))) do
             if i > 1 then table.insert(g, vspan(12)) end
             table.insert(g, w)
         end
+        local notes_rows = self:hasNotes()
+        -- (with a document beside them, the toolbar runs along the notes' longer side)
+        if notes_rows and not self._side_doc then
         table.insert(g, vspan(12))
         -- (four sides: a row of their own, so each name fits)
         table.insert(g, self:sheetLabel(_("Toolbar side"), true))
@@ -517,12 +627,14 @@ function NotesView:openSplitSheet()
         table.insert(g, self:segmentedRow(
             { { "top", _("Top") }, { "left", _("Left") }, { "right", _("Right") }, { "bottom", _("Bottom") } },
             self:splitBarSide(), content_w, relay(function(v) self:setSetting(Split.BAR, v) end)))
-        if self:canTurnPage() then
+        end
+        if notes_rows and self:canTurnPage() then
             table.insert(g, vspan(12))
             table.insert(g, self:labelledRow(_("Notes page"),
                 { { "portrait", _("Portrait") }, { "landscape", _("Landscape") } },
                 self:splitPageClass(), content_w, relay(function(v) self:setSetting(PAGE_SETTING, v) end)))
         end
+        if notes_rows then
         table.insert(g, vspan(12))
         table.insert(g, self:labelledRow(_("Zoom and Pan buttons"),
             { { "right", _("Right") }, { "left", _("Left") }, { "hidden", _("Hidden") } }, self.fab_side, content_w,
@@ -533,6 +645,7 @@ function NotesView:openSplitSheet()
                 UIManager:setDirty(self, "ui")
                 self:rebuildSheet(field)
             end))
+        end
         table.insert(g, vspan(8))
         table.insert(g, self:sheetHint(_("Hold the line between the book and the notes, then drag it to give either more room."), content_w, 14))
         table.insert(g, vspan(14))
@@ -598,7 +711,9 @@ end
 
 -- Beside the book, the book's part takes its own touches.
 function NotesView:onGesture(ev)
+    if self.floating and self:docPaneGesture(ev) then return true end
     if self.floating and self:splitGesture(ev) then return true end
+    if self:docOnly() then return true end   -- (nothing else there)
     local base = InkAwayView.onGesture   -- (KOReader's InputContainer dispatching)
     return base and base(self, ev)
 end
@@ -856,7 +971,7 @@ function NotesView:expand()
     self:flushPending()
     self:resetLasso()
     self.floating = false
-    self._bar_x, self._bar_y = nil, nil
+    self._bar_x, self._bar_y, self._bar_strip, self._bar_wide = nil, nil, nil, nil
     if self.behind_bb then self.behind_bb:free(); self.behind_bb = nil end
     self:freeStrip()
     InkAwayView.initLayout(self, self.screen_w, self.screen_h)
@@ -870,6 +985,7 @@ function NotesView:expand()
 end
 
 function NotesView:onCloseWidget()
+    if self._side_doc then pcall(self.closeSideDoc, self) end
     local book = self.book
     if book and book._notes_view == self then book._notes_view = nil end   -- first (see ReaderInkView)
     if self.split and book then

@@ -1374,5 +1374,89 @@ do
     Accent.free = real
 end
 
+-- Two pages set aside beside something (ink/reader/spreadpause.lua): Ink Away's
+-- and the MuPDF plugin's, back after; a choice made meanwhile stands.
+do
+    local SpreadPause = require("ink/reader/spreadpause")
+    local applied = {}
+    local function fakeTwo(mode)
+        return { mode = mode, apply = function(t, redo) applied[#applied + 1] = t.mode .. (redo and "!" or "") end }
+    end
+    local saved = {}
+    local relaid = 0
+    -- (as an instance of the plugin: its methods come from its class)
+    local plugin = setmetatable({}, { __index = { save = function(_p, k, v) saved[k] = v end,
+        relayout = function() relaid = relaid + 1 end } })
+    local ui = { document = { _mupdftwopage_installed = true, configurable = { twopage = "on" } },
+        doc_settings = { saveSetting = function(_d, k, v) saved[k] = v end } }
+    ui.mupdftwopage = plugin
+    local two = fakeTwo("always")
+    local st = SpreadPause.pause(ui, two)
+    ok(st and two.mode == "off" and ui.document.configurable.twopage == "off" and relaid == 1,
+        "two pages: both set aside beside something")
+    SpreadPause.save(ui, st)
+    ok(saved.kopt_twopage == "on", "two pages: the book's choice is saved meanwhile, not off")
+    SpreadPause.resume(ui, two, st)
+    ok(two.mode == "always" and ui.document.configurable.twopage == "on" and relaid == 2,
+        "two pages: both back after")
+    ok(rawget(plugin, "save") == nil, "two pages: the plugin's own save put back")
+    -- chosen meanwhile: kept
+    st = SpreadPause.pause(ui, two)
+    two.mode = "off"; two._paused = nil              -- (as TwoPage:setMode does)
+    plugin:save("kopt_twopage", "off")                -- (as the plugin does when the reader picks)
+    SpreadPause.save(ui, st)
+    ok(saved.kopt_twopage == "off", "two pages: a choice made meanwhile is what is saved")
+    SpreadPause.resume(ui, two, st)
+    ok(two.mode == "off" and ui.document.configurable.twopage == "off", "two pages: a choice made meanwhile stands")
+    ok(SpreadPause.pause({ document = {} }, fakeTwo("off")) == nil, "two pages: nothing to set aside on one page")
+end
+
+-- A document beside the book (ink/reader/docpane.lua): its part and the notes'
+-- never overlap, side by side in a wide part and one above the other in a tall one.
+do
+    local DocPane = require("ink/reader/docpane")
+    local function apart(a, b)
+        return a.x + a.w <= b.x or b.x + b.w <= a.x or a.y + a.h <= b.y or b.y + b.h <= a.y
+    end
+    for _i, other in ipairs({ { x = 0, y = 740, w = 1072, h = 708 }, { x = 549, y = 0, w = 523, h = 1448 },
+            { x = 0, y = 0, w = 523, h = 1448 } }) do
+        local self = setmetatable({ _side_mode = "both", _side_doc = {} }, { __index = DocPane })
+        local d, n, g = DocPane.sideRects(self, other)
+        local wide = other.w > other.h
+        ok(d and n and g and apart(d, n), "document beside the book: its part and the notes' apart")
+        ok(d.x >= other.x and n.x + n.w <= other.x + other.w and d.y >= other.y and n.y + n.h <= other.y + other.h,
+            "document beside the book: both inside the part beside the book")
+        ok(wide and (d.y == n.y and d.x < n.x) or (not wide and d.x == n.x and d.y < n.y),
+            "document beside the book: side by side when wide, stacked when tall")
+        self._side_mode = "doc"
+        local d2, n2 = DocPane.sideRects(self, other)
+        ok(d2 == other and n2 == nil, "a document alone takes the whole part")
+        self._side_mode = "notes"
+        local d3, n3 = DocPane.sideRects(self, other)
+        ok(d3 == nil and n3 == other, "the notes alone take the whole part")
+    end
+end
+
+-- The document's pages (ink/reader/sidedoc.lua), against a stand-in document: a
+-- page fitted whole or by width, turned down a tall page first, kept in range.
+do
+    local SideDoc = require("ink/reader/sidedoc")
+    local doc = { getPageCount = function() return 3 end,
+        getNativePageDimensions = function() return { w = 600, h = 800 } end }
+    local d = setmetatable({ doc = doc, w = 300, h = 300, page = 1, y = 0, fit = SideDoc.FIT_PAGE }, SideDoc)
+    local v = d:pageView()
+    ok(v.w <= 300 and v.h <= 300 and v.h == 300, "side document: a whole page fits its part")
+    ok(d:turn(1) and d.page == 2 and d:turn(1) and d.page == 3 and not d:turn(1), "side document: turns, and stops at the end")
+    d:setFit(SideDoc.FIT_WIDTH)
+    v = d:pageView()
+    ok(v.w == 300 and v.h == 400, "side document: as wide as its part")
+    d.page = 1
+    ok(d:turn(1) and d.page == 1 and d.y > 0, "side document: down a tall page before the next")
+    ok(d:turn(1) and d.page == 2 and d.y == 0, "side document: then the next page, from its top")
+    ok(d:turn(-1) and d.page == 1 and d.y > 0, "side document: back to the bottom of the page before")
+    ok(not d:gotoPage(1) and d:gotoPage(99) and d.page == 3, "side document: a page out of range goes to the last")
+    ok(not d:changeFont(2), "side document: no letter size on a fixed page")
+end
+
 print(("readerview: %d checks, %d failures"):format(checks, failures))
 os.exit(failures == 0 and 0 or 1)

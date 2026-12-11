@@ -8197,3 +8197,63 @@ msgstr "Чтобы писать в книге рядом с заметками, 
 #: ink/actions.lua
 msgid "Add a page"
 msgstr "Добавить страницу"
+
+msgid "A document beside the book"
+msgstr "Документ рядом с книгой"
+
+msgid "Another document, or another place in this one, beside the book. Its settings in split screen can show your notes with it."
+msgstr "Другой документ или другое место этого рядом с книгой. В настройках разделённого экрана рядом можно показать и заметки."
+
+msgid "Another document…"
+msgstr "Другой документ…"
+
+msgid "Bigger"
+msgstr "Крупнее"
+
+msgid "Browse files…"
+msgstr "Обзор файлов…"
+
+msgid "By the notes"
+msgstr "У заметок"
+
+msgid "Close the document"
+msgstr "Закрыть документ"
+
+msgid "Document"
+msgstr "Документ"
+
+msgid "Full width"
+msgstr "Во всю ширину"
+
+msgid "Ink Away: a document beside the book"
+msgstr "Ink Away: документ рядом с книгой"
+
+msgid "Letter size"
+msgstr "Размер букв"
+
+msgid "No documents here."
+msgstr "Здесь нет документов."
+
+msgid "Page width"
+msgstr "По ширине страницы"
+
+msgid "Smaller"
+msgstr "Мельче"
+
+msgid "Split screen settings…"
+msgstr "Настройки разделённого экрана…"
+
+msgid "Split screen: a document beside the book"
+msgstr "Разделённый экран: документ рядом с книгой"
+
+msgid "This book, at another place"
+msgstr "Эта книга, в другом месте"
+
+msgid "This document can't be opened beside the book."
+msgstr "Этот документ нельзя открыть рядом с книгой."
+
+msgid "Whole page"
+msgstr "Вся страница"
+
+msgid "Write on the book"
+msgstr "Писать на книге"

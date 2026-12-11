@@ -72,8 +72,9 @@ end
 -- the notes are theirs, and the toolbar covers its place.
 function ReaderInkView:paintSurround(bb, x, y)
     if self.page_rect then
-        -- (in the notes' toolbar's place: their buttons cleared from under it)
-        if self.bar_side and self.toolbar and not self._toolbar_hidden then
+        -- (in the notes' toolbar's place: their buttons cleared from under it;
+        --  inside the book: on white, as over the whole screen)
+        if self.toolbar and not self._toolbar_hidden then
             local sz = self.toolbar:getSize()
             bb:paintRect(x + (self._bar_x or 0), y + (self._bar_y or 0), sz.w, sz.h, Blitbuffer.COLOR_WHITE)
         end
