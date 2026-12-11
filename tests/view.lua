@@ -5063,6 +5063,42 @@ do
         op.h = 30
         return op
     end
+    -- a text box picked alone: Edit opens it for typing after its last word, Format
+    -- with all of it selected, and closing it brings the lasso back
+    do
+        local note = textOp(120, 320)
+        -- (no keyboard or sheets in the stand-ins)
+        local real = { view.showTextKeyboard, view.hideTextKeyboard, view.openTextFormatMenu,
+            view.ensureCaretVisible, view.refreshTextBox }
+        local menus = 0
+        view.showTextKeyboard, view.hideTextKeyboard = function() end, function() end
+        view.ensureCaretVisible, view.refreshTextBox = function() end, function() end   -- (need fonts)
+        view.openTextFormatMenu = function() menus = menus + 1 end
+        view.canvas:setOps({ { kind = "ink", width = 4, alpha = 255, pts = { 500, 500, 600, 600 } }, note })
+        view:setTool("lasso")
+        view:selectOps({ 2 }, "lasso")
+        view:selEditText(false)
+        ok(view.tool == "text" and view.editing_text ~= nil and view.editing_idx == 2, "text from the lasso: Edit opens the box")
+        ok(view.selection == nil and view.text_cur.o == 4 and not view:textHasSel(), "text from the lasso: the caret is after its last word")
+        view:textAddChars("s")
+        view:finishTextEdit(true)
+        ok(view.tool == "lasso" and view.editing_text == nil, "text from the lasso: closing the box brings the lasso back")
+        ok(Text.paraText(view.canvas.ops[2].paras[1]) == "notes", "text from the lasso: what was typed is kept")
+        view:selectOps({ 2 }, "lasso")
+        view:selEditText(true)
+        ok(view.editing_text ~= nil and view:textHasSel() and view.text_sel.a.o == 0 and view.text_sel.b.o == 5,
+            "text from the lasso: Format selects all of it")
+        ok(menus == 1, "text from the lasso: and opens the format menu")
+        view:setTool("pen")
+        ok(view.tool == "pen" and view.editing_text == nil, "text from the lasso: a tool picked meanwhile stays")
+        view:setTool("lasso")
+        view:selectOps({ 1 }, "lasso")
+        view:selEditText(false)
+        ok(view.editing_text == nil and view.tool == "lasso", "text from the lasso: nothing for what is not a text box")
+        view:clearSelection()
+        view.showTextKeyboard, view.hideTextKeyboard, view.openTextFormatMenu = real[1], real[2], real[3]
+        view.ensureCaretVisible, view.refreshTextBox = real[4], real[5]
+    end
     -- an ellipse looped close round its outline: its box corners lie outside the loop
     view.canvas:setOps({ { kind = "shape", shape = "ellipse", width = 3, alpha = 255, pts = { 100, 100, 300, 200 } } })
     loop(90, 92, 310, 208)

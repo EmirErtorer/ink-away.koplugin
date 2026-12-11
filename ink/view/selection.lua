@@ -628,6 +628,29 @@ function InkAwayView:selToFront()
     self:repaintCanvasBoxes({ sel.bbox }, self:selNeedsFullCompose(moved))
 end
 
+-- A text box picked alone with the lasso: open it as the Text tool would, to type
+-- in (the caret after its last word) or, with `format`, with all of it selected
+-- and the format menu up. The tool in hand comes back when the box is closed
+-- (see finishTextEdit).
+function InkAwayView:selEditText(format)
+    local sel = self.selection
+    local op = sel and #sel.idxs == 1 and self.canvas.ops[sel.idxs[1]]
+    if not (op and op.kind == "text") then return end
+    local back = self.tool
+    self:closeSelectionMenu()
+    self:setTool("text")   -- (lets go of the selection)
+    local idx
+    for i, o in ipairs(self.canvas.ops) do if o == op then idx = i; break end end
+    if not idx then return end
+    if back ~= "text" then self._text_back_tool = back end
+    local last = #op.paras
+    self:startTextEdit(op, { p = last, o = Text.paraLen(op.paras[last]) }, false, idx)
+    if format and self.editing_text then
+        self:textSelectAll()
+        self:openTextFormatMenu()
+    end
+end
+
 -- Duplicate the selection a little down and right (a grid step with the grid
 -- on); the copies become the selection.
 function InkAwayView:selDuplicate()
@@ -797,6 +820,10 @@ function InkAwayView:openSelectionMenu(panel)
             if self:selectionHasWriting() then
                 add(self:actionButton(_("Convert to text"), content_w, function()
                     self:closeSelectionMenu(); self:convertSelectionToText() end, true, "small"))
+            end
+            if k.n == 1 and k.text == 1 then   -- a text box alone: its words and their look
+                add(row({ act(_("Edit"), function() self:selEditText(false) end),
+                          act(_("Format"), function() self:selEditText(true) end) }))
             end
             add(row({ act(_("Cut"), function() self:closeSelectionMenu(); self:selCopy(true) end),
                       act(_("Copy"), function() self:selCopy(false) end),
