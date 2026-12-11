@@ -687,8 +687,8 @@ function InkAwayView:selToBack()
     local ops = self.canvas.ops
     local floor = 1
     if self.canvas.layers then
-        local layer = ops[idxs[1]].layer
-        while floor < idxs[1] and ops[floor].layer ~= layer do floor = floor + 1 end
+        local layer = Layers.of(ops[idxs[1]])
+        while floor < idxs[1] and Layers.of(ops[floor]) ~= layer do floor = floor + 1 end
     end
     local b = sel.bbox
     for i = idxs[#idxs] - 1, floor, -1 do
