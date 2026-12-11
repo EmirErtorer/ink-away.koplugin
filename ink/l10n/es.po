@@ -7330,6 +7330,7 @@ msgid "To a phone or computer"
 msgstr "A un teléfono o computadora"
 
 #: ink/board/sheets.lua
+#: ink/view/selection.lua
 msgid "To back"
 msgstr "Enviar al fondo"
 

@@ -7283,6 +7283,7 @@ msgid "To a phone or computer"
 msgstr ""
 
 #: ink/board/sheets.lua
+#: ink/view/selection.lua
 msgid "To back"
 msgstr ""
 
