@@ -194,6 +194,7 @@ function Source:delete(e)
     AnnIndex.save(self.sidecar, idx)
     pcall(AnnIndex.note, settingsDir(), self.file, { title = self.title, authors = self.authors,
         n = #idx.entries, sidecar = self.sidecar, t = os.time() })
+    if #idx.entries == 0 then pcall(function() require("ink/annot/covers").forget(self.file) end) end
     self:reload()
     return true
 end

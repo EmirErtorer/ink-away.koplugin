@@ -376,6 +376,17 @@ function M:annRegister(n)
     if not title or title == "" then title = file:match("([^/]+)%.[^./]*$") or file end
     pcall(AnnIndex.note, settingsDir(), file, {
         title = title, authors = props.authors, n = n, sidecar = self.sidecar, t = os.time() })
+    -- its cover for the Books tab, if KOReader keeps none (a moment later, not
+    -- while writing); and none kept once nothing is left
+    local Covers = require("ink/annot/covers")
+    if n == 0 then
+        Covers.forget(file)
+    elseif not self._cover_checked then
+        self._cover_checked = true
+        require("ui/uimanager"):scheduleIn(2, function()
+            if not self._closed then Covers.capture(ui) end
+        end)
+    end
 end
 
 -- The pages shown now were painted (Book:paintInk): any of their items with no

@@ -20,6 +20,7 @@ local AnnIndex = require("ink/reader/annindex")
 local Base = require("ink/cards/ui/base")
 local Look = require("ink/cards/look")
 local Preview = require("ink/annot/preview")
+local Covers = require("ink/annot/covers")
 local Source = require("ink/annot/source")
 
 local S = Look.S
@@ -54,6 +55,9 @@ local Browser = Base:extend{
     name = "inkaway_annotations",
     sources = nil,     -- { Source, ... }
     scope = "book",    -- "book": one book, grouped by chapter; "all": every book
+    tab = "books",     -- every book: "books" (their covers) or "cards" (every annotation)
+    book_src = nil,    -- the book chosen on the Books tab (its view has a way back)
+    bpage = 1,         -- the Books tab's screen
     book = nil,        -- the Book open in the reader, if any
     file = nil,        -- the one book shown, when not open
     kind = nil,        -- the kind of annotation shown, or all
@@ -73,22 +77,29 @@ end
 function Browser:load()
     if self.scope == "all" then
         self.sources = Source.all(self.book)
+    elseif self.book_src then
+        self.sources = { self.book_src }
     elseif self.book then
         self.sources = { Source.fromBook(self.book) }
     else
         self.sources = { Source.fromFile(self.file) }
     end
     self.entries, self.pending = {}, 0
+    -- (the Books tab needs only each book's count: the list of every book has it)
+    local books_only = self.scope == "all" and self.tab == "books"
     for _i, src in ipairs(self.sources) do
+        if books_only and not src.book then goto continue end
         local list, pending = src:entries()
         for _j, e in ipairs(list) do self.entries[#self.entries + 1] = e end
         self.pending = self.pending + (pending or 0)
+        ::continue::
     end
+    if books_only then self.entries, self.pending = {}, 0 end
     self.counts = AnnIndex.counts(self.entries)
     if self.kind and not self.counts.kinds[self.kind] then self.kind = nil end
     self.layout_for = nil
     -- the open book: its ink not grouped yet is grouped now, and the cards follow
-    if self.book and self.pending > 0 and not self._filling then
+    if self.book and self.scope ~= "all" and not self.book_src and self.pending > 0 and not self._filling then
         self._filling = true
         self.book:annBackfill(function()
             self._filling = false
@@ -208,7 +219,7 @@ end
 ------------------------------------------------------------------------------
 
 function Browser:title()
-    if self.scope == "all" then return _("All annotations"), nil end
+    if self.scope == "all" then return _("Annotations"), nil end
     local src = self.sources[1]
     return _("Annotations"), src and src.title
 end
@@ -216,20 +227,23 @@ end
 function Browser:draw(bb, x, y, keeps)
     local sw, sh, pad = self.sw, self.sh, self.pad
     local title, subtitle = self:title()
-    local actions = {
-        { nil, function() self:askSearch() end, icon = "search" },
-        { nil, function() self:previewSheet() end, icon = "sliders" },
-    }
-    if self.book or self.scope == "all" then
-        -- one book or every book
-        if self.scope == "all" and (self.book or self.file) then
-            table.insert(actions, 1, { _("This book"), function() self:setScope("book") end })
-        elseif self.scope ~= "all" then
-            table.insert(actions, 1, { _("All books"), function() self:setScope("all") end })
-        end
+    local actions = { { nil, function() self:askSearch() end, icon = "search" } }
+    if not (self.scope == "all" and self.tab == "books") then
+        actions[#actions + 1] = { nil, function() self:previewSheet() end, icon = "sliders" }
     end
-    self:topBar(bb, x, y, title, actions, nil, keeps, subtitle)
+    -- the book being read, and every book
+    if self.scope == "all" and self.book then
+        table.insert(actions, 1, { _("This book"), function() self:setScope("book") end })
+    elseif self.scope ~= "all" and not self.book_src then
+        table.insert(actions, 1, { _("All books"), function() self:setScope("all") end })
+    end
+    local back = self.book_src and function() self:backToBooks() end or nil
+    self:topBar(bb, x, y, title, actions, back, keeps, subtitle)
     local cy = y + self.top_h + S(12)
+    if self.scope == "all" then
+        cy = self:drawTabs(bb, x, cy, keeps) + S(14)
+        if self.tab == "books" then return self:drawBooks(bb, x, cy, keeps) end
+    end
     if #self.entries == 0 then return self:drawEmpty(bb, x, cy) end
     cy = self:drawChips(bb, x, cy, keeps) + S(12)
     local bottom = y + sh - S(62)
@@ -425,6 +439,13 @@ end
 ------------------------------------------------------------------------------
 
 function Browser:turn(dir)
+    if self.scope == "all" and self.tab == "books" then
+        local p = max(1, min(self.book_screens or 1, self.bpage + dir))
+        if p == self.bpage then return end
+        self.bpage = p
+        self:freeThumbs()
+        return self:refresh()
+    end
     local n = self.screens and #self.screens or 1
     local p = max(1, min(n, self.page + dir))
     if p == self.page then return end
@@ -442,6 +463,8 @@ function Browser:onKeyPrev() self:turn(-1) end
 
 function Browser:setScope(scope)
     self.scope = scope
+    self.book_src, self.on_back = nil, nil
+    if scope == "all" then self.tab = "books" end
     self.kind, self.colour, self.page = nil, nil, 1
     self:freeThumbs()
     self:load()
@@ -462,6 +485,11 @@ function Browser:askSearch()
                 UIManager:close(dlg)
                 self.query = (q and q:match("%S")) and q:gsub("^%s+", ""):gsub("%s+$", "") or nil
                 self.page = 1
+                -- (from the Books tab: the search is of every annotation)
+                if self.scope == "all" and self.tab == "books" and self.query then
+                    self.tab = "cards"
+                    self:load()
+                end
                 self:refresh()
             end },
         } },
@@ -543,6 +571,118 @@ function Browser:confirmDelete(e)
             self:refresh()
         end,
     })
+end
+
+------------------------------------------------------------------------------
+-- Every book: the Books tab
+------------------------------------------------------------------------------
+
+-- The two tabs of every book: their covers, or every annotation.
+function Browser:drawTabs(bb, x, y, keeps)
+    local h = S(40)
+    local cx = x + self.pad
+    for _i, t in ipairs({ { "books", _("Books") }, { "cards", _("All annotations") } }) do
+        local w = Look.pillWidth(t[2], 15, S(110))
+        local on = self.tab == t[1]
+        self:hit(Look.pill(bb, cx, y, w, h, t[2], on and "accent" or "grey", nil, 15, keeps), function()
+            if self.tab == t[1] then return end
+            self.tab = t[1]
+            self.kind, self.colour, self.query, self.page = nil, nil, nil, 1
+            self:freeThumbs()
+            self:load()
+            self:refresh()
+        end)
+        cx = cx + w + S(10)
+    end
+    return y + h
+end
+
+-- The books with annotations: the open one first, then the most recently written in.
+function Browser:books()
+    local out = {}
+    for _i, src in ipairs(self.sources) do
+        local n = src.count
+        if src.book and n == nil then n = #(src:entries()) end
+        if (n or 0) > 0 then out[#out + 1] = src end
+    end
+    return out
+end
+
+function Browser:drawBooks(bb, x, y, keeps)
+    local sw, sh, pad = self.sw, self.sh, self.pad
+    local list = self:books()
+    if #list == 0 then return self:drawEmpty(bb, x, y) end
+    local gap = S(18)
+    local cols = max(3, min(6, floor((sw - 2 * pad + gap) / (S(120) + gap))))
+    local cell_w = floor((sw - 2 * pad - (cols - 1) * gap) / cols)
+    local cover_h = floor(cell_w * 1.45)
+    local cap_h = S(58)
+    local avail = (sh - S(62)) - y
+    local rows = max(1, floor((avail + gap) / (cover_h + cap_h + gap)))
+    if rows * (cover_h + cap_h + gap) - gap > avail then
+        cover_h = max(S(60), floor((avail + gap) / rows) - cap_h - gap)
+    end
+    local per = cols * rows
+    self.book_screens = max(1, math.ceil(#list / per))
+    self.bpage = max(1, min(self.bpage, self.book_screens))
+    for slot = 0, per - 1 do
+        local src = list[(self.bpage - 1) * per + slot + 1]
+        if not src then break end
+        local col, row = slot % cols, floor(slot / cols)
+        local tx = x + pad + col * (cell_w + gap)
+        local ty = y + row * (cover_h + cap_h + gap)
+        self:drawBook(bb, tx, ty, cell_w, cover_h, src, keeps)
+        self:hit({ x = tx, y = ty, w = cell_w, h = cover_h + cap_h }, function() self:openBookView(src) end)
+    end
+    self:pager(bb, x, self.sh - S(52), self.bpage, self.book_screens, function(dir) self:turn(dir) end)
+end
+
+-- A book: its cover standing on the shelf line (or a tile with its initial),
+-- its title and how many annotations it has.
+function Browser:drawBook(bb, x, y, w, h, src, keeps)
+    local key = "cover|" .. src.file .. "|" .. w .. "|" .. h
+    local img = self.thumbs[key]
+    if img == nil then
+        local ok, c = pcall(Covers.load, src.file, w, h)
+        img = ok and c or false
+        self.thumbs[key] = img
+    end
+    if img then
+        local iw, ih = img:getWidth(), img:getHeight()
+        local ix, iy = x + floor((w - iw) / 2), y + h - ih
+        Look.shadow(bb, ix, iy, iw, ih, S(4), S(5))
+        bb:blitFrom(img, ix, iy, 0, 0, iw, ih)
+        bb:paintBorder(ix, iy, iw, ih, 1, Look.LINE, 0)
+    else
+        local c = Look.colour(nil)
+        Look.shadow(bb, x, y, w, h, S(8), S(5))
+        Look.rounded(bb, x, y, w, h, S(8), Look.EDGE)
+        Look.rounded(bb, x + 1, y + 1, w - 2, h - 2, S(8) - 1, Look.WHITE)
+        Look.cardBack(bb, x, y, w, h, c, Look.initial(src.title), nil, keeps)
+    end
+    local ty = y + h + S(8)
+    Look.textBox(bb, src.title or "", x, ty, w, S(36), 13, Look.BLACK, { bold = true })
+    local n = src.count or 0
+    local count = n == 1 and _("1 annotation") or string.format(_("%d annotations"), n)
+    Look.text(bb, count, x, ty + S(44), 12, Look.MUTED, { max_w = w })
+end
+
+-- A book chosen on the Books tab: its annotations, by chapter, with a way back.
+function Browser:openBookView(src)
+    self.scope, self.book_src = "book", src
+    self.kind, self.colour, self.query, self.page = nil, nil, nil, 1
+    self.on_back = function() self:backToBooks() end
+    self:freeThumbs()
+    self:load()
+    self:refresh()
+end
+
+function Browser:backToBooks()
+    self.scope, self.tab, self.book_src, self.on_back = "all", "books", nil, nil
+    self.kind, self.colour, self.query, self.page = nil, nil, nil, 1
+    self:freeThumbs()
+    self:load()
+    self:refresh()
 end
 
 -- Open the browser. o: { book (the Book open), file (a book not open), scope,

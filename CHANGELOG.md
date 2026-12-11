@@ -15,8 +15,11 @@ versions marked *Prerelease* were test builds.
   annotation (a circled word and its note, a Post-it with the writing on it).
   Find them by kind (handwriting, highlighter, Post-its, stickers, pictures,
   text), by pen colour, or by searching the book's words they sit on; tap one to
-  go there, where it is outlined for a moment, or hold it to delete it. All
-  books shows every annotated book, and a tap opens the book at that place.
+  go there, where it is outlined for a moment, or hold it to delete it. Outside
+  a book it opens on Books: every annotated book with its cover, title and
+  count, each opening its own annotations; All annotations shows every card on
+  the reader. Covers come from KOReader's cover browser when it has them, else
+  one small copy is kept, taken while the book is open.
   Open it from "This book's annotations" in the reader's Ink Away menu, a
   gesture, a long press on a book in the file browser, or Book annotations in
   the library's menu. Previews are ink only by default; "Ink over the book"
