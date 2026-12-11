@@ -1371,6 +1371,20 @@ do
     view:gestureBindings().key_fwd = "nothing"
     ok(view:onIaKeyFwd() and view.notebook.index == 2, "page keys: set to Nothing, the key is still taken and nothing turns")
     view:onCloseWidget()
+    -- #117: on past the last page, a new one on the same paper, unless the last
+    -- is blank; and Add a page as an action of its own
+    view = InkAwayView:new{}
+    view:newNotebook("lines", require("testenv").libraryDir() .. "/pastend")
+    local nb = view.notebook
+    ok(view:runAction("next_page") and nb:count() == 1, "#117: past a blank last page, no new page")
+    view.canvas.ops[1] = { kind = "ink", width = 4, alpha = 255, color = { 0, 0, 0 }, pts = { 100, 100, 300, 100 } }
+    ok(view:runAction("next_page") and nb:count() == 2 and nb.index == 2, "#117: past a written last page, a new page")
+    ok(nb.pages[2].paper == nb.pages[1].paper, "#117: on the same paper")
+    view:runAction("next_page")
+    ok(nb:count() == 2, "#117: the new page blank, swiping again adds no more")
+    view:nbGoTo(1)
+    ok(view:runAction("add_page") and nb:count() == 3 and nb.index == 2, "#117: Add a page puts one after this page")
+    view:onCloseWidget()
     -- the settings sheet: their own heading
     view = InkAwayView:new{}
     view:openGestureSettings()

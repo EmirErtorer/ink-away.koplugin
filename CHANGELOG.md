@@ -10,6 +10,10 @@ versions marked *Prerelease* were test builds.
 
 ### Added
 
+- On to the next page from a notebook's last page (a two-finger swipe or a page
+  turn button) adds a new page on the same paper, as on a Kindle Scribe. A blank
+  last page adds none, so a repeated swipe leaves no trail of empty pages. Add a
+  page is also an action in Gestures and pen buttons (#117).
 - Write and highlight on the book itself while its notes are beside it in split
   screen. The new pen-on-page button in the notes' toolbar opens annotation mode
   on the book's part only, with the notes still showing. Its toolbar takes the

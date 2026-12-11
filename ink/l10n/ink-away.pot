@@ -659,6 +659,10 @@ msgstr ""
 msgid "Add a label"
 msgstr ""
 
+#: ink/actions.lua
+msgid "Add a page"
+msgstr ""
+
 #: ink/view/library.lua
 msgid "Add an icon…"
 msgstr ""

@@ -26,6 +26,7 @@ Actions.LIST = {
     { id = "fav3",        label = "Saved pen 3",               held = true },
     { id = "next_page",   label = "Next page",                 notebook = true },
     { id = "prev_page",   label = "Previous page",             notebook = true },
+    { id = "add_page",    label = "Add a page",                notebook = true },
     { id = "browse",      label = "Browse notebooks" },
     { id = "library",     label = "Library" },
     { id = "pan",         label = "Move the page (Pan)" },

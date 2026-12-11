@@ -8160,3 +8160,7 @@ msgstr "‹ Inizio"
 #: ink/reader/book.lua
 msgid "To write on the book beside its notes, put the notes on the right or at the bottom (Split screen settings)."
 msgstr "Per scrivere sul libro accanto alle sue note, metti le note a destra o in basso (impostazioni di Schermo diviso)."
+
+#: ink/actions.lua
+msgid "Add a page"
+msgstr "Aggiungi una pagina"

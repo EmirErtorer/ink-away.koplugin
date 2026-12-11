@@ -592,6 +592,21 @@ function InkAwayView:nbAddPage()
     self:markDirty()
 end
 
+-- On to the next page from the last (#117): a new page on the same paper, unless
+-- the last is still blank, which says so instead (a swipe repeated by accident
+-- never leaves a trail of blank pages).
+function InkAwayView:nbPastEnd()
+    local nb = self.notebook
+    if not nb then return false end
+    local page = nb.pages and nb.pages[nb.index]
+    if #(self.canvas and self.canvas.ops or {}) == 0 and not (page and page.src) then
+        self:showNotice(_("Last page"), 1)
+        return true
+    end
+    self:nbAddPage()
+    return true
+end
+
 -- Remove the current page (with a confirm; never drops below one page).
 function InkAwayView:nbDeletePage()
     if not self.notebook then return end

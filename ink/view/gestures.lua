@@ -86,7 +86,14 @@ function InkAwayView:runAction(id)
     if id == "redo" then return self:redo() end
     if id == "next_page" or id == "prev_page" then
         if not self.notebook then return false end
+        -- past the last page: a new one, as on a Kindle Scribe (#117)
+        if id == "next_page" and self.notebook.index >= self.notebook:count() then return self:nbPastEnd() end
         self:nbGo(id == "next_page" and 1 or -1)
+        return true
+    end
+    if id == "add_page" then
+        if not self.notebook then return false end
+        self:nbAddPage()
         return true
     end
     if id == "browse" then
