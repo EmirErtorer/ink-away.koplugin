@@ -1143,6 +1143,7 @@ msgstr ""
 msgid "Bookmark removed"
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/guide.lua
 msgid "Books"
 msgstr ""
