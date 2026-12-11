@@ -50,6 +50,13 @@ function InkAwayView:computeSelection(poly)
     local lx0, ly0, lx1, ly1 = InkGeom.bounds(poly)
     lx0, ly0, lx1, ly1 = lx0 - slop, ly0 - slop, lx1 + slop, ly1 + slop
     local idxs, cuts = {}, {}
+    -- picks made by the centre alone, and whether anything was picked outright
+    local by_centre, outright = {}, false
+    local function picks(i, op)
+        local hit, why = opInPoly(op, poly, slop)
+        if hit and why == "centre" then by_centre[i] = true elseif hit then outright = true end
+        return hit
+    end
     for i, op in ipairs(ops) do
         if op.kind ~= "erase" and op.kind ~= "smudge" and self:editableOp(op) then
             local seen
@@ -60,11 +67,11 @@ function InkAwayView:computeSelection(poly)
                 end
             end
             if not seen then
-                if opInPoly(op, poly, slop) then idxs[#idxs + 1] = i end
+                if picks(i, op) then idxs[#idxs + 1] = i end
             else
                 local took = {}
                 for k, piece in ipairs(seen) do
-                    if opInPoly(piece, poly, slop) then took[k] = true end
+                    if opInPoly(piece, poly, slop) then took[k] = true; outright = true end
                 end
                 if next(took) then
                     idxs[#idxs + 1] = i
@@ -72,6 +79,24 @@ function InkAwayView:computeSelection(poly)
                 end
             end
         end
+    end
+    -- A loop drawn inside a big shape, round something that lies in it (a word in
+    -- a box): the loop holds the shape's centre too, but the shape is not what was
+    -- looped. So when something is picked outright, a pick made by the centre
+    -- alone is set aside if the loop lies wholly inside its box. A loop round the
+    -- empty middle of a shape still takes the shape.
+    if outright and next(by_centre) then
+        local bx0, by0, bx1, by1 = InkGeom.bounds(poly)
+        local kept = {}
+        for _, i in ipairs(idxs) do
+            local keep = true
+            if by_centre[i] then
+                local x0, y0, x1, y1 = Canvas.opBox(ops[i])
+                keep = not (x0 and x0 <= bx0 and y0 <= by0 and x1 >= bx1 and y1 >= by1)
+            end
+            if keep then kept[#kept + 1] = i end
+        end
+        idxs = kept
     end
     if next(cuts) then
         -- a sticker's other parts come along whole, as they show
@@ -240,8 +265,12 @@ end
 -- does (over a book, where there is no Pan, this is how they are picked again).
 function InkAwayView:selectAt(pos)
     if not (pos and self:inArea(pos.x, pos.y)) then return false end
-    local hit = self:hitTestImage(pos.x, pos.y) or self:hitTestShape(pos.x, pos.y)
-        or self:hitTestText(pos.x, pos.y)
+    -- the one on top where they overlap (a text box over a filled shape, say)
+    local hit
+    for _, h in ipairs({ self:hitTestImage(pos.x, pos.y) or false, self:hitTestShape(pos.x, pos.y) or false,
+                         self:hitTestText(pos.x, pos.y) or false }) do
+        if h and (not hit or h.idx > hit.idx) then hit = h end
+    end
     if not (hit and self:selectOps({ hit.idx }, "lasso")) then return false end
     self:redraw()
     self:openSelectionMenu()

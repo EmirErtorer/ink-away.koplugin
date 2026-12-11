@@ -404,7 +404,8 @@ end
 -- of its points are inside (sampled, so a dense stroke stays cheap), or its
 -- centre is (a big shape looped around its middle); a shape by its outline. A
 -- text box or a picture, which have no points, are picked by a grid over their
--- box.
+-- box. Returns "centre" too when only its centre made the pick (see
+-- computeSelection in ink/view/lasso.lua, which may set such a pick aside).
 local function opInPoly(op, poly, slop)
     -- a shape is judged by its outline as drawn (its defining points can lie
     -- off it: an ellipse's box corners, a turned rectangle's unturned ones)
@@ -449,7 +450,7 @@ local function opInPoly(op, poly, slop)
     if total == 0 then return false end
     if n_in / total >= 0.3 then return true end             -- a good chunk is inside
     local cx, cy = opCentroid(op)
-    if cx and Geom.windingInPoly(cx, cy, poly) then return true end   -- centre of mass is inside
+    if cx and Geom.windingInPoly(cx, cy, poly) then return true, "centre" end   -- centre of mass is inside
     -- bounding-box centre is inside (stable for long strokes)
     local x0, y0, x1, y1
     local function ext(x, y)
@@ -460,7 +461,7 @@ local function opInPoly(op, poly, slop)
     end
     if op.pts then for i = 1, #op.pts, 2 do ext(op.pts[i], op.pts[i + 1]) end
     elseif op.runs then for i = 1, #op.runs, 3 do ext(op.runs[i], op.runs[i + 1]) end end
-    if x0 then return Geom.windingInPoly((x0 + x1) / 2, (y0 + y1) / 2, poly) end
+    if x0 and Geom.windingInPoly((x0 + x1) / 2, (y0 + y1) / 2, poly) then return true, "centre" end
     return false
 end
 

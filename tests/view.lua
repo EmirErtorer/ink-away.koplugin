@@ -5354,6 +5354,42 @@ do
         "#102: brought to front, the rubbed-out part stays gone")
     view:clearSelection()
 
+    -- a loop round something inside a big shape takes that, not the shape whose
+    -- centre the loop also holds; a loop round its empty middle still takes the shape
+    local big = { kind = "shape", shape = "rect", fill = false, width = 6, alpha = 255, pts = { 100, 300, 900, 900 } }
+    local word = line(600, 450, 550)
+    view.canvas:setOps({ big, word })
+    lassoBox(400, 550, 600, 650)
+    sel = view:selectionOps()
+    ok(#sel == 1 and sel[1] == word, "a loop round a line inside a shape takes the line alone (" .. #sel .. ")")
+    view:clearSelection()
+    view.canvas:setOps({ big, line(350, 150, 250) })
+    lassoBox(400, 550, 600, 650)
+    sel = view:selectionOps()
+    ok(#sel == 1 and sel[1] == big, "a loop round the empty middle of a shape still takes the shape")
+    view:clearSelection()
+    lassoBox(50, 250, 950, 950)
+    ok(#view:selectionOps() == 2, "a loop round the whole shape takes it and what is in it")
+    view:clearSelection()
+    -- a tap picks the one on top where a filled shape and a text box overlap
+    do
+        local hits = { image = nil, shape = { idx = 1 }, text = { idx = 2 } }
+        local saved = { view.hitTestImage, view.hitTestShape, view.hitTestText, view.selectOps, view.openSelectionMenu }
+        local picked
+        view.hitTestImage = function() return hits.image end
+        view.hitTestShape = function() return hits.shape end
+        view.hitTestText = function() return hits.text end
+        view.selectOps = function(_, idxs) picked = idxs[1]; return true end
+        view.openSelectionMenu = function() end
+        view:selectAt({ x = view.view.area_x + 10, y = view.view.area_y + 10 })
+        ok(picked == 2, "a tap takes the text box over the shape")
+        hits.shape, hits.text = { idx = 3 }, { idx = 2 }
+        view:selectAt({ x = view.view.area_x + 10, y = view.view.area_y + 10 })
+        ok(picked == 3, "and the shape when it is the one on top")
+        view.hitTestImage, view.hitTestShape, view.hitTestText, view.selectOps, view.openSelectionMenu =
+            saved[1], saved[2], saved[3], saved[4], saved[5]
+    end
+
     -- the quiet cut costs no undo: one undo after a lasso undoes what came before it
     local a, b = line(200), line(600)
     local e = rub(300, 150, 250)
