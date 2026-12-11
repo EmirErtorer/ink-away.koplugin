@@ -5354,6 +5354,38 @@ do
         "#102: brought to front, the rubbed-out part stays gone")
     view:clearSelection()
 
+    -- Send to back: under everything else, in its own order, and one undo back
+    local under, over1, over2 = line(400), line(440), line(460)
+    view.canvas:setOps({ under, over1, over2 })
+    lassoBox(50, 430, 550, 470)
+    ok(#view:selectionOps() == 2, "to back: the two later lines are picked")
+    view:selToBack()
+    ops = view.canvas.ops
+    ok(ops[1] == over1 and ops[2] == over2 and ops[3] == under, "to back: they go under the first, in their order")
+    ok(view.selection.idxs[1] == 1 and view.selection.idxs[2] == 2, "to back: the selection follows them")
+    view:selToBack()
+    ok(view.canvas.ops[1] == over1 and view.canvas.ops[3] == under, "to back: already there, nothing moves")
+    view:undo()
+    ok(view.canvas.ops[1] == under and view.canvas.ops[2] == over1, "to back: one undo puts them back")
+    view:clearSelection()
+    -- an eraser stroke that crosses it: it stops above the stroke, so nothing of it is rubbed out
+    local e1 = rub(300, 550, 650)
+    local later = line(600)
+    view.canvas:setOps({ line(560, 100, 250), e1, later })
+    lassoBox(50, 590, 550, 610)
+    view:selToBack()
+    ops = view.canvas.ops
+    ok(ops[2] == e1 and ops[3] == later, "to back: not under an eraser stroke that crosses it")
+    view:clearSelection()
+    -- an eraser stroke elsewhere on the page does not hold it up
+    local e2 = rub(300, 900, 1000)
+    later = line(600)
+    view.canvas:setOps({ line(560, 100, 250), e2, later })
+    lassoBox(50, 590, 550, 610)
+    view:selToBack()
+    ok(view.canvas.ops[1] == later and view.canvas.ops[3] == e2, "to back: an eraser stroke elsewhere does not hold it up")
+    view:clearSelection()
+
     -- the quiet cut costs no undo: one undo after a lasso undoes what came before it
     local a, b = line(200), line(600)
     local e = rub(300, 150, 250)

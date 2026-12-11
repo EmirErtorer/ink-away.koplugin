@@ -47,6 +47,10 @@ versions marked *Prerelease* were test builds.
 - The highlighter keeps the last colour picked for a highlight (#114): the
   next highlight is in it, with the pen's button too.
 
+- To back, in the selection's menu beside To front: what is selected goes under
+  everything else on its layer, in its own order. It stops above an eraser or
+  smudge stroke that crosses it, which would otherwise rub part of it out.
+
 ### Fixed
 
 - Opening Updates checked online even with "Check once a day" turned off. With
