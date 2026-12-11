@@ -1917,6 +1917,11 @@ msgstr "Koyu mod"
 msgid "Dark turns Ink Away's toolbars and menus dark; the page stays as it is. System follows KOReader's night mode."
 msgstr "Koyu, Ink Away'in araç çubuklarını ve menülerini koyu yapar; sayfa olduğu gibi kalır. Sistem, KOReader'ın gece moduna uyar."
 
+#: ink/view/menus.lua
+#: ink/view/selection.lua
+msgid "Dashed"
+msgstr "Kesikli"
+
 #: ink/view/textformat.lua
 msgid "Date"
 msgstr "Tarih"
@@ -2158,7 +2163,9 @@ msgstr "Noktalar"
 msgid "Dots show where each contact lands: black for the pen, grey for fingers, light grey for the eraser end and resting hands."
 msgstr "Noktalar her temasın nereye düştüğünü gösterir: kalem için siyah, parmaklar için gri, silgi ucu ve dinlenen eller için açık gri."
 
+#: ink/view/menus.lua
 #: ink/view/notebook.lua
+#: ink/view/selection.lua
 msgid "Dotted"
 msgstr "Noktalı"
 
@@ -4983,6 +4990,11 @@ msgstr "Süs adı"
 msgid "Other boards…"
 msgstr "Diğer panolar…"
 
+#: ink/view/menus.lua
+#: ink/view/selection.lua
+msgid "Outline"
+msgstr "Kenar çizgisi"
+
 #: ink/view/images.lua
 msgid "Outline part of the page and copy it. Paste it with the lasso."
 msgstr "Sayfanın bir bölümünü çerçeveleyip kopyala. Kement ile yapıştır."
@@ -6225,6 +6237,11 @@ msgstr "Izgaraya yapıştır"
 #: ink/brushes.lua
 msgid "Soft edge"
 msgstr "Yumuşak kenar"
+
+#: ink/view/menus.lua
+#: ink/view/selection.lua
+msgid "Solid"
+msgstr "Düz"
 
 #: ink/view/exportbook.lua
 msgid "Some items can't stay editable"

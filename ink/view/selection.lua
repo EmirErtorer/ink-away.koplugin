@@ -588,6 +588,14 @@ function InkAwayView:selSetSize(w)
     end)
 end
 
+-- Give the selected shapes' outlines a style: "dash", "dot", or nil for one line
+-- (a filled shape has no outline to break).
+function InkAwayView:selSetDash(dash)
+    self:transformSelection(function(op)
+        if op.kind == "shape" and not op.fill then op.dash = dash end
+    end)
+end
+
 -- A quarter turn clockwise about the middle of the selection.
 function InkAwayView:selTurn90()
     local b = self.selection and self.selection.bbox
@@ -761,6 +769,16 @@ function InkAwayView:openSelectionMenu(panel)
                 if #tiles == per then add(row(tiles)); tiles = {} end
             end
             if #tiles > 0 then add(row(tiles)) end
+        elseif panel == "outline" then
+            local current = "solid"
+            for _i, op in ipairs(self:selectionOps()) do
+                if op.kind == "shape" and not op.fill then current = op.dash or "solid"; break end
+            end
+            add(self:labelledRow(_("Outline"),
+                { { "solid", _("Solid") }, { "dash", _("Dashed") }, { "dot", _("Dotted") } },
+                current, content_w, function(v)
+                    self:selSetDash((v ~= "solid") and v or nil); again("outline")
+                end))
         elseif panel == "opacity" or panel == "size" then
             local first
             for _, op in ipairs(self:selectionOps()) do
@@ -814,6 +832,9 @@ function InkAwayView:openSelectionMenu(panel)
                                 act(_("Opacity"), function() again("opacity") end) }
                 if k.ink + k.shape > 0 then style[#style + 1] = act(_("Size"), function() again("size") end) end
                 add(row(style))
+            end
+            if k.shape > 0 then
+                add(self:actionButton(_("Outline"), content_w, function() again("outline") end, false, "small"))
             end
             if (k.link or 0) > 0 then
                 add(row({ act(_("Change link\u{2026}"), function() self:selLink() end),

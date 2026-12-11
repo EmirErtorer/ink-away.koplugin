@@ -276,6 +276,39 @@ for _, wh in ipairs(SIZES) do
     view:onIaPanRelease(nil, pos(midx + 60, v.area_y + 430))
     local shp = view.canvas.ops[nb + 1]
     ok(shp and shp.shape == "triangle", tag .. ": triangle placed for editing")
+    ok(shp.dash == nil, tag .. ": its outline is one line")
+    -- a broken outline: picked in the Shapes sheet, kept by the shape, shown
+    -- while it is stretched, and with less ink than the whole line
+    do
+        local Shapes = require("ink/shapes")
+        view.shape, view.shape_dash = "line", "dash"
+        view:onIaTouch(nil, pos(midx - 200, v.area_y + 600))
+        view:onIaPan(nil, pos(midx + 200, v.area_y + 600))
+        ok(view.shape_preview and view.shape_preview.dash == "dash", tag .. ": a dashed line shows dashed while stretched")
+        view.shape_dash = nil   -- (changed meanwhile: the shape stays what it started as)
+        view:onIaPanRelease(nil, pos(midx + 200, v.area_y + 600))
+        local dl = view.canvas.ops[nb + 2]
+        ok(dl and dl.shape == "line" and dl.dash == "dash", tag .. ": and is kept dashed")
+        local function inked(op)
+            local n = 0
+            Shapes.render(op, function(_x, _y, len) n = n + len end)
+            return n
+        end
+        local whole = { kind = "shape", shape = "rect", width = 4, pts = { 0, 0, 300, 200 } }
+        local dashed = { kind = "shape", shape = "rect", width = 4, dash = "dash", pts = { 0, 0, 300, 200 } }
+        local dotted = { kind = "shape", shape = "rect", width = 4, dash = "dot", pts = { 0, 0, 300, 200 } }
+        local w, d, t = inked(whole), inked(dashed), inked(dotted)
+        ok(d > w * 0.4 and d < w * 0.8, tag .. ": dashes ink somewhat over half of the outline")
+        ok(t > w * 0.15 and t < d, tag .. ": dots less")
+        local big = { kind = "shape", shape = "line", width = 8, dash = "dash", pts = { 0, 0, 800, 0 } }
+        local small = { kind = "shape", shape = "line", width = 4, dash = "dash", pts = { 0, 0, 400, 0 } }
+        ok(math.abs(inked(big) / inked(small) - 4) < 0.5, tag .. ": the pattern grows with the line's width")
+        dashed.fill = true
+        ok(inked(dashed) > w * 5, tag .. ": a filled shape is filled, whatever its outline")
+        view.shape = "triangle"
+        view:undo()
+        ok(view.canvas:opCount() == nb + 1, tag .. ": (the line taken back)")
+    end
 
     view:setTool("pan")                              -- selection works in Pan mode
     view:onIaHold(nil, pos(midx, v.area_y + 400))   -- hold inside it
@@ -307,6 +340,13 @@ for _, wh in ipairs(SIZES) do
     ok(view.canvas.ops[ti].color[1] == 0x88, tag .. ": shape recoloured")
     view:selSetSize(9)
     ok(view.canvas.ops[ti].width == 9, tag .. ": shape line size changed")
+    view:selSetDash("dot")
+    ok(view.canvas.ops[ti].dash == "dot", tag .. ": shape outline made dotted")
+    view:openSelectionMenu("outline")
+    ok(view._sel_dialog and findButton(view._sel_dialog, "Back"), tag .. ": Outline shows its styles in the menu")
+    view:selSetDash(nil)
+    ok(view.canvas.ops[ti].dash == nil, tag .. ": and one line again")
+    view:openSelectionMenu()
     view:selSetOpacity(50)
     ok(view.canvas.ops[ti].alpha == math.floor(50 / 100 * 255 + 0.5), tag .. ": shape opacity changed")
 

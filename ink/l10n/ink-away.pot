@@ -1908,6 +1908,11 @@ msgstr ""
 msgid "Dark turns Ink Away's toolbars and menus dark; the page stays as it is. System follows KOReader's night mode."
 msgstr ""
 
+#: ink/view/menus.lua
+#: ink/view/selection.lua
+msgid "Dashed"
+msgstr ""
+
 #: ink/view/textformat.lua
 msgid "Date"
 msgstr ""
@@ -2149,7 +2154,9 @@ msgstr ""
 msgid "Dots show where each contact lands: black for the pen, grey for fingers, light grey for the eraser end and resting hands."
 msgstr ""
 
+#: ink/view/menus.lua
 #: ink/view/notebook.lua
+#: ink/view/selection.lua
 msgid "Dotted"
 msgstr ""
 
@@ -4957,6 +4964,11 @@ msgstr ""
 msgid "Other boards…"
 msgstr ""
 
+#: ink/view/menus.lua
+#: ink/view/selection.lua
+msgid "Outline"
+msgstr ""
+
 #: ink/view/images.lua
 msgid "Outline part of the page and copy it. Paste it with the lasso."
 msgstr ""
@@ -6182,6 +6194,11 @@ msgstr ""
 
 #: ink/brushes.lua
 msgid "Soft edge"
+msgstr ""
+
+#: ink/view/menus.lua
+#: ink/view/selection.lua
+msgid "Solid"
 msgstr ""
 
 #: ink/view/exportbook.lua

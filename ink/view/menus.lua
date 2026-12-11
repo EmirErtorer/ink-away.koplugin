@@ -291,6 +291,14 @@ function InkAwayView:openShapePicker()
             self.snap_grid = on; self:setSetting("inkaway_snap_grid", on) end)
         local snap45Row = toggle(_("Snap to 45\u{00B0}"), self.snap_angle, function(on)
             self.snap_angle = on; self:setSetting("inkaway_snap_angle", on) end)
+        -- the outline: one line, or broken into dashes or dots
+        local dashRow = self:labelledRow(_("Outline"),
+            { { "solid", _("Solid") }, { "dash", _("Dashed") }, { "dot", _("Dotted") } },
+            self.shape_dash or "solid", content_w, function(v)
+                self:flushShape()
+                self.shape_dash = (v ~= "solid") and v or nil
+                self:openShapePicker()
+            end)
         if self.reader_mode then
             -- over a book: no grid to snap to, nothing to pour paint into, and the
             -- lasso has its own button
@@ -298,6 +306,7 @@ function InkAwayView:openShapePicker()
             return VerticalGroup:new{ align = "left",
                 self:sheetTitle(_("Shapes"), content_w, _("Done"), closeSelf), vspan(16),
                 shapeRow, vspan(16),
+                dashRow, vspan(16),
                 HorizontalGroup:new{ align = "center", fillRow, HorizontalSpan:new{ width = slack }, snap45Row },
             }
         end
@@ -310,6 +319,7 @@ function InkAwayView:openShapePicker()
         return VerticalGroup:new{ align = "left",
             self:sheetTitle(_("Shapes"), content_w, _("Done"), closeSelf), vspan(16),
             shapeRow, vspan(16),
+            dashRow, vspan(16),
             togglesRow, vspan(16),
             toolRow,
         }

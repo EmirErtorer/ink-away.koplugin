@@ -34,7 +34,7 @@ local function screenShapeOp(self, shape, fill, x0, y0, x1, y1, cx, cy)
         head = self.arrow_head * self.view.zoom
     end
     return {
-        kind = "shape", shape = shape, fill = fill, arrow = arrow, head = head,
+        kind = "shape", shape = shape, fill = fill, arrow = arrow, head = head, dash = self.shape_dash,
         width = math.max(1, self.pen_width * self.view.zoom),
         color = self.pen_color, alpha = self.pen_alpha,
         pts = cx and { x0, y0, x1, y1, cx, cy } or { x0, y0, x1, y1 },
@@ -123,7 +123,7 @@ function InkAwayView:shapeTouch(pos)
     -- (a missed lift, or a tool change) still places the shape it started as.
     self.shape_drag = { x0 = x0, y0 = y0, x1 = x0, y1 = y0,
         shape = self.shape, fill = self.shape_fill, arrow = self.shape_arrow,
-        head = self.arrow_head, sym = self.symmetry,
+        head = self.arrow_head, sym = self.symmetry, dash = self.shape_dash or false,
         width = self.pen_width, alpha = self.pen_alpha, color = self.pen_color }
     self.shape_preview = screenShapeOp(self, self.shape, self.shape_fill, x0, y0, x0, y0)
     self:refreshPreview()
@@ -181,7 +181,7 @@ function InkAwayView:shapeRelease(pos)
         self.curve_p0 = { x = d.x0, y = d.y0 }
         self.curve_p1 = { x = d.x1, y = d.y1 }
         self.curve_ctrl = { x = (d.x0 + d.x1) / 2, y = (d.y0 + d.y1) / 2 }
-        self.curve_snap = { arrow = d.arrow, head = d.head, sym = d.sym,
+        self.curve_snap = { arrow = d.arrow, head = d.head, sym = d.sym, dash = d.dash,
             width = d.width, alpha = d.alpha, color = d.color }
         self.curve_stage = "bend"
         self.shape_drag = nil
@@ -203,6 +203,11 @@ function InkAwayView:decorateShapeOp(op, snap)
         op.arrow = arrow
         op.head = (snap and snap.head) or self.arrow_head
     end
+    -- a broken outline (dashes or dots, see ink/shapes.lua): for a shape drawn
+    -- as one, not one made out of a hand-drawn stroke
+    local dash = snap and snap.dash
+    if dash == nil and not snap then dash = self.shape_dash end
+    if dash and not op.fill then op.dash = dash end
 end
 
 function InkAwayView:commitShape()

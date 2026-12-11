@@ -1917,6 +1917,11 @@ msgstr "Tryb ciemny"
 msgid "Dark turns Ink Away's toolbars and menus dark; the page stays as it is. System follows KOReader's night mode."
 msgstr "Ciemny przyciemnia paski narzędzi i menu Ink Away; strona zostaje, jaka jest. System podąża za trybem nocnym KOReadera."
 
+#: ink/view/menus.lua
+#: ink/view/selection.lua
+msgid "Dashed"
+msgstr "Kreskowany"
+
 #: ink/view/textformat.lua
 msgid "Date"
 msgstr "Data"
@@ -2158,7 +2163,9 @@ msgstr "Kropki"
 msgid "Dots show where each contact lands: black for the pen, grey for fingers, light grey for the eraser end and resting hands."
 msgstr "Kropki pokazują, gdzie ląduje każdy dotyk: czarne dla pióra, szare dla palców, jasnoszare dla końcówki gumki i opartych dłoni."
 
+#: ink/view/menus.lua
 #: ink/view/notebook.lua
+#: ink/view/selection.lua
 msgid "Dotted"
 msgstr "Kropkowany"
 
@@ -4983,6 +4990,11 @@ msgstr "Nazwa ozdoby"
 msgid "Other boards…"
 msgstr "Inne tablice…"
 
+#: ink/view/menus.lua
+#: ink/view/selection.lua
+msgid "Outline"
+msgstr "Kontur"
+
 #: ink/view/images.lua
 msgid "Outline part of the page and copy it. Paste it with the lasso."
 msgstr "Zaznacz fragment strony i skopiuj go. Wklej go lassem."
@@ -6225,6 +6237,11 @@ msgstr "Przyciągaj do siatki"
 #: ink/brushes.lua
 msgid "Soft edge"
 msgstr "Miękka krawędź"
+
+#: ink/view/menus.lua
+#: ink/view/selection.lua
+msgid "Solid"
+msgstr "Ciągły"
 
 #: ink/view/exportbook.lua
 msgid "Some items can't stay editable"
