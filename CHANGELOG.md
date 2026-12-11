@@ -66,6 +66,11 @@ versions marked *Prerelease* were test builds.
   `ink_away.png`) in KOReader's icons folder is now used instead, and Ink Away's
   own icon stays the fallback.
 
+- A loop drawn round something inside a larger shape (a label in a box) picked
+  the shape too, and a tap on a text box over a shape picked the shape when it
+  was the one below. The loop now takes what it goes round, and a tap the one
+  on top.
+
 ## [4.7.0] - 2026-12-05
 
 Handwritten flashcards with spaced repetition, the Board (a pinboard beside your book), stickers on the board, sharp ink when zoomed in, notes on the left in split screen, the Gel pen, a trash you can turn off, a new Guide, and fixes for Android flashing, see-through highlighter lines and highlight colours.
