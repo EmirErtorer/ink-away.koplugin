@@ -626,7 +626,7 @@ function ThumbGrid:onTgTap(_, ges)
     for i, r in pairs(self._actions or {}) do
         if hit(r, p) then self.actions[i][2](); return true end
     end
-    if hit(self._back, p) then self.on_back(); return true end
+    if self.on_back and hit(self._back, p) then self.on_back(); return true end   -- (gone since the last paint: nothing)
     for _i, c in ipairs(self._crumb_hits or {}) do
         if hit(c, p) then self:crumbTapped(c); return true end
     end
@@ -664,7 +664,7 @@ end
 
 function ThumbGrid:onTgHold(_, ges)
     local p = ges and ges.pos
-    if p and hit(self._back, p) and self.on_back_top then self.on_back_top(); return true end
+    if p and self.on_back and hit(self._back, p) and self.on_back_top then self.on_back_top(); return true end
     local tab = p and self:tabAt(p)
     if type(tab) == "table" then
         if self.on_tab_hold then self.on_tab_hold(tab) end

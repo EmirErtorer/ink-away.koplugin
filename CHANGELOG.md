@@ -48,6 +48,9 @@ versions marked *Prerelease* were test builds.
 
 ### Fixed
 
+- A crash tapping the back arrow in a library grid right after going back to the
+  top folder: the arrow was gone but still answered taps until the next paint.
+  Reported by gytwo.
 - Icons in the notes' toolbar turned to noise after annotation mode was closed
   over them: closing one Ink Away view freed the coloured icons another still
   showed.
