@@ -10,16 +10,19 @@ A card page may carry `card`, what Ink Away knows about it besides its ink:
              kind = "basic" | "cover",
              rev = true,              -- also asked the other way round (basic)
              hid = true,              -- words of a passage hidden: never asked the other way
-             masks = { { id, x, y, w, h }, ... }, mid = next id,   -- cover: parts hidden
-             mode = "one" | "all",    -- cover: hide only the part asked, or all of them
-             sus = true,              -- paused: never asked until it is resumed
+             masks = { { id, g, x, y, w, h }, ... },   -- cover: parts hidden; g is the
+             mid = next part id, gid = next group id,  -- group (parts sharing one are a
+             mode = "one" | "all",    -- question). cover: hide only the part asked, or
+             sus = true,              -- all of them. paused: never asked until resumed
              src = { ... },           -- where it came from (see ink/view/cards.lua)
              s = { [key] = state } }  -- one FSRS state (ink/cards/fsrs.lua) per question
 
 One page can ask several questions, each with its own memory: "f" (front to back),
-"r" (back to front) and, for a cover card, "m<id>" for each hidden part. Each is
-an "item" here. A page on flashcard paper with no `card` is a new basic card as
-soon as its top half holds something.
+"r" (back to front) and, for a cover card, "g<group>" for each group of hidden
+parts. Each is an "item" here. Ids are given out in order and never used again, so
+an id that is no longer there leaves a gap; the number a person reads is its place
+among what is there (see Deck.groupsOf). A page on flashcard paper with no `card` is
+a new basic card as soon as its top half holds something.
 
 The notebook itself may carry `deck` (its settings: colour, new cards a day, how
 many were started today). The deck's items in short go at the start of its file
@@ -140,14 +143,59 @@ end
 -- Items
 ------------------------------------------------------------------------------
 
+-- The group a hidden part belongs to. Parts saved before groups existed have no
+-- `g`: each of them was a question of its own, so its own id is its group.
+function Deck.groupOf(m)
+    if type(m) ~= "table" then return nil end
+    return m.g or m.id
+end
+
+-- The hidden parts of a card page, grouped: an ordered list of
+-- { g = group, n = its number, masks = { part, ... } }. One entry is one question.
+--
+-- `g` is the group's own id, which never changes: what the group knows is kept
+-- under it (see Deck.keysOf), and a group made later always has a higher id than
+-- one made before. `n` is the number a person reads, 1..n in that order, so a
+-- group keeps the number it was given as long as it is there.
+function Deck.groupsOf(page)
+    local c = type(page and page.card) == "table" and page.card or nil
+    if not (c and c.kind == "cover" and type(c.masks) == "table") then return {} end
+    local out, by_g = {}, {}
+    for _, m in ipairs(c.masks) do
+        local g = Deck.groupOf(m)
+        if g then
+            if not by_g[g] then by_g[g] = { g = g, masks = {} }; out[#out + 1] = by_g[g] end
+            table.insert(by_g[g].masks, m)
+        end
+    end
+    table.sort(out, function(a, b)
+        local na, nb = tonumber(a.g), tonumber(b.g)
+        if na and nb then return na < nb end
+        if na then return true end
+        if nb then return false end
+        return tostring(a.g) < tostring(b.g)
+    end)
+    for i, grp in ipairs(out) do grp.n = i end
+    return out
+end
+
+-- The group `g` of a cover card ({ g, masks }), or nil.
+function Deck.group(page, g)
+    for _, grp in ipairs(Deck.groupsOf(page)) do
+        if tostring(grp.g) == tostring(g) then return grp end
+    end
+    return nil
+end
+
 -- The questions a card page asks: a list of keys.
+--
+-- A cover card asks one question per group: every part of the group is hidden
+-- together and the group has one memory of its own.
 function Deck.keysOf(page, back_ink)
     local c = page.card
-    if type(c) == "table" and c.kind == "cover" and type(c.masks) == "table" and #c.masks > 0 then
+    if type(c) == "table" and c.kind == "cover" then
         local keys = {}
-        for _, m in ipairs(c.masks) do
-            if type(m) == "table" and m.id then keys[#keys + 1] = "m" .. tostring(m.id) end
-        end
+        for _, grp in ipairs(Deck.groupsOf(page)) do keys[#keys + 1] = "g" .. tostring(grp.g) end
         if #keys > 0 then return keys end
     end
     local keys = { "f" }
@@ -155,11 +203,46 @@ function Deck.keysOf(page, back_ink)
     return keys
 end
 
+-- Move a card's memory from where it was kept before groups ("m<id>") to where it
+-- is kept now ("g<group>"). Before groups, a part was a question of its own, so a
+-- part's id was the number of the group it made: "m2" is the memory of group 2,
+-- and it moves to "g2". Nothing is read off a part -- the group is what keeps the
+-- memory, and the part's own id is only the number it had.
+--
+-- Called where a deck is read (Deck.items), so a card saved before groups existed
+-- keeps its progress from the first look at it, and not only from the first time
+-- it is edited. A group that has a memory of its own is left alone. Returns
+-- whether anything moved.
+function Deck.carryGroups(page)
+    local c = type(page and page.card) == "table" and page.card or nil
+    if not (c and c.kind == "cover" and type(c.s) == "table" and type(c.masks) == "table") then return false end
+    local moved = false
+    for _, grp in ipairs(Deck.groupsOf(page)) do
+        local g = tostring(grp.g)
+        local k = "g" .. g
+        if c.s[k] == nil then
+            local old = c.s["m" .. g]
+            if FSRS.valid(old) then c.s[k] = old; c.s["m" .. g] = nil; moved = true end
+        end
+    end
+    return moved
+end
+
 -- The state of question `key` of a page (a fresh one if it was never asked).
 function Deck.stateOf(page, key)
     local c = page.card
     local s = type(c) == "table" and type(c.s) == "table" and c.s[key]
     if FSRS.valid(s) then return s end
+    -- A cover card's questions were kept per part ("m<id>") before they were kept
+    -- per group ("g<group>"). Before groups a part was a question of its own, so its
+    -- id was the number of the group it made: "m2" is what group 2 knew. A card
+    -- that has not been read since (Deck.carryGroups does that when a deck is) still
+    -- has it under that.
+    local g = type(key) == "string" and key:match("^g(.+)$")
+    if g and type(c) == "table" and type(c.s) == "table" then
+        local old = c.s["m" .. tostring(g)]
+        if FSRS.valid(old) then return old end
+    end
     return FSRS.new()
 end
 
@@ -186,6 +269,9 @@ function Deck.items(nb)
     for i, page in ipairs(nb.pages) do
         if Deck.isCardPage(nb, i) and Deck.faceHasInk(page, front) then
             local c = type(page.card) == "table" and page.card or nil
+            -- a card last saved before groups existed: what its parts knew is
+            -- carried to their groups now, so its questions read it at once
+            Deck.carryGroups(page)
             for _, key in ipairs(Deck.keysOf(page, Deck.faceHasInk(page, back))) do
                 out[#out + 1] = { page = page, index = i, key = key, state = Deck.stateOf(page, key),
                     sus = c and c.sus or nil }
@@ -319,35 +405,55 @@ function Deck.setMasks(page, rects, mode, now)
     local c = Deck.ensureCard(page, now)
     local old = type(c.masks) == "table" and c.masks or {}
     local next_id = tonumber(c.mid) or 1
-    for _, m in ipairs(old) do next_id = max(next_id, (tonumber(m.id) or 0) + 1) end
+    local next_gid = tonumber(c.gid) or 1
+    for _, m in ipairs(old) do
+        next_id = max(next_id, (tonumber(m.id) or 0) + 1)
+        next_gid = max(next_gid, (tonumber(m.g) or 0) + 1, (tonumber(m.id) or 0) + 1)
+    end
     local out = {}
     local used = {}
     for _, r in ipairs(rects or {}) do
         local id = r.id
         if id and not Deck.mask(page, id) then id = nil end
+        local matched
         if not id then
             -- the same place as an old part: it keeps that part's memory
             for _, m in ipairs(old) do
                 if not used[m.id] and math.abs(m.x - r.x) < 4 and math.abs(m.y - r.y) < 4
-                    and math.abs(m.w - r.w) < 4 and math.abs(m.h - r.h) < 4 then id = m.id end
+                    and math.abs(m.w - r.w) < 4 and math.abs(m.h - r.h) < 4 then id, matched = m.id, m end
             end
+        else
+            matched = Deck.mask(page, id)
         end
         if not id or used[id] then id = next_id; next_id = next_id + 1 end
         used[id] = true
-        out[#out + 1] = { id = id, x = floor(r.x), y = floor(r.y), w = max(4, floor(r.w)), h = max(4, floor(r.h)) }
+        -- `g` is the group a part is in: parts sharing one are asked as one question.
+        -- Without it a part is a question of its own, and gets a group of its own --
+        -- a new one, numbered past every group id there has been, so an id is never
+        -- given to two groups one after the other.
+        local g = tonumber(r.g) or (matched and Deck.groupOf(matched))
+        if not g then g = next_gid; next_gid = next_gid + 1 end
+        out[#out + 1] = { id = id, g = g, x = floor(r.x), y = floor(r.y),
+            w = max(4, floor(r.w)), h = max(4, floor(r.h)) }
     end
-    -- what the parts that went knew goes with them
-    if type(c.s) == "table" then
-        for key in pairs(c.s) do
-            local id = key:match("^m(.+)$")
-            if id and not used[tonumber(id) or id] then c.s[key] = nil end
-        end
-    end
-    c.masks, c.mid = out, next_id
+
+    -- A group's id is kept as it is: it is what the group knows is kept under, and
+    -- what the parts of the group point at. The number a person reads is worked out
+    -- from the order the groups appear in (Deck.groupsOf), so removing a group
+    -- never leaves a gap to look at, and no id has to move for it.
+    c.masks, c.mid, c.gid = out, next_id, next_gid
     if #out > 0 then
         c.kind, c.mode = "cover", (mode == "all" and "all" or "one")
     else
         c.kind, c.masks, c.mode = "basic", nil, nil
+    end
+    -- what the groups that went knew goes with them
+    if type(c.s) == "table" then
+        local there = {}
+        for _, grp in ipairs(Deck.groupsOf(page)) do there["g" .. tostring(grp.g)] = true end
+        for key in pairs(c.s) do
+            if key:match("^g.") and not there[key] then c.s[key] = nil end
+        end
     end
 end
 

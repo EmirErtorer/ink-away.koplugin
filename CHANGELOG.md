@@ -20,9 +20,22 @@ versions marked *Prerelease* were test builds.
   token. Each notebook sent is a commit, so the repository's history keeps
   every version, and "Earlier versions" brings one back.
 
+- Make a card straight from a copied part of the screen. The sheet that confirms
+  the selection now has "Make card" and "Cover-up card" beside "Copy", so a
+  diagram or a passage goes into a deck without copying it, opening a notebook,
+  pasting it there and choosing what to make of it.
+
 - Underline the words while highlighting, a setting in the annotation mode's
   settings, Ink Away's settings and KOReader's Ink Away menu. Turned off, a
   highlight simply appears when the pen lifts, as before 4.6.
+
+- Groups of hidden parts on a cover card. Hold a part to put it in a group:
+  parts that share a group are hidden and shown together and count as one
+  question, so a diagram whose parts belong together is asked as a whole. The
+  parts of a group are numbered alike, and "Join into 1 question" puts every
+  part in one group in a tap. A part moved to another group follows what that
+  group knows. Parts drawn before this keep a question each, and a card made
+  then keeps the progress it had.
 
 - Highlighting goes forward and back as a Kobo's pen selects (#114): a
   highlight runs from the word the stroke began on to the word the pen is on

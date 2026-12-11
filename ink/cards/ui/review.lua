@@ -23,6 +23,7 @@ local Base = require("ink/cards/ui/base")
 local FSRS = require("ink/cards/fsrs")
 local Log = require("ink/cards/log")
 local Look = require("ink/cards/look")
+local Deck = require("ink/cards/deck")
 local Theme = require("ink/ui/theme")
 
 local S = Look.S
@@ -127,7 +128,10 @@ function Review:draw(bb, x, y, keeps)
     end
     local c = it.colour
     local band = Look.bandHeight(ch)
-    local cover = it.key:sub(1, 1) == "m"
+    -- "g<group>" asks a group of parts; "m<part>" is a question saved before
+    -- groups existed
+    local k1 = it.key:sub(1, 1)
+    local cover = (k1 == "g" or k1 == "m") and it.group ~= nil
     local tag
     if self.kind == "new" or it.state.st == "new" then tag = _("New")
     elseif it.state.st == "learn" or it.state.st == "relearn" then tag = _("Learning")
@@ -183,13 +187,17 @@ function Review:draw(bb, x, y, keeps)
 end
 
 -- The hidden parts of a cover card on its question side.
+--
+-- Every part of the group being asked is hidden (or framed, on the answer side)
+-- together: the group is one question, not one question per part.
 function Review:drawMasks(bb, face, scale, keeps)
     local it = self.item
     local c = it.colour
+    local asked_g = it.group and it.group.g
     for _i, m in ipairs(it.masks or {}) do
         local mx, my = face.ox + floor(m.x * scale), face.oy + floor(m.y * scale)
         local mw, mh = max(6, floor(m.w * scale)), max(6, floor(m.h * scale))
-        local asked = m == it.asked
+        local asked = asked_g ~= nil and tostring(Deck.groupOf(m)) == tostring(asked_g)
         if self.state == "front" then
             if asked then Look.mask(bb, mx, my, mw, mh, true, c, keeps)
             elseif it.mode == "all" then Look.mask(bb, mx, my, mw, mh, false, c) end

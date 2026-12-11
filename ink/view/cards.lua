@@ -308,14 +308,21 @@ function InkAwayView:cardsItem(e)
     local page, index = self:cardsPage(doc, e.p)
     if not (page and Deck.isCardPage(doc.nb, index)) then return nil end
     local card = type(page.card) == "table" and page.card or {}
-    local masks, asked
-    if e.k:sub(1, 1) == "m" then
+    local masks, group
+    if e.k:sub(1, 1) == "g" then
+        -- a cover card question: every part of the group is hidden together
+        group = Deck.group(page, e.k:sub(2))
+        if not group then return nil end
         masks = card.masks
-        asked = Deck.mask(page, e.k:sub(2))
-        if not asked then return nil end
+    elseif e.k:sub(1, 1) == "m" then
+        -- a question saved before groups existed
+        local m = Deck.mask(page, e.k:sub(2))
+        if not m then return nil end
+        masks = card.masks
+        group = { g = m.id, masks = { m } }
     end
     return { doc = doc, page = page, index = index, key = e.k, state = Deck.stateOf(page, e.k),
-        masks = masks, asked = asked, mode = card.mode, rev = e.k == "r", src = card.src,
+        masks = masks, group = group, mode = card.mode, rev = e.k == "r", src = card.src,
         name = Storage.stem(e.deck), colour = self:cardsColour(doc.nb.deck), deck = doc.nb.deck }
 end
 
@@ -822,8 +829,11 @@ end
 
 -- "Make card" on a lasso selection: it is the question; then the answer is
 -- lassoed the same way (on this page or another), or left to write later.
-function InkAwayView:cardsFromSelection()
-    local part = self:cardsTakeSelection()
+-- `part` ("Make card" on something that is not a lasso selection: a copied part
+-- of the screen, see ink/reader/capture.lua) is the card's side; without it the
+-- lasso selection is.
+function InkAwayView:cardsFromSelection(part)
+    part = part or self:cardsTakeSelection()
     if not part then return end
     local src = self:cardsSelectionSource()
     self:closeSelectionMenu()
@@ -836,6 +846,9 @@ function InkAwayView:cardsFromSelection()
             if index then return index end
             return nil, type(err) == "string" and err or "gone"
         end,
+        -- this sheet closes before "Add to a card..." opens its own: coming back
+        -- rebuilds this one from the same part, rather than leaving the canvas
+        back = function() self:cardsFromSelection(part) end,
         part = function(side) return side == "front" and { front = part } or { back = part } end })
     local items = {}
     if fills[2] then items[1] = fills[1] end
@@ -925,8 +938,9 @@ end
 
 -- "Cover-up card" on a lasso selection: the selection is the card, and the parts
 -- to hide are marked on it next. Left without a part, no card is made.
-function InkAwayView:cardsCoverFromSelection()
-    local front = self:cardsTakeSelection()
+-- `front` as for cardsFromSelection: a part handed in, or else the lasso selection.
+function InkAwayView:cardsCoverFromSelection(front)
+    front = front or self:cardsTakeSelection()
     if not front then return end
     local src = self:cardsSelectionSource()
     self:closeSelectionMenu()
