@@ -455,7 +455,16 @@ function InkAwayView:endSelectionDrag(drop)
     local sw = d.swept
     if sw then
         local v = self.view
-        self:refreshAreaBox("ui", v.area_x + sw.x0, v.area_y + sw.y0, v.area_x + sw.x1, v.area_y + sw.y1)
+        -- On a Kindle Scribe the even refresh left what the drag passed over
+        -- marked: the page there is as it was before the drag, so the panel took
+        -- it as already shown and did not draw it again. There the panel is given
+        -- time to finish the drag's last update, then told to draw the path anew.
+        local mode = "ui"
+        if self:mtkPen() then
+            if UIManager.waitForVSync then UIManager:waitForVSync() end
+            mode = "flashpartial"
+        end
+        self:refreshAreaBox(mode, v.area_x + sw.x0, v.area_y + sw.y0, v.area_x + sw.x1, v.area_y + sw.y1)
         if drop then
             self._blit_rect = nil   -- called off: a full paint puts everything back
         else
