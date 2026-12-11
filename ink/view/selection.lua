@@ -628,6 +628,52 @@ function InkAwayView:selToFront()
     self:repaintCanvasBoxes({ sel.bbox }, self:selNeedsFullCompose(moved))
 end
 
+-- Move the selection under everything else, keeping its own order: to the
+-- bottom of the list, or of its layer in a layered drawing. An eraser or smudge
+-- stroke rubs out what lies under it in the list, so the selection stops above
+-- the last one that crosses its box: under it, ink that was never rubbed out
+-- would lose the part the stroke went over.
+function InkAwayView:selToBack()
+    local sel = self.selection
+    if not sel then return end
+    local idxs, picked = {}, {}
+    for i, idx in ipairs(sel.idxs) do idxs[i] = idx; picked[idx] = true end
+    table.sort(idxs)
+    local ops = self.canvas.ops
+    local floor = 1
+    if self.canvas.layers then
+        local layer = ops[idxs[1]].layer
+        while floor < idxs[1] and ops[floor].layer ~= layer do floor = floor + 1 end
+    end
+    local b = sel.bbox
+    for i = idxs[#idxs] - 1, floor, -1 do
+        local op = ops[i]
+        if not picked[i] and (op.kind == "erase" or op.kind == "smudge") then
+            local x0, y0, x1, y1 = Canvas.opBox(op)
+            if not (x0 and b) or (x1 >= b.x0 and x0 <= b.x1 and y1 >= b.y0 and y0 <= b.y1) then
+                floor = i + 1
+                break
+            end
+        end
+    end
+    -- where the first of them goes once they are all taken out of the list
+    local at = floor
+    for _, i in ipairs(idxs) do if i < floor then at = at - 1 end end
+    if idxs[1] == at and idxs[#idxs] == at + #idxs - 1 then return end   -- already there
+    self.canvas:pushHistory()
+    local moved = {}
+    for k = #idxs, 1, -1 do table.insert(moved, 1, table.remove(ops, idxs[k])) end
+    local new = {}
+    for k, op in ipairs(moved) do
+        table.insert(ops, at + k - 1, op)
+        new[k] = at + k - 1
+    end
+    self.canvas.rev = self.canvas.rev + 1
+    sel.idxs = new
+    self:markDirty()
+    self:repaintCanvasBoxes({ sel.bbox }, self:selNeedsFullCompose(moved))
+end
+
 -- Duplicate the selection a little down and right (a grid step with the grid
 -- on); the copies become the selection.
 function InkAwayView:selDuplicate()
@@ -842,7 +888,8 @@ function InkAwayView:openSelectionMenu(panel)
                     self:closeSelectionMenu(); self:removeImageBackground(); again() end, false, "small", "wand"))
             end
             add(row({ act(_("To front"), function() self:selToFront(); again() end),
-                      act("\u{2715} " .. _("Delete"), function() self:closeSelectionMenu(); self:selDelete() end),
+                      act(_("To back"), function() self:selToBack(); again() end) }))
+            add(row({ act("\u{2715} " .. _("Delete"), function() self:closeSelectionMenu(); self:selDelete() end),
                       act(_("Done"), function() self:dropSelection() end, true) }))
         end
         if panel then add(act(_("Back"), function() again() end, true)) end

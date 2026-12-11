@@ -7334,6 +7334,7 @@ msgid "To a phone or computer"
 msgstr "Telefona ya da bilgisayara"
 
 #: ink/board/sheets.lua
+#: ink/view/selection.lua
 msgid "To back"
 msgstr "Arkaya gönder"
 

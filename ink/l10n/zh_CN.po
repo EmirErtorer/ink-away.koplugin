@@ -7334,6 +7334,7 @@ msgid "To a phone or computer"
 msgstr "发送到手机或电脑"
 
 #: ink/board/sheets.lua
+#: ink/view/selection.lua
 msgid "To back"
 msgstr "置于底层"
 

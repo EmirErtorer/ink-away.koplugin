@@ -7334,6 +7334,7 @@ msgid "To a phone or computer"
 msgstr "Σε τηλέφωνο ή υπολογιστή"
 
 #: ink/board/sheets.lua
+#: ink/view/selection.lua
 msgid "To back"
 msgstr "Πίσω"
 
