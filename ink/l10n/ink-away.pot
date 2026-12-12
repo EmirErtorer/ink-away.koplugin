@@ -1040,6 +1040,7 @@ msgstr ""
 msgid "Beside the book"
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/framecover.lua
 #: ink/palette.lua
 msgid "Black"
@@ -1057,6 +1058,7 @@ msgstr ""
 msgid "Blank"
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/folderlook.lua
 #: ink/framecover.lua
 #: ink/palette.lua
@@ -1188,6 +1190,7 @@ msgstr ""
 msgid "Bring it back"
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/folderlook.lua
 msgid "Brown"
 msgstr ""
@@ -3092,12 +3095,14 @@ msgstr ""
 msgid "Graphite"
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/folderlook.lua
 #: ink/palette.lua
 #: ink/view/cards.lua
 msgid "Green"
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/palette.lua
 msgid "Grey"
 msgstr ""
@@ -5060,6 +5065,7 @@ msgstr ""
 msgid "Or turn the box to any angle with the ring above it."
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/folderlook.lua
 #: ink/palette.lua
 #: ink/view/cards.lua
@@ -5480,6 +5486,7 @@ msgstr ""
 msgid "Pinch to zoom, and drag with two fingers to move around the page."
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/folderlook.lua
 #: ink/palette.lua
 #: ink/view/cards.lua
@@ -5555,6 +5562,7 @@ msgstr ""
 msgid "Protect text from eraser and Erase pictures, in the eraser's menu, decide what it may take."
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/folderlook.lua
 #: ink/palette.lua
 #: ink/view/cards.lua
@@ -5655,6 +5663,7 @@ msgstr ""
 msgid "Recovered"
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/folderlook.lua
 #: ink/framecover.lua
 #: ink/palette.lua
@@ -6758,6 +6767,7 @@ msgstr ""
 msgid "Tape"
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/coverpicker.lua
 #: ink/folderlook.lua
 #: ink/view/cards.lua
@@ -8006,6 +8016,7 @@ msgstr ""
 msgid "Written with"
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/folderlook.lua
 #: ink/palette.lua
 #: ink/view/textformat.lua

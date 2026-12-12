@@ -116,6 +116,43 @@ function AnnIndex.colourKey(c)
     return string.format("%02x%02x%02x", q(r), q(g), q(b))
 end
 
+-- The colour families, in the order they are shown.
+AnnIndex.FAMILIES = { "black", "grey", "brown", "red", "orange", "yellow", "green", "teal", "blue",
+    "purple", "pink" }
+
+-- The family of a colour "rrggbb" (its hue, or black, grey or brown), so many
+-- near shades of one pen show as one colour until it is picked.
+function AnnIndex.family(hex)
+    local r = (tonumber(hex:sub(1, 2), 16) or 0) / 255
+    local g = (tonumber(hex:sub(3, 4), 16) or 0) / 255
+    local b = (tonumber(hex:sub(5, 6), 16) or 0) / 255
+    local hi, lo = max(r, g, b), min(r, g, b)
+    local d = hi - lo
+    local s = hi > 0 and d / hi or 0
+    if hi < 0.3 then return "black" end
+    if s < 0.2 or d < 0.1 then return hi < 0.45 and "black" or "grey" end
+    local h
+    if hi == r then h = ((g - b) / d) % 6
+    elseif hi == g then h = (b - r) / d + 2
+    else h = (r - g) / d + 4 end
+    h = h * 60
+    if h < 15 or h >= 330 then return (hi < 0.6 and s < 0.75) and "brown" or "red" end
+    if h < 42 then return hi < 0.7 and "brown" or "orange" end
+    if h < 70 then return "yellow" end
+    if h < 160 then return "green" end
+    if h < 200 then return "teal" end
+    if h < 255 then return "blue" end
+    if h < 290 then return "purple" end
+    return "pink"
+end
+
+-- Does colour "rrggbb" match `want`: a colour, or "family:<name>"?
+function AnnIndex.colourIs(c, want)
+    if c == want then return true end
+    local fam = want:match("^family:(.+)$")
+    return fam ~= nil and AnnIndex.family(c) == fam
+end
+
 ------------------------------------------------------------------------------
 -- Grouping
 ------------------------------------------------------------------------------
@@ -345,7 +382,8 @@ local function fold(s)
     return (s or ""):lower()
 end
 
--- The annotations that match `f` ({ kind, colour, query }), in their order.
+-- The annotations that match `f` ({ kind, colour, brush, query }; a colour may be
+-- "family:<name>"), in their order.
 function AnnIndex.filter(entries, f)
     if not f or (not f.kind and not f.colour and not f.brush and (not f.query or f.query == "")) then return entries end
     local q = f.query and f.query ~= "" and fold(f.query) or nil
@@ -359,7 +397,7 @@ function AnnIndex.filter(entries, f)
         end
         if ok and f.colour then
             ok = false
-            for _j, c in ipairs(e.cols or {}) do if c == f.colour then ok = true; break end end
+            for _j, c in ipairs(e.cols or {}) do if AnnIndex.colourIs(c, f.colour) then ok = true; break end end
         end
         if ok and q then
             ok = fold(e.words):find(q, 1, true) ~= nil or fold(e.ch):find(q, 1, true) ~= nil

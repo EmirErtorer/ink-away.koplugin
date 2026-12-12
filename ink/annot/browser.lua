@@ -36,6 +36,36 @@ local KIND_LABEL = {
     picture = function() return _("Pictures") end,
     text = function() return _("Text") end,
 }
+local FAMILY_LABEL = {
+    black = function() return _("Black") end,
+    grey = function() return _("Grey") end,
+    brown = function() return _("Brown") end,
+    red = function() return _("Red") end,
+    orange = function() return _("Orange") end,
+    yellow = function() return _("Yellow") end,
+    green = function() return _("Green") end,
+    teal = function() return _("Teal") end,
+    blue = function() return _("Blue") end,
+    purple = function() return _("Purple") end,
+    pink = function() return _("Pink") end,
+}
+
+-- The filter funnel, `size` square at (x, y), in `color`: a wide top that
+-- narrows to a short stem.
+local function funnel(bb, x, y, size, color)
+    local cone = floor(size * 0.55)
+    local stem = max(2, floor(size * 0.28))
+    for row = 0, size - 1 do
+        local w
+        if row < cone then
+            w = floor(size - (size - stem) * row / cone + 0.5)
+        else
+            w = stem
+        end
+        bb:paintRect(x + floor((size - w) / 2), y + row, w, 1, color)
+    end
+end
+
 local KIND_ICON = { ink = "pen", highlight = "highlighter", note = "booknotes", sticker = "sticker",
     picture = "image", text = "text" }
 
@@ -420,10 +450,12 @@ function Browser:thumbOf(e, w, h)
     return t or nil
 end
 
--- The filters, each counted within the others: the kinds; then the pen, the
--- chapter (or book) and Reset filters; then the pen colours and the words searched.
+-- The filters, each counted within the others: the kinds; then one row with the
+-- pen, the chapter (or book), the colour families, the words searched and Reset
+-- filters; then the shades of the family picked.
 function Browser:drawChips(bb, x, y, keeps)
     local pad, h = self.pad, S(38)
+    self._bb, self._keeps = bb, keeps
     local cx, room = x + pad, x + self.sw - pad
     local function hit(r, fn, tag)
         self:hit(r, fn)
@@ -450,66 +482,152 @@ function Browser:drawChips(bb, x, y, keeps)
             function() self:setFilter("kind", c.key) end, "kind:" .. (c.key or "all"))
         cx = cx + w + S(8)
     end
-    -- the pen, the chapter (or book), and Reset filters
-    local pills = {}
+    y = y + h + S(10)
+    -- then one row (wrapping when full): the pen and the chapter (or book), the
+    -- colour families, the words searched and Reset filters
+    local items = {}
     local brushes = 0
     for _b in pairs(self.counts.brushes) do brushes = brushes + 1 end
     if brushes > 1 or self.brush then
-        pills[#pills + 1] = { tag = "brush", on = self.brush ~= nil,
-            label = (self.brush and self:brushName(self.brush) or _("All pens")) .. "  \u{25BE}",
-            fn = function() self:brushMenu() end }
+        items[#items + 1] = self:filterButton(self.brush and self:brushName(self.brush) or _("All pens"),
+            self.brush ~= nil, function() self:brushMenu() end, "brush")
     end
     if #self:headings(self.entries) > 1 or self.chapter then
         local all = self.scope == "all" and _("All books") or _("All chapters")
-        pills[#pills + 1] = { tag = "chapter", on = self.chapter ~= nil,
-            label = (self.chapter and self:headingTitle(self.chapter) or all) .. "  \u{25BE}",
-            fn = function() self:chapterMenu() end }
+        items[#items + 1] = self:filterButton(self.chapter and self:headingTitle(self.chapter) or all,
+            self.chapter ~= nil, function() self:chapterMenu() end, "chapter")
     end
-    if #pills > 0 or self:filtered() then
-        y = y + h + S(10)
-        cx = x + pad
-        local reset_w = self:filtered() and Look.pillWidth(_("Reset filters"), 14, S(60)) or 0
-        -- (each pill at most its share of the row left of Reset filters)
-        local share = floor((room - cx - reset_w - S(8) * #pills) / max(1, #pills))
-        for _i, p in ipairs(pills) do
-            local w = min(Look.pillWidth(p.label, 14, S(60)), share)
-            hit(Look.pill(bb, cx, y, w, h, p.label, p.on and "accent" or "outline", nil, 14, keeps), p.fn, p.tag)
-            cx = cx + w + S(8)
+    local fams = self:families()
+    local picked = self:pickedFamily()
+    if #fams > 1 or self.colour then
+        for _i, f in ipairs(fams) do
+            local key = "family:" .. f.name
+            items[#items + 1] = self:colourDot(f.shades[1][1], picked == f.name, S(15), function()
+                self:setFilter("colour", (picked ~= f.name) and key or nil)
+            end, "colour:" .. key)
         end
-        if reset_w > 0 then
-            hit(Look.pill(bb, room - reset_w, y, reset_w, h, _("Reset filters"), "grey", nil, 14, keeps),
-                function() self:resetFilters(); self:refresh() end, "reset")
-        end
-    end
-    -- the pen colours, and the words searched
-    local cols = AnnIndex.counts(self:matching("colour")).cols
-    if #cols < 2 and not self.colour and not (self.query and self.query ~= "") then return y + h end
-    y = y + h + S(10)
-    cx = x + pad
-    for i = 1, min(#cols, 10) do
-        local c = cols[i][1]
-        local rgb = { tonumber(c:sub(1, 2), 16), tonumber(c:sub(3, 4), 16), tonumber(c:sub(5, 6), 16) }
-        local col = Look.colour(rgb)
-        local rr = S(15)
-        local mx, my = cx + rr, floor(y + h / 2)
-        if self.colour == c then Look.ring(bb, mx, my, rr + S(2), S(3), Look.BLACK, Look.WHITE) end
-        Look.disc(bb, mx, my, rr - S(3), col.fill, col.chromatic)
-        if col.chromatic then keeps[#keeps + 1] = { mx - rr, my - rr, 2 * rr, 2 * rr, rr } end
-        hit({ x = cx, y = y, w = 2 * rr, h = h }, function()
-            self:setFilter("colour", (self.colour ~= c) and c or nil)
-        end, "colour:" .. c)
-        cx = cx + 2 * rr + S(10)
     end
     if self.query and self.query ~= "" then
         local label = "\u{201C}" .. self.query .. "\u{201D}  \u{2715}"
-        local w = min(Look.pillWidth(label, 14, S(80)), room - cx)
-        if w > S(60) then
-            hit(Look.pill(bb, room - w, y, w, h, label, "accent", nil, 14, keeps), function()
+        local w = min(Look.pillWidth(label, 14, S(80)), room - x - pad)
+        items[#items + 1] = { w = w, draw = function(ix, iy)
+            hit(Look.pill(bb, ix, iy, w, h, label, "accent", nil, 14, keeps), function()
                 self.query = nil; self.page = 1; self:refresh()
             end, "query")
+        end }
+    end
+    if self:filtered() then
+        local label = "\u{2715}  " .. _("Reset filters")
+        local w = Look.pillWidth(label, 13, S(60))
+        items[#items + 1] = { w = w, draw = function(ix, iy)
+            hit(Look.pill(bb, ix, iy, w, h, label, "grey", nil, 13, keeps),
+                function() self:resetFilters(); self:refresh() end, "reset")
+        end }
+    end
+    if #items == 0 then return y - S(10) end
+    y = self:flow(items, x + pad, room, y, h)
+    -- the shades of the family picked, when it has more than one
+    local fam = picked and self:familyOf(fams, picked)
+    if fam and #fam.shades > 1 then
+        y = y + S(10)
+        local shades = {
+            { w = Look.textWidth(FAMILY_LABEL[fam.name]() .. ":", 13, true) + S(4), draw = function(ix, iy)
+                Look.text(bb, FAMILY_LABEL[fam.name]() .. ":", ix, iy + h / 2, 13, Look.BLACK, { bold = true })
+            end },
+        }
+        for _i, sh in ipairs(fam.shades) do
+            shades[#shades + 1] = self:colourDot(sh[1], self.colour == sh[1], S(13), function()
+                self:setFilter("colour", (self.colour ~= sh[1]) and sh[1] or ("family:" .. fam.name))
+            end, "colour:" .. sh[1])
         end
+        y = self:flow(shades, x + pad, room, y, h)
+    end
+    return y
+end
+
+-- Lay out `items` ({ w, draw(x, y) }) left to right from `x0`, wrapping at
+-- `room`; returns the bottom of the last row.
+function Browser:flow(items, x0, room, y, h)
+    local cx = x0
+    for _i, it in ipairs(items) do
+        if cx > x0 and cx + it.w > room then
+            cx, y = x0, y + h + S(10)
+        end
+        it.draw(cx, y)
+        cx = cx + it.w + S(8)
     end
     return y + h
+end
+
+-- A filter that opens a list: a squarer button with a funnel, its choice and a
+-- small arrow, so it does not read as one of the kinds above.
+function Browser:filterButton(label, on, fn, tag)
+    local pt, h = 14, S(38)
+    local icon = S(16)
+    local text = label .. "  \u{25BE}"
+    local w = min(Look.textWidth(text, pt, true) + icon + S(34), floor(self.sw * 0.42))
+    return { w = w, draw = function(ix, iy)
+        local bb, keeps = self._bb, self._keeps
+        local r = S(8)
+        local fg = Look.BLACK
+        if on then
+            local Accent = require("ink/accent")
+            Accent.paintRounded(bb, ix, iy, w, h, r)
+            local a = Accent.get()
+            fg = a.text
+            if a.custom then keeps[#keeps + 1] = { ix, iy, w, h, r } end
+        else
+            Look.rounded(bb, ix, iy, w, h, r, Look.EDGE)
+            Look.rounded(bb, ix + S(2), iy + S(2), w - S(4), h - S(4), r - S(2), Look.WHITE)
+        end
+        funnel(bb, ix + S(12), floor(iy + (h - icon) / 2), icon, fg)
+        Look.text(bb, text, ix + S(12) + icon + S(8), iy + h / 2, pt, fg,
+            { bold = true, max_w = w - icon - S(30) })
+        self:hit({ x = ix, y = iy, w = w, h = h }, fn)
+        self.hits[#self.hits].tag = tag
+    end }
+end
+
+-- A round colour to pick, `rr` across half; ringed when picked.
+function Browser:colourDot(hex, on, rr, fn, tag)
+    local h = S(38)
+    return { w = 2 * rr, draw = function(ix, iy)
+        local bb, keeps = self._bb, self._keeps
+        local rgb = { tonumber(hex:sub(1, 2), 16), tonumber(hex:sub(3, 4), 16), tonumber(hex:sub(5, 6), 16) }
+        local col = Look.colour(rgb)
+        local mx, my = ix + rr, floor(iy + h / 2)
+        if on then Look.ring(bb, mx, my, rr + S(2), S(3), Look.BLACK, Look.WHITE) end
+        Look.disc(bb, mx, my, rr - S(3), col.fill, col.chromatic)
+        if col.chromatic then keeps[#keeps + 1] = { mx - rr, my - rr, 2 * rr, 2 * rr, rr } end
+        self:hit({ x = ix, y = iy, w = 2 * rr, h = h }, fn)
+        self.hits[#self.hits].tag = tag
+    end }
+end
+
+-- The colour families among the annotations (within the other filters): { {
+-- name, n, shades = { { "rrggbb", n }, ... } most used first }, ... } in
+-- AnnIndex.FAMILIES order.
+function Browser:families()
+    local by = {}
+    for _i, c in ipairs(AnnIndex.counts(self:matching("colour")).cols) do
+        local f = AnnIndex.family(c[1])
+        by[f] = by[f] or { name = f, n = 0, shades = {} }
+        by[f].n = by[f].n + c[2]
+        by[f].shades[#by[f].shades + 1] = c
+    end
+    local out = {}
+    for _i, f in ipairs(AnnIndex.FAMILIES) do if by[f] then out[#out + 1] = by[f] end end
+    return out
+end
+
+function Browser:familyOf(fams, name)
+    for _i, f in ipairs(fams) do if f.name == name then return f end end
+end
+
+-- The family picked: the one chosen, or the one of the shade chosen.
+function Browser:pickedFamily()
+    if not self.colour then return nil end
+    return self.colour:match("^family:(.+)$") or AnnIndex.family(self.colour)
 end
 
 -- A pen's name: a kind of pen in the reader's language, or a brush's own name.
