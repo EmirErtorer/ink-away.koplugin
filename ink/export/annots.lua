@@ -82,7 +82,10 @@ function Annots.convert(ops, m)
             lines = { op.pts }
             if #op.pts == 2 then lines = { { op.pts[1], op.pts[2], op.pts[1] + 0.01, op.pts[2] } } end   -- a dot
         elseif op.kind == "shape" and op.pts and #op.pts >= 4 then
-            lines = Shapes.outlines(op)
+            lines = Shapes.inkedLines(op)   -- (a dashed outline as its dashes)
+            for i, l in ipairs(lines) do   -- a dot
+                if #l == 2 then lines[i] = { l[1], l[2], l[1] + 0.01, l[2] } end
+            end
         end
         if lines and #lines > 0 then
             local c = op.color or {}

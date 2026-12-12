@@ -8,9 +8,9 @@ crosses is cut, and the parts outside the eraser become strokes of their own.
   * ink: walked in small steps; the runs outside the eraser (its radius plus the
     stroke's) are kept, simplified, with their pressures;
   * shapes: an outline-only shape is cut as its outline and arrowheads, which
-    become plain strokes, each marked `cut_of` = the shape (so over a book they
-    keep the shape's anchor and stay together); a filled one touched by the
-    eraser goes whole;
+    become plain strokes (a dashed outline's, open paths dashed the same way),
+    each marked `cut_of` = the shape (so over a book they keep the shape's
+    anchor and stay together); a filled one touched by the eraser goes whole;
   * a paint bucket fill: the eraser's disc taken out of each of its rows;
   * text boxes and pictures go whole when touched, if asked to (`text`,
     `pictures`).
@@ -257,12 +257,18 @@ function Cut.op(op, e, opts)
         if not Shapes.reachedBy(op, e.pts, e.r) then return nil end
         if op.fill or op.fill_color then return {} end   -- a filled shape goes whole
         local out = {}
-        for _, line in ipairs(Shapes.outlines(op)) do
+        for li, line in ipairs(Shapes.outlines(op)) do
             local runs = cutLine(line, nil, (op.width or 2) / 2, e) or { { pts = line } }
             for _, r in ipairs(runs) do
-                out[#out + 1] = { kind = "ink", style = "solid", width = op.width or 2, alpha = op.alpha or 255,
+                local c = { kind = "ink", style = "solid", width = op.width or 2, alpha = op.alpha or 255,
                     color = op.color and { op.color[1], op.color[2], op.color[3] } or { 0, 0, 0 },
                     sym = op.sym, pts = r.pts, cut_of = op, layer = op.layer }
+                -- a broken outline stays broken: its pieces are open paths with
+                -- the same dashes (the arrowheads, after the outline, stay whole)
+                if li == 1 and op.dash and #r.pts >= 4 then
+                    c.kind, c.style, c.shape, c.dash = "shape", nil, "poly", op.dash
+                end
+                out[#out + 1] = c
             end
         end
         return out

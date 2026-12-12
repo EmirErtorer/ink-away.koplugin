@@ -201,5 +201,15 @@ do
     ok(seen and #seen >= 1 and seen[1].kind == "ink" and not noted, "seen: an outline shape is cut into strokes, unmarked")
 end
 
+-- a dashed outline cut in two stays dashed: open paths with its dashes
+do
+    local op = { kind = "shape", shape = "rect", pts = { 100, 100, 500, 400 }, width = 6, color = { 0, 0, 0 }, dash = "dot" }
+    local out = Cut.ops({ op }, { 300, 50, 300, 150 }, 10, {}) or {}
+    local dashed = #out > 0
+    for _i, o in ipairs(out) do
+        if not (o.kind == "shape" and o.shape == "poly" and not o.closed and o.dash == "dot") then dashed = false end
+    end
+    ok(dashed, "a dashed outline's pieces stay dashed")
+end
 print(("cut: %d checks, %d failures"):format(checks, failures))
 os.exit(failures == 0 and 0 or 1)

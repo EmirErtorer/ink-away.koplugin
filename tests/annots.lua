@@ -120,5 +120,13 @@ do
     ok(grey.color[1] == 0xAA and grey.color[3] == 0xAA, "the grey highlight's line on the page is grey")
 end
 
+-- a dashed outline is written as its dashes, not one line
+do
+    local op = { kind = "shape", shape = "rect", pts = { 0, 0, 400, 300 }, width = 4, color = { 0, 0, 0 } }
+    local solid = Annots.convert({ op }, { s = 1, ox = 0, oy = 0 })
+    op.dash = "dash"
+    local dashed = Annots.convert({ op }, { s = 1, ox = 0, oy = 0 })
+    ok(#solid[1].strokes == 1 and #dashed[1].strokes > 10, "a dashed outline: its dashes (" .. #dashed[1].strokes .. ")")
+end
 print(("annots: %d checks, %d failures"):format(checks, failures))
 os.exit(failures == 0 and 0 or 1)

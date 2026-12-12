@@ -175,12 +175,15 @@ local PATTERNS = {
     dashdot = { 4, 3, 0, 3 },
 }
 
-local function broken(line, r, put, pat)
+-- The inked pieces of polyline `line` broken by pattern `pat` for a line of
+-- radius r: a list of polylines, a dot being one point.
+local function brokenPieces(line, r, pat)
+    local out = {}
     local u = max(2 * r, 2)
     local k, left = 1, pat[1] * u     -- the part of the pattern in hand, and what is left of it
     local piece = { line[1], line[2] }
     local function nextPart(x, y)
-        if k % 2 == 1 then Raster.path(piece, r, put); piece = nil end
+        if k % 2 == 1 then out[#out + 1] = piece; piece = nil end
         k = k % #pat + 1
         left = pat[k] * u
         if k % 2 == 1 then piece = { x, y } end
@@ -202,7 +205,21 @@ local function broken(line, r, put, pat)
             end
         end
     end
-    if piece then Raster.path(piece, r, put) end
+    if piece then out[#out + 1] = piece end
+    return out
+end
+
+-- The lines a shape is drawn with: its outline (see Shapes.outlines), broken
+-- into its dashes or dots when it has them, then its arrowheads. For whatever
+-- draws a shape as lines of its own, as an editable PDF does.
+function Shapes.inkedLines(op)
+    local lines = Shapes.outlines(op)
+    local pat = op.dash and PATTERNS[op.dash]
+    if not (pat and lines[1]) then return lines end
+    local r = (op.width or 2) / 2   -- (as Shapes.render draws it)
+    local out = brokenPieces(lines[1], r, pat)
+    for i = 2, #lines do out[#out + 1] = lines[i] end
+    return out
 end
 
 -- Render a shape op with the given span writer.
@@ -222,7 +239,7 @@ function Shapes.render(op, put)
         end
         local pat = op.dash and PATTERNS[op.dash]
         if pat then
-            broken(line, r, put, pat)
+            for _, piece in ipairs(brokenPieces(line, r, pat)) do Raster.path(piece, r, put) end
         else
             Raster.path(line, r, put)
         end
