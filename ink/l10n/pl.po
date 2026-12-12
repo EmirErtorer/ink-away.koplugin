@@ -8412,3 +8412,6 @@ msgstr "Zakreślenia"
 
 msgid "Copied to clipboard"
 msgstr "Skopiowano do schowka"
+
+msgid "With highlights"
+msgstr "Z zakreśleniami"

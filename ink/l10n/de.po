@@ -8412,3 +8412,6 @@ msgstr "Markierungen"
 
 msgid "Copied to clipboard"
 msgstr "In die Zwischenablage kopiert"
+
+msgid "With highlights"
+msgstr "Mit Markierungen"

@@ -76,6 +76,8 @@ function Source.all(open)
     for _i, l in ipairs(list) do
         local s = Source.fromFile(l.file, l.info)
         local c = Kohl.ofFile(l.file)
+        s.ink_n = l.info.n or 0
+        s.hl_n = c and #c.list or 0
         if c then s.count = (s.count or 0) + #c.list end
         out[#out + 1] = s
     end
@@ -148,6 +150,9 @@ function Source:entries()
     end
     self._entries, self._pending = entries, pending
     self.count = #entries
+    local hl = 0
+    for _i, e in ipairs(entries) do if e.kohl then hl = hl + 1 end end
+    self.ink_n, self.hl_n = #entries - hl, hl
     return entries, pending
 end
 

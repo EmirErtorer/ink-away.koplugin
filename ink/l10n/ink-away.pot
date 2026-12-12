@@ -8073,6 +8073,11 @@ msgstr ""
 msgid "With a double tap also set, a single two-finger tap waits a moment for a second one."
 msgstr ""
 
+#: ink/annot/browser.lua
+msgid "With highlights"
+msgstr ""
+
+#: ink/annot/browser.lua
 #: ink/view/export.lua
 msgid "With ink"
 msgstr ""

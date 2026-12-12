@@ -8412,3 +8412,6 @@ msgstr "Subrayados"
 
 msgid "Copied to clipboard"
 msgstr "Copiado al portapapeles"
+
+msgid "With highlights"
+msgstr "Con subrayados"

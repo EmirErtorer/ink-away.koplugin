@@ -8412,3 +8412,6 @@ msgstr "Surlignages"
 
 msgid "Copied to clipboard"
 msgstr "Copié dans le presse-papiers"
+
+msgid "With highlights"
+msgstr "Avec surlignages"

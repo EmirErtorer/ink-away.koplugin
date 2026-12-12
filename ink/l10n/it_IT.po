@@ -8412,3 +8412,6 @@ msgstr "Evidenziazioni"
 
 msgid "Copied to clipboard"
 msgstr "Copiato negli appunti"
+
+msgid "With highlights"
+msgstr "Con evidenziazioni"

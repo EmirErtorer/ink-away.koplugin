@@ -1089,18 +1089,56 @@ function Browser:drawTabs(bb, x, y, keeps)
 end
 
 -- The books with annotations: the open one first, then the most recently written in.
-function Browser:books()
+-- The books with annotations, or (`which`, else the Books tab's choice) only
+-- those with ink, or with KOReader's highlights.
+local BOOKS_KEY = "inkaway_annot_books"
+function Browser:books(which)
+    which = which or self:booksShown()
     local out = {}
     for _i, src in ipairs(self.sources) do
         local n = src.count
-        if src.book and n == nil then n = #(src:entries()) end
-        if (n or 0) > 0 then out[#out + 1] = src end
+        if src.book and n == nil then src:entries(); n = src.count end
+        local ink, hl = src.ink_n or n or 0, src.hl_n or 0
+        if (n or 0) > 0 and (which == "all" or (which == "ink" and ink > 0) or (which == "highlights" and hl > 0)) then
+            out[#out + 1] = src
+        end
     end
     return out
 end
 
+-- Which books the Books tab lists: "all", "ink" or "highlights" (kept).
+function Browser:booksShown()
+    local v = setting(BOOKS_KEY)
+    return (v == "ink" or v == "highlights") and v or "all"
+end
+
+-- The Books tab's choice: every book, those with ink, those with highlights
+-- (shown when some books have one and not the other). Returns the bottom.
+function Browser:drawBooksChoice(bb, x, y, keeps)
+    local n_all, n_ink, n_hl = #self:books("all"), #self:books("ink"), #self:books("highlights")
+    if n_ink == n_all and n_hl == n_all and self:booksShown() == "all" then return y end
+    local h = S(38)
+    local cx = x + self.pad
+    local cur = self:booksShown()
+    for _i, c in ipairs({ { "all", _("All"), n_all }, { "ink", _("With ink"), n_ink },
+            { "highlights", _("With highlights"), n_hl } }) do
+        local label = string.format("%s  %d", c[2], c[3])
+        local w = Look.pillWidth(label, 14, S(50))
+        self:hit(Look.pill(bb, cx, y, w, h, label, cur == c[1] and "accent" or "outline", nil, 14, keeps), function()
+            local G = rawget(_G, "G_reader_settings")
+            if G then G:saveSetting(BOOKS_KEY, c[1] ~= "all" and c[1] or nil) end
+            self.bpage = 1
+            self:refresh()
+        end)
+        self.hits[#self.hits].tag = "books:" .. c[1]
+        cx = cx + w + S(8)
+    end
+    return y + h + S(14)
+end
+
 function Browser:drawBooks(bb, x, y, keeps)
     local sw, sh, pad = self.sw, self.sh, self.pad
+    y = self:drawBooksChoice(bb, x, y, keeps)
     local list = self:books()
     if #list == 0 then return self:drawEmpty(bb, x, y) end
     local gap = S(18)

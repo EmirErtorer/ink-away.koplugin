@@ -8412,3 +8412,6 @@ msgstr "Vurgular"
 
 msgid "Copied to clipboard"
 msgstr "Panoya kopyalandı"
+
+msgid "With highlights"
+msgstr "Vurgulu"

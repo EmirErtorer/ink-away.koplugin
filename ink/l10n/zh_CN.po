@@ -8412,3 +8412,6 @@ msgstr "高亮"
 
 msgid "Copied to clipboard"
 msgstr "已复制到剪贴板"
+
+msgid "With highlights"
+msgstr "有高亮"

@@ -8412,3 +8412,6 @@ msgstr "Выделения"
 
 msgid "Copied to clipboard"
 msgstr "Скопировано в буфер обмена"
+
+msgid "With highlights"
+msgstr "С выделениями"

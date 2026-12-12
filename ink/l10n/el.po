@@ -8412,3 +8412,6 @@ msgstr "Επισημάνσεις"
 
 msgid "Copied to clipboard"
 msgstr "Αντιγράφηκε στο πρόχειρο"
+
+msgid "With highlights"
+msgstr "Με επισημάνσεις"
