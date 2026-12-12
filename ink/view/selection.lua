@@ -831,9 +831,14 @@ function InkAwayView:openSelectionMenu(panel)
                 if k.ink + k.shape > 0 then style[#style + 1] = act(_("Size"), function() again("size") end) end
                 add(row(style))
             end
-            if k.shape > 0 then
-                add(self:actionButton(_("Outline"), content_w, function() again("outline") end, false, "small"))
-            end
+            -- (Outline shares a row with the link button where there is one, as
+            -- every row more makes the menu likelier to lie over the selection)
+            local outline_w = content_w
+            local linkable = (k.link or 0) == 0 and not self.reader_mode
+            if linkable then outline_w = math.floor((content_w - gap) / 2) end
+            local outline = k.shape > 0 and self:actionButton(_("Outline"), outline_w,
+                function() again("outline") end, false, "small")
+            if outline and not linkable then add(outline) end
             if (k.link or 0) > 0 then
                 add(row({ act(_("Change link\u{2026}"), function() self:selLink() end),
                           act(_("Go to link"), function()
@@ -842,8 +847,9 @@ function InkAwayView:openSelectionMenu(panel)
                           end),
                           act(_("Remove link"), function() self:selUnlink() end) }))
             elseif not self.reader_mode then   -- over a book there are no pages to link to
-                add(self:actionButton(_("Link to page\u{2026}"), content_w, function() self:selLink() end,
-                    false, "small", "link"))
+                local link = self:actionButton(_("Link to page\u{2026}"), outline and outline_w or content_w,
+                    function() self:selLink() end, false, "small", "link")
+                add(outline and row({ outline, link }) or link)
             end
             if self:canPinSelection() then
                 local pinned = self:selectionPinned()

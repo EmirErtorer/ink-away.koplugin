@@ -7615,6 +7615,21 @@ do
     UIManager.reset()
 end
 
+-- a selection's menu keeps off the selection where it can
+do
+    local IconMenu = require("ink/ui/iconmenu")
+    local function at(y, h, menu_h)
+        return IconMenu.beside({ y = y, h = h, gap = 56, top = 130 }, menu_h, 2480, 4)
+    end
+    ok(at(1500, 300, 800) == 1500 - 56 - 800, "menu: above the selection when there is room")
+    ok(at(400, 300, 800) == 400 + 300 + 56, "menu: else below it")
+    ok(at(1270, 390, 1100) == 1270 - 4 - 1100, "menu: with no room for the gap, close against it")
+    local y = at(1400, 400, 1300)
+    ok(y == 130, "menu: with no room at all, at the top when the selection is low")
+    y = at(700, 500, 1500)
+    ok(y == 2480 - 1500 - 4 and y > 700, "menu: and at the foot when it is high")
+end
+
 print(("view: %d checks, %d failures"):format(checks, failures))
 require("testenv").cleanup()
 os.exit(failures == 0 and 0 or 1)

@@ -44,7 +44,8 @@ local IconMenu = InputContainer:extend{
                                -- bottom bar); takes precedence over top_y
     anchor = nil,              -- function() -> { x, y, w, h, gap }: sit beside this
                                -- screen rect (above it when there is room, else
-                               -- below, else at the foot of the screen), `gap` away
+                               -- below, else at the end of the screen farther
+                               -- from it), `gap` away
     left_x = nil,              -- if set, centre the sheet in the screen right of
                                -- this x (beside a toolbar down the left side)
     right_x = nil,             -- and left of this x (beside one down the right)
@@ -188,6 +189,22 @@ function IconMenu:rebuild()
     end
 end
 
+-- Where a sheet `h` tall goes to sit beside the screen rect `r` ({ y, h, gap,
+-- top }) on a screen `screen_h` tall: its top's y. Above the rect when there is
+-- room, else below, `gap` away; then close against it if that fits; else at the
+-- end of the screen farther from it, so as little of the rect as can be lies
+-- under the sheet (a selection is dragged by what shows of it).
+function IconMenu.beside(r, h, screen_h, pad)
+    local gap = r.gap or pad
+    local top, foot = (r.top or pad), screen_h - h - pad
+    if r.y - gap - h >= top then return r.y - gap - h end
+    if r.y + r.h + gap <= foot then return r.y + r.h + gap end
+    if r.y - pad - h >= top then return r.y - pad - h end
+    if r.y + r.h + pad <= foot then return r.y + r.h + pad end
+    if r.y + r.h / 2 > (top + screen_h) / 2 then return math.min(top, foot) end
+    return foot
+end
+
 -- Paint the sheet centred horizontally and, with top_y or bottom_y, pinned there
 -- and clamped to the screen. MovableContainer sets its .dimen from where it is
 -- painted, which is used for hit tests and refresh regions.
@@ -203,16 +220,9 @@ function IconMenu:paintTo(bb, _x, _y)
     local r = self.anchor and self.anchor()
     if r then
         -- beside the rect, centred on it and kept on the screen
-        local gap = r.gap or pad
         px = math.floor(r.x + r.w / 2 - sz.w / 2)
         px = math.max(pad, math.min(px, Screen:getWidth() - sz.w - pad))
-        if r.y - gap - sz.h >= (r.top or pad) then
-            py = r.y - gap - sz.h
-        elseif r.y + r.h + gap + sz.h <= Screen:getHeight() - pad then
-            py = r.y + r.h + gap
-        else
-            py = Screen:getHeight() - sz.h - pad
-        end
+        py = IconMenu.beside(r, sz.h, Screen:getHeight(), pad)
     elseif self.bottom_y then
         -- pin the sheet's bottom here (on the top of the notebook bottom bar)
         py = math.max(pad, math.min(self.bottom_y - sz.h, Screen:getHeight() - sz.h - pad))
