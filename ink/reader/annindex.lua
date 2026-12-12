@@ -160,9 +160,7 @@ end
 -- Group the items of one page into annotations. `placed`: { { key, item, op,
 -- box = { x0, y0, x1, y1 }, kind }, ... } in page-local units; `gap`: how near
 -- two items are to count as one annotation. A sticker or a picture joins others
--- only when they touch it (or were written on it: the same group). Ink of
--- another colour nearby is another annotation (circles in red beside notes in
--- purple are two), so filtering by a colour finds only its own. Returns the
+-- only when they touch it (or were written on it: the same group). Returns the
 -- groups (each a list of the placed), top to bottom.
 function AnnIndex.group(placed, gap)
     local n = #placed
@@ -181,7 +179,6 @@ function AnnIndex.group(placed, gap)
     table.sort(order, function(i, j) return placed[i].box[2] < placed[j].box[2] end)
     local by_group = {}
     local function solid(p) return p.kind == "sticker" or p.kind == "note" or p.kind == "picture" end
-    local function colour(p) return p.op and AnnIndex.colourKey(p.op.color) end
     for oi = 1, n do
         local i = order[oi]
         local p = placed[i]
@@ -196,8 +193,7 @@ function AnnIndex.group(placed, gap)
             local c = q.box
             local d = (solid(p) or solid(q)) and gap / 4 or gap
             if c[2] > b[4] + gap then break end
-            if c[1] <= b[3] + d and c[3] >= b[1] - d and c[2] <= b[4] + d and c[4] >= b[2] - d
-                and (solid(p) or solid(q) or colour(p) == colour(q)) then join(i, j) end
+            if c[1] <= b[3] + d and c[3] >= b[1] - d and c[2] <= b[4] + d and c[4] >= b[2] - d then join(i, j) end
         end
     end
     local groups, at = {}, {}
@@ -231,7 +227,7 @@ function AnnIndex.entry(group, info, opBox)
     local e = { keys = {}, offs = {}, kinds = nil, cols = {}, brs = {}, page = info.page, pages = info.pages,
         x = floor(x0), y = floor(y0), w = max(1, floor(x1 - x0 + 0.5)), h = max(1, floor(y1 - y0 + 0.5)),
         pw = info.pw, ph = info.ph, ch = info.ch, chi = info.chi, xp = info.xp, words = info.words,
-        t = info.t, cg = 1 }   -- (cg: grouped one colour to an annotation, see reconcile)
+        t = info.t }
     local kinds, cols, brs = {}, {}, {}
     for i, p in ipairs(group) do
         e.keys[i] = p.key
@@ -311,14 +307,12 @@ end
 function AnnIndex.reconcile(idx, items, cache)
     local keys, by_key = AnnIndex.keys(items, cache)
     local used, out, changed = {}, {}, false
+    -- annotations split by colour by a test build (marked cg): the whole book is
+    -- grouped again by closeness, so the pieces join their neighbours
     for _i, e in ipairs(idx.entries or {}) do
-        -- grouped before colours were kept apart, with several: its ink is
-        -- grouped again (when the book is open), unless it is a sticker's or a
-        -- note's (those keep their writing whatever its colour)
-        if not e.cg and #(e.cols or {}) > 1 and not (AnnIndex.hasKind(e, "sticker") or AnnIndex.hasKind(e, "note")
-                or AnnIndex.hasKind(e, "picture")) then
-            e = { keys = {} }
-        end
+        if e.cg then idx.entries, changed = {}, true; break end
+    end
+    for _i, e in ipairs(idx.entries or {}) do
         local ks, offs = {}, {}
         for i, k in ipairs(e.keys or {}) do
             if by_key[k] and not used[k] then

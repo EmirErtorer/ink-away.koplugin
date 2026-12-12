@@ -70,45 +70,27 @@ do
     ok(#groups == 3, "group: writing on a sticker belongs to it")
 end
 
--- grouping: ink of another colour beside it is its own annotation, unless it is
--- on a sticker or drawn as one group
+-- grouping: ink of several colours that touches is one annotation, found by
+-- each of its colours; one split by colour by a test build is grouped again
 do
     local items = {
-        item(stroke(100, 100, 200, 40, { color = { 200, 0, 0 } })),     -- red circles
-        item(stroke(150, 120, 200, 40, { color = { 190, 50, 50 } })),   -- a lighter red over them
-        item(stroke(120, 110, 200, 40, { color = { 140, 50, 100 } })),  -- purple through them
-        item(stroke(130, 105, 50, 10, { color = { 200, 0, 0 } })),      -- more of the first red
+        item(stroke(100, 100, 200, 40, { color = { 200, 0, 0 } })),
+        item(stroke(150, 120, 200, 40, { color = { 190, 50, 50 } })),
+        item(stroke(120, 110, 200, 40, { color = { 140, 50, 100 } })),
     }
     local keys = AnnIndex.keys(items)
     local groups = AnnIndex.group(placedOf(items, keys), 30)
-    ok(#groups == 3, "group: three colours side by side are three annotations (" .. #groups .. ")")
-    local reds
-    for _i, g in ipairs(groups) do if #g == 2 then reds = g end end
-    ok(reds and reds[1].op.color[2] == 0 and reds[2].op.color[2] == 0, "group: the same red stays together")
-    items[1].op.group, items[3].op.group = 4, 4
-    groups = AnnIndex.group(placedOf(items, keys), 30)
-    ok(#groups == 2, "group: drawn as one group, colours stay together (" .. #groups .. ")")
-    local e
-    for _i, g in ipairs(groups) do
-        if #g == 1 then e = AnnIndex.entry(g, { page = 1 }, function() return 0, 0 end) end
+    ok(#groups == 1, "group: a doodle in three colours is one annotation (" .. #groups .. ")")
+    local e = AnnIndex.entry(groups[1], { page = 1 }, function() return 0, 0 end)
+    local found = 0
+    for _i, c in ipairs({ { 200, 0, 0 }, { 190, 50, 50 }, { 140, 50, 100 } }) do
+        if AnnIndex.filter({ e }, { colour = AnnIndex.colourKey(c) })[1] == e then found = found + 1 end
     end
-    ok(e and #e.cols == 1 and AnnIndex.filter({ e }, { colour = e.cols[1] })[1] == e
-        and #AnnIndex.filter({ e }, { colour = "c83232" }) == 0 or false, "filter: a shade finds only its own ink")
-end
-
--- an annotation grouped before colours were kept apart is grouped again
-do
-    local items = { item(stroke(10, 10, 50, 5, { color = { 200, 0, 0 } })),
-        item(stroke(20, 12, 50, 5, { color = { 140, 50, 100 } })), item(stroke(500, 500, 20, 5)) }
-    local keys = AnnIndex.keys(items)
-    local idx = { entries = {
-        { keys = { keys[1], keys[2] }, cols = { "c80000", "8c3264" }, kinds = "ink", page = 1, y = 10 },
-        { keys = { keys[3] }, cols = { "000000" }, kinds = "ink", page = 1, y = 500 } } }
+    ok(#e.cols == 3 and found == 3, "filter: each of its colours finds it (" .. found .. ")")
+    local idx = { entries = { { keys = { keys[1] }, cols = { "c80000" }, kinds = "ink", cg = 1 },
+        { keys = { keys[2], keys[3] }, cols = { "be3232", "8c3264" }, kinds = "ink" } } }
     local out, missing = AnnIndex.reconcile(idx, items)
-    ok(#out == 1 and #missing == 2, "reconcile: an old mixed-colour annotation is grouped again (" .. #out .. ", " .. #missing .. ")")
-    local idx2 = { entries = { { keys = { keys[1], keys[2] }, cols = { "c80000", "8c3264" }, kinds = "ink", cg = 1 } } }
-    out, missing = AnnIndex.reconcile(idx2, { items[1], items[2] })
-    ok(#out == 1 and #missing == 0, "reconcile: one grouped the new way stays")
+    ok(#out == 0 and #missing == 3, "reconcile: a book with annotations split by colour is grouped again")
 end
 
 -- an entry: its box, kinds, colours, the offsets that put each item back
