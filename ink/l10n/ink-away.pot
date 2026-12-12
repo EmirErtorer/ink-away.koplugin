@@ -838,6 +838,7 @@ msgid "Annotate the book"
 msgstr ""
 
 #: ink/annot/browser.lua
+#: ink/launcher.lua
 msgid "Annotations"
 msgstr ""
 
@@ -2535,6 +2536,10 @@ msgstr ""
 msgid "Everything you drew, wrote and placed on this book goes, on every page. Highlights the highlighter turned into the reader's own stay, and so do the book's notes."
 msgstr ""
 
+#: ink/launcher.lua
+msgid "Everything you wrote in your books"
+msgstr ""
+
 #: main.lua
 msgid "Everything you wrote, drew and stuck on this book's pages, as cards that show the ink itself, by chapter. Find them by kind, pen colour or the book's words they are on, and tap one to go there."
 msgstr ""
@@ -2735,6 +2740,10 @@ msgstr ""
 #: ink/view/exportbook.lua
 #, lua-format
 msgid "Filled shapes and fills: %d"
+msgstr ""
+
+#: ink/launcher.lua
+msgid "Find and go back to what you wrote in this book"
 msgstr ""
 
 #: ink/annot/browser.lua

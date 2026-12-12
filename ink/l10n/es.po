@@ -8378,3 +8378,9 @@ msgstr "Muestra lo que vas a resaltar. Apagado va más rápido en lectores lento
 
 msgid "Sized to the book's margin, clear of the text. Not for PDFs."
 msgstr "Ajustada al margen del libro, lejos del texto. No en PDF."
+
+msgid "Find and go back to what you wrote in this book"
+msgstr "Encuentra y vuelve a lo que escribiste en este libro"
+
+msgid "Everything you wrote in your books"
+msgstr "Todo lo que escribiste en tus libros"

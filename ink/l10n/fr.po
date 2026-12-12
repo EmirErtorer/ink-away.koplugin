@@ -8378,3 +8378,9 @@ msgstr "Montre ce qui sera surligné. Désactivé, plus rapide sur liseuse lente
 
 msgid "Sized to the book's margin, clear of the text. Not for PDFs."
 msgstr "À la taille de la marge, à l'écart du texte. Pas pour les PDF."
+
+msgid "Find and go back to what you wrote in this book"
+msgstr "Retrouvez ce que vous avez écrit dans ce livre"
+
+msgid "Everything you wrote in your books"
+msgstr "Tout ce que vous avez écrit dans vos livres"

@@ -8378,3 +8378,9 @@ msgstr "Δείχνει τι θα επισημάνεις. Κλειστό, πιο 
 
 msgid "Sized to the book's margin, clear of the text. Not for PDFs."
 msgstr "Στο πλάτος του περιθωρίου, μακριά από το κείμενο. Όχι για PDF."
+
+msgid "Find and go back to what you wrote in this book"
+msgstr "Βρες και γύρνα σε ό,τι έγραψες σε αυτό το βιβλίο"
+
+msgid "Everything you wrote in your books"
+msgstr "Όλα όσα έγραψες στα βιβλία σου"

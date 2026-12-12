@@ -8378,3 +8378,9 @@ msgstr "显示将要高亮的内容。关闭后在慢速设备上更快。"
 
 msgid "Sized to the book's margin, clear of the text. Not for PDFs."
 msgstr "按书的页边距调整，不遮挡文字。不适用于 PDF。"
+
+msgid "Find and go back to what you wrote in this book"
+msgstr "查找并回到你在本书中写下的内容"
+
+msgid "Everything you wrote in your books"
+msgstr "你在所有书中写下的内容"

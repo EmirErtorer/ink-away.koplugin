@@ -8378,3 +8378,9 @@ msgstr "Neyin vurgulanacağını gösterir. Kapalıyken yavaş cihazlarda daha h
 
 msgid "Sized to the book's margin, clear of the text. Not for PDFs."
 msgstr "Kitabın kenar boşluğuna göre, metinden uzak. PDF'lerde değil."
+
+msgid "Find and go back to what you wrote in this book"
+msgstr "Bu kitaba yazdıklarını bul ve onlara dön"
+
+msgid "Everything you wrote in your books"
+msgstr "Kitaplarına yazdığın her şey"

@@ -8378,3 +8378,9 @@ msgstr "Mostra cosa evidenzierai. Spento è più veloce sui lettori lenti."
 
 msgid "Sized to the book's margin, clear of the text. Not for PDFs."
 msgstr "Adattata al margine del libro, lontano dal testo. Non per i PDF."
+
+msgid "Find and go back to what you wrote in this book"
+msgstr "Trova e ritorna a ciò che hai scritto in questo libro"
+
+msgid "Everything you wrote in your books"
+msgstr "Tutto ciò che hai scritto nei tuoi libri"

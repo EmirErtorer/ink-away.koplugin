@@ -8378,3 +8378,9 @@ msgstr "Показывает, что будет выделено. Выкл. — 
 
 msgid "Sized to the book's margin, clear of the text. Not for PDFs."
 msgstr "По ширине поля книги, в стороне от текста. Не для PDF."
+
+msgid "Find and go back to what you wrote in this book"
+msgstr "Найдите то, что вы написали в этой книге, и вернитесь к нему"
+
+msgid "Everything you wrote in your books"
+msgstr "Всё, что вы написали в своих книгах"
