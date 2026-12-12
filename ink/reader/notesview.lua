@@ -274,9 +274,16 @@ function NotesView:drawFabs(...)
     if not self.floating or self.split then return InkAwayView.drawFabs(self, ...) end
 end
 
--- A turned screen lays the book out again: keep the notes and leave.
+-- A turned screen lays the book out again: keep the notes and leave, and
+-- beside the book come back beside it, laid out for the new screen.
 function NotesView:onSetDimensions()
+    local book, split = self.book, self.split
     self:closeCanvas()
+    if split and book and book.openNotes then
+        UIManager:scheduleIn(0.6, function()
+            if book.ui and book.ui.document and not book._notes_view and not book._view then book:openNotes(nil, true) end
+        end)
+    end
 end
 
 ------------------------------------------------------------------------------
