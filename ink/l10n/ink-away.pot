@@ -5059,10 +5059,6 @@ msgstr ""
 msgid "Open image as background"
 msgstr ""
 
-#: ink/reader/docpane.lua
-msgid "Open next to the book"
-msgstr ""
-
 #: ink/view/export.lua
 msgid "Open the PDF now?"
 msgstr ""
@@ -5081,6 +5077,10 @@ msgstr ""
 
 #: ink/welcome.lua
 msgid "Open them from the reader menu: Tools, Ink Away. Or give them a gesture in Settings, Taps and gestures, Gesture manager: the actions are “Ink Away: annotate the book” and “Ink Away: book notes”."
+msgstr ""
+
+#: ink/reader/docpane.lua
+msgid "Open with the book"
 msgstr ""
 
 #: ink/board/sheets.lua

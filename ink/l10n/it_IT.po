@@ -8248,9 +8248,6 @@ msgstr "Più grande"
 msgid "Next to the notes"
 msgstr "Accanto alle note"
 
-msgid "Open next to the book"
-msgstr "Apri accanto al libro"
-
 msgid "Page orientation"
 msgstr "Orientamento pagina"
 
@@ -8397,3 +8394,6 @@ msgstr "La penna può scrivere sul libro quando è a sinistra o in alto. Spostar
 
 msgid "Move it left"
 msgstr "Sposta a sinistra"
+
+msgid "Open with the book"
+msgstr "Apri con il libro"

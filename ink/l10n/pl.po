@@ -8248,9 +8248,6 @@ msgstr "Większe"
 msgid "Next to the notes"
 msgstr "Obok notatek"
 
-msgid "Open next to the book"
-msgstr "Otwórz obok książki"
-
 msgid "Page orientation"
 msgstr "Orientacja strony"
 
@@ -8397,3 +8394,6 @@ msgstr "Pióro może pisać w książce, gdy jest ona po lewej lub u góry. Prze
 
 msgid "Move it left"
 msgstr "Przenieś na lewo"
+
+msgid "Open with the book"
+msgstr "Otwórz z książką"

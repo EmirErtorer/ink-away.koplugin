@@ -8248,9 +8248,6 @@ msgstr "Plus grand"
 msgid "Next to the notes"
 msgstr "À côté des notes"
 
-msgid "Open next to the book"
-msgstr "Ouvrir à côté du livre"
-
 msgid "Page orientation"
 msgstr "Orientation de la page"
 
@@ -8397,3 +8394,6 @@ msgstr "Le stylet peut écrire sur le livre quand il est à gauche ou en haut. D
 
 msgid "Move it left"
 msgstr "Le mettre à gauche"
+
+msgid "Open with the book"
+msgstr "Ouvrir avec le livre"

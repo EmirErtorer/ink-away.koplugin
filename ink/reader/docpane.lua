@@ -318,7 +318,7 @@ function DocPane:chooseSideDoc(mode)
             accept = function(name) return name:sub(-4) ~= ".sdr" and SideDoc.opens(name) end,
             on_pick = pick }
     end }
-    self:chooseFromList{ field = "_side_pick", title = _("Open next to the book"), items = items,
+    self:chooseFromList{ field = "_side_pick", title = _("Open with the book"), items = items,
         per = 7, close_text = _("Cancel") }
 end
 

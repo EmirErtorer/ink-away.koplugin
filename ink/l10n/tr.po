@@ -8248,9 +8248,6 @@ msgstr "Büyüt"
 msgid "Next to the notes"
 msgstr "Notların yanında"
 
-msgid "Open next to the book"
-msgstr "Kitabın yanında aç"
-
 msgid "Page orientation"
 msgstr "Sayfa yönü"
 
@@ -8397,3 +8394,6 @@ msgstr "Kalem, kitap solda ya da üstteyken ona yazabilir. Kitap sola taşınsı
 
 msgid "Move it left"
 msgstr "Sola taşı"
+
+msgid "Open with the book"
+msgstr "Kitapla birlikte aç"

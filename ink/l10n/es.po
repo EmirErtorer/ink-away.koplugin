@@ -8248,9 +8248,6 @@ msgstr "Más grande"
 msgid "Next to the notes"
 msgstr "Junto a las notas"
 
-msgid "Open next to the book"
-msgstr "Abrir junto al libro"
-
 msgid "Page orientation"
 msgstr "Orientación de página"
 
@@ -8397,3 +8394,6 @@ msgstr "El lápiz puede escribir en el libro cuando está a la izquierda o arrib
 
 msgid "Move it left"
 msgstr "Moverlo a la izquierda"
+
+msgid "Open with the book"
+msgstr "Abrir junto al libro"

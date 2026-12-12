@@ -8248,9 +8248,6 @@ msgstr "Крупнее"
 msgid "Next to the notes"
 msgstr "Рядом с заметками"
 
-msgid "Open next to the book"
-msgstr "Открыть рядом с книгой"
-
 msgid "Page orientation"
 msgstr "Ориентация страницы"
 
@@ -8397,3 +8394,6 @@ msgstr "Перо пишет в книге, когда она слева или �
 
 msgid "Move it left"
 msgstr "Переместить влево"
+
+msgid "Open with the book"
+msgstr "Открыть вместе с книгой"
