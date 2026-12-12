@@ -168,6 +168,23 @@ do
     ok(AnnIndex.colourKey({ 200, 30, 40 }) ~= AnnIndex.colourKey({ 30, 70, 200 }), "colour: red is not blue")
 end
 
+-- colour families
+do
+    local F = AnnIndex.family
+    ok(F("000000") == "black" and F("303030") == "black", "family: very dark is black")
+    ok(F("909090") == "grey" and F("c0c0c0") == "grey", "family: greys")
+    ok(F("f00000") == "red" and F("c03030") == "red" and F("f03060") == "red", "family: shades of red")
+    ok(F("905030") == "brown" and F("8b4513") == "brown" and F("a0522d") == "brown", "family: browns")
+    ok(F("f09000") == "orange" and F("f0d000") == "yellow", "family: orange, yellow")
+    ok(F("30a030") == "green" and F("00a0a0") == "teal" and F("3060f0") == "blue", "family: green, teal, blue")
+    ok(F("9030f0") == "purple" and F("f060c0") == "pink", "family: purple, pink")
+    ok(AnnIndex.colourIs("c03030", "family:red") and not AnnIndex.colourIs("3060f0", "family:red"),
+        "family: a colour matches its family")
+    local es = { { cols = { "f00000" } }, { cols = { "c03030" } }, { cols = { "3060f0" } } }
+    ok(#AnnIndex.filter(es, { colour = "family:red" }) == 2, "family: filtering by a family finds every shade")
+    ok(#AnnIndex.filter(es, { colour = "c03030" }) == 1, "family: one shade finds only that shade")
+end
+
 -- kinds of ops
 do
     local wash = function(op) return op.style == "hl" end
