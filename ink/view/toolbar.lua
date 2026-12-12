@@ -422,14 +422,16 @@ function InkAwayView:fabRect(which)
     if not self.view then return nil end
     if which == "bar" and self._vb_side then return self:vbarTabRect() end
     local v = self.view
-    local m = Screen:scaleBySize(16)
-    local w = Screen:scaleBySize(46)
+    -- (smaller in a small area, as split screen's notes, down to 0.7 of their size, still big enough to tap)
+    local k = math.max(0.7, math.min(1, math.min(v.area_w, v.area_h) / Screen:scaleBySize(560)))
+    local m = math.floor(Screen:scaleBySize(16) * k)
+    local w = math.floor(Screen:scaleBySize(46) * k)
     if which == "back" then   -- after following a link: back to where it was followed from
         if not self._link_back then return nil end
         return { x = v.area_x + m, y = v.area_y + m, w = Screen:scaleBySize(96), h = Screen:scaleBySize(38) }
     elseif which == "zoom" then   -- at the bottom right, or left (clear of a resting right palm)
         if self.fab_side == "hidden" then return nil end
-        local h = Screen:scaleBySize(92)
+        local h = 2 * w
         if self.fab_side == "left" then
             -- (well above the notebook bar's chevron, which sits under it)
             local up = self.notebook and Screen:scaleBySize(28) or 0
@@ -439,7 +441,7 @@ function InkAwayView:fabRect(which)
     elseif which == "pan" then   -- a round button a little above the zoom pill
         local z = self:fabRect("zoom")
         if not z then return nil end
-        return { x = z.x, y = z.y - Screen:scaleBySize(12) - w, w = w, h = w }
+        return { x = z.x, y = z.y - math.floor(Screen:scaleBySize(12) * k) - w, w = w, h = w }
     elseif which == "pens" then  -- your first saved pens, at the bottom left
         local n = self:penStripCount()
         if n == 0 then return nil end
@@ -613,7 +615,8 @@ end
 local FAB_GLYPHS = {
     zoom = { draw = function(bb, w, h, S1)   -- a divider, + over -
         local midy = math.floor(h / 2)
-        bb:paintRect(Screen:scaleBySize(10), midy, w - 2 * Screen:scaleBySize(10), S1, FAB_BORDER)
+        local inset = math.floor(w * 0.22)
+        bb:paintRect(inset, midy, w - 2 * inset, S1, FAB_BORDER)
         local gw = math.floor(w * 0.34)
         local gt = math.max(2, Screen:scaleBySize(2))
         local cx = math.floor(w / 2)
