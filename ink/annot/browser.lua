@@ -145,7 +145,9 @@ function Browser:grid(avail)
     local cap_h = S(58)
     local head_h = S(44)
     local room = (avail or sh) - head_h
-    local rows = max(1, floor(room / (floor(cell_w * 0.55) + cap_h + gap)))
+    -- (as many rows as fit with previews at least 0.42 of a card's width: two
+    --  across a reader turned sideways)
+    local rows = max(1, floor(room / (floor(cell_w * 0.42) + cap_h + gap)))
     local prev_h = floor(room / rows) - cap_h - gap
     prev_h = max(floor(cell_w * 0.34), min(floor(cell_w * 0.62), prev_h))
     return { cols = cols, gap = gap, cell_w = cell_w, prev_h = prev_h, cap_h = cap_h, cell_h = prev_h + cap_h,
@@ -326,7 +328,11 @@ function Browser:drawCard(bb, x, y, g, e, keeps)
     -- under it: the chapter (or the book), and the words it is on
     local ty = y + ph + S(18)
     local line1, line2 = e.ch, e.words
-    if not line1 or line1 == "" then
+    -- (under its chapter's heading, the chapter again would only repeat it: the
+    --  words it is on, on two lines)
+    local quote = self.scope ~= "all" and e.ch and e.ch ~= "" and e.words and e.words ~= ""
+    if quote then line1 = nil
+    elseif not line1 or line1 == "" then
         -- (a book without chapters: its words alone)
         line1, line2 = line2 and ("\u{201C}" .. line2 .. "\u{201D}") or e.src.title, nil
     elseif line2 and line2 ~= "" then
@@ -334,7 +340,12 @@ function Browser:drawCard(bb, x, y, g, e, keeps)
     end
     local dots = e.cols or {}
     local dots_w = min(#dots, 4) * S(16)
-    Look.text(bb, line1, x + S(12), ty, 13, Look.BLACK, { bold = e.ch ~= nil, max_w = w - S(24) - dots_w })
+    if quote then
+        Look.textBox(bb, "\u{201C}" .. e.words .. "\u{201D}", x + S(12), ty - S(10), w - S(24) - dots_w,
+            g.cap_h - S(14), 12, Look.BLACK)
+    else
+        Look.text(bb, line1, x + S(12), ty, 13, Look.BLACK, { bold = e.ch ~= nil, max_w = w - S(24) - dots_w })
+    end
     for i = 1, min(#dots, 4) do
         local c = dots[i]
         local cx = x + w - S(14) - (i - 1) * S(16)
@@ -343,7 +354,7 @@ function Browser:drawCard(bb, x, y, g, e, keeps)
         Look.disc(bb, cx, ty, S(6), col.fill, col.chromatic)
         if col.chromatic then keeps[#keeps + 1] = { cx - S(6), ty - S(6), S(13), S(13), S(6) } end
     end
-    if line2 then
+    if line2 and not quote then
         Look.text(bb, line2, x + S(12), ty + S(22), 12, Look.MUTED, { max_w = w - S(24) })
     end
     self:hit({ x = x, y = y, w = w, h = g.cell_h }, function() self:goTo(e) end, function() self:cardMenu(e) end)
