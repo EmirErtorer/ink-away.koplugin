@@ -129,6 +129,26 @@ do
     if spec.done then spec.done() end
     view:nbSetPageTimes(2, 2)
 end
+-- a folder exported as one PDF: the large page is a large page there too, and
+-- an ordinary page is the ordinary size even while a large page is shown
+do
+    local Project = require("ink/project")
+    local path = os.tmpname() .. ".inkaway"
+    local f = io.open(path, "wb")
+    f:write(Project.serializeNotebook(view.notebook))
+    f:close()
+    local acc = { pages = {}, templates = {}, sources = {}, places = {} }
+    local item = view:collectDocumentPages(path, acc)
+    ok(item ~= nil and #acc.pages == #view.notebook.pages, "folder export: the notebook's pages gathered")
+    local spec = view:pagesPdfSpec(acc, {})
+    local w1, h1 = spec.size(1)
+    local w2, h2 = spec.size(2)
+    ok(w1 == 2472 and h1 == 3296 and w2 == 1236 and h2 == 1648, "folder export: each page at its own size")
+    local b1, c1 = spec.box(1)
+    ok(b1 == 2472 and c1 == 3296, "folder export: the PDF page as large as the picture")
+    spec.done()
+    os.remove(path)
+end
 -- Settings > Page: the whole notebook's, and a word when a size is too large
 do
     view:nbSetPageTimes()   -- (the page follows the notebook again)

@@ -554,6 +554,9 @@ function InkAwayView:collectDocumentPages(path, acc)
             templates[#pages] = self:pageExportTemplate(nb, i, "page", true)
             if nb.template.pdf_path and page.src then
                 sources[#pages] = { pdf = nb.template.pdf_path, src = page.src }
+            elseif nb:pageIsLarge(i) then   -- a page larger than the screen keeps its size
+                acc.times = acc.times or {}
+                acc.times[#pages] = { nb:pageTimes(i) }
             end
             if page.title then item.kids[#item.kids + 1] = { title = page.title, page = #pages } end
         end
@@ -591,7 +594,14 @@ end
 -- collectDocumentPages): links between them kept, backgrounds rendered page by
 -- page, and the PDFs they come from closed when the job ends.
 function InkAwayView:pagesPdfSpec(acc, outline)
-    local W, H = self.view.canvas_w, self.view.canvas_h
+    -- (the size of an ordinary page: an open larger page does not count)
+    local W, H = self:nbBaseSize()
+    -- page j's size: W x H, or that many times it for a larger notebook page
+    local function sizeOf(j)
+        local t = acc.times and acc.times[j]
+        if not t then return W, H end
+        return math.floor(W * t[1] + 0.5), math.floor(H * t[2] + 0.5)
+    end
     -- links to pages in the folder become links in the PDF, across notebooks too
     local at = {}
     for j, p in ipairs(acc.places) do
@@ -607,7 +617,8 @@ function InkAwayView:pagesPdfSpec(acc, outline)
             return out
         end
         local here = acc.places[j] and acc.places[j].path
-        return Links.pdfAnnots(acc.pages[j], H, function(to)
+        local _w, h = sizeOf(j)
+        return Links.pdfAnnots(acc.pages[j], h, function(to)
             local p = to.path or here
             return p and to.id and at[p .. "\0" .. to.id]
         end)
@@ -642,8 +653,10 @@ function InkAwayView:pagesPdfSpec(acc, outline)
         docs_open = {}
         for _i, b in pairs(sources) do if b.board then b.board.done() end end
     end
-    -- (a board's pages are of their own size, and their words can be found)
+    -- (a board's pages are of their own size, and their words can be found;
+    -- so are larger notebook pages)
     local size, box, text
+    if acc.times then size, box = sizeOf, sizeOf end
     for _i, b in pairs(sources) do
         if b.board then
             local function of(name, otherwise)
@@ -653,8 +666,8 @@ function InkAwayView:pagesPdfSpec(acc, outline)
                     return otherwise(j)
                 end
             end
-            size = of("size", function() return W, H end)
-            box, text = of("box", function() return W, H end), of("text", function() end)
+            size = of("size", sizeOf)
+            box, text = of("box", sizeOf), of("text", function() end)
             break
         end
     end
