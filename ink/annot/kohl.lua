@@ -55,6 +55,7 @@ function Kohl.entries(list, chis, pageOf)
                 xp = type(it.page) == "string" and it.page or nil,
                 pos0 = it.pos0,
                 words = (it.text:gsub("%s+", " ")),
+                full_text = it.text,
                 note = it.note,
                 dt = it.datetime,
                 ch = ch,

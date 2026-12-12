@@ -8409,3 +8409,6 @@ msgstr "Глава"
 
 msgid "Highlights"
 msgstr "Выделения"
+
+msgid "Copied to clipboard"
+msgstr "Скопировано в буфер обмена"

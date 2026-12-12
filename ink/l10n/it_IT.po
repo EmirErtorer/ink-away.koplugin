@@ -8409,3 +8409,6 @@ msgstr "Capitolo"
 
 msgid "Highlights"
 msgstr "Evidenziazioni"
+
+msgid "Copied to clipboard"
+msgstr "Copiato negli appunti"

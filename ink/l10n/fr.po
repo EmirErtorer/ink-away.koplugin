@@ -8409,3 +8409,6 @@ msgstr "Chapitre"
 
 msgid "Highlights"
 msgstr "Surlignages"
+
+msgid "Copied to clipboard"
+msgstr "Copié dans le presse-papiers"

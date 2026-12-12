@@ -8409,3 +8409,6 @@ msgstr "Bölüm"
 
 msgid "Highlights"
 msgstr "Vurgular"
+
+msgid "Copied to clipboard"
+msgstr "Panoya kopyalandı"

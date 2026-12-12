@@ -83,7 +83,7 @@ local function isPassage(e)
 end
 
 -- A passage on the Highlights tab: its size, and at most this many lines.
-local PASSAGE_PT, PASSAGE_LINES = 15, 8
+local PASSAGE_PT, PASSAGE_LINES = 15, 4
 
 local KIND_ICON = { ink = "pen", highlight = "highlighter", note = "booknotes", sticker = "sticker",
     picture = "image", text = "text" }
@@ -231,7 +231,7 @@ end
 function Browser:grid(avail)
     local sw, sh = self.sw, self.sh
     local gap = S(16)
-    if self.kind == "highlight" then return self:passageGrid(avail) end
+    if self:passagesOnly() then return self:passageGrid(avail) end
     -- (cards about S(170) wide at least: three across a reader held upright)
     local cols = max(2, min(5, floor((sw - 2 * self.pad + gap) / (S(170) + gap))))
     local cell_w = floor((sw - 2 * self.pad - (cols - 1) * gap) / cols)
@@ -247,14 +247,24 @@ function Browser:grid(avail)
         head_h = head_h }
 end
 
--- The Highlights tab: passages in one column (two on a wide screen), each row as
--- tall as its longest passage needs.
+-- Passages (the Highlights tab, or only highlights shown): one a row, the whole
+-- width, each as tall as its passage needs.
 function Browser:passageGrid()
     local gap = S(16)
-    local cols = max(1, min(3, floor((self.sw - 2 * self.pad + gap) / (S(400) + gap))))
-    local cell_w = floor((self.sw - 2 * self.pad - (cols - 1) * gap) / cols)
+    local cols = 1
+    local cell_w = self.sw - 2 * self.pad
     return { cols = cols, gap = gap, cell_w = cell_w, prev_h = 0, cap_h = 0, cell_h = S(120), head_h = S(44),
         passages = true }
+end
+
+-- Is every annotation shown a highlight shown as its passage (the Highlights
+-- tab, or a book with only highlights)?
+function Browser:passagesOnly()
+    if self.kind == "highlight" then return true end
+    local list = self:shown()
+    if #list == 0 then return false end
+    for _i, e in ipairs(list) do if not isPassage(e) then return false end end
+    return true
 end
 
 -- The heading an annotation goes under.
@@ -533,6 +543,23 @@ function Browser:drawPassageCard(bb, x, y, g, e, keeps, row_h)
     local ty = y + S(48)
     self:drawPassage(bb, ix, ty, iw, fy + S(10) - ty, e, PASSAGE_PT, keeps)
     self:hit({ x = x, y = y, w = w, h = h }, function() self:goTo(e) end, function() self:cardMenu(e) end)
+    -- Copy, left of the page: the whole passage, not only the lines shown
+    local label = _("Copy")
+    local cw = Look.pillWidth(label, 12, S(64))
+    local cx = x + w - S(12) - pw - (pw > 0 and S(8) or 0) - cw
+    local b = Look.pill(bb, cx, y + S(12), cw, S(26), label, "outline", nil, 12, keeps)
+    -- (a finger's room around the small button)
+    self:hit({ x = b.x - S(6), y = b.y - S(8), w = b.w + S(12), h = b.h + S(16) }, function() self:copyPassage(e) end)
+    self.hits[#self.hits].tag = "copy"
+end
+
+-- Put a passage's whole text on the clipboard, and say so.
+function Browser:copyPassage(e)
+    local text = e.full_text or e.words or ""
+    local ok = pcall(function() require("device").input.setClipboardText(text) end)
+    if not ok then return end
+    require("ui/widget/notification"):notify(_("Copied to clipboard"))
+    self._copied = text
 end
 
 -- The words of `e` wrapped in w at `pt`, as many lines as fit in h (the last cut
@@ -576,7 +603,8 @@ function Browser:wrapPassage(e, w, pt, max_lines)
     return lines
 end
 
--- How tall a passage card is: its passage (eight lines at most), its note and
+-- How tall a passage card is: its passage (four lines at most: a tap goes to
+-- the rest in the book), its note and
 -- its last line.
 function Browser:passageHeight(e, g)
     local n = #self:wrapPassage(e, g.cell_w - S(36), PASSAGE_PT, PASSAGE_LINES)

@@ -1662,11 +1662,16 @@ msgstr ""
 msgid "Copied %d item(s). Tap with the lasso to paste."
 msgstr ""
 
+#: ink/annot/browser.lua
+msgid "Copied to clipboard"
+msgstr ""
+
 #: ink/view/overview.lua
 #, lua-format
 msgid "Copied to “%s”"
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/reader/capture.lua
 #: ink/view/selection.lua
 #: ink/view/textformat.lua

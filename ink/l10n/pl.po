@@ -8409,3 +8409,6 @@ msgstr "Rozdział"
 
 msgid "Highlights"
 msgstr "Zakreślenia"
+
+msgid "Copied to clipboard"
+msgstr "Skopiowano do schowka"
