@@ -622,7 +622,7 @@ end
 function ThumbGrid:onTgTap(_, ges)
     local p = ges and ges.pos
     if not p then return true end
-    if hit(self._close, p) then self:close(); return true end
+    if hit(self._close, p) then self:closePressed(); return true end
     for i, r in pairs(self._actions or {}) do
         if hit(r, p) then self.actions[i][2](); return true end
     end
@@ -685,8 +685,14 @@ function ThumbGrid:onTgKeyFwd() self:gridGo(1); return true end
 function ThumbGrid:onTgKeyBack() self:gridGo(-1); return true end
 
 function ThumbGrid:onTgClose()
-    self:close()
+    self:closePressed()
     return true
+end
+
+-- Closed with its Close (or the Back key), as opposed to by its owner.
+function ThumbGrid:closePressed()
+    self.closed_by_button = true
+    self:close()
 end
 
 function ThumbGrid:close()

@@ -126,6 +126,7 @@ function Base:onCdPrev() if self.onKeyPrev then self:onKeyPrev() end return true
 -- Back: a screen with a step back goes there, else it closes.
 function Base:goBack()
     if self.on_back then return self.on_back() end
+    if self.on_back_out then return self.on_back_out() end
     self:close()
 end
 

@@ -334,6 +334,9 @@ function InkAwayView:init()
     if not self.over_book and not self.open_path then
         local start = self:getSetting("inkaway_start")
         self._library_on_show = self.show_library or start == "library"
+        -- opened for Flashcards alone (from a book or the file browser): their
+        -- Close goes back there, not into the library under them
+        self._leave_after_cards = self.show_cards and true or nil
         self._overview_on_show = not self._library_on_show and start == "notebooks"
     end
     self:applyPalmReject()   -- hook the pen if palm rejection is on and supported

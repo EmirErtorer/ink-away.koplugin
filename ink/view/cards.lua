@@ -71,6 +71,7 @@ end
 -- The Cards screens are all closed: drop what they kept, and show the open
 -- notebook as it is now (a card on it may have changed).
 function InkAwayView:cardsEnd()
+    self._leave_after_cards = nil   -- (left for a notebook or the library: stay in Ink Away)
     local c = self._cards
     if not c then return end
     for _k, f in pairs(c.faces) do
@@ -435,7 +436,12 @@ function InkAwayView:cardsShow(screen)
             end)
         end
     end
-    screen.on_close_all = function() self:cardsCloseAll() end
+    screen.on_close_all = function() self:cardsLeave() end
+    -- Back on the last screen leaves Cards as Close does
+    screen.on_back_out = function()
+        if #c.screens <= 1 then return self:cardsLeave() end
+        screen:close()
+    end
     c.screens[#c.screens + 1] = screen
     UIManager:show(screen)
     return screen
@@ -448,6 +454,17 @@ function InkAwayView:cardsCloseAll()
     local list = {}
     for i, s in ipairs(c.screens) do list[i] = s end
     for i = #list, 1, -1 do UIManager:close(list[i]) end
+end
+
+-- Leave Cards with their Close: back to what is under them, or, when Ink Away
+-- was opened for Flashcards alone (from a book or the file browser), back there.
+function InkAwayView:cardsLeave()
+    local leave = self._leave_after_cards
+    self._leave_after_cards = nil
+    self:cardsCloseAll()
+    if not leave then return end
+    if self._library then self._library:close() end
+    UIManager:nextTick(function() self:closeCanvas() end)
 end
 
 -- Cards: the home of the decks. o.deck opens that deck over it.
