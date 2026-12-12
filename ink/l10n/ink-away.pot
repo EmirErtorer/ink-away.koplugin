@@ -3275,13 +3275,16 @@ msgid "Highlight with the pen's button"
 msgstr ""
 
 #: ink/actions.lua
-#: ink/annot/browser.lua
 #: ink/penset.lua
 msgid "Highlighter"
 msgstr ""
 
 #: ink/reader/inkview.lua
 msgid "Highlighter snaps to the text"
+msgstr ""
+
+#: ink/annot/browser.lua
+msgid "Highlights"
 msgstr ""
 
 #: ink/view/textformat.lua

@@ -655,16 +655,18 @@ function InkAway:onReaderReady()
         end)
     end
     -- the annotations index: ink no annotation has yet, grouped while the reader is idle
+    -- (opened from the annotations browser: go to the annotation chosen, a
+    --  highlight of KOReader's in a book without ink too)
+    local jump_file = self.book and self.ui.document and self.ui.document.file
+    local jump = jump_file and require("ink/annot/jump").take(jump_file)
+    if jump then
+        local book = self.book
+        UIManager:scheduleIn(0.3, function()
+            if self.book == book then pcall(book.annGoto, book, jump) end
+        end)
+    end
     if self.book and self.book:hasInk() then
         local book = self.book
-        -- opened from the annotations browser: go to the annotation chosen
-        local file = self.ui.document and self.ui.document.file
-        local jump = file and require("ink/annot/jump").take(file)
-        if jump then
-            UIManager:scheduleIn(0.3, function()
-                if self.book == book then pcall(book.annGoto, book, jump) end
-            end)
-        end
         UIManager:scheduleIn(3, function()
             if self.book == book then pcall(book.annBackfill, book) end
         end)

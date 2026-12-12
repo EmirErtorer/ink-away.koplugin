@@ -8406,3 +8406,6 @@ msgstr "Écrit avec"
 
 msgid "Chapter"
 msgstr "Chapitre"
+
+msgid "Highlights"
+msgstr "Surlignages"

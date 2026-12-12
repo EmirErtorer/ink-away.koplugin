@@ -8406,3 +8406,6 @@ msgstr "书写工具"
 
 msgid "Chapter"
 msgstr "章节"
+
+msgid "Highlights"
+msgstr "高亮"

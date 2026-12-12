@@ -8406,3 +8406,6 @@ msgstr "Yazıldığı kalem"
 
 msgid "Chapter"
 msgstr "Bölüm"
+
+msgid "Highlights"
+msgstr "Vurgular"

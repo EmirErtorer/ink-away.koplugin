@@ -8406,3 +8406,6 @@ msgstr "Czym napisane"
 
 msgid "Chapter"
 msgstr "Rozdział"
+
+msgid "Highlights"
+msgstr "Zakreślenia"
