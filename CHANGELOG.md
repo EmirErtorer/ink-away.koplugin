@@ -47,6 +47,13 @@ versions marked *Prerelease* were test builds.
 - The highlighter keeps the last colour picked for a highlight (#114): the
   next highlight is in it, with the pen's button too.
 
+- Notebook pages larger than the screen: 1, 1.5, 2 or 3 times as wide and as
+  tall, for a drawing that needs more room than one screen. Set it for the
+  whole notebook in Settings > Page, or for one page with Size in the page
+  menu, as paper is. A larger page is shown whole and zoomed into; thumbnails
+  and exported pages take each page's own size. Not for a notebook on an
+  imported PDF nor a deck of cards.
+
 ### Fixed
 
 - Opening Updates checked online even with "Check once a day" turned off. With
