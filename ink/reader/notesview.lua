@@ -466,10 +466,22 @@ end
 -- pen and the palm rejection its own until it closes; see Book:annotate).
 function NotesView:writeOnBook()
     if not (self.split and self.book and self.book.annotate) then return end
+    -- (the pen reaches a book on the left or at the top: one on the right is
+    --  offered a move first, rather than a dead end)
+    local area = self:splitRects(self.split)
+    if area and area.x ~= 0 then
+        return self:ask{ field = "_book_side", title = _("Write on the book"),
+            text = _("The pen can write on the book when it is on the left or at the top. Move the book to the left?"),
+            ok_text = _("Move it left"), on_ok = function()
+                self:setSetting(Split.LR, "right")
+                self:setSplit("right", true)
+                self:writeOnBook()
+            end }
+    end
     self.book:annotate()
     local v = self.book._view
     if v and v.bounds then
-        v:showNotice(_("Writing on the book. Tap the same button again to go back to your notes."), 3)
+        v:showNotice(_("Writing on the book. Same button: back to notes."), 3)
     end
 end
 

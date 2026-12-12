@@ -8200,8 +8200,14 @@ msgstr "Zeigt, was markiert wird. Aus ist schneller auf langsamen Geräten."
 msgid "Sized to the book's margin, clear of the text. Not for PDFs."
 msgstr "An den Buchrand angepasst, weg vom Text. Nicht für PDFs."
 
-msgid "Writing on the book. Tap the same button again to go back to your notes."
-msgstr "Du schreibst im Buch. Tippe noch einmal auf dieselbe Taste, um zu deinen Notizen zurückzukehren."
-
 msgid "Write on the book"
 msgstr "Auf das Buch schreiben"
+
+msgid "Writing on the book. Same button: back to notes."
+msgstr "Im Buch schreiben. Gleiche Taste: zurück zu den Notizen."
+
+msgid "The pen can write on the book when it is on the left or at the top. Move the book to the left?"
+msgstr "Der Stift kann im Buch schreiben, wenn es links oder oben ist. Das Buch nach links verschieben?"
+
+msgid "Move it left"
+msgstr "Nach links"

@@ -4126,6 +4126,10 @@ msgstr ""
 msgid "Move here"
 msgstr ""
 
+#: ink/reader/notesview.lua
+msgid "Move it left"
+msgstr ""
+
 #: ink/view/pencase.lua
 msgid "Move left"
 msgstr ""
@@ -6953,6 +6957,10 @@ msgstr ""
 msgid "The paragraph at its top began on the page before, so the room starts where the next one does."
 msgstr ""
 
+#: ink/reader/notesview.lua
+msgid "The pen can write on the book when it is on the left or at the top. Move the book to the left?"
+msgstr ""
+
 #: ink/view/pencase.lua
 msgid "The pen in hand is not one of your pens: + keeps it as a new one."
 msgstr ""
@@ -7842,7 +7850,7 @@ msgid "Write your answer here, then show the answer."
 msgstr ""
 
 #: ink/reader/notesview.lua
-msgid "Writing on the book. Tap the same button again to go back to your notes."
+msgid "Writing on the book. Same button: back to notes."
 msgstr ""
 
 #: ink/folderlook.lua

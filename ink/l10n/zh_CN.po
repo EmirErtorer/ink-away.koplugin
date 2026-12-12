@@ -8200,8 +8200,14 @@ msgstr "显示将要高亮的内容。关闭后在慢速设备上更快。"
 msgid "Sized to the book's margin, clear of the text. Not for PDFs."
 msgstr "按书的页边距调整，不遮挡文字。不适用于 PDF。"
 
-msgid "Writing on the book. Tap the same button again to go back to your notes."
-msgstr "正在书上书写。再次点按同一按钮即可回到笔记。"
-
 msgid "Write on the book"
 msgstr "在书上书写"
+
+msgid "Writing on the book. Same button: back to notes."
+msgstr "正在书上书写。再点同一按钮：回到笔记。"
+
+msgid "The pen can write on the book when it is on the left or at the top. Move the book to the left?"
+msgstr "书在左侧或顶部时才能用笔在书上书写。把书移到左侧吗？"
+
+msgid "Move it left"
+msgstr "移到左侧"

@@ -8200,8 +8200,14 @@ msgstr "Показывает, что будет выделено. Выкл. — 
 msgid "Sized to the book's margin, clear of the text. Not for PDFs."
 msgstr "По ширине поля книги, в стороне от текста. Не для PDF."
 
-msgid "Writing on the book. Tap the same button again to go back to your notes."
-msgstr "Вы пишете в книге. Нажмите ту же кнопку ещё раз, чтобы вернуться к заметкам."
-
 msgid "Write on the book"
 msgstr "Писать на книге"
+
+msgid "Writing on the book. Same button: back to notes."
+msgstr "Пишете в книге. Та же кнопка — назад к заметкам."
+
+msgid "The pen can write on the book when it is on the left or at the top. Move the book to the left?"
+msgstr "Перо пишет в книге, когда она слева или сверху. Переместить книгу влево?"
+
+msgid "Move it left"
+msgstr "Переместить влево"
