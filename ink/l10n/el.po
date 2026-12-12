@@ -8255,9 +8255,6 @@ msgstr "Μεγαλύτερα"
 msgid "Next to the notes"
 msgstr "Δίπλα στις σημειώσεις"
 
-msgid "Open next to the book"
-msgstr "Άνοιγμα δίπλα στο βιβλίο"
-
 msgid "Page orientation"
 msgstr "Προσανατολισμός σελίδας"
 
@@ -8275,3 +8272,6 @@ msgstr "Θέση γραμμής εργαλείων"
 
 msgid "Shown with the book"
 msgstr "Εμφανίζεται με το βιβλίο"
+
+msgid "Open with the book"
+msgstr "Άνοιγμα μαζί με το βιβλίο"

@@ -8255,9 +8255,6 @@ msgstr "Größer"
 msgid "Next to the notes"
 msgstr "Neben den Notizen"
 
-msgid "Open next to the book"
-msgstr "Neben dem Buch öffnen"
-
 msgid "Page orientation"
 msgstr "Seitenausrichtung"
 
@@ -8275,3 +8272,6 @@ msgstr "Lage der Werkzeugleiste"
 
 msgid "Shown with the book"
 msgstr "Mit dem Buch angezeigt"
+
+msgid "Open with the book"
+msgstr "Mit dem Buch öffnen"

@@ -8255,9 +8255,6 @@ msgstr "Büyüt"
 msgid "Next to the notes"
 msgstr "Notların yanında"
 
-msgid "Open next to the book"
-msgstr "Kitabın yanında aç"
-
 msgid "Page orientation"
 msgstr "Sayfa yönü"
 
@@ -8275,3 +8272,6 @@ msgstr "Araç çubuğunun yeri"
 
 msgid "Shown with the book"
 msgstr "Kitapla birlikte gösterilen"
+
+msgid "Open with the book"
+msgstr "Kitapla birlikte aç"

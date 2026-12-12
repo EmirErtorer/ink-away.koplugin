@@ -8255,9 +8255,6 @@ msgstr "Più grande"
 msgid "Next to the notes"
 msgstr "Accanto alle note"
 
-msgid "Open next to the book"
-msgstr "Apri accanto al libro"
-
 msgid "Page orientation"
 msgstr "Orientamento pagina"
 
@@ -8275,3 +8272,6 @@ msgstr "Posizione della barra"
 
 msgid "Shown with the book"
 msgstr "Mostrato con il libro"
+
+msgid "Open with the book"
+msgstr "Apri con il libro"

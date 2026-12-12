@@ -8255,9 +8255,6 @@ msgstr "放大"
 msgid "Next to the notes"
 msgstr "笔记旁边"
 
-msgid "Open next to the book"
-msgstr "在书本旁边打开"
-
 msgid "Page orientation"
 msgstr "页面方向"
 
@@ -8275,3 +8272,6 @@ msgstr "工具栏位置"
 
 msgid "Shown with the book"
 msgstr "与书一同显示"
+
+msgid "Open with the book"
+msgstr "与书一同打开"

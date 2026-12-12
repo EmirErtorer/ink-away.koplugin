@@ -8255,9 +8255,6 @@ msgstr "Крупнее"
 msgid "Next to the notes"
 msgstr "Рядом с заметками"
 
-msgid "Open next to the book"
-msgstr "Открыть рядом с книгой"
-
 msgid "Page orientation"
 msgstr "Ориентация страницы"
 
@@ -8275,3 +8272,6 @@ msgstr "Положение панели"
 
 msgid "Shown with the book"
 msgstr "Показывать с книгой"
+
+msgid "Open with the book"
+msgstr "Открыть вместе с книгой"
