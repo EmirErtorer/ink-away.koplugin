@@ -91,8 +91,13 @@ end
 -- Use colour {r,g,b} as the accent, or black when nil. Drops the images drawn
 -- in the previous one.
 function Accent.set(rgb)
+    -- the same accent again (each view applies it as it opens): the images
+    -- drawn in it stay, as another view may be showing them
+    local black = not valid(rgb) or (rgb[1] == 0 and rgb[2] == 0 and rgb[3] == 0)
+    local key = black and "black" or (math.floor(rgb[1]) .. "," .. math.floor(rgb[2]) .. "," .. math.floor(rgb[3]))
+    if state and state.key == key then return end
     Accent.free()
-    if not valid(rgb) or (rgb[1] == 0 and rgb[2] == 0 and rgb[3] == 0) then
+    if black then
         state = { fill = BLACK, text = WHITE, note = NOTE, custom = false, chromatic = false, key = "black" }
         return
     end
