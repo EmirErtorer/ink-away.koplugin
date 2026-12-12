@@ -10,6 +10,22 @@ versions marked *Prerelease* were test builds.
 
 ### Added
 
+- Another document beside the book in split screen, like a second reader: any
+  file KOReader opens (EPUB, PDF, DjVu, CBZ, FB2, TXT, HTML and more), or
+  another place in the book you are reading. Choose Document or Both under
+  "Next to the book" in the split screen settings, or pick "Split screen: a
+  document beside the book" in KOReader's Ink Away menu.
+  Both shows the document and your notes together, a quarter of the screen
+  each. The document turns on its own (tap its right side or swipe, or use the
+  arrows on its strip), and its menu goes to a page, fits a page whole or by
+  width, changes the letter size, or opens another document. Split screen opens
+  again as you left it, at the same place in the document. Asked for on Reddit.
+- With a document and notes beside the book, the toolbar can run along the
+  divider across the whole screen (Split screen settings, Toolbar position:
+  Across the screen).
+  Writing on the book then puts the book's toolbar in its place, so there is
+  still only one toolbar.
+
 - On to the next page from a notebook's last page (a two-finger swipe or a page
   turn button) adds a new page on the same paper, as on a Kindle Scribe. A blank
   last page adds none, so a repeated swipe leaves no trail of empty pages. Add a
@@ -61,6 +77,14 @@ versions marked *Prerelease* were test builds.
   smudge stroke that crosses it, which would otherwise rub part of it out.
 
 ### Changed
+
+- The split screen settings say plainly what each choice does: what is next
+  to the book, where the book is (top, left or right), where the toolbar is,
+  and the notes' notebook, page orientation and zoom buttons.
+- A book shown two pages side by side (Ink Away's two pages or the MuPDF two
+  pages plugin) shows one page while something is beside it in split screen,
+  and two again after. Its choice is kept, also if the book is closed while the
+  screen is split. Asked for on Reddit.
 
 - Tapping a highlight now opens a small bar away from it instead of a large
   sheet over the page: its colour (tap for all colours, the wheel and labels),

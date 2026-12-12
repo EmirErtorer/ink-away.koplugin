@@ -977,10 +977,6 @@ msgstr "Wróć do oryginalnej książki"
 msgid "Back to the usual"
 msgstr "Wróć do zwykłego"
 
-#: ink/reader/notesview.lua
-msgid "Back to the window"
-msgstr "Wróć do okna"
-
 #: ink/view/images.lua
 msgid "Background image"
 msgstr "Obraz tła"
@@ -3209,10 +3205,6 @@ msgstr "Przytrzymaj przycisk Lasso, by wybrać Zrób miejsce: narysuj ramkę, a 
 msgid "Hold the line between the book and the board, then drag it to give either more room."
 msgstr "Przytrzymaj linię między książką a tablicą i przeciągnij ją, by dać więcej miejsca jednej ze stron."
 
-#: ink/reader/notesview.lua
-msgid "Hold the line between the book and the notes, then drag it to give either more room."
-msgstr "Przytrzymaj linię między książką a notatkami i przeciągnij ją, aby dać więcej miejsca jednej ze stron."
-
 #: ink/guide.lua
 msgid "Hold the pen still at the end of a stroke: a rough line, box, ellipse or triangle snaps clean. Writing is left alone."
 msgstr "Przytrzymaj pióro nieruchomo na końcu kreski: nierówna linia, prostokąt, elipsa lub trójkąt stanie się czysty. Pismo zostaje bez zmian."
@@ -4665,14 +4657,6 @@ msgstr "Notatki i obrazy"
 #: ink/guide.lua
 msgid "Notes on the left"
 msgstr "Notatki po lewej"
-
-#: ink/reader/notesview.lua
-msgid "Notes page"
-msgstr "Strona notatek"
-
-#: ink/reader/notesview.lua
-msgid "Notes side"
-msgstr "Strona notatek"
 
 #: ink/view/library.lua
 msgid "Notes, pictures and passages, tied with string"
@@ -8198,3 +8182,96 @@ msgstr "Aby pisać w książce obok notatek, umieść notatki po prawej lub na d
 #: ink/actions.lua
 msgid "Add a page"
 msgstr "Dodaj stronę"
+
+msgid "Another document, or another place in this one, beside the book. Its settings in split screen can show your notes with it."
+msgstr "Inny dokument albo inne miejsce tego, obok książki. W ustawieniach podzielonego ekranu można pokazać przy nim też notatki."
+
+msgid "Browse files…"
+msgstr "Przeglądaj pliki…"
+
+msgid "Document"
+msgstr "Dokument"
+
+msgid "Ink Away: a document beside the book"
+msgstr "Ink Away: dokument obok książki"
+
+msgid "No documents here."
+msgstr "Brak dokumentów."
+
+msgid "Page width"
+msgstr "Szerokość strony"
+
+msgid "Smaller"
+msgstr "Mniejsze"
+
+msgid "Split screen settings…"
+msgstr "Ustawienia podzielonego ekranu…"
+
+msgid "Split screen: a document beside the book"
+msgstr "Podzielony ekran: dokument obok książki"
+
+msgid "This document can't be opened beside the book."
+msgstr "Tego dokumentu nie można otworzyć obok książki."
+
+msgid "Whole page"
+msgstr "Cała strona"
+
+msgid "Write on the book"
+msgstr "Pisz na książce"
+
+msgid "Across the screen"
+msgstr "Na całą szerokość"
+
+msgid "Book position"
+msgstr "Położenie książki"
+
+msgid "Both: a document and your notes, one above the other or side by side."
+msgstr "Oba: dokument i twoje notatki, jedno nad drugim albo obok siebie."
+
+msgid "Change document…"
+msgstr "Zmień dokument…"
+
+msgid "Close document"
+msgstr "Zamknij dokument"
+
+msgid "Close split screen"
+msgstr "Zamknij podzielony ekran"
+
+msgid "Document: %s"
+msgstr "Dokument: %s"
+
+msgid "Drag the bar between the parts to change their sizes."
+msgstr "Przeciągnij pasek między częściami, aby zmienić ich rozmiar."
+
+msgid "Equal sizes"
+msgstr "Równe rozmiary"
+
+msgid "Fit"
+msgstr "Dopasowanie"
+
+msgid "Larger"
+msgstr "Większe"
+
+msgid "Next to the book"
+msgstr "Obok książki"
+
+msgid "Next to the notes"
+msgstr "Obok notatek"
+
+msgid "Open next to the book"
+msgstr "Otwórz obok książki"
+
+msgid "Page orientation"
+msgstr "Orientacja strony"
+
+msgid "Show notes in a window"
+msgstr "Notatki w oknie"
+
+msgid "Text size"
+msgstr "Rozmiar tekstu"
+
+msgid "This book, another page"
+msgstr "Ta książka, inna strona"
+
+msgid "Toolbar position"
+msgstr "Położenie paska narzędzi"

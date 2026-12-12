@@ -61,6 +61,12 @@ function InkAway:onDispatcherRegisterActions()
         title = _("Ink Away: book notes beside the book"),
         reader = true,
     })
+    Dispatcher:registerAction("inkaway_doc_split", {
+        category = "none",
+        event = "InkAwayDocSplit",
+        title = _("Ink Away: a document beside the book"),
+        reader = true,
+    })
     Dispatcher:registerAction("inkaway_cards", {
         category = "none",
         event = "InkAwayCards",
@@ -258,6 +264,9 @@ function InkAway:addToMainMenu(menu_items)
                   callback = function() self:onInkAwayBookNotes() end },
                 { text = _("Split screen: notes beside the book"), keep_menu_open = false,
                   callback = function() self:onInkAwayBookNotesSplit() end },
+                { text = _("Split screen: a document beside the book"), keep_menu_open = false,
+                  help_text = _("Another document, or another place in this one, beside the book. Its settings in split screen can show your notes with it."),
+                  callback = function() self:onInkAwayDocSplit() end },
                 { text = _("Board: passages, notes and string"), keep_menu_open = false,
                   help_text = _("A pinboard beside the book. Select a passage and choose Add to board, write on it, and tie things together with string."),
                   callback = function() self:onInkAwayBoard() end },
@@ -512,6 +521,13 @@ function InkAway:onInkAwayBookNotesSplit()
     return true
 end
 
+-- A document beside the book (with the notes too when they were last), the one
+-- shown there last or one to choose.
+function InkAway:onInkAwayDocSplit()
+    if self.book and self.book.openNotes then self.book:openNotes(nil, true, "doc") end
+    return true
+end
+
 -- The book's board beside the book, laid out as last time.
 function InkAway:onInkAwayBoard()
     if self.book then self.book:openBoard(true) end
@@ -556,6 +572,8 @@ end
 -- The book is up: one whose rooms need markers it was not laid out with (they
 -- came with the cloud sync, or its saved layout is older) is loaded again with them.
 function InkAway:onReaderReady()
+    -- (links or copies left by a document beside the book, should the reader have stopped with one)
+    pcall(function() require("ink/reader/sidedoc").clearLeftovers() end)
     -- a book read from its edited copy: its xpointers in crengine's own style, and any
     -- left in the original book's terms moved (before KOReader sorts its highlights)
     if self.book and self.book.settleXPointers then pcall(self.book.settleXPointers, self.book) end
@@ -578,6 +596,13 @@ function InkAway:onReaderReady()
             if self.book then pcall(self.book.checkMarkers, self.book) end
         end)
     end
+end
+
+-- The book's settings are saved: two pages set aside beside it are saved as
+-- they were chosen (see ink/reader/spreadpause.lua).
+function InkAway:onSaveSettings()
+    local st = self.book and self.book._spread
+    if st then pcall(require("ink/reader/spreadpause").save, self.ui, st) end
 end
 
 -- The book is closing: leave nothing of ours open over it.

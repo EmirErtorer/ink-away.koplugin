@@ -977,10 +977,6 @@ msgstr "Πίσω στο αρχικό βιβλίο"
 msgid "Back to the usual"
 msgstr "Επιστροφή στα συνήθη"
 
-#: ink/reader/notesview.lua
-msgid "Back to the window"
-msgstr "Πίσω στο παράθυρο"
-
 #: ink/view/images.lua
 msgid "Background image"
 msgstr "Εικόνα φόντου"
@@ -3209,10 +3205,6 @@ msgstr "Κρατήστε πατημένο το κουμπί Λάσο για Κά
 msgid "Hold the line between the book and the board, then drag it to give either more room."
 msgstr "Κράτησε πατημένη τη γραμμή ανάμεσα στο βιβλίο και τον πίνακα και σύρε τη για να δώσεις περισσότερο χώρο σε όποιο θέλεις."
 
-#: ink/reader/notesview.lua
-msgid "Hold the line between the book and the notes, then drag it to give either more room."
-msgstr "Κρατήστε πατημένη τη γραμμή ανάμεσα στο βιβλίο και τις σημειώσεις και σύρετέ την για να δώσετε περισσότερο χώρο σε όποιο θέλετε."
-
 #: ink/guide.lua
 msgid "Hold the pen still at the end of a stroke: a rough line, box, ellipse or triangle snaps clean. Writing is left alone."
 msgstr "Κρατήστε το στυλό ακίνητο στο τέλος μιας γραμμής: μια ακανόνιστη γραμμή, ορθογώνιο, έλλειψη ή τρίγωνο γίνεται καθαρό. Το γράψιμο μένει ανέγγιχτο."
@@ -4665,14 +4657,6 @@ msgstr "Σημειώσεις και εικόνες"
 #: ink/guide.lua
 msgid "Notes on the left"
 msgstr "Σημειώσεις αριστερά"
-
-#: ink/reader/notesview.lua
-msgid "Notes page"
-msgstr "Σελίδα σημειώσεων"
-
-#: ink/reader/notesview.lua
-msgid "Notes side"
-msgstr "Πλευρά σημειώσεων"
 
 #: ink/view/library.lua
 msgid "Notes, pictures and passages, tied with string"
@@ -8198,3 +8182,96 @@ msgstr "Για να γράψεις στο βιβλίο δίπλα στις ση�
 #: ink/actions.lua
 msgid "Add a page"
 msgstr "Προσθήκη σελίδας"
+
+msgid "Another document, or another place in this one, beside the book. Its settings in split screen can show your notes with it."
+msgstr "Ένα άλλο έγγραφο, ή άλλο σημείο αυτού, δίπλα στο βιβλίο. Οι ρυθμίσεις του διαχωρισμού οθόνης μπορούν να δείξουν και τις σημειώσεις σου."
+
+msgid "Browse files…"
+msgstr "Περιήγηση αρχείων…"
+
+msgid "Document"
+msgstr "Έγγραφο"
+
+msgid "Ink Away: a document beside the book"
+msgstr "Ink Away: ένα έγγραφο δίπλα στο βιβλίο"
+
+msgid "No documents here."
+msgstr "Δεν υπάρχουν έγγραφα εδώ."
+
+msgid "Page width"
+msgstr "Πλάτος σελίδας"
+
+msgid "Smaller"
+msgstr "Μικρότερα"
+
+msgid "Split screen settings…"
+msgstr "Ρυθμίσεις διαχωρισμού οθόνης…"
+
+msgid "Split screen: a document beside the book"
+msgstr "Διαχωρισμός οθόνης: ένα έγγραφο δίπλα στο βιβλίο"
+
+msgid "This document can't be opened beside the book."
+msgstr "Αυτό το έγγραφο δεν μπορεί να ανοίξει δίπλα στο βιβλίο."
+
+msgid "Whole page"
+msgstr "Ολόκληρη σελίδα"
+
+msgid "Write on the book"
+msgstr "Γράψε πάνω στο βιβλίο"
+
+msgid "Across the screen"
+msgstr "Σε όλη την οθόνη"
+
+msgid "Book position"
+msgstr "Θέση βιβλίου"
+
+msgid "Both: a document and your notes, one above the other or side by side."
+msgstr "Και τα δύο: ένα έγγραφο και οι σημειώσεις σου, το ένα πάνω από το άλλο ή δίπλα δίπλα."
+
+msgid "Change document…"
+msgstr "Αλλαγή εγγράφου…"
+
+msgid "Close document"
+msgstr "Κλείσιμο εγγράφου"
+
+msgid "Close split screen"
+msgstr "Κλείσιμο διαχωρισμού οθόνης"
+
+msgid "Document: %s"
+msgstr "Έγγραφο: %s"
+
+msgid "Drag the bar between the parts to change their sizes."
+msgstr "Σύρε τη γραμμή ανάμεσα στα μέρη για να αλλάξεις το μέγεθός τους."
+
+msgid "Equal sizes"
+msgstr "Ίσα μεγέθη"
+
+msgid "Fit"
+msgstr "Προσαρμογή"
+
+msgid "Larger"
+msgstr "Μεγαλύτερα"
+
+msgid "Next to the book"
+msgstr "Δίπλα στο βιβλίο"
+
+msgid "Next to the notes"
+msgstr "Δίπλα στις σημειώσεις"
+
+msgid "Open next to the book"
+msgstr "Άνοιγμα δίπλα στο βιβλίο"
+
+msgid "Page orientation"
+msgstr "Προσανατολισμός σελίδας"
+
+msgid "Show notes in a window"
+msgstr "Σημειώσεις σε παράθυρο"
+
+msgid "Text size"
+msgstr "Μέγεθος κειμένου"
+
+msgid "This book, another page"
+msgstr "Αυτό το βιβλίο, άλλη σελίδα"
+
+msgid "Toolbar position"
+msgstr "Θέση γραμμής εργαλείων"

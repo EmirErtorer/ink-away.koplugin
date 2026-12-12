@@ -2091,12 +2091,16 @@ function Book:annotate()
         -- book (as it is unless moved), else runs inside the book, and the notes'
         -- is left blank meanwhile
         local t, bar = notes._vb_thick, notes._split_bar
-        if t and notes.split == "bottom" and bar == "top" then
+        local doc_only = notes.docOnly and notes:docOnly()
+        -- (a document beside the book: the notes' toolbar runs along part of its
+        --  edge only, so the book's runs inside the book; alone, there is none)
+        local lend = not notes._side_doc or notes._bar_wide
+        if lend and t and notes.split == "bottom" and bar == "top" then
             bounds.h, bar_side, bar_thick = (notes._bar_y or 0) + t, "bottom", t
-        elseif t and notes.split == "right" and bar == "left" then
+        elseif lend and t and notes.split == "right" and bar == "left" then
             bounds.w, bar_side, bar_thick = (notes._bar_x or 0) + t, "right", t
         end
-        notes._bar_lent = true
+        notes._bar_lent = not doc_only or nil
         notes._paint_all = true
         UIManager:setDirty(notes, "ui")
     end
@@ -2304,6 +2308,21 @@ function Book:setSplitNotebook(path)
     self:save()
 end
 
+-- What goes beside this book in split screen besides its notes (see
+-- ink/reader/docpane.lua): { mode = "notes" | "doc" | "both", path = the document,
+-- at = { [path] = where it was } }, or nil.
+function Book:sideDoc()
+    local s = self:data().side_doc
+    return type(s) == "table" and s or nil
+end
+
+function Book:setSideDoc(s)
+    local data = self:data()
+    if data.read_only then return end
+    data.side_doc = s
+    self:save()
+end
+
 -- Lay the book out `w` x `h` (#98: the book's notes beside the book take the
 -- rest), drawn `x` px from the left (0 or nil: in the top left; the notes on
 -- its left), or over the whole screen again with nil. A
@@ -2322,6 +2341,14 @@ function Book:setReaderArea(w, h, x)
     if self._reader_area and self._reader_area.w == d.w and self._reader_area.h == d.h then
         self:shiftReader(x, d)
         return true
+    end
+    -- two pages side by side would be too small beside something: one, until the
+    -- book has the screen again (see ink/reader/spreadpause.lua)
+    local SpreadPause = require("ink/reader/spreadpause")
+    local plugin = ui["ink-away"] or ui.inkaway   -- (registered by its folder's name, or an older KOReader's by its own)
+    local two = plugin and plugin.twoPage and plugin:twoPage() or nil
+    if w and h and not self._reader_area and not self._spread then
+        self._spread = SpreadPause.pause(ui, two)
     end
     local ok, err = pcall(function()
         if ui.rolling then
@@ -2350,10 +2377,20 @@ function Book:setReaderArea(w, h, x)
     self._setting_area = nil
     if not ok then
         logger.warn("Ink Away: could not lay the book out beside its notes:", err)
+        if not self._reader_area and self._spread then   -- (still on the whole screen)
+            local st = self._spread
+            self._spread = nil
+            SpreadPause.resume(ui, two, st)
+        end
         return false
     end
     self._reader_area = (w and h) and d or nil
     self:shiftReader(x, d)
+    if not self._reader_area and self._spread then
+        local st = self._spread
+        self._spread = nil
+        SpreadPause.resume(ui, two, st)
+    end
     UIManager:setDirty(ui, "full")
     return true
 end
@@ -2380,9 +2417,13 @@ end
 -- they are open puts them beside the book when `split` asks for that); with `hl`
 -- (Book:highlightKey) on that highlight's handwritten note; with `split` beside
 -- the book, laid out as last time (#98).
-function Book:openNotes(hl, split)
+function Book:openNotes(hl, split, side)
     if self._notes_view and shown(self._notes_view) then
-        if split and not self._notes_view.split then self._notes_view:toggleSplit() end
+        local nv = self._notes_view
+        if side and nv.setSideMode then
+            if not nv.split then nv._want_side = side; nv:setSplit(nv:splitSide())
+            elseif nv:sideMode() == "notes" then nv:setSideMode(side) end
+        elseif split and not nv.split then nv:toggleSplit() end
         return
     end
     self._notes_view = nil
@@ -2404,7 +2445,7 @@ function Book:openNotes(hl, split)
     -- (beside the book, the notebook chosen for it there, if not its notes)
     local other = split and not hl and not viewer and self:splitNotebook() or nil
     local view = NotesView:new{ book = self, behind_bb = behind, highlight = hl, modal = viewer and true or nil,
-        other_path = other }
+        other_path = other, _want_side = side }
     self._notes_view = view
     -- beside the book (#98; not on a viewer's page, which keeps the screen):
     -- laid out there before it shows, so the window is never painted first

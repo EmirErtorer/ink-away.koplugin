@@ -321,6 +321,7 @@ end
 function TwoPage:setMode(mode)
     local was_off = self.mode == TwoPage.OFF
     self.mode = mode
+    self._paused = nil   -- (set aside beside something: the reader's choice stands)
     if self.ui.doc_settings then self.ui.doc_settings:saveSetting(TwoPage.MODE, mode) end
     self:apply(true)
     -- turned on from a zoom that fits the width, the pair would run off the screen and
