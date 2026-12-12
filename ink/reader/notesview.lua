@@ -225,6 +225,7 @@ function NotesView:buildToolbar()
             else self:setTool("text") end
         end },
         { id = "image", icon = "image", cb = function() self:chooseImage() end },
+        { id = "sticker", icon = "sticker", cb = function() self:openStickers() end },
         { id = "undo", icon = "undo", cb = function() self:undo() end },
         { id = "redo", icon = "redo", cb = function() self:redo() end },
         { id = "prev", icon = "nav_prev", cb = function() self:nbGo(-1) end },
@@ -232,7 +233,7 @@ function NotesView:buildToolbar()
         { id = "add", icon = "newpage", cb = function() self:nbAddPage() end },
     }
     -- beside the book (#98): the settings beside it (its layout and the notes'
-    -- own), and the split button, which puts them there and back in the window
+    -- own; the window and split screen are swapped from Ink Away's quick menu)
     if self.split then
         -- writing on the book itself: annotation mode on its part, these notes
         -- showing beside it, its own toolbar's notes button back here
@@ -240,7 +241,9 @@ function NotesView:buildToolbar()
             hold = function() self:showNotice(_("Write on the book"), 2) end })
         table.insert(specs, { id = "settings", icon = "menu", cb = function() self:openSplitSheet() end })
     end
-    table.insert(specs, { id = "split", icon = "split", cb = function() self:toggleSplit() end })
+    if not self:stickersInToolbar() then
+        for i, s in ipairs(specs) do if s.id == "sticker" then table.remove(specs, i); break end end
+    end
     table.insert(specs, { id = "full", icon = "fullscreen", cb = function() self:expand() end })
     table.insert(specs, { id = "exit", icon = "exit", cb = function() self:closeCanvas() end })
     self:buildVBar(specs, self._panel_h or self.screen_h, self.split and self._split_bar or nil)
