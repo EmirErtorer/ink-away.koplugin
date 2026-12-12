@@ -14,6 +14,7 @@ local logger = require("logger")
 local AnnIndex = require("ink/reader/annindex")
 local BookInk = require("ink/reader/bookink")
 local Storage = require("ink/storage")
+local Kohl = require("ink/annot/kohl")
 
 local Source = {}
 Source.__index = Source
@@ -60,12 +61,24 @@ function Source.all(open)
     for file, info in pairs(reg) do
         if not seen[file] and Storage.exists(file) then list[#list + 1] = { file = file, info = info } end
     end
+    -- (and the books read lately with highlights of KOReader's only)
+    for _i, k in ipairs(Kohl.books()) do
+        if not seen[k.file] and not reg[k.file] then
+            local c = Kohl.ofFile(k.file)
+            list[#list + 1] = { file = k.file, info = { title = c.title, authors = c.authors, t = k.t, n = 0 } }
+        end
+    end
     table.sort(list, function(a, b)
         local ta, tb = a.info.t or 0, b.info.t or 0
         if ta ~= tb then return ta > tb end
         return a.file < b.file
     end)
-    for _i, l in ipairs(list) do out[#out + 1] = Source.fromFile(l.file, l.info) end
+    for _i, l in ipairs(list) do
+        local s = Source.fromFile(l.file, l.info)
+        local c = Kohl.ofFile(l.file)
+        if c then s.count = (s.count or 0) + #c.list end
+        out[#out + 1] = s
+    end
     return out
 end
 
@@ -128,6 +141,7 @@ function Source:entries()
     else
         entries, pending = {}, 0
     end
+    entries = Kohl.merge(entries, self:highlights(entries))
     for _i, e in ipairs(entries) do
         e.src = self
         e.book_title = self.title
@@ -135,6 +149,42 @@ function Source:entries()
     self._entries, self._pending = entries, pending
     self.count = #entries
     return entries, pending
+end
+
+-- KOReader's highlights in the book, as entries (`ink`: its ink's, for their
+-- chapters' places in the contents).
+function Source:highlights(ink)
+    local chis = {}
+    for _i, e in ipairs(ink) do if e.ch and e.chi then chis[e.ch] = e.chi end end
+    local ok, list = pcall(function()
+        if self.book then
+            local ui = self.book.ui
+            local items = ui.annotation and ui.annotation.annotations
+            if not items then return {} end
+            local doc = ui.document
+            local hl = Kohl.entries(items, chis, function(it)
+                if ui.rolling and type(it.page) == "string" then
+                    local okp, p = pcall(doc.getPageFromXPointer, doc, it.page)
+                    return okp and p or nil
+                end
+                return type(it.page) == "number" and it.page or nil
+            end)
+            -- (the open book's own contents place each one)
+            if ui.toc then
+                for _i, e in ipairs(hl) do
+                    if e.page then
+                        local okc, c = pcall(ui.toc.getTocIndexByPage, ui.toc, e.page)
+                        if okc and c then e.chi = c end
+                    end
+                end
+            end
+            return hl
+        end
+        local c = Kohl.ofFile(self.file)
+        return c and Kohl.entries(c.list, chis) or {}
+    end)
+    if not ok then logger.warn("Ink Away: could not read the book's highlights:", list) end
+    return ok and list or {}
 end
 
 -- Read again (after a change).

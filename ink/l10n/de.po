@@ -8320,3 +8320,6 @@ msgstr "Geschrieben mit"
 
 msgid "Chapter"
 msgstr "Kapitel"
+
+msgid "Highlights"
+msgstr "Markierungen"

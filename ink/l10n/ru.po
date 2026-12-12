@@ -8320,3 +8320,6 @@ msgstr "Чем написано"
 
 msgid "Chapter"
 msgstr "Глава"
+
+msgid "Highlights"
+msgstr "Выделения"

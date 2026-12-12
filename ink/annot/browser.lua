@@ -30,7 +30,7 @@ local CROPS_KEY = "inkaway_annot_crops"
 
 local KIND_LABEL = {
     ink = function() return _("Handwriting") end,
-    highlight = function() return _("Highlighter") end,
+    highlight = function() return _("Highlights") end,
     note = function() return _("Post-its") end,
     sticker = function() return _("Stickers") end,
     picture = function() return _("Pictures") end,
@@ -75,6 +75,15 @@ local function funnel(bb, x, y, size, color)
         bb:paintRect(x + floor((size - w) / 2), y + row, w, 1, color)
     end
 end
+
+-- Is `e` a highlight, shown as its passage: one of KOReader's, or Ink Away's
+-- highlighter alone over the book's words.
+local function isPassage(e)
+    return e.kohl or (e.kinds == "highlight" and e.words ~= nil and e.words ~= "")
+end
+
+-- A passage on the Highlights tab: its size, and at most this many lines.
+local PASSAGE_PT, PASSAGE_LINES = 15, 8
 
 local KIND_ICON = { ink = "pen", highlight = "highlighter", note = "booknotes", sticker = "sticker",
     picture = "image", text = "text" }
@@ -222,6 +231,7 @@ end
 function Browser:grid(avail)
     local sw, sh = self.sw, self.sh
     local gap = S(16)
+    if self.kind == "highlight" then return self:passageGrid(avail) end
     -- (cards about S(170) wide at least: three across a reader held upright)
     local cols = max(2, min(5, floor((sw - 2 * self.pad + gap) / (S(170) + gap))))
     local cell_w = floor((sw - 2 * self.pad - (cols - 1) * gap) / cols)
@@ -235,6 +245,16 @@ function Browser:grid(avail)
     prev_h = max(floor(cell_w * 0.34), min(floor(cell_w * 0.62), prev_h))
     return { cols = cols, gap = gap, cell_w = cell_w, prev_h = prev_h, cap_h = cap_h, cell_h = prev_h + cap_h,
         head_h = head_h }
+end
+
+-- The Highlights tab: passages in one column (two on a wide screen), each row as
+-- tall as its longest passage needs.
+function Browser:passageGrid()
+    local gap = S(16)
+    local cols = max(1, min(3, floor((self.sw - 2 * self.pad + gap) / (S(400) + gap))))
+    local cell_w = floor((self.sw - 2 * self.pad - (cols - 1) * gap) / cols)
+    return { cols = cols, gap = gap, cell_w = cell_w, prev_h = 0, cap_h = 0, cell_h = S(120), head_h = S(44),
+        passages = true }
 end
 
 -- The heading an annotation goes under.
@@ -263,10 +283,11 @@ function Browser:layout(top, bottom)
             end
         end
         if not row or #row.cards >= g.cols then
-            row = { cards = {}, h = g.cell_h + g.gap }
+            row = { cards = {}, h = g.passages and 0 or (g.cell_h + g.gap) }
             blocks[#blocks + 1] = row
         end
         row.cards[#row.cards + 1] = e
+        if g.passages then row.h = max(row.h, self:passageHeight(e, g) + g.gap) end
     end
     -- cut into screens; a heading never ends one
     local screens, cur, used = {}, {}, 0
@@ -349,7 +370,7 @@ function Browser:draw(bb, x, y, keeps)
         else
             for c, e in ipairs(b.cards) do
                 local tx = x + pad + (c - 1) * (g.cell_w + g.gap)
-                self:drawCard(bb, tx, cy, g, e, keeps)
+                self:drawCard(bb, tx, cy, g, e, keeps, b.h - g.gap)
             end
         end
         cy = cy + b.h
@@ -381,7 +402,8 @@ end
 
 -- A card: the preview, its page on a tab, its kinds and colours; under it the
 -- chapter and the book's words.
-function Browser:drawCard(bb, x, y, g, e, keeps)
+function Browser:drawCard(bb, x, y, g, e, keeps, row_h)
+    if g.passages then return self:drawPassageCard(bb, x, y, g, e, keeps, row_h) end
     local w, ph = g.cell_w, g.prev_h
     local r = S(14)
     Look.shadow(bb, x, y, w, g.cell_h - S(4), r, S(5))
@@ -390,8 +412,13 @@ function Browser:drawCard(bb, x, y, g, e, keeps)
     -- the preview
     local inset = S(6)
     local tw, th = w - 2 * inset, ph - inset
-    local thumb = self:thumbOf(e, tw, th)
-    if thumb then bb:blitFrom(thumb, x + inset, y + inset, 0, 0, tw, th) end
+    if isPassage(e) then
+        -- a highlight: its passage, lit in its own colour
+        self:drawPassage(bb, x + S(14), y + S(40), tw - S(16), th - S(44), e, 12, keeps)
+    else
+        local thumb = self:thumbOf(e, tw, th)
+        if thumb then bb:blitFrom(thumb, x + inset, y + inset, 0, 0, tw, th) end
+    end
     bb:paintRect(x + inset, y + ph, tw, 1, Look.LINE)
     -- its page, on a tab at the top left
     local page = e.src:pageOf(e)
@@ -419,11 +446,23 @@ function Browser:drawCard(bb, x, y, g, e, keeps)
     -- (and a book without chapters: its words alone, on two lines too)
     local no_ch = not e.ch or e.ch == ""
     local quote = (no_ch or self.scope ~= "all") and e.words and e.words ~= ""
-    if quote then line1 = nil
-    elseif not line1 or line1 == "" then
+    local note = e.note and e.note ~= "" and ("\u{270E} " .. e.note) or nil
+    local day = e.dt and tostring(e.dt):sub(1, 10) or nil
+    if isPassage(e) then
+        -- (its words are above; under them, of every book its chapter, and its
+        --  note or its day)
+        quote = false
+        if self.scope == "all" and not no_ch then
+            line1, line2 = e.ch, note or day
+        else
+            line1, line2 = note or day or e.src.title, note and day or nil
+        end
+    end
+    if quote and not isPassage(e) then line1 = nil
+    elseif not isPassage(e) and (not line1 or line1 == "") then
         -- (a book without chapters: its words alone)
         line1, line2 = line2 and ("\u{201C}" .. line2 .. "\u{201D}") or e.src.title, nil
-    elseif line2 and line2 ~= "" then
+    elseif not isPassage(e) and line2 and line2 ~= "" then
         line2 = "\u{201C}" .. line2 .. "\u{201D}"
     end
     local dots = e.cols or {}
@@ -432,7 +471,7 @@ function Browser:drawCard(bb, x, y, g, e, keeps)
         Look.textBox(bb, "\u{201C}" .. e.words .. "\u{201D}", x + S(12), ty - S(10), w - S(24) - dots_w,
             g.cap_h - S(14), 12, Look.BLACK)
     else
-        Look.text(bb, line1, x + S(12), ty, 13, Look.BLACK, { bold = e.ch ~= nil, max_w = w - S(24) - dots_w })
+        Look.text(bb, line1, x + S(12), ty, 13, Look.BLACK, { bold = e.ch ~= nil and line1 == e.ch, max_w = w - S(24) - dots_w })
     end
     for i = 1, min(#dots, 4) do
         local c = dots[i]
@@ -446,6 +485,134 @@ function Browser:drawCard(bb, x, y, g, e, keeps)
         Look.text(bb, line2, x + S(12), ty + S(22), 12, Look.MUTED, { max_w = w - S(24) })
     end
     self:hit({ x = x, y = y, w = w, h = g.cell_h }, function() self:goTo(e) end, function() self:cardMenu(e) end)
+end
+
+-- A passage card on the Highlights tab: where it is (chapter, page), the
+-- passage lit as in the book, its note, and the book and the day.
+function Browser:drawPassageCard(bb, x, y, g, e, keeps, row_h)
+    local w, h = g.cell_w, (row_h or g.cell_h) + S(4)
+    local r = S(14)
+    Look.shadow(bb, x, y, w, h - S(4), r, S(5))
+    Look.rounded(bb, x, y, w, h - S(4), r, Look.EDGE)
+    Look.rounded(bb, x + 1, y + 1, w - 2, h - S(4) - 2, r - 1, Look.WHITE)
+    local ix, iw = x + S(18), w - S(36)
+    -- the top line: the chapter, and the page on a tab at the right
+    local page = e.src:pageOf(e)
+    local pw = 0
+    if page then
+        local label = string.format(_("p. %d"), page)
+        pw = Look.textWidth(label, 12, true) + S(16)
+        Look.rounded(bb, x + w - S(12) - pw, y + S(12), pw, S(26), S(13), Look.PANEL)
+        Look.text(bb, label, x + w - S(12) - pw / 2, y + S(25), 12, Look.BLACK, { align = "center", bold = true })
+    end
+    -- (under its chapter's heading: the day; of every book: the book, and its
+    --  chapter and the day at the bottom)
+    local day = e.dt and tostring(e.dt):sub(1, 10) or nil
+    local where = day
+    local foot = {}
+    if self.scope == "all" then
+        where = e.src.title
+        if e.ch and e.ch ~= "" then foot[#foot + 1] = e.ch end
+        foot[#foot + 1] = day
+    end
+    if where and where ~= "" then
+        Look.text(bb, where, ix, y + S(25), 12, Look.MUTED, { bold = self.scope == "all", max_w = iw - pw - S(8) })
+    end
+    local note = e.note and e.note ~= "" and e.note or nil
+    local fy = y + h - S(4) - S(24)
+    if #foot > 0 then
+        Look.text(bb, table.concat(foot, "  \u{00B7}  "), ix, fy, 11, Look.MUTED, { max_w = iw })
+        fy = fy - S(26)
+    end
+    if note then
+        Look.rect(bb, ix, fy - S(11), S(3), S(22), Look.LINE)
+        Look.text(bb, note, ix + S(12), fy, 12, Look.BLACK, { max_w = iw - S(12) })
+        fy = fy - S(26)
+    end
+    -- the passage, between them
+    local ty = y + S(48)
+    self:drawPassage(bb, ix, ty, iw, fy + S(10) - ty, e, PASSAGE_PT, keeps)
+    self:hit({ x = x, y = y, w = w, h = h }, function() self:goTo(e) end, function() self:cardMenu(e) end)
+end
+
+-- The words of `e` wrapped in w at `pt`, as many lines as fit in h (the last cut
+-- with an ellipsis), each lit, underlined, struck out or inverted in the
+-- highlight's colour, as the book shows it.
+-- The height of one line of a passage at `pt`.
+function Browser:passageLine(pt)
+    return floor(Look.face(pt).size * 1.55)
+end
+
+-- The words of `e` wrapped in w at `pt`, at most `max_lines` (the last cut with
+-- an ellipsis): { { text, w }, ... }, kept with the entry.
+function Browser:wrapPassage(e, w, pt, max_lines)
+    local key = w .. "|" .. pt .. "|" .. max_lines
+    e._wrap = e._wrap or {}
+    if e._wrap[key] then return e._wrap[key] end
+    local RenderText = require("ui/rendertext")
+    local face = Look.face(pt)
+    local function width(t) return RenderText:sizeUtf8Text(0, false, face, t, true, false).x end
+    local lines = {}
+    local cur = ""
+    for word in (e.words or ""):gmatch("%S+") do
+        local try = cur == "" and word or (cur .. " " .. word)
+        if cur ~= "" and width(try) > w - S(10) then
+            lines[#lines + 1] = cur
+            cur = word
+        else
+            cur = try
+        end
+        if #lines > max_lines then break end
+    end
+    if cur ~= "" then lines[#lines + 1] = cur end
+    if #lines > max_lines then
+        local last = lines[max_lines]
+        while last ~= "" and width(last .. "\u{2026}") > w - S(10) do last = last:gsub("%s*%S+$", "") end
+        lines[max_lines] = last .. "\u{2026}"
+        for i = #lines, max_lines + 1, -1 do lines[i] = nil end
+    end
+    for i, l in ipairs(lines) do lines[i] = { text = l, w = width(l) } end
+    e._wrap[key] = lines
+    return lines
+end
+
+-- How tall a passage card is: its passage (eight lines at most), its note and
+-- its last line.
+function Browser:passageHeight(e, g)
+    local n = #self:wrapPassage(e, g.cell_w - S(36), PASSAGE_PT, PASSAGE_LINES)
+    local h = S(48) + n * self:passageLine(PASSAGE_PT) + S(14)
+    if e.note and e.note ~= "" then h = h + S(26) end
+    if self.scope == "all" then h = h + S(26) end
+    return h + S(14)
+end
+
+function Browser:drawPassage(bb, x, y, w, h, e, pt, keeps)
+    local lh = self:passageLine(pt)
+    local lines = self:wrapPassage(e, w, pt, max(1, floor(h / lh)))
+    local rgb = e.rgb or (e.cols and e.cols[1] and { tonumber(e.cols[1]:sub(1, 2), 16),
+        tonumber(e.cols[1]:sub(3, 4), 16), tonumber(e.cols[1]:sub(5, 6), 16) }) or { 255, 255, 51 }
+    local drawer = e.drawer or "lighten"
+    local lit = Look.colour({ floor(rgb[1] * 0.6 + 102), floor(rgb[2] * 0.6 + 102), floor(rgb[3] * 0.6 + 102) })
+    local ink = Look.colour(rgb)
+    local fg = Look.BLACK
+    for i, l in ipairs(lines) do
+        local ly = y + (i - 1) * lh
+        local bw = l.w + S(8)
+        if drawer == "lighten" then
+            Look.rect(bb, x - S(4), ly + S(2), bw, lh - S(4), lit.fill, lit.chromatic)
+            if lit.chromatic then keeps[#keeps + 1] = { x - S(4), ly + S(2), bw, lh - S(4), 0 } end
+        elseif drawer == "invert" then
+            Look.rect(bb, x - S(4), ly + S(2), bw, lh - S(4), Look.BLACK)
+            fg = Look.WHITE
+        end
+        Look.text(bb, l.text, x, ly + lh / 2, pt, fg)
+        if drawer == "underscore" or drawer == "strikeout" then
+            local t = max(2, S(3))
+            local yy = drawer == "underscore" and (ly + lh - S(6)) or floor(ly + lh / 2 - S(3))
+            Look.rect(bb, x, yy, l.w, t, ink.fill, ink.chromatic)
+            if ink.chromatic then keeps[#keeps + 1] = { x, yy, l.w, t, 0 } end
+        end
+    end
 end
 
 function Browser:thumbOf(e, w, h)
@@ -842,10 +1009,10 @@ function Browser:cardMenu(e)
         title = title,
         buttons = {
             { { text = _("Go to the annotation"), callback = function() UIManager:close(dlg); self:goTo(e) end } },
-            { { text = _("Delete the annotation"), callback = function()
+            not e.kohl and { { text = _("Delete the annotation"), callback = function()
                 UIManager:close(dlg)
                 self:confirmDelete(e)
-            end } },
+            end } } or nil,
         },
     }
     UIManager:show(dlg)

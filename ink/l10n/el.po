@@ -8320,3 +8320,6 @@ msgstr "Γραμμένο με"
 
 msgid "Chapter"
 msgstr "Κεφάλαιο"
+
+msgid "Highlights"
+msgstr "Επισημάνσεις"
