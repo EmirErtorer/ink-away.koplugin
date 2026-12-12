@@ -8275,3 +8275,105 @@ msgstr "Dieses Buch, andere Seite"
 
 msgid "Toolbar position"
 msgstr "Lage der Werkzeugleiste"
+
+msgid "%d annotations"
+msgstr "%d Anmerkungen"
+
+msgid "1 annotation"
+msgstr "1 Anmerkung"
+
+msgid "All annotations"
+msgstr "Alle Anmerkungen"
+
+msgid "All books"
+msgstr "Alle Bücher"
+
+msgid "Annotations"
+msgstr "Anmerkungen"
+
+msgid "Book annotations…"
+msgstr "Anmerkungen in Büchern …"
+
+msgid "Delete the annotation"
+msgstr "Anmerkung löschen"
+
+msgid "Delete this annotation? Its ink is removed from the book's pages."
+msgstr "Diese Anmerkung löschen? Ihre Tinte wird von den Seiten des Buchs entfernt."
+
+msgid "Everything you wrote, drew and stuck on this book's pages, as cards that show the ink itself, by chapter. Find them by kind, pen colour or the book's words they are on, and tap one to go there."
+msgstr "Alles, was du auf die Seiten dieses Buchs geschrieben, gezeichnet und geklebt hast, als Karten, die die Tinte selbst zeigen, nach Kapiteln. Finde sie nach Art, Stiftfarbe oder den Wörtern des Buchs, auf denen sie stehen, und tippe eine an, um dorthin zu springen."
+
+msgid "Finding the rest of this book's annotations…"
+msgstr "Die übrigen Anmerkungen dieses Buchs werden gesucht …"
+
+msgid "Finding this book's annotations…"
+msgstr "Die Anmerkungen dieses Buchs werden gesucht …"
+
+msgid "Go to the annotation"
+msgstr "Zur Anmerkung gehen"
+
+msgid "How annotations are previewed"
+msgstr "Wie Anmerkungen in der Vorschau aussehen"
+
+msgid "Ink Away annotations"
+msgstr "Anmerkungen (Ink Away)"
+
+msgid "Ink Away: annotations (this book's, or every book's)"
+msgstr "Ink Away: Anmerkungen (dieses Buchs oder aller Bücher)"
+
+msgid "Ink only"
+msgstr "Nur Tinte"
+
+msgid "Ink only: your ink on plain paper, drawn from the strokes themselves. Nothing more is saved, and the list opens at once."
+msgstr "Nur Tinte: deine Tinte auf leerem Papier, aus den Strichen selbst gezeichnet. Es wird nichts weiter gespeichert, und die Liste öffnet sofort."
+
+msgid "Ink over the book"
+msgstr "Tinte auf dem Buch"
+
+msgid "Ink over the book: your ink on the page it was written on. Each annotation keeps a small picture of its page (about 10 to 30 KB), putting the pen away takes a moment longer, and an annotation written before this is chosen gets its picture the next time its page is shown."
+msgstr "Tinte auf dem Buch: deine Tinte auf der Seite, auf der sie geschrieben wurde. Jede Anmerkung behält ein kleines Bild ihrer Seite (etwa 10 bis 30 KB), das Weglegen des Stifts dauert einen Moment länger, und eine Anmerkung von vor dieser Wahl bekommt ihr Bild, sobald ihre Seite das nächste Mal angezeigt wird."
+
+msgid "No annotations in this book yet. Write on its pages with Ink Away's pen, and they show here."
+msgstr "Noch keine Anmerkungen in diesem Buch. Schreibe mit dem Stift von Ink Away auf seine Seiten, dann erscheinen sie hier."
+
+msgid "No annotations match."
+msgstr "Keine Anmerkungen passen."
+
+msgid "No annotations yet. Write on a book's pages with Ink Away's pen, and they show here, book by book."
+msgstr "Noch keine Anmerkungen. Schreibe mit dem Stift von Ink Away auf die Seiten eines Buchs, dann erscheinen sie hier, Buch für Buch."
+
+msgid "Post-its"
+msgstr "Haftnotizen"
+
+msgid "Search your annotations"
+msgstr "Anmerkungen durchsuchen"
+
+msgid "Show all"
+msgstr "Alle zeigen"
+
+msgid "Some books have ink not listed yet. Open them once to list it."
+msgstr "Manche Bücher haben noch nicht aufgeführte Tinte. Öffne sie einmal, um sie aufzuführen."
+
+msgid "Some of this book's ink is not listed yet. Open the book once to list it."
+msgstr "Ein Teil der Tinte dieses Buchs ist noch nicht aufgeführt. Öffne das Buch einmal, um sie aufzuführen."
+
+msgid "The annotation could not be deleted."
+msgstr "Die Anmerkung konnte nicht gelöscht werden."
+
+msgid "This book"
+msgstr "Dieses Buch"
+
+msgid "This book's annotations"
+msgstr "Anmerkungen dieses Buchs"
+
+msgid "This book's ink is not listed yet. Open the book once to list it."
+msgstr "Die Tinte dieses Buchs ist noch nicht aufgeführt. Öffne das Buch einmal, um sie aufzuführen."
+
+msgid "What you wrote, drew and stuck on your books' pages, book by book. Find them by kind, pen colour or words, and tap one to open the book there."
+msgstr "Was du auf die Seiten deiner Bücher geschrieben, gezeichnet und geklebt hast, Buch für Buch. Finde es nach Art, Stiftfarbe oder Wörtern und tippe etwas an, um das Buch dort zu öffnen."
+
+msgid "Words of the book, or a chapter"
+msgstr "Wörter des Buchs oder ein Kapitel"
+
+msgid "p. %d"
+msgstr "S. %d"

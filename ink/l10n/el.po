@@ -8275,3 +8275,105 @@ msgstr "Αυτό το βιβλίο, άλλη σελίδα"
 
 msgid "Toolbar position"
 msgstr "Θέση γραμμής εργαλείων"
+
+msgid "%d annotations"
+msgstr "%d σημειώσεις"
+
+msgid "1 annotation"
+msgstr "1 σημείωση"
+
+msgid "All annotations"
+msgstr "Όλες οι σημειώσεις"
+
+msgid "All books"
+msgstr "Όλα τα βιβλία"
+
+msgid "Annotations"
+msgstr "Σημειώσεις"
+
+msgid "Book annotations…"
+msgstr "Σημειώσεις στα βιβλία…"
+
+msgid "Delete the annotation"
+msgstr "Διαγραφή της σημείωσης"
+
+msgid "Delete this annotation? Its ink is removed from the book's pages."
+msgstr "Να διαγραφεί αυτή η σημείωση; Το μελάνι της αφαιρείται από τις σελίδες του βιβλίου."
+
+msgid "Everything you wrote, drew and stuck on this book's pages, as cards that show the ink itself, by chapter. Find them by kind, pen colour or the book's words they are on, and tap one to go there."
+msgstr "Ό,τι έγραψες, σχεδίασες και κόλλησες στις σελίδες αυτού του βιβλίου, ως κάρτες που δείχνουν το ίδιο το μελάνι, ανά κεφάλαιο. Βρες τες κατά είδος, χρώμα πένας ή τις λέξεις του βιβλίου πάνω στις οποίες βρίσκονται, και πάτησε μία για να πας εκεί."
+
+msgid "Finding the rest of this book's annotations…"
+msgstr "Αναζήτηση των υπόλοιπων σημειώσεων του βιβλίου…"
+
+msgid "Finding this book's annotations…"
+msgstr "Αναζήτηση των σημειώσεων του βιβλίου…"
+
+msgid "Go to the annotation"
+msgstr "Μετάβαση στη σημείωση"
+
+msgid "How annotations are previewed"
+msgstr "Πώς φαίνονται οι σημειώσεις στην προεπισκόπηση"
+
+msgid "Ink Away annotations"
+msgstr "Σημειώσεις Ink Away"
+
+msgid "Ink Away: annotations (this book's, or every book's)"
+msgstr "Ink Away: σημειώσεις (αυτού του βιβλίου ή όλων)"
+
+msgid "Ink only"
+msgstr "Μόνο μελάνι"
+
+msgid "Ink only: your ink on plain paper, drawn from the strokes themselves. Nothing more is saved, and the list opens at once."
+msgstr "Μόνο μελάνι: το μελάνι σου σε λευκό χαρτί, σχεδιασμένο από τις ίδιες τις πινελιές. Δεν αποθηκεύεται τίποτα επιπλέον και η λίστα ανοίγει αμέσως."
+
+msgid "Ink over the book"
+msgstr "Μελάνι πάνω στο βιβλίο"
+
+msgid "Ink over the book: your ink on the page it was written on. Each annotation keeps a small picture of its page (about 10 to 30 KB), putting the pen away takes a moment longer, and an annotation written before this is chosen gets its picture the next time its page is shown."
+msgstr "Μελάνι πάνω στο βιβλίο: το μελάνι σου πάνω στη σελίδα όπου γράφτηκε. Κάθε σημείωση κρατά μια μικρή εικόνα της σελίδας της (περίπου 10 έως 30 KB), το κλείσιμο της πένας παίρνει λίγο περισσότερο, και μια σημείωση γραμμένη πριν από αυτή την επιλογή παίρνει την εικόνα της την επόμενη φορά που θα εμφανιστεί η σελίδα της."
+
+msgid "No annotations in this book yet. Write on its pages with Ink Away's pen, and they show here."
+msgstr "Δεν υπάρχουν ακόμη σημειώσεις σε αυτό το βιβλίο. Γράψε στις σελίδες του με την πένα του Ink Away και θα εμφανιστούν εδώ."
+
+msgid "No annotations match."
+msgstr "Καμία σημείωση δεν ταιριάζει."
+
+msgid "No annotations yet. Write on a book's pages with Ink Away's pen, and they show here, book by book."
+msgstr "Δεν υπάρχουν ακόμη σημειώσεις. Γράψε στις σελίδες ενός βιβλίου με την πένα του Ink Away και θα εμφανιστούν εδώ, βιβλίο προς βιβλίο."
+
+msgid "Post-its"
+msgstr "Αυτοκόλλητα χαρτάκια"
+
+msgid "Search your annotations"
+msgstr "Αναζήτηση στις σημειώσεις"
+
+msgid "Show all"
+msgstr "Εμφάνιση όλων"
+
+msgid "Some books have ink not listed yet. Open them once to list it."
+msgstr "Μερικά βιβλία έχουν μελάνι που δεν έχει καταγραφεί ακόμη. Άνοιξέ τα μία φορά για να καταγραφεί."
+
+msgid "Some of this book's ink is not listed yet. Open the book once to list it."
+msgstr "Μέρος του μελανιού αυτού του βιβλίου δεν έχει καταγραφεί ακόμη. Άνοιξε το βιβλίο μία φορά για να καταγραφεί."
+
+msgid "The annotation could not be deleted."
+msgstr "Η σημείωση δεν μπόρεσε να διαγραφεί."
+
+msgid "This book"
+msgstr "Αυτό το βιβλίο"
+
+msgid "This book's annotations"
+msgstr "Οι σημειώσεις του βιβλίου"
+
+msgid "This book's ink is not listed yet. Open the book once to list it."
+msgstr "Το μελάνι αυτού του βιβλίου δεν έχει καταγραφεί ακόμη. Άνοιξε το βιβλίο μία φορά για να καταγραφεί."
+
+msgid "What you wrote, drew and stuck on your books' pages, book by book. Find them by kind, pen colour or words, and tap one to open the book there."
+msgstr "Ό,τι έγραψες, σχεδίασες και κόλλησες στις σελίδες των βιβλίων σου, βιβλίο προς βιβλίο. Βρες τα κατά είδος, χρώμα πένας ή λέξεις και πάτησε ένα για να ανοίξει το βιβλίο εκεί."
+
+msgid "Words of the book, or a chapter"
+msgstr "Λέξεις του βιβλίου ή ένα κεφάλαιο"
+
+msgid "p. %d"
+msgstr "σ. %d"

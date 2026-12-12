@@ -8275,3 +8275,105 @@ msgstr "Bu kitap, başka bir sayfa"
 
 msgid "Toolbar position"
 msgstr "Araç çubuğunun yeri"
+
+msgid "%d annotations"
+msgstr "%d not"
+
+msgid "1 annotation"
+msgstr "1 not"
+
+msgid "All annotations"
+msgstr "Tüm notlar"
+
+msgid "All books"
+msgstr "Tüm kitaplar"
+
+msgid "Annotations"
+msgstr "Notlar"
+
+msgid "Book annotations…"
+msgstr "Kitaplardaki notlar…"
+
+msgid "Delete the annotation"
+msgstr "Notu sil"
+
+msgid "Delete this annotation? Its ink is removed from the book's pages."
+msgstr "Bu not silinsin mi? Mürekkebi kitabın sayfalarından kaldırılır."
+
+msgid "Everything you wrote, drew and stuck on this book's pages, as cards that show the ink itself, by chapter. Find them by kind, pen colour or the book's words they are on, and tap one to go there."
+msgstr "Bu kitabın sayfalarına yazdığın, çizdiğin ve yapıştırdığın her şey, mürekkebin kendisini gösteren kartlar olarak, bölüm bölüm. Türüne, kalem rengine ya da üzerinde durduğu kitap sözcüklerine göre bul, oraya gitmek için birine dokun."
+
+msgid "Finding the rest of this book's annotations…"
+msgstr "Bu kitabın kalan notları aranıyor…"
+
+msgid "Finding this book's annotations…"
+msgstr "Bu kitabın notları aranıyor…"
+
+msgid "Go to the annotation"
+msgstr "Nota git"
+
+msgid "How annotations are previewed"
+msgstr "Notların önizlemesi nasıl görünsün"
+
+msgid "Ink Away annotations"
+msgstr "Ink Away notları"
+
+msgid "Ink Away: annotations (this book's, or every book's)"
+msgstr "Ink Away: notlar (bu kitabın ya da tüm kitapların)"
+
+msgid "Ink only"
+msgstr "Yalnızca mürekkep"
+
+msgid "Ink only: your ink on plain paper, drawn from the strokes themselves. Nothing more is saved, and the list opens at once."
+msgstr "Yalnızca mürekkep: mürekkebin boş kâğıt üzerinde, çizgilerin kendisinden çizilir. Başka bir şey kaydedilmez ve liste hemen açılır."
+
+msgid "Ink over the book"
+msgstr "Kitabın üzerinde mürekkep"
+
+msgid "Ink over the book: your ink on the page it was written on. Each annotation keeps a small picture of its page (about 10 to 30 KB), putting the pen away takes a moment longer, and an annotation written before this is chosen gets its picture the next time its page is shown."
+msgstr "Kitabın üzerinde mürekkep: mürekkebin yazıldığı sayfanın üzerinde. Her not sayfasının küçük bir resmini saklar (yaklaşık 10–30 KB), kalemi bırakmak biraz daha uzun sürer, bu seçimden önce yazılmış bir not da sayfası bir dahaki gösterilişinde resmini alır."
+
+msgid "No annotations in this book yet. Write on its pages with Ink Away's pen, and they show here."
+msgstr "Bu kitapta henüz not yok. Sayfalarına Ink Away'in kalemiyle yaz, burada görünsünler."
+
+msgid "No annotations match."
+msgstr "Eşleşen not yok."
+
+msgid "No annotations yet. Write on a book's pages with Ink Away's pen, and they show here, book by book."
+msgstr "Henüz not yok. Bir kitabın sayfalarına Ink Away'in kalemiyle yaz, burada kitap kitap görünsünler."
+
+msgid "Post-its"
+msgstr "Yapışkan notlar"
+
+msgid "Search your annotations"
+msgstr "Notlarında ara"
+
+msgid "Show all"
+msgstr "Tümünü göster"
+
+msgid "Some books have ink not listed yet. Open them once to list it."
+msgstr "Bazı kitaplarda henüz listelenmemiş mürekkep var. Listelemek için onları bir kez aç."
+
+msgid "Some of this book's ink is not listed yet. Open the book once to list it."
+msgstr "Bu kitabın mürekkebinin bir kısmı henüz listelenmedi. Listelemek için kitabı bir kez aç."
+
+msgid "The annotation could not be deleted."
+msgstr "Not silinemedi."
+
+msgid "This book"
+msgstr "Bu kitap"
+
+msgid "This book's annotations"
+msgstr "Bu kitabın notları"
+
+msgid "This book's ink is not listed yet. Open the book once to list it."
+msgstr "Bu kitabın mürekkebi henüz listelenmedi. Listelemek için kitabı bir kez aç."
+
+msgid "What you wrote, drew and stuck on your books' pages, book by book. Find them by kind, pen colour or words, and tap one to open the book there."
+msgstr "Kitaplarının sayfalarına yazdığın, çizdiğin ve yapıştırdığın her şey, kitap kitap. Türe, kalem rengine ya da sözcüklere göre bul, kitabı orada açmak için birine dokun."
+
+msgid "Words of the book, or a chapter"
+msgstr "Kitabın sözcükleri ya da bir bölüm"
+
+msgid "p. %d"
+msgstr "s. %d"

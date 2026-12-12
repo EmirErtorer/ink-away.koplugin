@@ -8275,3 +8275,105 @@ msgstr "Эта книга, другая страница"
 
 msgid "Toolbar position"
 msgstr "Положение панели"
+
+msgid "%d annotations"
+msgstr "Пометок: %d"
+
+msgid "1 annotation"
+msgstr "1 пометка"
+
+msgid "All annotations"
+msgstr "Все пометки"
+
+msgid "All books"
+msgstr "Все книги"
+
+msgid "Annotations"
+msgstr "Пометки"
+
+msgid "Book annotations…"
+msgstr "Пометки в книгах…"
+
+msgid "Delete the annotation"
+msgstr "Удалить пометку"
+
+msgid "Delete this annotation? Its ink is removed from the book's pages."
+msgstr "Удалить эту пометку? Её чернила будут удалены со страниц книги."
+
+msgid "Everything you wrote, drew and stuck on this book's pages, as cards that show the ink itself, by chapter. Find them by kind, pen colour or the book's words they are on, and tap one to go there."
+msgstr "Всё, что вы написали, нарисовали и наклеили на страницах этой книги, в виде карточек с самими чернилами, по главам. Находите их по виду, цвету пера или словам книги, на которых они стоят, и нажмите на карточку, чтобы перейти туда."
+
+msgid "Finding the rest of this book's annotations…"
+msgstr "Ищем остальные пометки этой книги…"
+
+msgid "Finding this book's annotations…"
+msgstr "Ищем пометки этой книги…"
+
+msgid "Go to the annotation"
+msgstr "Перейти к пометке"
+
+msgid "How annotations are previewed"
+msgstr "Как выглядят пометки в предпросмотре"
+
+msgid "Ink Away annotations"
+msgstr "Пометки Ink Away"
+
+msgid "Ink Away: annotations (this book's, or every book's)"
+msgstr "Ink Away: пометки (этой книги или всех)"
+
+msgid "Ink only"
+msgstr "Только чернила"
+
+msgid "Ink only: your ink on plain paper, drawn from the strokes themselves. Nothing more is saved, and the list opens at once."
+msgstr "Только чернила: ваши чернила на чистой бумаге, нарисованные по самим штрихам. Больше ничего не сохраняется, и список открывается сразу."
+
+msgid "Ink over the book"
+msgstr "Чернила на книге"
+
+msgid "Ink over the book: your ink on the page it was written on. Each annotation keeps a small picture of its page (about 10 to 30 KB), putting the pen away takes a moment longer, and an annotation written before this is chosen gets its picture the next time its page is shown."
+msgstr "Чернила на книге: ваши чернила на той странице, где они написаны. Каждая пометка хранит небольшую картинку своей страницы (около 10–30 КБ), убирание пера занимает чуть больше времени, а пометка, написанная до этого выбора, получит картинку, когда её страница будет показана в следующий раз."
+
+msgid "No annotations in this book yet. Write on its pages with Ink Away's pen, and they show here."
+msgstr "В этой книге пока нет пометок. Пишите на её страницах пером Ink Away, и они появятся здесь."
+
+msgid "No annotations match."
+msgstr "Нет подходящих пометок."
+
+msgid "No annotations yet. Write on a book's pages with Ink Away's pen, and they show here, book by book."
+msgstr "Пометок пока нет. Пишите на страницах книги пером Ink Away, и они появятся здесь, книга за книгой."
+
+msgid "Post-its"
+msgstr "Стикеры-заметки"
+
+msgid "Search your annotations"
+msgstr "Поиск по пометкам"
+
+msgid "Show all"
+msgstr "Показать все"
+
+msgid "Some books have ink not listed yet. Open them once to list it."
+msgstr "В некоторых книгах есть чернила, ещё не попавшие в список. Откройте их один раз, чтобы добавить."
+
+msgid "Some of this book's ink is not listed yet. Open the book once to list it."
+msgstr "Часть чернил этой книги ещё не в списке. Откройте книгу один раз, чтобы добавить."
+
+msgid "The annotation could not be deleted."
+msgstr "Не удалось удалить пометку."
+
+msgid "This book"
+msgstr "Эта книга"
+
+msgid "This book's annotations"
+msgstr "Пометки этой книги"
+
+msgid "This book's ink is not listed yet. Open the book once to list it."
+msgstr "Чернила этой книги ещё не в списке. Откройте книгу один раз, чтобы добавить."
+
+msgid "What you wrote, drew and stuck on your books' pages, book by book. Find them by kind, pen colour or words, and tap one to open the book there."
+msgstr "Что вы написали, нарисовали и наклеили на страницах своих книг, книга за книгой. Ищите по виду, цвету пера или словам и нажмите, чтобы открыть книгу в этом месте."
+
+msgid "Words of the book, or a chapter"
+msgstr "Слова книги или глава"
+
+msgid "p. %d"
+msgstr "с. %d"

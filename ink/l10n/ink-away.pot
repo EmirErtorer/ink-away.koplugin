@@ -145,6 +145,11 @@ msgstr ""
 msgid "%1, %2"
 msgstr ""
 
+#: ink/annot/browser.lua
+#, lua-format
+msgid "%d annotations"
+msgstr ""
+
 #: ink/cards/ui/home.lua
 #: ink/view/cards.lua
 #, lua-format
@@ -342,6 +347,10 @@ msgstr ""
 
 #: ink/guide.lua
 msgid "+ in the pen menu asks for its kind (Fineliner, Gel pen, Ballpoint, Fountain, Pencil, Marker, Highlighter...), then its size and colour."
+msgstr ""
+
+#: ink/annot/browser.lua
+msgid "1 annotation"
 msgstr ""
 
 #: ink/cards/ui/home.lua
@@ -740,9 +749,18 @@ msgstr ""
 msgid "Alignment"
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/cards/ui/deckview.lua
 #: ink/view/export.lua
 msgid "All"
+msgstr ""
+
+#: ink/annot/browser.lua
+msgid "All annotations"
+msgstr ""
+
+#: ink/annot/browser.lua
+msgid "All books"
 msgstr ""
 
 #: ink/cards/ui/home.lua
@@ -823,6 +841,10 @@ msgstr ""
 #: ink/welcome.lua
 #: main.lua
 msgid "Annotate the book"
+msgstr ""
+
+#: ink/annot/browser.lua
+msgid "Annotations"
 msgstr ""
 
 #: ink/guide.lua
@@ -1084,6 +1106,10 @@ msgstr ""
 msgid "Book"
 msgstr ""
 
+#: ink/view/library.lua
+msgid "Book annotations…"
+msgstr ""
+
 #: ink/reader/inkview.lua
 msgid "Book ink"
 msgstr ""
@@ -1125,6 +1151,7 @@ msgstr ""
 msgid "Bookmark removed"
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/guide.lua
 msgid "Books"
 msgstr ""
@@ -1204,6 +1231,7 @@ msgstr ""
 msgid "Calligraphy"
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/board/sheets.lua
 #: ink/cards/fill.lua
 #: ink/cards/ui/cover.lua
@@ -1969,6 +1997,7 @@ msgstr ""
 msgid "Default (content font)"
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/board/sheets.lua
 #: ink/reader/inkview.lua
 #: ink/view/cards.lua
@@ -2032,6 +2061,10 @@ msgstr ""
 msgid "Delete page"
 msgstr ""
 
+#: ink/annot/browser.lua
+msgid "Delete the annotation"
+msgstr ""
+
 #: ink/view/menus.lua
 #, lua-format
 msgid "Delete the brush “%s”?"
@@ -2045,6 +2078,10 @@ msgstr ""
 #: ink/view/overview.lua
 #, lua-format
 msgid "Delete these %d pages?"
+msgstr ""
+
+#: ink/annot/browser.lua
+msgid "Delete this annotation? Its ink is removed from the book's pages."
 msgstr ""
 
 #: ink/view/cards.lua
@@ -2504,6 +2541,10 @@ msgstr ""
 msgid "Everything you drew, wrote and placed on this book goes, on every page. Highlights the highlighter turned into the reader's own stay, and so do the book's notes."
 msgstr ""
 
+#: main.lua
+msgid "Everything you wrote, drew and stuck on this book's pages, as cards that show the ink itself, by chapter. Find them by kind, pen colour or the book's words they are on, and tap one to go there."
+msgstr ""
+
 #: ink/reader/roomsui.lua
 msgid "Exact lines"
 msgstr ""
@@ -2700,6 +2741,14 @@ msgstr ""
 #: ink/view/exportbook.lua
 #, lua-format
 msgid "Filled shapes and fills: %d"
+msgstr ""
+
+#: ink/annot/browser.lua
+msgid "Finding the rest of this book's annotations…"
+msgstr ""
+
+#: ink/annot/browser.lua
+msgid "Finding this book's annotations…"
 msgstr ""
 
 #: ink/penset.lua
@@ -3042,6 +3091,10 @@ msgstr ""
 msgid "Go to page…"
 msgstr ""
 
+#: ink/annot/browser.lua
+msgid "Go to the annotation"
+msgstr ""
+
 #: ink/actions.lua
 #: ink/view/notebook.lua
 msgid "Go to the contents page"
@@ -3106,6 +3159,7 @@ msgstr ""
 msgid "Hammered copper"
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/view/notebook.lua
 #: ink/view/settings.lua
 msgid "Handwriting"
@@ -3196,6 +3250,7 @@ msgid "Highlight with the pen's button"
 msgstr ""
 
 #: ink/actions.lua
+#: ink/annot/browser.lua
 #: ink/penset.lua
 msgid "Highlighter"
 msgstr ""
@@ -3271,6 +3326,10 @@ msgstr ""
 
 #: ink/view/settings.lua
 msgid "Horizontal"
+msgstr ""
+
+#: ink/annot/browser.lua
+msgid "How annotations are previewed"
 msgstr ""
 
 #: ink/view/menus.lua
@@ -3395,6 +3454,10 @@ msgstr ""
 msgid "Ink Away (drawing canvas)"
 msgstr ""
 
+#: main.lua
+msgid "Ink Away annotations"
+msgstr ""
+
 #: ink/reader/book.lua
 msgid "Ink Away could not save this book's ink: its folder can't be written to."
 msgstr ""
@@ -3445,6 +3508,10 @@ msgid "Ink Away: annotate the book"
 msgstr ""
 
 #: main.lua
+msgid "Ink Away: annotations (this book's, or every book's)"
+msgstr ""
+
+#: main.lua
 msgid "Ink Away: book notes (Ink Away outside a book)"
 msgstr ""
 
@@ -3470,6 +3537,22 @@ msgstr ""
 
 #: ink/sync/areas.lua
 msgid "Ink on book pages"
+msgstr ""
+
+#: ink/annot/browser.lua
+msgid "Ink only"
+msgstr ""
+
+#: ink/annot/browser.lua
+msgid "Ink only: your ink on plain paper, drawn from the strokes themselves. Nothing more is saved, and the list opens at once."
+msgstr ""
+
+#: ink/annot/browser.lua
+msgid "Ink over the book"
+msgstr ""
+
+#: ink/annot/browser.lua
+msgid "Ink over the book: your ink on the page it was written on. Each annotation keeps a small picture of its page (about 10 to 30 KB), putting the pen away takes a moment longer, and an annotation written before this is chosen gets its picture the next time its page is shown."
 msgstr ""
 
 #: ink/view/pencase.lua
@@ -4450,6 +4533,18 @@ msgstr ""
 msgid "No PDFs or folders here."
 msgstr ""
 
+#: ink/annot/browser.lua
+msgid "No annotations in this book yet. Write on its pages with Ink Away's pen, and they show here."
+msgstr ""
+
+#: ink/annot/browser.lua
+msgid "No annotations match."
+msgstr ""
+
+#: ink/annot/browser.lua
+msgid "No annotations yet. Write on a book's pages with Ink Away's pen, and they show here, book by book."
+msgstr ""
+
 #: ink/view/sync.lua
 msgid "No camera? Open this address in any browser:"
 msgstr ""
@@ -5406,6 +5501,7 @@ msgstr ""
 msgid "Picture or PDF is missing"
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/guide.lua
 #: ink/view/export.lua
 msgid "Pictures"
@@ -5462,6 +5558,10 @@ msgstr ""
 #: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Portrait"
+msgstr ""
+
+#: ink/annot/browser.lua
+msgid "Post-its"
 msgstr ""
 
 #: ink/view/share.lua
@@ -5953,6 +6053,7 @@ msgstr ""
 msgid "Screen clips"
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/guide.lua
 #: ink/view/imagebrowser.lua
 #: ink/view/library.lua
@@ -5971,6 +6072,10 @@ msgstr ""
 
 #: ink/view/search.lua
 msgid "Search stopped."
+msgstr ""
+
+#: ink/annot/browser.lua
+msgid "Search your annotations"
 msgstr ""
 
 #: ink/view/search.lua
@@ -6153,6 +6258,10 @@ msgstr ""
 msgid "Show"
 msgstr ""
 
+#: ink/annot/browser.lua
+msgid "Show all"
+msgstr ""
+
 #: ink/view/stickers.lua
 #, lua-format
 msgid "Show all stickers (%d hidden)"
@@ -6271,8 +6380,16 @@ msgstr ""
 msgid "Soft edge"
 msgstr ""
 
+#: ink/annot/browser.lua
+msgid "Some books have ink not listed yet. Open them once to list it."
+msgstr ""
+
 #: ink/view/exportbook.lua
 msgid "Some items can't stay editable"
+msgstr ""
+
+#: ink/annot/browser.lua
+msgid "Some of this book's ink is not listed yet. Open the book once to list it."
 msgstr ""
 
 #: ink/view/exportbook.lua
@@ -6414,6 +6531,7 @@ msgstr ""
 msgid "Sticker options"
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/board/sheets.lua
 #: ink/guide.lua
 #: ink/view/images.lua
@@ -6725,6 +6843,7 @@ msgstr ""
 msgid "Test pen and touch"
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/guide.lua
 #: ink/view/menus.lua
 #: ink/view/textformat.lua
@@ -6802,6 +6921,10 @@ msgstr ""
 
 #: ink/sync/errors.lua
 msgid "The address does not lead to a WebDAV folder Ink Away can use."
+msgstr ""
+
+#: ink/annot/browser.lua
+msgid "The annotation could not be deleted."
 msgstr ""
 
 #: ink/view/trash.lua
@@ -7238,6 +7361,10 @@ msgstr ""
 msgid "Thirds"
 msgstr ""
 
+#: ink/annot/browser.lua
+msgid "This book"
+msgstr ""
+
 #: ink/board/view.lua
 msgid "This book can't be shown beside its board."
 msgstr ""
@@ -7246,12 +7373,20 @@ msgstr ""
 msgid "This book can't be shown beside its notes."
 msgstr ""
 
+#: main.lua
+msgid "This book's annotations"
+msgstr ""
+
 #: ink/reader/inkview.lua
 msgid "This book's annotations wait in Ink Away's trash for 30 days. To put them back: Ink Away's library, its menu, Trash."
 msgstr ""
 
 #: ink/reader/roomsui.lua
 msgid "This book's annotations were saved by a newer Ink Away, so they can't be changed here."
+msgstr ""
+
+#: ink/annot/browser.lua
+msgid "This book's ink is not listed yet. Open the book once to list it."
 msgstr ""
 
 #: ink/board/book.lua
@@ -7805,6 +7940,10 @@ msgstr ""
 msgid "What you draw or write on the pages of a book. KOReader's own highlights are not included."
 msgstr ""
 
+#: ink/view/library.lua
+msgid "What you wrote, drew and stuck on your books' pages, book by book. Find them by kind, pen colour or words, and tap one to open the book there."
+msgstr ""
+
 #: ink/view/updates.lua
 msgid "What's new"
 msgstr ""
@@ -7889,6 +8028,10 @@ msgstr ""
 
 #: ink/guide.lua
 msgid "With the lasso, tap a shape or picture to pick it out: move, resize, turn or delete it. On a drawing, a hold with Pan does it too."
+msgstr ""
+
+#: ink/annot/browser.lua
+msgid "Words of the book, or a chapter"
 msgstr ""
 
 #: ink/penset.lua
@@ -8185,6 +8328,11 @@ msgstr ""
 
 #: ink/view/settings.lua
 msgid "off"
+msgstr ""
+
+#: ink/annot/browser.lua
+#, lua-format
+msgid "p. %d"
 msgstr ""
 
 #: ink/board/book.lua
