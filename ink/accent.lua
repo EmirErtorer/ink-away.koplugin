@@ -211,12 +211,12 @@ function Accent.icon(file, size)
     return images[key] or nil
 end
 
--- Free the images drawn in the accent (when Ink Away closes).
+-- Let go of the images drawn in the accent (when Ink Away closes or the accent
+-- changes). They are not freed here: a toolbar still on screen may draw one
+-- (split screen keeps one open while another closes), and a freed image draws
+-- as noise. Lua frees each once nothing uses it.
 function Accent.free()
-    for k, bb in pairs(images) do
-        if bb and bb.free then bb:free() end
-        images[k] = nil
-    end
+    for k in pairs(images) do images[k] = nil end
 end
 
 return Accent
