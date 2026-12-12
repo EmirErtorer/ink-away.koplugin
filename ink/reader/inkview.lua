@@ -1182,7 +1182,10 @@ function ReaderInkView:buildToolbar()
         { id = "next", icon = "nav_next", cb = function() self:turnArrow("right") end },
         { id = "menu", icon = "menu", cb = function() self:openReaderSettings() end },
         -- (beside the notes: back to them, the book's ink kept)
-        { id = "exit", icon = self.bounds and "booknotes" or "exit", cb = function() self:closeCanvas() end },
+        -- (beside the notes: the notes' own write-on-the-book button, shown on,
+        --  a tap on it is back to the notes)
+        { id = "exit", icon = self.bounds and "pdfpen" or "exit", on = self.bounds ~= nil,
+          cb = function() self:closeCanvas() end },
     }
     if not self:stickersInToolbar() then
         for i, s in ipairs(specs) do if s.id == "sticker" then table.remove(specs, i); break end end

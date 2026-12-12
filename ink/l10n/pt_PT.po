@@ -8384,3 +8384,6 @@ msgstr "Encontre e volte ao que escreveu neste livro"
 
 msgid "Everything you wrote in your books"
 msgstr "Tudo o que escreveu nos seus livros"
+
+msgid "Writing on the book. Tap the same button again to go back to your notes."
+msgstr "A escrever no livro. Toque novamente no mesmo botão para voltar às suas notas."

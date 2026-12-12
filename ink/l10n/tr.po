@@ -8384,3 +8384,6 @@ msgstr "Bu kitaba yazdıklarını bul ve onlara dön"
 
 msgid "Everything you wrote in your books"
 msgstr "Kitaplarına yazdığın her şey"
+
+msgid "Writing on the book. Tap the same button again to go back to your notes."
+msgstr "Kitaba yazıyorsun. Notlarına dönmek için aynı düğmeye yeniden dokun."

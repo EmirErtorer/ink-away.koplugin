@@ -87,7 +87,7 @@ function VBar:buildVBar(specs, len, side, fit)
         if ok_icon and icon then self:setButtonLabel(b, icon) end
         if b.frame then b.frame.background = nil end
         if s.tool then self.tool_buttons[s.id] = { button = b } end
-        self._toolbar_icons[i] = { button = b, id = s.id, tool = s.tool == true, badge = s.badge == true,
+        self._toolbar_icons[i] = { button = b, id = s.id, tool = s.tool == true, badge = s.badge == true, on = s.on == true,
             icon = ok_icon and icon or nil, path = path, size = isz }
         table.insert(group, b)
     end
@@ -111,9 +111,10 @@ function VBar:updateToolbarActive()
     local active = self:vbarActive()
     self._active_btn_idx = nil
     for i, e in ipairs(self._toolbar_icons) do
-        if e.tool and e.button then
-            local on = (e.id == active)
-            if on then self._active_btn_idx = i end
+        if (e.tool or e.on) and e.button then
+            -- (a button that is on while this bar is up: shown so, no pill)
+            local on = e.on or (e.id == active)
+            if on and e.tool then self._active_btn_idx = i end
             local tinted = on and e.path and Accent.icon(e.path, e.size)
             if tinted then
                 self:setButtonLabel(e.button, ImageWidget:new{ image = tinted, width = e.size, height = e.size,

@@ -236,7 +236,8 @@ function NotesView:buildToolbar()
     if self.split then
         -- writing on the book itself: annotation mode on its part, these notes
         -- showing beside it, its own toolbar's notes button back here
-        table.insert(specs, { id = "annotate", icon = "pdfpen", cb = function() self:writeOnBook() end })
+        table.insert(specs, { id = "annotate", icon = "pdfpen", cb = function() self:writeOnBook() end,
+            hold = function() self:showNotice(_("Write on the book"), 2) end })
         table.insert(specs, { id = "settings", icon = "menu", cb = function() self:openSplitSheet() end })
     end
     table.insert(specs, { id = "split", icon = "split", cb = function() self:toggleSplit() end })
@@ -545,6 +546,10 @@ end
 function NotesView:writeOnBook()
     if not (self.split and self.book and self.book.annotate) then return end
     self.book:annotate()
+    local v = self.book._view
+    if v and v.bounds then
+        v:showNotice(_("Writing on the book. Tap the same button again to go back to your notes."), 3)
+    end
 end
 
 -- From the window: beside the book, as last laid out. Beside it: back in the

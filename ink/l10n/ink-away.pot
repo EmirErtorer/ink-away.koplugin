@@ -8088,6 +8088,7 @@ msgid "Write on a note with the pen or the Text tool, and it moves with the note
 msgstr ""
 
 #: ink/reader/docpane.lua
+#: ink/reader/notesview.lua
 msgid "Write on the book"
 msgstr ""
 
@@ -8101,6 +8102,10 @@ msgstr ""
 
 #: ink/cards/ui/review.lua
 msgid "Write your answer here, then show the answer."
+msgstr ""
+
+#: ink/reader/notesview.lua
+msgid "Writing on the book. Tap the same button again to go back to your notes."
 msgstr ""
 
 #: ink/folderlook.lua

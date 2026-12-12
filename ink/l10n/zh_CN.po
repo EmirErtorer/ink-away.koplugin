@@ -8384,3 +8384,6 @@ msgstr "查找并回到你在本书中写下的内容"
 
 msgid "Everything you wrote in your books"
 msgstr "你在所有书中写下的内容"
+
+msgid "Writing on the book. Tap the same button again to go back to your notes."
+msgstr "正在书上书写。再次点按同一按钮即可回到笔记。"
