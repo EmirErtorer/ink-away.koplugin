@@ -116,7 +116,7 @@ function NotesView:layoutSplit()
     -- a document alone takes it all, and the notes are laid out under it unseen
     -- (the toolbar along the divider over both, when chosen: next to the book,
     --  so writing on the book can take its place, see Book:annotate)
-    local wide = self._side_doc ~= nil and self:hasNotes() and self:getSetting(Split.WIDE) == "wide"
+    local wide = self._side_doc ~= nil and self:hasNotes() and self:getSetting(Split.WIDE) ~= "notes"
     self._bar_wide = wide or nil
     self._bar_strip = nil
     local doc_r, panel, gap, bar, t, room
@@ -584,7 +584,7 @@ function NotesView:openSplitSheet()
             table.insert(g, w)
         end
         -- what is next to the book: the notes, a document, or both
-        add(self:sheetLabel(_("Next to the book"), true))
+        add(self:sheetLabel(_("Shown with the book"), true))
         add(self:segmentedRow(
             { { "notes", _("Notes") }, { "doc", _("Document") }, { "both", _("Both") } },
             self:sideMode(), content_w, function(v) close(); self:setSideMode(v) end), 6)
@@ -609,7 +609,7 @@ function NotesView:openSplitSheet()
             add(self:sheetLabel(_("Toolbar position"), true), 12)
             add(self:segmentedRow(
                 { { "notes", _("Next to the notes") }, { "wide", _("Across the screen") } },
-                self:getSetting(Split.WIDE) == "wide" and "wide" or "notes",
+                self:getSetting(Split.WIDE) ~= "notes" and "wide" or "notes",
                 content_w, relay(function(v) self:setSetting(Split.WIDE, v) end)), 6)
         elseif notes then
             add(self:sheetLabel(_("Toolbar position"), true), 12)

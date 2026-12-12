@@ -8251,8 +8251,6 @@ msgstr "Προσαρμογή"
 msgid "Larger"
 msgstr "Μεγαλύτερα"
 
-msgid "Next to the book"
-msgstr "Δίπλα στο βιβλίο"
 
 msgid "Next to the notes"
 msgstr "Δίπλα στις σημειώσεις"
@@ -8274,3 +8272,6 @@ msgstr "Αυτό το βιβλίο, άλλη σελίδα"
 
 msgid "Toolbar position"
 msgstr "Θέση γραμμής εργαλείων"
+
+msgid "Shown with the book"
+msgstr "Εμφανίζεται με το βιβλίο"

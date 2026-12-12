@@ -8251,8 +8251,6 @@ msgstr "Dopasowanie"
 msgid "Larger"
 msgstr "Większe"
 
-msgid "Next to the book"
-msgstr "Obok książki"
 
 msgid "Next to the notes"
 msgstr "Obok notatek"
@@ -8274,3 +8272,6 @@ msgstr "Ta książka, inna strona"
 
 msgid "Toolbar position"
 msgstr "Położenie paska narzędzi"
+
+msgid "Shown with the book"
+msgstr "Pokazywane z książką"

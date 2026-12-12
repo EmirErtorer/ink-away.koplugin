@@ -8251,8 +8251,6 @@ msgstr "Вписать"
 msgid "Larger"
 msgstr "Крупнее"
 
-msgid "Next to the book"
-msgstr "Рядом с книгой"
 
 msgid "Next to the notes"
 msgstr "Рядом с заметками"
@@ -8274,3 +8272,6 @@ msgstr "Эта книга, другая страница"
 
 msgid "Toolbar position"
 msgstr "Положение панели"
+
+msgid "Shown with the book"
+msgstr "Показывать с книгой"

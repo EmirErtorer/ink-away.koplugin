@@ -8251,8 +8251,6 @@ msgstr "适应"
 msgid "Larger"
 msgstr "放大"
 
-msgid "Next to the book"
-msgstr "书本旁边"
 
 msgid "Next to the notes"
 msgstr "笔记旁边"
@@ -8274,3 +8272,6 @@ msgstr "本书，另一页"
 
 msgid "Toolbar position"
 msgstr "工具栏位置"
+
+msgid "Shown with the book"
+msgstr "与书一同显示"

@@ -8251,8 +8251,6 @@ msgstr "Anpassen"
 msgid "Larger"
 msgstr "Größer"
 
-msgid "Next to the book"
-msgstr "Neben dem Buch"
 
 msgid "Next to the notes"
 msgstr "Neben den Notizen"
@@ -8274,3 +8272,6 @@ msgstr "Dieses Buch, andere Seite"
 
 msgid "Toolbar position"
 msgstr "Lage der Werkzeugleiste"
+
+msgid "Shown with the book"
+msgstr "Mit dem Buch angezeigt"
