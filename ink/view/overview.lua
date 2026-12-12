@@ -354,12 +354,14 @@ end
 -- Draw one page of a notebook that is not open, the size of the page, shrunk to
 -- fit maxw x maxh.
 function InkAwayView:renderOtherPage(nb, i, maxw, maxh)
-    local W, H = self.view.canvas_w, self.view.canvas_h
+    local W, H = self:nbPageSize(i, nb)
     local page = nb.pages[i]
     local scratch = Blitbuffer.new(W, H, self.canvas_bb and self.canvas_bb:getType() or Blitbuffer.TYPE_BBRGB32)
     local bg = nb.template.pdf_path and page.src and self:overviewPdfPage(nb.template.pdf_path, page.src, W, H)
-    self:trueColours(function()   -- (kept as a file, shown in day mode too)
-        self:withOwnImageCache(function() self:composeInto(scratch, page.ops, bg, nb:pageTemplate(i)) end)
+    self:withPageSize(W, H, function()
+        self:trueColours(function()   -- (kept as a file, shown in day mode too)
+            self:withOwnImageCache(function() self:composeInto(scratch, page.ops, bg, nb:pageTemplate(i)) end)
+        end)
     end)
     if bg then bg:free() end
     local scale = math.min(maxw / W, maxh / H)

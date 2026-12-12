@@ -3653,6 +3653,10 @@ msgstr "Etiquetas"
 msgid "Landscape"
 msgstr "Paisagem"
 
+#: ink/view/settings.lua
+msgid "Larger pages for drawings that need the room: zoom in to work on them. Every page of the notebook changes, except those given a size of their own from the page menu. Nothing is erased when pages are made smaller again."
+msgstr "Páginas maiores para desenhos que precisam de espaço: amplie para trabalhar nelas. Todas as páginas do caderno mudam, exceto as que têm um tamanho próprio dado pelo menu da página. Nada é apagado quando as páginas voltam a ser reduzidas."
+
 #: ink/actions.lua
 #: ink/guide.lua
 #: ink/reader/roomsui.lua
@@ -4845,6 +4849,10 @@ msgstr "Só a escrita rodeada pelo laço é enviada. A chave é guardada sem enc
 msgid "Only this one"
 msgstr "Só este"
 
+#: ink/view/notebook.lua
+msgid "Only this page changes. Nothing is erased when it is made smaller again."
+msgstr "Só esta página muda. Nada é apagado quando volta a ser reduzida."
+
 #: ink/view/export.lua
 msgid "Only your ink, on white pages."
 msgstr "Só a sua tinta, em páginas brancas."
@@ -5037,6 +5045,11 @@ msgstr "Página %d de %d"
 msgid "Page %d of %s"
 msgstr "Página %d de %s"
 
+#: ink/view/notebook.lua
+#: ink/view/settings.lua
+msgid "Page height"
+msgstr "Altura da página"
+
 #: ink/view/export.lua
 msgid "Page numbers"
 msgstr "Números de página"
@@ -5066,6 +5079,11 @@ msgstr "Botão de virar página para a frente"
 #: ink/view/gestures.lua
 msgid "Page turn buttons"
 msgstr "Botões de virar página"
+
+#: ink/view/notebook.lua
+#: ink/view/settings.lua
+msgid "Page width"
+msgstr "Largura da página"
 
 #: ink/view/export.lua
 msgid "Pages"
@@ -6164,6 +6182,14 @@ msgstr "Prata dourada"
 msgid "Size"
 msgstr "Tamanho"
 
+#: ink/view/notebook.lua
+msgid "Size of this page"
+msgstr "Tamanho desta página"
+
+#: ink/view/notebook.lua
+msgid "Size…"
+msgstr "Tamanho…"
+
 #: ink/folderlook.lua
 #: ink/palette.lua
 msgid "Sky"
@@ -6688,6 +6714,16 @@ msgstr "Esse documento já não existe."
 #, lua-format
 msgid "That does not look right. Copy it exactly as the %1 developer site shows it."
 msgstr "Isso não parece certo. Copie exatamente como o site de programadores do %1 mostra."
+
+#: ink/view/notebook.lua
+#: ink/view/settings.lua
+msgid "That is too large for this reader. Reduce the page's height first."
+msgstr "É demasiado grande para este leitor. Reduza primeiro a altura da página."
+
+#: ink/view/notebook.lua
+#: ink/view/settings.lua
+msgid "That is too large for this reader. Reduce the page's width first."
+msgstr "É demasiado grande para este leitor. Reduza primeiro a largura da página."
 
 #: ink/view/sync.lua
 #, lua-format

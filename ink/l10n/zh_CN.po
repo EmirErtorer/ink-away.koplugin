@@ -3653,6 +3653,10 @@ msgstr "标签"
 msgid "Landscape"
 msgstr "横向"
 
+#: ink/view/settings.lua
+msgid "Larger pages for drawings that need the room: zoom in to work on them. Every page of the notebook changes, except those given a size of their own from the page menu. Nothing is erased when pages are made smaller again."
+msgstr "为需要更多空间的图画提供更大的页面:放大后即可在上面绘制。笔记本的所有页面都会改变,但在页面菜单中单独设置了尺寸的页面除外。页面再次缩小时不会擦除任何内容。"
+
 #: ink/actions.lua
 #: ink/guide.lua
 #: ink/reader/roomsui.lua
@@ -4845,6 +4849,10 @@ msgstr "仅上传圈选内的手写内容，API密钥明文保存在KOReader设�
 msgid "Only this one"
 msgstr "仅当前项"
 
+#: ink/view/notebook.lua
+msgid "Only this page changes. Nothing is erased when it is made smaller again."
+msgstr "只有此页会改变。再次缩小时不会擦除任何内容。"
+
 #: ink/view/export.lua
 msgid "Only your ink, on white pages."
 msgstr "仅导出笔迹，白底。"
@@ -5037,6 +5045,11 @@ msgstr "第 %d / %d 页"
 msgid "Page %d of %s"
 msgstr "第 %d 页，%s"
 
+#: ink/view/notebook.lua
+#: ink/view/settings.lua
+msgid "Page height"
+msgstr "页面高度"
+
 #: ink/view/export.lua
 msgid "Page numbers"
 msgstr "页码"
@@ -5066,6 +5079,11 @@ msgstr "下一页按钮"
 #: ink/view/gestures.lua
 msgid "Page turn buttons"
 msgstr "翻页按钮"
+
+#: ink/view/notebook.lua
+#: ink/view/settings.lua
+msgid "Page width"
+msgstr "页面宽度"
 
 #: ink/view/export.lua
 msgid "Pages"
@@ -6164,6 +6182,14 @@ msgstr "鎏银"
 msgid "Size"
 msgstr "大小"
 
+#: ink/view/notebook.lua
+msgid "Size of this page"
+msgstr "此页尺寸"
+
+#: ink/view/notebook.lua
+msgid "Size…"
+msgstr "尺寸…"
+
 #: ink/folderlook.lua
 #: ink/palette.lua
 msgid "Sky"
@@ -6688,6 +6714,16 @@ msgstr "该文档已不存在。"
 #, lua-format
 msgid "That does not look right. Copy it exactly as the %1 developer site shows it."
 msgstr "格式不正确，请严格按照 %1 开发者页面上的内容复制。"
+
+#: ink/view/notebook.lua
+#: ink/view/settings.lua
+msgid "That is too large for this reader. Reduce the page's height first."
+msgstr "这对本阅读器来说太大了。请先减小页面高度。"
+
+#: ink/view/notebook.lua
+#: ink/view/settings.lua
+msgid "That is too large for this reader. Reduce the page's width first."
+msgstr "这对本阅读器来说太大了。请先减小页面宽度。"
 
 #: ink/view/sync.lua
 #, lua-format

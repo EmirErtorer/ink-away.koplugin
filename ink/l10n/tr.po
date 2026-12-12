@@ -3653,6 +3653,10 @@ msgstr "Etiketler"
 msgid "Landscape"
 msgstr "Yatay"
 
+#: ink/view/settings.lua
+msgid "Larger pages for drawings that need the room: zoom in to work on them. Every page of the notebook changes, except those given a size of their own from the page menu. Nothing is erased when pages are made smaller again."
+msgstr "Yer gerektiren çizimler için daha büyük sayfalar: üzerlerinde çalışmak için yakınlaştırın. Sayfa menüsünden kendi boyutu verilenler dışında defterin tüm sayfaları değişir. Sayfalar yeniden küçültüldüğünde hiçbir şey silinmez."
+
 #: ink/actions.lua
 #: ink/guide.lua
 #: ink/reader/roomsui.lua
@@ -4845,6 +4849,10 @@ msgstr "Yalnızca kementle çevrelenen yazı gönderilir. Anahtar KOReader'ın a
 msgid "Only this one"
 msgstr "Yalnızca bu"
 
+#: ink/view/notebook.lua
+msgid "Only this page changes. Nothing is erased when it is made smaller again."
+msgstr "Yalnızca bu sayfa değişir. Yeniden küçültüldüğünde hiçbir şey silinmez."
+
 #: ink/view/export.lua
 msgid "Only your ink, on white pages."
 msgstr "Yalnızca mürekkebiniz, beyaz sayfalarda."
@@ -5037,6 +5045,11 @@ msgstr "Sayfa %d / %d"
 msgid "Page %d of %s"
 msgstr "Sayfa %d / %s"
 
+#: ink/view/notebook.lua
+#: ink/view/settings.lua
+msgid "Page height"
+msgstr "Sayfa yüksekliği"
+
 #: ink/view/export.lua
 msgid "Page numbers"
 msgstr "Sayfa numaraları"
@@ -5066,6 +5079,11 @@ msgstr "Sayfa çevirme düğmesi ileri"
 #: ink/view/gestures.lua
 msgid "Page turn buttons"
 msgstr "Sayfa çevirme düğmeleri"
+
+#: ink/view/notebook.lua
+#: ink/view/settings.lua
+msgid "Page width"
+msgstr "Sayfa genişliği"
 
 #: ink/view/export.lua
 msgid "Pages"
@@ -6164,6 +6182,14 @@ msgstr "Yaldızlı gümüş"
 msgid "Size"
 msgstr "Boyut"
 
+#: ink/view/notebook.lua
+msgid "Size of this page"
+msgstr "Bu sayfanın boyutu"
+
+#: ink/view/notebook.lua
+msgid "Size…"
+msgstr "Boyut…"
+
 #: ink/folderlook.lua
 #: ink/palette.lua
 msgid "Sky"
@@ -6688,6 +6714,16 @@ msgstr "O belge artık yok."
 #, lua-format
 msgid "That does not look right. Copy it exactly as the %1 developer site shows it."
 msgstr "Bu doğru görünmüyor. %1 geliştirici sitesinde gösterildiği gibi aynen kopyalayın."
+
+#: ink/view/notebook.lua
+#: ink/view/settings.lua
+msgid "That is too large for this reader. Reduce the page's height first."
+msgstr "Bu, bu okuyucu için çok büyük. Önce sayfanın yüksekliğini azaltın."
+
+#: ink/view/notebook.lua
+#: ink/view/settings.lua
+msgid "That is too large for this reader. Reduce the page's width first."
+msgstr "Bu, bu okuyucu için çok büyük. Önce sayfanın genişliğini azaltın."
 
 #: ink/view/sync.lua
 #, lua-format

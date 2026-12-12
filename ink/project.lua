@@ -228,7 +228,8 @@ local page_cost = setmetatable({}, { __mode = "k" })
 -- so only pages missing from it are written out again; the caller drops a page
 -- from the cache whenever that page changes.
 function Project.serializeNotebook(nb, cache, extra)
-    local head = addExtra({ v = 2, w = nb.w, h = nb.h, template = nb.template, toc = Project.toc(nb.pages) }, extra)
+    local head = addExtra({ v = 2, w = nb.w, h = nb.h, wx = nb.wx, hx = nb.hx, template = nb.template,
+        toc = Project.toc(nb.pages) }, extra)
     -- a deck of flashcards: its settings, and its questions in short, so the
     -- Cards screen counts what is due from the start of the file alone
     if type(nb.deck) == "table" then head.deck = nb.deck end
