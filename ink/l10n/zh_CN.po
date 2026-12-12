@@ -8199,3 +8199,9 @@ msgstr "显示将要高亮的内容。关闭后在慢速设备上更快。"
 
 msgid "Sized to the book's margin, clear of the text. Not for PDFs."
 msgstr "按书的页边距调整，不遮挡文字。不适用于 PDF。"
+
+msgid "Writing on the book. Tap the same button again to go back to your notes."
+msgstr "正在书上书写。再次点按同一按钮即可回到笔记。"
+
+msgid "Write on the book"
+msgstr "在书上书写"

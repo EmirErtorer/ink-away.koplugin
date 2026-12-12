@@ -8199,3 +8199,9 @@ msgstr "Muestra lo que vas a resaltar. Apagado va más rápido en lectores lento
 
 msgid "Sized to the book's margin, clear of the text. Not for PDFs."
 msgstr "Ajustada al margen del libro, lejos del texto. No en PDF."
+
+msgid "Writing on the book. Tap the same button again to go back to your notes."
+msgstr "Escribiendo en el libro. Toca el mismo botón otra vez para volver a tus notas."
+
+msgid "Write on the book"
+msgstr "Escribir en el libro"

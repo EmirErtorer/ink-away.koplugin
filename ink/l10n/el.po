@@ -8199,3 +8199,9 @@ msgstr "Δείχνει τι θα επισημάνεις. Κλειστό, πιο 
 
 msgid "Sized to the book's margin, clear of the text. Not for PDFs."
 msgstr "Στο πλάτος του περιθωρίου, μακριά από το κείμενο. Όχι για PDF."
+
+msgid "Writing on the book. Tap the same button again to go back to your notes."
+msgstr "Γράφεις στο βιβλίο. Πάτα ξανά το ίδιο κουμπί για να γυρίσεις στις σημειώσεις σου."
+
+msgid "Write on the book"
+msgstr "Γράψε πάνω στο βιβλίο"

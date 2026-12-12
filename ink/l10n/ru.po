@@ -8199,3 +8199,9 @@ msgstr "Показывает, что будет выделено. Выкл. — 
 
 msgid "Sized to the book's margin, clear of the text. Not for PDFs."
 msgstr "По ширине поля книги, в стороне от текста. Не для PDF."
+
+msgid "Writing on the book. Tap the same button again to go back to your notes."
+msgstr "Вы пишете в книге. Нажмите ту же кнопку ещё раз, чтобы вернуться к заметкам."
+
+msgid "Write on the book"
+msgstr "Писать на книге"

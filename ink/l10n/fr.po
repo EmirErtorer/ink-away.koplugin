@@ -8199,3 +8199,9 @@ msgstr "Montre ce qui sera surligné. Désactivé, plus rapide sur liseuse lente
 
 msgid "Sized to the book's margin, clear of the text. Not for PDFs."
 msgstr "À la taille de la marge, à l'écart du texte. Pas pour les PDF."
+
+msgid "Writing on the book. Tap the same button again to go back to your notes."
+msgstr "Vous écrivez sur le livre. Touchez à nouveau le même bouton pour revenir à vos notes."
+
+msgid "Write on the book"
+msgstr "Écrire sur le livre"

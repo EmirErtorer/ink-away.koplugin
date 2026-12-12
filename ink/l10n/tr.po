@@ -8199,3 +8199,9 @@ msgstr "Neyin vurgulanacağını gösterir. Kapalıyken yavaş cihazlarda daha h
 
 msgid "Sized to the book's margin, clear of the text. Not for PDFs."
 msgstr "Kitabın kenar boşluğuna göre, metinden uzak. PDF'lerde değil."
+
+msgid "Writing on the book. Tap the same button again to go back to your notes."
+msgstr "Kitaba yazıyorsun. Notlarına dönmek için aynı düğmeye yeniden dokun."
+
+msgid "Write on the book"
+msgstr "Kitabın üstüne yaz"

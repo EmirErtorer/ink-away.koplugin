@@ -7825,6 +7825,10 @@ msgstr ""
 msgid "Write on a note with the pen or the Text tool, and it moves with the note."
 msgstr ""
 
+#: ink/reader/notesview.lua
+msgid "Write on the book"
+msgstr ""
+
 #: ink/view/cards.lua
 msgid "Write straight into a deck: its paper has the question on the top half and the answer on the bottom half."
 msgstr ""
@@ -7835,6 +7839,10 @@ msgstr ""
 
 #: ink/cards/ui/review.lua
 msgid "Write your answer here, then show the answer."
+msgstr ""
+
+#: ink/reader/notesview.lua
+msgid "Writing on the book. Tap the same button again to go back to your notes."
 msgstr ""
 
 #: ink/folderlook.lua

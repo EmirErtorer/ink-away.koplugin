@@ -8199,3 +8199,9 @@ msgstr "Pokazuje, co zaznaczysz. Wyłączone działa szybciej na wolnych czytnik
 
 msgid "Sized to the book's margin, clear of the text. Not for PDFs."
 msgstr "Na szerokość marginesu, z dala od tekstu. Nie dla PDF."
+
+msgid "Writing on the book. Tap the same button again to go back to your notes."
+msgstr "Piszesz w książce. Stuknij ten sam przycisk jeszcze raz, aby wrócić do notatek."
+
+msgid "Write on the book"
+msgstr "Pisz na książce"

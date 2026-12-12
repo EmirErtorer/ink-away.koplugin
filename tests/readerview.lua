@@ -1350,7 +1350,8 @@ do
         "beside the notes: the drawing area is in it, 1:1 with the screen")
     local exit
     for _i, e in ipairs(wide._toolbar_icons) do if e.id == "exit" then exit = e end end
-    ok(exit and exit.path and exit.path:find("booknotes"), "beside the notes: the exit shows the notes' icon")
+    ok(exit and exit.path and exit.path:find("pdfpen") and exit.on,
+        "beside the notes: the way back is the notes' write-on-the-book button, shown on")
     G_reader_settings.data.inkaway_book_toolbar_side = "top"
     local narrow = ReaderInkView:new{ book = standInBook(), bounds = { x = 0, y = 0, w = 520, h = H }, covers_fullscreen = false }
     ok(narrow._bar_side == "left", "beside the notes, narrow: the toolbar down the side, not squeezed across")
