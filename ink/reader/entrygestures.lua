@@ -105,4 +105,42 @@ function EntryGestures.apply(data, features)
     return placed, busy, n
 end
 
+-- The top menu first: a swipe down that starts in the top menu's strip (the top
+-- eighth of the screen, where KOReader opens its menu with a swipe) is the menu's,
+-- even in the right edge's corner. The gesture manager's right edge runs the
+-- whole height and is asked first, so with annotating set there a swipe down to
+-- open the menu that began near the right opened the annotation mode (#122).
+-- Only a gesture whose actions are all Ink Away's is passed on; one someone set
+-- otherwise keeps working as they set it.
+EntryGestures.MENU_FIRST = { one_finger_swipe_right_edge_down = true, one_finger_swipe_left_edge_down = true }
+
+-- Should the gesture manager's `action` (its gesture's name), with its actions
+-- `list`, leave swipe `ges` to the menu? `screen_h`: the screen's height; `band`:
+-- the menu strip's share of it.
+function EntryGestures.leaveToMenu(action, list, ges, screen_h, band)
+    if not EntryGestures.MENU_FIRST[action] or type(list) ~= "table" then return false end
+    local ours = false
+    for k in pairs(list) do
+        if k ~= "settings" then
+            if type(k) == "string" and k:match("^inkaway_") then ours = true else return false end
+        end
+    end
+    local y = ours and type(ges) == "table" and type(ges.pos) == "table" and ges.pos.y
+    return type(y) == "number" and y < screen_h * (band or 1 / 8)
+end
+
+-- Wrap the gesture manager `g` (its instance in a file browser or reader) so the
+-- swipes above go on to the menu. `screen_h()` gives the screen's height now.
+function EntryGestures.menuFirst(g, screen_h, band)
+    if type(g) ~= "table" or g.__inkaway_menu_first or type(g.gestureAction) ~= "function" then return false end
+    g.__inkaway_menu_first = true
+    local orig = g.gestureAction
+    g.gestureAction = function(self, action, ges, ...)
+        local list = type(self.gestures) == "table" and self.gestures[action] or nil
+        if EntryGestures.leaveToMenu(action, list, ges, screen_h(), band) then return nil end   -- (the menu's zone takes it)
+        return orig(self, action, ges, ...)
+    end
+    return true
+end
+
 return EntryGestures

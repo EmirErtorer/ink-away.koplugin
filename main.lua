@@ -242,6 +242,18 @@ function InkAway:init()
             if ok then Topbar.patch(class, get, tap) end
         end
     end
+    -- a swipe down from the top is the top menu's, also in the right edge's corner
+    -- (#122); the gesture manager may start after this plugin
+    local function menuFirst()
+        pcall(function()
+            local defaults = rawget(_G, "G_defaults")
+            local menu_zone = defaults and defaults:readSetting("DTAP_ZONE_MENU")
+            require("ink/reader/entrygestures").menuFirst(self.ui and self.ui.gestures,
+                function() return require("device").screen:getHeight() end, menu_zone and menu_zone.h)
+        end)
+    end
+    menuFirst()
+    UIManager:nextTick(menuFirst)
     -- the book gestures, once, after every plugin (the gesture manager too) is up
     if (tonumber(G_reader_settings:readSetting("inkaway_gestures_setup")) or 0) < 3 then
         UIManager:nextTick(function() self:setupEntryGestures() end)

@@ -77,4 +77,30 @@ local only = {}
 local placed, _, n = Entry.apply(only, { Entry.CAPTURE })
 ok(n == 1 and placed.capture and not placed.annotate and not placed.booknotes,
     "the capture-only migration cannot modify the other features")
+-- #122: a swipe down from the top menu's strip is the menu's, even at the right edge
+do
+    local ours = { inkaway_annotate = true }
+    local H = 1680
+    local function swipe(y) return { ges = "swipe", direction = "south", pos = { x = 1250, y = y } } end
+    ok(Entry.leaveToMenu("one_finger_swipe_right_edge_down", ours, swipe(5), H, 1 / 8),
+        "a swipe down from the top right corner opens the menu, not annotation mode")
+    ok(not Entry.leaveToMenu("one_finger_swipe_right_edge_down", ours, swipe(400), H, 1 / 8),
+        "lower down the right edge it still annotates")
+    ok(not Entry.leaveToMenu("one_finger_swipe_right_edge_down", { toggle_frontlight = true }, swipe(5), H, 1 / 8),
+        "a gesture someone set to something else is left alone")
+    ok(not Entry.leaveToMenu("one_finger_swipe_right_edge_down", { inkaway_annotate = true, toggle_frontlight = true },
+        swipe(5), H, 1 / 8), "and one that does Ink Away's and something else too")
+    ok(not Entry.leaveToMenu("one_finger_swipe_right_edge_up", ours, swipe(5), H, 1 / 8), "a swipe up is not the menu's")
+    -- the wrap: nil (not handled) in the strip, so the menu's zone takes it
+    local called = 0
+    local g = { gestures = { one_finger_swipe_right_edge_down = ours } }
+    function g:gestureAction() called = called + 1; return true end
+    ok(Entry.menuFirst(g, function() return H end, 1 / 8) and not Entry.menuFirst(g, function() return H end),
+        "the gesture manager is wrapped once")
+    ok(g:gestureAction("one_finger_swipe_right_edge_down", swipe(5)) == nil and called == 0,
+        "the wrapped manager leaves a top swipe to the menu")
+    ok(g:gestureAction("one_finger_swipe_right_edge_down", swipe(600)) == true and called == 1,
+        "and handles one lower down as before")
+end
+
 print("capture gestures: " .. checks .. " checks passed")
