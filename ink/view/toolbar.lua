@@ -366,6 +366,7 @@ end
 
 function InkAwayView:setTool(tool)
     if self.tool == tool then return end
+    self._text_back_tool = nil   -- (a tool picked by hand: the text box closing below leaves it be)
     self:flushPending()        -- commit any stroke still in progress first
     self:flushShape()          -- and place any finished-but-pending shape/curve
     if self._hwr_ops then      -- recognise any pending handwriting before leaving the pen

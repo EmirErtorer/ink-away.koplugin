@@ -459,6 +459,10 @@ function InkAwayView:finishTextEdit(commit)
     self:composeCanvas()
     self:renderView()
     self:refresh("all", "full")
+    -- opened from the lasso's menu (see selEditText): back to that tool
+    local back = self._text_back_tool
+    self._text_back_tool = nil
+    if back and self.tool == "text" then self:setTool(back) end
 end
 
 ------------------------------------------------------------------------------

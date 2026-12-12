@@ -119,6 +119,10 @@ versions marked *Prerelease* were test builds.
   drawn as the shape will have them, or with Outline in the selection's menu
   for shapes already drawn.
 
+- Edit and Format in the selection's menu for a text box picked alone with the
+  lasso: Edit opens it to type in, Format opens it with all of it selected and
+  the format menu up. The lasso comes back when the box is closed.
+
 ### Fixed
 
 - A crash tapping the back arrow in a library grid right after going back to the
