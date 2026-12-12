@@ -8299,3 +8299,9 @@ msgstr "Kitabın sözcükleri ya da bir bölüm"
 
 msgid "p. %d"
 msgstr "s. %d"
+
+msgid "Find and go back to what you wrote in this book"
+msgstr "Bu kitaba yazdıklarını bul ve onlara dön"
+
+msgid "Everything you wrote in your books"
+msgstr "Kitaplarına yazdığın her şey"

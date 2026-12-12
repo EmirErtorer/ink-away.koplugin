@@ -8299,3 +8299,9 @@ msgstr "书中文字或章节"
 
 msgid "p. %d"
 msgstr "第 %d 页"
+
+msgid "Find and go back to what you wrote in this book"
+msgstr "查找并回到你在本书中写下的内容"
+
+msgid "Everything you wrote in your books"
+msgstr "你在所有书中写下的内容"

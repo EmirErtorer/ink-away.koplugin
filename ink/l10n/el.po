@@ -8299,3 +8299,9 @@ msgstr "Λέξεις του βιβλίου ή ένα κεφάλαιο"
 
 msgid "p. %d"
 msgstr "σ. %d"
+
+msgid "Find and go back to what you wrote in this book"
+msgstr "Βρες και γύρνα σε ό,τι έγραψες σε αυτό το βιβλίο"
+
+msgid "Everything you wrote in your books"
+msgstr "Όλα όσα έγραψες στα βιβλία σου"

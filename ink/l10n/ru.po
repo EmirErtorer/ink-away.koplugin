@@ -8299,3 +8299,9 @@ msgstr "Слова книги или глава"
 
 msgid "p. %d"
 msgstr "с. %d"
+
+msgid "Find and go back to what you wrote in this book"
+msgstr "Найдите то, что вы написали в этой книге, и вернитесь к нему"
+
+msgid "Everything you wrote in your books"
+msgstr "Всё, что вы написали в своих книгах"

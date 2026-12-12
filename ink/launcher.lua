@@ -122,6 +122,10 @@ function Launcher.tiles(plugin, _, T)
             add("board", _("Board"), _("Passages and notes, tied with string"), "inkaway_board",
                 { "gesture_reader" }, function() plugin:onInkAwayBoard() end)
         end
+        if plugin.onInkAwayAnnotations then
+            add("search", _("Annotations"), _("Find and go back to what you wrote in this book"), "inkaway_annotations",
+                { "gesture_reader" }, function() plugin:onInkAwayAnnotations() end)
+        end
         if require("device"):isTouchDevice() then
             add("clipboard", _("Copy part of the screen"), _("Copy part of the page as a picture"), "inkaway_capture",
                 { "gesture_reader" }, function() plugin:onInkAwayCapture() end)
@@ -131,6 +135,10 @@ function Launcher.tiles(plugin, _, T)
         { in_book and "gesture_reader" or "gesture_fm" }, function() plugin:openCanvas() end)
     add("library", _("Library"), _("All your notebooks and drawings"), "inkaway_library",
         { in_book and "gesture_reader" or "gesture_fm" }, function() plugin:openCanvas(true) end)
+    if not in_book and plugin.onInkAwayAnnotations then
+        add("search", _("Annotations"), _("Everything you wrote in your books"), "inkaway_annotations",
+            { "gesture_fm" }, function() plugin:onInkAwayAnnotations() end)
+    end
     if plugin.onInkAwayCards then
         add("cards", _("Flashcards"), Launcher.cardsNote(_, T), "inkaway_cards",
             { in_book and "gesture_reader" or "gesture_fm" }, function() plugin:onInkAwayCards() end)

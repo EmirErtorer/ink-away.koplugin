@@ -8299,3 +8299,9 @@ msgstr "Palabras del libro o un capítulo"
 
 msgid "p. %d"
 msgstr "p. %d"
+
+msgid "Find and go back to what you wrote in this book"
+msgstr "Encuentra y vuelve a lo que escribiste en este libro"
+
+msgid "Everything you wrote in your books"
+msgstr "Todo lo que escribiste en tus libros"
