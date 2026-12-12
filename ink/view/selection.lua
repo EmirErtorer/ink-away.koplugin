@@ -811,18 +811,23 @@ function InkAwayView:openSelectionMenu(panel)
     self:closeSelectionMenu()
     self:setSelectionActive(true)   -- keep the selection draggable under the menu
     local k = self:selectionKinds()
-    local cols = 3
     local gap = S(8)
     local content_w = math.floor(math.min(Screen:getWidth(), Screen:getHeight()) * 0.62)
-    local bw = math.floor((content_w - (cols - 1) * gap) / cols)
     local menu
     local function again(p) self:openSelectionMenu(p) end
+    -- a button of a row: made once the row knows how many share its width
     local function act(label, fn, dark)
-        return self:actionButton(label, bw, function() fn() end, dark, "small")
+        return { act = true, label = label, fn = fn, dark = dark }
     end
     local function row(list)
         local hg = HorizontalGroup:new{ align = "center" }
+        local n = #list
+        local w_each = math.floor((content_w - (n - 1) * gap) / n)
         for i, w in ipairs(list) do
+            if w.act then
+                local fn = w.fn
+                w = self:actionButton(w.label, w_each, function() fn() end, w.dark, "small")
+            end
             if i > 1 then table.insert(hg, HorizontalSpan:new{ width = gap }) end
             table.insert(hg, w)
         end
@@ -937,7 +942,7 @@ function InkAwayView:openSelectionMenu(panel)
             add(row({ act("\u{2715} " .. _("Delete"), function() self:closeSelectionMenu(); self:selDelete() end),
                       act(_("Done"), function() self:dropSelection() end, true) }))
         end
-        if panel then add(act(_("Back"), function() again() end, true)) end
+        if panel then add(row({ act(_("Back"), function() again() end, true) })) end
         return content
     end
     menu = IconMenu:new{
