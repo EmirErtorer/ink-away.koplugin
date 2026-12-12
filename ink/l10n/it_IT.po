@@ -6782,10 +6782,6 @@ msgstr "Le evidenziazioni del libro"
 msgid "The book's highlights…"
 msgstr "Le evidenziazioni del libro…"
 
-#: ink/launcher.lua
-msgid "The book's notes beside the book"
-msgstr "Le note del libro accanto al libro"
-
 #: ink/reader/roomsui.lua
 msgid "The button keeps the one you pick. Hold it to switch again."
 msgstr "Il pulsante ricorda la tua scelta. Tienilo premuto per cambiare di nuovo."
@@ -8211,3 +8207,6 @@ msgstr "La penna può scrivere sul libro quando è a sinistra o in alto. Spostar
 
 msgid "Move it left"
 msgstr "Sposta a sinistra"
+
+msgid "The book and its notes on one screen"
+msgstr "Il libro e le sue note in un'unica schermata"

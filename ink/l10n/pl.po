@@ -6782,10 +6782,6 @@ msgstr "Zakreślenia w książce"
 msgid "The book's highlights…"
 msgstr "Zakreślenia w książce…"
 
-#: ink/launcher.lua
-msgid "The book's notes beside the book"
-msgstr "Notatki do książki obok niej"
-
 #: ink/reader/roomsui.lua
 msgid "The button keeps the one you pick. Hold it to switch again."
 msgstr "Przycisk zapamiętuje wybór. Przytrzymaj go, aby znowu przełączyć."
@@ -8211,3 +8207,6 @@ msgstr "Pióro może pisać w książce, gdy jest ona po lewej lub u góry. Prze
 
 msgid "Move it left"
 msgstr "Przenieś na lewo"
+
+msgid "The book and its notes on one screen"
+msgstr "Książka i jej notatki na jednym ekranie"

@@ -6740,6 +6740,10 @@ msgstr ""
 msgid "The board is large, so small words may be hard to read in it. A PDF keeps them clear."
 msgstr ""
 
+#: ink/launcher.lua
+msgid "The book and its notes on one screen"
+msgstr ""
+
 #: ink/reader/roomsui.lua
 msgid "The book could not be put back."
 msgstr ""
@@ -6755,10 +6759,6 @@ msgstr ""
 
 #: ink/board/sheets.lua
 msgid "The book's highlights…"
-msgstr ""
-
-#: ink/launcher.lua
-msgid "The book's notes beside the book"
 msgstr ""
 
 #: ink/reader/roomsui.lua

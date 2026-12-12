@@ -6782,10 +6782,6 @@ msgstr "Os destaques do livro"
 msgid "The book's highlights…"
 msgstr "Os destaques do livro…"
 
-#: ink/launcher.lua
-msgid "The book's notes beside the book"
-msgstr "As notas do livro ao lado dele"
-
 #: ink/reader/roomsui.lua
 msgid "The button keeps the one you pick. Hold it to switch again."
 msgstr "O botão guarda o que escolher. Mantenha-o premido para trocar de novo."
@@ -8211,3 +8207,6 @@ msgstr "A caneta pode escrever no livro quando este está à esquerda ou no topo
 
 msgid "Move it left"
 msgstr "Mover para a esquerda"
+
+msgid "The book and its notes on one screen"
+msgstr "O livro e as suas notas num só ecrã"

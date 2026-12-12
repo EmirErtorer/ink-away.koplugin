@@ -115,7 +115,7 @@ function Launcher.tiles(plugin, _, T)
         add("booknotes", _("Book notes"), _("Quick notes for the book you're reading"), "inkaway_booknotes",
             { "gesture_reader" }, function() plugin:onInkAwayBookNotes() end)
         if plugin.onInkAwayBookNotesSplit then
-            add("split", _("Split screen"), _("The book's notes beside the book"), "inkaway_booknotes_split",
+            add("split", _("Split screen"), _("The book and its notes on one screen"), "inkaway_booknotes_split",
                 { "gesture_reader" }, function() plugin:onInkAwayBookNotesSplit() end)
         end
         if plugin.onInkAwayBoard then

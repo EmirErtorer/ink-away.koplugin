@@ -6782,10 +6782,6 @@ msgstr "Выделения в книге"
 msgid "The book's highlights…"
 msgstr "Выделения в книге…"
 
-#: ink/launcher.lua
-msgid "The book's notes beside the book"
-msgstr "Заметки к книге рядом с ней"
-
 #: ink/reader/roomsui.lua
 msgid "The button keeps the one you pick. Hold it to switch again."
 msgstr "Кнопка запоминает ваш выбор. Удерживайте её, чтобы переключиться снова."
@@ -8211,3 +8207,6 @@ msgstr "Перо пишет в книге, когда она слева или �
 
 msgid "Move it left"
 msgstr "Переместить влево"
+
+msgid "The book and its notes on one screen"
+msgstr "Книга и её заметки на одном экране"

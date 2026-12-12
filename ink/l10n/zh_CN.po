@@ -6782,10 +6782,6 @@ msgstr "书中的标注"
 msgid "The book's highlights…"
 msgstr "书中的标注…"
 
-#: ink/launcher.lua
-msgid "The book's notes beside the book"
-msgstr "书籍笔记显示在书旁"
-
 #: ink/reader/roomsui.lua
 msgid "The button keeps the one you pick. Hold it to switch again."
 msgstr "按钮会记住你的选择；长按再次切换。"
@@ -8211,3 +8207,6 @@ msgstr "书在左侧或顶部时才能用笔在书上书写。把书移到左侧
 
 msgid "Move it left"
 msgstr "移到左侧"
+
+msgid "The book and its notes on one screen"
+msgstr "书和它的笔记在同一屏幕上"
