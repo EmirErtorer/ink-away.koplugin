@@ -47,6 +47,11 @@ versions marked *Prerelease* were test builds.
 - The highlighter keeps the last colour picked for a highlight (#114): the
   next highlight is in it, with the pen's button too.
 
+- Dashed, dotted and dash-dot outlines for shapes: lines, arrows, curves and
+  the outlines of closed shapes. Pick one in the Shapes sheet from samples
+  drawn as the shape will have them, or with Outline in the selection's menu
+  for shapes already drawn.
+
 ### Fixed
 
 - Opening Updates checked online even with "Check once a day" turned off. With
