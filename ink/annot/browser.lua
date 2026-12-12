@@ -50,6 +50,16 @@ local FAMILY_LABEL = {
     pink = function() return _("Pink") end,
 }
 
+-- Each colour family's plain colour, for its dot when it holds several shades.
+local SWATCH = { black = "000000", grey = "909090", brown = "8b4513", red = "d82020", orange = "f08000",
+    yellow = "f0d000", green = "20a030", teal = "00a0a0", blue = "2050e0", purple = "8030c0", pink = "f060b0" }
+
+-- How light a colour "rrggbb" looks.
+local function lightness(hex)
+    return 0.299 * tonumber(hex:sub(1, 2), 16) + 0.587 * tonumber(hex:sub(3, 4), 16)
+        + 0.114 * tonumber(hex:sub(5, 6), 16)
+end
+
 -- The filter funnel, `size` square at (x, y), in `color`: a wide top that
 -- narrows to a short stem.
 local function funnel(bb, x, y, size, color)
@@ -502,7 +512,7 @@ function Browser:drawChips(bb, x, y, keeps)
     if #fams > 1 or self.colour then
         for _i, f in ipairs(fams) do
             local key = "family:" .. f.name
-            items[#items + 1] = self:colourDot(f.shades[1][1], picked == f.name, S(15), function()
+            items[#items + 1] = self:colourDot(f.swatch, picked == f.name, S(15), function()
                 self:setFilter("colour", (picked ~= f.name) and key or nil)
             end, "colour:" .. key)
         end
@@ -540,18 +550,18 @@ function Browser:drawChips(bb, x, y, keeps)
                 self:setFilter("colour", (self.colour ~= sh[1]) and sh[1] or ("family:" .. fam.name))
             end, "colour:" .. sh[1])
         end
-        y = self:flow(shades, x + pad, room, y, h)
+        y = self:flow(shades, x + pad, room, y, h, x + pad + shades[1].w + S(8))
     end
     return y
 end
 
 -- Lay out `items` ({ w, draw(x, y) }) left to right from `x0`, wrapping at
--- `room`; returns the bottom of the last row.
-function Browser:flow(items, x0, room, y, h)
+-- `room`, later rows from `wrap_x` (or `x0`); returns the bottom of the last row.
+function Browser:flow(items, x0, room, y, h, wrap_x)
     local cx = x0
     for _i, it in ipairs(items) do
         if cx > x0 and cx + it.w > room then
-            cx, y = x0, y + h + S(10)
+            cx, y = wrap_x or x0, y + h + S(10)
         end
         it.draw(cx, y)
         cx = cx + it.w + S(8)
@@ -605,7 +615,7 @@ function Browser:colourDot(hex, on, rr, fn, tag)
 end
 
 -- The colour families among the annotations (within the other filters): { {
--- name, n, shades = { { "rrggbb", n }, ... } most used first }, ... } in
+-- name, n, swatch, shades = { { "rrggbb", n }, ... } dark to light }, ... } in
 -- AnnIndex.FAMILIES order.
 function Browser:families()
     local by = {}
@@ -616,7 +626,19 @@ function Browser:families()
         by[f].shades[#by[f].shades + 1] = c
     end
     local out = {}
-    for _i, f in ipairs(AnnIndex.FAMILIES) do if by[f] then out[#out + 1] = by[f] end end
+    for _i, name in ipairs(AnnIndex.FAMILIES) do
+        local f = by[name]
+        if f then
+            -- one shade: that pen's own colour; more: the family's plain colour
+            f.swatch = #f.shades == 1 and f.shades[1][1] or SWATCH[name]
+            table.sort(f.shades, function(a, b)
+                local la, lb = lightness(a[1]), lightness(b[1])
+                if la ~= lb then return la < lb end
+                return a[1] < b[1]
+            end)
+            out[#out + 1] = f
+        end
+    end
     return out
 end
 
