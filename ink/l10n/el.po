@@ -6766,10 +6766,6 @@ msgstr "Οι επισημάνσεις του βιβλίου"
 msgid "The book's highlights…"
 msgstr "Οι επισημάνσεις του βιβλίου…"
 
-#: ink/launcher.lua
-msgid "The book's notes beside the book"
-msgstr "Οι σημειώσεις του βιβλίου δίπλα του"
-
 #: ink/reader/roomsui.lua
 msgid "The button keeps the one you pick. Hold it to switch again."
 msgstr "Το κουμπί κρατά αυτό που επιλέγετε. Κρατήστε το πατημένο για να αλλάξετε ξανά."
@@ -8394,3 +8390,6 @@ msgstr "Μόνο μελάνι: μόνο το μελάνι σου. Ανοίγει
 
 msgid "Ink over the book: your ink on its page (a small picture kept for each)."
 msgstr "Μελάνι πάνω στο βιβλίο: το μελάνι σου στη σελίδα του (κρατιέται μια μικρή εικόνα για καθένα)."
+
+msgid "The book and its notes on one screen"
+msgstr "Το βιβλίο και οι σημειώσεις του σε μία οθόνη"

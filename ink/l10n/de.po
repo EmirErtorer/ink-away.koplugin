@@ -6766,10 +6766,6 @@ msgstr "Markierungen im Buch"
 msgid "The book's highlights…"
 msgstr "Markierungen im Buch…"
 
-#: ink/launcher.lua
-msgid "The book's notes beside the book"
-msgstr "Die Buchnotizen neben dem Buch"
-
 #: ink/reader/roomsui.lua
 msgid "The button keeps the one you pick. Hold it to switch again."
 msgstr "Die Schaltfläche behält, was du wählst. Halte sie gedrückt, um wieder zu wechseln."
@@ -8394,3 +8390,6 @@ msgstr "Nur Tinte: nur deine Tinte. Öffnet sofort."
 
 msgid "Ink over the book: your ink on its page (a small picture kept for each)."
 msgstr "Tinte über dem Buch: deine Tinte auf ihrer Seite (je ein kleines Bild wird gespeichert)."
+
+msgid "The book and its notes on one screen"
+msgstr "Buch und Notizen auf einem Bildschirm"

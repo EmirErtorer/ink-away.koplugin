@@ -6766,10 +6766,6 @@ msgstr "Kitaptaki vurgular"
 msgid "The book's highlights…"
 msgstr "Kitaptaki vurgular…"
 
-#: ink/launcher.lua
-msgid "The book's notes beside the book"
-msgstr "Kitabın notları yanında"
-
 #: ink/reader/roomsui.lua
 msgid "The button keeps the one you pick. Hold it to switch again."
 msgstr "Düğme seçtiğinizi hatırlar. Yeniden değiştirmek için basılı tutun."
@@ -8394,3 +8390,6 @@ msgstr "Yalnız mürekkep: sadece mürekkebin. Hemen açılır."
 
 msgid "Ink over the book: your ink on its page (a small picture kept for each)."
 msgstr "Kitabın üstünde mürekkep: mürekkebin kendi sayfasında (her biri için küçük bir resim saklanır)."
+
+msgid "The book and its notes on one screen"
+msgstr "Kitap ve notları tek ekranda"

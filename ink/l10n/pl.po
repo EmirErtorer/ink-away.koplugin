@@ -6766,10 +6766,6 @@ msgstr "Zakreślenia w książce"
 msgid "The book's highlights…"
 msgstr "Zakreślenia w książce…"
 
-#: ink/launcher.lua
-msgid "The book's notes beside the book"
-msgstr "Notatki do książki obok niej"
-
 #: ink/reader/roomsui.lua
 msgid "The button keeps the one you pick. Hold it to switch again."
 msgstr "Przycisk zapamiętuje wybór. Przytrzymaj go, aby znowu przełączyć."
@@ -8394,3 +8390,6 @@ msgstr "Tylko atrament: sam twój atrament. Otwiera się od razu."
 
 msgid "Ink over the book: your ink on its page (a small picture kept for each)."
 msgstr "Atrament na książce: twój atrament na jego stronie (dla każdej zachowany mały obraz)."
+
+msgid "The book and its notes on one screen"
+msgstr "Książka i jej notatki na jednym ekranie"

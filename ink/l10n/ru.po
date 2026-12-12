@@ -6766,10 +6766,6 @@ msgstr "Выделения в книге"
 msgid "The book's highlights…"
 msgstr "Выделения в книге…"
 
-#: ink/launcher.lua
-msgid "The book's notes beside the book"
-msgstr "Заметки к книге рядом с ней"
-
 #: ink/reader/roomsui.lua
 msgid "The button keeps the one you pick. Hold it to switch again."
 msgstr "Кнопка запоминает ваш выбор. Удерживайте её, чтобы переключиться снова."
@@ -8394,3 +8390,6 @@ msgstr "Только чернила: лишь ваши штрихи. Откры�
 
 msgid "Ink over the book: your ink on its page (a small picture kept for each)."
 msgstr "Чернила поверх книги: ваши штрихи на их странице (для каждой хранится маленькая картинка)."
+
+msgid "The book and its notes on one screen"
+msgstr "Книга и её заметки на одном экране"
