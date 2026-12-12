@@ -47,6 +47,10 @@ versions marked *Prerelease* were test builds.
 - The highlighter keeps the last colour picked for a highlight (#114): the
   next highlight is in it, with the pen's button too.
 
+- Edit and Format in the selection's menu for a text box picked alone with the
+  lasso: Edit opens it to type in, Format opens it with all of it selected and
+  the format menu up. The lasso comes back when the box is closed.
+
 ### Fixed
 
 - Opening Updates checked online even with "Check once a day" turned off. With
