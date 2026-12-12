@@ -8388,3 +8388,12 @@ msgstr "Piszesz w książce. Stuknij ten sam przycisk jeszcze raz, aby wrócić 
 
 msgid "Shown with the book"
 msgstr "Pokazywane z książką"
+
+msgid "Writing on the book. Same button: back to notes."
+msgstr "Pisanie w książce. Ten sam przycisk: powrót do notatek."
+
+msgid "The pen can write on the book when it is on the left or at the top. Move the book to the left?"
+msgstr "Pióro może pisać w książce, gdy jest ona po lewej lub u góry. Przenieść książkę na lewo?"
+
+msgid "Move it left"
+msgstr "Przenieś na lewo"

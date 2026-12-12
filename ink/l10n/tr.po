@@ -8388,3 +8388,12 @@ msgstr "Kitaba yazıyorsun. Notlarına dönmek için aynı düğmeye yeniden dok
 
 msgid "Shown with the book"
 msgstr "Kitapla birlikte gösterilen"
+
+msgid "Writing on the book. Same button: back to notes."
+msgstr "Kitaba yazıyorsun. Aynı düğme: notlara dön."
+
+msgid "The pen can write on the book when it is on the left or at the top. Move the book to the left?"
+msgstr "Kalem, kitap solda ya da üstteyken ona yazabilir. Kitap sola taşınsın mı?"
+
+msgid "Move it left"
+msgstr "Sola taşı"

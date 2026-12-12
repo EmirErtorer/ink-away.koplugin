@@ -333,9 +333,16 @@ function NotesView:drawFabs(...)
     if not self.floating or self.split then return InkAwayView.drawFabs(self, ...) end
 end
 
--- A turned screen lays the book out again: keep the notes and leave.
+-- A turned screen lays the book out again: keep the notes and leave, and
+-- beside the book come back beside it, laid out for the new screen.
 function NotesView:onSetDimensions()
+    local book, split = self.book, self.split
     self:closeCanvas()
+    if split and book and book.openNotes then
+        UIManager:scheduleIn(0.6, function()
+            if book.ui and book.ui.document and not book._notes_view and not book._view then book:openNotes(nil, true) end
+        end)
+    end
 end
 
 ------------------------------------------------------------------------------
@@ -548,10 +555,22 @@ end
 -- pen and the palm rejection its own until it closes; see Book:annotate).
 function NotesView:writeOnBook()
     if not (self.split and self.book and self.book.annotate) then return end
+    -- (the pen reaches a book on the left or at the top: one on the right is
+    --  offered a move first, rather than a dead end)
+    local area = self:splitRects(self.split)
+    if area and area.x ~= 0 then
+        return self:ask{ field = "_book_side", title = _("Write on the book"),
+            text = _("The pen can write on the book when it is on the left or at the top. Move the book to the left?"),
+            ok_text = _("Move it left"), on_ok = function()
+                self:setSetting(Split.LR, "right")
+                self:setSplit("right", true)
+                self:writeOnBook()
+            end }
+    end
     self.book:annotate()
     local v = self.book._view
     if v and v.bounds then
-        v:showNotice(_("Writing on the book. Tap the same button again to go back to your notes."), 3)
+        v:showNotice(_("Writing on the book. Same button: back to notes."), 3)
     end
 end
 
