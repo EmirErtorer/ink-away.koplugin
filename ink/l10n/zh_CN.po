@@ -8299,9 +8299,6 @@ msgstr "正在查找这本书的批注…"
 msgid "Go to the annotation"
 msgstr "前往批注"
 
-msgid "How annotations are previewed"
-msgstr "批注的预览方式"
-
 msgid "Ink Away annotations"
 msgstr "Ink Away 批注"
 
@@ -8311,14 +8308,8 @@ msgstr "Ink Away：批注（本书或所有书）"
 msgid "Ink only"
 msgstr "仅笔迹"
 
-msgid "Ink only: your ink on plain paper, drawn from the strokes themselves. Nothing more is saved, and the list opens at once."
-msgstr "仅笔迹：你的笔迹显示在白纸上，由笔画本身绘制。不额外保存任何内容，列表立即打开。"
-
 msgid "Ink over the book"
 msgstr "书页上的笔迹"
-
-msgid "Ink over the book: your ink on the page it was written on. Each annotation keeps a small picture of its page (about 10 to 30 KB), putting the pen away takes a moment longer, and an annotation written before this is chosen gets its picture the next time its page is shown."
-msgstr "书页上的笔迹：你的笔迹显示在书写它的书页上。每条批注会保存一张所在页面的小图（约 10 到 30 KB），收起笔时会稍慢一些；在选择此项之前写下的批注，会在其页面下次显示时获得图片。"
 
 msgid "No annotations in this book yet. Write on its pages with Ink Away's pen, and they show here."
 msgstr "这本书还没有批注。用 Ink Away 的笔在书页上书写，它们就会显示在这里。"
@@ -8394,3 +8385,12 @@ msgstr "移到左侧"
 
 msgid "Open with the book"
 msgstr "与书一同打开"
+
+msgid "Card previews"
+msgstr "卡片预览"
+
+msgid "Ink only: just your ink. Opens at once."
+msgstr "仅墨迹：只有你的墨迹。立即打开。"
+
+msgid "Ink over the book: your ink on its page (a small picture kept for each)."
+msgstr "书上墨迹：你的墨迹显示在其所在页面上（每条保存一张小图）。"

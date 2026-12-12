@@ -8299,9 +8299,6 @@ msgstr "Szukanie adnotacji tej książki…"
 msgid "Go to the annotation"
 msgstr "Przejdź do adnotacji"
 
-msgid "How annotations are previewed"
-msgstr "Jak wyglądają podglądy adnotacji"
-
 msgid "Ink Away annotations"
 msgstr "Adnotacje Ink Away"
 
@@ -8311,14 +8308,8 @@ msgstr "Ink Away: adnotacje (tej książki lub wszystkich)"
 msgid "Ink only"
 msgstr "Sam atrament"
 
-msgid "Ink only: your ink on plain paper, drawn from the strokes themselves. Nothing more is saved, and the list opens at once."
-msgstr "Sam atrament: twój atrament na czystym papierze, narysowany z samych pociągnięć. Nic więcej nie jest zapisywane, a lista otwiera się od razu."
-
 msgid "Ink over the book"
 msgstr "Atrament na książce"
-
-msgid "Ink over the book: your ink on the page it was written on. Each annotation keeps a small picture of its page (about 10 to 30 KB), putting the pen away takes a moment longer, and an annotation written before this is chosen gets its picture the next time its page is shown."
-msgstr "Atrament na książce: twój atrament na stronie, na której go napisano. Każda adnotacja przechowuje mały obrazek swojej strony (około 10–30 KB), odłożenie pióra trwa chwilę dłużej, a adnotacja napisana przed tym wyborem dostaje obrazek przy następnym wyświetleniu jej strony."
 
 msgid "No annotations in this book yet. Write on its pages with Ink Away's pen, and they show here."
 msgstr "Brak adnotacji w tej książce. Pisz na jej stronach piórem Ink Away, a pojawią się tutaj."
@@ -8394,3 +8385,12 @@ msgstr "Przenieś na lewo"
 
 msgid "Open with the book"
 msgstr "Otwórz z książką"
+
+msgid "Card previews"
+msgstr "Podgląd kart"
+
+msgid "Ink only: just your ink. Opens at once."
+msgstr "Tylko atrament: sam twój atrament. Otwiera się od razu."
+
+msgid "Ink over the book: your ink on its page (a small picture kept for each)."
+msgstr "Atrament na książce: twój atrament na jego stronie (dla każdej zachowany mały obraz)."

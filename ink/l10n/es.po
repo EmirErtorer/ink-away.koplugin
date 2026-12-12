@@ -8299,9 +8299,6 @@ msgstr "Buscando las anotaciones de este libro…"
 msgid "Go to the annotation"
 msgstr "Ir a la anotación"
 
-msgid "How annotations are previewed"
-msgstr "Cómo se ven las anotaciones en la vista previa"
-
 msgid "Ink Away annotations"
 msgstr "Anotaciones de Ink Away"
 
@@ -8311,14 +8308,8 @@ msgstr "Ink Away: anotaciones (de este libro o de todos)"
 msgid "Ink only"
 msgstr "Solo tinta"
 
-msgid "Ink only: your ink on plain paper, drawn from the strokes themselves. Nothing more is saved, and the list opens at once."
-msgstr "Solo tinta: tu tinta sobre papel en blanco, dibujada a partir de los propios trazos. No se guarda nada más y la lista se abre al instante."
-
 msgid "Ink over the book"
 msgstr "Tinta sobre el libro"
-
-msgid "Ink over the book: your ink on the page it was written on. Each annotation keeps a small picture of its page (about 10 to 30 KB), putting the pen away takes a moment longer, and an annotation written before this is chosen gets its picture the next time its page is shown."
-msgstr "Tinta sobre el libro: tu tinta sobre la página en la que se escribió. Cada anotación guarda una pequeña imagen de su página (unos 10 a 30 KB), guardar el bolígrafo tarda un momento más, y una anotación escrita antes de elegir esto obtiene su imagen la próxima vez que se muestre su página."
 
 msgid "No annotations in this book yet. Write on its pages with Ink Away's pen, and they show here."
 msgstr "Aún no hay anotaciones en este libro. Escribe en sus páginas con el bolígrafo de Ink Away y aparecerán aquí."
@@ -8394,3 +8385,12 @@ msgstr "Moverlo a la izquierda"
 
 msgid "Open with the book"
 msgstr "Abrir junto al libro"
+
+msgid "Card previews"
+msgstr "Vista previa de tarjetas"
+
+msgid "Ink only: just your ink. Opens at once."
+msgstr "Solo tinta: solo tu tinta. Se abre al instante."
+
+msgid "Ink over the book: your ink on its page (a small picture kept for each)."
+msgstr "Tinta sobre el libro: tu tinta en su página (se guarda una imagen pequeña de cada una)."

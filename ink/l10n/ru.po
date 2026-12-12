@@ -8299,9 +8299,6 @@ msgstr "Ищем пометки этой книги…"
 msgid "Go to the annotation"
 msgstr "Перейти к пометке"
 
-msgid "How annotations are previewed"
-msgstr "Как выглядят пометки в предпросмотре"
-
 msgid "Ink Away annotations"
 msgstr "Пометки Ink Away"
 
@@ -8311,14 +8308,8 @@ msgstr "Ink Away: пометки (этой книги или всех)"
 msgid "Ink only"
 msgstr "Только чернила"
 
-msgid "Ink only: your ink on plain paper, drawn from the strokes themselves. Nothing more is saved, and the list opens at once."
-msgstr "Только чернила: ваши чернила на чистой бумаге, нарисованные по самим штрихам. Больше ничего не сохраняется, и список открывается сразу."
-
 msgid "Ink over the book"
 msgstr "Чернила на книге"
-
-msgid "Ink over the book: your ink on the page it was written on. Each annotation keeps a small picture of its page (about 10 to 30 KB), putting the pen away takes a moment longer, and an annotation written before this is chosen gets its picture the next time its page is shown."
-msgstr "Чернила на книге: ваши чернила на той странице, где они написаны. Каждая пометка хранит небольшую картинку своей страницы (около 10–30 КБ), убирание пера занимает чуть больше времени, а пометка, написанная до этого выбора, получит картинку, когда её страница будет показана в следующий раз."
 
 msgid "No annotations in this book yet. Write on its pages with Ink Away's pen, and they show here."
 msgstr "В этой книге пока нет пометок. Пишите на её страницах пером Ink Away, и они появятся здесь."
@@ -8394,3 +8385,12 @@ msgstr "Переместить влево"
 
 msgid "Open with the book"
 msgstr "Открыть вместе с книгой"
+
+msgid "Card previews"
+msgstr "Превью карточек"
+
+msgid "Ink only: just your ink. Opens at once."
+msgstr "Только чернила: лишь ваши штрихи. Открывается сразу."
+
+msgid "Ink over the book: your ink on its page (a small picture kept for each)."
+msgstr "Чернила поверх книги: ваши штрихи на их странице (для каждой хранится маленькая картинка)."
