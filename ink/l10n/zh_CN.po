@@ -8244,8 +8244,6 @@ msgstr "适应"
 msgid "Larger"
 msgstr "放大"
 
-msgid "Next to the book"
-msgstr "书本旁边"
 
 msgid "Next to the notes"
 msgstr "笔记旁边"
@@ -8387,3 +8385,6 @@ msgstr "你在所有书中写下的内容"
 
 msgid "Writing on the book. Tap the same button again to go back to your notes."
 msgstr "正在书上书写。再次点按同一按钮即可回到笔记。"
+
+msgid "Shown with the book"
+msgstr "与书一同显示"

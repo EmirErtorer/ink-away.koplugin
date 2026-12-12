@@ -908,8 +908,8 @@ do
     ok(hasText(view._split_sheet, "Book position") and hasText(view._split_sheet, "Toolbar position")
         and findIn(view._split_sheet, "Show notes in a window") and findIn(view._split_sheet, "Landscape"),
         "split: layout, toolbar, page and the window are offered")
-    ok(hasText(view._split_sheet, "Next to the book") and findIn(view._split_sheet, "Both"),
-        "split: what is next to the book is offered first")
+    ok(hasText(view._split_sheet, "Shown with the book") and findIn(view._split_sheet, "Both"),
+        "split: what is shown with the book is offered first")
     pressIn(view._split_sheet, "Equal sizes")
     ok(G_reader_settings.data.inkaway_notes_split_frac_bottom == nil
         and book.areas[#book.areas] == W .. "x" .. math.floor((H - view:dividerSize()) / 2), "split: Equal sizes")

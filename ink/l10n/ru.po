@@ -8244,8 +8244,6 @@ msgstr "Вписать"
 msgid "Larger"
 msgstr "Крупнее"
 
-msgid "Next to the book"
-msgstr "Рядом с книгой"
 
 msgid "Next to the notes"
 msgstr "Рядом с заметками"
@@ -8387,3 +8385,6 @@ msgstr "Всё, что вы написали в своих книгах"
 
 msgid "Writing on the book. Tap the same button again to go back to your notes."
 msgstr "Вы пишете в книге. Нажмите ту же кнопку ещё раз, чтобы вернуться к заметкам."
+
+msgid "Shown with the book"
+msgstr "Показывать с книгой"

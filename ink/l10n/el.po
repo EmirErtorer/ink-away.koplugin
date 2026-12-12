@@ -8244,8 +8244,6 @@ msgstr "Προσαρμογή"
 msgid "Larger"
 msgstr "Μεγαλύτερα"
 
-msgid "Next to the book"
-msgstr "Δίπλα στο βιβλίο"
 
 msgid "Next to the notes"
 msgstr "Δίπλα στις σημειώσεις"
@@ -8387,3 +8385,6 @@ msgstr "Όλα όσα έγραψες στα βιβλία σου"
 
 msgid "Writing on the book. Tap the same button again to go back to your notes."
 msgstr "Γράφεις στο βιβλίο. Πάτα ξανά το ίδιο κουμπί για να γυρίσεις στις σημειώσεις σου."
+
+msgid "Shown with the book"
+msgstr "Εμφανίζεται με το βιβλίο"

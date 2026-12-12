@@ -4517,10 +4517,6 @@ msgid "Next page"
 msgstr ""
 
 #: ink/reader/notesview.lua
-msgid "Next to the book"
-msgstr ""
-
-#: ink/reader/notesview.lua
 msgid "Next to the notes"
 msgstr ""
 
@@ -6304,6 +6300,10 @@ msgstr ""
 
 #: ink/view/sync.lua
 msgid "Shown in the names of conflict copies, so you can tell which reader a version came from."
+msgstr ""
+
+#: ink/reader/notesview.lua
+msgid "Shown with the book"
 msgstr ""
 
 #: ink/guide.lua

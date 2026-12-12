@@ -8244,8 +8244,6 @@ msgstr "Ajustement"
 msgid "Larger"
 msgstr "Plus grand"
 
-msgid "Next to the book"
-msgstr "À côté du livre"
 
 msgid "Next to the notes"
 msgstr "À côté des notes"
@@ -8387,3 +8385,6 @@ msgstr "Tout ce que vous avez écrit dans vos livres"
 
 msgid "Writing on the book. Tap the same button again to go back to your notes."
 msgstr "Vous écrivez sur le livre. Touchez à nouveau le même bouton pour revenir à vos notes."
+
+msgid "Shown with the book"
+msgstr "Affiché avec le livre"
