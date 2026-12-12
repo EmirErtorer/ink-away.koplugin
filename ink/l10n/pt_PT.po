@@ -540,10 +540,6 @@ msgstr "Um ficheiro usado por um caderno não está neste leitor e não foi enco
 msgid "A folder's notebooks are tabs beside their pages. Hold a tab to rename, colour or reorder it; hold a page to star, move or copy it."
 msgstr "Os cadernos de uma pasta são separadores ao lado das páginas. Mantenha premido um separador para o mudar de nome, colorir ou reordenar; mantenha premida uma página para a marcar com estrela, mover ou copiar."
 
-#: ink/reader/inkview.lua
-msgid "A highlighter stroke over text becomes the reader's own highlight of it, in the pen's colour: in your highlights list, and with the text at any font size. Over empty space it stays ink."
-msgstr "Um traço de marcador fluorescente sobre o texto torna-se o destaque do próprio leitor, na cor da caneta: na sua lista de destaques e com o texto em qualquer tamanho de letra. Sobre o espaço vazio, continua a ser tinta."
-
 #: ink/guide.lua
 msgid "A highlighter stroke over text becomes the reader's own highlight. Run it into the bottom corner to go on over the page turn."
 msgstr "Um traço de marca-texto sobre o texto vira um destaque do leitor. Leve-o ao canto de baixo para continuar depois da virada de página."
@@ -7080,10 +7076,6 @@ msgstr "O texto afasta-se para a esquerda da caixa."
 msgid "The text moves to the right of the box."
 msgstr "O texto afasta-se para a direita da caixa."
 
-#: ink/reader/inkview.lua
-msgid "The toolbar takes the width of the book's margin on its side, with its icons sized to it, so it stays clear of the text. Widen the margins in the reader's settings to give it more room. PDFs and comics keep the usual size."
-msgstr "A barra de ferramentas ocupa a largura da margem do livro do seu lado, com os ícones dimensionados a ela, para ficar longe do texto. Aumente as margens nas definições do leitor para lhe dar mais espaço. PDFs e bandas desenhadas mantêm o tamanho habitual."
-
 #: ink/view/trash.lua
 msgid "The trash is empty."
 msgstr "O lixo está vazio."
@@ -8198,3 +8190,12 @@ msgstr "Para escrever no livro ao lado das notas, coloque as notas à direita ou
 #: ink/actions.lua
 msgid "Add a page"
 msgstr "Adicionar uma página"
+
+msgid "Over text it makes a real highlight; elsewhere it stays ink."
+msgstr "Sobre o texto torna-se um destaque real; fora dele, fica tinta."
+
+msgid "Shows what you'll highlight. Off is faster on slow readers."
+msgstr "Mostra o que vai destacar. Desligado é mais rápido em leitores lentos."
+
+msgid "Sized to the book's margin, clear of the text. Not for PDFs."
+msgstr "No tamanho da margem do livro, longe do texto. Não em PDFs."

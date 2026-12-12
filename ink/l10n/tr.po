@@ -540,10 +540,6 @@ msgstr "Bir defterin kullandığı dosya bu okuyucuda yok ve bulunamadı."
 msgid "A folder's notebooks are tabs beside their pages. Hold a tab to rename, colour or reorder it; hold a page to star, move or copy it."
 msgstr "Bir klasörün defterleri, sayfalarının yanında sekmeler olarak durur. Bir sekmeyi yeniden adlandırmak, renklendirmek veya sıralamak için basılı tutun; bir sayfayı yıldızlamak, taşımak veya kopyalamak için de basılı tutun."
 
-#: ink/reader/inkview.lua
-msgid "A highlighter stroke over text becomes the reader's own highlight of it, in the pen's colour: in your highlights list, and with the text at any font size. Over empty space it stays ink."
-msgstr "Metnin üzerindeki vurgulayıcı çizgisi, okuyucunun kendi vurgusu olur; kalemin renginde, vurgular listenizde ve metinle birlikte her yazı boyutunda durur. Boş alanda mürekkep olarak kalır."
-
 #: ink/guide.lua
 msgid "A highlighter stroke over text becomes the reader's own highlight. Run it into the bottom corner to go on over the page turn."
 msgstr "Metnin üstüne çekilen vurgulayıcı çizgisi okuyucunun kendi vurgusu olur. Sayfa dönünce devam etmek için alt köşeye kadar götür."
@@ -7080,10 +7076,6 @@ msgstr "Metin kutunun soluna kayar."
 msgid "The text moves to the right of the box."
 msgstr "Metin kutunun sağına kayar."
 
-#: ink/reader/inkview.lua
-msgid "The toolbar takes the width of the book's margin on its side, with its icons sized to it, so it stays clear of the text. Widen the margins in the reader's settings to give it more room. PDFs and comics keep the usual size."
-msgstr "Araç çubuğu, kendi yanındaki kitap kenar boşluğunun genişliğini alır ve simgeleri ona göre boyutlanır; böylece metinden uzak kalır. Daha fazla yer vermek için okuyucunun ayarlarında kenar boşluklarını genişletin. PDF'ler ve çizgi romanlar olağan boyutu korur."
-
 #: ink/view/trash.lua
 msgid "The trash is empty."
 msgstr "Çöp kutusu boş."
@@ -8198,3 +8190,12 @@ msgstr "Kitaba notlarının yanında yazmak için notları sağa ya da alta al (
 #: ink/actions.lua
 msgid "Add a page"
 msgstr "Sayfa ekle"
+
+msgid "Over text it makes a real highlight; elsewhere it stays ink."
+msgstr "Metnin üstünde gerçek vurgu olur; başka yerde mürekkep kalır."
+
+msgid "Shows what you'll highlight. Off is faster on slow readers."
+msgstr "Neyin vurgulanacağını gösterir. Kapalıyken yavaş cihazlarda daha hızlı."
+
+msgid "Sized to the book's margin, clear of the text. Not for PDFs."
+msgstr "Kitabın kenar boşluğuna göre, metinden uzak. PDF'lerde değil."

@@ -540,10 +540,6 @@ msgstr "Un fichier utilisé par un carnet n'est pas sur cette liseuse et reste i
 msgid "A folder's notebooks are tabs beside their pages. Hold a tab to rename, colour or reorder it; hold a page to star, move or copy it."
 msgstr "Les carnets d’un dossier sont des onglets à côté de leurs pages. Maintenez un onglet pour le renommer, le colorer ou le réordonner ; maintenez une page pour la marquer d’une étoile, la déplacer ou la copier."
 
-#: ink/reader/inkview.lua
-msgid "A highlighter stroke over text becomes the reader's own highlight of it, in the pen's colour: in your highlights list, and with the text at any font size. Over empty space it stays ink."
-msgstr "Un trait de surligneur sur du texte devient le surlignage propre du lecteur, dans la couleur du stylo : dans votre liste de surlignages, et avec le texte à toute taille de police. Sur un espace vide, il reste de l’encre."
-
 #: ink/guide.lua
 msgid "A highlighter stroke over text becomes the reader's own highlight. Run it into the bottom corner to go on over the page turn."
 msgstr "Un trait de surligneur sur du texte devient un surlignage de la liseuse. Menez-le au coin inférieur pour continuer après la page tournée."
@@ -7080,10 +7076,6 @@ msgstr "Le texte s'écarte à gauche du cadre."
 msgid "The text moves to the right of the box."
 msgstr "Le texte s'écarte à droite du cadre."
 
-#: ink/reader/inkview.lua
-msgid "The toolbar takes the width of the book's margin on its side, with its icons sized to it, so it stays clear of the text. Widen the margins in the reader's settings to give it more room. PDFs and comics keep the usual size."
-msgstr "La barre d’outils prend la largeur de la marge du livre de son côté, avec des icônes à l’échelle, pour rester à l’écart du texte. Élargissez les marges dans les réglages du lecteur pour lui donner plus de place. Les PDF et les bandes dessinées gardent la taille habituelle."
-
 #: ink/view/trash.lua
 msgid "The trash is empty."
 msgstr "La corbeille est vide."
@@ -8198,3 +8190,12 @@ msgstr "Pour écrire sur le livre à côté de ses notes, placez les notes à dr
 #: ink/actions.lua
 msgid "Add a page"
 msgstr "Ajouter une page"
+
+msgid "Over text it makes a real highlight; elsewhere it stays ink."
+msgstr "Sur du texte, il crée un vrai surlignage ; ailleurs, il reste encre."
+
+msgid "Shows what you'll highlight. Off is faster on slow readers."
+msgstr "Montre ce qui sera surligné. Désactivé, plus rapide sur liseuse lente."
+
+msgid "Sized to the book's margin, clear of the text. Not for PDFs."
+msgstr "À la taille de la marge, à l'écart du texte. Pas pour les PDF."

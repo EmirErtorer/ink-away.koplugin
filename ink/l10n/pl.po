@@ -540,10 +540,6 @@ msgstr "Plik używany przez notatnik nie znajduje się na tym czytniku i nie zos
 msgid "A folder's notebooks are tabs beside their pages. Hold a tab to rename, colour or reorder it; hold a page to star, move or copy it."
 msgstr "Notatniki folderu są zakładkami obok swoich stron. Przytrzymaj zakładkę, aby zmienić jej nazwę, kolor lub kolejność; przytrzymaj stronę, aby oznaczyć ją gwiazdką, przenieść lub skopiować."
 
-#: ink/reader/inkview.lua
-msgid "A highlighter stroke over text becomes the reader's own highlight of it, in the pen's colour: in your highlights list, and with the text at any font size. Over empty space it stays ink."
-msgstr "Kreska zakreślacza na tekście staje się własnym zakreśleniem czytnika, w kolorze pióra: trafia na listę zakreśleń i zostaje z tekstem przy każdym rozmiarze czcionki. Nad pustym miejscem pozostaje tuszem."
-
 #: ink/guide.lua
 msgid "A highlighter stroke over text becomes the reader's own highlight. Run it into the bottom corner to go on over the page turn."
 msgstr "Pociągnięcie zakreślaczem po tekście staje się zakreśleniem czytnika. Doprowadź je do dolnego rogu, by kontynuować po przewróceniu strony."
@@ -7080,10 +7076,6 @@ msgstr "Tekst odsuwa się na lewo od ramki."
 msgid "The text moves to the right of the box."
 msgstr "Tekst odsuwa się na prawo od ramki."
 
-#: ink/reader/inkview.lua
-msgid "The toolbar takes the width of the book's margin on its side, with its icons sized to it, so it stays clear of the text. Widen the margins in the reader's settings to give it more room. PDFs and comics keep the usual size."
-msgstr "Pasek narzędzi zajmuje szerokość marginesu książki po swojej stronie, a jego ikony są dopasowane, by nie zasłaniał tekstu. Poszerz marginesy w ustawieniach czytnika, aby dać mu więcej miejsca. Pliki PDF i komiksy zachowują zwykły rozmiar."
-
 #: ink/view/trash.lua
 msgid "The trash is empty."
 msgstr "Kosz jest pusty."
@@ -8198,3 +8190,12 @@ msgstr "Aby pisać w książce obok notatek, umieść notatki po prawej lub na d
 #: ink/actions.lua
 msgid "Add a page"
 msgstr "Dodaj stronę"
+
+msgid "Over text it makes a real highlight; elsewhere it stays ink."
+msgstr "Na tekście tworzy prawdziwe zaznaczenie, gdzie indziej zostaje tuszem."
+
+msgid "Shows what you'll highlight. Off is faster on slow readers."
+msgstr "Pokazuje, co zaznaczysz. Wyłączone działa szybciej na wolnych czytnikach."
+
+msgid "Sized to the book's margin, clear of the text. Not for PDFs."
+msgstr "Na szerokość marginesu, z dala od tekstu. Nie dla PDF."
