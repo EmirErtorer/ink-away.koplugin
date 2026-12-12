@@ -276,6 +276,57 @@ for _, wh in ipairs(SIZES) do
     view:onIaPanRelease(nil, pos(midx + 60, v.area_y + 430))
     local shp = view.canvas.ops[nb + 1]
     ok(shp and shp.shape == "triangle", tag .. ": triangle placed for editing")
+    ok(shp.dash == nil, tag .. ": its outline is one line")
+    -- a broken outline: picked in the Shapes sheet, kept by the shape, shown
+    -- while it is stretched, and with less ink than the whole line
+    do
+        local Shapes = require("ink/shapes")
+        view.shape, view.shape_dash = "line", "dash"
+        view:onIaTouch(nil, pos(midx - 200, v.area_y + 600))
+        view:onIaPan(nil, pos(midx + 200, v.area_y + 600))
+        ok(view.shape_preview and view.shape_preview.dash == "dash", tag .. ": a dashed line shows dashed while stretched")
+        view.shape_dash = nil   -- (changed meanwhile: the shape stays what it started as)
+        view:onIaPanRelease(nil, pos(midx + 200, v.area_y + 600))
+        local dl = view.canvas.ops[nb + 2]
+        ok(dl and dl.shape == "line" and dl.dash == "dash", tag .. ": and is kept dashed")
+        local function inked(op)
+            local n = 0
+            Shapes.render(op, function(_x, _y, len) n = n + len end)
+            return n
+        end
+        local whole = { kind = "shape", shape = "rect", width = 4, pts = { 0, 0, 300, 200 } }
+        local dashed = { kind = "shape", shape = "rect", width = 4, dash = "dash", pts = { 0, 0, 300, 200 } }
+        local dotted = { kind = "shape", shape = "rect", width = 4, dash = "dot", pts = { 0, 0, 300, 200 } }
+        local w, d, t = inked(whole), inked(dashed), inked(dotted)
+        ok(d > w * 0.4 and d < w * 0.8, tag .. ": dashes ink somewhat over half of the outline")
+        ok(t > w * 0.15 and t < d, tag .. ": dots less")
+        local both = { kind = "shape", shape = "rect", width = 4, dash = "dashdot", pts = { 0, 0, 300, 200 } }
+        ok(inked(both) > t and inked(both) < w * 0.8, tag .. ": a dash and a dot by turns, more than dots and less than the line")
+        both.dash = "nonsense"
+        ok(inked(both) == w, tag .. ": an outline unknown here is one line")
+        -- the Shapes sheet draws each to pick
+        view:openShapePicker()
+        local seen = {}
+        local function look(wd)
+            if type(wd) ~= "table" then return end
+            if wd.outline_kind then seen[wd.outline_kind] = wd end
+            for _i, c in ipairs(wd) do look(c) end
+        end
+        look(view._shape_dialog)
+        ok(seen.solid and seen.dash and seen.dot and seen.dashdot, tag .. ": the Shapes sheet shows each outline")
+        if seen.dashdot then seen.dashdot.callback() end
+        ok(view.shape_dash == "dashdot", tag .. ": and a tap picks one")
+        view.shape_dash = nil
+        if view._shape_dialog then view._shape_dialog:onCloseMenu() end
+        local big = { kind = "shape", shape = "line", width = 8, dash = "dash", pts = { 0, 0, 800, 0 } }
+        local small = { kind = "shape", shape = "line", width = 4, dash = "dash", pts = { 0, 0, 400, 0 } }
+        ok(math.abs(inked(big) / inked(small) - 4) < 0.5, tag .. ": the pattern grows with the line's width")
+        dashed.fill = true
+        ok(inked(dashed) > w * 5, tag .. ": a filled shape is filled, whatever its outline")
+        view.shape = "triangle"
+        view:undo()
+        ok(view.canvas:opCount() == nb + 1, tag .. ": (the line taken back)")
+    end
 
     view:setTool("pan")                              -- selection works in Pan mode
     view:onIaHold(nil, pos(midx, v.area_y + 400))   -- hold inside it
@@ -307,6 +358,13 @@ for _, wh in ipairs(SIZES) do
     ok(view.canvas.ops[ti].color[1] == 0x88, tag .. ": shape recoloured")
     view:selSetSize(9)
     ok(view.canvas.ops[ti].width == 9, tag .. ": shape line size changed")
+    view:selSetDash("dot")
+    ok(view.canvas.ops[ti].dash == "dot", tag .. ": shape outline made dotted")
+    view:openSelectionMenu("outline")
+    ok(view._sel_dialog and findButton(view._sel_dialog, "Back"), tag .. ": Outline shows its styles in the menu")
+    view:selSetDash(nil)
+    ok(view.canvas.ops[ti].dash == nil, tag .. ": and one line again")
+    view:openSelectionMenu()
     view:selSetOpacity(50)
     ok(view.canvas.ops[ti].alpha == math.floor(50 / 100 * 255 + 0.5), tag .. ": shape opacity changed")
 
@@ -7664,6 +7722,21 @@ do
     Updater.offers, Updater.busy, Updater.installed = was_offers, was_busy, was_inst
     package.loaded["ui/network/manager"] = was_net
     UIManager.reset()
+end
+
+-- a selection's menu keeps off the selection where it can
+do
+    local IconMenu = require("ink/ui/iconmenu")
+    local function at(y, h, menu_h)
+        return IconMenu.beside({ y = y, h = h, gap = 56, top = 130 }, menu_h, 2480, 4)
+    end
+    ok(at(1500, 300, 800) == 1500 - 56 - 800, "menu: above the selection when there is room")
+    ok(at(400, 300, 800) == 400 + 300 + 56, "menu: else below it")
+    ok(at(1270, 390, 1100) == 1270 - 4 - 1100, "menu: with no room for the gap, close against it")
+    local y = at(1400, 400, 1300)
+    ok(y == 130, "menu: with no room at all, at the top when the selection is low")
+    y = at(700, 500, 1500)
+    ok(y == 2480 - 1500 - 4 and y > 700, "menu: and at the foot when it is high")
 end
 
 print(("view: %d checks, %d failures"):format(checks, failures))

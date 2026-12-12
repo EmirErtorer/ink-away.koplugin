@@ -163,6 +163,48 @@ function Shapes.outlines(op)
     return out
 end
 
+-- A broken outline (op.dash): "dash" strokes it in dashes, "dot" in dots and
+-- "dashdot" in a dash and a dot by turns. Each pattern is lengths in line
+-- widths, inked and not by turns (an inked length of none is a dot), measured
+-- between the round ends, so a shape looks the same at any zoom and in the
+-- preview drawn while it is stretched.
+Shapes.DASHES = { "dash", "dot", "dashdot" }
+local PATTERNS = {
+    dash = { 3, 4 },
+    dot = { 0, 3 },
+    dashdot = { 4, 3, 0, 3 },
+}
+
+local function broken(line, r, put, pat)
+    local u = max(2 * r, 2)
+    local k, left = 1, pat[1] * u     -- the part of the pattern in hand, and what is left of it
+    local piece = { line[1], line[2] }
+    local function nextPart(x, y)
+        if k % 2 == 1 then Raster.path(piece, r, put); piece = nil end
+        k = k % #pat + 1
+        left = pat[k] * u
+        if k % 2 == 1 then piece = { x, y } end
+    end
+    if left == 0 then nextPart(line[1], line[2]) end   -- (it starts with a dot)
+    for i = 2, floor(#line / 2) do
+        local ax, ay, bx, by = line[2 * i - 3], line[2 * i - 2], line[2 * i - 1], line[2 * i]
+        local dx, dy = bx - ax, by - ay
+        local len = sqrt(dx * dx + dy * dy)
+        local done = 0
+        while len - done > 1e-6 do
+            local go = min(left, len - done)
+            done, left = done + go, left - go
+            local x, y = ax + dx * done / len, ay + dy * done / len
+            if piece then piece[#piece + 1] = x; piece[#piece + 1] = y end
+            if left <= 1e-9 then
+                nextPart(x, y)
+                if left == 0 then nextPart(x, y) end   -- (a dot, where the gap ended)
+            end
+        end
+    end
+    if piece then Raster.path(piece, r, put) end
+end
+
 -- Render a shape op with the given span writer.
 function Shapes.render(op, put)
     local poly, closed = boundary(op)
@@ -178,7 +220,12 @@ function Shapes.render(op, put)
             line[#line + 1] = poly[1]
             line[#line + 1] = poly[2]
         end
-        Raster.path(line, r, put)
+        local pat = op.dash and PATTERNS[op.dash]
+        if pat then
+            broken(line, r, put, pat)
+        else
+            Raster.path(line, r, put)
+        end
         for _, s in ipairs(arrowSegs(op, poly)) do Raster.path(s, r, put) end
     end
 end

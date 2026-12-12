@@ -114,6 +114,11 @@ versions marked *Prerelease* were test builds.
   and exported pages take each page's own size. Not for a notebook on an
   imported PDF nor a deck of cards.
 
+- Dashed, dotted and dash-dot outlines for shapes: lines, arrows, curves and
+  the outlines of closed shapes. Pick one in the Shapes sheet from samples
+  drawn as the shape will have them, or with Outline in the selection's menu
+  for shapes already drawn.
+
 ### Fixed
 
 - A crash tapping the back arrow in a library grid right after going back to the

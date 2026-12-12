@@ -5164,6 +5164,11 @@ msgstr ""
 msgid "Other boards…"
 msgstr ""
 
+#: ink/view/selection.lua
+#: ink/view/sheetkit.lua
+msgid "Outline"
+msgstr ""
+
 #: ink/view/images.lua
 msgid "Outline part of the page and copy it. Paste it with the lasso."
 msgstr ""

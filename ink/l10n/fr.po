@@ -4971,6 +4971,11 @@ msgstr "Nom de l’ornement"
 msgid "Other boards…"
 msgstr "Autres tableaux…"
 
+#: ink/view/selection.lua
+#: ink/view/sheetkit.lua
+msgid "Outline"
+msgstr "Contour"
+
 #: ink/view/images.lua
 msgid "Outline part of the page and copy it. Paste it with the lasso."
 msgstr "Délimite une partie de la page et copie-la. Colle-la avec le lasso."

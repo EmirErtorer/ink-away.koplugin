@@ -633,6 +633,14 @@ function InkAwayView:selSetSize(w)
     end)
 end
 
+-- Give the selected shapes' outlines a style: a dash name, or nil for one line
+-- (a filled shape has no outline to break).
+function InkAwayView:selSetDash(dash)
+    self:transformSelection(function(op)
+        if op.kind == "shape" and not op.fill then op.dash = dash end
+    end)
+end
+
 -- A quarter turn clockwise about the middle of the selection.
 function InkAwayView:selTurn90()
     local b = self.selection and self.selection.bbox
@@ -857,6 +865,14 @@ function InkAwayView:openSelectionMenu(panel)
                 if #tiles == per then add(row(tiles)); tiles = {} end
             end
             if #tiles > 0 then add(row(tiles)) end
+        elseif panel == "outline" then
+            local current = "solid"
+            for _i, op in ipairs(self:selectionOps()) do
+                if op.kind == "shape" and not op.fill then current = op.dash or "solid"; break end
+            end
+            add(self:outlinePicker(current, content_w, function(v)
+                    self:selSetDash((v ~= "solid") and v or nil); again("outline")
+                end))
         elseif panel == "opacity" or panel == "size" then
             local first
             for _, op in ipairs(self:selectionOps()) do
@@ -911,6 +927,14 @@ function InkAwayView:openSelectionMenu(panel)
                 if k.ink + k.shape > 0 then style[#style + 1] = act(_("Size"), function() again("size") end) end
                 add(row(style))
             end
+            -- (Outline shares a row with the link button where there is one, as
+            -- every row more makes the menu likelier to lie over the selection)
+            local outline_w = content_w
+            local linkable = (k.link or 0) == 0 and not self.reader_mode
+            if linkable then outline_w = math.floor((content_w - gap) / 2) end
+            local outline = k.shape > 0 and self:actionButton(_("Outline"), outline_w,
+                function() again("outline") end, false, "small")
+            if outline and not linkable then add(outline) end
             if (k.link or 0) > 0 then
                 add(row({ act(_("Change link\u{2026}"), function() self:selLink() end),
                           act(_("Go to link"), function()
@@ -919,8 +943,9 @@ function InkAwayView:openSelectionMenu(panel)
                           end),
                           act(_("Remove link"), function() self:selUnlink() end) }))
             elseif not self.reader_mode then   -- over a book there are no pages to link to
-                add(self:actionButton(_("Link to page\u{2026}"), content_w, function() self:selLink() end,
-                    false, "small", "link"))
+                local link = self:actionButton(_("Link to page\u{2026}"), outline and outline_w or content_w,
+                    function() self:selLink() end, false, "small", "link")
+                add(outline and row({ outline, link }) or link)
             end
             if self:canPinSelection() then
                 local pinned = self:selectionPinned()

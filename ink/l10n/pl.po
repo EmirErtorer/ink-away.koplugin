@@ -4971,6 +4971,11 @@ msgstr "Nazwa ozdoby"
 msgid "Other boards…"
 msgstr "Inne tablice…"
 
+#: ink/view/selection.lua
+#: ink/view/sheetkit.lua
+msgid "Outline"
+msgstr "Kontur"
+
 #: ink/view/images.lua
 msgid "Outline part of the page and copy it. Paste it with the lasso."
 msgstr "Zaznacz fragment strony i skopiuj go. Wklej go lassem."

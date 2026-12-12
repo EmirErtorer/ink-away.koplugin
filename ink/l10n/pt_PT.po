@@ -4971,6 +4971,11 @@ msgstr "Nome do ornamento"
 msgid "Other boards…"
 msgstr "Outros quadros…"
 
+#: ink/view/selection.lua
+#: ink/view/sheetkit.lua
+msgid "Outline"
+msgstr "Contorno"
+
 #: ink/view/images.lua
 msgid "Outline part of the page and copy it. Paste it with the lasso."
 msgstr "Marca uma parte da página e copia. Cola com o laço."

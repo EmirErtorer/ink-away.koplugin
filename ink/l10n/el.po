@@ -4971,6 +4971,11 @@ msgstr "Όνομα στολιδιού"
 msgid "Other boards…"
 msgstr "Άλλοι πίνακες…"
 
+#: ink/view/selection.lua
+#: ink/view/sheetkit.lua
+msgid "Outline"
+msgstr "Περίγραμμα"
+
 #: ink/view/images.lua
 msgid "Outline part of the page and copy it. Paste it with the lasso."
 msgstr "Σημείωσε ένα μέρος της σελίδας και αντίγραψέ το. Επικόλλησέ το με το λάσο."

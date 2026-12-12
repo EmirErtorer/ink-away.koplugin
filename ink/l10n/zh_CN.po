@@ -4971,6 +4971,11 @@ msgstr "装饰名称"
 msgid "Other boards…"
 msgstr "其他看板…"
 
+#: ink/view/selection.lua
+#: ink/view/sheetkit.lua
+msgid "Outline"
+msgstr "轮廓"
+
 #: ink/view/images.lua
 msgid "Outline part of the page and copy it. Paste it with the lasso."
 msgstr "圈选页面区域复制，使用套索工具粘贴。"

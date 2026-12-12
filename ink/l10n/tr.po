@@ -4971,6 +4971,11 @@ msgstr "Süs adı"
 msgid "Other boards…"
 msgstr "Diğer panolar…"
 
+#: ink/view/selection.lua
+#: ink/view/sheetkit.lua
+msgid "Outline"
+msgstr "Kenar çizgisi"
+
 #: ink/view/images.lua
 msgid "Outline part of the page and copy it. Paste it with the lasso."
 msgstr "Sayfanın bir bölümünü çerçeveleyip kopyala. Kement ile yapıştır."

@@ -4971,6 +4971,11 @@ msgstr "Ornamentname"
 msgid "Other boards…"
 msgstr "Andere Pinnwände…"
 
+#: ink/view/selection.lua
+#: ink/view/sheetkit.lua
+msgid "Outline"
+msgstr "Umriss"
+
 #: ink/view/images.lua
 msgid "Outline part of the page and copy it. Paste it with the lasso."
 msgstr "Markiere einen Teil der Seite und kopiere ihn. Füge ihn mit dem Lasso ein."
