@@ -351,10 +351,20 @@ end
 -- Drawing
 ------------------------------------------------------------------------------
 
+-- A book's authors on one line ("A, B"), or nil.
+local function authorsOf(src)
+    local a = src and src.authors
+    if type(a) == "table" then a = table.concat(a, ", ") end
+    if type(a) ~= "string" then return nil end
+    a = a:gsub("%s*\n%s*", ", "):gsub("^%s+", ""):gsub("%s+$", "")
+    return a ~= "" and a or nil
+end
+
 function Browser:title()
     if self.scope == "all" then return _("Annotations"), nil end
     local src = self.sources[1]
-    return _("Annotations"), src and src.title
+    local by = authorsOf(src)
+    return _("Annotations"), src and (by and (src.title .. "  \u{00B7}  " .. by) or src.title)
 end
 
 function Browser:draw(bb, x, y, keeps)
@@ -422,7 +432,14 @@ function Browser:drawHead(bb, x, y, w, b)
         end
         local count = n == 1 and _("1 annotation") or string.format(_("%d annotations"), n)
         local cw = Look.textWidth(count, 13)
-        tw = Look.text(bb, b.head, x, cy, 17, Look.BLACK, { bold = true, max_w = w - cw - S(24) })
+        local room = w - cw - S(24)
+        local by = authorsOf(b.src)
+        -- the title, then its author, muted (the title first gets the room)
+        local by_w = by and min(Look.textWidth(by, 14) + S(14), floor(room * 0.4)) or 0
+        tw = Look.text(bb, b.head, x, cy, 17, Look.BLACK, { bold = true, max_w = room - by_w })
+        if by and room - tw > S(60) then
+            Look.text(bb, by, x + tw + S(14), cy + S(1), 14, Look.MUTED, { max_w = room - tw - S(14) })
+        end
         Look.text(bb, count, x + w, cy, 13, Look.MUTED, { align = "right" })
     else
         tw = Look.text(bb, b.head, x, cy, 16, Look.BLACK, { bold = true, max_w = w })
@@ -1161,7 +1178,7 @@ function Browser:drawBooks(bb, x, y, keeps)
     local cols = max(3, min(6, floor((sw - 2 * pad + gap) / (S(120) + gap))))
     local cell_w = floor((sw - 2 * pad - (cols - 1) * gap) / cols)
     local cover_h = floor(cell_w * 1.45)
-    local cap_h = S(58)
+    local cap_h = S(80)   -- (its title on two lines, its author, its count)
     local avail = (sh - S(62)) - y
     local rows = max(1, floor((avail + gap) / (cover_h + cap_h + gap)))
     if rows * (cover_h + cap_h + gap) - gap > avail then
@@ -1209,7 +1226,9 @@ function Browser:drawBook(bb, x, y, w, h, src, keeps)
     Look.textBox(bb, src.title or "", x, ty, w, S(36), 13, Look.BLACK, { bold = true })
     local n = src.count or 0
     local count = n == 1 and _("1 annotation") or string.format(_("%d annotations"), n)
-    Look.text(bb, count, x, ty + S(44), 12, Look.MUTED, { max_w = w })
+    local by = authorsOf(src)
+    if by then Look.text(bb, by, x, ty + S(46), 12, Look.BLACK, { max_w = w }) end
+    Look.text(bb, count, x, ty + (by and S(68) or S(46)), 12, Look.MUTED, { max_w = w })
 end
 
 -- A book chosen on the Books tab: its annotations, by chapter, with a way back.
