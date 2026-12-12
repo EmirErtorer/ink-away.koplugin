@@ -93,6 +93,18 @@ do
     ok(#out == 0 and #missing == 3, "reconcile: a book with annotations split by colour is grouped again")
 end
 
+-- families of the magentas: plum and violet are purple, a bright one pink, a
+-- dark crimson still red
+do
+    local function fam(c) return AnnIndex.family(AnnIndex.colourKey(c)) end
+    ok(fam({ 0x8e, 0x2e, 0x6b }) == "purple", "family: a plum pen is purple (" .. fam({ 0x8e, 0x2e, 0x6b }) .. ")")
+    ok(fam({ 140, 50, 100 }) == "purple", "family: another plum is purple")
+    ok(fam({ 120, 40, 140 }) == "purple", "family: a violet is purple (" .. fam({ 120, 40, 140 }) .. ")")
+    ok(fam({ 0x80, 0x00, 0xB0 }) == "purple", "family: the palette's Purple is purple")
+    ok(fam({ 240, 100, 180 }) == "pink" and fam({ 0xF4, 0x8F, 0xB1 }) == "pink", "family: bright magentas are pink")
+    ok(fam({ 150, 20, 30 }) == "red" and fam({ 190, 50, 50 }) == "red", "family: dark reds stay red")
+end
+
 -- an entry: its box, kinds, colours, the offsets that put each item back
 do
     local items = {

@@ -491,17 +491,31 @@ function Browser:drawCard(bb, x, y, g, e, keeps, row_h)
     elseif not isPassage(e) and line2 and line2 ~= "" then
         line2 = "\u{201C}" .. line2 .. "\u{201D}"
     end
-    local dots = e.cols or {}
-    local dots_w = min(#dots, 4) * S(16)
+    -- its colours as dots: those the colour filter picked first, at most four,
+    -- else three and how many more ("+297")
+    local dots = {}
+    for _i, c in ipairs(e.cols or {}) do
+        if self.colour and AnnIndex.colourIs(c, self.colour) then dots[#dots + 1] = c end
+    end
+    for _i, c in ipairs(e.cols or {}) do
+        if not (self.colour and AnnIndex.colourIs(c, self.colour)) then dots[#dots + 1] = c end
+    end
+    local more = #dots > 4 and ("+" .. (#dots - 3)) or nil
+    local n_dots = more and 3 or #dots
+    local more_w = more and (Look.textWidth(more, 11, true) + S(4)) or 0
+    local dots_w = n_dots * S(16) + more_w
     if quote then
         Look.textBox(bb, "\u{201C}" .. e.words .. "\u{201D}", x + S(12), ty - S(10), w - S(24) - dots_w,
             g.cap_h - S(14), 12, Look.BLACK)
     else
         Look.text(bb, line1, x + S(12), ty, 13, Look.BLACK, { bold = e.ch ~= nil and line1 == e.ch, max_w = w - S(24) - dots_w })
     end
-    for i = 1, min(#dots, 4) do
-        local c = dots[i]
-        local cx = x + w - S(14) - (i - 1) * S(16)
+    if more then
+        Look.text(bb, more, x + w - S(10) - more_w + S(4), ty, 11, Look.MUTED, { bold = true })
+    end
+    for i = 1, n_dots do
+        local c = dots[n_dots - i + 1]   -- (right to left, so the first is leftmost)
+        local cx = x + w - S(14) - more_w - (i - 1) * S(16)
         local rgb = { tonumber(c:sub(1, 2), 16), tonumber(c:sub(3, 4), 16), tonumber(c:sub(5, 6), 16) }
         local col = Look.colour(rgb)
         Look.disc(bb, cx, ty, S(6), col.fill, col.chromatic)

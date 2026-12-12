@@ -136,14 +136,15 @@ function AnnIndex.family(hex)
     elseif hi == g then h = (b - r) / d + 2
     else h = (r - g) / d + 4 end
     h = h * 60
-    if h < 15 or h >= 330 then return (hi < 0.6 and s < 0.75) and "brown" or "red" end
+    if h < 15 or h >= 340 then return (hi < 0.6 and s < 0.75) and "brown" or "red" end
     if h < 42 then return hi < 0.7 and "brown" or "orange" end
     if h < 70 then return "yellow" end
     if h < 160 then return "green" end
     if h < 200 then return "teal" end
     if h < 255 then return "blue" end
     if h < 290 then return "purple" end
-    return "pink"
+    -- magenta: a dark one (plum, violet) reads as purple, a bright one as pink
+    return hi < 0.65 and "purple" or "pink"
 end
 
 -- Does colour "rrggbb" match `want`: a colour, or "family:<name>"?
