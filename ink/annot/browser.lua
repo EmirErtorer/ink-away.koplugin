@@ -330,7 +330,9 @@ function Browser:drawCard(bb, x, y, g, e, keeps)
     local line1, line2 = e.ch, e.words
     -- (under its chapter's heading, the chapter again would only repeat it: the
     --  words it is on, on two lines)
-    local quote = self.scope ~= "all" and e.ch and e.ch ~= "" and e.words and e.words ~= ""
+    -- (and a book without chapters: its words alone, on two lines too)
+    local no_ch = not e.ch or e.ch == ""
+    local quote = (no_ch or self.scope ~= "all") and e.words and e.words ~= ""
     if quote then line1 = nil
     elseif not line1 or line1 == "" then
         -- (a book without chapters: its words alone)
