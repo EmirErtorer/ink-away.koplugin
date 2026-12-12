@@ -588,7 +588,21 @@ end
 -- over it was laid out for the old size, so it closes, keeping everything.
 function InkAway:onSetDimensions()
     -- (not when Ink Away lays the book out beside its notes itself: Book:setReaderArea)
-    if self.book and not self.book._setting_area then self.book:closeViews() end
+    local book = self.book
+    if not book or book._setting_area then return end
+    -- notes beside the book come back beside it, laid out for the turned screen
+    local nv = book._notes_view
+    local split = nv and nv.split and not nv.highlight
+    book:closeViews()
+    if split and not self._split_back then
+        self._split_back = true
+        UIManager:scheduleIn(0.5, function()
+            self._split_back = nil
+            if self.book == book and self.ui and self.ui.document and not book._notes_view and not book._view then
+                book:openNotes(nil, true)
+            end
+        end)
+    end
 end
 
 -- Cloud sync, for a book: newer ink from the other readers (a few seconds at most,
