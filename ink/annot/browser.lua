@@ -118,6 +118,22 @@ local Browser = Base:extend{
     no_hold_tap = true,
 }
 
+-- Ink Away's own sheets (lists, questions, a line to type), as the quick menu
+-- shows them over a book: a stand-in view that has the sheet methods.
+function Browser:sheets()
+    if not self._sheets then
+        self._sheets = require("ink/launcher").newHost()
+        pcall(self._sheets.ensureUserIcons, self._sheets)
+    end
+    return self._sheets
+end
+
+function Browser:onCloseWidget()
+    local h = self._sheets
+    for field in pairs(h and h._sheet_fields or {}) do pcall(h.closeSheet, h, field) end
+    return Base.onCloseWidget(self)
+end
+
 function Browser:setup()
     self.host = self.host or Host
     self.thumbs = {}
@@ -876,16 +892,13 @@ end
 -- A list to choose one from: "All ..." first, then each with its count; the one
 -- chosen is ticked.
 function Browser:pickMenu(title, all_label, items, current, choose)
-    local ButtonDialog = require("ui/widget/buttondialog")
-    local dlg
     local function row(label, value)
-        return { { text = (current == value and "\u{2713} " or "") .. label, align = "left",
-            callback = function() UIManager:close(dlg); choose(value) end } }
+        return { label = (current == value and "\u{2713} " or "") .. label, dark = current == value,
+            cb = function() choose(value) end }
     end
-    local buttons = { row(all_label, nil) }
-    for _i, it in ipairs(items) do buttons[#buttons + 1] = row(string.format("%s  (%d)", it[2], it[3]), it[1]) end
-    dlg = ButtonDialog:new{ title = title, title_align = "left", buttons = buttons }
-    UIManager:show(dlg)
+    local list = { row(all_label, nil) }
+    for _i, it in ipairs(items) do list[#list + 1] = row(string.format("%s  (%d)", it[2], it[3]), it[1]) end
+    self:sheets():chooseFromList{ title = title, items = list, field = "_annot_pick" }
 end
 
 function Browser:brushMenu()
@@ -963,56 +976,45 @@ function Browser:setScope(scope)
 end
 
 function Browser:askSearch()
-    local InputDialog = require("ui/widget/inputdialog")
-    local dlg
-    dlg = InputDialog:new{
+    self:sheets():promptText{
         title = _("Search your annotations"),
         input = self.query or "",
-        input_hint = _("Words of the book, or a chapter"),
-        buttons = { {
-            { text = _("Cancel"), id = "close", callback = function() UIManager:close(dlg) end },
-            { text = _("Search"), is_enter_default = true, callback = function()
-                local q = dlg:getInputText()
-                UIManager:close(dlg)
-                self.query = (q and q:match("%S")) and q:gsub("^%s+", ""):gsub("%s+$", "") or nil
-                self.page = 1
-                -- (from the Books tab: the search is of every annotation)
-                if self.scope == "all" and self.tab == "books" and self.query then
-                    self.tab = "cards"
-                    self:load()
-                end
-                self:refresh()
-            end },
-        } },
+        hint = _("Words of the book, or a chapter"),
+        ok_text = _("Search"),
+        field = "_annot_search",
+        on_ok = function(q)
+            self.query = (q and q:match("%S")) and q:gsub("^%s+", ""):gsub("%s+$", "") or nil
+            self.page = 1
+            -- (from the Books tab: the search is of every annotation)
+            if self.scope == "all" and self.tab == "books" and self.query then
+                self.tab = "cards"
+                self:load()
+            end
+            self:refresh()
+        end,
     }
-    UIManager:show(dlg)
-    dlg:onShowKeyboard()
 end
 
 -- How the previews look: ink only, or ink over the book (and what that costs).
 function Browser:previewSheet()
-    local ButtonDialog = require("ui/widget/buttondialog")
     local on = setting(CROPS_KEY) and true or false
-    local dlg
     local function pick(v)
-        UIManager:close(dlg)
         if v ~= on then
             G_reader_settings:saveSetting(CROPS_KEY, v or nil)
             self:freeThumbs()
             self:refresh()
         end
     end
-    dlg = ButtonDialog:new{
-        title = _("Card previews") .. "\n\n"
-            .. _("Ink only: just your ink. Opens at once.") .. "\n"
+    self:sheets():chooseFromList{
+        title = _("Card previews"),
+        note = _("Ink only: just your ink. Opens at once.") .. "\n"
             .. _("Ink over the book: your ink on its page (a small picture kept for each)."),
-        title_align = "left",
-        buttons = {
-            { { text = (on and "" or "\u{2713} ") .. _("Ink only"), callback = function() pick(false) end } },
-            { { text = (on and "\u{2713} " or "") .. _("Ink over the book"), callback = function() pick(true) end } },
+        field = "_annot_preview",
+        items = {
+            { label = (on and "" or "\u{2713} ") .. _("Ink only"), dark = not on, cb = function() pick(false) end },
+            { label = (on and "\u{2713} " or "") .. _("Ink over the book"), dark = on, cb = function() pick(true) end },
         },
     }
-    UIManager:show(dlg)
 end
 
 -- Go to an annotation: in the book open, or opening its book.
@@ -1028,30 +1030,23 @@ function Browser:goTo(e)
 end
 
 function Browser:cardMenu(e)
-    local ButtonDialog = require("ui/widget/buttondialog")
-    local dlg
     local page = e.src:pageOf(e)
     local title = e.ch or e.src.title
     if page then title = (title and (title .. " \u{00B7} ") or "") .. string.format(_("p. %d"), page) end
-    dlg = ButtonDialog:new{
-        title = title,
-        buttons = {
-            { { text = _("Go to the annotation"), callback = function() UIManager:close(dlg); self:goTo(e) end } },
-            not e.kohl and { { text = _("Delete the annotation"), callback = function()
-                UIManager:close(dlg)
-                self:confirmDelete(e)
-            end } } or nil,
-        },
-    }
-    UIManager:show(dlg)
+    local items = { { label = _("Go to the annotation"), cb = function() self:goTo(e) end } }
+    if not e.kohl then
+        items[2] = { label = _("Delete the annotation"), cb = function() self:confirmDelete(e) end }
+    end
+    self:sheets():chooseFromList{ title = title or _("Annotations"), items = items, field = "_annot_card" }
 end
 
 function Browser:confirmDelete(e)
-    local ConfirmBox = require("ui/widget/confirmbox")
-    UIManager:show(ConfirmBox:new{
+    self:sheets():ask{
+        title = _("Delete the annotation"),
         text = _("Delete this annotation? Its ink is removed from the book's pages."),
         ok_text = _("Delete"),
-        ok_callback = function()
+        field = "_annot_delete",
+        on_ok = function()
             local ok, done = pcall(e.src.delete, e.src, e)
             if not (ok and done) then
                 require("ink/view").tellAnywhere(_("The annotation could not be deleted."))
@@ -1061,7 +1056,7 @@ function Browser:confirmDelete(e)
             self:load()
             self:refresh()
         end,
-    })
+    }
 end
 
 ------------------------------------------------------------------------------
