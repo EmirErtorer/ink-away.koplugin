@@ -150,6 +150,13 @@ function InkAwayView:rebuildSheet(field)
     return false
 end
 
+-- The icon a Button is built with when its label is swapped for our own widget
+-- straight after. It is one Ink Away always copies to the icons folder, and at
+-- least 16 px: when an icon cannot be drawn KOReader paints a checkerboard with
+-- squares a sixteenth of its size, and under 16 px that size is 0 and its loop
+-- never ends (#122, a Kobo whose own "icon not found" picture fails to draw).
+local PLACEHOLDER, PLACEHOLDER_SIZE = "inkaway.pen", 16
+
 -- Show `widget` in place of a Button's own label.
 function InkAwayView:setButtonLabel(button, widget)
     if button.label_container then
@@ -162,7 +169,7 @@ end
 -- as an icon button: the tap highlight then inverts the whole button instead of
 -- reading a label colour.
 function InkAwayView:accentButton(w, h, radius, content, cb, hold_cb)
-    local b = Button:new{ icon = "inkaway.pen", icon_width = 1, icon_height = 1,
+    local b = Button:new{ icon = PLACEHOLDER, icon_width = PLACEHOLDER_SIZE, icon_height = PLACEHOLDER_SIZE,
         width = w, height = h, bordersize = 0, radius = radius, background = WHITE,
         margin = 0, padding = 0, callback = cb, hold_callback = hold_cb, show_parent = self }
     local dimen = Geom:new{ w = w, h = h }
@@ -258,7 +265,7 @@ function InkAwayView:actionTile(icon, title, note, w, cb, hold_cb, glyph, style)
         row[#row + 1] = HorizontalSpan:new{ width = pad }
     end
     if a.chromatic and not quiet then return self:accentButton(w, h, Screen:scaleBySize(16), row, cb, hold_cb) end
-    local b = Button:new{ icon = "inkaway." .. icon, icon_width = 1, icon_height = 1,
+    local b = Button:new{ icon = PLACEHOLDER, icon_width = PLACEHOLDER_SIZE, icon_height = PLACEHOLDER_SIZE,
         width = w, height = h, bordersize = 0, radius = Screen:scaleBySize(16), background = quiet and TILE_BG or a.fill,
         margin = 0, padding = 0, callback = cb, hold_callback = hold_cb, show_parent = self }
     self:setButtonLabel(b, row)
