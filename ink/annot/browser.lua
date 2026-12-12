@@ -414,7 +414,12 @@ function Browser:drawHead(bb, x, y, w, b)
     local cy = y + floor(b.h / 2) + S(2)
     local tw
     if b.src then
+        -- (how many of the book's are shown: with a filter on, those it lets through)
         local n = b.src.count or 0
+        if self:filtered() then
+            n = 0
+            for _i, e in ipairs(self:shown()) do if e.src == b.src then n = n + 1 end end
+        end
         local count = n == 1 and _("1 annotation") or string.format(_("%d annotations"), n)
         local cw = Look.textWidth(count, 13)
         tw = Look.text(bb, b.head, x, cy, 17, Look.BLACK, { bold = true, max_w = w - cw - S(24) })
@@ -545,18 +550,20 @@ function Browser:drawPassageCard(bb, x, y, g, e, keeps, row_h)
         Look.rounded(bb, x + w - S(12) - pw, y + S(12), pw, S(26), S(13), Look.PANEL)
         Look.text(bb, label, x + w - S(12) - pw / 2, y + S(25), 12, Look.BLACK, { align = "center", bold = true })
     end
-    -- (under its chapter's heading: the day; of every book: the book, and its
-    --  chapter and the day at the bottom)
+    -- (under its chapter's heading: the day; of every book, under the book's
+    --  heading: its chapter, and the day at the bottom)
+    local cx_left = x + w - S(12) - pw - (pw > 0 and S(8) or 0) - Look.pillWidth(_("Copy"), 12, S(64))
     local day = e.dt and tostring(e.dt):sub(1, 10) or nil
     local where = day
     local foot = {}
-    if self.scope == "all" then
-        where = e.src.title
-        if e.ch and e.ch ~= "" then foot[#foot + 1] = e.ch end
+    local has_ch = self.scope == "all" and e.ch and e.ch ~= ""
+    if has_ch then
+        where = e.ch
         foot[#foot + 1] = day
     end
     if where and where ~= "" then
-        Look.text(bb, where, ix, y + S(25), 12, Look.MUTED, { bold = self.scope == "all", max_w = iw - pw - S(8) })
+        Look.text(bb, where, ix, y + S(25), 12, has_ch and Look.BLACK or Look.MUTED,
+            { bold = has_ch, max_w = cx_left - ix - S(8) })
     end
     local note = e.note and e.note ~= "" and e.note or nil
     local fy = y + h - S(4) - S(24)
@@ -640,7 +647,7 @@ function Browser:passageHeight(e, g)
     local n = #self:wrapPassage(e, g.cell_w - S(36), PASSAGE_PT, PASSAGE_LINES)
     local h = S(48) + n * self:passageLine(PASSAGE_PT) + S(14)
     if e.note and e.note ~= "" then h = h + S(26) end
-    if self.scope == "all" then h = h + S(26) end
+    if self.scope == "all" and e.ch and e.ch ~= "" then h = h + S(26) end
     return h + S(14)
 end
 
