@@ -8240,7 +8240,6 @@ msgstr "Dopasowanie"
 msgid "Larger"
 msgstr "Większe"
 
-
 msgid "Next to the notes"
 msgstr "Obok notatek"
 
@@ -8322,9 +8321,6 @@ msgstr "Karteczki samoprzylepne"
 msgid "Search your annotations"
 msgstr "Szukaj w adnotacjach"
 
-msgid "Show all"
-msgstr "Pokaż wszystkie"
-
 msgid "Some books have ink not listed yet. Open them once to list it."
 msgstr "Niektóre książki mają atrament, którego jeszcze nie wymieniono. Otwórz je raz, aby go wymienić."
 
@@ -8393,3 +8389,20 @@ msgstr "Atrament na książce: twój atrament na jego stronie (dla każdej zacho
 
 msgid "The book and its notes on one screen"
 msgstr "Książka i jej notatki na jednym ekranie"
+msgid "Reset filters"
+msgstr "Wyczyść filtry"
+
+msgid "All pens"
+msgstr "Wszystkie pióra"
+
+msgid "All chapters"
+msgstr "Wszystkie rozdziały"
+
+msgid "No chapter"
+msgstr "Bez rozdziału"
+
+msgid "Written with"
+msgstr "Czym napisane"
+
+msgid "Chapter"
+msgstr "Rozdział"

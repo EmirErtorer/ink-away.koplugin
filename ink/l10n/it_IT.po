@@ -8240,7 +8240,6 @@ msgstr "Adatta"
 msgid "Larger"
 msgstr "Più grande"
 
-
 msgid "Next to the notes"
 msgstr "Accanto alle note"
 
@@ -8322,9 +8321,6 @@ msgstr "Post-it"
 msgid "Search your annotations"
 msgstr "Cerca nelle annotazioni"
 
-msgid "Show all"
-msgstr "Mostra tutto"
-
 msgid "Some books have ink not listed yet. Open them once to list it."
 msgstr "Alcuni libri hanno inchiostro non ancora elencato. Aprili una volta per elencarlo."
 
@@ -8393,3 +8389,20 @@ msgstr "Inchiostro sul libro: il tuo inchiostro sulla sua pagina (si tiene una p
 
 msgid "The book and its notes on one screen"
 msgstr "Il libro e le sue note in un'unica schermata"
+msgid "Reset filters"
+msgstr "Azzera filtri"
+
+msgid "All pens"
+msgstr "Tutte le penne"
+
+msgid "All chapters"
+msgstr "Tutti i capitoli"
+
+msgid "No chapter"
+msgstr "Senza capitolo"
+
+msgid "Written with"
+msgstr "Scritto con"
+
+msgid "Chapter"
+msgstr "Capitolo"

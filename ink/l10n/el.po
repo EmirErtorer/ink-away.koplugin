@@ -8240,7 +8240,6 @@ msgstr "Προσαρμογή"
 msgid "Larger"
 msgstr "Μεγαλύτερα"
 
-
 msgid "Next to the notes"
 msgstr "Δίπλα στις σημειώσεις"
 
@@ -8322,9 +8321,6 @@ msgstr "Αυτοκόλλητα χαρτάκια"
 msgid "Search your annotations"
 msgstr "Αναζήτηση στις σημειώσεις"
 
-msgid "Show all"
-msgstr "Εμφάνιση όλων"
-
 msgid "Some books have ink not listed yet. Open them once to list it."
 msgstr "Μερικά βιβλία έχουν μελάνι που δεν έχει καταγραφεί ακόμη. Άνοιξέ τα μία φορά για να καταγραφεί."
 
@@ -8393,3 +8389,20 @@ msgstr "Μελάνι πάνω στο βιβλίο: το μελάνι σου στ
 
 msgid "The book and its notes on one screen"
 msgstr "Το βιβλίο και οι σημειώσεις του σε μία οθόνη"
+msgid "Reset filters"
+msgstr "Επαναφορά φίλτρων"
+
+msgid "All pens"
+msgstr "Όλες οι πένες"
+
+msgid "All chapters"
+msgstr "Όλα τα κεφάλαια"
+
+msgid "No chapter"
+msgstr "Χωρίς κεφάλαιο"
+
+msgid "Written with"
+msgstr "Γραμμένο με"
+
+msgid "Chapter"
+msgstr "Κεφάλαιο"

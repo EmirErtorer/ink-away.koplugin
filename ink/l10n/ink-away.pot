@@ -761,6 +761,10 @@ msgstr ""
 msgid "All caught up"
 msgstr ""
 
+#: ink/annot/browser.lua
+msgid "All chapters"
+msgstr ""
+
 #: ink/cards/ui/home.lua
 msgid "All decks"
 msgstr ""
@@ -779,6 +783,10 @@ msgstr ""
 
 #: ink/reader/inkview.lua
 msgid "All of this book's annotations will be deleted now. They wait in Ink Away's trash for 30 days in case you want them back."
+msgstr ""
+
+#: ink/annot/browser.lua
+msgid "All pens"
 msgstr ""
 
 #: ink/view/layers.lua
@@ -1097,6 +1105,7 @@ msgstr ""
 msgid "Bold"
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/view/cards.lua
 msgid "Book"
 msgstr ""
@@ -1380,6 +1389,10 @@ msgstr ""
 
 #: ink/view/sync.lua
 msgid "Changes are waiting to be sent."
+msgstr ""
+
+#: ink/annot/browser.lua
+msgid "Chapter"
 msgstr ""
 
 #: ink/coverpicker.lua
@@ -4564,6 +4577,10 @@ msgstr ""
 msgid "No cards yet. Tap + Card to write one."
 msgstr ""
 
+#: ink/annot/browser.lua
+msgid "No chapter"
+msgstr ""
+
 #: ink/view/overview.lua
 msgid "No colour"
 msgstr ""
@@ -5842,6 +5859,10 @@ msgstr ""
 msgid "Reset colours"
 msgstr ""
 
+#: ink/annot/browser.lua
+msgid "Reset filters"
+msgstr ""
+
 #: ink/view/updates.lua
 msgid "Restart KOReader"
 msgstr ""
@@ -6263,10 +6284,6 @@ msgstr ""
 
 #: ink/view/layers.lua
 msgid "Show"
-msgstr ""
-
-#: ink/annot/browser.lua
-msgid "Show all"
 msgstr ""
 
 #: ink/view/stickers.lua
@@ -8114,6 +8131,10 @@ msgstr ""
 
 #: ink/reader/notesview.lua
 msgid "Writing on the book. Same button: back to notes."
+msgstr ""
+
+#: ink/annot/browser.lua
+msgid "Written with"
 msgstr ""
 
 #: ink/folderlook.lua

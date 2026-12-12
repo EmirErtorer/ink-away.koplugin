@@ -172,7 +172,10 @@ end
 do
     local wash = function(op) return op.style == "hl" end
     local cat = function(id) return id == "postit" and "notes" or "marks" end
-    ok(AnnIndex.kindOf({ kind = "ink", style = "hl" }, wash, cat) == "highlight", "kind: a highlighter")
+    ok(AnnIndex.kindOf({ kind = "ink", style = "highlighter" }, wash, cat) == "highlight", "kind: a highlighter")
+    for _i, st in ipairs({ "gel", "felttip", "wash", "solid", "pencil" }) do
+        ok(AnnIndex.kindOf({ kind = "ink", style = st }) == "ink", "kind: the " .. st .. " pen writes")
+    end
     ok(AnnIndex.kindOf({ kind = "shape", stk = "postit" }, wash, cat) == "note", "kind: a Post-it")
     ok(AnnIndex.kindOf({ kind = "shape", stk = "star" }, wash, cat) == "sticker", "kind: a sticker")
     for _i, id in ipairs({ "postit_tall", "postit_wide", "postit_curl", "postit_torn", "postit_taped", "postit_pin" }) do

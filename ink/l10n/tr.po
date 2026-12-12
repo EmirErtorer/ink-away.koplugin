@@ -8240,7 +8240,6 @@ msgstr "Sığdır"
 msgid "Larger"
 msgstr "Büyüt"
 
-
 msgid "Next to the notes"
 msgstr "Notların yanında"
 
@@ -8322,9 +8321,6 @@ msgstr "Yapışkan notlar"
 msgid "Search your annotations"
 msgstr "Notlarında ara"
 
-msgid "Show all"
-msgstr "Tümünü göster"
-
 msgid "Some books have ink not listed yet. Open them once to list it."
 msgstr "Bazı kitaplarda henüz listelenmemiş mürekkep var. Listelemek için onları bir kez aç."
 
@@ -8393,3 +8389,20 @@ msgstr "Kitabın üstünde mürekkep: mürekkebin kendi sayfasında (her biri i�
 
 msgid "The book and its notes on one screen"
 msgstr "Kitap ve notları tek ekranda"
+msgid "Reset filters"
+msgstr "Filtreleri sıfırla"
+
+msgid "All pens"
+msgstr "Tüm kalemler"
+
+msgid "All chapters"
+msgstr "Tüm bölümler"
+
+msgid "No chapter"
+msgstr "Bölümsüz"
+
+msgid "Written with"
+msgstr "Yazıldığı kalem"
+
+msgid "Chapter"
+msgstr "Bölüm"

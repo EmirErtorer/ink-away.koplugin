@@ -8240,7 +8240,6 @@ msgstr "适应"
 msgid "Larger"
 msgstr "放大"
 
-
 msgid "Next to the notes"
 msgstr "笔记旁边"
 
@@ -8322,9 +8321,6 @@ msgstr "便利贴"
 msgid "Search your annotations"
 msgstr "搜索批注"
 
-msgid "Show all"
-msgstr "全部显示"
-
 msgid "Some books have ink not listed yet. Open them once to list it."
 msgstr "有些书的笔迹尚未列出。打开一次即可列出。"
 
@@ -8393,3 +8389,20 @@ msgstr "书上墨迹：你的墨迹显示在其所在页面上（每条保存一
 
 msgid "The book and its notes on one screen"
 msgstr "书和它的笔记在同一屏幕上"
+msgid "Reset filters"
+msgstr "重置筛选"
+
+msgid "All pens"
+msgstr "所有笔"
+
+msgid "All chapters"
+msgstr "所有章节"
+
+msgid "No chapter"
+msgstr "无章节"
+
+msgid "Written with"
+msgstr "书写工具"
+
+msgid "Chapter"
+msgstr "章节"

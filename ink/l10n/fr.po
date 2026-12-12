@@ -8240,7 +8240,6 @@ msgstr "Ajustement"
 msgid "Larger"
 msgstr "Plus grand"
 
-
 msgid "Next to the notes"
 msgstr "À côté des notes"
 
@@ -8322,9 +8321,6 @@ msgstr "Post-it"
 msgid "Search your annotations"
 msgstr "Rechercher dans vos annotations"
 
-msgid "Show all"
-msgstr "Tout afficher"
-
 msgid "Some books have ink not listed yet. Open them once to list it."
 msgstr "Certains livres ont de l’encre pas encore répertoriée. Ouvrez-les une fois pour la répertorier."
 
@@ -8393,3 +8389,20 @@ msgstr "Encre sur le livre : votre encre sur sa page (une petite image gardée p
 
 msgid "The book and its notes on one screen"
 msgstr "Le livre et ses notes sur un seul écran"
+msgid "Reset filters"
+msgstr "Réinitialiser les filtres"
+
+msgid "All pens"
+msgstr "Tous les stylos"
+
+msgid "All chapters"
+msgstr "Tous les chapitres"
+
+msgid "No chapter"
+msgstr "Sans chapitre"
+
+msgid "Written with"
+msgstr "Écrit avec"
+
+msgid "Chapter"
+msgstr "Chapitre"
