@@ -416,7 +416,8 @@ function InkAwayView:outlinePicker(current, width, onpick)
         if sel and a.chromatic then
             b = self:accentButton(w, h, S(12), sample, function() onpick(kind) end)
         else
-            b = Button:new{ icon = "inkaway.pen", icon_width = 1, icon_height = 1, width = w, height = h,
+            b = Button:new{ icon = PLACEHOLDER, icon_width = PLACEHOLDER_SIZE, icon_height = PLACEHOLDER_SIZE,
+                width = w, height = h,
                 bordersize = 0, radius = S(12), background = sel and a.fill or TILE_BG, margin = 0, padding = 0,
                 callback = function() onpick(kind) end, show_parent = self }
             self:setButtonLabel(b, sample)
