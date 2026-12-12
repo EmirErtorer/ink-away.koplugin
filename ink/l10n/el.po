@@ -8234,9 +8234,6 @@ msgstr "Αναζήτηση των σημειώσεων του βιβλίου…"
 msgid "Go to the annotation"
 msgstr "Μετάβαση στη σημείωση"
 
-msgid "How annotations are previewed"
-msgstr "Πώς φαίνονται οι σημειώσεις στην προεπισκόπηση"
-
 msgid "Ink Away annotations"
 msgstr "Σημειώσεις Ink Away"
 
@@ -8246,14 +8243,8 @@ msgstr "Ink Away: σημειώσεις (αυτού του βιβλίου ή όλ
 msgid "Ink only"
 msgstr "Μόνο μελάνι"
 
-msgid "Ink only: your ink on plain paper, drawn from the strokes themselves. Nothing more is saved, and the list opens at once."
-msgstr "Μόνο μελάνι: το μελάνι σου σε λευκό χαρτί, σχεδιασμένο από τις ίδιες τις πινελιές. Δεν αποθηκεύεται τίποτα επιπλέον και η λίστα ανοίγει αμέσως."
-
 msgid "Ink over the book"
 msgstr "Μελάνι πάνω στο βιβλίο"
-
-msgid "Ink over the book: your ink on the page it was written on. Each annotation keeps a small picture of its page (about 10 to 30 KB), putting the pen away takes a moment longer, and an annotation written before this is chosen gets its picture the next time its page is shown."
-msgstr "Μελάνι πάνω στο βιβλίο: το μελάνι σου πάνω στη σελίδα όπου γράφτηκε. Κάθε σημείωση κρατά μια μικρή εικόνα της σελίδας της (περίπου 10 έως 30 KB), το κλείσιμο της πένας παίρνει λίγο περισσότερο, και μια σημείωση γραμμένη πριν από αυτή την επιλογή παίρνει την εικόνα της την επόμενη φορά που θα εμφανιστεί η σελίδα της."
 
 msgid "No annotations in this book yet. Write on its pages with Ink Away's pen, and they show here."
 msgstr "Δεν υπάρχουν ακόμη σημειώσεις σε αυτό το βιβλίο. Γράψε στις σελίδες του με την πένα του Ink Away και θα εμφανιστούν εδώ."
@@ -8305,3 +8296,12 @@ msgstr "Βρες και γύρνα σε ό,τι έγραψες σε αυτό τ�
 
 msgid "Everything you wrote in your books"
 msgstr "Όλα όσα έγραψες στα βιβλία σου"
+
+msgid "Card previews"
+msgstr "Προεπισκόπηση καρτών"
+
+msgid "Ink only: just your ink. Opens at once."
+msgstr "Μόνο μελάνι: μόνο το μελάνι σου. Ανοίγει αμέσως."
+
+msgid "Ink over the book: your ink on its page (a small picture kept for each)."
+msgstr "Μελάνι πάνω στο βιβλίο: το μελάνι σου στη σελίδα του (κρατιέται μια μικρή εικόνα για καθένα)."

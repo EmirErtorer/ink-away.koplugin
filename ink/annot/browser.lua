@@ -525,9 +525,9 @@ function Browser:previewSheet()
         end
     end
     dlg = ButtonDialog:new{
-        title = _("How annotations are previewed") .. "\n\n"
-            .. _("Ink only: your ink on plain paper, drawn from the strokes themselves. Nothing more is saved, and the list opens at once.") .. "\n\n"
-            .. _("Ink over the book: your ink on the page it was written on. Each annotation keeps a small picture of its page (about 10 to 30 KB), putting the pen away takes a moment longer, and an annotation written before this is chosen gets its picture the next time its page is shown."),
+        title = _("Card previews") .. "\n\n"
+            .. _("Ink only: just your ink. Opens at once.") .. "\n"
+            .. _("Ink over the book: your ink on its page (a small picture kept for each)."),
         title_align = "left",
         buttons = {
             { { text = (on and "" or "\u{2713} ") .. _("Ink only"), callback = function() pick(false) end } },

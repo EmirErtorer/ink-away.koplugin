@@ -1292,6 +1292,10 @@ msgstr ""
 msgid "Card cancelled."
 msgstr ""
 
+#: ink/annot/browser.lua
+msgid "Card previews"
+msgstr ""
+
 #: ink/cards/ui/home.lua
 #: ink/guide.lua
 #: ink/view/document.lua
@@ -3287,10 +3291,6 @@ msgstr ""
 msgid "Horizontal"
 msgstr ""
 
-#: ink/annot/browser.lua
-msgid "How annotations are previewed"
-msgstr ""
-
 #: ink/view/menus.lua
 msgid "How big the arrowheads are, in canvas pixels."
 msgstr ""
@@ -3499,7 +3499,7 @@ msgid "Ink only"
 msgstr ""
 
 #: ink/annot/browser.lua
-msgid "Ink only: your ink on plain paper, drawn from the strokes themselves. Nothing more is saved, and the list opens at once."
+msgid "Ink only: just your ink. Opens at once."
 msgstr ""
 
 #: ink/annot/browser.lua
@@ -3507,7 +3507,7 @@ msgid "Ink over the book"
 msgstr ""
 
 #: ink/annot/browser.lua
-msgid "Ink over the book: your ink on the page it was written on. Each annotation keeps a small picture of its page (about 10 to 30 KB), putting the pen away takes a moment longer, and an annotation written before this is chosen gets its picture the next time its page is shown."
+msgid "Ink over the book: your ink on its page (a small picture kept for each)."
 msgstr ""
 
 #: ink/view/pencase.lua

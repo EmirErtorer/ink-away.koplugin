@@ -8234,9 +8234,6 @@ msgstr "Bu kitabın notları aranıyor…"
 msgid "Go to the annotation"
 msgstr "Nota git"
 
-msgid "How annotations are previewed"
-msgstr "Notların önizlemesi nasıl görünsün"
-
 msgid "Ink Away annotations"
 msgstr "Ink Away notları"
 
@@ -8246,14 +8243,8 @@ msgstr "Ink Away: notlar (bu kitabın ya da tüm kitapların)"
 msgid "Ink only"
 msgstr "Yalnızca mürekkep"
 
-msgid "Ink only: your ink on plain paper, drawn from the strokes themselves. Nothing more is saved, and the list opens at once."
-msgstr "Yalnızca mürekkep: mürekkebin boş kâğıt üzerinde, çizgilerin kendisinden çizilir. Başka bir şey kaydedilmez ve liste hemen açılır."
-
 msgid "Ink over the book"
 msgstr "Kitabın üzerinde mürekkep"
-
-msgid "Ink over the book: your ink on the page it was written on. Each annotation keeps a small picture of its page (about 10 to 30 KB), putting the pen away takes a moment longer, and an annotation written before this is chosen gets its picture the next time its page is shown."
-msgstr "Kitabın üzerinde mürekkep: mürekkebin yazıldığı sayfanın üzerinde. Her not sayfasının küçük bir resmini saklar (yaklaşık 10–30 KB), kalemi bırakmak biraz daha uzun sürer, bu seçimden önce yazılmış bir not da sayfası bir dahaki gösterilişinde resmini alır."
 
 msgid "No annotations in this book yet. Write on its pages with Ink Away's pen, and they show here."
 msgstr "Bu kitapta henüz not yok. Sayfalarına Ink Away'in kalemiyle yaz, burada görünsünler."
@@ -8305,3 +8296,12 @@ msgstr "Bu kitaba yazdıklarını bul ve onlara dön"
 
 msgid "Everything you wrote in your books"
 msgstr "Kitaplarına yazdığın her şey"
+
+msgid "Card previews"
+msgstr "Kart önizlemesi"
+
+msgid "Ink only: just your ink. Opens at once."
+msgstr "Yalnız mürekkep: sadece mürekkebin. Hemen açılır."
+
+msgid "Ink over the book: your ink on its page (a small picture kept for each)."
+msgstr "Kitabın üstünde mürekkep: mürekkebin kendi sayfasında (her biri için küçük bir resim saklanır)."
