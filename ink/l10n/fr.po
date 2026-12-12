@@ -8261,9 +8261,6 @@ msgstr "Post-it"
 msgid "Search your annotations"
 msgstr "Rechercher dans vos annotations"
 
-msgid "Show all"
-msgstr "Tout afficher"
-
 msgid "Some books have ink not listed yet. Open them once to list it."
 msgstr "Certains livres ont de l’encre pas encore répertoriée. Ouvrez-les une fois pour la répertorier."
 
@@ -8305,3 +8302,21 @@ msgstr "Encre seule : juste votre encre. S’ouvre aussitôt."
 
 msgid "Ink over the book: your ink on its page (a small picture kept for each)."
 msgstr "Encre sur le livre : votre encre sur sa page (une petite image gardée pour chacune)."
+
+msgid "Reset filters"
+msgstr "Réinitialiser les filtres"
+
+msgid "All pens"
+msgstr "Tous les stylos"
+
+msgid "All chapters"
+msgstr "Tous les chapitres"
+
+msgid "No chapter"
+msgstr "Sans chapitre"
+
+msgid "Written with"
+msgstr "Écrit avec"
+
+msgid "Chapter"
+msgstr "Chapitre"

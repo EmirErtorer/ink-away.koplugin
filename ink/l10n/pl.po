@@ -8261,9 +8261,6 @@ msgstr "Karteczki samoprzylepne"
 msgid "Search your annotations"
 msgstr "Szukaj w adnotacjach"
 
-msgid "Show all"
-msgstr "Pokaż wszystkie"
-
 msgid "Some books have ink not listed yet. Open them once to list it."
 msgstr "Niektóre książki mają atrament, którego jeszcze nie wymieniono. Otwórz je raz, aby go wymienić."
 
@@ -8305,3 +8302,21 @@ msgstr "Tylko atrament: sam twój atrament. Otwiera się od razu."
 
 msgid "Ink over the book: your ink on its page (a small picture kept for each)."
 msgstr "Atrament na książce: twój atrament na jego stronie (dla każdej zachowany mały obraz)."
+
+msgid "Reset filters"
+msgstr "Wyczyść filtry"
+
+msgid "All pens"
+msgstr "Wszystkie pióra"
+
+msgid "All chapters"
+msgstr "Wszystkie rozdziały"
+
+msgid "No chapter"
+msgstr "Bez rozdziału"
+
+msgid "Written with"
+msgstr "Czym napisane"
+
+msgid "Chapter"
+msgstr "Rozdział"

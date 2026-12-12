@@ -62,6 +62,8 @@ local Browser = Base:extend{
     file = nil,        -- the one book shown, when not open
     kind = nil,        -- the kind of annotation shown, or all
     colour = nil,      -- the pen colour shown, or all
+    brush = nil,       -- the pen (its style) shown, or all
+    chapter = nil,     -- the chapter (or, of every book, the book) shown, or all
     query = nil,       -- words searched
     page = 1,
     no_hold_tap = true,
@@ -97,6 +99,7 @@ function Browser:load()
     if books_only then self.entries, self.pending = {}, 0 end
     self.counts = AnnIndex.counts(self.entries)
     if self.kind and not self.counts.kinds[self.kind] then self.kind = nil end
+    if self.brush and not self.counts.brushes[self.brush] then self.brush = nil end
     self.layout_for = nil
     -- the open book: its ink not grouped yet is grouped now, and the cards follow
     if self.book and self.scope ~= "all" and not self.book_src and self.pending > 0 and not self._filling then
@@ -125,9 +128,49 @@ function Browser:cleanup()
     Look.free()
 end
 
+-- The annotations that pass every filter but `skip` ("kind", "colour", "brush"
+-- or "chapter"): each filter's choices are counted within the others.
+function Browser:matching(skip)
+    local list = AnnIndex.filter(self.entries, {
+        kind = skip ~= "kind" and self.kind or nil,
+        colour = skip ~= "colour" and self.colour or nil,
+        brush = skip ~= "brush" and self.brush or nil,
+        query = self.query,
+    })
+    if self.chapter and skip ~= "chapter" then
+        local out = {}
+        for _i, e in ipairs(list) do if self:headOf(e) == self.chapter then out[#out + 1] = e end end
+        list = out
+    end
+    return list
+end
+
 -- The annotations shown, with the filters.
-function Browser:shown()
-    return AnnIndex.filter(self.entries, { kind = self.kind, colour = self.colour, query = self.query })
+function Browser:shown() return self:matching(nil) end
+
+-- Is any filter on (the words searched too)?
+function Browser:filtered()
+    return (self.kind or self.colour or self.brush or self.chapter or (self.query and self.query ~= "")) and true or false
+end
+
+-- Every filter off: all annotations, as the browser opens.
+function Browser:resetFilters()
+    self.kind, self.colour, self.brush, self.chapter, self.query = nil, nil, nil, nil, nil
+    self.page = 1
+end
+
+-- Set one filter (`what` = value); a choice that leaves nothing with the others
+-- lets the others go, so a filter never empties the screen.
+function Browser:setFilter(what, value)
+    self[what] = value
+    if value ~= nil and #self:shown() == 0 then
+        local q = self.query
+        self:resetFilters()
+        self[what], self.query = value, q
+        if #self:shown() == 0 then self.query = nil end
+    end
+    self.page = 1
+    self:refresh()
 end
 
 ------------------------------------------------------------------------------
@@ -161,7 +204,8 @@ function Browser:headOf(e)
 end
 
 function Browser:layout(top, bottom)
-    local key = table.concat({ top, bottom, self.kind or "", self.colour or "", self.query or "", #self.entries }, "|")
+    local key = table.concat({ top, bottom, self.kind or "", self.colour or "", self.brush or "", self.chapter or "",
+        self.query or "", #self.entries }, "|")
     if self.layout_for == key then return self.screens end
     local g = self:grid(bottom - top)
     local list = self:shown()
@@ -252,8 +296,10 @@ function Browser:draw(bb, x, y, keeps)
     local screens = self:layout(cy, bottom)
     if #screens == 0 then
         Look.text(bb, _("No annotations match."), x + sw / 2, cy + S(60), 17, Look.MUTED, { align = "center" })
-        self:hit(Look.pill(bb, x + sw / 2 - S(90), cy + S(100), S(180), S(40), _("Show all"), "outline", nil, 15, keeps),
-            function() self.kind, self.colour, self.query = nil, nil, nil; self.page = 1; self:refresh() end)
+        local label = _("Reset filters")
+        local pw = Look.pillWidth(label, 15, S(180))
+        self:hit(Look.pill(bb, x + floor((sw - pw) / 2), cy + S(100), pw, S(40), label, "outline", nil, 15, keeps),
+            function() self:resetFilters(); self:refresh() end)
         return
     end
     local g = self.g
@@ -374,13 +420,22 @@ function Browser:thumbOf(e, w, h)
     return t or nil
 end
 
--- Kinds to show, with their counts; then the pen colours.
+-- The filters, each counted within the others: the kinds; then the pen, the
+-- chapter (or book) and Reset filters; then the pen colours and the words searched.
 function Browser:drawChips(bb, x, y, keeps)
     local pad, h = self.pad, S(38)
     local cx, room = x + pad, x + self.sw - pad
-    local chips = { { key = nil, label = string.format("%s  %d", _("All"), #self.entries) } }
+    local function hit(r, fn, tag)
+        self:hit(r, fn)
+        if r and tag then self.hits[#self.hits].tag = tag end
+        return r
+    end
+    -- the kinds
+    local in_others = self:matching("kind")
+    local kinds = AnnIndex.counts(in_others).kinds
+    local chips = { { key = nil, label = string.format("%s  %d", _("All"), #in_others) } }
     for _i, k in ipairs(AnnIndex.KINDS) do
-        local n = self.counts.kinds[k]
+        local n = kinds[k] or (self.counts.kinds[k] and 0) or nil
         if n then chips[#chips + 1] = { key = k, label = string.format("%s  %d", KIND_LABEL[k](), n) } end
     end
     local pt = 14
@@ -391,13 +446,44 @@ function Browser:drawChips(bb, x, y, keeps)
         local w = Look.pillWidth(c.label, pt, S(50))
         if cx + w > room then break end
         local on = self.kind == c.key
-        local r = Look.pill(bb, cx, y, w, h, c.label, on and "accent" or "outline", nil, pt, keeps)
-        self:hit(r, function() self.kind = c.key; self.page = 1; self:refresh() end)
+        hit(Look.pill(bb, cx, y, w, h, c.label, on and "accent" or "outline", nil, pt, keeps),
+            function() self:setFilter("kind", c.key) end, "kind:" .. (c.key or "all"))
         cx = cx + w + S(8)
     end
-    local cols = self.counts.cols
-    if #cols < 2 and not (self.query and self.query ~= "") then return y + h end
-    -- the second row: pen colours, and the words searched
+    -- the pen, the chapter (or book), and Reset filters
+    local pills = {}
+    local brushes = 0
+    for _b in pairs(self.counts.brushes) do brushes = brushes + 1 end
+    if brushes > 1 or self.brush then
+        pills[#pills + 1] = { tag = "brush", on = self.brush ~= nil,
+            label = (self.brush and self:brushName(self.brush) or _("All pens")) .. "  \u{25BE}",
+            fn = function() self:brushMenu() end }
+    end
+    if #self:headings(self.entries) > 1 or self.chapter then
+        local all = self.scope == "all" and _("All books") or _("All chapters")
+        pills[#pills + 1] = { tag = "chapter", on = self.chapter ~= nil,
+            label = (self.chapter and self:headingTitle(self.chapter) or all) .. "  \u{25BE}",
+            fn = function() self:chapterMenu() end }
+    end
+    if #pills > 0 or self:filtered() then
+        y = y + h + S(10)
+        cx = x + pad
+        local reset_w = self:filtered() and Look.pillWidth(_("Reset filters"), 14, S(60)) or 0
+        -- (each pill at most its share of the row left of Reset filters)
+        local share = floor((room - cx - reset_w - S(8) * #pills) / max(1, #pills))
+        for _i, p in ipairs(pills) do
+            local w = min(Look.pillWidth(p.label, 14, S(60)), share)
+            hit(Look.pill(bb, cx, y, w, h, p.label, p.on and "accent" or "outline", nil, 14, keeps), p.fn, p.tag)
+            cx = cx + w + S(8)
+        end
+        if reset_w > 0 then
+            hit(Look.pill(bb, room - reset_w, y, reset_w, h, _("Reset filters"), "grey", nil, 14, keeps),
+                function() self:resetFilters(); self:refresh() end, "reset")
+        end
+    end
+    -- the pen colours, and the words searched
+    local cols = AnnIndex.counts(self:matching("colour")).cols
+    if #cols < 2 and not self.colour and not (self.query and self.query ~= "") then return y + h end
     y = y + h + S(10)
     cx = x + pad
     for i = 1, min(#cols, 10) do
@@ -409,23 +495,80 @@ function Browser:drawChips(bb, x, y, keeps)
         if self.colour == c then Look.ring(bb, mx, my, rr + S(2), S(3), Look.BLACK, Look.WHITE) end
         Look.disc(bb, mx, my, rr - S(3), col.fill, col.chromatic)
         if col.chromatic then keeps[#keeps + 1] = { mx - rr, my - rr, 2 * rr, 2 * rr, rr } end
-        self:hit({ x = cx, y = y, w = 2 * rr, h = h }, function()
-            self.colour = (self.colour ~= c) and c or nil
-            self.page = 1
-            self:refresh()
-        end)
+        hit({ x = cx, y = y, w = 2 * rr, h = h }, function()
+            self:setFilter("colour", (self.colour ~= c) and c or nil)
+        end, "colour:" .. c)
         cx = cx + 2 * rr + S(10)
     end
     if self.query and self.query ~= "" then
         local label = "\u{201C}" .. self.query .. "\u{201D}  \u{2715}"
         local w = min(Look.pillWidth(label, 14, S(80)), room - cx)
         if w > S(60) then
-            self:hit(Look.pill(bb, room - w, y, w, h, label, "accent", nil, 14, keeps), function()
+            hit(Look.pill(bb, room - w, y, w, h, label, "accent", nil, 14, keeps), function()
                 self.query = nil; self.page = 1; self:refresh()
-            end)
+            end, "query")
         end
     end
     return y + h
+end
+
+-- A pen's name: a kind of pen in the reader's language, or a brush's own name.
+function Browser:brushName(b)
+    return require("ink/penset").display({ style = b }, _)
+end
+
+-- The chapters (or books) of `list` in order: { { key, title }, ... }.
+function Browser:headings(list)
+    local out, seen = {}, {}
+    for _i, e in ipairs(list) do
+        local k, t = self:headOf(e)
+        if not seen[k] then
+            seen[k] = { k, t ~= "" and t or nil, 0 }
+            out[#out + 1] = seen[k]
+        end
+        seen[k][3] = seen[k][3] + 1
+    end
+    return out
+end
+
+function Browser:headingTitle(key)
+    for _i, h in ipairs(self:headings(self.entries)) do
+        if h[1] == key then return h[2] or _("No chapter") end
+    end
+    return _("No chapter")
+end
+
+-- A list to choose one from: "All ..." first, then each with its count; the one
+-- chosen is ticked.
+function Browser:pickMenu(title, all_label, items, current, choose)
+    local ButtonDialog = require("ui/widget/buttondialog")
+    local dlg
+    local function row(label, value)
+        return { { text = (current == value and "\u{2713} " or "") .. label, align = "left",
+            callback = function() UIManager:close(dlg); choose(value) end } }
+    end
+    local buttons = { row(all_label, nil) }
+    for _i, it in ipairs(items) do buttons[#buttons + 1] = row(string.format("%s  (%d)", it[2], it[3]), it[1]) end
+    dlg = ButtonDialog:new{ title = title, title_align = "left", buttons = buttons }
+    UIManager:show(dlg)
+end
+
+function Browser:brushMenu()
+    local counts = AnnIndex.counts(self:matching("brush")).brushes
+    local items = {}
+    for b, n in pairs(counts) do items[#items + 1] = { b, self:brushName(b), n } end
+    table.sort(items, function(a, b) if a[3] ~= b[3] then return a[3] > b[3] end return a[2] < b[2] end)
+    self:pickMenu(_("Written with"), _("All pens"), items, self.brush, function(v) self:setFilter("brush", v) end)
+end
+
+function Browser:chapterMenu()
+    local items = {}
+    for _i, h in ipairs(self:headings(self:matching("chapter"))) do
+        items[#items + 1] = { h[1], h[2] or _("No chapter"), h[3] }
+    end
+    local all = self.scope == "all" and _("All books") or _("All chapters")
+    self:pickMenu(self.scope == "all" and _("Book") or _("Chapter"), all, items, self.chapter,
+        function(v) self:setFilter("chapter", v) end)
 end
 
 function Browser:drawEmpty(bb, x, y)
@@ -478,7 +621,7 @@ function Browser:setScope(scope)
     self.scope = scope
     self.book_src, self.on_back = nil, nil
     if scope == "all" then self.tab = "books" end
-    self.kind, self.colour, self.page = nil, nil, 1
+    self:resetFilters()
     self:freeThumbs()
     self:load()
     self:refresh()
@@ -600,7 +743,7 @@ function Browser:drawTabs(bb, x, y, keeps)
         self:hit(Look.pill(bb, cx, y, w, h, t[2], on and "accent" or "grey", nil, 15, keeps), function()
             if self.tab == t[1] then return end
             self.tab = t[1]
-            self.kind, self.colour, self.query, self.page = nil, nil, nil, 1
+            self:resetFilters()
             self:freeThumbs()
             self:load()
             self:refresh()
@@ -683,7 +826,7 @@ end
 -- A book chosen on the Books tab: its annotations, by chapter, with a way back.
 function Browser:openBookView(src)
     self.scope, self.book_src = "book", src
-    self.kind, self.colour, self.query, self.page = nil, nil, nil, 1
+    self:resetFilters()
     self.on_back = function() self:backToBooks() end
     self:freeThumbs()
     self:load()
@@ -692,7 +835,7 @@ end
 
 function Browser:backToBooks()
     self.scope, self.tab, self.book_src, self.on_back = "all", "books", nil, nil
-    self.kind, self.colour, self.query, self.page = nil, nil, nil, 1
+    self:resetFilters()
     self:freeThumbs()
     self:load()
     self:refresh()

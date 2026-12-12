@@ -8261,9 +8261,6 @@ msgstr "Post-it"
 msgid "Search your annotations"
 msgstr "Cerca nelle annotazioni"
 
-msgid "Show all"
-msgstr "Mostra tutto"
-
 msgid "Some books have ink not listed yet. Open them once to list it."
 msgstr "Alcuni libri hanno inchiostro non ancora elencato. Aprili una volta per elencarlo."
 
@@ -8305,3 +8302,21 @@ msgstr "Solo inchiostro: solo il tuo inchiostro. Si apre subito."
 
 msgid "Ink over the book: your ink on its page (a small picture kept for each)."
 msgstr "Inchiostro sul libro: il tuo inchiostro sulla sua pagina (si tiene una piccola immagine per ognuna)."
+
+msgid "Reset filters"
+msgstr "Azzera filtri"
+
+msgid "All pens"
+msgstr "Tutte le penne"
+
+msgid "All chapters"
+msgstr "Tutti i capitoli"
+
+msgid "No chapter"
+msgstr "Senza capitolo"
+
+msgid "Written with"
+msgstr "Scritto con"
+
+msgid "Chapter"
+msgstr "Capitolo"

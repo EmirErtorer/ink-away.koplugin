@@ -8261,9 +8261,6 @@ msgstr "Αυτοκόλλητα χαρτάκια"
 msgid "Search your annotations"
 msgstr "Αναζήτηση στις σημειώσεις"
 
-msgid "Show all"
-msgstr "Εμφάνιση όλων"
-
 msgid "Some books have ink not listed yet. Open them once to list it."
 msgstr "Μερικά βιβλία έχουν μελάνι που δεν έχει καταγραφεί ακόμη. Άνοιξέ τα μία φορά για να καταγραφεί."
 
@@ -8305,3 +8302,21 @@ msgstr "Μόνο μελάνι: μόνο το μελάνι σου. Ανοίγει
 
 msgid "Ink over the book: your ink on its page (a small picture kept for each)."
 msgstr "Μελάνι πάνω στο βιβλίο: το μελάνι σου στη σελίδα του (κρατιέται μια μικρή εικόνα για καθένα)."
+
+msgid "Reset filters"
+msgstr "Επαναφορά φίλτρων"
+
+msgid "All pens"
+msgstr "Όλες οι πένες"
+
+msgid "All chapters"
+msgstr "Όλα τα κεφάλαια"
+
+msgid "No chapter"
+msgstr "Χωρίς κεφάλαιο"
+
+msgid "Written with"
+msgstr "Γραμμένο με"
+
+msgid "Chapter"
+msgstr "Κεφάλαιο"

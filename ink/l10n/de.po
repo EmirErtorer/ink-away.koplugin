@@ -8261,9 +8261,6 @@ msgstr "Haftnotizen"
 msgid "Search your annotations"
 msgstr "Anmerkungen durchsuchen"
 
-msgid "Show all"
-msgstr "Alle zeigen"
-
 msgid "Some books have ink not listed yet. Open them once to list it."
 msgstr "Manche Bücher haben noch nicht aufgeführte Tinte. Öffne sie einmal, um sie aufzuführen."
 
@@ -8305,3 +8302,21 @@ msgstr "Nur Tinte: nur deine Tinte. Öffnet sofort."
 
 msgid "Ink over the book: your ink on its page (a small picture kept for each)."
 msgstr "Tinte über dem Buch: deine Tinte auf ihrer Seite (je ein kleines Bild wird gespeichert)."
+
+msgid "Reset filters"
+msgstr "Filter zurücksetzen"
+
+msgid "All pens"
+msgstr "Alle Stifte"
+
+msgid "All chapters"
+msgstr "Alle Kapitel"
+
+msgid "No chapter"
+msgstr "Ohne Kapitel"
+
+msgid "Written with"
+msgstr "Geschrieben mit"
+
+msgid "Chapter"
+msgstr "Kapitel"

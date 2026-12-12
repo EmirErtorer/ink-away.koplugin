@@ -32,7 +32,7 @@ local AnnIndex = {}
 
 AnnIndex.FILE = "inkaway-index.lua"
 AnnIndex.CROPS = "inkaway-index"   -- the folder of page pictures ("ink over the book")
-AnnIndex.VERSION = 1
+AnnIndex.VERSION = 2   -- 2: the brushes of each annotation; only the Highlighter highlights
 AnnIndex.REGISTRY = "inkaway_annotated.lua"   -- every book with annotations, in KOReader's settings folder
 
 local floor, max, min, abs = math.floor, math.max, math.min, math.abs
@@ -93,15 +93,16 @@ end
 
 -- What kind of annotation an op makes ("ink", "highlight", "note", "sticker",
 -- "picture", "text"), or nil for what is never shown over a book.
--- `isWash` is given by the caller (the pens module needs KOReader's drawing code).
-function AnnIndex.kindOf(op, isWash)
+function AnnIndex.kindOf(op)
     local k = op.kind
     if k == "erase" or k == "link" or k == "smudge" then return nil end
     -- (only the Post-its: the index card, flag and tag of the same sheet are stickers)
     if op.stk then return tostring(op.stk):match("^postit") and "note" or "sticker" end
     if k == "image" then return "picture" end
     if k == "text" then return "text" end
-    if k == "ink" and isWash and isWash(op) then return "highlight" end
+    -- (the Gel pen, the Marker and Watercolour are drawn as the Highlighter is,
+    -- but they write)
+    if k == "ink" and op.style == "highlighter" then return "highlight" end
     return "ink"
 end
 
@@ -186,11 +187,11 @@ function AnnIndex.entry(group, info, opBox)
         local b = p.box
         x0, y0, x1, y1 = min(x0, b[1]), min(y0, b[2]), max(x1, b[3]), max(y1, b[4])
     end
-    local e = { keys = {}, offs = {}, kinds = nil, cols = {}, page = info.page, pages = info.pages,
+    local e = { keys = {}, offs = {}, kinds = nil, cols = {}, brs = {}, page = info.page, pages = info.pages,
         x = floor(x0), y = floor(y0), w = max(1, floor(x1 - x0 + 0.5)), h = max(1, floor(y1 - y0 + 0.5)),
         pw = info.pw, ph = info.ph, ch = info.ch, chi = info.chi, xp = info.xp, words = info.words,
         t = info.t }
-    local kinds, cols = {}, {}
+    local kinds, cols, brs = {}, {}, {}
     for i, p in ipairs(group) do
         e.keys[i] = p.key
         -- where the item's own op is, from where it was drawn (both have the
@@ -202,6 +203,10 @@ function AnnIndex.entry(group, info, opBox)
         if (p.kind == "ink" or p.kind == "highlight" or p.kind == "text") then
             local c = AnnIndex.colourKey(p.op.color)
             if not cols[c] then cols[c] = true; e.cols[#e.cols + 1] = c end
+        end
+        if p.kind == "ink" or p.kind == "highlight" then
+            local b = p.op.style or "solid"
+            if not brs[b] then brs[b] = true; e.brs[#e.brs + 1] = b end
         end
     end
     local ks = {}
@@ -342,12 +347,16 @@ end
 
 -- The annotations that match `f` ({ kind, colour, query }), in their order.
 function AnnIndex.filter(entries, f)
-    if not f or (not f.kind and not f.colour and (not f.query or f.query == "")) then return entries end
+    if not f or (not f.kind and not f.colour and not f.brush and (not f.query or f.query == "")) then return entries end
     local q = f.query and f.query ~= "" and fold(f.query) or nil
     local out = {}
     for _i, e in ipairs(entries) do
         local ok = true
         if f.kind and not AnnIndex.hasKind(e, f.kind) then ok = false end
+        if ok and f.brush then
+            ok = false
+            for _j, b in ipairs(e.brs or {}) do if b == f.brush then ok = true; break end end
+        end
         if ok and f.colour then
             ok = false
             for _j, c in ipairs(e.cols or {}) do if c == f.colour then ok = true; break end end
@@ -361,12 +370,13 @@ function AnnIndex.filter(entries, f)
     return out
 end
 
--- How many annotations have each kind and each colour: { kinds = { k = n },
--- cols = { { c, n }, ... } most used first }.
+-- How many annotations have each kind, brush and colour: { kinds = { k = n },
+-- brushes = { b = n }, cols = { { c, n }, ... } most used first }.
 function AnnIndex.counts(entries)
-    local kinds, cols, order = {}, {}, {}
+    local kinds, brushes, cols, order = {}, {}, {}, {}
     for _i, e in ipairs(entries) do
         for k in (e.kinds or ""):gmatch("[^,]+") do kinds[k] = (kinds[k] or 0) + 1 end
+        for _j, b in ipairs(e.brs or {}) do brushes[b] = (brushes[b] or 0) + 1 end
         for _j, c in ipairs(e.cols or {}) do
             if not cols[c] then cols[c] = 0; order[#order + 1] = c end
             cols[c] = cols[c] + 1
@@ -375,7 +385,7 @@ function AnnIndex.counts(entries)
     table.sort(order, function(a, b) if cols[a] ~= cols[b] then return cols[a] > cols[b] end return a < b end)
     local list = {}
     for _i, c in ipairs(order) do list[#list + 1] = { c, cols[c] } end
-    return { kinds = kinds, cols = list }
+    return { kinds = kinds, brushes = brushes, cols = list }
 end
 
 ------------------------------------------------------------------------------

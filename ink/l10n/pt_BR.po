@@ -8261,9 +8261,6 @@ msgstr "Post-its"
 msgid "Search your annotations"
 msgstr "Pesquisar nas anotações"
 
-msgid "Show all"
-msgstr "Mostrar tudo"
-
 msgid "Some books have ink not listed yet. Open them once to list it."
 msgstr "Alguns livros têm tinta ainda não listada. Abra-os uma vez para listá-la."
 
@@ -8305,3 +8302,21 @@ msgstr "Só tinta: apenas sua tinta. Abre na hora."
 
 msgid "Ink over the book: your ink on its page (a small picture kept for each)."
 msgstr "Tinta sobre o livro: sua tinta na página dela (uma pequena imagem guardada para cada uma)."
+
+msgid "Reset filters"
+msgstr "Limpar filtros"
+
+msgid "All pens"
+msgstr "Todas as canetas"
+
+msgid "All chapters"
+msgstr "Todos os capítulos"
+
+msgid "No chapter"
+msgstr "Sem capítulo"
+
+msgid "Written with"
+msgstr "Escrito com"
+
+msgid "Chapter"
+msgstr "Capítulo"

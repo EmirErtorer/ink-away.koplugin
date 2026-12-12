@@ -8261,9 +8261,6 @@ msgstr "便利贴"
 msgid "Search your annotations"
 msgstr "搜索批注"
 
-msgid "Show all"
-msgstr "全部显示"
-
 msgid "Some books have ink not listed yet. Open them once to list it."
 msgstr "有些书的笔迹尚未列出。打开一次即可列出。"
 
@@ -8305,3 +8302,21 @@ msgstr "仅墨迹：只有你的墨迹。立即打开。"
 
 msgid "Ink over the book: your ink on its page (a small picture kept for each)."
 msgstr "书上墨迹：你的墨迹显示在其所在页面上（每条保存一张小图）。"
+
+msgid "Reset filters"
+msgstr "重置筛选"
+
+msgid "All pens"
+msgstr "所有笔"
+
+msgid "All chapters"
+msgstr "所有章节"
+
+msgid "No chapter"
+msgstr "无章节"
+
+msgid "Written with"
+msgstr "书写工具"
+
+msgid "Chapter"
+msgstr "章节"

@@ -8261,9 +8261,6 @@ msgstr "Стикеры-заметки"
 msgid "Search your annotations"
 msgstr "Поиск по пометкам"
 
-msgid "Show all"
-msgstr "Показать все"
-
 msgid "Some books have ink not listed yet. Open them once to list it."
 msgstr "В некоторых книгах есть чернила, ещё не попавшие в список. Откройте их один раз, чтобы добавить."
 
@@ -8305,3 +8302,21 @@ msgstr "Только чернила: лишь ваши штрихи. Откры�
 
 msgid "Ink over the book: your ink on its page (a small picture kept for each)."
 msgstr "Чернила поверх книги: ваши штрихи на их странице (для каждой хранится маленькая картинка)."
+
+msgid "Reset filters"
+msgstr "Сбросить фильтры"
+
+msgid "All pens"
+msgstr "Все ручки"
+
+msgid "All chapters"
+msgstr "Все главы"
+
+msgid "No chapter"
+msgstr "Без главы"
+
+msgid "Written with"
+msgstr "Чем написано"
+
+msgid "Chapter"
+msgstr "Глава"

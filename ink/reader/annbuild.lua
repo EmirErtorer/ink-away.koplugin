@@ -40,14 +40,7 @@ end
 -- What the index needs from KOReader
 ------------------------------------------------------------------------------
 
-local isWash
-local function kindOf(op)
-    if not isWash then
-        local ok, Wash = pcall(require, "ink/wash")
-        isWash = ok and Wash.isWash or function() return false end
-    end
-    return AnnIndex.kindOf(op, isWash)
-end
+local function kindOf(op) return AnnIndex.kindOf(op) end
 Ann.kindOf = kindOf
 
 local function box(op)
