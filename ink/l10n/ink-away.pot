@@ -548,10 +548,6 @@ msgstr ""
 msgid "A folder's notebooks are tabs beside their pages. Hold a tab to rename, colour or reorder it; hold a page to star, move or copy it."
 msgstr ""
 
-#: ink/reader/inkview.lua
-msgid "A highlighter stroke over text becomes the reader's own highlight of it, in the pen's colour: in your highlights list, and with the text at any font size. Over empty space it stays ink."
-msgstr ""
-
 #: ink/guide.lua
 msgid "A highlighter stroke over text becomes the reader's own highlight. Run it into the bottom corner to go on over the page turn."
 msgstr ""
@@ -560,8 +556,6 @@ msgstr ""
 msgid "A large part of your notebooks will be removed in the cloud or on this reader. A safety copy is kept on this reader for 30 days."
 msgstr ""
 
-#: ink/reader/inkview.lua
-#: ink/view/settings.lua
 #: main.lua
 msgid "A line under the words shows what a highlighter stroke will highlight while you draw it, so you can carry on or go back before you lift. Turned off, the highlight simply appears when you lift the pen, as before 4.6, which is lighter on slower readers."
 msgstr ""
@@ -5136,6 +5130,10 @@ msgstr ""
 msgid "Outside a book, it opens Ink Away."
 msgstr ""
 
+#: ink/reader/inkview.lua
+msgid "Over text it makes a real highlight; elsewhere it stays ink."
+msgstr ""
+
 #: ink/guide.lua
 #: ink/view/export.lua
 msgid "PDF"
@@ -6307,6 +6305,11 @@ msgstr ""
 msgid "Shows two pages next to each other, as a printed book falls open, also for a PDF whose pages are all single ones. Your ink stays on the page you drew it on. A page wider than tall is shown alone. This uses the page view, and switches to it."
 msgstr ""
 
+#: ink/reader/inkview.lua
+#: ink/view/settings.lua
+msgid "Shows what you'll highlight. Off is faster on slow readers."
+msgstr ""
+
 #: ink/actions.lua
 msgid "Side button"
 msgstr ""
@@ -6332,6 +6335,10 @@ msgstr ""
 #: ink/view/selection.lua
 #: ink/view/settings.lua
 msgid "Size"
+msgstr ""
+
+#: ink/reader/inkview.lua
+msgid "Sized to the book's margin, clear of the text. Not for PDFs."
 msgstr ""
 
 #: ink/folderlook.lua
@@ -7252,10 +7259,6 @@ msgstr ""
 
 #: ink/reader/roomtool.lua
 msgid "The text moves to the right of the box."
-msgstr ""
-
-#: ink/reader/inkview.lua
-msgid "The toolbar takes the width of the book's margin on its side, with its icons sized to it, so it stays clear of the text. Widen the margins in the reader's settings to give it more room. PDFs and comics keep the usual size."
 msgstr ""
 
 #: ink/view/trash.lua

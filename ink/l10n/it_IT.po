@@ -540,10 +540,6 @@ msgstr "Un file usato da un quaderno non è su questo lettore e non è stato tro
 msgid "A folder's notebooks are tabs beside their pages. Hold a tab to rename, colour or reorder it; hold a page to star, move or copy it."
 msgstr "I quaderni di una cartella sono schede accanto alle loro pagine. Tieni premuta una scheda per rinominarla, colorarla o riordinarla; tieni premuta una pagina per aggiungerle una stella, spostarla o copiarla."
 
-#: ink/reader/inkview.lua
-msgid "A highlighter stroke over text becomes the reader's own highlight of it, in the pen's colour: in your highlights list, and with the text at any font size. Over empty space it stays ink."
-msgstr "Un tratto di evidenziatore sul testo diventa l’evidenziazione del lettore, nel colore della penna: nell’elenco delle evidenziazioni, e con il testo a qualsiasi dimensione del carattere. Sullo spazio vuoto resta inchiostro."
-
 #: ink/guide.lua
 msgid "A highlighter stroke over text becomes the reader's own highlight. Run it into the bottom corner to go on over the page turn."
 msgstr "Un tratto di evidenziatore sul testo diventa un’evidenziazione del lettore. Portalo nell’angolo in basso per continuare dopo il cambio pagina."
@@ -7064,10 +7060,6 @@ msgstr "Il testo si sposta a sinistra del riquadro."
 msgid "The text moves to the right of the box."
 msgstr "Il testo si sposta a destra del riquadro."
 
-#: ink/reader/inkview.lua
-msgid "The toolbar takes the width of the book's margin on its side, with its icons sized to it, so it stays clear of the text. Widen the margins in the reader's settings to give it more room. PDFs and comics keep the usual size."
-msgstr "La barra degli strumenti prende la larghezza del margine del libro dal suo lato, con le icone dimensionate di conseguenza, così resta lontana dal testo. Allarga i margini nelle impostazioni del lettore per dargli più spazio. PDF e fumetti mantengono la dimensione abituale."
-
 #: ink/view/trash.lua
 msgid "The trash is empty."
 msgstr "Il cestino è vuoto."
@@ -8377,3 +8369,12 @@ msgstr "Parole del libro o un capitolo"
 
 msgid "p. %d"
 msgstr "p. %d"
+
+msgid "Over text it makes a real highlight; elsewhere it stays ink."
+msgstr "Sul testo crea un'evidenziazione vera; altrove resta inchiostro."
+
+msgid "Shows what you'll highlight. Off is faster on slow readers."
+msgstr "Mostra cosa evidenzierai. Spento è più veloce sui lettori lenti."
+
+msgid "Sized to the book's margin, clear of the text. Not for PDFs."
+msgstr "Adattata al margine del libro, lontano dal testo. Non per i PDF."

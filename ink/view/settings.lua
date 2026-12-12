@@ -458,7 +458,7 @@ function InkAwayView:openSettings()
                 width = content_w, parent = menu,
                 callback = function(on) self:setSetting("inkaway_hl_preview", on) end })
             add(vspan(4))
-            add(self:sheetHint(_("A line under the words shows what a highlighter stroke will highlight while you draw it, so you can carry on or go back before you lift. Turned off, the highlight simply appears when you lift the pen, as before 4.6, which is lighter on slower readers."), content_w))
+            add(self:sheetHint(_("Shows what you'll highlight. Off is faster on slow readers."), content_w))
             -- (palm rejection, the stabilizer and the pen test are in the Pen
             -- sheet's Pen and input, set from where the pen is)
         end

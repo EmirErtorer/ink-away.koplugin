@@ -540,10 +540,6 @@ msgstr "Ένα αρχείο που χρησιμοποιεί ένα σημειω�
 msgid "A folder's notebooks are tabs beside their pages. Hold a tab to rename, colour or reorder it; hold a page to star, move or copy it."
 msgstr "Τα σημειωματάρια ενός φακέλου είναι καρτέλες δίπλα στις σελίδες τους. Κρατήστε πατημένη μια καρτέλα για να τη μετονομάσετε, να τη χρωματίσετε ή να την αναδιατάξετε· κρατήστε πατημένη μια σελίδα για να της βάλετε αστέρι, να τη μετακινήσετε ή να την αντιγράψετε."
 
-#: ink/reader/inkview.lua
-msgid "A highlighter stroke over text becomes the reader's own highlight of it, in the pen's colour: in your highlights list, and with the text at any font size. Over empty space it stays ink."
-msgstr "Μια γραμμή υπογραμμιστή πάνω σε κείμενο γίνεται η δική σας επισήμανση στο βιβλίο, στο χρώμα του στυλό: στη λίστα επισημάνσεών σας και με το κείμενο σε κάθε μέγεθος γραμματοσειράς. Πάνω σε κενό χώρο μένει μελάνι."
-
 #: ink/guide.lua
 msgid "A highlighter stroke over text becomes the reader's own highlight. Run it into the bottom corner to go on over the page turn."
 msgstr "Μια γραμμή υπογραμμιστή πάνω σε κείμενο γίνεται επισήμανση του αναγνώστη. Φέρτε την στην κάτω γωνία για να συνεχίσει μετά την αλλαγή σελίδας."
@@ -7064,10 +7060,6 @@ msgstr "Το κείμενο μετακινείται αριστερά από τ�
 msgid "The text moves to the right of the box."
 msgstr "Το κείμενο μετακινείται δεξιά από το πλαίσιο."
 
-#: ink/reader/inkview.lua
-msgid "The toolbar takes the width of the book's margin on its side, with its icons sized to it, so it stays clear of the text. Widen the margins in the reader's settings to give it more room. PDFs and comics keep the usual size."
-msgstr "Η γραμμή εργαλείων παίρνει το πλάτος του περιθωρίου του βιβλίου στη δική της πλευρά, με τα εικονίδια ανάλογου μεγέθους, ώστε να μένει μακριά από το κείμενο. Μεγαλώστε τα περιθώρια στις ρυθμίσεις του αναγνώστη για να της δώσετε περισσότερο χώρο. Τα PDF και τα κόμικς κρατούν το συνηθισμένο μέγεθος."
-
 #: ink/view/trash.lua
 msgid "The trash is empty."
 msgstr "Ο κάδος είναι άδειος."
@@ -8377,3 +8369,12 @@ msgstr "Λέξεις του βιβλίου ή ένα κεφάλαιο"
 
 msgid "p. %d"
 msgstr "σ. %d"
+
+msgid "Over text it makes a real highlight; elsewhere it stays ink."
+msgstr "Πάνω σε κείμενο γίνεται επισήμανση· αλλού μένει μελάνι."
+
+msgid "Shows what you'll highlight. Off is faster on slow readers."
+msgstr "Δείχνει τι θα επισημάνεις. Κλειστό, πιο γρήγορο σε αργές συσκευές."
+
+msgid "Sized to the book's margin, clear of the text. Not for PDFs."
+msgstr "Στο πλάτος του περιθωρίου, μακριά από το κείμενο. Όχι για PDF."

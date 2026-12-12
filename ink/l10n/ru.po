@@ -540,10 +540,6 @@ msgstr "Файл, используемый блокнотом, отсутств�
 msgid "A folder's notebooks are tabs beside their pages. Hold a tab to rename, colour or reorder it; hold a page to star, move or copy it."
 msgstr "Блокноты папки показаны вкладками рядом со страницами. Удерживайте вкладку, чтобы переименовать, раскрасить или переставить её; удерживайте страницу, чтобы отметить звёздочкой, переместить или скопировать."
 
-#: ink/reader/inkview.lua
-msgid "A highlighter stroke over text becomes the reader's own highlight of it, in the pen's colour: in your highlights list, and with the text at any font size. Over empty space it stays ink."
-msgstr "Штрих текстовыделителя поверх текста становится собственным выделением читалки цвета ручки: он попадает в список ваших выделений и остаётся с текстом при любом размере шрифта. Над пустым местом он остаётся чернилами."
-
 #: ink/guide.lua
 msgid "A highlighter stroke over text becomes the reader's own highlight. Run it into the bottom corner to go on over the page turn."
 msgstr "Штрих текстовыделителя по тексту становится выделением самой читалки. Доведите его до нижнего угла, чтобы продолжить после перелистывания."
@@ -7064,10 +7060,6 @@ msgstr "Текст отступает влево от рамки."
 msgid "The text moves to the right of the box."
 msgstr "Текст отступает вправо от рамки."
 
-#: ink/reader/inkview.lua
-msgid "The toolbar takes the width of the book's margin on its side, with its icons sized to it, so it stays clear of the text. Widen the margins in the reader's settings to give it more room. PDFs and comics keep the usual size."
-msgstr "Панель инструментов занимает ширину поля книги со своей стороны, а значки подгоняются под неё, чтобы не мешать тексту. Расширьте поля в настройках читалки, чтобы дать ей больше места. PDF и комиксы сохраняют обычный размер."
-
 #: ink/view/trash.lua
 msgid "The trash is empty."
 msgstr "Корзина пуста."
@@ -8377,3 +8369,12 @@ msgstr "Слова книги или глава"
 
 msgid "p. %d"
 msgstr "с. %d"
+
+msgid "Over text it makes a real highlight; elsewhere it stays ink."
+msgstr "На тексте становится выделением, в остальных местах — чернилами."
+
+msgid "Shows what you'll highlight. Off is faster on slow readers."
+msgstr "Показывает, что будет выделено. Выкл. — быстрее на медленных устройствах."
+
+msgid "Sized to the book's margin, clear of the text. Not for PDFs."
+msgstr "По ширине поля книги, в стороне от текста. Не для PDF."

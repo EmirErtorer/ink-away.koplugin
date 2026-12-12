@@ -540,10 +540,6 @@ msgstr "笔记本依赖的一个文件不在本机，无法找到。"
 msgid "A folder's notebooks are tabs beside their pages. Hold a tab to rename, colour or reorder it; hold a page to star, move or copy it."
 msgstr "文件夹内的笔记本以标签形式放在页面侧边。长按标签可重命名、改颜色、调整顺序；长按页面可加星标、移动、复制。"
 
-#: ink/reader/inkview.lua
-msgid "A highlighter stroke over text becomes the reader's own highlight of it, in the pen's colour: in your highlights list, and with the text at any font size. Over empty space it stays ink."
-msgstr "在文字上画荧光笔，会转为阅读器原生高亮，使用画笔颜色，在高亮列表里可见，字体缩放后依然跟随文字；画在空白处则保留手绘笔迹。"
-
 #: ink/guide.lua
 msgid "A highlighter stroke over text becomes the reader's own highlight. Run it into the bottom corner to go on over the page turn."
 msgstr "荧光笔划过文字会变成阅读器自己的高亮。划到右下角可以翻页后接着划。"
@@ -7064,10 +7060,6 @@ msgstr "文字排布在文本框左侧。"
 msgid "The text moves to the right of the box."
 msgstr "文字排布在文本框右侧。"
 
-#: ink/reader/inkview.lua
-msgid "The toolbar takes the width of the book's margin on its side, with its icons sized to it, so it stays clear of the text. Widen the margins in the reader's settings to give it more room. PDFs and comics keep the usual size."
-msgstr "工具栏占用书籍侧边边距，图标自适应大小，避开正文。在阅读器设置加宽边距可以给工具栏更多空间；PDF、漫画保持原有大小。"
-
 #: ink/view/trash.lua
 msgid "The trash is empty."
 msgstr "回收站为空。"
@@ -8377,3 +8369,12 @@ msgstr "书中文字或章节"
 
 msgid "p. %d"
 msgstr "第 %d 页"
+
+msgid "Over text it makes a real highlight; elsewhere it stays ink."
+msgstr "在文字上变为真正的高亮，其他地方保留为墨迹。"
+
+msgid "Shows what you'll highlight. Off is faster on slow readers."
+msgstr "显示将要高亮的内容。关闭后在慢速设备上更快。"
+
+msgid "Sized to the book's margin, clear of the text. Not for PDFs."
+msgstr "按书的页边距调整，不遮挡文字。不适用于 PDF。"
