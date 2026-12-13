@@ -30,11 +30,18 @@ Tiles.BLOCK_RAW = 1024 * 1024   -- pixels packed into one block, at most (a whol
 local libz
 local function z()
     if libz == nil then
-        local ok, l = pcall(function()
-            require("ffi/zlib_h")
-            return ffi.loadlib("z", 1)
-        end)
-        libz = ok and l or false
+        libz = false
+        if not pcall(require, "ffi/zlib_h") then return nil end
+        -- (ffi.loadlib is KOReader 2024.11 on; before it, the library by its path)
+        local tries = {}
+        if ffi.loadlib then tries[#tries + 1] = function() return ffi.loadlib("z", 1) end end
+        for _i, name in ipairs({ "libs/libz.so.1", "libs/libz.1.dylib", "libz.so.1", "z" }) do
+            tries[#tries + 1] = function() return ffi.load(name) end
+        end
+        for _i, try in ipairs(tries) do
+            local ok, l = pcall(try)
+            if ok and l and pcall(function() return l.crc32 end) then libz = l; break end
+        end
     end
     return libz or nil
 end
