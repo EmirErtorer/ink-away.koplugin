@@ -8458,3 +8458,45 @@ msgstr "Panoya kopyalandı"
 
 msgid "With highlights"
 msgstr "Vurgulu"
+
+msgid "%d computers watching"
+msgstr "%d bilgisayar izliyor"
+
+msgid "1 computer watching"
+msgstr "1 bilgisayar izliyor"
+
+msgid "Keeps going while you draw. Stops when Ink Away closes or after %d minutes with nobody watching. Use a Wi-Fi you trust."
+msgstr "Siz çizerken devam eder. Ink Away kapanınca veya %d dakika kimse izlemezse durur. Güvendiğiniz bir Wi-Fi kullanın."
+
+msgid "Live on a computer"
+msgstr "Bilgisayarda canlı"
+
+msgid "Live on a computer (Wi-Fi)…"
+msgstr "Bilgisayarda canlı (Wi-Fi)…"
+
+msgid "Live on a computer stopped"
+msgstr "Bilgisayarda canlı yayın durdu"
+
+msgid "Live on a computer stopped: Wi-Fi is off"
+msgstr "Bilgisayarda canlı yayın durdu: Wi-Fi kapalı"
+
+msgid "Live on a computer stopped: nobody watched for %d minutes"
+msgstr "Bilgisayarda canlı yayın durdu: %d dakika kimse izlemedi"
+
+msgid "Live on a computer: on"
+msgstr "Bilgisayarda canlı: açık"
+
+msgid "Off: each stroke shows once the pen lifts, which keeps drawing quickest."
+msgstr "Kapalı: her çizgi kalem kalkınca görünür, böylece çizim en hızlı hâlinde kalır."
+
+msgid "Open this on a computer on the same Wi-Fi to show your page live, in a call or a recording:"
+msgstr "Sayfanızı bir görüşmede veya kayıtta canlı göstermek için bunu aynı Wi-Fi'deki bir bilgisayarda açın:"
+
+msgid "Show strokes as you draw"
+msgstr "Çizerken çizgileri göster"
+
+msgid "Stop live"
+msgstr "Canlıyı durdur"
+
+msgid "Waiting for a computer…"
+msgstr "Bir bilgisayar bekleniyor…"

@@ -8458,3 +8458,45 @@ msgstr "已复制到剪贴板"
 
 msgid "With highlights"
 msgstr "有高亮"
+
+msgid "%d computers watching"
+msgstr "%d 台电脑正在观看"
+
+msgid "1 computer watching"
+msgstr "1 台电脑正在观看"
+
+msgid "Keeps going while you draw. Stops when Ink Away closes or after %d minutes with nobody watching. Use a Wi-Fi you trust."
+msgstr "绘画时持续进行。关闭 Ink Away 或 %d 分钟无人观看后停止。请使用您信任的 Wi-Fi。"
+
+msgid "Live on a computer"
+msgstr "在电脑上直播"
+
+msgid "Live on a computer (Wi-Fi)…"
+msgstr "在电脑上直播（Wi-Fi）…"
+
+msgid "Live on a computer stopped"
+msgstr "电脑直播已停止"
+
+msgid "Live on a computer stopped: Wi-Fi is off"
+msgstr "电脑直播已停止：Wi-Fi已关闭"
+
+msgid "Live on a computer stopped: nobody watched for %d minutes"
+msgstr "电脑直播已停止：%d 分钟无人观看"
+
+msgid "Live on a computer: on"
+msgstr "在电脑上直播：已开启"
+
+msgid "Off: each stroke shows once the pen lifts, which keeps drawing quickest."
+msgstr "关闭：每一笔在抬笔后显示，绘画最流畅。"
+
+msgid "Open this on a computer on the same Wi-Fi to show your page live, in a call or a recording:"
+msgstr "在同一 Wi-Fi 下的电脑上打开此地址，即可在通话或录制中实时展示您的页面："
+
+msgid "Show strokes as you draw"
+msgstr "绘画时显示笔画"
+
+msgid "Stop live"
+msgstr "停止直播"
+
+msgid "Waiting for a computer…"
+msgstr "等待电脑接入…"

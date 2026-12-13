@@ -8458,3 +8458,45 @@ msgstr "Скопировано в буфер обмена"
 
 msgid "With highlights"
 msgstr "С выделениями"
+
+msgid "%d computers watching"
+msgstr "Смотрят компьютеров: %d"
+
+msgid "1 computer watching"
+msgstr "Смотрит 1 компьютер"
+
+msgid "Keeps going while you draw. Stops when Ink Away closes or after %d minutes with nobody watching. Use a Wi-Fi you trust."
+msgstr "Работает, пока вы рисуете. Останавливается при закрытии Ink Away или через %d мин., если никто не смотрит. Используйте Wi-Fi, которому доверяете."
+
+msgid "Live on a computer"
+msgstr "Трансляция на компьютер"
+
+msgid "Live on a computer (Wi-Fi)…"
+msgstr "Трансляция на компьютер (Wi-Fi)…"
+
+msgid "Live on a computer stopped"
+msgstr "Трансляция на компьютер остановлена"
+
+msgid "Live on a computer stopped: Wi-Fi is off"
+msgstr "Трансляция на компьютер остановлена: Wi-Fi выключен"
+
+msgid "Live on a computer stopped: nobody watched for %d minutes"
+msgstr "Трансляция на компьютер остановлена: никто не смотрел %d мин."
+
+msgid "Live on a computer: on"
+msgstr "Трансляция на компьютер: вкл."
+
+msgid "Off: each stroke shows once the pen lifts, which keeps drawing quickest."
+msgstr "Выкл.: каждый штрих появляется, когда перо поднято, — так рисование остаётся самым быстрым."
+
+msgid "Open this on a computer on the same Wi-Fi to show your page live, in a call or a recording:"
+msgstr "Откройте это на компьютере в той же сети Wi-Fi, чтобы показывать страницу вживую — в звонке или на записи:"
+
+msgid "Show strokes as you draw"
+msgstr "Показывать штрихи во время рисования"
+
+msgid "Stop live"
+msgstr "Остановить трансляцию"
+
+msgid "Waiting for a computer…"
+msgstr "Ожидание компьютера…"

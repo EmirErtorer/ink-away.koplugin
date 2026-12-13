@@ -335,6 +335,11 @@ function InkAwayView:openExport()
             add(vspan(10))
             add(self:actionButton(_("Send to phone or computer (Wi-Fi)\u{2026}"), content_w, function()
                 closeSelf(); self:openSend() end, nil, nil, "qr"))
+            if self:liveAllowed() then
+                add(vspan(10))
+                add(self:actionButton(_("Live on a computer (Wi-Fi)\u{2026}"), content_w, function()
+                    closeSelf(); self:openLive() end, nil, nil, "qr"))
+            end
         end
         return content
     end

@@ -562,6 +562,12 @@ function InkAwayView:openDocumentSheet()
             act(_("Duplicate"), thirdW, function() self:duplicateDocument() end, nil, "duplicate"),
             HorizontalSpan:new{ width = gap },
             act(_("Export\u{2026}"), thirdW, function() self:openExport() end, nil, "export") })
+        -- (see view/live.lua)
+        if self:liveAllowed() then
+            add(vspan(12))
+            add(act(self._live and _("Live on a computer: on") or _("Live on a computer (Wi-Fi)\u{2026}"),
+                content_w, function() self:openLive() end, nil, "qr"))
+        end
         -- a drawing's layers (view/layers.lua): off until turned on
         if self:layersAllowed() then
             add(vspan(12))

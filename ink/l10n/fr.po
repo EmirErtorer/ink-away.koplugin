@@ -8458,3 +8458,45 @@ msgstr "Copié dans le presse-papiers"
 
 msgid "With highlights"
 msgstr "Avec surlignages"
+
+msgid "%d computers watching"
+msgstr "%d ordinateurs regardent"
+
+msgid "1 computer watching"
+msgstr "1 ordinateur regarde"
+
+msgid "Keeps going while you draw. Stops when Ink Away closes or after %d minutes with nobody watching. Use a Wi-Fi you trust."
+msgstr "Continue pendant que vous dessinez. S'arrête à la fermeture d'Ink Away ou après %d minutes sans personne qui regarde. Utilisez un Wi-Fi de confiance."
+
+msgid "Live on a computer"
+msgstr "En direct sur un ordinateur"
+
+msgid "Live on a computer (Wi-Fi)…"
+msgstr "En direct sur un ordinateur (Wi-Fi)…"
+
+msgid "Live on a computer stopped"
+msgstr "Direct sur ordinateur arrêté"
+
+msgid "Live on a computer stopped: Wi-Fi is off"
+msgstr "Direct sur ordinateur arrêté : le Wi-Fi est désactivé"
+
+msgid "Live on a computer stopped: nobody watched for %d minutes"
+msgstr "Direct sur ordinateur arrêté : personne n'a regardé pendant %d minutes"
+
+msgid "Live on a computer: on"
+msgstr "En direct sur un ordinateur : activé"
+
+msgid "Off: each stroke shows once the pen lifts, which keeps drawing quickest."
+msgstr "Désactivé : chaque trait apparaît quand le stylet se lève, ce qui garde le dessin le plus rapide."
+
+msgid "Open this on a computer on the same Wi-Fi to show your page live, in a call or a recording:"
+msgstr "Ouvrez ceci sur un ordinateur du même Wi-Fi pour montrer votre page en direct, dans un appel ou un enregistrement :"
+
+msgid "Show strokes as you draw"
+msgstr "Montrer les traits pendant le dessin"
+
+msgid "Stop live"
+msgstr "Arrêter le direct"
+
+msgid "Waiting for a computer…"
+msgstr "En attente d'un ordinateur…"

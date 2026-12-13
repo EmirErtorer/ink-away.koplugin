@@ -207,6 +207,11 @@ end
 
 -- Wi-Fi went away: nothing can reach the page any more.
 function InkAwayView:onNetworkDisconnected()
+    if self._live then
+        self:stopLive()
+        self:closeSheet("_live_dialog")
+        self:showNotice(_("Live on a computer stopped: Wi-Fi is off"))
+    end
     if self._send then
         self:stopSend()
         self:closeSheet("_send_dialog")

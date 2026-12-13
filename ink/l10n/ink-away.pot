@@ -156,6 +156,11 @@ msgstr ""
 msgid "%d cards"
 msgstr ""
 
+#: ink/view/live.lua
+#, lua-format
+msgid "%d computers watching"
+msgstr ""
+
 #: ink/cards/ui/review.lua
 #, lua-format
 msgid "%d d"
@@ -356,6 +361,10 @@ msgstr ""
 #: ink/cards/ui/home.lua
 #: ink/view/cards.lua
 msgid "1 card"
+msgstr ""
+
+#: ink/view/live.lua
+msgid "1 computer watching"
 msgstr ""
 
 #: ink/view/share.lua
@@ -1900,6 +1909,7 @@ msgstr ""
 msgid "Couldn't save the processed image."
 msgstr ""
 
+#: ink/view/live.lua
 #: ink/view/share.lua
 msgid "Couldn't start sharing: no free port on this reader."
 msgstr ""
@@ -2226,6 +2236,7 @@ msgstr ""
 #: ink/view/images.lua
 #: ink/view/layers.lua
 #: ink/view/library.lua
+#: ink/view/live.lua
 #: ink/view/menus.lua
 #: ink/view/overview.lua
 #: ink/view/paper.lua
@@ -3780,6 +3791,11 @@ msgstr ""
 msgid "Keep your notebooks the same on all your readers, through your own cloud account."
 msgstr ""
 
+#: ink/view/live.lua
+#, lua-format
+msgid "Keeps going while you draw. Stops when Ink Away closes or after %d minutes with nobody watching. Use a Wi-Fi you trust."
+msgstr ""
+
 #: ink/view/ocrapi.lua
 msgid "Key"
 msgstr ""
@@ -4041,6 +4057,32 @@ msgstr ""
 
 #: ink/view/textformat.lua
 msgid "List"
+msgstr ""
+
+#: ink/view/live.lua
+msgid "Live on a computer"
+msgstr ""
+
+#: ink/view/document.lua
+#: ink/view/export.lua
+msgid "Live on a computer (Wi-Fi)…"
+msgstr ""
+
+#: ink/view/live.lua
+msgid "Live on a computer stopped"
+msgstr ""
+
+#: ink/view/share.lua
+msgid "Live on a computer stopped: Wi-Fi is off"
+msgstr ""
+
+#: ink/view/live.lua
+#, lua-format
+msgid "Live on a computer stopped: nobody watched for %d minutes"
+msgstr ""
+
+#: ink/view/document.lua
+msgid "Live on a computer: on"
 msgstr ""
 
 #: ink/view/imagebrowser.lua
@@ -4994,6 +5036,10 @@ msgstr ""
 msgid "Off: colour ink shows black until the pen rests, which reads more clearly on some colour e-ink screens."
 msgstr ""
 
+#: ink/view/live.lua
+msgid "Off: each stroke shows once the pen lifts, which keeps drawing quickest."
+msgstr ""
+
 #: ink/view/pencase.lua
 msgid "On Android, palm rejection needs a KOReader newer than 2026.07.1 (a nightly build from August 2026 or later). Earlier versions report the pen as a finger, so Ink Away can't tell it from your hand. Your pen draws as it is."
 msgstr ""
@@ -5116,6 +5162,10 @@ msgstr ""
 
 #: ink/welcome.lua
 msgid "Open them from the reader menu: Tools, Ink Away. Or give them a gesture in Settings, Taps and gestures, Gesture manager: the actions are “Ink Away: annotate the book” and “Ink Away: book notes”."
+msgstr ""
+
+#: ink/view/live.lua
+msgid "Open this on a computer on the same Wi-Fi to show your page live, in a call or a recording:"
 msgstr ""
 
 #: ink/reader/docpane.lua
@@ -6345,6 +6395,10 @@ msgstr ""
 msgid "Show notes in a window"
 msgstr ""
 
+#: ink/view/live.lua
+msgid "Show strokes as you draw"
+msgstr ""
+
 #: ink/view/menus.lua
 msgid "Show the eraser while erasing"
 msgstr ""
@@ -6668,6 +6722,10 @@ msgstr ""
 
 #: ink/view/exportbook.lua
 msgid "Stop exporting? The images saved so far will be deleted."
+msgstr ""
+
+#: ink/view/live.lua
+msgid "Stop live"
 msgstr ""
 
 #: ink/view/dialogs.lua
@@ -7549,10 +7607,12 @@ msgstr ""
 msgid "This passage is not on the board any more."
 msgstr ""
 
+#: ink/view/live.lua
 #: ink/view/share.lua
 msgid "This reader can't share over Wi-Fi."
 msgstr ""
 
+#: ink/view/live.lua
 #: ink/view/share.lua
 msgid "This reader has no address on a network yet. Connect it to Wi-Fi and try again."
 msgstr ""
@@ -7966,6 +8026,10 @@ msgstr ""
 
 #: ink/sync/errors.lua
 msgid "Wait a few minutes. Syncing will carry on by itself."
+msgstr ""
+
+#: ink/view/live.lua
+msgid "Waiting for a computer…"
 msgstr ""
 
 #: ink/sync/errors.lua

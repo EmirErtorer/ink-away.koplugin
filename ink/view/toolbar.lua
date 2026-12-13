@@ -362,6 +362,7 @@ function InkAwayView:drawToolbarIcons(bb, ox, oy)
     bb:paintRect(0, y, self.screen_w, 1, HAIRLINE)
     if self._btn_w then self:paintPenMark(bb, ox, oy, self._btn_w, self._bar_h) end
     self:paintUpdateDot(bb, ox, oy)   -- news from the update check, on the Settings button
+    self:paintLiveDot(bb, ox, oy)     -- Live on a computer is on (view/live.lua), on the File button
 end
 
 function InkAwayView:setTool(tool)

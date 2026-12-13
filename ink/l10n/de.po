@@ -8458,3 +8458,45 @@ msgstr "In die Zwischenablage kopiert"
 
 msgid "With highlights"
 msgstr "Mit Markierungen"
+
+msgid "%d computers watching"
+msgstr "%d Computer schauen zu"
+
+msgid "1 computer watching"
+msgstr "1 Computer schaut zu"
+
+msgid "Keeps going while you draw. Stops when Ink Away closes or after %d minutes with nobody watching. Use a Wi-Fi you trust."
+msgstr "Läuft weiter, während Sie zeichnen. Endet, wenn Ink Away geschlossen wird oder nach %d Minuten ohne Zuschauer. Nutzen Sie ein WLAN, dem Sie vertrauen."
+
+msgid "Live on a computer"
+msgstr "Live auf einem Computer"
+
+msgid "Live on a computer (Wi-Fi)…"
+msgstr "Live auf einem Computer (WLAN) …"
+
+msgid "Live on a computer stopped"
+msgstr "Live auf einem Computer beendet"
+
+msgid "Live on a computer stopped: Wi-Fi is off"
+msgstr "Live auf einem Computer beendet: WLAN ist aus"
+
+msgid "Live on a computer stopped: nobody watched for %d minutes"
+msgstr "Live auf einem Computer beendet: %d Minuten lang hat niemand zugeschaut"
+
+msgid "Live on a computer: on"
+msgstr "Live auf einem Computer: an"
+
+msgid "Off: each stroke shows once the pen lifts, which keeps drawing quickest."
+msgstr "Aus: Jeder Strich erscheint, sobald der Stift abgehoben wird – so zeichnet es sich am schnellsten."
+
+msgid "Open this on a computer on the same Wi-Fi to show your page live, in a call or a recording:"
+msgstr "Öffnen Sie dies auf einem Computer im selben WLAN, um Ihre Seite live zu zeigen, in einem Anruf oder einer Aufnahme:"
+
+msgid "Show strokes as you draw"
+msgstr "Striche beim Zeichnen zeigen"
+
+msgid "Stop live"
+msgstr "Live beenden"
+
+msgid "Waiting for a computer…"
+msgstr "Warte auf einen Computer …"

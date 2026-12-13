@@ -10,6 +10,18 @@ versions marked *Prerelease* were test builds.
 
 ### Added
 
+- Live on a computer (#123): show the page you are drawing on a computer on
+  the same Wi-Fi, for a video call, a class or a recording. Open it from File
+  or Export and scan the code or type the address into the computer's
+  browser. Each stroke shows once the pen lifts, so drawing stays as quick as
+  ever; turn on "Show strokes as you draw" to see a stroke grow as you draw it.
+  The computer follows page turns, larger pages and the screen turning between
+  portrait and landscape. Its page can download the page as a PNG, record the
+  drawing as a video (with pause) and save a timelapse of the whole session.
+  A dot on the File button shows while it is on. It stops when Ink Away
+  closes, when the reader sleeps, when Wi-Fi goes off, or after 15 minutes
+  with nobody watching. Notebooks and drawings only for now. Asked for by
+  THEbROCKoli.
 - Another document beside the book in split screen, like a second reader: any
   file KOReader opens (EPUB, PDF, DjVu, CBZ, FB2, TXT, HTML and more), or
   another place in the book you are reading. Choose Document or Both under

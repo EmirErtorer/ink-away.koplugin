@@ -456,6 +456,7 @@ function InkAwayView:onSuspend()
     self:stopElipsaDrive()
     self:stopBooxInk()      -- (the firmware never inks on a sleeping screen)
     self:stopSendForSleep()
+    if self._live then self:stopLive(); self:closeSheet("_live_dialog") end
 end
 
 -- The reader wakes with Ink Away open: the display helper comes back, and so
@@ -495,6 +496,7 @@ function InkAwayView:onCloseWidget()
         self._export_job = nil
     end
     self:stopSend()   -- the reader stops sharing over Wi-Fi with Ink Away
+    self:stopLive()   -- and showing the page live (view/live.lua)
     self:stopCodePage()
     if self._search_job then self._search_job.abort(); self._search_job = nil end
     self._clip_bubble, self._clip_press, self._pen_hold_at = nil, nil, nil
@@ -1127,7 +1129,7 @@ local PARTS = { "viewport", "display", "compose", "stroke", "shapes", "images", 
     "textedit", "textformat", "lasso", "notebook", "overview", "export", "exportbook", "document", "library", "input", "toolbar", "menus",
     "settings", "sheetkit", "handwriting", "ocrapi", "wipe", "jobs", "search", "trash", "selection", "links", "wash", "smudge", "pencase", "gestures", "welcome", "guide",
     "paper", "updates", "layers", "keys", "share", "codepage", "stickers", "receive", "dialogs", "erasecursor", "sync", "cards",
-    "sharpzoom" }
+    "sharpzoom", "live" }
 for _, part in ipairs(PARTS) do
     for name, fn in pairs(require("ink/view/" .. part)) do
         assert(rawget(InkAwayView, name) == nil, "two definitions of InkAwayView." .. name)

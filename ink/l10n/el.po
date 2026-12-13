@@ -8458,3 +8458,45 @@ msgstr "Αντιγράφηκε στο πρόχειρο"
 
 msgid "With highlights"
 msgstr "Με επισημάνσεις"
+
+msgid "%d computers watching"
+msgstr "%d υπολογιστές παρακολουθούν"
+
+msgid "1 computer watching"
+msgstr "1 υπολογιστής παρακολουθεί"
+
+msgid "Keeps going while you draw. Stops when Ink Away closes or after %d minutes with nobody watching. Use a Wi-Fi you trust."
+msgstr "Συνεχίζει όσο σχεδιάζετε. Σταματά όταν κλείσει το Ink Away ή μετά από %d λεπτά χωρίς κανέναν να παρακολουθεί. Χρησιμοποιήστε Wi-Fi που εμπιστεύεστε."
+
+msgid "Live on a computer"
+msgstr "Ζωντανά σε υπολογιστή"
+
+msgid "Live on a computer (Wi-Fi)…"
+msgstr "Ζωντανά σε υπολογιστή (Wi-Fi)…"
+
+msgid "Live on a computer stopped"
+msgstr "Η ζωντανή προβολή σε υπολογιστή σταμάτησε"
+
+msgid "Live on a computer stopped: Wi-Fi is off"
+msgstr "Η ζωντανή προβολή σε υπολογιστή σταμάτησε: το Wi-Fi είναι κλειστό"
+
+msgid "Live on a computer stopped: nobody watched for %d minutes"
+msgstr "Η ζωντανή προβολή σε υπολογιστή σταμάτησε: κανείς δεν παρακολούθησε για %d λεπτά"
+
+msgid "Live on a computer: on"
+msgstr "Ζωντανά σε υπολογιστή: ενεργό"
+
+msgid "Off: each stroke shows once the pen lifts, which keeps drawing quickest."
+msgstr "Απενεργοποιημένο: κάθε γραμμή εμφανίζεται μόλις σηκωθεί η γραφίδα, ώστε το σχέδιο να μένει όσο πιο γρήγορο γίνεται."
+
+msgid "Open this on a computer on the same Wi-Fi to show your page live, in a call or a recording:"
+msgstr "Ανοίξτε το σε έναν υπολογιστή στο ίδιο Wi-Fi για να δείξετε τη σελίδα σας ζωντανά, σε μια κλήση ή μια εγγραφή:"
+
+msgid "Show strokes as you draw"
+msgstr "Εμφάνιση γραμμών κατά τη σχεδίαση"
+
+msgid "Stop live"
+msgstr "Διακοπή ζωντανής προβολής"
+
+msgid "Waiting for a computer…"
+msgstr "Αναμονή για υπολογιστή…"
