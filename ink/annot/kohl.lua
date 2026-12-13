@@ -88,7 +88,9 @@ function Kohl.ofFile(file)
     local mt = Storage.mtime(p)
     local c = cache[p]
     if c and c.mt == mt then return c.list and c or nil end
-    local ok, stored = pcall(dofile, p)
+    local chunk = loadfile(p)
+    local ok, stored = false, nil
+    if chunk then ok, stored = pcall(chunk) end
     c = { mt = mt }
     if ok and type(stored) == "table" then
         local list = {}
