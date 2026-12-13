@@ -137,6 +137,8 @@ versions marked *Prerelease* were test builds.
 
 ### Fixed
 
+- KOReader could close when a text box being moved or resized was closed by
+  another touch before the finger lifted.
 - The eraser on a Kindle Scribe fell far behind the pen in notebooks and
   flashcards, and often took several passes to erase: over the ruling each
   point asked for a grey screen update, and the panel waited on every one.

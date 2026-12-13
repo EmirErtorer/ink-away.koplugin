@@ -410,6 +410,7 @@ end
 
 -- Leave edit mode, baking the box in (commit) or dropping the edit (cancel).
 function InkAwayView:finishTextEdit(commit)
+    self._text_drag = nil   -- (a drag still under a finger belongs to this box: it ends with it)
     if not self.editing_text then return end
     self._kb_pending = nil
     self:hideClipBubble()
@@ -733,7 +734,7 @@ end
 function InkAwayView:textToolPan(pos)
     if self:inKeyboard(pos) and not self._text_drag then return true end
     local d = self._text_drag
-    if not d then return true end
+    if not (d and self.editing_text) then return true end
     if d.kind == "move" or d.kind == "resize" or d.kind == "turn" then
         if not d.moved then
             -- a finger's wobble is not a drag yet (a tap on the band closes the box)
@@ -795,7 +796,8 @@ function InkAwayView:textToolRelease(pos)
     if self:inKeyboard(pos) and not self._text_drag then return true end
     local d = self._text_drag
     self._text_drag = nil
-    if not d then return true end
+    -- (the box can be gone under a finger still down: another touch closed it)
+    if not (d and self.editing_text) then return true end
     if d.kind == "format" then
         -- open the format menu on release, so the same tap cannot close it again
         -- as a tap outside

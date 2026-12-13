@@ -630,6 +630,26 @@ do
     view:onCloseWidget()
 end
 
+------------------------------------------------------------------------------
+-- The box closed under a finger still dragging it (another touch tapped away):
+-- the rest of that drag and its lift do nothing (a crash on a Scribe)
+------------------------------------------------------------------------------
+for _i, grip in ipairs({ "move", "resize" }) do
+    local view = newView()
+    tap(view, 300, 400)
+    type(view, "Closed mid-drag")
+    local gp = view:textGripPoints()[grip]
+    view:onIaTouch(nil, { pos = { x = gp.x, y = gp.y } })
+    view:onIaPan(nil, { pos = { x = gp.x + 40, y = gp.y + 10 } })
+    view:finishTextEdit(true)
+    local fine, err = pcall(function()
+        view:onIaPan(nil, { pos = { x = gp.x + 80, y = gp.y + 20 } })
+        view:onIaPanRelease(nil, { pos = { x = gp.x + 80, y = gp.y + 20 } })
+    end)
+    ok(fine and view.editing_text == nil, "a " .. grip .. " drag whose box was closed mid-way ends quietly " .. tostring(err or ""))
+    view:onCloseWidget()
+end
+
 print(("realbb text: %d checks, %d failures"):format(checks, failures))
 require("testenv").cleanup()
 os.exit(failures == 0 and 0 or 1)
