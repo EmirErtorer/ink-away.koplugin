@@ -8500,3 +8500,6 @@ msgstr "Canlıyı durdur"
 
 msgid "Waiting for a computer…"
 msgstr "Bir bilgisayar bekleniyor…"
+
+msgid "A larger drawing for when it needs the room: zoom in to work on it. Nothing is erased when it is made smaller again."
+msgstr "Yere ihtiyaç duyan çizimler için daha büyük bir çizim: üzerinde çalışmak için yakınlaştırın. Yeniden küçültüldüğünde hiçbir şey silinmez."

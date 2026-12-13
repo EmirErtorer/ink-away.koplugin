@@ -685,6 +685,7 @@ function InkAwayView:enterNotebook(nb, fit)
     self.notebook = nb
     self.nb_fit = fit and true or nil
     self._base_size = nil
+    self.draw_wx, self.draw_hx = nil, nil   -- (a drawing's own page size)
     -- the page is the notebook's own size when fitted, else the screen's
     local W, H = nb.w, nb.h
     if not fit then W, H = self.screen_w, self.screen_h end

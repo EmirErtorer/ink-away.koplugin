@@ -178,7 +178,7 @@ function InkAwayView:saveDocument(force)
         ok, err = Project.saveNotebook(self.notebook, path, self._page_cache, { export = self.export_opts })
     else
         ok, err = Project.save(self.canvas, path, { bg = self.bg_path, export = self.export_opts, paper = self.paper,
-            layers = self:layersForFile() })
+            layers = self:layersForFile(), wx = self.draw_wx, hx = self.draw_hx })
     end
     if not ok then
         logger.warn("InkAway: saving failed:", path, err)
@@ -311,6 +311,7 @@ function InkAwayView:openDocument(path)
     else
         self:exitNotebook()
         self:clearBackground()
+        self:drawLoadTimes(data.wx, data.hx)   -- (its page size, before its marks)
         self.paper = Palette.paperRGB(data.paper)
         self:loadProjectData(data)
         self:loadLayers(data.layers)
@@ -415,6 +416,7 @@ function InkAwayView:newDrawing(dir)
     self:beginDocument("drawing", nil, function()
         self:exitNotebook()
         self:clearBackground()
+        self:drawLoadTimes(nil, nil)   -- (the screen's size)
         self.paper = self:defaultPaper()
         self:loadOps({})
         self:composeCanvas(); self:renderView()

@@ -8500,3 +8500,6 @@ msgstr "Parar ao vivo"
 
 msgid "Waiting for a computer…"
 msgstr "Aguardando um computador…"
+
+msgid "A larger drawing for when it needs the room: zoom in to work on it. Nothing is erased when it is made smaller again."
+msgstr "Um desenho maior para quando precisar de espaço: amplie para trabalhar nele. Nada é apagado quando ele é reduzido de novo."

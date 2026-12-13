@@ -124,7 +124,9 @@ versions marked *Prerelease* were test builds.
   whole notebook in Settings > Page, or for one page with Size in the page
   menu, as paper is. A larger page is shown whole and zoomed into; thumbnails
   and exported pages take each page's own size. Not for a notebook on an
-  imported PDF nor a deck of cards.
+  imported PDF nor a deck of cards. Drawings can be larger too, in the same
+  rows of Settings > Page, layers and all. A page is at most six screens
+  (3 × 2 or 2 × 3), so 3 × 3 is not offered once the other side is 3.
 
 - Dashed, dotted and dash-dot outlines for shapes: lines, arrows, curves and
   the outlines of closed shapes. Pick one in the Shapes sheet from samples

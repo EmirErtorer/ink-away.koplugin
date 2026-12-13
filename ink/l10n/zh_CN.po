@@ -8500,3 +8500,6 @@ msgstr "停止直播"
 
 msgid "Waiting for a computer…"
 msgstr "等待电脑接入…"
+
+msgid "A larger drawing for when it needs the room: zoom in to work on it. Nothing is erased when it is made smaller again."
+msgstr "需要更多空间时可使用更大的画布：放大后进行绘制。再次缩小时不会删除任何内容。"

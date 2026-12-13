@@ -8500,3 +8500,6 @@ msgstr "Διακοπή ζωντανής προβολής"
 
 msgid "Waiting for a computer…"
 msgstr "Αναμονή για υπολογιστή…"
+
+msgid "A larger drawing for when it needs the room: zoom in to work on it. Nothing is erased when it is made smaller again."
+msgstr "Μεγαλύτερο σχέδιο όταν χρειάζεται χώρο: κάντε μεγέθυνση για να δουλέψετε σε αυτό. Τίποτα δεν σβήνεται όταν μικρύνει ξανά."

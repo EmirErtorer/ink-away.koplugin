@@ -438,6 +438,25 @@ function InkAwayView:openSettings()
                     act(string.format(_("Grid: %s"), GRID_LABEL[cur] or cur), half, function() self:openGridSettings() end, nil, "grid"),
                     HorizontalSpan:new{ width = Screen:scaleBySize(12) },
                     self:paperColourButton(string.format(_("Paper: %s"), paper_name), half, function() self:openPaperColour() end) })
+                -- a drawing larger than the screen, as a notebook's pages (see drawSetTimes)
+                if not self.book and not self.surface then
+                    local wx, hx = self:drawTimes()
+                    local function size(nwx, nhx, other)
+                        if self:drawSetTimes(nwx, nhx) then
+                            self:openSettings()
+                        else
+                            self:tell(other)
+                        end
+                    end
+                    add(vspan(14))
+                    add(self:labelledRow(_("Page width"), self:pageSizeSteps(), wx, content_w, function(v)
+                        size(v, hx, _("That is too large for this reader. Reduce the page's height first.")) end))
+                    add(vspan(8))
+                    add(self:labelledRow(_("Page height"), self:pageSizeSteps(), hx, content_w, function(v)
+                        size(wx, v, _("That is too large for this reader. Reduce the page's width first.")) end))
+                    add(vspan(4))
+                    add(self:sheetHint(_("A larger drawing for when it needs the room: zoom in to work on it. Nothing is erased when it is made smaller again."), content_w))
+                end
             end
             add(vspan(16))
 

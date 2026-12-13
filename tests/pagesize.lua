@@ -205,6 +205,62 @@ shown(2472, 3296, "twice each way")
 view:exitNotebook()
 ok(v.canvas_w == 1236 and v.canvas_h == 1648 and view._base_size == nil, "a drawing after it is the screen's size")
 
+-- 3. a drawing larger than the screen (Settings > Page, in a drawing too)
+local function sized(w, h, tag)
+    ok(v.canvas_w == w and v.canvas_h == h and view.canvas_bb:getWidth() == w and view.canvas_bb:getHeight() == h
+        and view._base_size == nil, tag .. ": the page is the screen's " .. w .. " x " .. h)
+end
+do
+    view:newDrawing()
+    sized(1236, 1648, "a new drawing")
+    view.canvas:addOp({ kind = "ink", width = 4, alpha = 255, pts = { 100, 100, 200, 200 } })
+    ok(view:drawSetTimes(2, 1.5), "a drawing made twice as wide and half as tall again")
+    shown(2472, 2472, "the larger drawing")
+    ok(#view.canvas.ops == 1 and view.canvas.ops[1].pts[1] == 100, "what was drawn keeps its place")
+    ok(not view:drawSetTimes(3, 3), "too large is refused, as a notebook's")
+    ok(view:drawSetTimes(3, 2), "three by two is the most")
+    shown(3708, 3296, "three by two")
+    view.canvas:addOp({ kind = "ink", width = 4, alpha = 255, pts = { 3500, 3100, 3600, 3200 } })
+    local got
+    local runPdfJob = view.runPdfJob
+    view.runPdfJob = function(_self, _path, spec) got = spec end
+    view:writePDF("/dev/null")
+    view.runPdfJob = runPdfJob
+    ok(got and got.w == 3708 and got.h == 3296, "it exports at its size")
+    -- the screen turned: still three by two, of the turned screen
+    if view:orientationSupported() then
+        view:setOrientation("landscape")
+        ok(v.canvas_w == 1648 * 3 and v.canvas_h == 1236 * 2, "landscape: three by two of the turned screen (" .. v.canvas_w .. " x " .. v.canvas_h .. ")")
+        view:setOrientation("portrait")
+        shown(3708, 3296, "portrait again")
+    end
+    -- saved and opened again
+    view:saveDocument(true)
+    local path = view.doc_path
+    local data = Project.load(path)
+    ok(data and data.wx == 3 and data.hx == 2, "the file keeps the drawing's size")
+    view:newDrawing()
+    sized(1236, 1648, "a new drawing after it")
+    ok(view:openDocument(path), "the larger drawing opens again")
+    shown(3708, 3296, "opened again")
+    ok(#view.canvas.ops == 2, "with what was drawn")
+    -- a notebook after it is the notebook's size, and back to the drawing
+    view:newNotebook("lines")
+    ok(view.notebook and view.doc_path ~= path, "a new notebook after it")
+    sized(1236, 1648, "a notebook after it")
+    view:openDocument(path)
+    shown(3708, 3296, "the drawing again")
+    ok(view:drawSetTimes(1, 1), "made ordinary again")
+    sized(1236, 1648, "ordinary again")
+    ok(#view.canvas.ops == 2, "nothing erased")
+    view:saveDocument(true)
+    data = Project.load(path)
+    ok(data and data.wx == nil and data.hx == nil, "and its file says so")
+    -- a size a file should not have is the screen's
+    view:drawLoadTimes(5, 7)
+    sized(1236, 1648, "a size out of bounds in a file")
+end
+
 print(string.format("pagesize: %d checks, %d failed", checks, fails))
 TestEnv.cleanup()
 os.exit(fails == 0 and 0 or 1)
