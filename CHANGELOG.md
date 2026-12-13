@@ -129,7 +129,8 @@ versions marked *Prerelease* were test builds.
   flashcards, and often took several passes to erase: over the ruling each
   point asked for a grey screen update, and the panel waited on every one.
   It now erases with the fast update, as on the pen Kobos, and the lines show
-  again as the pen lifts. A blank drawing was never affected.
+  again as the pen lifts. A blank drawing was never affected. The same goes
+  for every reader with a pen and a grey screen, the reMarkable too.
 - The annotations browser opened on a book with older ink held KOReader for a
   minute or more while it found the book's annotations, so taps (Close too)
   waited: it grouped every page at once. It now does a page at a time and
