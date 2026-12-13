@@ -125,6 +125,15 @@ versions marked *Prerelease* were test builds.
 
 ### Fixed
 
+- The eraser on a Kindle Scribe fell far behind the pen in notebooks and
+  flashcards, and often took several passes to erase: over the ruling each
+  point asked for a grey screen update, and the panel waited on every one.
+  It now erases with the fast update, as on the pen Kobos, and the lines show
+  again as the pen lifts. A blank drawing was never affected.
+- The annotations browser opened on a book with older ink held KOReader for a
+  minute or more while it found the book's annotations, so taps (Close too)
+  waited: it grouped every page at once. It now does a page at a time and
+  answers taps in between.
 - A crash tapping the back arrow in a library grid right after going back to the
   top folder: the arrow was gone but still answered taps until the next paint.
   Reported by gytwo.

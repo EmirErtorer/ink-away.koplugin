@@ -266,19 +266,21 @@ function M:annOfflineDoc(page)
 end
 
 -- Group again the pages `pages` (a set) of the book, from where the book says
--- the ink is (`shown`: { [page] = placed } for pages already placed from the screen).
-function M:annGroupPages(pages, shown)
+-- the ink is (`shown`: { [page] = placed } for pages already placed from the screen;
+-- `by_page`, the items of each page, when the caller has found them already).
+function M:annGroupPages(pages, shown, by_page)
     local data = self:data()
     local _keys, _by, of = self:annKeys()
     local ui = self.ui
-    local by_page
-    if ui.paging then
-        by_page = Place.index(data.items, { kind = "paging" })
-    else
-        by_page = self._index
-        if not by_page then
-            local ok, idx = pcall(Place.index, data.items, self:readerDoc())
-            by_page = ok and idx or {}
+    if not by_page then
+        if ui.paging then
+            by_page = Place.index(data.items, { kind = "paging" })
+        else
+            by_page = self._index
+            if not by_page then
+                local ok, idx = pcall(Place.index, data.items, self:readerDoc())
+                by_page = ok and idx or {}
+            end
         end
     end
     local fresh, keys = {}, {}
@@ -418,31 +420,48 @@ function M:annBackfill(done)
         if done then done() end
         return
     end
-    local doc = self.ui.paging and { kind = "paging" } or self:readerDoc()
-    local pages, list = {}, {}
-    for _i, item in ipairs(missing) do
-        local ok, p = pcall(Place.pageOf, item, doc)
-        if ok and p and not pages[p] then pages[p] = true; list[#list + 1] = p end
+    -- which page each item is on, found once: every page grouped below uses it
+    local by_page
+    if self.ui.paging then
+        by_page = Place.index(self:data().items, { kind = "paging" })
+    else
+        by_page = self._index
+        if not by_page then
+            local ok, idx = pcall(Place.index, self:data().items, self:readerDoc())
+            by_page = ok and idx or {}
+        end
+    end
+    local want = {}
+    for _i, item in ipairs(missing) do want[item] = true end
+    local list = {}
+    for p, items in pairs(by_page) do
+        for _j, item in ipairs(items) do
+            if want[item] then list[#list + 1] = p; break end
+        end
     end
     table.sort(list)
     local UIManager = require("ui/uimanager")
+    local time = require("ui/time")
     local i = 1
     local token = {}
+    local rev = self.rev
     self._ann_backfill = token
     local function step()
         if self._ann_backfill ~= token or self._closed then return end
         -- (not while writing on the book: it would fight for the same pages)
         if self._view then return UIManager:scheduleIn(2, step) end
-        local t0 = os.clock()
-        local batch = {}
-        while i <= #list and os.clock() - t0 < 0.05 do
-            batch[list[i]] = true
+        -- the ink changed meanwhile: start again from it as it is now
+        if self.rev ~= rev then return self:annBackfill(done) end
+        -- a page at a time, for a moment at most, then the reader answers taps
+        -- again: a page's words take a while to read on an e-reader, and a whole
+        -- book at once held it for a minute
+        local t0 = time.now()
+        repeat
+            pcall(self.annGroupPages, self, { [list[i]] = true }, nil, by_page)
             i = i + 1
-            if self.ui.paging then break end   -- (a page's words take a while to read)
-        end
-        if next(batch) then pcall(self.annGroupPages, self, batch) end
+        until i > #list or time.to_s(time.since(t0)) > 0.04
         if i <= #list then
-            UIManager:scheduleIn(0.2, step)
+            UIManager:scheduleIn(0.05, step)
         else
             self._ann_backfill = nil
             self._ann_state = nil
