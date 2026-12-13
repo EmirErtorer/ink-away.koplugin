@@ -312,15 +312,18 @@ do
 end
 
 -- The eraser over a notebook's ruling (#47, #50): on a grey Kobo with a pen it
--- erases with the fast waveform, a refresh per sample as before, and its lift
+-- (and on a Kindle Scribe, where the paced grey refreshes held the eraser up
+-- just the same) erases with the fast waveform, a refresh per sample as before, and its lift
 -- shows the erased path again as it is (the ruling back in its grey); the Libra
 -- Colour and readers without a pen keep the grey waveform while erasing.
 for _i, case in ipairs({ { "Kobo_condor", false, false, "fast" }, { "Kobo_europa", true, false, "fast" },
-        { "Kobo_cadmus", true, false, "fast" }, { "Kobo_monza", false, true, "ui" }, { "Kobo_nova", false, false, "ui" } }) do
-    local model, sunxi, colour, want = case[1], case[2], case[3], case[4]
+        { "Kobo_cadmus", true, false, "fast" }, { "Kobo_monza", false, true, "ui" }, { "Kobo_nova", false, false, "ui" },
+        { "KindleScribe", false, false, "fast", true } }) do
+    local model, sunxi, colour, want, scribe = case[1], case[2], case[3], case[4], case[5]
     local saved_model = Device.model
     Device.model = model
     local view, rs, tick, done = world(colour)
+    if scribe then Device.isMTK = function() return true end; Device.input.wacom_protocol = true end
     if sunxi then Device.isSunxi = function() return true end end
     view:newNotebook("lines", require("testenv").libraryDir() .. "/eraser " .. model)
     local v = view.view
@@ -377,6 +380,8 @@ for _i, case in ipairs({ { "Kobo_condor", false, false, "fast" }, { "Kobo_europa
         ("eraser (%s): the ink is gone and the ruling shows as before (%d ruled, %d inked, %d of 81 the same)")
         :format(model, ruled, inked, same))
     Device.isSunxi = nil
+    Device.isMTK = nil
+    Device.input.wacom_protocol = false
     Device.model = saved_model
     done()
 end

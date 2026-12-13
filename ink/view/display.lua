@@ -547,14 +547,16 @@ function InkAwayView:stopElipsaDrive()
     ElipsaDrive.release()
 end
 
--- A Kobo with a pen and a grey screen (Elipsa, Elipsa 2E, Sage). There the
--- grey update each eraser point asked for over paper, a book or a picture held
--- the eraser up (#47, and the Elipsa's helper only takes fast updates, #50), so
--- the eraser shows with the fast one and its lift shows what is under it as it
--- is (see finalizeStroke).
+-- A Kobo with a pen and a grey screen (Elipsa, Elipsa 2E, Sage), or a Kindle
+-- Scribe. There the grey update each eraser point asked for over paper, a book
+-- or a picture held the eraser up (#47, and the Elipsa's helper only takes fast
+-- updates, #50; on the Scribe each paced one waited on the panel, so erasing
+-- over a notebook's lines fell far behind the pen while a blank drawing, erased
+-- with the fast one, kept up), so the eraser shows with the fast one and its
+-- lift shows what is under it as it is (see finalizeStroke).
 function InkAwayView:fastEraser()
     if self._fast_eraser == nil then
-        self._fast_eraser = Stylus.PEN_KOBOS[Device.model] == true and not self:colourPanel()
+        self._fast_eraser = (Stylus.PEN_KOBOS[Device.model] == true or self:mtkPen()) and not self:colourPanel()
     end
     return self._fast_eraser
 end
