@@ -466,7 +466,7 @@ function PenHighlight:finish()
         -- it turned the page: the highlight ends where it lifted, or waits
         local item = self:endTurnedTouch(s.turned, s.turned.x, s.turned.y)
         self:clearPreview(s)
-        self:repaint(s)
+        self:repaint(s, item)
         return item
     end
     local op = { kind = "ink", style = "highlighter", width = s.width, color = s.color, pts = s.pts }
@@ -485,7 +485,7 @@ function PenHighlight:finish()
     local ok, item = pcall(self.book.highlight, self.book, op, earlier, s.memo)
     if not ok then logger.warn("Ink Away: pen highlight:", item) end
     self:clearPreview(s)
-    self:repaint(s)
+    self:repaint(s, ok and item or nil)
     return ok and item or nil
 end
 
@@ -498,11 +498,42 @@ function PenHighlight:dropStroke()
     if s then self:repaint(s) end
 end
 
-function PenHighlight:repaint(s)
-    if s.x1 < s.x0 then return end
+-- Where highlight `item` is on the screen now: its boxes, or nil.
+function PenHighlight:itemBoxes(item)
+    if type(item) ~= "table" then return nil end
+    local ui = self.book.ui
+    local document = ui and ui.document
+    if not document then return nil end
+    if ui.paging then
+        if not (item.pboxes and item.page) then return nil end
+        local doc, out = self.book:doc(), {}
+        for _i, b in ipairs(item.pboxes) do
+            local sx, sy, zoom = doc:toScreen(item.page, b.x, b.y)
+            if sx then out[#out + 1] = { x = sx, y = sy, w = b.w * zoom, h = b.h * zoom } end
+        end
+        return out
+    end
+    if not (item.pos0 and item.pos1 and document.getScreenBoxesFromPositions) then return nil end
+    local ok, boxes = pcall(document.getScreenBoxesFromPositions, document, item.pos0, item.pos1, true)
+    return ok and type(boxes) == "table" and boxes or nil
+end
+
+-- Draw the page again where the stroke's line was and, for the highlight
+-- `item` it made, over the whole highlight: with the underline off nothing
+-- else redraws the words away from the line (#109).
+function PenHighlight:repaint(s, item)
     local pad = math.ceil((s.width or 0) / 2) + 4
-    UIManager:setDirty(self.ui, "ui", Geom:new{ x = s.x0 - pad, y = s.y0 - pad,
-        w = s.x1 - s.x0 + 2 * pad, h = s.y1 - s.y0 + 2 * pad })
+    local x0, y0, x1, y1 = s.x0 - pad, s.y0 - pad, s.x1 + pad, s.y1 + pad
+    local ok, boxes = pcall(self.itemBoxes, self, item)
+    for _i, b in ipairs(ok and boxes or {}) do
+        x0, y0 = math.min(x0, b.x - 2), math.min(y0, b.y - 2)
+        x1, y1 = math.max(x1, b.x + b.w + 2), math.max(y1, b.y + b.h + 2)
+    end
+    local W, H = Screen:getWidth(), Screen:getHeight()
+    x0, y0 = math.max(0, math.floor(x0)), math.max(0, math.floor(y0))
+    x1, y1 = math.min(W, math.ceil(x1)), math.min(H, math.ceil(y1))
+    if x1 <= x0 or y1 <= y0 then return end
+    UIManager:setDirty(self.ui, "ui", Geom:new{ x = x0, y = y0, w = x1 - x0, h = y1 - y0 })
 end
 
 return PenHighlight

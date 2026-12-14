@@ -318,5 +318,46 @@ for _, kobo in ipairs({ true, false }) do
     PenHighlight.setEnabled(true)
 end
 
+-- #109: with the underline off, nothing but the lift draws the page again, and
+-- it must cover the whole highlight, not only where the line went (it left the
+-- rest of a three-line highlight undrawn until the page was turned)
+for _, kobo in ipairs({ true, false }) do
+    local tag = kobo and "kobo" or "scribe"
+    for _i, under in ipairs({ false, true }) do
+        local w, ph, book, _other, ui = world(kobo)
+        G_reader_settings:saveSetting("inkaway_hl_preview", under)
+        local stroke = kobo and kStroke or sStroke
+        local SIDE = kobo and C.BTN_STYLUS2 or C.BTN_STYLUS
+        -- the reader's boxes for it: the end of the line above the stroke, the
+        -- stroke's whole line, the start of the line below
+        local lines = { { x = 520, y = 560, w = 480, h = 30 }, { x = 20, y = 595, w = 980, h = 30 },
+            { x = 20, y = 630, w = 260, h = 30 } }
+        ui.document = { getScreenBoxesFromPositions = function(_d, p0, p1)
+            return (p0 == "a" and p1 == "b") and lines or {} end }
+        function book:highlight(op) self.made[#self.made + 1] = op; return { text = "words", pos0 = "a", pos1 = "b" } end
+        local dirty = {}
+        local setDirty = UIManager.setDirty
+        UIManager.setDirty = function(um, wdg, mode, r)
+            if wdg == ui and r then dirty[#dirty + 1] = { x0 = r.x, y0 = r.y, x1 = r.x + r.w, y1 = r.y + r.h } end
+            return setDirty(um, wdg, mode, r)
+        end
+        stroke(w, 610, SIDE)
+        UIManager.setDirty = setDirty
+        local covered = #book.made == 1
+        for _j, l in ipairs(lines) do
+            for _k, pt in ipairs({ { l.x + 2, l.y + 2 }, { l.x + l.w - 2, l.y + l.h - 2 } }) do
+                local hit = false
+                for _m, d in ipairs(dirty) do
+                    if pt[1] >= d.x0 and pt[1] <= d.x1 and pt[2] >= d.y0 and pt[2] <= d.y1 then hit = true end
+                end
+                covered = covered and hit
+            end
+        end
+        ok(covered, ("%s, underline %s: the whole new highlight is drawn again at the lift"):format(tag, under and "on" or "off"))
+        ph:detach()
+    end
+end
+G_reader_settings:saveSetting("inkaway_hl_preview", nil)
+
 print(("penhighlight: %d checks, %d failures"):format(checks, failures))
 os.exit(failures == 0 and 0 or 1)

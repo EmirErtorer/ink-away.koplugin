@@ -139,6 +139,8 @@ versions marked *Prerelease* were test builds.
 
 ### Fixed
 
+- With "Underline the words while highlighting" off, a highlight made with
+  the pen's button showed only in pieces until the page was drawn again (#109).
 - KOReader could close when a text box being moved or resized was closed by
   another touch before the finger lifted.
 - The eraser on a Kindle Scribe fell far behind the pen in notebooks and
