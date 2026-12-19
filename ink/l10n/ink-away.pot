@@ -3504,6 +3504,14 @@ msgid "Ink Away annotations"
 msgstr ""
 
 #: ink/reader/book.lua
+msgid "Ink Away could not read all of this book's annotations. A copy of the file is kept in:"
+msgstr ""
+
+#: ink/reader/book.lua
+msgid "Ink Away could not save this book's annotations. The copy saved before is unchanged."
+msgstr ""
+
+#: ink/reader/book.lua
 msgid "Ink Away could not save this book's ink: its folder can't be written to."
 msgstr ""
 

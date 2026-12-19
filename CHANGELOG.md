@@ -139,6 +139,15 @@ versions marked *Prerelease* were test builds.
 
 ### Fixed
 
+- A book with a great deal of ink and room made in its text could be saved as a
+  file that would not load, and then opened with no annotations (#129). Books
+  this happened to get their annotations back when opened: the files set aside
+  as `inkaway.lua.unreadable` are repaired and read, and kept as
+  `inkaway.lua.recovered`.
+- Annotations that cannot be read are no longer dropped quietly: a message says
+  where the copy of the file is, and the book's pictures are kept.
+- A stroke is no longer doubled when two copies of a book's annotations are
+  combined (cloud sync, a moved book).
 - With "Underline the words while highlighting" off, a highlight made with
   the pen's button showed only in pieces until the page was drawn again (#109).
 - KOReader could close when a text box being moved or resized was closed by

@@ -101,7 +101,7 @@ function Source:data()
     if self.book then return self.book:data() end
     if not self._data then
         local p = BookInk.path(self.sidecar)
-        self._data = p and BookInk.loadOnly(p) or BookInk.new()
+        self._data = p and BookInk.read(p) or BookInk.new()
     end
     return self._data
 end

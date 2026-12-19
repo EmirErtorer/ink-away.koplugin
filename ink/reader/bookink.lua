@@ -17,8 +17,10 @@ The folder is KOReader's. Ink Away only adds its own file to it and never
 touches the reader's files, so a book that already has a folder keeps
 everything in it. The previous copy is kept as inkaway.lua.old (as KOReader
 keeps its own), and a new one is written through a temporary file, so neither a
-power cut nor a damaged file loses the ink: a file that cannot be read is put
-aside as inkaway.lua.unreadable, never written over. A file from a newer Ink
+power cut nor a damaged file loses the ink: a file that cannot be read is
+copied to inkaway.lua.unreadable first, and that copy is never written over.
+A new text that would not load is never written over the last one (it is kept as
+inkaway.lua.rejected). A file from a newer Ink
 Away is shown but not changed.
 
 KOReader moves, copies and deletes the folder's own files with the book, but
@@ -76,11 +78,12 @@ function BookInk.exists(sidecar_dir)
     return p ~= nil and (isFile(p) or isFile(p .. ".old"))
 end
 
--- Is there ink an earlier version put aside as unreadable in this folder (#92)?
--- BookInk.load brings it back.
+-- Is there ink put aside as unreadable in this folder? BookInk.load brings back
+-- what can be read now.
 function BookInk.hasAside(sidecar_dir)
     local p = BookInk.path(sidecar_dir)
-    return p ~= nil and (isFile(p .. ".unreadable") or isFile(p .. ".unreadable.2"))
+    if not p then return false end
+    return isFile(p .. ".unreadable") or isFile(p .. ".unreadable.2") or isFile(p .. ".unreadable.3")
 end
 
 local function readFile(p)
@@ -91,8 +94,31 @@ local function readFile(p)
     return s
 end
 
+-- Up to 4.7.2 a book whose head (marks, rooms...) was big enough to be split had
+-- the last ")" of the head cut off where the items were joined on (#129). Nothing
+-- else was wrong with the file, so both halves are read on their own. A string in
+-- the file cannot hold this text: its quotes are written escaped.
+local CUT = 'return t end)(["items"]='
+local CUT_HEAD = "return t end)("
+
+local function repair(s)
+    local a, b = s:find(CUT, 1, true)
+    if not a or s:sub(-2) ~= ",}" then return nil end
+    local head = Project.decode(s:sub(1, a + #CUT_HEAD - 1) .. ")")
+    local items = Project.decode("return " .. s:sub(b + 1, -3))
+    if type(head) ~= "table" or type(items) ~= "table" then return nil end
+    head.items = items
+    return head
+end
+
+-- The file's data, and whether it had to be repaired; nil when it is not a book's ink.
 local function decode(s)
     local ok, data = pcall(Project.decode, s)
+    local repaired = false
+    if not (ok and type(data) == "table") then
+        ok, data = pcall(repair, s)
+        repaired = ok and data ~= nil
+    end
     if ok and type(data) == "table" and type(data.items) == "table" then
         -- (a room this version cannot read is left out, not an error)
         if data.rooms ~= nil then
@@ -102,7 +128,7 @@ local function decode(s)
             end
             data.rooms = #rooms > 0 and rooms or nil
         end
-        return data
+        return data, repaired
     end
 end
 
@@ -117,91 +143,198 @@ local function makePath(dir)
     return Storage.ensureDir(dir)
 end
 
--- Ink an earlier version put aside as unreadable (inkaway.lua.unreadable, .2...),
--- brought back into `data` (#92: up to 4.5.2 a book's ink past LuaJIT's limit of
--- 65536 constants could not be read, so it was put aside and the book opened
--- empty, though nothing was lost). Each file this version reads has its items
--- added before the ink drawn since (it is older), those not already there, and
--- the fields `data` lacks; it is then kept as inkaway.lua.recovered (.2...),
--- never deleted. Returns how many items came back.
-local function recoverAside(p, data)
-    local back, seen, earlier = 0, nil, {}
+-- `v` written with its keys in order: the same ink gives the same text however
+-- its tables were built (Project writes keys in whatever order pairs gives, which
+-- changes from one save to the next, so its text cannot tell two strokes apart).
+local function canon(v, out)
+    if type(v) ~= "table" then out[#out + 1] = Project.raw(v); return end
+    local keys = {}
+    for k in pairs(v) do keys[#keys + 1] = k end
+    table.sort(keys, function(a, b)
+        if type(a) == type(b) then return a < b end
+        return type(a) == "number"
+    end)
+    out[#out + 1] = "{"
+    for _i, k in ipairs(keys) do
+        out[#out + 1] = tostring(k) .. "="
+        canon(v[k], out)
+        out[#out + 1] = ","
+    end
+    out[#out + 1] = "}"
+end
+local function same(v)
+    local out = {}
+    canon(v, out)
+    return table.concat(out)
+end
+BookInk.key = same
+
+-- The files beside `p` named p.<kind>, p.<kind>.2...: a list of { path, n }.
+local function numbered(p, kind)
+    local out, missing = {}, 0
     for n = 1, 50 do
-        local aside = n == 1 and (p .. ".unreadable") or (p .. ".unreadable." .. n)
-        if not isFile(aside) then
-            if n > 2 then break end
+        local path = p .. "." .. kind .. (n == 1 and "" or ("." .. n))
+        if isFile(path) then out[#out + 1], missing = { path = path, n = n }, 0
         else
-            local s = readFile(aside)
-            local old = s and decode(s)
-            if old and (tonumber(old.version) or 1) <= BookInk.READS then
-                if not seen then
-                    seen = {}
-                    for _j, it in ipairs(data.items) do seen[Project.encode(it)] = true end
-                end
-                for _j, it in ipairs(old.items) do
-                    local t = Project.encode(it)
-                    if not seen[t] then
-                        seen[t] = true
-                        earlier[#earlier + 1] = it
-                        back = back + 1
-                    end
-                end
-                for _j, k in ipairs({ "notes", "rooms", "rooms_off", "rooms_ready", "room_marks", "exact_marks", "hl_notes",
-                        "board", "board_marks" }) do
-                    if data[k] == nil and old[k] ~= nil then data[k] = old[k] end
-                end
-                local kept, m = p .. ".recovered", 1
-                while isFile(kept) do m = m + 1; kept = p .. ".recovered." .. m end
-                os.rename(aside, kept)
-                logger.info("Ink Away: the book's ink put aside earlier is back:", aside, "kept as", kept)
+            missing = missing + 1
+            if missing >= 3 then break end   -- (names are taken lowest first)
+        end
+    end
+    return out
+end
+
+-- The first free such name.
+local function freeName(p, kind)
+    local path, n = p .. "." .. kind, 1
+    while isFile(path) do n = n + 1; path = p .. "." .. kind .. "." .. n end
+    return path
+end
+
+-- Keep a copy of the file at `from`, whose text is `s`, as p.<kind> (once: not
+-- again when one of them already holds the same). Returns whether there is one.
+local function keepCopy(p, kind, s)
+    for _i, f in ipairs(numbered(p, kind)) do
+        if readFile(f.path) == s then return true end
+    end
+    local path = freeName(p, kind)
+    local ok = Storage.writeAtomic(path, s)
+    if ok then logger.warn("Ink Away: a copy of the book's ink is kept as", path) end
+    return ok and true or false
+end
+
+local FIELDS = { "notes", "rooms", "rooms_off", "rooms_ready", "room_marks", "exact_marks", "hl_notes", "board",
+    "board_marks" }
+
+-- Is nearly all of `old`'s ink in `data` already (then it is an earlier state of
+-- the same ink, or was brought back by hand, and joining it would bring back
+-- strokes erased or moved since)? Strokes are compared without their place in the
+-- book, which making room changes.
+local HAVE_IT = 0.9
+local function already(data, old)
+    if #old.items == 0 or #data.items == 0 then return false end
+    local have = {}
+    for _i, it in ipairs(data.items) do
+        local k = same(it.op)
+        have[k] = (have[k] or 0) + 1
+    end
+    local found = 0
+    for _i, it in ipairs(old.items) do
+        local k = same(it.op)
+        if (have[k] or 0) > 0 then have[k] = have[k] - 1; found = found + 1 end
+    end
+    return found >= HAVE_IT * #old.items
+end
+
+-- Ink set aside as unreadable (inkaway.lua.unreadable, .2...) that can be read
+-- now, brought back into `data`: up to 4.5.2 ink past LuaJIT's limit of 65536
+-- constants could not be read (#92), and up to 4.7.2 a file with a big head was
+-- written broken (#129). The newest is looked at first. The ink an older one has
+-- and `data` lacks goes before the ink drawn since. Returns how many items came
+-- back, and the files read, which the caller renames once `data` is saved.
+local function recoverAside(p, data)
+    local found = {}
+    for _i, f in ipairs(numbered(p, "unreadable")) do
+        local s = readFile(f.path)
+        local old = s and decode(s)
+        if old and (tonumber(old.version) or 1) <= BookInk.READS then
+            f.data, f.mtime = old, Storage.mtime(f.path) or 0
+            found[#found + 1] = f
+        end
+    end
+    table.sort(found, function(a, b)
+        if a.mtime ~= b.mtime then return a.mtime > b.mtime end
+        return a.n < b.n
+    end)
+    local back = 0
+    for i, f in ipairs(found) do
+        local old = f.data
+        local new_ink = not already(data, old)
+        if new_ink then
+            local seen = {}
+            for _j, it in ipairs(data.items) do seen[same(it)] = true end
+            local earlier = {}
+            for _j, it in ipairs(old.items) do
+                if not seen[same(it)] then earlier[#earlier + 1] = it end
+            end
+            back = back + #earlier
+            for _j, it in ipairs(data.items) do earlier[#earlier + 1] = it end
+            data.items = earlier
+            if old.rooms then data.rooms = Rooms.merge(data.rooms, old.rooms) end
+            if old.exact_marks then data.exact_marks = BookInk.mergeExact(old.exact_marks, data.exact_marks) end
+            if old.hl_notes then data.hl_notes = BookInk.mergeMarks(old.hl_notes, data.hl_notes) end
+        end
+        -- (an older state of the same ink fills nothing: a room removed since stays removed)
+        if new_ink or i == 1 then
+            for _j, k in ipairs(FIELDS) do
+                if data[k] == nil then data[k] = old[k] end
             end
         end
     end
-    if back > 0 then
-        for _j, it in ipairs(data.items) do earlier[#earlier + 1] = it end
-        data.items = earlier
-    end
-    return back
+    return back, found
 end
 
--- The book's ink, or a fresh, empty one.
+-- The book's ink, or a fresh, empty one. A repaired file and ink brought back are
+-- written at once.
 function BookInk.load(sidecar_dir)
     local p = BookInk.path(sidecar_dir)
     if not p then return BookInk.new() end
     local data = BookInk.loadOnly(p)
-    if not data.read_only then
-        local ok, back = pcall(recoverAside, p, data)
-        if ok and back and back > 0 then
-            data.recovered = back
-            -- written at once, so the ink brought back is in the file again
-            pcall(BookInk.save, sidecar_dir, data)
-        elseif not ok then
-            logger.warn("Ink Away: could not bring back the ink put aside:", back)
+    if data.read_only then return data end
+    local ok, back, found = pcall(recoverAside, p, data)
+    if not ok then
+        logger.warn("Ink Away: could not bring back the ink put aside:", back)
+        back, found = 0, {}
+    end
+    if #found > 0 or data.repaired then
+        if back > 0 then data.recovered = back end
+        local sok, saved = pcall(BookInk.save, sidecar_dir, data)
+        if sok and saved then
+            -- (only now: until it is saved, the files put aside are the ink)
+            for _i, f in ipairs(found) do
+                local kept = freeName(p, "recovered")
+                os.rename(f.path, kept)
+                logger.info("Ink Away: the book's ink put aside earlier is back:", f.path, "kept as", kept)
+            end
+            data.repaired = nil
         end
     end
     return data
 end
 
--- The book's ink from its file or the backup, or a fresh one; a file that cannot
--- be read is put aside, never written over.
-function BookInk.loadOnly(p)
+-- The ink from its file, else the backup, changing nothing; a fresh one when
+-- neither reads. Also returns the files there that could not be read or had to be
+-- repaired: { { path, text, repaired } }.
+function BookInk.read(p)
+    local bad = {}
     for _i, sfx in ipairs(SUFFIXES) do
         local s = readFile(p .. sfx)
         if s then
-            local data = decode(s)
+            local data, repaired = decode(s)
+            if repaired or not data then bad[#bad + 1] = { path = p .. sfx, text = s, repaired = repaired } end
             if data then
                 if (tonumber(data.version) or 1) > BookInk.READS then data.read_only = true end
-                return data
+                if repaired then data.repaired = true end
+                return data, bad
             end
-            -- damaged: kept aside (never over an earlier one), so the next
-            -- save cannot write over it
-            local aside, n = p .. ".unreadable", 1
-            while isFile(aside) do n = n + 1; aside = p .. ".unreadable." .. n end
-            logger.warn("Ink Away: the book's ink could not be read, kept as", aside)
-            os.rename(p .. sfx, aside)
         end
     end
-    return BookInk.new()
+    return BookInk.new(), bad
+end
+
+-- The same, with a copy kept of every file that did not read as it is, so the
+-- next save cannot lose it. The file itself stays where it is (a missing one
+-- would look deleted to the cloud sync). `unreadable` on the result is the copy's
+-- folder when ink could not be read; if no copy can be made, nothing may be saved.
+function BookInk.loadOnly(p)
+    local data, bad = BookInk.read(p)
+    for _i, b in ipairs(bad) do
+        if not data.read_only then
+            local kept = keepCopy(p, b.repaired and "recovered" or "unreadable", b.text)
+            if not kept then data.read_only = true end
+            if not b.repaired then data.unreadable = p:match("^(.*)/") or p end
+        end
+    end
+    return data
 end
 
 -- Each item's text in the file, kept while the item lives: an item never
@@ -219,29 +352,22 @@ local function itemText(item)
     return s, item_cost[item]
 end
 
--- The file's text: the head, then the items from their kept text.
+-- The file's text: the head, then the items from their kept text. Returns it, and
+-- whether it was split (see Project.assemble).
 local function encode(data)
     local rooms = data.rooms and #data.rooms > 0 and data.rooms or nil
-    local head = Project.encode({
+    local head = {
         version = (data.exact_marks and #data.exact_marks > 0) and BookInk.VERSION_EXACT or BookInk.VERSION, notes = data.notes, rooms = rooms,
         rooms_off = rooms and data.rooms_off or nil, rooms_ready = data.rooms_ready or nil,
         room_marks = data.rooms_ready and data.room_marks or nil,
         exact_marks = data.exact_marks and #data.exact_marks > 0 and data.exact_marks or nil,
         hl_notes = data.hl_notes and next(data.hl_notes) and data.hl_notes or nil,
-        board = data.board, board_marks = data.board_marks and #data.board_marks > 0 and data.board_marks or nil })   -- "return {...,}"
-    local parts, costs, total = {}, {}, 0
-    for i, item in ipairs(data.items) do
-        parts[i], costs[i] = itemText(item)
-        total = total + costs[i]
-    end
-    if total <= Project.ROOM then
-        return head:sub(1, -2) .. '["items"]={' .. table.concat(parts, ",") .. "},}"
-    end
-    -- a book with a great deal of ink (#92): the items filled in parts, so the
-    -- file loads however much there is
-    return head:sub(1, -2) .. '["items"]=' .. Project.listOf(parts, costs) .. ",}"
+        board = data.board, board_marks = data.board_marks and #data.board_marks > 0 and data.board_marks or nil }
+    local parts, costs = {}, {}
+    for i, item in ipairs(data.items) do parts[i], costs[i] = itemText(item) end
+    return Project.assemble(head, "items", parts, costs)
 end
-BookInk.encode = encode
+function BookInk.encode(data) return (encode(data)) end
 
 -- Is the file at `path` a book's ink this version can read (for the cloud sync)?
 function BookInk.valid(path)
@@ -284,7 +410,10 @@ function BookInk.peekMarks(sidecar_dir)
             f:close()
             local cut = head:find('["items"]=', 1, true)
             if cut then
-                local ok, data = pcall(Project.decode, head:sub(1, cut - 1) .. '["items"]={},}')
+                local top = head:sub(1, cut - 1)
+                -- (#129: a cut head is a whole expression once its ")" is back)
+                local whole = top:sub(-#CUT_HEAD) == CUT_HEAD and (top .. ")") or (top .. '["items"]={},}')
+                local ok, data = pcall(Project.decode, whole)
                 if ok and type(data) == "table" and type(data.exact_marks) == "table" then
                     return #data.exact_marks > 0 and data.exact_marks or nil
                 end
@@ -296,7 +425,7 @@ function BookInk.peekMarks(sidecar_dir)
 end
 
 -- The highlights with a handwritten note in both copies (dt -> its KOReader note).
-local function mergeMarks(a, b)
+function BookInk.mergeMarks(a, b)
     local out
     for _i, t in ipairs({ a, b }) do
         if type(t) == "table" then
@@ -320,20 +449,20 @@ function BookInk.merge(first_path, second_path)
     local seen, items = {}, {}
     for _i, it in ipairs(b.items) do
         items[#items + 1] = it
-        seen[itemText(it)] = true
+        seen[BookInk.key(it)] = true
     end
     for _i, it in ipairs(a.items) do
-        local t = itemText(it)
+        local t = BookInk.key(it)
         if not seen[t] then
             items[#items + 1] = it
             seen[t] = true
         end
     end
-    return encode({ items = items, notes = b.notes or a.notes, rooms = Rooms.merge(b.rooms, a.rooms),
+    return BookInk.encode({ items = items, notes = b.notes or a.notes, rooms = Rooms.merge(b.rooms, a.rooms),
         rooms_off = b.rooms_off, rooms_ready = (a.rooms_ready or b.rooms_ready) or nil,
         room_marks = math.max(a.room_marks or 0, b.room_marks or 0) > 0 and math.max(a.room_marks or 0, b.room_marks or 0) or nil,
         exact_marks = BookInk.mergeExact(b.exact_marks, a.exact_marks),
-        hl_notes = mergeMarks(a.hl_notes, b.hl_notes),
+        hl_notes = BookInk.mergeMarks(a.hl_notes, b.hl_notes),
         board = b.board or a.board, board_marks = b.board and b.board_marks or a.board_marks })
 end
 
@@ -346,30 +475,42 @@ function BookInk.empty(data)
 end
 
 -- Keep it. One with no ink, no book notes, no board and no room removes the files, so such
--- a book leaves none. Returns whether it is kept.
+-- a book leaves none. Returns whether it is kept, and "encode" when its text would
+-- not load (then the file and its backup are left as they were).
 function BookInk.save(sidecar_dir, data)
     local p = BookInk.path(sidecar_dir)
     if not p or data.read_only then return false end
     if BookInk.empty(data) then
+        -- (nothing was read: the file stays, so it does not look deleted to the cloud sync)
+        if data.unreadable then return true end
         os.remove(p)
         os.remove(p .. ".old")
         return true
     end
     if not makePath(sidecar_dir) then return false end
+    local text, split = encode(data)
+    -- a split file is checked before it takes the last one's place (#129)
+    if split and not Project.loads(text) then
+        logger.warn("Ink Away: the book's ink would not load once written, kept as", p .. ".rejected")
+        Storage.writeAtomic(p .. ".rejected", text)
+        return false, "encode"
+    end
     if isFile(p) then
         os.remove(p .. ".old")
         os.rename(p, p .. ".old")
     end
-    local ok = Storage.writeAtomic(p, encode(data))
+    local ok = Storage.writeAtomic(p, text)
     if not ok and isFile(p .. ".old") and not isFile(p) then os.rename(p .. ".old", p) end
     return ok and true or false
 end
 
--- Keep it in the first of `dirs` that takes it. Returns that folder, or nil.
+-- Keep it in the first of `dirs` that takes it. Returns that folder, or nil and
+-- why (see BookInk.save).
 function BookInk.saveAny(dirs, data)
     for _i, dir in ipairs(dirs) do
-        local ok, kept = pcall(BookInk.save, dir, data)
+        local ok, kept, why = pcall(BookInk.save, dir, data)
         if ok and kept then return dir end
+        if ok and why == "encode" then return nil, why end
     end
     return nil
 end
@@ -434,14 +575,14 @@ end
 -- Two ink files as one: every item and room of both, once.
 local function merge(into, from)
     local seen = {}
-    for _i, item in ipairs(into.items) do seen[Project.encode(item)] = true end
+    for _i, item in ipairs(into.items) do seen[BookInk.key(item)] = true end
     for _i, item in ipairs(from.items) do
-        if not seen[Project.encode(item)] then into.items[#into.items + 1] = item end
+        if not seen[BookInk.key(item)] then into.items[#into.items + 1] = item end
     end
     if from.rooms then into.rooms = Rooms.merge(into.rooms, from.rooms) end
     if from.rooms_ready then into.rooms_ready = true end
     if (from.room_marks or 0) > (into.room_marks or 0) then into.room_marks = from.room_marks end
-    into.hl_notes = mergeMarks(into.hl_notes, from.hl_notes)
+    into.hl_notes = BookInk.mergeMarks(into.hl_notes, from.hl_notes)
     into.exact_marks = BookInk.mergeExact(into.exact_marks, from.exact_marks)
     if not into.board then into.board, into.board_marks = from.board, from.board_marks end
     return into
@@ -534,6 +675,8 @@ end
 -- that leaves it empty).
 function BookInk.prunePictures(sidecar_dir, items)
     if not sidecar_dir then return end
+    -- (ink put aside may show pictures the current ink does not: all are kept)
+    if BookInk.hasAside(sidecar_dir) then return end
     local dir = BookInk.picturesDir(sidecar_dir)
     if not Storage.isDir(dir) then return end
     local used = {}
@@ -566,6 +709,21 @@ local function transferPictures(src, dst, copy)
     if not copy then pcall(os.remove, from) end
 end
 
+-- The copies kept beside the ink (set aside, recovered, rejected) go with it, so
+-- none is left behind, or comes back after its ink was taken away.
+local function transferCopies(src, dst, copy)
+    local from, to = BookInk.path(src), BookInk.path(dst)
+    for _i, kind in ipairs({ "unreadable", "recovered", "rejected" }) do
+        for _j, f in ipairs(numbered(from, kind)) do
+            local target = freeName(to, kind)
+            if makePath(dst) then
+                local moved = not copy and os.rename(f.path, target)
+                if not moved and Storage.copyFile(f.path, target) and not copy then os.remove(f.path) end
+            end
+        end
+    end
+end
+
 -- Bring the ink in folder `src` to folder `dst` (a copy when `copy`). Ink
 -- already in `dst` is kept, the two put together. Returns whether it is there.
 function BookInk.transfer(src, dst, copy)
@@ -585,6 +743,7 @@ function BookInk.transfer(src, dst, copy)
             end
         end
     end
+    transferCopies(src, dst, copy)
     if not copy then
         for _i, sfx in ipairs(SUFFIXES) do os.remove(BookInk.path(src) .. sfx) end
         tidy(src)
@@ -610,6 +769,13 @@ function BookInk.locate(doc_path)
             if BookInk.transfer(have, d, false) then return { dir = d, dirs = dirs } end
         end
         return { dir = have, dirs = dirs }
+    end
+    -- (only ink put aside, in a folder the reader no longer uses for this book)
+    for _i, d in ipairs(BookInk.allDirsFor(doc_path)) do
+        if BookInk.hasAside(d) and dirs[1] then
+            BookInk.transfer(d, dirs[1], false)
+            break
+        end
     end
     return { dir = dirs[1], dirs = dirs }
 end

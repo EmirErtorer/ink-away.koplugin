@@ -8503,3 +8503,9 @@ msgstr "In attesa di un computer…"
 
 msgid "A larger drawing for when it needs the room: zoom in to work on it. Nothing is erased when it is made smaller again."
 msgstr "Un disegno più grande quando serve spazio: ingrandisci per lavorarci. Non viene cancellato nulla quando lo rimpicciolisci."
+
+msgid "Ink Away could not read all of this book's annotations. A copy of the file is kept in:"
+msgstr "Ink Away non è riuscito a leggere tutte le annotazioni di questo libro. Una copia del file è conservata in:"
+
+msgid "Ink Away could not save this book's annotations. The copy saved before is unchanged."
+msgstr "Ink Away non è riuscito a salvare le annotazioni di questo libro. La copia salvata in precedenza è invariata."

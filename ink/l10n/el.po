@@ -8503,3 +8503,9 @@ msgstr "Αναμονή για υπολογιστή…"
 
 msgid "A larger drawing for when it needs the room: zoom in to work on it. Nothing is erased when it is made smaller again."
 msgstr "Μεγαλύτερο σχέδιο όταν χρειάζεται χώρο: κάντε μεγέθυνση για να δουλέψετε σε αυτό. Τίποτα δεν σβήνεται όταν μικρύνει ξανά."
+
+msgid "Ink Away could not read all of this book's annotations. A copy of the file is kept in:"
+msgstr "Το Ink Away δεν μπόρεσε να διαβάσει όλες τις σημειώσεις αυτού του βιβλίου. Ένα αντίγραφο του αρχείου φυλάσσεται στο:"
+
+msgid "Ink Away could not save this book's annotations. The copy saved before is unchanged."
+msgstr "Το Ink Away δεν μπόρεσε να αποθηκεύσει τις σημειώσεις αυτού του βιβλίου. Το αντίγραφο που είχε αποθηκευτεί πριν δεν άλλαξε."

@@ -485,7 +485,7 @@ function Model:serialize(w, h, extra)
     for _i, it in ipairs(self.items) do put(it) end
     for _i, it in ipairs(self.strange or {}) do put(it) end
     local rest_text = Project.encode(rest):sub(8)
-    local out = { 'return {["kind"]="board",', Project.encode(head):sub(9, -2), '["board"]=', rest_text, ',["items"]=' }
+    local out = { 'return {["kind"]="board",', Project.raw(head):sub(2, -2), '["board"]=', rest_text, ',["items"]=' }
     if total + Project.cost(rest_text) <= Project.ROOM then
         out[#out + 1] = "{" .. table.concat(parts, ",") .. "}"
     else

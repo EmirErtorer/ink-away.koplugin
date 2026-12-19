@@ -339,6 +339,8 @@ function Exact.marksOf(file)
     if not ok then return nil end
     local lok, where = pcall(BookInk.locate, file)
     if not (lok and where and where.dir) then return nil end
+    -- ink put aside comes back before the marks are read, so the book opens with them
+    if BookInk.hasAside(where.dir) then pcall(BookInk.load, where.dir) end
     local pok, marks = pcall(BookInk.peekMarks, where.dir)
     return pok and marks or nil
 end

@@ -16,6 +16,8 @@ Project.EXT = "inkaway"
 local function ser(v, out)
     local t = type(v)
     if t == "number" then
+        -- "nan" and "inf" are not Lua: one such value would make the whole file unreadable
+        if v ~= v or v == math.huge or v == -math.huge then v = 0 end
         -- six digits keep files small; a large whole number (a time) is written
         -- exactly, as six digits would round it
         if (v >= 1e6 or v <= -1e6) and v == math.floor(v) and v < 2^53 and v > -2^53 then
@@ -53,6 +55,14 @@ end
 -- whose tables and strings stay under ROOM is written exactly as it always was.
 local SPLIT_AT = 16000
 local ROOM = 40000
+
+-- `value` as one literal, never split: for a writer that puts a file together from
+-- pieces. Text from Project.encode may be split, so it must never be cut.
+function Project.raw(value)
+    local out = {}
+    ser(value, out)
+    return table.concat(out)
+end
 
 -- A rough count of the constants in serialized text: its tables and strings
 -- (never fewer than LuaJIT counts).
@@ -292,6 +302,45 @@ function Project.listOf(exprs, costs)
     if open then out[#out + 1] = "end)(); " end
     out[#out + 1] = "return t end)()"
     return table.concat(out)
+end
+
+-- A field with more constants than this gets a function of its own in a big file.
+local OWN_FUNCTION = 1000
+
+-- "return { <head's fields>, [key] = { <parts> } }", the list last, with parts[i]
+-- the text of its element i and costs[i] that text's count of constants. A file
+-- with more than ROOM of them has its big fields and its list built by functions
+-- of their own. Returns the text, and whether it was split.
+function Project.assemble(head, key, parts, costs)
+    local list, total = {}, 0
+    for k, v in pairs(head) do
+        if type(k) == "string" then
+            local s = Project.raw(v)
+            local n = cost(s)
+            list[#list + 1] = { k = "[" .. string.format("%q", k) .. "]=", s = s, n = n }
+            total = total + n + 2
+        end
+    end
+    for i = 1, #parts do total = total + costs[i] end
+    local split = total > ROOM
+    local out = { "return {" }
+    for _, f in ipairs(list) do
+        local value = f.s
+        if split and f.n > OWN_FUNCTION then
+            local body = f.n > SPLIT_AT and Project.split("return " .. value)
+            value = body and ("(function() " .. body .. " end)()") or ("(function() return " .. value .. " end)()")
+        end
+        out[#out + 1] = f.k .. value .. ","
+    end
+    out[#out + 1] = "[" .. string.format("%q", key) .. "]="
+    out[#out + 1] = split and Project.listOf(parts, costs) or ("{" .. table.concat(parts, ",") .. "}")
+    out[#out + 1] = ",}"
+    return table.concat(out), split
+end
+
+-- Can `str` be read back? (Compiled, not run.)
+function Project.loads(str)
+    return loadData(str, "inkaway-check") ~= nil
 end
 
 -- Any plain value (numbers, strings, booleans, tables of them) as a chunk that

@@ -42,12 +42,23 @@ function Book.new(ui, integration)
     return self
 end
 
+function Book:tell(text)
+    require("ink/view").tellAnywhere(text)
+end
+
 -- The book's ink, read the first time it is needed.
 function Book:data()
     if not self._data then
         self._data = self.has_file and BookInk.load(self.sidecar) or BookInk.new()
         -- pictures an earlier Ink Away kept as .png/.jpg, out of Kobo's library
         if self.has_file then pcall(BookInk.hidePictures, self.sidecar) end
+        if self._data.unreadable then
+            local _ = require("ink/l10n")
+            local text = _("Ink Away could not read all of this book's annotations. A copy of the file is kept in:")
+                .. "\n" .. self._data.unreadable
+            -- (later: the ink may be read while the page is being painted)
+            UIManager:nextTick(function() self:tell(text) end)
+        end
     end
     return self._data
 end
@@ -62,14 +73,16 @@ function Book:save()
     if data.read_only then return end
     local dirs = { self.sidecar }
     for _i, d in ipairs(self.dirs or {}) do if d ~= self.sidecar then dirs[#dirs + 1] = d end end
-    local kept = BookInk.saveAny(dirs, data)
+    local kept, why = BookInk.saveAny(dirs, data)
     if kept then self.sidecar = kept
     else
         logger.warn("Ink Away: could not save the book's ink in", self.sidecar)
         if not self._save_warned then
             self._save_warned = true
             local _ = require("ink/l10n")
-            require("ink/view").tellAnywhere(_("Ink Away could not save this book's ink: its folder can't be written to."))
+            self:tell(why == "encode"
+                and _("Ink Away could not save this book's annotations. The copy saved before is unchanged.")
+                or _("Ink Away could not save this book's ink: its folder can't be written to."))
         end
     end
     self.has_file = kept ~= nil and not BookInk.empty(data)
