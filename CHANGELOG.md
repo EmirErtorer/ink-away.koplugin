@@ -139,6 +139,12 @@ versions marked *Prerelease* were test builds.
 
 ### Fixed
 
+- Cloud sync on Android (#131): a sync that had to wait and try again, or that
+  renewed its sign-in, could end with IA-S503, "the sync process ended without a
+  word". It now waits and saves the sign-in without starting another program,
+  which Android does not survive in a background process. If that process still
+  ends early, a sync you started is done in KOReader itself, and the sync log
+  says how far it had come. Reported by thomas-selig.
 - A book with a great deal of ink and room made in its text could be saved as a
   file that would not load, and then opened with no annotations (#129). Books
   this happened to get their annotations back when opened: the files set aside

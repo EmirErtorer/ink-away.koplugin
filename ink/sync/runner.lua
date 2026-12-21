@@ -10,8 +10,11 @@ process and Ink Away talk through three small files in the sync's folder:
                    process, which obeys only its own number: a request left over
                    from an earlier run must never stop a later one)
 
-Where a system gives no background process, the work runs right here in small
-steps instead. Plain files and Lua, so the file protocol is tested headless.
+Where a system gives no background process, or ends it before it reports and the
+person is waiting for the sync, the work runs right here in small steps instead.
+
+The process is a fork of KOReader, so nothing in it may call Java on Android:
+KOReader's os.execute and io.popen do there, and end it (#131). Plain files and Lua, so the file protocol is tested headless.
 ]]
 
 local Project = require("ink/project")
@@ -21,6 +24,12 @@ local Runner = {}
 
 Runner.POLL = 0.5
 Runner.STALL = 20 * 60        -- seconds without any progress before the process is ended
+
+-- Wait `s` seconds, without starting a program (see above).
+function Runner.sleep(s)
+    s = math.floor(tonumber(s) or 0)
+    if s > 0 then require("ffi/util").sleep(s) end
+end
 
 local function p(dir, name) return Storage.join(dir, name) end
 
@@ -77,7 +86,16 @@ function Runner.execute(dir, work, id)
     return res
 end
 
--- Start a run. `o`: dir, work, on_progress(info), on_done(result). Returns a
+-- What to say of a process that ended without a result: how far it had come.
+function Runner.silent(dir)
+    local prog = Runner.readProgress(dir)
+    local at = prog and prog.phase and (tostring(prog.phase) .. (prog.rel and (" " .. tostring(prog.rel)) or ""))
+    return "the sync process ended without a word" .. (at and (" (at: " .. at .. ")") or " (before it began)")
+end
+
+-- Start a run. `o`: dir, work, on_progress(info), on_done(result), and `inline`,
+-- whether a background process that ends without a result has the work done here
+-- instead (on_retry(why) is told). Returns a
 -- handle with :stop() and :alive(). A run that is already going must not be
 -- started again (the caller checks).
 function Runner.start(o)
@@ -90,7 +108,7 @@ function Runner.start(o)
     local function finish(res)
         if handle.done then return end
         handle.done = true
-        local out = res or Runner.readResult(dir) or { crashed = "the sync process ended without a word" }
+        local out = res or Runner.readResult(dir) or { crashed = Runner.silent(dir) }
         clean(dir)
         if o.on_done then o.on_done(out) end
     end
@@ -100,9 +118,8 @@ function Runner.start(o)
     end
     function handle:alive() return not self.done end
 
-    local pid = util.runInSubProcess(function() Runner.execute(dir, o.work, handle.id) end, false, false)
-    if not pid then
-        -- no background process here: run in small steps in this one
+    -- the work in this process, in small steps
+    local function here()
         handle.inline = true
         UIManager:scheduleIn(0.3, function()
             local res = Runner.execute(dir, function(report, stop)
@@ -113,6 +130,11 @@ function Runner.start(o)
             end, handle.id)
             finish(res)
         end)
+    end
+
+    local pid = util.runInSubProcess(function() Runner.execute(dir, o.work, handle.id) end, false, false)
+    if not pid then
+        here()
         return handle
     end
     local seen, stalled = nil, os.time()
@@ -128,7 +150,12 @@ function Runner.start(o)
             end
         end
         if util.isSubProcessDone(pid) then
-            return finish(nil)
+            local res = Runner.readResult(dir)
+            if not res and o.inline and not handle.stopping then
+                if o.on_retry then o.on_retry(Runner.silent(dir)) end
+                return here()
+            end
+            return finish(res)
         end
         if os.time() - stalled > Runner.STALL then
             util.terminateSubProcess(pid)

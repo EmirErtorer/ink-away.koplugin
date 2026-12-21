@@ -429,7 +429,7 @@ local function makeWork(o)
         local areas = Manager.buildAreas(root, dir)
         local res = Engine.run({
             root = root, provider = inst, state = st, backup_dir = backup, device = device, areas = areas,
-            now = os.time, sleep = function(s) os.execute("sleep " .. math.floor(s)) end,
+            now = os.time, sleep = Runner.sleep,
             stop = stop, report = report, dry = o.dry, rebase = o.rebase, allow_mass_delete = o.allow_mass_delete,
             only = o.only,
             skip = function(k) return openSet(dir)[k] == true end,
@@ -488,7 +488,8 @@ function Manager.run(event, o)
     local function begin()
         local wrote = Manager.writePrefs()
         local handle = Runner.start({
-            dir = Manager.dir(), work = makeWork(o),
+            dir = Manager.dir(), work = makeWork(o), inline = event == "manual",
+            on_retry = function(why) Manager.log(event .. ": " .. why .. ", syncing without it") end,
             on_progress = function(info) now_state.progress = info; changed() end,
             on_done = function(res)
                 now_state.running, now_state.progress, now_state.handle = false, nil, nil

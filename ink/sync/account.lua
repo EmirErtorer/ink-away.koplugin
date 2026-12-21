@@ -29,12 +29,20 @@ function Account.load(dir)
     return v
 end
 
+-- Only the owner may read `p`. Not on Android: its storage keeps no such modes, and
+-- KOReader's os.execute there goes through Java, which kills the background
+-- process a sync runs in (#131), where a renewed sign-in is saved.
+local function ownerOnly(p)
+    if package.loaded.android then return end
+    pcall(os.execute, "chmod 600 '" .. p:gsub("'", "'\\''") .. "' 2>/dev/null")
+end
+
 -- Keep `account` in `dir`, readable only by the owner. Returns ok, err.
 function Account.save(dir, account)
     Storage.ensureDir(dir)
     local p = path(dir)
     local ok, err = Storage.writeAtomic(p, Project.encode(account))
-    if ok then pcall(os.execute, "chmod 600 '" .. p:gsub("'", "'\\''") .. "' 2>/dev/null") end
+    if ok then ownerOnly(p) end
     return ok, err
 end
 
