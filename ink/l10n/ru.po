@@ -8509,3 +8509,24 @@ msgstr "Ink Away не удалось прочитать все заметки э
 
 msgid "Ink Away could not save this book's annotations. The copy saved before is unchanged."
 msgstr "Ink Away не удалось сохранить заметки этой книги. Ранее сохранённая копия не изменена."
+
+msgid "The reader's own buttons, a keyboard's Page Up and Page Down, or a Bluetooth page turner."
+msgstr "Кнопки ридера, Page Up и Page Down на клавиатуре или Bluetooth-пульт для листания."
+
+msgid "Arrow keys turn pages"
+msgstr "Стрелки листают страницы"
+
+msgid "Right and Down go forward, Left and Up go back. While you type in a text box, they move in the text."
+msgstr "Вправо и Вниз — вперёд, Влево и Вверх — назад. Пока вы печатаете в текстовом поле, они двигаются по тексту."
+
+
+
+
+msgid "Many page turners and camera remotes send a volume key."
+msgstr "Многие пульты для листания и для камеры отправляют клавишу громкости."
+
+msgid "Volume keys turn pages"
+msgstr "Клавиши громкости листают страницы"
+
+msgid "Volume up is the next page"
+msgstr "Громче — следующая страница"

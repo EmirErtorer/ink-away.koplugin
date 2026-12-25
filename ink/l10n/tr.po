@@ -8509,3 +8509,24 @@ msgstr "Ink Away bu kitabın tüm notlarını okuyamadı. Dosyanın bir kopyası
 
 msgid "Ink Away could not save this book's annotations. The copy saved before is unchanged."
 msgstr "Ink Away bu kitabın notlarını kaydedemedi. Daha önce kaydedilen kopya değişmedi."
+
+msgid "The reader's own buttons, a keyboard's Page Up and Page Down, or a Bluetooth page turner."
+msgstr "Okuyucunun kendi düğmeleri, bir klavyenin Page Up ve Page Down tuşları ya da bir Bluetooth sayfa çevirici."
+
+msgid "Arrow keys turn pages"
+msgstr "Ok tuşları sayfa çevirir"
+
+msgid "Right and Down go forward, Left and Up go back. While you type in a text box, they move in the text."
+msgstr "Sağ ve Aşağı ileri, Sol ve Yukarı geri gider. Bir metin kutusuna yazarken metin içinde hareket ederler."
+
+
+
+
+msgid "Many page turners and camera remotes send a volume key."
+msgstr "Birçok sayfa çevirici ve kamera kumandası bir ses tuşu gönderir."
+
+msgid "Volume keys turn pages"
+msgstr "Ses tuşları sayfa çevirir"
+
+msgid "Volume up is the next page"
+msgstr "Sesi açma sonraki sayfadır"

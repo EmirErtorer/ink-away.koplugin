@@ -10,6 +10,13 @@ versions marked *Prerelease* were test builds.
 
 ### Added
 
+- Page turners (#132): a Bluetooth page turner, a keyboard or a camera remote turns
+  Ink Away's pages on any reader, also one connected after Ink Away opens. The page
+  keys, arrow keys and volume keys turn pages, and so does KOReader's "Turn pages"
+  action, which Bluetooth plugins for Kobo and the Hotkeys plugin use. They do what
+  the page turn buttons do in Gestures and pen buttons, where the arrow keys and
+  volume keys can be turned off and volume up made the next page. Requested by
+  Justine-May.
 - Live on a computer (#123): show the page you are drawing on a computer on
   the same Wi-Fi, for a video call, a class or a recording. Open it from File
   or Export and scan the code or type the address into the computer's

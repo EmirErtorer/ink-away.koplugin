@@ -8509,3 +8509,24 @@ msgstr "Ink Away 无法读取本书的全部批注。该文件的副本保存在
 
 msgid "Ink Away could not save this book's annotations. The copy saved before is unchanged."
 msgstr "Ink Away 无法保存本书的批注。之前保存的副本未被改动。"
+
+msgid "The reader's own buttons, a keyboard's Page Up and Page Down, or a Bluetooth page turner."
+msgstr "阅读器自带的按键、键盘的 Page Up 和 Page Down，或蓝牙翻页器。"
+
+msgid "Arrow keys turn pages"
+msgstr "方向键翻页"
+
+msgid "Right and Down go forward, Left and Up go back. While you type in a text box, they move in the text."
+msgstr "右和下向后翻，左和上向前翻。在文本框中输入时，它们在文本中移动光标。"
+
+
+
+
+msgid "Many page turners and camera remotes send a volume key."
+msgstr "许多翻页器和相机遥控器发送的是音量键。"
+
+msgid "Volume keys turn pages"
+msgstr "音量键翻页"
+
+msgid "Volume up is the next page"
+msgstr "音量加为下一页"

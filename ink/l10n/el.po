@@ -8509,3 +8509,24 @@ msgstr "Το Ink Away δεν μπόρεσε να διαβάσει όλες τι�
 
 msgid "Ink Away could not save this book's annotations. The copy saved before is unchanged."
 msgstr "Το Ink Away δεν μπόρεσε να αποθηκεύσει τις σημειώσεις αυτού του βιβλίου. Το αντίγραφο που είχε αποθηκευτεί πριν δεν άλλαξε."
+
+msgid "The reader's own buttons, a keyboard's Page Up and Page Down, or a Bluetooth page turner."
+msgstr "Τα κουμπιά της συσκευής, τα Page Up και Page Down ενός πληκτρολογίου ή ένα Bluetooth τηλεχειριστήριο σελίδων."
+
+msgid "Arrow keys turn pages"
+msgstr "Τα βελάκια γυρίζουν σελίδα"
+
+msgid "Right and Down go forward, Left and Up go back. While you type in a text box, they move in the text."
+msgstr "Δεξί και Κάτω πάνε μπροστά, Αριστερό και Πάνω πίσω. Όταν γράφετε σε πλαίσιο κειμένου, κινούνται μέσα στο κείμενο."
+
+
+
+
+msgid "Many page turners and camera remotes send a volume key."
+msgstr "Πολλά τηλεχειριστήρια σελίδων και κάμερας στέλνουν πλήκτρο έντασης."
+
+msgid "Volume keys turn pages"
+msgstr "Τα πλήκτρα έντασης γυρίζουν σελίδα"
+
+msgid "Volume up is the next page"
+msgstr "Η αύξηση έντασης είναι η επόμενη σελίδα"

@@ -8509,3 +8509,24 @@ msgstr "O Ink Away não conseguiu ler todas as anotações deste livro. É manti
 
 msgid "Ink Away could not save this book's annotations. The copy saved before is unchanged."
 msgstr "O Ink Away não conseguiu guardar as anotações deste livro. A cópia guardada antes não foi alterada."
+
+msgid "The reader's own buttons, a keyboard's Page Up and Page Down, or a Bluetooth page turner."
+msgstr "Os botões do leitor, Page Up e Page Down de um teclado ou um comando Bluetooth para virar páginas."
+
+msgid "Arrow keys turn pages"
+msgstr "As setas viram a página"
+
+msgid "Right and Down go forward, Left and Up go back. While you type in a text box, they move in the text."
+msgstr "Direita e Baixo avançam, Esquerda e Cima recuam. Enquanto escreve numa caixa de texto, movem-se no texto."
+
+
+
+
+msgid "Many page turners and camera remotes send a volume key."
+msgstr "Muitos comandos de páginas e de câmara enviam uma tecla de volume."
+
+msgid "Volume keys turn pages"
+msgstr "As teclas de volume viram a página"
+
+msgid "Volume up is the next page"
+msgstr "Aumentar o volume é a página seguinte"

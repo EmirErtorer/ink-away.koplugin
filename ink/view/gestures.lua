@@ -62,13 +62,6 @@ end
 function InkAwayView:onIaKeyFwd() return self:keyAction("key_fwd") end
 function InkAwayView:onIaKeyBack() return self:keyAction("key_back") end
 
--- Does this reader have page turn buttons?
-function InkAwayView:pageKeys()
-    local ok, keys = pcall(function() return Device:hasKeys() end)
-    local g = Device.input and Device.input.group
-    return (ok and keys and g and g.PgFwd ~= nil) and true or false
-end
-
 -- Draw the screen again from the page and refresh all of it with a flash: what a
 -- quick refresh left out shows, and the marks fast drawing leaves go (#12).
 function InkAwayView:refreshScreen()
@@ -275,17 +268,15 @@ end
 -- The settings sheet
 ------------------------------------------------------------------------------
 
--- Which triggers this reader can make: the pen's only with pen support, the page
--- turn buttons only on a reader with them. The second side button is not
+-- Which triggers this reader can make: the pen's only with pen support. The second side button is not
 -- offered: neither a Kindle Scribe pen nor a Kobo pen has one (a Kobo pen's
 -- BTN_STYLUS2 is its only side button, see Stylus.penAction); a pen that sends
 -- it anyway does what its default says.
 function InkAwayView:availableTriggers()
     local out = {}
-    local keys = self:pageKeys()
     for _i, t in ipairs(Actions.TRIGGERS) do
         if t.key then
-            if keys then out[#out + 1] = t end
+            out[#out + 1] = t   -- (any reader: a keyboard or a page turner has them too)
         elseif not t.pen or (self:penCapable() and not t.second) then
             out[#out + 1] = t
         end
@@ -308,7 +299,7 @@ function InkAwayView:openGestureSettings()
     self:ensureUserIcons()
     local content_w, gap = self:sheetWidth()
     local function closeSelf() self:closeSheet("_gestures_dialog") end
-    local build = function()
+    local build = function(menu)
         local b = self:gestureBindings()
         local content = VerticalGroup:new{ align = "left" }
         local function add(w) table.insert(content, w) end
@@ -333,10 +324,13 @@ function InkAwayView:openGestureSettings()
                 keys_started = true
                 add(vspan(12))
                 add(self:sheetLabel(_("Page turn buttons")))
+                add(vspan(4))
+                add(self:sheetHint(_("The reader's own buttons, a keyboard's Page Up and Page Down, or a Bluetooth page turner."), content_w))
             end
             add(vspan((t.pen or t.key) and 6 or 8))
             add(row(t))
         end
+        self:addPageKeyRows(add, content_w, menu)
         local notes = {}
         for _i, t in ipairs(self.reader_mode and {} or self:availableTriggers()) do
             for _j, n in ipairs(Actions.notes(b, t.id)) do notes[n] = true end

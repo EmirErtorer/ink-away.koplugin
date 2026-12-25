@@ -944,6 +944,10 @@ msgstr ""
 msgid "Arrived: %s"
 msgstr ""
 
+#: ink/view/pagekeys.lua
+msgid "Arrow keys turn pages"
+msgstr ""
+
 #: ink/view/menus.lua
 msgid "Arrowhead size"
 msgstr ""
@@ -4231,6 +4235,10 @@ msgstr ""
 msgid "Many files seem to be missing"
 msgstr ""
 
+#: ink/view/pagekeys.lua
+msgid "Many page turners and camera remotes send a volume key."
+msgstr ""
+
 #: ink/view/settings.lua
 msgid "Map while panning"
 msgstr ""
@@ -6012,6 +6020,10 @@ msgstr ""
 msgid "Right"
 msgstr ""
 
+#: ink/view/pagekeys.lua
+msgid "Right and Down go forward, Left and Up go back. While you type in a text box, they move in the text."
+msgstr ""
+
 #: ink/reader/roomtool.lua
 msgid "Room"
 msgstr ""
@@ -7356,6 +7368,10 @@ msgstr ""
 msgid "The reader could not reach the cloud."
 msgstr ""
 
+#: ink/view/gestures.lua
+msgid "The reader's own buttons, a keyboard's Page Up and Page Down, or a Bluetooth page turner."
+msgstr ""
+
 #: ink/view/ocrapi.lua
 msgid "The recognition preview could not be opened. Your handwriting was kept."
 msgstr ""
@@ -8034,6 +8050,14 @@ msgstr ""
 
 #: ink/view/library.lua
 msgid "View"
+msgstr ""
+
+#: ink/view/pagekeys.lua
+msgid "Volume keys turn pages"
+msgstr ""
+
+#: ink/view/pagekeys.lua
+msgid "Volume up is the next page"
 msgstr ""
 
 #: ink/sync/errors.lua

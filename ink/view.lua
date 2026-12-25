@@ -311,13 +311,19 @@ function InkAwayView:init()
             IaSpread     = { GestureRange:new{ ges = "spread", range = full } },
         }
     end
-    if Device:hasKeys() then
-        local g = Device.input.group
-        self.key_events = { IaClose = { { g.Back } } }
-        -- the reader's page turn buttons (KOReader turns them with the screen and
-        -- the reader's own inverting): see InkAwayView:keyAction
+    local g = Device.input and Device.input.group
+    if g then
+        self.key_events = {}
+        if Device:hasKeys() then self.key_events.IaClose = { { g.Back } } end
+        -- page turn keys from the reader's buttons, a keyboard or a page turner,
+        -- which can be connected after this opens (KOReader turns the reader's
+        -- buttons with the screen and its own inverting): see view/pagekeys.lua
         if g.PgFwd then self.key_events.IaKeyFwd = { { g.PgFwd } } end
         if g.PgBack then self.key_events.IaKeyBack = { { g.PgBack } } end
+        self.key_events.IaArrowFwd = { { { "Right", "Down" } } }
+        self.key_events.IaArrowBack = { { { "Left", "Up" } } }
+        self.key_events.IaVolUp = { { "VPlus" } }
+        self.key_events.IaVolDown = { { "VMinus" } }
     end
 
     -- canvas_bb is the page at 1:1, where strokes are stamped once. area_bb is what
@@ -1129,7 +1135,7 @@ local PARTS = { "viewport", "display", "compose", "stroke", "shapes", "images", 
     "textedit", "textformat", "lasso", "notebook", "overview", "export", "exportbook", "document", "library", "input", "toolbar", "menus",
     "settings", "sheetkit", "handwriting", "ocrapi", "wipe", "jobs", "search", "trash", "selection", "links", "wash", "smudge", "pencase", "gestures", "welcome", "guide",
     "paper", "updates", "layers", "keys", "share", "codepage", "stickers", "receive", "dialogs", "erasecursor", "sync", "cards",
-    "sharpzoom", "live" }
+    "sharpzoom", "live", "pagekeys" }
 for _, part in ipairs(PARTS) do
     for name, fn in pairs(require("ink/view/" .. part)) do
         assert(rawget(InkAwayView, name) == nil, "two definitions of InkAwayView." .. name)

@@ -1391,21 +1391,24 @@ end
 -- ---- the reader's page turn buttons (#14) ---------------------------------------
 -- On a reader with page turn buttons the canvas listens for them: by default the
 -- next and previous page of a notebook, and Gestures and pen buttons can give
--- them another action. A reader without them is not offered them.
+-- them another action. A reader without them listens and offers them too: a
+-- keyboard or page turner can be connected while Ink Away is open (#132).
 do
     Screen:setRotationMode(0); Screen:setSize(1072, 1448)
     UIManager.reset()
     _G.G_reader_settings.data.inkaway_gestures = nil
     local InkAwayView = dofile("ink/view.lua")
     local hasKeys, group = Device.hasKeys, Device.input.group
-    -- without page keys: nothing to listen for, nothing offered
+    -- without keys when it opens: it listens for them all the same, and offers them
+    Device.hasKeys = function() return false end
+    Device.input.group = { Back = { "Back" }, PgFwd = { "RPgFwd", "LPgFwd" }, PgBack = { "RPgBack", "LPgBack" } }
     local view = InkAwayView:new{}
     local function offers(v, id)
         for _i, t in ipairs(v:availableTriggers()) do if t.id == id then return true end end
         return false
     end
-    ok(not (view.key_events and view.key_events.IaKeyFwd) and not offers(view, "key_fwd"),
-        "page keys: a reader without them neither listens nor offers them")
+    ok(view.key_events and view.key_events.IaKeyFwd and not view.key_events.IaClose and offers(view, "key_fwd"),
+        "page keys: a reader without them listens for a page turner, and offers its buttons")
     view:onCloseWidget()
     -- a Kobo Libra Colour: page turn buttons
     Device.hasKeys = function() return true end
