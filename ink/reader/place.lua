@@ -37,6 +37,12 @@ An item is { op = <op in anchor space>, a = <anchor> }:
                   wherever the text takes it; in side space: the word anchor above, with
                   rx (from the room's left edge) in place of dx, so it stays in the room
   paging:         a = { page, x, y }               page units
+
+In a reflowing book, ink is kept in the pixels of the screen it was drawn on,
+and u is that screen's size unit (Screen:scaleBySize, which KOReader sizes the
+book's text by): on a reader whose unit is another, the ink and its distances
+from its anchor are scaled by the two units' ratio, so it keeps its size against
+the text (#133). Ink saved without u is placed as it is.
 ]]
 
 local Canvas = require("ink/canvas")
@@ -65,9 +71,28 @@ local function origin(op)
     return floor(x0), floor(y0)
 end
 
+-- The screen's size unit, as kept with an item (see the top), or nil.
+local function unitOf(doc)
+    local u = doc.unit and doc:unit()
+    if not (u and u > 0) then return nil end
+    return floor(u * 1000 + 0.5) / 1000
+end
+
+-- A reflowing book's item, with the size unit it was drawn at.
+local function stamp(item, doc)
+    if item and not item.a.page then item.a.u = unitOf(doc) end
+    return item
+end
+
+local anchorAt
+
 -- Anchor a screen op. Returns the item, or nil for an op that draws nothing.
 function Place.anchor(op, doc)
-    if doc.anchorOp then return doc:anchorOp(op) end   -- (a viewer plugin's surface, ink/reader/surface.lua)
+    if doc.anchorOp then return doc:anchorOp(op) end
+    return stamp(anchorAt(op, doc), doc)
+end
+
+function anchorAt(op, doc)   -- (a viewer plugin's surface, ink/reader/surface.lua)
     local bx0, by0, x1, y1 = Canvas.opBox(op)
     if not bx0 then return nil end
     local x0, y0 = floor(bx0), floor(by0)
@@ -139,7 +164,7 @@ function Place.anchorWith(op, doc, a)
     if a.mr then na.mr = (doc.width and doc:width() or 0) - x0
     elseif a.ml then na.ml = x0
     else na.dx = x0 - box.x end
-    return { op = Place.moved(op, -x0, -y0), a = na }
+    return stamp({ op = Place.moved(op, -x0, -y0), a = na }, doc)
 end
 
 -- Pin an op to page `page` of a reflowing book (see the top): it keeps that page
@@ -152,7 +177,7 @@ function Place.pinned(op, doc, page)
     if not x0 then return nil end
     local W, H = doc:size()
     if not (W and H and W > 0 and H > 0) then return Place.anchor(op, doc) end
-    return { op = Place.moved(op, -x0, -y0), a = { pg = page, fx = x0 / W, fy = y0 / H } }
+    return stamp({ op = Place.moved(op, -x0, -y0), a = { pg = page, fx = x0 / W, fy = y0 / H } }, doc)
 end
 
 -- Which page an item is on, for this layout (nil if it cannot be placed).
@@ -172,9 +197,29 @@ function Place.pageOf(item, doc)
 end
 
 -- An item as a screen op on the page now shown, or nil if it is not on it.
+-- The anchor's distances on the screen, which another size unit scales.
+local SCALED = { "dx", "dy", "dyb", "ml", "mr", "rx", "ry" }
+
+-- How much an item drawn at another size unit is scaled here (1: not at all).
+local function factor(a, doc)
+    local u = a.u
+    if not u or a.page then return 1 end
+    local here = unitOf(doc)
+    if not here or here == u then return 1 end
+    return here / u
+end
+
 function Place.place(item, doc)
     if doc.placeOp then return doc:placeOp(item) end   -- (a viewer plugin's surface)
     local a = item.a
+    local f = factor(a, doc)
+    if f ~= 1 then
+        local sa = {}
+        for k, v in pairs(a) do sa[k] = v end
+        for _i, k in ipairs(SCALED) do if sa[k] then sa[k] = sa[k] * f end end
+        sa.u = nil   -- (now in this screen's pixels)
+        return Place.place({ op = Place.moved(item.op, 0, 0, f), a = sa }, doc)
+    end
     if a.page then
         local sx, sy, zoom = doc:toScreen(a.page, a.x, a.y)
         if not sx then return nil end

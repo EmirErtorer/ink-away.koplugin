@@ -139,6 +139,12 @@ versions marked *Prerelease* were test builds.
 
 ### Fixed
 
+- Ink on a book keeps its size against the text on another reader (#133). Ink
+  written on a big screen, such as a Kindle Scribe's, came out up to three times
+  too big on a smaller one, such as a Kindle 10's, and covered the lines around
+  it. Ink now keeps the size of the screen it was written on and is scaled to the
+  text of the reader showing it. Ink written before this keeps its old size.
+  Reported by treespringace.
 - Cloud sync on Android (#131): a sync that had to wait and try again, or that
   renewed its sign-in, could end with IA-S503, "the sync process ended without a
   word". It now waits and saves the sign-in without starting another program,

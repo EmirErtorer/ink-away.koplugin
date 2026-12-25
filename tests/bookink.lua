@@ -1055,5 +1055,42 @@ do
     ok(seen2.drawn == 0 and seen2.told == 0, "rooms: laid out whole at once, nothing is drawn")
 end
 
+-- ---- ink drawn on another reader keeps its size against the text (#133) -----
+do
+    local function w(op) local x0, x1 = math.huge, -math.huge
+        for i = 1, #op.pts, 2 do x0 = math.min(x0, op.pts[i]); x1 = math.max(x1, op.pts[i]) end
+        return x1 - x0 end
+    local big = rollingDoc()
+    big.unit = function() return 3.1 end           -- a Scribe: 1860 px across
+    local stroke = { kind = "ink", style = "solid", width = 6, alpha = 255, pts = { 110, 190, 410, 190, 410, 260 } }
+    local item = Place.anchor(stroke, big)
+    ok(item.a.u == 3.1, "units: the item keeps the unit it was drawn at")
+    local same = Place.place(item, big)
+    ok(math.abs(w(same) - 300) < 1e-6 and same.width == 6, "units: on the same reader it is not scaled")
+    -- a Kindle 10: 600 px across, its text a third as big; the word is there now
+    local small = rollingDoc()
+    small.unit = function() return 1.0 end
+    small.words.w1.box = { x = 32, y = 64, w = 19, h = 6 }
+    local placed = Place.place(item, small)
+    local f = 1 / 3.1
+    ok(math.abs(w(placed) - 300 * f) < 0.01, "units: scaled to the text of the smaller reader (" .. w(placed) .. ")")
+    ok(math.abs(placed.width - 6 * f) < 0.01, "units: its line is thinner too")
+    -- (its first point: where the word puts it, then that far from it, scaled)
+    local px, py, sx, sy = placed.pts[1], placed.pts[2], same.pts[1], same.pts[2]
+    ok(math.abs(px - (32 + (sx - 100) * f)) < 0.01 and math.abs(py - (64 + (sy - 200) * f)) < 0.01,
+        "units: its distance from its word is scaled too")
+    ok(item.a.u == 3.1 and item.a.dx == 3 and item.a.dy == -17, "units: the item itself is never changed")
+    -- old ink, saved without a unit, is placed as it was
+    local old = Place.anchor(stroke, rollingDoc())
+    ok(old.a.u == nil and math.abs(w(Place.place(old, small)) - 300) < 1e-6, "units: ink without a unit is not scaled")
+    -- a fixed-page book is in page units already
+    local pd = { kind = "paging" }
+    function pd.toPage(_, x, y) return 1, x, y, 1 end
+    function pd.toScreen(_, _p, x, y) return x, y, 1 end
+    pd.unit = function() return 3.1 end
+    local pi = Place.anchor(stroke, pd)
+    ok(pi.a.u == nil, "units: a fixed-page book's ink gets no unit")
+end
+
 print(("bookink: %d checks, %d failures"):format(checks, failures))
 os.exit(failures == 0 and 0 or 1)

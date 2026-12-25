@@ -142,6 +142,7 @@ function Book:readerDoc()
     else
         d.kind = "rolling"
         function d.width() return Screen:getWidth() end
+        function d.unit() return Screen:scaleBySize(1000) / 1000 end   -- (see ink/reader/place.lua)
         function d.size() return Screen:getWidth(), Screen:getHeight() end
         function d.pageCount()
             local ok, n = pcall(document.getPageCount, document)
