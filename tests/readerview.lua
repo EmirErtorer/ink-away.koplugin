@@ -1281,6 +1281,18 @@ do
     package.loaded["ink/reader/shortnote"] = nil
 end
 
+-- ink on a dark card: inverted with it, each colour shows as it is, or lighter when too dark
+do
+    local Paint = require("ink/paint")
+    local function seen(c) local d = Paint.darkInk(c); return { 255 - d[1], 255 - d[2], 255 - d[3] } end
+    local o = seen({ 240, 150, 0 })
+    ok(o[1] == 240 and o[2] == 150 and o[3] == 0, "dark ink: an orange as it is")
+    local b = seen({ 30, 60, 170 })
+    ok(b[3] > b[2] and b[2] > b[1] and b[3] > 170 and b[3] < 215, "dark ink: a navy a lighter blue")
+    local k = Paint.darkInk({ 0, 0, 0 })
+    ok(k[1] == 0 and k[2] == 0 and k[3] == 0, "dark ink: black left to invert")
+end
+
 -- the reader's highlights: the eraser takes away those it crosses, in the same
 -- undo step as the ink it cuts, and a hold on one offers to remove it (#21, #32)
 do

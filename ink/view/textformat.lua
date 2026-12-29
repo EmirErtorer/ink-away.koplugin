@@ -282,7 +282,7 @@ function InkAwayView:textPaints(ink, colour, paper)
                 rgb = { math.floor(rgb[1] * 0.45 + p[1] * 0.55 + 0.5), math.floor(rgb[2] * 0.45 + p[2] * 0.55 + 0.5),
                         math.floor(rgb[3] * 0.45 + p[3] * 0.55 + 0.5) }
             end
-            return rgbColor(rgb), true
+            return rgbColor(self:shownPaper(rgb)), true
         end,
     }
 end

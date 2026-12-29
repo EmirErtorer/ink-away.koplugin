@@ -14,14 +14,21 @@ local Export = require("ink/export")
 local PaintInk = {}
 
 -- A stand-in for the canvas, enough for its text and picture painters.
-local function painter(book, W, H)
-    if book._painter and book._painter.view.canvas_w == W and book._painter.view.canvas_h == H then
-        return book._painter
-    end
+-- `look`: see PaintInk.ops.
+local function painter(book, W, H, look)
+    local key = look and ("_painter_" .. look) or "_painter"
+    local had = book[key]
+    if had and had.view.canvas_w == W and had.view.canvas_h == H then return had end
     local InkAwayView = require("ink/view")
     local p = setmetatable({ view = { canvas_w = W, canvas_h = H, zoom = 1, pan_x = 0, pan_y = 0 } },
         { __index = InkAwayView })
-    book._painter = p
+    if look == "true" then p._true_colours = true end
+    if look == "dark" then
+        p.shownInk = function(_self, rgb) return Paint.darkInk(rgb) end
+        p.shownPaper = function(_self, rgb) return Paint.nightInk(rgb) end   -- (behind letters shown white)
+        p.nightPictures = function() return true end
+    end
+    book[key] = p
     return p
 end
 
@@ -29,24 +36,29 @@ end
 -- book, so the ink is drawn with its colours turned to show in their own hue
 -- (#89), as the annotation mode draws it (see Paint.nightInk). Greys invert as
 -- the text does.
-local function turner()
+local function turner(look)
+    if look == "true" then return nil end
     local Theme = require("ink/ui/theme")
     local Screen = require("device").screen
     local colour = Screen and Screen.isColorEnabled and Screen:isColorEnabled()
+    if look == "dark" then return colour and Paint.darkInk or nil end
     if not (colour and Theme.nightPreview()) then return nil end
     return Paint.nightInk
 end
 
-function PaintInk.ops(bb, ops, _x, _y, book)
+-- `look`: nil for ink on the book's page. For a card of Ink Away's own, "true"
+-- draws the colours as they are, and "dark" so that they show as they are once
+-- the card is inverted (see Theme).
+function PaintInk.ops(bb, ops, _x, _y, book, look)
     local W, H = bb:getWidth(), bb:getHeight()
     local refx, refy = Symmetry.canvasRefs(W, H)
-    local turn = turner()
+    local turn = turner(look)
     for _i, op in ipairs(ops) do
         local k = op.kind
         if k == "text" then
-            painter(book, W, H):stampTextInto(bb, op)
+            painter(book, W, H, look):stampTextInto(bb, op)
         elseif k == "image" then
-            painter(book, W, H):blitImageInto(bb, op)
+            painter(book, W, H, look):blitImageInto(bb, op)
         elseif k == "link" or k == "erase" or k == "smudge" then   -- luacheck: ignore 542
             -- nothing to paint over a book (see ink/reader/inkview.lua)
         else

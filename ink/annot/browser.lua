@@ -15,6 +15,7 @@ It is drawn as the Cards screens are (ink/cards/ui/base.lua): one paint, Ink
 Away's top bar and pills, pages turned by swipe or the page keys.
 ]]
 
+local Blitbuffer = require("ffi/blitbuffer")
 local UIManager = require("ui/uimanager")
 local _ = require("ink/l10n")
 local AnnIndex = require("ink/reader/annindex")
@@ -24,6 +25,7 @@ local Preview = require("ink/annot/preview")
 local HandNotes = require("ink/annot/handnotes")
 local Covers = require("ink/annot/covers")
 local Source = require("ink/annot/source")
+local Theme = require("ink/ui/theme")
 
 local S = Look.S
 local floor, max, min = math.floor, math.max, math.min
@@ -150,7 +152,7 @@ end
 
 function Browser:setup()
     self.host = self.host or Host
-    self.thumbs = {}
+    self.thumbs, self.pictures = {}, {}   -- (pictures: the previews that are over a page picture)
     self:load()
 end
 
@@ -199,6 +201,7 @@ function Browser:freeThumbs()
         if t then t:free() end
         self.thumbs[k] = nil
     end
+    self.pictures = {}
 end
 
 function Browser:cleanup()
@@ -391,7 +394,15 @@ end
 function Browser:draw(bb, x, y, keeps)
     size_k = SIZES[setting(SIZE_KEY)] or 1
     self:drawList(bb, x, y, keeps)
-    if self.peek then self:drawPeek(bb, x, y, keeps) end
+    if not self.peek then return end
+    -- (dark: the list's colours are turned back before the preview is drawn over them)
+    if Theme.keepInverted() then
+        for i = #keeps, 1, -1 do
+            local k = table.remove(keeps, i)
+            Theme.invertRounded(bb, k[1], k[2], k[3], k[4], k[5] or 0)
+        end
+    end
+    self:drawPeek(bb, x, y, keeps)
 end
 
 function Browser:drawList(bb, x, y, keeps)
@@ -499,7 +510,7 @@ function Browser:drawCard(bb, x, y, g, e, keeps, row_h)
         end
     else
         local thumb = self:thumbOf(e, tw, th)
-        if thumb then bb:blitFrom(thumb, x + inset, y + inset, 0, 0, tw, th) end
+        self:putThumb(bb, thumb, x + inset, y + inset, tw, th, keeps)
     end
     bb:paintRect(x + inset, y + ph, tw, 1, Look.LINE)
     -- its page, on a tab at the top left
@@ -578,7 +589,7 @@ function Browser:drawCard(bb, x, y, g, e, keeps, row_h)
         local rgb = { tonumber(c:sub(1, 2), 16), tonumber(c:sub(3, 4), 16), tonumber(c:sub(5, 6), 16) }
         local col = Look.colour(rgb)
         Look.disc(bb, cx, ty, Z(6), col.fill, col.chromatic)
-        if col.chromatic then keeps[#keeps + 1] = { cx - Z(6), ty - Z(6), Z(13), Z(13), Z(6) } end
+        if col.chromatic then Look.keepDisc(keeps, cx, ty, Z(6)) end
     end
     if line2 and not quote then
         Look.text(bb, line2, x + Z(12), ty + Z(22), P(12), Look.MUTED, { max_w = w - Z(24) })
@@ -651,7 +662,7 @@ function Browser:drawPassageCard(bb, x, y, g, e, keeps, row_h)
     else
         local th = self:inkHeight(e, iw)
         local thumb = self:thumbOf(e, iw, th)
-        if thumb then bb:blitFrom(thumb, ix, ty, 0, 0, iw, th) end
+        self:putThumb(bb, thumb, ix, ty, iw, th, keeps)
         if e.words and e.words ~= "" then
             Look.text(bb, "\u{201C}" .. e.words .. "\u{201D}", ix, ty + th + Z(16), P(12), Look.MUTED, { max_w = iw })
         end
@@ -785,10 +796,11 @@ function Browser:drawHand(bb, x, y, w, h, e)
         Look.text(bb, e.hand.m or _("(Handwritten note)"), x, y + h / 2, P(12), Look.MUTED, { max_w = w })
         return
     end
-    local key = "hand|" .. tostring(e) .. "|" .. w .. "|" .. h
+    local look = Theme.dark() and "dark" or "true"
+    local key = "hand|" .. tostring(e) .. "|" .. w .. "|" .. h .. look
     if self.thumbs[key] == nil then
         e.src._painter_host = e.src._painter_host or {}
-        local ok, t = pcall(HandNotes.render, n, w, h, e.src._painter_host)
+        local ok, t = pcall(HandNotes.render, n, w, h, e.src._painter_host, look)
         self.thumbs[key] = ok and t or false
     end
     local t = self.thumbs[key]
@@ -807,8 +819,10 @@ end
 function Browser:passageLook(e)
     local rgb = e.rgb or (e.cols and e.cols[1] and { tonumber(e.cols[1]:sub(1, 2), 16),
         tonumber(e.cols[1]:sub(3, 4), 16), tonumber(e.cols[1]:sub(5, 6), 16) }) or { 255, 255, 51 }
-    return { drawer = e.drawer or "lighten", ink = Look.colour(rgb),
-        lit = Look.colour({ floor(rgb[1] * 0.6 + 102), floor(rgb[2] * 0.6 + 102), floor(rgb[3] * 0.6 + 102) }) }
+    local ink = Look.colour(rgb)
+    -- (the colour itself, as in the book; on a grey screen a light grey, so the words read)
+    local lit = ink.chromatic and ink or { fill = Blitbuffer.Color8(0xCC), chromatic = false }
+    return { drawer = e.drawer or "lighten", ink = ink, lit = lit }
 end
 
 -- One line of a passage, `w` wide in a line `lh` tall, lit as the book shows it.
@@ -833,14 +847,23 @@ end
 
 function Browser:thumbOf(e, w, h)
     local crop = setting(CROPS_KEY) and true or false
-    local key = tostring(e) .. "|" .. w .. "|" .. h .. "|" .. tostring(crop)
+    local dark = Theme.dark()
+    local key = tostring(e) .. "|" .. w .. "|" .. h .. "|" .. tostring(crop) .. tostring(dark)
     local t = self.thumbs[key]
     if t == nil then
-        local ok, bb = pcall(Preview.render, e.src, e, w, h, crop)
+        local ok, bb, pic = pcall(Preview.render, e.src, e, w, h, crop, dark)
         t = ok and bb or false
         self.thumbs[key] = t
+        if t and pic then self.pictures[t] = true end
     end
     return t or nil
+end
+
+-- A preview at (x, y); one over a picture of the page stays light in dark.
+function Browser:putThumb(bb, thumb, x, y, w, h, keeps)
+    if not thumb then return end
+    bb:blitFrom(thumb, x, y, 0, 0, w, h)
+    if self.pictures[thumb] then keeps[#keeps + 1] = { x, y, w, h, 0 } end
 end
 
 -- The filters, each counted within the others: the kinds; then one row with the
@@ -1006,7 +1029,7 @@ function Browser:colourDot(hex, on, rr, fn, tag)
         local mx, my = ix + rr, floor(iy + h / 2)
         if on then Look.ring(bb, mx, my, rr + S(2), S(3), Look.BLACK, Look.WHITE) end
         Look.disc(bb, mx, my, rr - S(3), col.fill, col.chromatic)
-        if col.chromatic then keeps[#keeps + 1] = { mx - rr, my - rr, 2 * rr, 2 * rr, rr } end
+        if col.chromatic then Look.keepDisc(keeps, mx, my, rr - S(3)) end
         self:hit({ x = ix, y = iy, w = 2 * rr, h = h }, fn)
         self.hits[#self.hits].tag = tag
     end }
@@ -1396,10 +1419,6 @@ function Browser:drawPeek(bb, x, y, keeps)
     self:hit({ x = 0, y = 0, w = sw, h = sh }, function() self:closePeek() end)
     self.hits[1].tag = "out"
     self:hit({ x = px, y = py, w = w, h = h }, function() end)
-    for i = #keeps, 1, -1 do   -- (dark: colours of the list under it are not turned back over it)
-        local k = keeps[i]
-        if k[1] < px + w and k[1] + k[3] > px and k[2] < py + h and k[2] + k[4] > py then table.remove(keeps, i) end
-    end
     local X, Y, r, b = x + px, y + py, S(18), max(1, S(2))
     Look.shadow(bb, X, Y, w, h, r, S(8))
     Look.rounded(bb, X, Y, w, h, r, Look.BLACK)
@@ -1421,7 +1440,7 @@ function Browser:drawPeek(bb, x, y, keeps)
     local cy = Y + head_h
     if not passage then
         local thumb = self:thumbOf(e, iw, ink_h)
-        if thumb then bb:blitFrom(thumb, ix, cy, 0, 0, iw, ink_h) end
+        self:putThumb(bb, thumb, ix, cy, iw, ink_h, keeps)
         cy = cy + ink_h + (#lines > 0 and S(10) or 0)
     end
     local look = passage and self:passageLook(e)
@@ -1595,6 +1614,7 @@ function Browser:drawBook(bb, x, y, w, h, src, keeps)
         Look.shadow(bb, ix, iy, iw, ih, S(4), S(5))
         bb:blitFrom(img, ix, iy, 0, 0, iw, ih)
         bb:paintBorder(ix, iy, iw, ih, 1, Look.LINE, 0)
+        keeps[#keeps + 1] = { ix, iy, iw, ih, 0 }   -- (a cover, dark, is no negative)
     else
         local c = Look.colour(nil)
         Look.shadow(bb, x, y, w, h, S(8), S(5))

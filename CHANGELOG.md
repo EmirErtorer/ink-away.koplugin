@@ -26,6 +26,10 @@ versions marked *Prerelease* were test builds.
   the note, copy it or delete the ink. Closing it leaves you in the browser; a tap on
   the page number goes straight there. The browser's View button also has a larger
   text size and a list, one annotation a row (#136).
+- The annotations browser keeps colours in dark and in KOReader's night mode: ink
+  and highlights show in their own colour (a very dark ink a little lighter, so it
+  reads on black), and pictures and book covers are no longer negatives. Highlights
+  there have the full colour they have in the book.
 - A long press looks up words while annotating a book: hold a finger on a word and
   the dictionary opens over the ink, or drag over more words for the reader's menu
   (highlight, note, translate, Wikipedia...), whatever opens there when reading. The

@@ -106,6 +106,22 @@ local function nightInk(rgb)
     return { s - r, s - g, s - b }
 end
 
+-- An ink colour {r,g,b} for a dark card, drawn before the card is inverted: it
+-- then shows as it is, made lighter only as far as it takes to read on black (a
+-- navy). A grey is left to invert: black ink shows white.
+local function darkInk(rgb)
+    if not rgb then return rgb end
+    local r, g, b = rgb[1] or 0, rgb[2] or 0, rgb[3] or 0
+    if math.max(r, g, b) - math.min(r, g, b) < 24 then return rgb end
+    local function lin(c) return (c / 255) ^ 2.2 end
+    local r1, g1, b1 = r, g, b
+    for t = 0, 1, 0.05 do
+        r1, g1, b1 = r + (255 - r) * t, g + (255 - g) * t, b + (255 - b) * t
+        if 0.2126 * lin(r1) + 0.7152 * lin(g1) + 0.0722 * lin(b1) >= 0.15 then break end   -- (4 to 1 on black)
+    end
+    return { math.floor(255.5 - r1), math.floor(255.5 - g1), math.floor(255.5 - b1) }
+end
+
 -- Is this a real colour (not black, white or grey)?
 local function isChromatic(color)
     if not (color and color.getColorRGB32) then return false end
@@ -225,6 +241,7 @@ Paint.displayColor = displayColor
 Paint.uiFill = uiFill
 Paint.isChromatic = isChromatic
 Paint.nightInk = nightInk
+Paint.darkInk = darkInk
 Paint.fillRect = fillRect
 Paint.outline = outline
 Paint.brushSample = brushSample

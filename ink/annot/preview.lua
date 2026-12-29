@@ -38,8 +38,9 @@ function Preview.ops(src, e, k, ox, oy)
 end
 
 -- The image of annotation `e`, w x h (paper white around it). `crop`: draw it
--- over its page picture when there is one.
-function Preview.render(src, e, w, h, crop)
+-- over its page picture when there is one. `dark`: for a card shown dark. Returns
+-- the image, and whether it is a page picture (which stays light, as painted).
+function Preview.render(src, e, w, h, crop, dark)
     local bb = Blitbuffer.new(w, h, Blitbuffer.TYPE_BBRGB32)
     bb:fill(Blitbuffer.COLOR_WHITE)
     local pad = Screen:scaleBySize(PAD)
@@ -73,10 +74,11 @@ function Preview.render(src, e, w, h, crop)
     local ok, err = pcall(function()
         local ops = Preview.ops(src, e, k, ox, oy)
         src._painter_host = src._painter_host or {}
-        require("ink/reader/paint").ops(bb, ops, 0, 0, src._painter_host)
+        require("ink/reader/paint").ops(bb, ops, 0, 0, src._painter_host,
+            dark and not pic and "dark" or "true")
     end)
     if not ok then logger.warn("Ink Away: could not draw an annotation:", err) end
-    return bb
+    return bb, pic ~= nil
 end
 
 return Preview

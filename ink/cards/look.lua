@@ -147,6 +147,14 @@ function Look.disc(bb, cx, cy, r, color, chromatic)
     end
 end
 
+-- A disc that keeps its colour in dark: row by row, just what was painted.
+function Look.keepDisc(keeps, cx, cy, r)
+    for dy = -r, r do
+        local half = floor(math.sqrt(r * r - dy * dy) + 0.5)
+        if half > 0 then keeps[#keeps + 1] = { cx - half, cy + dy, 2 * half + 1, 1, 0 } end
+    end
+end
+
 -- A ring: a disc of `color` with a disc of `inner` inside, `t` thick.
 function Look.ring(bb, cx, cy, r, t, color, inner, chromatic)
     Look.disc(bb, cx, cy, r, color, chromatic)

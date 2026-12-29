@@ -68,8 +68,8 @@ function HandNotes.fit(note, w, h)
     return k, max(1, math.ceil(note.h * k))
 end
 
--- The image of a note, w x h, its ink at the top left.
-function HandNotes.render(note, w, h, host)
+-- The image of a note, w x h, its ink at the top left. `look`: see PaintInk.ops.
+function HandNotes.render(note, w, h, host, look)
     local bb = Blitbuffer.new(w, h, Blitbuffer.TYPE_BBRGB32)
     bb:fill(Blitbuffer.COLOR_WHITE)
     local k = HandNotes.fit(note, w, h)
@@ -83,7 +83,7 @@ function HandNotes.render(note, w, h, host)
                 ops[#ops + 1] = o
             end
         end
-        require("ink/reader/paint").ops(bb, ops, 0, 0, host)
+        require("ink/reader/paint").ops(bb, ops, 0, 0, host, look)
     end)
     if not ok then logger.warn("Ink Away: could not draw a handwritten note:", err) end
     return bb
