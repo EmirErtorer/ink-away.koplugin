@@ -28,6 +28,9 @@ versions marked *Prerelease* were test builds.
   waits until the eraser rests.
 - With SimpleUI or ZenOS showing a wallpaper, the active tool's button was a blank
   white square on black. It shows its icon.
+- Pen pressure on a PocketBook InkPad One uses the pen's own range from the first
+  stroke, where the system doesn't tell it. It needs a KOReader that passes the
+  pen's pressure on (#134).
 
 ## [4.8.0] - 2026-12-25
 

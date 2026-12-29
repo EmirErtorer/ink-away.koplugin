@@ -2555,6 +2555,29 @@ do
     view:applyPalmReject()
     view:setTool("pen")
     view.pen_style, view.pen_width = "ballpoint", 12
+    -- a reader whose system doesn't tell the range: the PB1030's is known (#134),
+    -- any other learns its top as it goes
+    do
+        local Dev = require("device")
+        local model, seen = Dev.model, view._pressure_seen
+        local function range(name)
+            Dev.model = name
+            package.loaded["ink/pressure"] = nil
+            return require("ink/pressure").probe()
+        end
+        local p = range("PB1030")
+        ok(p.lo == 52 and p.hi == 3584, "pressure range: the InkPad One's own")
+        view._pressure_probe, view._pressure_seen = p, nil
+        ok(view:pressureMax() == 3532, "pressure range: from the first stroke")
+        for _i, name in ipairs({ "PB1040", "Kobo_monza", "KindleScribe" }) do
+            local q = range(name)
+            ok(q.lo == nil and q.hi == nil, "pressure range: none assumed on " .. name)
+            view._pressure_probe = q
+            ok(view:pressureMax() == 255, "pressure range: " .. name .. " starts as before")
+        end
+        Dev.model, view._pressure_seen = model, seen
+        package.loaded["ink/pressure"] = nil
+    end
     view._pressure_probe = { lo = 0, hi = 4095 }
     local v = view.view
     local function penStroke(pressures)

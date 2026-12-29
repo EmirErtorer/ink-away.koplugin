@@ -60,12 +60,15 @@ local function axis(fd, info, abs)
     return lo, hi
 end
 
+-- The ranges of readers that keep /dev/input from KOReader, as measured on the
+-- device (#134), by KOReader's model name.
+local MEASURED = { PB1030 = { lo = 52, hi = 3584 } }
+
 -- What the device offers: the pen's pressure range { lo, hi } (the Wacom
 -- digitizer's ABS_PRESSURE, else the widest ABS_MT_PRESSURE), and the path of a
 -- Wacom digitizer for direct reads. Probed once; nil fields where unknown.
 local probed
-function Pressure.probe()
-    if probed then return probed end
+local function probeKernel()
     probed = {}
     if not declare() then return probed end
     local info = ffi.new("inkaway_absinfo[1]")
@@ -84,6 +87,17 @@ function Pressure.probe()
             end
             ffi.C.close(fd)
         end
+    end
+    return probed
+end
+
+function Pressure.probe()
+    if probed then return probed end
+    probeKernel()
+    if not probed.hi then
+        local ok, Device = pcall(require, "device")
+        local m = ok and Device and MEASURED[Device.model]
+        if m then probed.lo, probed.hi = m.lo, m.hi end
     end
     return probed
 end
