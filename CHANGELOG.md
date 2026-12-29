@@ -14,9 +14,9 @@ versions marked *Prerelease* were test builds.
   the page still in sight: a pen, the eraser, undo and the highlight's menu. A tap
   outside closes it, a tap on the highlight opens it again. Hold the grip along
   its edge, then drag, to make it taller, or a corner of it to change its width too,
-  and every note opens in that size. Open as full page gives it a page in the book's notes, and
-  Small window there brings it back. Write a note after highlighting (off by
-  default, in the book's settings and the Ink Away menu) opens it under every new
+  and every note opens in that size. Open as full page gives it a page in the book's
+  notes, and Small window there brings it back. Write a note after highlighting (off
+  by default, in the book's settings and the Ink Away menu) opens it under every new
   highlight (#135).
 - The annotations browser shows the handwritten note on a highlight in its own
   ink, under the passage. With a note keeps only the highlights that have one, typed
@@ -47,6 +47,7 @@ versions marked *Prerelease* were test builds.
 - Pen pressure on a PocketBook InkPad One uses the pen's own range from the first
   stroke, where the system doesn't tell it. It needs a KOReader that passes the
   pen's pressure on (#134).
+- The colour behind highlighted typed text keeps its hue in KOReader's night mode.
 
 ## [4.8.0] - 2026-12-25
 
