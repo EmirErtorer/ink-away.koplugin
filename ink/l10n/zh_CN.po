@@ -1338,6 +1338,7 @@ msgstr "卡片已取消。"
 msgid "Card previews"
 msgstr "卡片预览"
 
+#: ink/annot/browser.lua
 #: ink/cards/ui/home.lua
 #: ink/guide.lua
 #: ink/view/document.lua
@@ -1516,6 +1517,7 @@ msgstr "截取页面"
 msgid "Clips already on a page stay there."
 msgstr "已经粘贴到页面里的剪贴素材会保留。"
 
+#: ink/annot/browser.lua
 #: ink/board/peek.lua
 #: ink/board/sheets.lua
 #: ink/cards/ui/base.lua
@@ -2242,6 +2244,7 @@ msgstr "不保留任何原件"
 msgid "Don't show this again"
 msgstr "不再提示"
 
+#: ink/annot/browser.lua
 #: ink/board/sheets.lua
 #: ink/cards/ui/review.lua
 #: ink/coverpicker.lua
@@ -3339,6 +3342,10 @@ msgstr "荧光笔自动贴合文字边缘"
 msgid "Highlights"
 msgstr "高亮"
 
+#: ink/annot/browser.lua
+msgid "Highlights on their own are always a list."
+msgstr "仅显示高亮时始终为列表。"
+
 #: ink/view/textformat.lua
 msgid "Hold a colour you added to remove it."
 msgstr "长按你添加的颜色进行删除。"
@@ -3880,6 +3887,11 @@ msgstr "标签"
 msgid "Landscape"
 msgstr "横向"
 
+#: ink/annot/browser.lua
+msgid "Large"
+msgstr "大"
+
+#: ink/annot/browser.lua
 #: ink/reader/docpane.lua
 msgid "Larger"
 msgstr "放大"
@@ -3956,6 +3968,7 @@ msgstr "图层 %1 / %2。新绘制内容放在此图层。"
 msgid "Layers"
 msgstr "图层"
 
+#: ink/annot/browser.lua
 #: ink/reader/split.lua
 msgid "Layout"
 msgstr "布局"
@@ -4106,6 +4119,7 @@ msgstr "链接至 %s"
 msgid "Links"
 msgstr "链接"
 
+#: ink/annot/browser.lua
 #: ink/view/textformat.lua
 msgid "List"
 msgstr "列表"
@@ -4852,6 +4866,7 @@ msgstr "登录超时或被拒绝。"
 msgid "None of the pages has ink."
 msgstr "所有页面都没有笔迹。"
 
+#: ink/annot/browser.lua
 #: ink/view/textformat.lua
 msgid "Normal"
 msgstr "常规"
@@ -6585,6 +6600,10 @@ msgstr "石板灰"
 msgid "Slower than ordinary rooms: when a room needs a line without a mark yet, the book is loaded again, which takes a while in a big book."
 msgstr "比普通文本框慢：当文本框需要获取尚未渲染的行时会重新加载书籍，大文件会比较耗时。"
 
+#: ink/reader/notesview.lua
+msgid "Small window"
+msgstr "小窗口"
+
 #: ink/reader/docpane.lua
 msgid "Smaller"
 msgstr "缩小"
@@ -7103,6 +7122,7 @@ msgstr "文字与图片"
 msgid "Text boxes: %d"
 msgstr "文本框：%d"
 
+#: ink/annot/browser.lua
 #: ink/reader/docpane.lua
 msgid "Text size"
 msgstr "文字大小"
@@ -7359,6 +7379,10 @@ msgstr "新文档保存在资料库：导入文件夹仅存放本次发送文件
 #: ink/reader/hlcolour.lua
 msgid "The next highlight takes the colour you pick. Hold a colour to take it off this list; the wheel adds colours of your own."
 msgstr "下一个高亮会使用您选的颜色。长按某个颜色可将其从列表中移除；色轮可添加您自己的颜色。"
+
+#: ink/reader/notesview.lua
+msgid "The note could not be saved."
+msgstr "无法保存笔记。"
 
 #: ink/view/sync.lua
 #, lua-format
@@ -7704,6 +7728,10 @@ msgstr "该图层已经在最底层。"
 #: ink/view/layers.lua
 msgid "This layer is already at the top."
 msgstr "该图层已经在最顶层。"
+
+#: ink/reader/notesview.lua
+msgid "This note has a picture or more pages, so it stays a full page."
+msgstr "此笔记含有图片或更多页面，因此保持整页。"
 
 #: ink/view/links.lua
 msgid "This notebook has no contents page yet: the page menu makes one."
@@ -8138,6 +8166,7 @@ msgstr "葱翠"
 msgid "Vertical"
 msgstr "纵向"
 
+#: ink/annot/browser.lua
 #: ink/view/library.lua
 msgid "View"
 msgstr "查看"

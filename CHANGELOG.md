@@ -12,13 +12,20 @@ versions marked *Prerelease* were test builds.
 
 - A handwritten note on a highlight is written in a small window right beside it,
   the page still in sight: a pen, the eraser, undo and the highlight's menu. A tap
-  outside closes it, a tap on the highlight opens it again, and Open as full page
-  gives it a page in the book's notes. Write a note after highlighting (off by
+  outside closes it, a tap on the highlight opens it again. Drag the grip along its
+  edge to make it taller, or a corner of it to change its width too, and every note
+  opens in that size. Open as full page gives it a page in the book's notes, and
+  Small window there brings it back. Write a note after highlighting (off by
   default, in the book's settings and the Ink Away menu) opens it under every new
   highlight (#135).
 - The annotations browser shows the handwritten note on a highlight in its own
-  ink, under the passage, and a tap on it opens the note. With a note keeps only
-  the highlights that have one, typed or handwritten (#136).
+  ink, under the passage. With a note keeps only the highlights that have one, typed
+  or handwritten (#136).
+- A tap on a card in the annotations browser shows the annotation up close: a
+  highlight with the words around it, its whole note, and buttons to go there, open
+  the note, copy it or delete the ink. Closing it leaves you in the browser; a tap on
+  the page number goes straight there. The browser's View button also has a larger
+  text size and a list, one annotation a row (#136).
 - A long press looks up words while annotating a book: hold a finger on a word and
   the dictionary opens over the ink, or drag over more words for the reader's menu
   (highlight, note, translate, Wikipedia...), whatever opens there when reading. The

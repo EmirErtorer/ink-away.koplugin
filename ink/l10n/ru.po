@@ -1338,6 +1338,7 @@ msgstr "Карточка отменена."
 msgid "Card previews"
 msgstr "Превью карточек"
 
+#: ink/annot/browser.lua
 #: ink/cards/ui/home.lua
 #: ink/guide.lua
 #: ink/view/document.lua
@@ -1516,6 +1517,7 @@ msgstr "Вырезать со страницы"
 msgid "Clips already on a page stay there."
 msgstr "Фрагменты, уже находящиеся на странице, остаются там."
 
+#: ink/annot/browser.lua
 #: ink/board/peek.lua
 #: ink/board/sheets.lua
 #: ink/cards/ui/base.lua
@@ -2242,6 +2244,7 @@ msgstr "Не сохранять оригиналы"
 msgid "Don't show this again"
 msgstr "Больше не показывать"
 
+#: ink/annot/browser.lua
 #: ink/board/sheets.lua
 #: ink/cards/ui/review.lua
 #: ink/coverpicker.lua
@@ -3339,6 +3342,10 @@ msgstr "Текстовыделитель прилипает к тексту"
 msgid "Highlights"
 msgstr "Выделения"
 
+#: ink/annot/browser.lua
+msgid "Highlights on their own are always a list."
+msgstr "Выделения сами по себе всегда идут списком."
+
 #: ink/view/textformat.lua
 msgid "Hold a colour you added to remove it."
 msgstr "Удерживайте добавленный вами цвет, чтобы удалить его."
@@ -3880,6 +3887,11 @@ msgstr "Подписи"
 msgid "Landscape"
 msgstr "Альбомная"
 
+#: ink/annot/browser.lua
+msgid "Large"
+msgstr "Крупный"
+
+#: ink/annot/browser.lua
 #: ink/reader/docpane.lua
 msgid "Larger"
 msgstr "Крупнее"
@@ -3956,6 +3968,7 @@ msgstr "Слой %1 из %2. Новый рисунок попадает на э�
 msgid "Layers"
 msgstr "Слои"
 
+#: ink/annot/browser.lua
 #: ink/reader/split.lua
 msgid "Layout"
 msgstr "Расположение"
@@ -4106,6 +4119,7 @@ msgstr "Связано с %s"
 msgid "Links"
 msgstr "Ссылки"
 
+#: ink/annot/browser.lua
 #: ink/view/textformat.lua
 msgid "List"
 msgstr "Список"
@@ -4852,6 +4866,7 @@ msgstr "Никто не разрешил вход вовремя, либо он 
 msgid "None of the pages has ink."
 msgstr "Ни на одной странице нет чернил."
 
+#: ink/annot/browser.lua
 #: ink/view/textformat.lua
 msgid "Normal"
 msgstr "Обычный"
@@ -6585,6 +6600,10 @@ msgstr "Сланец"
 msgid "Slower than ordinary rooms: when a room needs a line without a mark yet, the book is loaded again, which takes a while in a big book."
 msgstr "Медленнее обычных мест: когда месту нужна строка, у которой ещё нет метки, книга загружается заново, а в большой книге это занимает время."
 
+#: ink/reader/notesview.lua
+msgid "Small window"
+msgstr "Маленькое окно"
+
 #: ink/reader/docpane.lua
 msgid "Smaller"
 msgstr "Мельче"
@@ -7103,6 +7122,7 @@ msgstr "Текст и изображения"
 msgid "Text boxes: %d"
 msgstr "Текстовые блоки: %d"
 
+#: ink/annot/browser.lua
 #: ink/reader/docpane.lua
 msgid "Text size"
 msgstr "Размер текста"
@@ -7359,6 +7379,10 @@ msgstr "Новый документ в разделе «Библиотека»: 
 #: ink/reader/hlcolour.lua
 msgid "The next highlight takes the colour you pick. Hold a colour to take it off this list; the wheel adds colours of your own."
 msgstr "Следующее выделение будет того цвета, который вы выберете. Удерживайте цвет, чтобы убрать его из списка; круг добавляет ваши собственные цвета."
+
+#: ink/reader/notesview.lua
+msgid "The note could not be saved."
+msgstr "Не удалось сохранить заметку."
 
 #: ink/view/sync.lua
 #, lua-format
@@ -7704,6 +7728,10 @@ msgstr "Этот слой уже внизу."
 #: ink/view/layers.lua
 msgid "This layer is already at the top."
 msgstr "Этот слой уже наверху."
+
+#: ink/reader/notesview.lua
+msgid "This note has a picture or more pages, so it stays a full page."
+msgstr "В этой заметке есть картинка или ещё страницы, поэтому она остаётся на всю страницу."
 
 #: ink/view/links.lua
 msgid "This notebook has no contents page yet: the page menu makes one."
@@ -8138,6 +8166,7 @@ msgstr "Зелень"
 msgid "Vertical"
 msgstr "По вертикали"
 
+#: ink/annot/browser.lua
 #: ink/view/library.lua
 msgid "View"
 msgstr "Просмотр"

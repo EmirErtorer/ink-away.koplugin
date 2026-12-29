@@ -1338,6 +1338,7 @@ msgstr "Karte verworfen."
 msgid "Card previews"
 msgstr "Kartenvorschau"
 
+#: ink/annot/browser.lua
 #: ink/cards/ui/home.lua
 #: ink/guide.lua
 #: ink/view/document.lua
@@ -1516,6 +1517,7 @@ msgstr "Seite ausschneiden"
 msgid "Clips already on a page stay there."
 msgstr "Ausschnitte, die schon auf einer Seite sind, bleiben dort."
 
+#: ink/annot/browser.lua
 #: ink/board/peek.lua
 #: ink/board/sheets.lua
 #: ink/cards/ui/base.lua
@@ -2242,6 +2244,7 @@ msgstr "Kein Original behalten"
 msgid "Don't show this again"
 msgstr "Nicht mehr anzeigen"
 
+#: ink/annot/browser.lua
 #: ink/board/sheets.lua
 #: ink/cards/ui/review.lua
 #: ink/coverpicker.lua
@@ -3339,6 +3342,10 @@ msgstr "Der Textmarker rastet am Text ein"
 msgid "Highlights"
 msgstr "Markierungen"
 
+#: ink/annot/browser.lua
+msgid "Highlights on their own are always a list."
+msgstr "Markierungen für sich allein sind immer eine Liste."
+
 #: ink/view/textformat.lua
 msgid "Hold a colour you added to remove it."
 msgstr "Halten Sie eine hinzugefügte Farbe gedrückt, um sie zu entfernen."
@@ -3880,6 +3887,11 @@ msgstr "Bezeichnungen"
 msgid "Landscape"
 msgstr "Querformat"
 
+#: ink/annot/browser.lua
+msgid "Large"
+msgstr "Groß"
+
+#: ink/annot/browser.lua
 #: ink/reader/docpane.lua
 msgid "Larger"
 msgstr "Größer"
@@ -3956,6 +3968,7 @@ msgstr "Ebene %1 von %2. Neue Zeichnungen kommen auf diese Ebene."
 msgid "Layers"
 msgstr "Ebenen"
 
+#: ink/annot/browser.lua
 #: ink/reader/split.lua
 msgid "Layout"
 msgstr "Anordnung"
@@ -4106,6 +4119,7 @@ msgstr "Verknüpft mit %s"
 msgid "Links"
 msgstr "Links"
 
+#: ink/annot/browser.lua
 #: ink/view/textformat.lua
 msgid "List"
 msgstr "Liste"
@@ -4852,6 +4866,7 @@ msgstr "Niemand hat die Anmeldung rechtzeitig zugelassen, oder sie wurde abgeleh
 msgid "None of the pages has ink."
 msgstr "Keine der Seiten enthält Tinte."
 
+#: ink/annot/browser.lua
 #: ink/view/textformat.lua
 msgid "Normal"
 msgstr "Normal"
@@ -6585,6 +6600,10 @@ msgstr "Schiefer"
 msgid "Slower than ordinary rooms: when a room needs a line without a mark yet, the book is loaded again, which takes a while in a big book."
 msgstr "Langsamer als normale Freiräume: Braucht ein Freiraum eine Zeile, die noch keine Markierung hat, wird das Buch neu geladen, was bei einem großen Buch eine Weile dauert."
 
+#: ink/reader/notesview.lua
+msgid "Small window"
+msgstr "Kleines Fenster"
+
 #: ink/reader/docpane.lua
 msgid "Smaller"
 msgstr "Kleiner"
@@ -7103,6 +7122,7 @@ msgstr "Text und Bilder"
 msgid "Text boxes: %d"
 msgstr "Textfelder: %d"
 
+#: ink/annot/browser.lua
 #: ink/reader/docpane.lua
 msgid "Text size"
 msgstr "Textgröße"
@@ -7359,6 +7379,10 @@ msgstr "Das neue Dokument liegt in Bibliothek: Importiert enthält nur, was Sie 
 #: ink/reader/hlcolour.lua
 msgid "The next highlight takes the colour you pick. Hold a colour to take it off this list; the wheel adds colours of your own."
 msgstr "Die nächste Markierung bekommt die Farbe, die Sie wählen. Halten Sie eine Farbe gedrückt, um sie aus dieser Liste zu entfernen; das Farbrad fügt eigene Farben hinzu."
+
+#: ink/reader/notesview.lua
+msgid "The note could not be saved."
+msgstr "Die Notiz konnte nicht gespeichert werden."
 
 #: ink/view/sync.lua
 #, lua-format
@@ -7704,6 +7728,10 @@ msgstr "Diese Ebene ist schon ganz unten."
 #: ink/view/layers.lua
 msgid "This layer is already at the top."
 msgstr "Diese Ebene ist schon ganz oben."
+
+#: ink/reader/notesview.lua
+msgid "This note has a picture or more pages, so it stays a full page."
+msgstr "Diese Notiz hat ein Bild oder weitere Seiten, darum bleibt sie eine ganze Seite."
 
 #: ink/view/links.lua
 msgid "This notebook has no contents page yet: the page menu makes one."
@@ -8138,6 +8166,7 @@ msgstr "Grün"
 msgid "Vertical"
 msgstr "Vertikal"
 
+#: ink/annot/browser.lua
 #: ink/view/library.lua
 msgid "View"
 msgstr "Ansicht"

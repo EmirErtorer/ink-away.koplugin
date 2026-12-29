@@ -1338,6 +1338,7 @@ msgstr "Kart iptal edildi."
 msgid "Card previews"
 msgstr "Kart önizlemesi"
 
+#: ink/annot/browser.lua
 #: ink/cards/ui/home.lua
 #: ink/guide.lua
 #: ink/view/document.lua
@@ -1516,6 +1517,7 @@ msgstr "Sayfadan kırp"
 msgid "Clips already on a page stay there."
 msgstr "Zaten bir sayfada olan kırpıntılar orada kalır."
 
+#: ink/annot/browser.lua
 #: ink/board/peek.lua
 #: ink/board/sheets.lua
 #: ink/cards/ui/base.lua
@@ -2242,6 +2244,7 @@ msgstr "Hiçbir orijinali saklama"
 msgid "Don't show this again"
 msgstr "Bunu bir daha gösterme"
 
+#: ink/annot/browser.lua
 #: ink/board/sheets.lua
 #: ink/cards/ui/review.lua
 #: ink/coverpicker.lua
@@ -3339,6 +3342,10 @@ msgstr "Vurgulayıcı metne yapışır"
 msgid "Highlights"
 msgstr "Vurgular"
 
+#: ink/annot/browser.lua
+msgid "Highlights on their own are always a list."
+msgstr "Vurgular tek başına her zaman liste olarak gösterilir."
+
 #: ink/view/textformat.lua
 msgid "Hold a colour you added to remove it."
 msgstr "Eklediğiniz bir rengi kaldırmak için basılı tutun."
@@ -3880,6 +3887,11 @@ msgstr "Etiketler"
 msgid "Landscape"
 msgstr "Yatay"
 
+#: ink/annot/browser.lua
+msgid "Large"
+msgstr "Büyük"
+
+#: ink/annot/browser.lua
 #: ink/reader/docpane.lua
 msgid "Larger"
 msgstr "Büyüt"
@@ -3956,6 +3968,7 @@ msgstr "Katman %1 / %2. Yeni çizim bu katmana gider."
 msgid "Layers"
 msgstr "Katmanlar"
 
+#: ink/annot/browser.lua
 #: ink/reader/split.lua
 msgid "Layout"
 msgstr "Düzen"
@@ -4106,6 +4119,7 @@ msgstr "%s sayfasına bağlandı"
 msgid "Links"
 msgstr "Bağlantılar"
 
+#: ink/annot/browser.lua
 #: ink/view/textformat.lua
 msgid "List"
 msgstr "Liste"
@@ -4852,6 +4866,7 @@ msgstr "Kimse girişe zamanında izin vermedi ya da giriş reddedildi."
 msgid "None of the pages has ink."
 msgstr "Hiçbir sayfada mürekkep yok."
 
+#: ink/annot/browser.lua
 #: ink/view/textformat.lua
 msgid "Normal"
 msgstr "Normal"
@@ -6585,6 +6600,10 @@ msgstr "Arduvaz"
 msgid "Slower than ordinary rooms: when a room needs a line without a mark yet, the book is loaded again, which takes a while in a big book."
 msgstr "Normal boşluklardan yavaştır: bir boşluk henüz işareti olmayan bir satıra ihtiyaç duyduğunda kitap yeniden yüklenir, bu da büyük bir kitapta biraz zaman alır."
 
+#: ink/reader/notesview.lua
+msgid "Small window"
+msgstr "Küçük pencere"
+
 #: ink/reader/docpane.lua
 msgid "Smaller"
 msgstr "Küçült"
@@ -7103,6 +7122,7 @@ msgstr "Metin ve resimler"
 msgid "Text boxes: %d"
 msgstr "Metin kutuları: %d"
 
+#: ink/annot/browser.lua
 #: ink/reader/docpane.lua
 msgid "Text size"
 msgstr "Yazı boyutu"
@@ -7359,6 +7379,10 @@ msgstr "Yeni belge Kitaplık içinde: Alınanlar yalnızca gönderdiklerinizi tu
 #: ink/reader/hlcolour.lua
 msgid "The next highlight takes the colour you pick. Hold a colour to take it off this list; the wheel adds colours of your own."
 msgstr "Sonraki vurgu seçtiğiniz rengi alır. Bir rengi bu listeden çıkarmak için basılı tutun; renk çarkı kendi renklerinizi ekler."
+
+#: ink/reader/notesview.lua
+msgid "The note could not be saved."
+msgstr "Not kaydedilemedi."
 
 #: ink/view/sync.lua
 #, lua-format
@@ -7704,6 +7728,10 @@ msgstr "Bu katman zaten en altta."
 #: ink/view/layers.lua
 msgid "This layer is already at the top."
 msgstr "Bu katman zaten en üstte."
+
+#: ink/reader/notesview.lua
+msgid "This note has a picture or more pages, so it stays a full page."
+msgstr "Bu notta bir resim ya da başka sayfalar var, bu yüzden tam sayfa kalıyor."
 
 #: ink/view/links.lua
 msgid "This notebook has no contents page yet: the page menu makes one."
@@ -8138,6 +8166,7 @@ msgstr "Yeşillik"
 msgid "Vertical"
 msgstr "Dikey"
 
+#: ink/annot/browser.lua
 #: ink/view/library.lua
 msgid "View"
 msgstr "Görüntüle"

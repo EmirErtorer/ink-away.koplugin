@@ -1337,6 +1337,7 @@ msgstr ""
 msgid "Card previews"
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/cards/ui/home.lua
 #: ink/guide.lua
 #: ink/view/document.lua
@@ -1515,6 +1516,7 @@ msgstr ""
 msgid "Clips already on a page stay there."
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/board/peek.lua
 #: ink/board/sheets.lua
 #: ink/cards/ui/base.lua
@@ -2231,6 +2233,7 @@ msgstr ""
 msgid "Don't show this again"
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/board/sheets.lua
 #: ink/cards/ui/review.lua
 #: ink/coverpicker.lua
@@ -3314,6 +3317,10 @@ msgstr ""
 msgid "Highlights"
 msgstr ""
 
+#: ink/annot/browser.lua
+msgid "Highlights on their own are always a list."
+msgstr ""
+
 #: ink/view/textformat.lua
 msgid "Hold a colour you added to remove it."
 msgstr ""
@@ -3855,6 +3862,11 @@ msgstr ""
 msgid "Landscape"
 msgstr ""
 
+#: ink/annot/browser.lua
+msgid "Large"
+msgstr ""
+
+#: ink/annot/browser.lua
 #: ink/reader/docpane.lua
 msgid "Larger"
 msgstr ""
@@ -3931,6 +3943,7 @@ msgstr ""
 msgid "Layers"
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/reader/split.lua
 msgid "Layout"
 msgstr ""
@@ -4081,6 +4094,7 @@ msgstr ""
 msgid "Links"
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/view/textformat.lua
 msgid "List"
 msgstr ""
@@ -4822,6 +4836,7 @@ msgstr ""
 msgid "None of the pages has ink."
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/view/textformat.lua
 msgid "Normal"
 msgstr ""
@@ -6539,6 +6554,10 @@ msgstr ""
 msgid "Slower than ordinary rooms: when a room needs a line without a mark yet, the book is loaded again, which takes a while in a big book."
 msgstr ""
 
+#: ink/reader/notesview.lua
+msgid "Small window"
+msgstr ""
+
 #: ink/reader/docpane.lua
 msgid "Smaller"
 msgstr ""
@@ -7057,6 +7076,7 @@ msgstr ""
 msgid "Text boxes: %d"
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/reader/docpane.lua
 msgid "Text size"
 msgstr ""
@@ -7310,6 +7330,10 @@ msgstr ""
 
 #: ink/reader/hlcolour.lua
 msgid "The next highlight takes the colour you pick. Hold a colour to take it off this list; the wheel adds colours of your own."
+msgstr ""
+
+#: ink/reader/notesview.lua
+msgid "The note could not be saved."
 msgstr ""
 
 #: ink/view/sync.lua
@@ -7648,6 +7672,10 @@ msgstr ""
 
 #: ink/view/layers.lua
 msgid "This layer is already at the top."
+msgstr ""
+
+#: ink/reader/notesview.lua
+msgid "This note has a picture or more pages, so it stays a full page."
 msgstr ""
 
 #: ink/view/links.lua
@@ -8083,6 +8111,7 @@ msgstr ""
 msgid "Vertical"
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/view/library.lua
 msgid "View"
 msgstr ""

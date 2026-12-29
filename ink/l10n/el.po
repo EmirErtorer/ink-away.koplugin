@@ -1338,6 +1338,7 @@ msgstr "Η κάρτα ακυρώθηκε."
 msgid "Card previews"
 msgstr "Προεπισκόπηση καρτών"
 
+#: ink/annot/browser.lua
 #: ink/cards/ui/home.lua
 #: ink/guide.lua
 #: ink/view/document.lua
@@ -1516,6 +1517,7 @@ msgstr "Αποκοπή σελίδας"
 msgid "Clips already on a page stay there."
 msgstr "Τα αποσπάσματα που βρίσκονται ήδη σε μια σελίδα μένουν εκεί."
 
+#: ink/annot/browser.lua
 #: ink/board/peek.lua
 #: ink/board/sheets.lua
 #: ink/cards/ui/base.lua
@@ -2242,6 +2244,7 @@ msgstr "Να μην κρατηθεί κανένα πρωτότυπο"
 msgid "Don't show this again"
 msgstr "Να μην εμφανιστεί ξανά"
 
+#: ink/annot/browser.lua
 #: ink/board/sheets.lua
 #: ink/cards/ui/review.lua
 #: ink/coverpicker.lua
@@ -3339,6 +3342,10 @@ msgstr "Ο υπογραμμιστής προσαρμόζεται στο κείμ
 msgid "Highlights"
 msgstr "Επισημάνσεις"
 
+#: ink/annot/browser.lua
+msgid "Highlights on their own are always a list."
+msgstr "Οι επισημάνσεις μόνες τους είναι πάντα λίστα."
+
 #: ink/view/textformat.lua
 msgid "Hold a colour you added to remove it."
 msgstr "Κρατήστε πατημένο ένα χρώμα που προσθέσατε για να το αφαιρέσετε."
@@ -3880,6 +3887,11 @@ msgstr "Ετικέτες"
 msgid "Landscape"
 msgstr "Οριζόντια"
 
+#: ink/annot/browser.lua
+msgid "Large"
+msgstr "Μεγάλο"
+
+#: ink/annot/browser.lua
 #: ink/reader/docpane.lua
 msgid "Larger"
 msgstr "Μεγαλύτερα"
@@ -3956,6 +3968,7 @@ msgstr "Επίπεδο %1 από %2. Το νέο σχέδιο μπαίνει σ�
 msgid "Layers"
 msgstr "Επίπεδα"
 
+#: ink/annot/browser.lua
 #: ink/reader/split.lua
 msgid "Layout"
 msgstr "Διάταξη"
@@ -4106,6 +4119,7 @@ msgstr "Συνδέθηκε με το %s"
 msgid "Links"
 msgstr "Σύνδεσμοι"
 
+#: ink/annot/browser.lua
 #: ink/view/textformat.lua
 msgid "List"
 msgstr "Λίστα"
@@ -4852,6 +4866,7 @@ msgstr "Κανείς δεν επέτρεψε τη σύνδεση εγκαίρω�
 msgid "None of the pages has ink."
 msgstr "Καμία σελίδα δεν έχει μελάνι."
 
+#: ink/annot/browser.lua
 #: ink/view/textformat.lua
 msgid "Normal"
 msgstr "Κανονικό"
@@ -6585,6 +6600,10 @@ msgstr "Σχιστόλιθος"
 msgid "Slower than ordinary rooms: when a room needs a line without a mark yet, the book is loaded again, which takes a while in a big book."
 msgstr "Πιο αργό από τους απλούς χώρους: όταν ένας χώρος χρειάζεται μια γραμμή που δεν έχει ακόμη σημάδι, το βιβλίο φορτώνεται ξανά, κάτι που αργεί σε ένα μεγάλο βιβλίο."
 
+#: ink/reader/notesview.lua
+msgid "Small window"
+msgstr "Μικρό παράθυρο"
+
 #: ink/reader/docpane.lua
 msgid "Smaller"
 msgstr "Μικρότερα"
@@ -7103,6 +7122,7 @@ msgstr "Κείμενο και εικόνες"
 msgid "Text boxes: %d"
 msgstr "Πλαίσια κειμένου: %d"
 
+#: ink/annot/browser.lua
 #: ink/reader/docpane.lua
 msgid "Text size"
 msgstr "Μέγεθος κειμένου"
@@ -7359,6 +7379,10 @@ msgstr "Το νέο έγγραφο είναι στη Βιβλιοθήκη: τα 
 #: ink/reader/hlcolour.lua
 msgid "The next highlight takes the colour you pick. Hold a colour to take it off this list; the wheel adds colours of your own."
 msgstr "Η επόμενη επισήμανση παίρνει το χρώμα που επιλέγετε. Κρατήστε πατημένο ένα χρώμα για να το αφαιρέσετε από τη λίστα· ο τροχός προσθέτει δικά σας χρώματα."
+
+#: ink/reader/notesview.lua
+msgid "The note could not be saved."
+msgstr "Δεν ήταν δυνατή η αποθήκευση της σημείωσης."
 
 #: ink/view/sync.lua
 #, lua-format
@@ -7704,6 +7728,10 @@ msgstr "Αυτό το επίπεδο είναι ήδη στον πάτο."
 #: ink/view/layers.lua
 msgid "This layer is already at the top."
 msgstr "Αυτό το επίπεδο είναι ήδη στην κορυφή."
+
+#: ink/reader/notesview.lua
+msgid "This note has a picture or more pages, so it stays a full page."
+msgstr "Αυτή η σημείωση έχει εικόνα ή περισσότερες σελίδες, γι' αυτό μένει πλήρης σελίδα."
 
 #: ink/view/links.lua
 msgid "This notebook has no contents page yet: the page menu makes one."
@@ -8138,6 +8166,7 @@ msgstr "Πρασινάδα"
 msgid "Vertical"
 msgstr "Κάθετα"
 
+#: ink/annot/browser.lua
 #: ink/view/library.lua
 msgid "View"
 msgstr "Προβολή"

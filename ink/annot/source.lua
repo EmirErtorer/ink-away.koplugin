@@ -240,6 +240,40 @@ function Source:handNote(e, cached)
     return notes[e.dt]
 end
 
+-- The words before and after highlight `e` in the book, about AROUND each (nil when
+-- there are none, or the book is not open).
+local AROUND = 30
+function Source:around(e)
+    if not (self.book and e.kohl and e.pos0 and e.pos1) then return nil end
+    if e._around then return e._around[1], e._around[2] end
+    local ui = self.book.ui
+    local ok, prev, nxt = pcall(function()
+        local doc = ui.document
+        if ui.rolling then return doc:getSelectedWordContext(e.words, AROUND, e.pos0, e.pos1) end
+        -- a page's words in their order, and the ones the highlight's ends are on
+        local words, first, last, near0, near1 = {}, nil, nil, math.huge, math.huge
+        for _i, line in ipairs(doc:getPageTextBoxes(e.pos0.page or e.page) or {}) do
+            for _j, b in ipairs(line) do
+                words[#words + 1] = b.word
+                local function far(p)
+                    return math.max(0, b.x0 - p.x, p.x - b.x1) + 4 * math.max(0, b.y0 - p.y, p.y - b.y1)
+                end
+                local d0, d1 = far(e.pos0), far(e.pos1)
+                if d0 < near0 then first, near0 = #words, d0 end
+                if d1 <= near1 then last, near1 = #words, d1 end
+            end
+        end
+        if not first then return nil end
+        if first > last then first, last = last, first end
+        return table.concat(words, " ", math.max(1, first - AROUND), first - 1),
+            table.concat(words, " ", last + 1, math.min(#words, last + AROUND))
+    end)
+    if not ok then logger.warn("Ink Away: could not read the words around a highlight:", prev); prev, nxt = nil, nil end
+    local function clean(t) t = t and t:gsub("%s+", " "):gsub("^ ", ""):gsub(" $", ""); return t ~= "" and t or nil end
+    e._around = { clean(prev), clean(nxt) }
+    return e._around[1], e._around[2]
+end
+
 -- Where a picture placed on the book is kept.
 function Source:picturePath(path)
     return BookInk.picturePath(self.sidecar, path)

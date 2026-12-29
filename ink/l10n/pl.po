@@ -1338,6 +1338,7 @@ msgstr "Karta anulowana."
 msgid "Card previews"
 msgstr "Podgląd kart"
 
+#: ink/annot/browser.lua
 #: ink/cards/ui/home.lua
 #: ink/guide.lua
 #: ink/view/document.lua
@@ -1516,6 +1517,7 @@ msgstr "Wytnij ze strony"
 msgid "Clips already on a page stay there."
 msgstr "Wycinki, które już są na stronie, tam zostają."
 
+#: ink/annot/browser.lua
 #: ink/board/peek.lua
 #: ink/board/sheets.lua
 #: ink/cards/ui/base.lua
@@ -2242,6 +2244,7 @@ msgstr "Nie zachowuj żadnego oryginału"
 msgid "Don't show this again"
 msgstr "Nie pokazuj ponownie"
 
+#: ink/annot/browser.lua
 #: ink/board/sheets.lua
 #: ink/cards/ui/review.lua
 #: ink/coverpicker.lua
@@ -3339,6 +3342,10 @@ msgstr "Zakreślacz przyciąga się do tekstu"
 msgid "Highlights"
 msgstr "Zakreślenia"
 
+#: ink/annot/browser.lua
+msgid "Highlights on their own are always a list."
+msgstr "Same zakreślenia są zawsze listą."
+
 #: ink/view/textformat.lua
 msgid "Hold a colour you added to remove it."
 msgstr "Przytrzymaj dodany kolor, aby go usunąć."
@@ -3880,6 +3887,11 @@ msgstr "Etykiety"
 msgid "Landscape"
 msgstr "Poziomo"
 
+#: ink/annot/browser.lua
+msgid "Large"
+msgstr "Duży"
+
+#: ink/annot/browser.lua
 #: ink/reader/docpane.lua
 msgid "Larger"
 msgstr "Większe"
@@ -3956,6 +3968,7 @@ msgstr "Warstwa %1 z %2. Nowy rysunek trafia na tę warstwę."
 msgid "Layers"
 msgstr "Warstwy"
 
+#: ink/annot/browser.lua
 #: ink/reader/split.lua
 msgid "Layout"
 msgstr "Układ"
@@ -4106,6 +4119,7 @@ msgstr "Powiązano z %s"
 msgid "Links"
 msgstr "Odnośniki"
 
+#: ink/annot/browser.lua
 #: ink/view/textformat.lua
 msgid "List"
 msgstr "Lista"
@@ -4852,6 +4866,7 @@ msgstr "Nikt nie zezwolił na logowanie na czas albo zostało odrzucone."
 msgid "None of the pages has ink."
 msgstr "Żadna ze stron nie ma tuszu."
 
+#: ink/annot/browser.lua
 #: ink/view/textformat.lua
 msgid "Normal"
 msgstr "Normalny"
@@ -6585,6 +6600,10 @@ msgstr "Łupek"
 msgid "Slower than ordinary rooms: when a room needs a line without a mark yet, the book is loaded again, which takes a while in a big book."
 msgstr "Wolniejsze niż zwykłe miejsca: gdy miejsce potrzebuje wiersza, który nie ma jeszcze znacznika, książka jest wczytywana ponownie, co w dużej książce trochę trwa."
 
+#: ink/reader/notesview.lua
+msgid "Small window"
+msgstr "Małe okno"
+
 #: ink/reader/docpane.lua
 msgid "Smaller"
 msgstr "Mniejsze"
@@ -7103,6 +7122,7 @@ msgstr "Tekst i obrazy"
 msgid "Text boxes: %d"
 msgstr "Pola tekstowe: %d"
 
+#: ink/annot/browser.lua
 #: ink/reader/docpane.lua
 msgid "Text size"
 msgstr "Rozmiar tekstu"
@@ -7359,6 +7379,10 @@ msgstr "Nowy dokument jest w Biblioteka: Zaimportowane zawiera tylko to, co wys�
 #: ink/reader/hlcolour.lua
 msgid "The next highlight takes the colour you pick. Hold a colour to take it off this list; the wheel adds colours of your own."
 msgstr "Następne zaznaczenie przyjmie wybrany kolor. Przytrzymaj kolor, aby usunąć go z tej listy; koło dodaje własne kolory."
+
+#: ink/reader/notesview.lua
+msgid "The note could not be saved."
+msgstr "Nie udało się zapisać notatki."
 
 #: ink/view/sync.lua
 #, lua-format
@@ -7704,6 +7728,10 @@ msgstr "Ta warstwa jest już na dole."
 #: ink/view/layers.lua
 msgid "This layer is already at the top."
 msgstr "Ta warstwa jest już na górze."
+
+#: ink/reader/notesview.lua
+msgid "This note has a picture or more pages, so it stays a full page."
+msgstr "Ta notatka ma obraz lub więcej stron, więc zostaje całą stroną."
 
 #: ink/view/links.lua
 msgid "This notebook has no contents page yet: the page menu makes one."
@@ -8138,6 +8166,7 @@ msgstr "Zieleń"
 msgid "Vertical"
 msgstr "Pionowo"
 
+#: ink/annot/browser.lua
 #: ink/view/library.lua
 msgid "View"
 msgstr "Podgląd"

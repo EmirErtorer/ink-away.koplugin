@@ -1,19 +1,21 @@
 --[[
 A short handwritten note on one of the reader's highlights (#135): a small window
 right under the highlight, or above it when there is no room below, as wide as the
-text and about a fifth of the screen tall, the page still showing around it. It is
-the canvas itself, laid out small, with a strip of tools along its bottom: pen,
+text and about a fifth of the screen tall until its grip is dragged (it then opens
+in that size), the page still showing around it. It is the canvas itself, laid out small, with a strip of tools along its bottom: pen,
 eraser, undo, the highlight's menu, Open as full page and close.
 
   * its ink is kept with the book's ink (hl_short, see ink/reader/bookink.lua), as
     the canvas saves itself; a note left empty is no note;
   * a tap outside the window closes it;
-  * Open as full page gives it a page of the book's notes (NotesView:takeShortNote);
+  * Open as full page gives it a page of the book's notes (NotesView:takeShortNote),
+    and Small window there brings it back (NotesView:toSmallWindow);
   * on closing, the highlight gets KOReader's note "(Handwritten note)", or loses it
     (Book:linkHighlightNote).
 
 The ink is in screen pixels, at the size it was written. A window of another size
-(the screen turned, another reader) shows it at its real size as far as it fits.
+(resized, the screen turned, another reader) shows it at its real size as far as it
+fits.
 ]]
 
 local Blitbuffer = require("ffi/blitbuffer")
@@ -33,6 +35,7 @@ local Canvas = require("ink/canvas")
 local InkAwayView = require("ink/view")
 local Look = require("ink/cards/look")
 local Place = require("ink/reader/place")
+local Theme = require("ink/ui/theme")
 local VBar = require("ink/reader/vbar")
 
 local Screen = Device.screen
@@ -49,6 +52,9 @@ local ShortNote = InkAwayView:extend{
     anno = nil,          -- the highlight, one of KOReader's annotations
 }
 VBar.into(ShortNote)
+
+-- Its size as last dragged: { w, h }, shares of the screen's width and height.
+ShortNote.SIZE = "inkaway_shortnote_size"
 
 local function inRect(pos, r)
     return pos and r and pos.x >= r.x and pos.x < r.x + r.w and pos.y >= r.y and pos.y < r.y + r.h
@@ -82,49 +88,240 @@ function ShortNote:highlightSpan()
     if ok and y0 and y0 < y1 and y1 > 0 and y0 < self.screen_h then return max(0, y0), min(self.screen_h, y1) end
 end
 
--- The window under the highlight, over it, or where there is more room.
-function ShortNote:placeWindow(h)
-    local H, gap, edge = self.screen_h, S(6), S(8)
-    local view = self.book.ui.view
-    local bottom = H - edge
+-- The strip along the window's free edge (the one away from the highlight), with the
+-- grip that resizes it.
+function ShortNote:gripSize() return S(20) end
+
+-- The smallest window (the tools in a row, and room for a line of writing), and
+-- the widest.
+function ShortNote:sizeLimits()
+    local widest = self.screen_w - 2 * S(14)
+    return min(widest, S(48) * 6 + S(16)), S(44) + self:gripSize() + S(68), widest
+end
+
+-- The size it opens in: the one it was last dragged to (kept as shares of the
+-- screen), else as wide as the text and a little over a fifth of the screen tall.
+function ShortNote:wantedSize()
+    local W, H = self.screen_w, self.screen_h
+    local min_w, min_h, widest = self:sizeLimits()
+    local kept = self:getSetting(ShortNote.SIZE)
+    if type(kept) ~= "table" then kept = {} end
+    local w = tonumber(kept.w) and floor(kept.w * W + 0.5) or widest
+    local h = tonumber(kept.h) and floor(kept.h * H + 0.5) or max(floor(H * 0.2), S(150)) + self:gripSize()
+    return max(min_w, min(widest, w)), max(min_h, min(floor(H * 0.9), h))
+end
+
+-- The top and bottom a window may reach.
+function ShortNote:edges()
+    local view, bottom = self.book.ui.view, self.screen_h - S(8)
     if view and view.footer_visible and view.footer and view.footer.getHeight then
-        bottom = min(bottom, H - view.footer:getHeight() - S(4))
+        bottom = min(bottom, self.screen_h - view.footer:getHeight() - S(4))
     end
+    return S(8), bottom
+end
+
+-- Where a window `h` tall goes: under the highlight, or over it, less tall where it
+-- would cover the highlight and there is fair room beside it. Returns its top, its
+-- height, and whether its free edge is the top one.
+function ShortNote:placeWindow(h)
+    local gap = S(6)
+    local edge, bottom = self:edges()
     local y0, y1 = self:highlightSpan()
-    if not y0 then return floor((H - h) / 2) end
-    if y1 + gap + h <= bottom then return floor(y1 + gap) end
-    if y0 - gap - h >= edge then return floor(y0 - gap - h) end
-    return (H - y1 > y0) and floor(max(edge, bottom - h)) or edge
+    if not y0 then return floor((self.screen_h - h) / 2), h, false end
+    local under, over = floor(bottom - y1 - gap), floor(y0 - gap - edge)
+    if h <= under then return floor(y1 + gap), h, false end
+    if h <= over then return floor(y0 - gap - h), h, true end
+    local _w, least = self:sizeLimits()
+    local room = max(under, over)
+    if room >= max(least, floor(self.screen_h * 0.2)) then
+        if under >= over then return floor(y1 + gap), under, false end
+        return floor(y0 - gap - over), over, true
+    end
+    if self.screen_h - y1 > y0 then return floor(max(edge, bottom - h)), h, true end
+    return edge, h, false
+end
+
+-- Lay the window out at `p` ({ x, y, w, h }): the ink, the tools under it, and the
+-- grip along the free edge. Returns the ink's width and height.
+function ShortNote:layoutPanel(p)
+    local bar, pad, grip = S(44), S(4), self:gripSize()
+    self._panel = p
+    local top = p.y + (self._grip_top and grip or pad)
+    local foot = p.y + p.h - (self._grip_top and pad or grip)
+    self._grip = { x = p.x, y = self._grip_top and p.y or foot, w = p.w, h = grip }
+    self._bar_x, self._bar_y = p.x + pad, foot - bar
+    self:buildToolbar(p.w - 2 * pad, bar)
+    self[1] = self.toolbar
+    return p.w - 2 * pad, self._bar_y - top, p.x + pad, top
+end
+
+-- How the ink `ops` shows in aw x ah: at its real size, or smaller to fit.
+function ShortNote:inkZoom(ops, aw, ah)
+    local z = min(self.screen_w, self.screen_h) / self._sw
+    for _i, op in ipairs(ops or {}) do
+        local ok, _a, _b, x1, y1 = pcall(Canvas.opBox, op)
+        if ok and x1 then z = min(z, aw / max(1, x1), ah / max(1, y1)) end
+    end
+    return math.abs(z - 1) < 0.01 and 1 or z
 end
 
 function ShortNote:initLayout(W, H)
-    local bar, pad = S(44), S(4)
-    local x = S(14)
-    local w = W - 2 * x
-    local h = max(floor(H * 0.2), S(150))
-    self._panel = { x = x, y = self:placeWindow(h), w = w, h = h }
-    local p = self._panel
-    self._bar_x, self._bar_y = x + pad, p.y + h - pad - bar
-    self:buildToolbar(w - 2 * pad, bar)
-    local aw, ah = w - 2 * pad, h - 2 * pad - bar
-    -- the ink there at its real size, or smaller to fit the window
+    local w, h = self:wantedSize()
+    local y
+    y, h, self._grip_top = self:placeWindow(h)
+    local aw, ah, ax, ay = self:layoutPanel({ x = floor((W - w) / 2), y = y, w = w, h = h })
     local note = self.book:shortNote(self.highlight.dt)
-    local z = 1
-    if note then
-        z = min(W, H) / (note.sw or min(W, H))
-        for _i, op in ipairs(note.ops) do
-            local ok, _a, _b, x1, y1 = pcall(Canvas.opBox, op)
-            if ok and x1 then z = min(z, aw / max(1, x1), ah / max(1, y1)) end
-        end
-        if math.abs(z - 1) < 0.01 then z = 1 end
-    end
     self._note = note
+    self._sw = note and note.sw or min(W, H)
+    local z = self:inkZoom(note and note.ops, aw, ah)
     local cw, ch = max(1, floor(aw / z + 0.5)), max(1, floor(ah / z + 0.5))
     self.canvas = Canvas.new(cw, ch)
-    self.view = { area_x = x + pad, area_y = p.y + pad, area_w = aw, area_h = ah,
+    self.view = { area_x = ax, area_y = ay, area_w = aw, area_h = ah,
         canvas_w = cw, canvas_h = ch, zoom = z, pan_x = 0, pan_y = 0 }
     self.zoom_min = z
-    self[1] = self.toolbar
+end
+
+------------------------------------------------------------------------------
+-- Resizing: the grip dragged up or down makes it taller or shorter, one of the
+-- strip's ends sideways too makes it wider or narrower. The size is kept.
+------------------------------------------------------------------------------
+
+function ShortNote:gripHit(pos)
+    local g, slack = self._grip, S(10)
+    if not (g and pos) then return false end
+    -- (a finger's room around it, on the page's side)
+    local y0, y1 = g.y - (self._grip_top and slack or 0), g.y + g.h + (self._grip_top and 0 or slack)
+    return pos.x >= g.x - slack and pos.x < g.x + g.w + slack and pos.y >= y0 and pos.y < y1
+end
+
+-- The window for a drag that reached `pos`: the edge by the highlight stays, and it
+-- stays in the middle of the screen.
+function ShortNote:sizeAt(pos)
+    local d, p = self._resize, self._panel
+    local min_w, min_h, widest = self:sizeLimits()
+    local edge, bottom = self:edges()
+    local dy = pos.y - d.y
+    local h, y
+    if self._grip_top then
+        h = max(min_h, min(p.y + p.h - edge, p.h - dy))
+        y = p.y + p.h - h
+    else
+        h = max(min_h, min(bottom - p.y, p.h + dy))
+        y = p.y
+    end
+    local w = max(min_w, min(widest, p.w + 2 * d.side * (pos.x - d.x)))
+    w, h = floor(w + 0.5), floor(h + 0.5)
+    return { x = floor((self.screen_w - w) / 2), y = floor(y + 0.5), w = w, h = h }
+end
+
+-- What a window at `p` covers, with its shadow.
+function ShortNote:panelRect(p)
+    local m = S(8)
+    local x, y = max(0, p.x - m), max(0, p.y - m)
+    return Geom:new{ x = x, y = y, w = min(self.screen_w, p.x + p.w + m) - x, h = min(self.screen_h, p.y + p.h + m) - y }
+end
+
+function ShortNote:showOutline(p)
+    local r = self:panelRect(p)
+    if self._outline then r = r:combine(self:panelRect(self._outline)) end
+    self._outline = p
+    self._paint_all = true
+    UIManager:setDirty(self, "fast", r)
+end
+
+-- A touch on the grip, to its end. Returns whether the gesture was the grip's.
+function ShortNote:gripGesture(ev)
+    local g, d = ev.ges, self._resize
+    if g == "touch" then
+        self._resize = nil
+        -- (the writing hand resting there is not a drag)
+        if not self:gripHit(ev.pos) or self:fingerRejected(ev.pos) then return false end
+        self:flushPending()
+        local near = self._grip.w / 4
+        local side = ev.pos.x < self._grip.x + near and -1 or (ev.pos.x >= self._grip.x + self._grip.w - near and 1 or 0)
+        self._resize = { x = ev.pos.x, y = ev.pos.y, side = side }
+        return true
+    end
+    if not d then return false end
+    if g == "pan" or g == "hold_pan" then
+        d.last = self:sizeAt(ev.pos)
+        local now = self:nowMs()
+        if not d.at or now - d.at > 120 then
+            d.at = now
+            self:showOutline(d.last)
+        end
+    elseif g ~= "hold" then   -- (lifted, or a second finger came)
+        if g == "pan_release" or g == "hold_release" then
+            if d.last and ev.pos then d.last = self:sizeAt(ev.pos) end
+        elseif g == "swipe" and ev.end_pos then
+            d.last = self:sizeAt(ev.end_pos)
+        end
+        self._resize = nil
+        local shown = self._outline
+        self._outline = nil
+        if d.last then self:resizeTo(d.last, shown) end
+    end
+    return true
+end
+
+function ShortNote:onGesture(ev)
+    if ev and self:gripGesture(ev) then return true end
+    local base = InkAwayView.onGesture   -- (KOReader's InputContainer dispatching)
+    return base and base(self, ev)
+end
+
+-- The window at `p`, its ink and undo as they were, and the size kept for the next
+-- one: only the side that was dragged, as the room here may be less than it wants.
+function ShortNote:resizeTo(p, outline)
+    local old, r = self._panel, self:panelRect(self._panel):combine(self:panelRect(p))
+    if outline then r = r:combine(self:panelRect(outline)) end
+    local kept = self:getSetting(ShortNote.SIZE)
+    kept = type(kept) == "table" and { w = kept.w, h = kept.h } or {}
+    if math.abs(p.w - old.w) >= S(4) then kept.w = p.w / self.screen_w end
+    if math.abs(p.h - old.h) >= S(4) then kept.h = p.h / self.screen_h end
+    if next(kept) then self:setSetting(ShortNote.SIZE, kept) end
+    local v = self.view
+    v.area_w, v.area_h, v.area_x, v.area_y = self:layoutPanel(p)
+    v.zoom = self:inkZoom(self.canvas.ops, v.area_w, v.area_h)
+    v.pan_x, v.pan_y = 0, 0
+    self.zoom_min = v.zoom
+    self:resizePage(max(1, floor(v.area_w / v.zoom + 0.5)), max(1, floor(v.area_h / v.zoom + 0.5)))
+    if self.area_bb then self.area_bb:free() end
+    self.area_bb = self:newAreaBuffer()
+    self:composeCanvas()
+    self:renderView()
+    self._paint_all = true
+    UIManager:setDirty(self, "ui", r)
+end
+
+function ShortNote:paintTo(bb, x, y)
+    InkAwayView.paintTo(self, bb, x, y)
+    local p = self._outline
+    if not p then return end
+    -- where it would be, while it is dragged
+    bb:paintBorder(x + p.x, y + p.y, p.w, p.h, max(2, S(3)), Blitbuffer.COLOR_BLACK, S(12))
+end
+
+-- The grip: a bar in the middle, and a corner at each end.
+function ShortNote:paintGrip(bb, x, y)
+    local g, ink = self._grip, Blitbuffer.Color8(0x55)
+    if Theme.invert() then   -- (dark, as the tools beside it)
+        local b, r = max(1, S(1.5)), S(12)
+        ink = Blitbuffer.Color8(0xBB)
+        Look.rounded(bb, x + g.x + b, y + g.y + (self._grip_top and b or 0), g.w - 2 * b, g.h - b, r - b, Blitbuffer.COLOR_BLACK)
+        bb:paintRect(x + g.x + b, y + g.y + (self._grip_top and floor(g.h / 2) or 0), g.w - 2 * b, floor(g.h / 2),
+            Blitbuffer.COLOR_BLACK)
+    end
+    local len, t = S(44), max(2, S(5))
+    bb:paintRoundedRect(x + g.x + floor((g.w - len) / 2), y + g.y + floor((g.h - t) / 2), len, t, ink, floor(t / 2))
+    local arm, th, inset = S(11), max(2, S(3)), S(7)
+    local cy = self._grip_top and y + g.y + inset or y + g.y + g.h - inset - th
+    local ay = self._grip_top and cy or cy + th - arm
+    local lx, rx = x + g.x + inset, x + g.x + g.w - inset
+    bb:paintRect(lx, cy, arm, th, ink)
+    bb:paintRect(lx, ay, th, arm, ink)
+    bb:paintRect(rx - arm, cy, arm, th, ink)
+    bb:paintRect(rx - th, ay, th, arm, ink)
 end
 
 -- The strip of tools, `len` wide and `thick` tall: the drawing ones at the left, the
@@ -212,12 +409,9 @@ function ShortNote:vbarCell(i, ox, oy)
 end
 
 -- What the window covers, with its shadow (all it ever refreshes).
-function ShortNote:smallRect()
-    local p, m = self._panel, S(8)
-    return Geom:new{ x = max(0, p.x - m), y = max(0, p.y - m), w = min(self.screen_w, p.w + 2 * m), h = p.h + 2 * m }
-end
+function ShortNote:smallRect() return self:panelRect(self._panel) end
 
--- It is one size: no page bar, no zoom, nothing to hide, no floating buttons.
+-- It shows whole: no page bar, no zoom, nothing to hide, no floating buttons.
 function ShortNote:nbBarHeight() return 0 end
 function ShortNote:recomputeArea() end
 function ShortNote:relayout() self:renderView(); self._area_only = false end
@@ -241,6 +435,7 @@ function ShortNote:paintSurround(bb, x, y)
     Look.shadow(bb, x + p.x, y + p.y, p.w, p.h, r, S(5))
     Look.rounded(bb, x + p.x, y + p.y, p.w, p.h, r, Blitbuffer.COLOR_BLACK)
     Look.rounded(bb, x + p.x + b, y + p.y + b, p.w - 2 * b, p.h - 2 * b, r - b, Blitbuffer.COLOR_WHITE)
+    self:paintGrip(bb, x, y)
 end
 
 ------------------------------------------------------------------------------
@@ -281,7 +476,7 @@ function ShortNote:saveDocument()
     if self:hasInk() then
         local ops = {}
         for i, op in ipairs(self.canvas.ops) do ops[i] = Place.moved(op, 0, 0) end
-        note = { ops = ops, sw = min(self.screen_w, self.screen_h) / self.view.zoom, t = os.time() }
+        note = { ops = ops, sw = self._sw, t = os.time() }
     end
     local ok, kept = pcall(self.book.setShortNote, self.book, self.highlight.dt, note)
     if not ok then logger.warn("Ink Away: could not keep the note:", kept) end

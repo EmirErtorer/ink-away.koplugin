@@ -1213,6 +1213,74 @@ do
     ok(h.clear == clear and h.hold_pos == nil, "long press: closing calls it off")
 end
 
+-- the small note window (#135): its grip, the size kept, and a full page back in it
+do
+    local W, H = 1072, 1448
+    Screen:setSize(W, H)
+    UIManager.reset()
+    G_reader_settings.data.inkaway_shortnote_size = nil
+    local ShortNote = require("ink/reader/shortnote")
+    local book = standInBook()
+    book.ui = book.ui or {}
+    local notes = {}
+    function book:shortNote(dt) return notes[dt] end
+    function book:setShortNote(dt, n) notes[dt] = n; return true end
+    function book:linkHighlightNote() end
+    local span
+    local function open()
+        local v = ShortNote:new{ book = book, highlight = { dt = "d1" }, anno = {} }
+        v.palm_reject = true
+        return v
+    end
+    ShortNote.highlightSpan = function() return span and span[1], span and span[2] end
+    local function ges(kind, x, y) return { ges = kind, pos = { x = x, y = y } } end
+    local function drag(v, x0, y0, x1, y1)
+        v:gripGesture(ges("touch", x0, y0))
+        v:gripGesture(ges("pan", x1, y1))
+        v:gripGesture(ges("pan_release", x1, y1))
+    end
+    span = { 200, 240 }
+    local v = open()
+    ok(v._panel.y >= 240 and not v._grip_top, "note window: under the highlight, its grip below")
+    v.canvas:setOps({ { kind = "ink", width = 5, alpha = 255, pts = { 20, 20, 600, 60 } } })
+    local p, g = v._panel, v._grip
+    drag(v, W / 2, g.y + 5, W / 2, g.y + 205)
+    ok(v._panel.h == p.h + 200 and v._panel.w == p.w and v._panel.y == p.y, "note window: dragged taller")
+    ok(#v.canvas.ops == 1 and v.view.zoom == 1 and v.canvas.h == v.view.area_h, "note window: its ink as it was, the page as tall as the window")
+    local kept = G_reader_settings.data.inkaway_shortnote_size
+    ok(kept and kept.h and not kept.w, "note window: the height kept, the width left alone")
+    p, g = v._panel, v._grip
+    drag(v, g.x + g.w - 5, g.y + 5, g.x + g.w - 105, g.y + 5)
+    ok(v._panel.w == p.w - 200 and v._panel.h == p.h, "note window: a corner makes it narrower, both sides alike")
+    local w, h = v._panel.w, v._panel.h
+    v._reject_finger = true; g = v._grip
+    drag(v, W / 2, g.y + 5, W / 2, g.y - 100)
+    v._reject_finger = false
+    ok(v._panel.h == h, "note window: a resting hand does not drag it")
+    ok(not v:gripGesture(ges("touch", W / 2, v.view.area_y + 10)), "note window: a touch on the page is the page's")
+    drag(v, g.x + 5, g.y + 5, g.x + 900, g.y - 900)
+    local mw, mh = v:sizeLimits()
+    ok(v._panel.w == mw and v._panel.h == mh and v.view.zoom < 1, "note window: no smaller than its tools, the ink fitted")
+    v:saveDocument()
+    ok(notes.d1 and notes.d1.sw == W, "note window: the ink kept at its real size, not the fitted one")
+    v:closeCanvas(); v:onCloseWidget()
+    G_reader_settings.data.inkaway_shortnote_size = { w = w / W, h = h / H }
+    v = open()
+    ok(math.abs(v._panel.w - w) <= 1 and math.abs(v._panel.h - h) <= 1 and v.view.zoom == 1, "note window: opens in the size kept")
+    v:onCloseWidget()
+    span = { 1200, 1240 }
+    v = open()
+    ok(v._grip_top and v._panel.y + v._panel.h <= 1200, "note window: over a low highlight, its grip on top")
+    v:onCloseWidget()
+    span = { 700, 740 }
+    G_reader_settings.data.inkaway_shortnote_size = { h = 0.9 }
+    v = open()
+    ok(v._panel.y >= 740 or v._panel.y + v._panel.h <= 700, "note window: a tall one leaves the highlight in sight")
+    v:onCloseWidget()
+    G_reader_settings.data.inkaway_shortnote_size = nil
+    package.loaded["ink/reader/shortnote"] = nil
+end
+
 -- the reader's highlights: the eraser takes away those it crosses, in the same
 -- undo step as the ink it cuts, and a hold on one offers to remove it (#21, #32)
 do
