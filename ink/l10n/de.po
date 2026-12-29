@@ -3344,6 +3344,14 @@ msgid "Hold a colour you added to remove it."
 msgstr "Halten Sie eine hinzugefügte Farbe gedrückt, um sie zu entfernen."
 
 #: ink/guide.lua
+msgid "Hold a finger on a word for the dictionary, or drag over more for the reader's menu. If your finger draws, pick the lasso first."
+msgstr "Halte einen Finger auf ein Wort für das Wörterbuch oder ziehe über mehrere für das Menü des Readers. Zeichnet dein Finger, wähle zuerst das Lasso."
+
+#: ink/reader/inkview.lua
+msgid "Hold a finger on a word, or drag over more. If your finger draws, pick the lasso first."
+msgstr "Halte einen Finger auf ein Wort oder ziehe über mehrere. Zeichnet dein Finger, wähle zuerst das Lasso."
+
+#: ink/guide.lua
 msgid "Hold a folder for Colour and icon."
 msgstr "Halte einen Ordner für Farbe und Symbol."
 
@@ -4133,6 +4141,11 @@ msgstr "Live auf einem Computer: an"
 msgid "Loading images… %d/%d"
 msgstr "Bilder werden geladen … %d/%d"
 
+#: ink/reader/inkview.lua
+#: main.lua
+msgid "Long press looks up words"
+msgstr "Langes Drücken schlägt Wörter nach"
+
 #: ink/actions.lua
 msgid "Long two-finger swipe down"
 msgstr "Langes Wischen mit zwei Fingern nach unten"
@@ -4160,6 +4173,14 @@ msgstr "Konflikte ansehen"
 #: ink/view/search.lua
 msgid "Look inside pages too"
 msgstr "Auch in Seiten suchen"
+
+#: ink/guide.lua
+msgid "Look up a word"
+msgstr "Ein Wort nachschlagen"
+
+#: ink/reader/inkview.lua
+msgid "Look up the word"
+msgstr "Wort nachschlagen"
 
 #: ink/view/sync.lua
 msgid "Looking at this reader…"
@@ -8234,6 +8255,10 @@ msgstr "Woher diese Karte kam, ist nicht mehr da."
 #: ink/guide.lua
 msgid "Where to start"
 msgstr "Wo anfangen"
+
+#: main.lua
+msgid "While you annotate, a finger held on a word opens the dictionary, and dragged over more words the menu for them, as when reading. The pen never does. If your finger draws (palm rejection off), pick the lasso first."
+msgstr "Beim Kommentieren öffnet ein auf einem Wort gehaltener Finger das Wörterbuch und ein über mehrere Wörter gezogener das Menü dafür, wie beim Lesen. Der Stift tut das nie. Zeichnet dein Finger (Handballenerkennung aus), wähle zuerst das Lasso."
 
 #: ink/view/settings.lua
 msgid "While you move around a zoomed-in page, a small map shows where you are and the page is drawn when you stop. Smoother on a slow screen."

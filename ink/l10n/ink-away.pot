@@ -3319,6 +3319,14 @@ msgid "Hold a colour you added to remove it."
 msgstr ""
 
 #: ink/guide.lua
+msgid "Hold a finger on a word for the dictionary, or drag over more for the reader's menu. If your finger draws, pick the lasso first."
+msgstr ""
+
+#: ink/reader/inkview.lua
+msgid "Hold a finger on a word, or drag over more. If your finger draws, pick the lasso first."
+msgstr ""
+
+#: ink/guide.lua
 msgid "Hold a folder for Colour and icon."
 msgstr ""
 
@@ -4108,6 +4116,11 @@ msgstr ""
 msgid "Loading images… %d/%d"
 msgstr ""
 
+#: ink/reader/inkview.lua
+#: main.lua
+msgid "Long press looks up words"
+msgstr ""
+
 #: ink/actions.lua
 msgid "Long two-finger swipe down"
 msgstr ""
@@ -4134,6 +4147,14 @@ msgstr ""
 
 #: ink/view/search.lua
 msgid "Look inside pages too"
+msgstr ""
+
+#: ink/guide.lua
+msgid "Look up a word"
+msgstr ""
+
+#: ink/reader/inkview.lua
+msgid "Look up the word"
 msgstr ""
 
 #: ink/view/sync.lua
@@ -8178,6 +8199,10 @@ msgstr ""
 
 #: ink/guide.lua
 msgid "Where to start"
+msgstr ""
+
+#: main.lua
+msgid "While you annotate, a finger held on a word opens the dictionary, and dragged over more words the menu for them, as when reading. The pen never does. If your finger draws (palm rejection off), pick the lasso first."
 msgstr ""
 
 #: ink/view/settings.lua

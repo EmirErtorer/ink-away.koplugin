@@ -28,6 +28,13 @@ local HlNotes = {}
 
 HlNotes.BUTTON = "04_inkaway_handwritten_note"   -- (KOReader orders by name: after "Add note")
 
+-- Open the note of the highlight at `index`; from the annotation mode, which closes first.
+local function openNote(book, index)
+    local view, list = book._view, book.ui.annotation.annotations
+    if view and list[index] then return view:openNoteOfHighlight(list[index]) end
+    book:openHighlightNote(index)
+end
+
 -- The button, for KOReader's menu of selected words (`index`: a highlight made
 -- before, from its "…").
 local function button(book)
@@ -40,11 +47,11 @@ local function button(book)
                     if this.highlight_dialog then UIManager:close(this.highlight_dialog) end
                     this.highlight_dialog = nil
                     this:clear()
-                    book:openHighlightNote(index)
+                    openNote(book, index)
                 else
                     -- the highlight as KOReader makes it, then its note
                     this:showHighlightPrompt(function(new_index)
-                        if new_index then book:openHighlightNote(new_index) end
+                        if new_index then openNote(book, new_index) end
                     end)
                 end
             end,

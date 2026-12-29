@@ -28,7 +28,7 @@ do
         ok(t.title and t.line and #t.line <= 40, t.id .. ": a title and a short line")
         ok(exists("ink/icons/" .. t.icon .. ".svg"), t.id .. ": its icon exists (" .. tostring(t.icon) .. ")")
         ok(t.when == nil or Guide.WHEN[t.when], t.id .. ": a known 'when'")
-        ok(#t.cards >= 3 and #t.cards <= 9, t.id .. ": a handful of cards (" .. #t.cards .. ")")
+        ok(#t.cards >= 3 and #t.cards <= 10, t.id .. ": a handful of cards (" .. #t.cards .. ")")
         for k, c in ipairs(t.cards) do
             ncards = ncards + 1
             local tag = t.id .. " card " .. k

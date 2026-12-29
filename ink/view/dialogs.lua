@@ -69,7 +69,8 @@ end
 -- A question to confirm: a title, the question in full under it, and Cancel
 -- beside the action. `o` holds title, text, ok_text, on_ok(), and optional
 -- cancel_text, on_cancel(), on_dismiss() (a tap outside or Back: on_cancel
--- unless given), ok_icon and field.
+-- unless given), ok_icon, field and `extra` ({ text, callback }: a third answer,
+-- over the two).
 function InkAwayView:ask(o)
     local field = o.field or "_ask"
     self:closeSheet(field)
@@ -90,6 +91,13 @@ function InkAwayView:ask(o)
             table.insert(g, TextBoxWidget:new{ text = o.text, width = content_w, face = Font:getFace("cfont", 16) })
         end
         table.insert(g, vspan(18))
+        if o.extra then
+            table.insert(g, self:actionButton(o.extra.text, content_w, function()
+                self:closeSheet(field)
+                o.extra.callback()
+            end))
+            table.insert(g, vspan(10))
+        end
         table.insert(g, HorizontalGroup:new{ align = "center",
             self:actionButton(o.cancel_text or _("Cancel"), w, cancel),
             HorizontalSpan:new{ width = gap },

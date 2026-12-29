@@ -351,6 +351,14 @@ function InkAway:addToMainMenu(menu_items)
                 G_reader_settings:saveSetting("inkaway_hl_open_note", G_reader_settings:readSetting("inkaway_hl_open_note") ~= true)
             end,
         })
+        table.insert(menu_items.inkaway.sub_item_table, {
+            text = _("Long press looks up words"), keep_menu_open = true,
+            help_text = _("While you annotate, a finger held on a word opens the dictionary, and dragged over more words the menu for them, as when reading. The pen never does. If your finger draws (palm rejection off), pick the lasso first."),
+            checked_func = function() return G_reader_settings:readSetting("inkaway_book_lookup") ~= false end,
+            callback = function()
+                G_reader_settings:saveSetting("inkaway_book_lookup", G_reader_settings:readSetting("inkaway_book_lookup") == false)
+            end,
+        })
         local PenHighlight = self.pen_highlight and require("ink/reader/penhighlight")
         if PenHighlight and PenHighlight.penReader() then
             table.insert(menu_items.inkaway.sub_item_table, {
@@ -607,10 +615,19 @@ end
 -- A highlight was made or changed (KOReader's event): a new one's note opens if the
 -- person asked for that.
 function InkAway:onAnnotationsModified(ev)
+    local view = self.book and self.book._view
+    if view and view.lookupAnnotated then view:lookupAnnotated(ev) end
     if self.book and G_reader_settings:readSetting("inkaway_hl_open_note") == true then
         self.book:noteAfterHighlight(ev)
     end
 end
+
+-- The reader went to another page: from a popup of a long press in annotation mode?
+function InkAway:onPageUpdate()
+    local view = self.book and self.book._view
+    if view and view.lookupMoved then view:lookupMoved() end
+end
+InkAway.onPosUpdate = InkAway.onPageUpdate
 
 -- The screen turned (or was resized) under the book: what Ink Away had open
 -- over it was laid out for the old size, so it closes, keeping everything.

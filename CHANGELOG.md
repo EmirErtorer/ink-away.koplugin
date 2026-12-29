@@ -19,6 +19,11 @@ versions marked *Prerelease* were test builds.
 - The annotations browser shows the handwritten note on a highlight in its own
   ink, under the passage, and a tap on it opens the note. With a note keeps only
   the highlights that have one, typed or handwritten (#136).
+- A long press looks up words while annotating a book: hold a finger on a word and
+  the dictionary opens over the ink, or drag over more words for the reader's menu
+  (highlight, note, translate, Wikipedia...), whatever opens there when reading. The
+  pen keeps writing; where the finger draws, it works with the lasso. Long press looks up
+  words, in the book's settings and the Ink Away menu, turns it off.
 
 ### Fixed
 

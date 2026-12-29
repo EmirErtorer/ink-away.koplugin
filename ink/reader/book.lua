@@ -1714,8 +1714,8 @@ end
 -- gives the nearest word to any point, so a word only counts where the stroke is
 -- on it.
 -- The word nearest screen point (x, y) on a fixed page: { page, pbox, box }
--- (box on the screen), or nil.
-function Book:pageWordAt(x, y)
+-- (box on the screen), or nil. With `any`, a word of a scan with no text too.
+function Book:pageWordAt(x, y, any)
     local document, view = self.ui.document, self.ui.view
     local doc = self:doc()
     local pos
@@ -1728,10 +1728,24 @@ function Book:pageWordAt(x, y)
     if not (pos and pos.page) then return nil end
     local ok, w = pcall(document.getWordFromPosition, document, pos)
     local pb = ok and w and w.pbox
-    if not (pb and type(w.word) == "string" and w.word:match("%S")) then return nil end
+    if not (pb and (any or type(w.word) == "string" and w.word:match("%S"))) then return nil end
     local sx, sy, zoom = doc:toScreen(pos.page, pb.x, pb.y)
     if not sx then return nil end
     return { page = pos.page, pbox = pb, box = { x = sx, y = sy, w = pb.w * zoom, h = pb.h * zoom } }
+end
+
+-- Is a word at screen (x, y), or within `slop` px of it?
+function Book:wordUnder(x, y, slop)
+    local w
+    if self.ui.paging then w = self:pageWordAt(x, y, true) else w = self:doc():wordAt(x, y) end
+    local b = w and w.box
+    return b ~= nil and x >= b.x - slop and x <= b.x + b.w + slop and y >= b.y - slop and y <= b.y + b.h + slop
+end
+
+-- Where the reader is, to compare: its page, or its place in a reflowing book.
+function Book:position()
+    if self.ui.rolling then return self.ui.document:getXPointer() end
+    return self:currentPage()
 end
 
 function Book:pageSelection(op, reach, memo)
@@ -1765,7 +1779,6 @@ function Book:highlightPreview(op, memo)
     if self.surface or not (ui and ui.document and ui.highlight) then return nil end
     if not (op and op.pts and #op.pts >= 4) then return nil end
     local reach = math.max(4, (op.width or 8) * 0.5)
-    local document = ui.document
     if ui.paging then
         local ok, sel, page = pcall(self.pageSelection, self, op, reach, memo)
         if not (ok and sel and page and sel.pboxes) then return nil end
@@ -1778,11 +1791,30 @@ function Book:highlightPreview(op, memo)
     end
     local ok, sel = pcall(self.flowSelection, self, op, reach, memo)
     if not (ok and sel) then return nil end
-    local ok2, boxes = pcall(document.getScreenBoxesFromPositions, document, sel.pos0, sel.pos1, true)
-    if not (ok2 and type(boxes) == "table" and #boxes > 0) then return nil end
+    return self:flowBoxes(sel)
+end
+
+-- The screen boxes of a reflowing book's text `sel` ({ pos0, pos1 }), or nil.
+function Book:flowBoxes(sel)
+    local document = self.ui.document
+    local ok, boxes = pcall(document.getScreenBoxesFromPositions, document, sel.pos0, sel.pos1, true)
+    if not (ok and type(boxes) == "table" and #boxes > 0) then return nil end
     local out = {}
     for i, b in ipairs(boxes) do out[i] = { x = b.x, y = b.y, w = b.w, h = b.h } end
     return out
+end
+
+-- The screen boxes of the words the reader has selected (its own `sel`, on
+-- `page`), or nil.
+function Book:selectionBoxes(sel, page)
+    if not (sel and sel.pos0 and sel.pos1) then return nil end
+    if self.ui.rolling then return self:flowBoxes(sel) end
+    local out = {}
+    for _i, sb in ipairs(sel.sboxes or {}) do
+        local b = self.ui.view:pageToScreenTransform(page, sb)
+        if b then out[#out + 1] = { x = b.x, y = b.y, w = b.w, h = b.h } end
+    end
+    return #out > 0 and out or nil
 end
 
 -- The fields of a highlight that move when its ends do.
@@ -2572,7 +2604,7 @@ function Book:noteAfterHighlight(ev)
             or ev.modify_datetime or self._restoring or (anno.note and anno.note ~= "") then return end
     UIManager:nextTick(function()
         if self._closed or self._notes_view or self._board_view or self._short_note or self.surface
-                or not self:hasHighlight(anno) or self:data().read_only then return end
+                or not self:hasHighlight(anno) or anno.is_tmp or self:data().read_only then return end
         local top = UIManager:getTopmostVisibleWidget()
         local inking = self._view
         if inking and (top ~= inking or inking.bounds) then return end

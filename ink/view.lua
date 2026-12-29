@@ -898,13 +898,13 @@ function InkAwayView:onIaHold(_, ges)
     if not (pos and self:inArea(pos.x, pos.y)) then return false end
     -- a navigating finger opens a picture's or shape's menu, as the Move tool does
     if self._finger_nav and not self._pen_feeding then
-        if self._finger_nav.mode == "navigate" then self:holdMenuAt(pos) end
+        if self._finger_nav.mode == "navigate" then self:holdMenuAt(pos, ges) end
         return true
     end
     -- a hold with the lasso picks out the picture or shape under it
     if self.tool == "lasso" and not self.sel_drag then
         self.lassoing, self.lasso_scr = false, nil
-        self:selectAt(pos)
+        self:selectAt(pos, nil, ges)
         return true
     end
     -- selecting only happens in Pan mode, so a hold never fights with drawing

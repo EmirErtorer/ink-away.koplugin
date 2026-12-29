@@ -3344,6 +3344,14 @@ msgid "Hold a colour you added to remove it."
 msgstr "Удерживайте добавленный вами цвет, чтобы удалить его."
 
 #: ink/guide.lua
+msgid "Hold a finger on a word for the dictionary, or drag over more for the reader's menu. If your finger draws, pick the lasso first."
+msgstr "Удерживайте палец на слове, чтобы открыть словарь, или проведите по нескольким словам, чтобы открыть меню читалки. Если палец рисует, сначала выберите лассо."
+
+#: ink/reader/inkview.lua
+msgid "Hold a finger on a word, or drag over more. If your finger draws, pick the lasso first."
+msgstr "Удерживайте палец на слове или проведите по нескольким. Если палец рисует, сначала выберите лассо."
+
+#: ink/guide.lua
 msgid "Hold a folder for Colour and icon."
 msgstr "Удерживайте папку, чтобы выбрать «Цвет и значок»."
 
@@ -4133,6 +4141,11 @@ msgstr "Трансляция на компьютер: вкл."
 msgid "Loading images… %d/%d"
 msgstr "Загрузка изображений… %d/%d"
 
+#: ink/reader/inkview.lua
+#: main.lua
+msgid "Long press looks up words"
+msgstr "Долгое нажатие ищет слова"
+
 #: ink/actions.lua
 msgid "Long two-finger swipe down"
 msgstr "Длинный жест двумя пальцами вниз"
@@ -4160,6 +4173,14 @@ msgstr "Посмотреть конфликты"
 #: ink/view/search.lua
 msgid "Look inside pages too"
 msgstr "Искать и внутри страниц"
+
+#: ink/guide.lua
+msgid "Look up a word"
+msgstr "Найти слово в словаре"
+
+#: ink/reader/inkview.lua
+msgid "Look up the word"
+msgstr "Найти это слово"
 
 #: ink/view/sync.lua
 msgid "Looking at this reader…"
@@ -8234,6 +8255,10 @@ msgstr "Того, откуда взята эта карточка, больше 
 #: ink/guide.lua
 msgid "Where to start"
 msgstr "С чего начать"
+
+#: main.lua
+msgid "While you annotate, a finger held on a word opens the dictionary, and dragged over more words the menu for them, as when reading. The pen never does. If your finger draws (palm rejection off), pick the lasso first."
+msgstr "Во время аннотирования палец, удержанный на слове, открывает словарь, а проведённый по нескольким словам — их меню, как при чтении. Перо этого не делает. Если палец рисует (защита от касания ладони выключена), сначала выберите лассо."
 
 #: ink/view/settings.lua
 msgid "While you move around a zoomed-in page, a small map shows where you are and the page is drawn when you stop. Smoother on a slow screen."

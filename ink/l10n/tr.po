@@ -3344,6 +3344,14 @@ msgid "Hold a colour you added to remove it."
 msgstr "Eklediğiniz bir rengi kaldırmak için basılı tutun."
 
 #: ink/guide.lua
+msgid "Hold a finger on a word for the dictionary, or drag over more for the reader's menu. If your finger draws, pick the lasso first."
+msgstr "Sözlük için parmağını bir kelimede basılı tut, okuyucunun menüsü için daha fazla kelimenin üzerinde sürükle. Parmağın çiziyorsa önce kementi seç."
+
+#: ink/reader/inkview.lua
+msgid "Hold a finger on a word, or drag over more. If your finger draws, pick the lasso first."
+msgstr "Parmağını bir kelimede basılı tut ya da daha fazlasının üzerinde sürükle. Parmağın çiziyorsa önce kementi seç."
+
+#: ink/guide.lua
 msgid "Hold a folder for Colour and icon."
 msgstr "Renk ve simge için bir klasörü basılı tut."
 
@@ -4133,6 +4141,11 @@ msgstr "Bilgisayarda canlı: açık"
 msgid "Loading images… %d/%d"
 msgstr "Resimler yükleniyor… %d/%d"
 
+#: ink/reader/inkview.lua
+#: main.lua
+msgid "Long press looks up words"
+msgstr "Uzun basınca kelimeye bak"
+
 #: ink/actions.lua
 msgid "Long two-finger swipe down"
 msgstr "İki parmakla uzun aşağı kaydırma"
@@ -4160,6 +4173,14 @@ msgstr "Çakışmalara bak"
 #: ink/view/search.lua
 msgid "Look inside pages too"
 msgstr "Sayfaların içine de bak"
+
+#: ink/guide.lua
+msgid "Look up a word"
+msgstr "Bir kelimeye bak"
+
+#: ink/reader/inkview.lua
+msgid "Look up the word"
+msgstr "Kelimeye bak"
 
 #: ink/view/sync.lua
 msgid "Looking at this reader…"
@@ -8234,6 +8255,10 @@ msgstr "Bu kartın geldiği yer artık yok."
 #: ink/guide.lua
 msgid "Where to start"
 msgstr "Nereden başlamalı"
+
+#: main.lua
+msgid "While you annotate, a finger held on a word opens the dictionary, and dragged over more words the menu for them, as when reading. The pen never does. If your finger draws (palm rejection off), pick the lasso first."
+msgstr "Not alırken parmağını bir kelimede basılı tutmak sözlüğü, daha fazla kelimenin üzerinde sürüklemek onların menüsünü açar, okurken olduğu gibi. Kalem bunu yapmaz. Parmağın çiziyorsa (avuç içi reddi kapalı) önce kementi seç."
 
 #: ink/view/settings.lua
 msgid "While you move around a zoomed-in page, a small map shows where you are and the page is drawn when you stop. Smoother on a slow screen."

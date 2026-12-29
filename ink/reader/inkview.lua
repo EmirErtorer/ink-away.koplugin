@@ -34,6 +34,7 @@ local ToggleRow = require("ink/ui/controls").ToggleRow
 local VBar = require("ink/reader/vbar")
 local HLColour = require("ink/reader/hlcolour")
 local RoomsUI = require("ink/reader/roomsui")
+local Lookup = require("ink/reader/lookup")
 
 local Screen = Device.screen
 
@@ -54,6 +55,7 @@ local ReaderInkView = InkAwayView:extend{
 VBar.into(ReaderInkView)
 HLColour.into(ReaderInkView)
 RoomsUI.into(ReaderInkView)
+Lookup.into(ReaderInkView)
 
 ------------------------------------------------------------------------------
 -- Start and layout
@@ -294,6 +296,7 @@ end
 -- (unless the setting is off): the stroke goes, the highlight shows, and undo
 -- and redo take it away and put it back like any stroke.
 function ReaderInkView:takeStroke(op)
+    self._stroke_at = self:nowMs()   -- (a hand put down after writing looks nothing up)
     -- (the words the preview already looked up: the highlight is made from the
     -- same ones, so the lift is quick and takes what the underline showed)
     local memo = self._hlp and self._hlp.memo or nil
@@ -795,8 +798,9 @@ function ReaderInkView:wipeEnd()
 end
 
 -- A hold on a highlight with nothing of the ink under it (a navigating finger,
--- or the lasso): offer to take it away (#32's long press).
-function ReaderInkView:highlightPromptAt(pos)
+-- or the lasso): offer to take it away (#32's long press), or (`ges`) to look up
+-- the word held.
+function ReaderInkView:highlightPromptAt(pos, ges)
     if not (pos and self.book.highlightsAt) then return false end
     local items = self.book:highlightsAt({ pos.x, pos.y }, Screen:scaleBySize(3))
     if #items == 0 then return false end
@@ -813,6 +817,8 @@ function ReaderInkView:highlightPromptAt(pos)
     end
     self:ask{ title = #items == 1 and _("Remove this highlight?") or _("Remove these highlights?"),
         text = quote, ok_text = _("Remove"), ok_icon = "trash",
+        extra = ges and self:lookupWordAt(pos) and { text = _("Look up the word"),
+            callback = function() UIManager:nextTick(function() if not self.closing then self:lookupAt(ges) end end) end } or nil,
         on_ok = function() self:removeHighlights(items) end }
     return true
 end
@@ -888,18 +894,20 @@ function ReaderInkView:toggleBookmark()
     return true
 end
 
-function ReaderInkView:holdMenuAt(pos)
+function ReaderInkView:holdMenuAt(pos, ges)
+    if self:lookupSelecting() and self:lookupStart(ges) then return end
     if self:hitTestImage(pos.x, pos.y) or self:hitTestShape(pos.x, pos.y) or self:hitTestText(pos.x, pos.y) then
         return InkAwayView.holdMenuAt(self, pos)
     end
-    self:highlightPromptAt(pos)
+    if not self:highlightPromptAt(pos, ges) then self:lookupStart(ges) end
 end
 
-function ReaderInkView:selectAt(pos, tap)
+function ReaderInkView:selectAt(pos, tap, ges)
+    if self:lookupSelecting() and self:lookupStart(ges) then return true end
     if InkAwayView.selectAt(self, pos) then return true end
     -- a tap with the lasso offers the colours, a hold offers to remove it
     if tap and self:highlightTap(pos) then return true end
-    return self:highlightPromptAt(pos)
+    return self:highlightPromptAt(pos, ges) or self:lookupStart(ges)
 end
 
 -- The book's page changed under the ink (a highlight added or taken away):
@@ -918,6 +926,7 @@ end
 
 function ReaderInkView:turnPage(dir)
     if self.book.surface then return self:turnSurfacePage(dir) end
+    self:lookupEnd()
     -- (a turn by hand ends a highlight carried over the page: its words alone)
     if self._hl_carry and not self._carry_turning then
         local c = self._hl_carry
@@ -1103,6 +1112,8 @@ end
 
 function ReaderInkView:onCloseWidget()
     if self._surface_navigating then self:surfaceNavigating(false) end
+    self.closing = true
+    pcall(self.lookupEnd, self)
     -- a highlight still carried over the page: its words are the highlight
     local carried = self._hl_carry
     if carried then
@@ -1299,9 +1310,9 @@ end
 function ReaderInkView:drawFabs(bb)
     self:paintDogear(bb)
     if self._hl_preview then
-        -- (only while the stroke is drawn, or the touch that turned the page
-        -- goes on over the new one: one called off leaves none behind)
-        if self.capturing or self._carry_touch then self:paintHighlightPreview(bb) else self._hl_preview, self._hl_strips = nil, nil end
+        -- (only while the stroke is drawn, the touch that turned the page goes on
+        -- over the new one, or a long press has words: one called off leaves none)
+        if self.capturing or self._carry_touch or self._lookup then self:paintHighlightPreview(bb) else self._hl_preview, self._hl_strips = nil, nil end
     end
     if self._bar_toggle_hidden or self.editing_text then return end
     local r = self:fabRect("bar")
@@ -1379,6 +1390,12 @@ function ReaderInkView:openReaderSettings()
         add(ToggleRow:new{ label = _("Write a note after highlighting"),
             is_on = self:getSetting("inkaway_hl_open_note", false) == true, width = content_w, parent = menu,
             callback = function(on) self:setSetting("inkaway_hl_open_note", on) end })
+        add(VerticalSpan:new{ width = Screen:scaleBySize(10) })
+        add(ToggleRow:new{ label = _("Long press looks up words"),
+            is_on = self:getSetting(Lookup.SETTING, true) ~= false, width = content_w, parent = menu,
+            callback = function(on) self:setSetting(Lookup.SETTING, on) end })
+        add(VerticalSpan:new{ width = Screen:scaleBySize(4) })
+        add(self:sheetHint(_("Hold a finger on a word, or drag over more. If your finger draws, pick the lasso first."), content_w))
         add(VerticalSpan:new{ width = Screen:scaleBySize(14) })
         add(self:sheetLabel(_("Toolbar")))
         add(VerticalSpan:new{ width = Screen:scaleBySize(6) })

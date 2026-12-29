@@ -158,6 +158,8 @@ Guide.TOPICS = {
           text = "Select words and pick Handwritten note, next to Add note: a small window opens beside them to write in. Open as full page gives it a page in the book's notes." },
         { glyph = "ges_tap", title = "Bookmark",
           text = "Tap the page's top right corner to add or remove its dog-ear, with the toolbar open. A long press on the page number does it too." },
+        { glyph = "ges_hold", title = "Look up a word",
+          text = "Hold a finger on a word for the dictionary, or drag over more for the reader's menu. If your finger draws, pick the lasso first." },
         { icon = "image", title = "Clip the page",
           text = "Image, Clip the page copies part of the page as a picture, to paste into a notebook." },
         { icon = "menu", title = "Toolbar side", show = "book_ink",

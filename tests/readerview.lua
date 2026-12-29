@@ -1111,6 +1111,108 @@ do
     os.execute("rm -rf '" .. root .. "/Book notes' '" .. root .. "/Reading notes' '" .. root .. "/Archive' '" .. root .. "/.trash'")
 end
 
+-- a long press on a word (ink/reader/lookup.lua): handed to the reader as it is,
+-- by a finger that does not draw, and called off by the pen
+do
+    local W, H = 1072, 1448
+    Screen:setSize(W, H)
+    UIManager.reset()
+    package.loaded["ink/view"] = nil
+    package.loaded["ink/reader/inkview"] = nil
+    package.loaded["ink/reader/lookup"] = nil
+    local ReaderInkView = require("ink/reader/inkview")
+    local book = standInBook()
+    local sent, cleared, at = {}, 0, "p1"
+    local h = {}
+    function h.clear() if h.hold_pos then cleared = cleared + 1 end; h.hold_pos = nil end
+    function h.onHighlightSearch() end
+    local clear = h.clear
+    book.ui = book.ui or {}
+    book.ui.highlight = h
+    book.ui.handleEvent = function(_ui, ev)
+        local g = ev.args and ev.args[1] or ev[1]
+        sent[#sent + 1] = g.ges
+        if g.ges == "hold" then h.hold_pos = { page = 1 }; h.selected_text = { text = "word" } end
+    end
+    function book:wordUnder(x, y) return y > 300 and y < 320 and x > 200 and x < 400 end
+    function book:selectionBoxes(sel) return sel and { { x = 210, y = 300, w = 80, h = 20 } } or nil end
+    function book:position() return at end
+    function book:highlightsAt() return {} end
+    local list = {}
+    function book:hasHighlight(item) return list[item] end
+    local view = ReaderInkView:new{ book = book }
+    view:setTool("pen")
+    view.palm_reject, view.finger_mode = true, "navigate"
+    local clock = 100000
+    view.nowMs = function() return clock end
+    local function ges(kind, x, y) return { ges = kind, pos = { x = x, y = y } } end
+    local function hold(x, y) view:onIaTouch(nil, ges("touch", x, y)); view:onIaHold(nil, ges("hold", x, y)) end
+    local function press(x, y) sent = {}; hold(x, y); view:onIaHoldRel(nil, ges("hold_release", x, y)); return table.concat(sent, " ") end
+    local before = #view.canvas.ops
+    sent = {}
+    hold(250, 310)
+    ok(sent[1] == "hold" and view._hl_preview ~= nil, "long press: the reader gets it, the word is underlined")
+    h.allow_hold_pan_corner_scroll = true
+    view:onIaHoldPan(nil, ges("hold_pan", 1060, 1440))
+    ok(sent[2] == "hold_pan" and h.allow_hold_pan_corner_scroll == false, "long press: a drag goes on, and never turns the page in a corner")
+    view:onIaHoldRel(nil, ges("hold_release", 1060, 1440))
+    ok(sent[3] == "hold_release", "long press: and its lift")
+    h.clear(h)
+    ok(view._hl_preview == nil, "long press: the popup closed, the underline goes")
+    view:onIaTouch(nil, ges("touch", 700, 700))
+    ok(h.clear == clear and view._lookup == nil, "long press: the reader's module left as it was")
+    ok(#view.canvas.ops == before, "long press: no ink")
+    ok(press(700, 700) == "", "long press: nothing where there is no word")
+    view.finger_mode = "nothing"
+    ok(press(250, 310) == "", "long press: not when fingers do nothing")
+    view.finger_mode = "navigate"
+    view:setSetting("inkaway_book_lookup", false)
+    ok(press(250, 310) == "", "long press: not when turned off")
+    view:setSetting("inkaway_book_lookup", true)
+    view._stroke_at = clock - 500
+    ok(press(250, 310) == "", "long press: not a hand put down right after a stroke")
+    clock = clock + 5000
+    ok(press(250, 310) == "hold hold_release", "long press: a while later it is")
+    -- the pen while the finger is held
+    sent = {}
+    hold(250, 310)
+    local n = cleared
+    view._pen_state.down = true
+    view:onIaHoldRel(nil, ges("hold_release", 250, 310))
+    view._pen_state.down = false; view._reject_finger = false
+    ok(#sent == 1 and cleared == n + 1 and view._lookup == nil and view._hl_preview == nil, "long press: the pen calls it off")
+    -- a finger that draws, and the lasso there
+    view.palm_reject = false
+    ok(press(250, 310) == "", "long press: a finger that draws draws")
+    view:flushPending()
+    view:setTool("lasso")
+    ok(press(250, 310) == "hold hold_release", "long press: with the lasso where fingers draw")
+    view:setTool("pen"); view.palm_reject = true
+    clock = clock + 5000
+    -- a highlight made from the popup is one undo step; one taken away again is none
+    press(250, 310)
+    local item, steps = {}, #view.canvas.undo_stack
+    list[item] = true
+    view:lookupAnnotated({ item, nb_highlights_added = 1, index_modified = 1 })
+    UIManager.fireScheduled()
+    ok(#view.canvas.undo_stack == steps + 1, "long press: a highlight made there can be undone")
+    -- the reader leaves the page from the popup: annotation mode closes; not for its own turns
+    press(250, 310)
+    view:lookupMoved()
+    ok(view._lookup ~= nil and not view.closing, "long press: the page as it was leaves it open")
+    at = "p2"
+    local shut = false
+    view.closeCanvas = function() shut = true end
+    view:lookupMoved()
+    UIManager.fireScheduled()
+    ok(shut, "long press: gone elsewhere, annotation mode closes")
+    view.closeCanvas = nil
+    hold(250, 310)
+    view:closeCanvas()
+    view:onCloseWidget()
+    ok(h.clear == clear and h.hold_pos == nil, "long press: closing calls it off")
+end
+
 -- the reader's highlights: the eraser takes away those it crosses, in the same
 -- undo step as the ink it cuts, and a hold on one offers to remove it (#21, #32)
 do

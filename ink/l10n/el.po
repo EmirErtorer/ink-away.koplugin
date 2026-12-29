@@ -3344,6 +3344,14 @@ msgid "Hold a colour you added to remove it."
 msgstr "Κρατήστε πατημένο ένα χρώμα που προσθέσατε για να το αφαιρέσετε."
 
 #: ink/guide.lua
+msgid "Hold a finger on a word for the dictionary, or drag over more for the reader's menu. If your finger draws, pick the lasso first."
+msgstr "Κράτησε το δάχτυλο σε μια λέξη για το λεξικό ή σύρε το σε περισσότερες για το μενού του αναγνώστη. Αν το δάχτυλο σχεδιάζει, διάλεξε πρώτα το λάσο."
+
+#: ink/reader/inkview.lua
+msgid "Hold a finger on a word, or drag over more. If your finger draws, pick the lasso first."
+msgstr "Κράτησε το δάχτυλο σε μια λέξη ή σύρε το σε περισσότερες. Αν το δάχτυλο σχεδιάζει, διάλεξε πρώτα το λάσο."
+
+#: ink/guide.lua
 msgid "Hold a folder for Colour and icon."
 msgstr "Κρατήστε πατημένο έναν φάκελο για Χρώμα και εικονίδιο."
 
@@ -4133,6 +4141,11 @@ msgstr "Ζωντανά σε υπολογιστή: ενεργό"
 msgid "Loading images… %d/%d"
 msgstr "Φόρτωση εικόνων… %d/%d"
 
+#: ink/reader/inkview.lua
+#: main.lua
+msgid "Long press looks up words"
+msgstr "Παρατεταμένο πάτημα για αναζήτηση λέξεων"
+
 #: ink/actions.lua
 msgid "Long two-finger swipe down"
 msgstr "Μακρύ σύρσιμο προς τα κάτω με δύο δάχτυλα"
@@ -4160,6 +4173,14 @@ msgstr "Δείτε τις συγκρούσεις"
 #: ink/view/search.lua
 msgid "Look inside pages too"
 msgstr "Αναζήτηση και μέσα στις σελίδες"
+
+#: ink/guide.lua
+msgid "Look up a word"
+msgstr "Αναζήτηση λέξης"
+
+#: ink/reader/inkview.lua
+msgid "Look up the word"
+msgstr "Αναζήτηση της λέξης"
 
 #: ink/view/sync.lua
 msgid "Looking at this reader…"
@@ -8234,6 +8255,10 @@ msgstr "Η προέλευση αυτής της κάρτας δεν υπάρχε
 #: ink/guide.lua
 msgid "Where to start"
 msgstr "Από πού να ξεκινήσετε"
+
+#: main.lua
+msgid "While you annotate, a finger held on a word opens the dictionary, and dragged over more words the menu for them, as when reading. The pen never does. If your finger draws (palm rejection off), pick the lasso first."
+msgstr "Όσο σχολιάζεις, το δάχτυλο κρατημένο σε μια λέξη ανοίγει το λεξικό και συρμένο σε περισσότερες το μενού τους, όπως στην ανάγνωση. Η γραφίδα δεν το κάνει ποτέ. Αν το δάχτυλο σχεδιάζει (απόρριψη παλάμης κλειστή), διάλεξε πρώτα το λάσο."
 
 #: ink/view/settings.lua
 msgid "While you move around a zoomed-in page, a small map shows where you are and the page is drawn when you stop. Smoother on a slow screen."

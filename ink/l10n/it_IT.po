@@ -3344,6 +3344,14 @@ msgid "Hold a colour you added to remove it."
 msgstr "Tieni premuto un colore che hai aggiunto per rimuoverlo."
 
 #: ink/guide.lua
+msgid "Hold a finger on a word for the dictionary, or drag over more for the reader's menu. If your finger draws, pick the lasso first."
+msgstr "Tieni un dito su una parola per il dizionario, o trascinalo su più parole per il menu del lettore. Se il dito disegna, scegli prima il lazo."
+
+#: ink/reader/inkview.lua
+msgid "Hold a finger on a word, or drag over more. If your finger draws, pick the lasso first."
+msgstr "Tieni un dito su una parola, o trascinalo su più parole. Se il dito disegna, scegli prima il lazo."
+
+#: ink/guide.lua
 msgid "Hold a folder for Colour and icon."
 msgstr "Tieni premuta una cartella per Colore e icona."
 
@@ -4133,6 +4141,11 @@ msgstr "Dal vivo su un computer: attivo"
 msgid "Loading images… %d/%d"
 msgstr "Caricamento delle immagini… %d/%d"
 
+#: ink/reader/inkview.lua
+#: main.lua
+msgid "Long press looks up words"
+msgstr "Pressione lunga per cercare le parole"
+
 #: ink/actions.lua
 msgid "Long two-finger swipe down"
 msgstr "Scorrimento lungo verso il basso con due dita"
@@ -4160,6 +4173,14 @@ msgstr "Guarda i conflitti"
 #: ink/view/search.lua
 msgid "Look inside pages too"
 msgstr "Cerca anche dentro le pagine"
+
+#: ink/guide.lua
+msgid "Look up a word"
+msgstr "Cerca una parola"
+
+#: ink/reader/inkview.lua
+msgid "Look up the word"
+msgstr "Cerca la parola"
 
 #: ink/view/sync.lua
 msgid "Looking at this reader…"
@@ -8234,6 +8255,10 @@ msgstr "L’origine di questa carta non c’è più."
 #: ink/guide.lua
 msgid "Where to start"
 msgstr "Da dove iniziare"
+
+#: main.lua
+msgid "While you annotate, a finger held on a word opens the dictionary, and dragged over more words the menu for them, as when reading. The pen never does. If your finger draws (palm rejection off), pick the lasso first."
+msgstr "Mentre annoti, un dito tenuto su una parola apre il dizionario e, trascinato su più parole, il loro menu, come durante la lettura. La penna non lo fa mai. Se il dito disegna (rifiuto del palmo spento), scegli prima il lazo."
 
 #: ink/view/settings.lua
 msgid "While you move around a zoomed-in page, a small map shows where you are and the page is drawn when you stop. Smoother on a slow screen."

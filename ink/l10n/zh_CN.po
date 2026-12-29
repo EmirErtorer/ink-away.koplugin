@@ -3344,6 +3344,14 @@ msgid "Hold a colour you added to remove it."
 msgstr "长按你添加的颜色进行删除。"
 
 #: ink/guide.lua
+msgid "Hold a finger on a word for the dictionary, or drag over more for the reader's menu. If your finger draws, pick the lasso first."
+msgstr "用手指长按一个词打开词典，或拖过多个词打开阅读器的菜单。如果手指用来绘制，请先选择套索。"
+
+#: ink/reader/inkview.lua
+msgid "Hold a finger on a word, or drag over more. If your finger draws, pick the lasso first."
+msgstr "用手指长按一个词，或拖过多个词。如果手指用来绘制，请先选择套索。"
+
+#: ink/guide.lua
 msgid "Hold a folder for Colour and icon."
 msgstr "长按文件夹，选择“颜色与图标”。"
 
@@ -4133,6 +4141,11 @@ msgstr "在电脑上直播：已开启"
 msgid "Loading images… %d/%d"
 msgstr "加载图片… %d/%d"
 
+#: ink/reader/inkview.lua
+#: main.lua
+msgid "Long press looks up words"
+msgstr "长按查词"
+
 #: ink/actions.lua
 msgid "Long two-finger swipe down"
 msgstr "双指长距离向下滑动"
@@ -4160,6 +4173,14 @@ msgstr "查看冲突项"
 #: ink/view/search.lua
 msgid "Look inside pages too"
 msgstr "同时搜索页面内内容"
+
+#: ink/guide.lua
+msgid "Look up a word"
+msgstr "查词"
+
+#: ink/reader/inkview.lua
+msgid "Look up the word"
+msgstr "查这个词"
 
 #: ink/view/sync.lua
 msgid "Looking at this reader…"
@@ -8234,6 +8255,10 @@ msgstr "这张卡片的来源已不存在。"
 #: ink/guide.lua
 msgid "Where to start"
 msgstr "入门指引"
+
+#: main.lua
+msgid "While you annotate, a finger held on a word opens the dictionary, and dragged over more words the menu for them, as when reading. The pen never does. If your finger draws (palm rejection off), pick the lasso first."
+msgstr "批注时，手指长按一个词会打开词典，拖过多个词会打开对应的菜单，与阅读时相同。手写笔不会触发。如果手指用来绘制（防误触已关闭），请先选择套索。"
 
 #: ink/view/settings.lua
 msgid "While you move around a zoomed-in page, a small map shows where you are and the page is drawn when you stop. Smoother on a slow screen."

@@ -3344,6 +3344,14 @@ msgid "Hold a colour you added to remove it."
 msgstr "Przytrzymaj dodany kolor, aby go usunąć."
 
 #: ink/guide.lua
+msgid "Hold a finger on a word for the dictionary, or drag over more for the reader's menu. If your finger draws, pick the lasso first."
+msgstr "Przytrzymaj palec na słowie, aby otworzyć słownik, lub przeciągnij po kilku, aby otworzyć menu czytnika. Jeśli palec rysuje, najpierw wybierz lasso."
+
+#: ink/reader/inkview.lua
+msgid "Hold a finger on a word, or drag over more. If your finger draws, pick the lasso first."
+msgstr "Przytrzymaj palec na słowie lub przeciągnij po kilku. Jeśli palec rysuje, najpierw wybierz lasso."
+
+#: ink/guide.lua
 msgid "Hold a folder for Colour and icon."
 msgstr "Przytrzymaj folder, by wybrać Kolor i ikona."
 
@@ -4133,6 +4141,11 @@ msgstr "Na żywo na komputerze: włączone"
 msgid "Loading images… %d/%d"
 msgstr "Wczytywanie obrazów… %d/%d"
 
+#: ink/reader/inkview.lua
+#: main.lua
+msgid "Long press looks up words"
+msgstr "Długie naciśnięcie wyszukuje słowa"
+
 #: ink/actions.lua
 msgid "Long two-finger swipe down"
 msgstr "Długie przesunięcie dwoma palcami w dół"
@@ -4160,6 +4173,14 @@ msgstr "Zobacz konflikty"
 #: ink/view/search.lua
 msgid "Look inside pages too"
 msgstr "Szukaj także wewnątrz stron"
+
+#: ink/guide.lua
+msgid "Look up a word"
+msgstr "Wyszukaj słowo"
+
+#: ink/reader/inkview.lua
+msgid "Look up the word"
+msgstr "Wyszukaj to słowo"
 
 #: ink/view/sync.lua
 msgid "Looking at this reader…"
@@ -8234,6 +8255,10 @@ msgstr "Miejsca, z którego pochodzi ta karta, już nie ma."
 #: ink/guide.lua
 msgid "Where to start"
 msgstr "Od czego zacząć"
+
+#: main.lua
+msgid "While you annotate, a finger held on a word opens the dictionary, and dragged over more words the menu for them, as when reading. The pen never does. If your finger draws (palm rejection off), pick the lasso first."
+msgstr "Podczas dodawania adnotacji palec przytrzymany na słowie otwiera słownik, a przeciągnięty po kilku słowach ich menu, tak jak przy czytaniu. Rysik nigdy tego nie robi. Jeśli palec rysuje (odrzucanie dłoni wyłączone), najpierw wybierz lasso."
 
 #: ink/view/settings.lua
 msgid "While you move around a zoomed-in page, a small map shows where you are and the page is drawn when you stop. Smoother on a slow screen."
