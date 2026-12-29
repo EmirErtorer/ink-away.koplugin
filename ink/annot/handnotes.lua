@@ -18,7 +18,7 @@ local Project = require("ink/project")
 local Storage = require("ink/storage")
 
 local Screen = Device.screen
-local floor, max, min = math.floor, math.max, math.min
+local max, min = math.max, math.min
 
 local HandNotes = {}
 
