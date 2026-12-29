@@ -264,11 +264,14 @@ function Base:pager(bb, x, y, page, pages, go)
     if pages <= 1 then return end
     local pw, ph = S(120), S(40)
     if page > 1 then
-        self:hit(Look.pill(bb, x + self.pad, y, pw, ph, "\u{2039} " .. _("Prev"), "grey", nil, 15), function() go(-1) end)
+        self:hit(Look.pill(bb, x + self.pad, y, pw, ph, "\u{2039} " .. _("Prev"), "grey", nil, 15), function() go(-1) end,
+            function() go(1 - page) end)
+        self.hits[#self.hits].tag = "prev"
     end
     if page < pages then
         self:hit(Look.pill(bb, x + self.sw - self.pad - pw, y, pw, ph, _("More") .. " \u{203A}", "grey", nil, 15),
-            function() go(1) end)
+            function() go(1) end, function() go(pages - page) end)
+        self.hits[#self.hits].tag = "next"
     end
     Look.text(bb, string.format("%d / %d", page, pages), x + self.sw / 2, y + ph / 2, 15, Look.MUTED, { align = "center" })
 end

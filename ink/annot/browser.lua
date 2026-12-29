@@ -31,6 +31,7 @@ local S = Look.S
 local floor, max, min = math.floor, math.max, math.min
 
 local CROPS_KEY = "inkaway_annot_crops"
+local SORT_KEY = "inkaway_annot_sort"   -- "newest", "oldest"; in the book's order without it
 
 local KIND_LABEL = {
     ink = function() return _("Handwriting") end,
@@ -78,6 +79,21 @@ local function funnel(bb, x, y, size, color)
         end
         bb:paintRect(x + floor((size - w) / 2), y + row, w, 1, color)
     end
+end
+
+-- When an annotation was made, in seconds: a highlight by its date and time, ink by
+-- when it was noted down (0 when nothing says).
+local function timeOf(e)
+    if not e._time then
+        local y, mo, d, h, mi, sec = tostring(e.kohl and e.dt or ""):match("^(%d+)-(%d+)-(%d+) (%d+):(%d+):(%d+)")
+        e._time = y and os.time({ year = tonumber(y), month = tonumber(mo), day = tonumber(d), hour = tonumber(h),
+            min = tonumber(mi), sec = tonumber(sec) }) or tonumber(e.t) or 0
+    end
+    return e._time
+end
+local function dayOf(e)
+    local t = timeOf(e)
+    return t > 0 and os.date("%Y-%m-%d", t) or nil
 end
 
 -- Is `e` a highlight, shown as its passage: one of KOReader's, or Ink Away's
@@ -229,7 +245,50 @@ function Browser:matching(skip)
 end
 
 -- The annotations shown, with the filters.
-function Browser:shown() return self:matching(nil) end
+function Browser:shown()
+    local list = self:matching(nil)
+    local how = self:sorting()
+    if not how then return list end
+    local order, at = {}, {}
+    for i, e in ipairs(list) do order[i], at[e] = e, i end
+    table.sort(order, function(a, b)
+        local ta, tb = timeOf(a), timeOf(b)
+        if ta == tb then return at[a] < at[b] end
+        if how == "newest" then return ta > tb end
+        return ta < tb
+    end)
+    return order
+end
+
+-- How the annotations are sorted: "newest" or "oldest" (under the days they were
+-- made), or nil: in the book's order, under its chapters.
+function Browser:sorting()
+    local v = setting(SORT_KEY)
+    return (v == "newest" or v == "oldest") and v or nil
+end
+
+function Browser:sortMenu()
+    local cur = self:sorting()
+    local items = {}
+    for _i, o in ipairs({ { nil, _("Book order") }, { "newest", _("Newest first") }, { "oldest", _("Oldest first") } }) do
+        local on = o[1] == cur
+        items[#items + 1] = { label = (on and "\u{2713} " or "") .. o[2], dark = on, cb = function()
+            G_reader_settings:saveSetting(SORT_KEY, o[1])
+            self.page = 1
+            self:freeThumbs()
+            self:refresh()
+        end }
+    end
+    self:sheets():chooseFromList{ title = _("Order"), items = items, field = "_annot_pick" }
+end
+
+-- The place a card names over its words, when no heading does: its chapter, or of
+-- every book in the order of time, its book.
+function Browser:placeOf(e)
+    if self:sorting() and self.scope == "all" then return e.src.title end
+    if self:sorting() or self.scope == "all" then return e.ch end
+    return nil
+end
 
 -- Is any filter on (the words searched too)?
 function Browser:filtered()
@@ -313,22 +372,30 @@ function Browser:headOf(e)
     return tostring(e.chi or e.ch or ""), e.ch
 end
 
+-- The heading an annotation goes under in the list: its day, sorted by time.
+function Browser:groupOf(e)
+    if not self:sorting() then return self:headOf(e) end
+    local day = dayOf(e)
+    return day or "", day
+end
+
 function Browser:layout(top, bottom)
     local key = table.concat({ top, bottom, self.kind or "", self.colour or "", self.brush or "", self.chapter or "",
-        self.query or "", self.noted and "noted" or "", #self.entries, size_k, setting(LAYOUT_KEY) or "" }, "|")
+        self.query or "", self.noted and "noted" or "", #self.entries, size_k, setting(LAYOUT_KEY) or "",
+        self:sorting() or "" }, "|")
     if self.layout_for == key then return self.screens end
     local g = self:grid(bottom - top)
     local list = self:shown()
     local blocks = {}
     local row, last_head
     for _i, e in ipairs(list) do
-        local hk, title = self:headOf(e)
+        local hk, title = self:groupOf(e)
         if hk ~= last_head then
             last_head = hk
             row = nil
             if title and title ~= "" then
                 local sub
-                if self.scope == "all" then sub = e.src end
+                if self.scope == "all" and not self:sorting() then sub = e.src end
                 blocks[#blocks + 1] = { head = title, src = sub, h = g.head_h }
             end
         end
@@ -355,6 +422,7 @@ function Browser:layout(top, bottom)
     if #cur > 0 then screens[#screens + 1] = cur end
     self.screens, self.layout_for, self.g = screens, key, g
     self.page = max(1, min(self.page, max(1, #screens)))
+    if self:sorting() then self.start_at = nil end
     if self.start_at then
         -- the screen with the first annotation from the page being read
         for si, sc in ipairs(screens) do
@@ -535,12 +603,13 @@ function Browser:drawCard(bb, x, y, g, e, keeps, row_h)
     end
     -- under it: the chapter (or the book), and the words it is on
     local ty = y + ph + Z(18)
-    local line1, line2 = e.ch, e.words
+    local place = self:placeOf(e)
+    local line1, line2 = place, e.words
     -- (under its chapter's heading, the chapter again would only repeat it: the
     --  words it is on, on two lines)
     -- (and a book without chapters: its words alone, on two lines too)
-    local no_ch = not e.ch or e.ch == ""
-    local quote = (no_ch or self.scope ~= "all") and e.words and e.words ~= ""
+    local no_ch = not place or place == ""
+    local quote = no_ch and e.words and e.words ~= ""
     local note = self:typedNote(e)
     note = note and ("\u{270E} " .. note)
     local day = e.dt and tostring(e.dt):sub(1, 10) or nil
@@ -548,8 +617,8 @@ function Browser:drawCard(bb, x, y, g, e, keeps, row_h)
         -- (its words are above; under them, of every book its chapter, and its
         --  note or its day)
         quote = false
-        if self.scope == "all" and not no_ch then
-            line1, line2 = e.ch, note or day
+        if not no_ch then
+            line1, line2 = place, note or (not self:sorting() and day or nil)
         else
             line1, line2 = note or day or e.src.title, note and day or nil
         end
@@ -578,7 +647,7 @@ function Browser:drawCard(bb, x, y, g, e, keeps, row_h)
         Look.textBox(bb, "\u{201C}" .. e.words .. "\u{201D}", x + Z(12), ty - Z(10), w - Z(24) - dots_w,
             g.cap_h - Z(14), P(12), Look.BLACK)
     else
-        Look.text(bb, line1, x + Z(12), ty, P(13), Look.BLACK, { bold = e.ch ~= nil and line1 == e.ch, max_w = w - Z(24) - dots_w })
+        Look.text(bb, line1, x + Z(12), ty, P(13), Look.BLACK, { bold = not no_ch and line1 == place, max_w = w - Z(24) - dots_w })
     end
     if more then
         Look.text(bb, more, x + w - Z(10) - more_w + Z(4), ty, P(11), Look.MUTED, { bold = true })
@@ -628,10 +697,13 @@ function Browser:drawPassageCard(bb, x, y, g, e, keeps, row_h)
         where = table.concat(names, "  \u{00B7}  ")
     end
     local foot = {}
-    local has_ch = self.scope == "all" and e.ch and e.ch ~= ""
+    local place = self:placeOf(e)
+    local has_ch = place and place ~= ""
     if has_ch then
-        where = e.ch
-        foot[#foot + 1] = day
+        where = place
+        if self:footed(e) then foot[#foot + 1] = day end
+    elseif self:sorting() and passage then
+        where = nil   -- (the day is the heading)
     end
     if where and where ~= "" then
         Look.text(bb, where, ix, y + Z(25), P(12), has_ch and Look.BLACK or Look.MUTED,
@@ -733,6 +805,12 @@ end
 -- How tall a passage card is: its passage (four lines at most: a tap goes to
 -- the rest in the book), its note and
 -- its last line.
+-- Does its card on the list have a line at the bottom (its day, when no heading says it)?
+function Browser:footed(e)
+    local place = self:placeOf(e)
+    return place ~= nil and place ~= "" and not self:sorting()
+end
+
 function Browser:passageHeight(e, g)
     local h
     if isPassage(e) then
@@ -743,7 +821,7 @@ function Browser:passageHeight(e, g)
     end
     if self:typedNote(e) then h = h + Z(26) end
     if e.hand then h = h + self:handHeight(e, g.cell_w - Z(36)) + Z(10) end
-    if self.scope == "all" and e.ch and e.ch ~= "" then h = h + Z(26) end
+    if self:footed(e) then h = h + Z(26) end
     return h + Z(14)
 end
 
@@ -902,6 +980,11 @@ function Browser:drawChips(bb, x, y, keeps)
     -- then one row (wrapping when full): the pen and the chapter (or book), the
     -- colour families, the words searched and Reset filters
     local items = {}
+    if #self.entries > 1 then
+        local how = self:sorting()
+        local label = how == "newest" and _("Newest first") or how == "oldest" and _("Oldest first") or _("Book order")
+        items[1] = self:filterButton(label .. "  \u{25BE}", false, function() self:sortMenu() end, "sort", "sort")
+    end
     local brushes = 0
     for _b in pairs(self.counts.brushes) do brushes = brushes + 1 end
     if brushes > 1 or self.brush then

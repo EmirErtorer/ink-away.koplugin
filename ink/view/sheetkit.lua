@@ -491,6 +491,26 @@ function InkAwayView:listRow(icon, title, notes, w, cb, hold_cb)
     return b
 end
 
+-- A row that opens more of its kind: an icon, its name, and an arrow at the end
+-- (none for one that acts at once: `act`).
+function InkAwayView:navRow(icon, label, w, cb, act)
+    local S = function(px) return Screen:scaleBySize(px) end
+    local h, pad, isz = S(44), S(14), S(20)
+    local arrow = TextWidget:new{ text = act and "" or "\u{203A}", face = Font:getFace("cfont", 20), fgcolor = LABEL }
+    local aw = arrow:getSize().w
+    local text = TextWidget:new{ text = label, face = Font:getFace("cfont", 17), bold = true, fgcolor = BLACK,
+        max_width = w - 4 * pad - isz - aw }
+    local row = HorizontalGroup:new{ align = "center", fgcolor = BLACK,
+        HorizontalSpan:new{ width = pad }, self:tileIcon(icon, isz, false) or HorizontalSpan:new{ width = isz },
+        HorizontalSpan:new{ width = pad }, text,
+        HorizontalSpan:new{ width = math.max(0, w - 3 * pad - isz - text:getSize().w - aw) }, arrow,
+        HorizontalSpan:new{ width = pad } }
+    local b = Button:new{ text = "", width = w, height = h, bordersize = 0, radius = S(14), background = TILE_BG,
+        margin = 0, padding = 0, callback = cb, show_parent = self }
+    self:setButtonLabel(b, row)
+    return b
+end
+
 -- How many list rows (listRow with two grey lines, `gap` apart) a sheet of
 -- width `w` holds under the toolbar, besides a title, a line of text, the page
 -- arrows and a row of buttons, inside the sheet's frame.

@@ -1160,6 +1160,10 @@ msgstr "Tinta do livro, Barra de ferramentas: à esquerda, direita, em cima ou e
 msgid "Book notes"
 msgstr "Notas do livro"
 
+#: ink/annot/browser.lua
+msgid "Book order"
+msgstr "Ordem do livro"
+
 #: ink/reader/notesview.lua
 msgid "Book position"
 msgstr "Posição do livro"
@@ -2634,6 +2638,7 @@ msgstr "Experimental. Converter em texto envia uma imagem da escrita cercada pel
 msgid "Experimental. Convert to text sends a picture of the lassoed writing to your AI service and puts back the text it reads. Set the three below from your service's account and documentation, then lasso some writing and choose Convert to text, with Wi-Fi on."
 msgstr "Experimental. Converter em texto envia uma imagem da escrita cercada pelo laço ao seu serviço de IA e devolve o texto lido. Defina os três campos abaixo a partir da conta e da documentação do seu serviço, depois cerque uma escrita com o laço e escolha Converter em texto, com o Wi-Fi ligado."
 
+#: ink/reader/inkview.lua
 #: ink/view/export.lua
 msgid "Export"
 msgstr "Exportar"
@@ -2733,7 +2738,6 @@ msgid "Exports: %s"
 msgstr "Exportações: %s"
 
 #: ink/board/sheets.lua
-#: ink/reader/inkview.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
@@ -3337,6 +3341,10 @@ msgstr "Marca-texto"
 #: ink/reader/inkview.lua
 msgid "Highlighter snaps to the text"
 msgstr "O marca-texto se ajusta ao texto"
+
+#: ink/reader/inkview.lua
+msgid "Highlighting and looking up"
+msgstr "Destacar e consultar palavras"
 
 #: ink/annot/browser.lua
 msgid "Highlights"
@@ -4660,6 +4668,7 @@ msgstr "Nova estante"
 msgid "Newer version needed"
 msgstr "É necessária uma versão mais recente"
 
+#: ink/annot/browser.lua
 #: ink/view/library.lua
 msgid "Newest first"
 msgstr "Mais recentes primeiro"
@@ -5128,6 +5137,10 @@ msgstr "Desligado: a tinta colorida aparece preta até a caneta descansar, o que
 msgid "Off: each stroke shows once the pen lifts, which keeps drawing quickest."
 msgstr "Desligado: cada traço aparece quando a caneta é levantada, o que mantém o desenho o mais rápido possível."
 
+#: ink/annot/browser.lua
+msgid "Oldest first"
+msgstr "Mais antigos primeiro"
+
 #: ink/view/pencase.lua
 msgid "On Android, palm rejection needs a KOReader newer than 2026.07.1 (a nightly build from August 2026 or later). Earlier versions report the pen as a finger, so Ink Away can't tell it from your hand. Your pen draws as it is."
 msgstr "No Android, a rejeição de palma precisa de um KOReader mais novo que 2026.07.1 (uma versão noturna de agosto de 2026 ou posterior). Versões anteriores informam a caneta como dedo, então o Ink Away não consegue distingui-la da sua mão. Sua caneta desenha como está."
@@ -5296,6 +5309,7 @@ msgstr "Ou gire a caixa em qualquer ângulo com o anel acima dela."
 msgid "Orange"
 msgstr "Laranja"
 
+#: ink/annot/browser.lua
 #: ink/view/library.lua
 msgid "Order"
 msgstr "Ordem"
@@ -6791,6 +6805,7 @@ msgstr "Opções de adesivos"
 #: ink/annot/browser.lua
 #: ink/board/sheets.lua
 #: ink/guide.lua
+#: ink/reader/inkview.lua
 #: ink/view/images.lua
 #: ink/view/stickers.lua
 #: ink/view/toolbar.lua
@@ -6808,10 +6823,6 @@ msgstr "Botão de adesivos na barra de ferramentas"
 #: ink/view/stickers.lua
 msgid "Stickers per page"
 msgstr "Adesivos por página"
-
-#: ink/reader/inkview.lua
-msgid "Stickers…"
-msgstr "Adesivos…"
 
 #: ink/board/sheets.lua
 msgid "Sticky note"

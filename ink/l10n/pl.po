@@ -1160,6 +1160,10 @@ msgstr "Tusz książki, Pasek narzędzi: z lewej, prawej, u góry lub na dole. T
 msgid "Book notes"
 msgstr "Notatki książki"
 
+#: ink/annot/browser.lua
+msgid "Book order"
+msgstr "Kolejność w książce"
+
 #: ink/reader/notesview.lua
 msgid "Book position"
 msgstr "Położenie książki"
@@ -2634,6 +2638,7 @@ msgstr "Eksperymentalne. Zamień na tekst wysyła obraz pisma otoczonego lassem 
 msgid "Experimental. Convert to text sends a picture of the lassoed writing to your AI service and puts back the text it reads. Set the three below from your service's account and documentation, then lasso some writing and choose Convert to text, with Wi-Fi on."
 msgstr "Eksperymentalne. Zamień na tekst wysyła obraz pisma otoczonego lassem do Twojej usługi AI i wstawia odczytany tekst. Ustaw trzy pola poniżej na podstawie konta i dokumentacji usługi, potem otocz lassem pismo i wybierz Zamień na tekst przy włączonym Wi-Fi."
 
+#: ink/reader/inkview.lua
 #: ink/view/export.lua
 msgid "Export"
 msgstr "Eksportuj"
@@ -2733,7 +2738,6 @@ msgid "Exports: %s"
 msgstr "Eksporty: %s"
 
 #: ink/board/sheets.lua
-#: ink/reader/inkview.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
@@ -3337,6 +3341,10 @@ msgstr "Zakreślacz"
 #: ink/reader/inkview.lua
 msgid "Highlighter snaps to the text"
 msgstr "Zakreślacz przyciąga się do tekstu"
+
+#: ink/reader/inkview.lua
+msgid "Highlighting and looking up"
+msgstr "Zakreślanie i sprawdzanie słów"
 
 #: ink/annot/browser.lua
 msgid "Highlights"
@@ -4660,6 +4668,7 @@ msgstr "Nowa półka"
 msgid "Newer version needed"
 msgstr "Potrzebna nowsza wersja"
 
+#: ink/annot/browser.lua
 #: ink/view/library.lua
 msgid "Newest first"
 msgstr "Najpierw najnowsze"
@@ -5128,6 +5137,10 @@ msgstr "Wyłączone: kolorowy tusz jest czarny, dopóki pióro nie odpocznie, co
 msgid "Off: each stroke shows once the pen lifts, which keeps drawing quickest."
 msgstr "Wyłączone: każda kreska pojawia się po podniesieniu rysika, dzięki czemu rysowanie jest najszybsze."
 
+#: ink/annot/browser.lua
+msgid "Oldest first"
+msgstr "Od najstarszych"
+
 #: ink/view/pencase.lua
 msgid "On Android, palm rejection needs a KOReader newer than 2026.07.1 (a nightly build from August 2026 or later). Earlier versions report the pen as a finger, so Ink Away can't tell it from your hand. Your pen draws as it is."
 msgstr "W Androidzie odrzucanie dłoni wymaga KOReadera nowszego niż 2026.07.1 (kompilacji nocnej z sierpnia 2026 lub późniejszej). Wcześniejsze wersje zgłaszają pióro jako palec, więc Ink Away nie odróżni go od dłoni. Twoje pióro rysuje tak, jak jest."
@@ -5296,6 +5309,7 @@ msgstr "Albo obróć pole pod dowolnym kątem pierścieniem nad nim."
 msgid "Orange"
 msgstr "Pomarańczowy"
 
+#: ink/annot/browser.lua
 #: ink/view/library.lua
 msgid "Order"
 msgstr "Kolejność"
@@ -6791,6 +6805,7 @@ msgstr "Opcje naklejek"
 #: ink/annot/browser.lua
 #: ink/board/sheets.lua
 #: ink/guide.lua
+#: ink/reader/inkview.lua
 #: ink/view/images.lua
 #: ink/view/stickers.lua
 #: ink/view/toolbar.lua
@@ -6808,10 +6823,6 @@ msgstr "Przycisk naklejek na pasku narzędzi"
 #: ink/view/stickers.lua
 msgid "Stickers per page"
 msgstr "Naklejek na stronę"
-
-#: ink/reader/inkview.lua
-msgid "Stickers…"
-msgstr "Naklejki…"
 
 #: ink/board/sheets.lua
 msgid "Sticky note"

@@ -1160,6 +1160,10 @@ msgstr "Μελάνι βιβλίου, Γραμμή εργαλείων: αριστ
 msgid "Book notes"
 msgstr "Σημειώσεις βιβλίου"
 
+#: ink/annot/browser.lua
+msgid "Book order"
+msgstr "Σειρά βιβλίου"
+
 #: ink/reader/notesview.lua
 msgid "Book position"
 msgstr "Θέση βιβλίου"
@@ -2634,6 +2638,7 @@ msgstr "Πειραματικό. Η Μετατροπή σε κείμενο στέ
 msgid "Experimental. Convert to text sends a picture of the lassoed writing to your AI service and puts back the text it reads. Set the three below from your service's account and documentation, then lasso some writing and choose Convert to text, with Wi-Fi on."
 msgstr "Πειραματικό. Η Μετατροπή σε κείμενο στέλνει μια εικόνα του χειρόγραφου που κυκλώσατε με το λάσο στην υπηρεσία AI σας και επαναφέρει το κείμενο που διαβάζει. Ορίστε τα τρία παρακάτω από τον λογαριασμό και την τεκμηρίωση της υπηρεσίας σας, μετά κυκλώστε χειρόγραφο με το λάσο και επιλέξτε Μετατροπή σε κείμενο, με ενεργό Wi-Fi."
 
+#: ink/reader/inkview.lua
 #: ink/view/export.lua
 msgid "Export"
 msgstr "Εξαγωγή"
@@ -2733,7 +2738,6 @@ msgid "Exports: %s"
 msgstr "Εξαγωγές: %s"
 
 #: ink/board/sheets.lua
-#: ink/reader/inkview.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
@@ -3337,6 +3341,10 @@ msgstr "Υπογραμμιστής"
 #: ink/reader/inkview.lua
 msgid "Highlighter snaps to the text"
 msgstr "Ο υπογραμμιστής προσαρμόζεται στο κείμενο"
+
+#: ink/reader/inkview.lua
+msgid "Highlighting and looking up"
+msgstr "Επισήμανση και αναζήτηση"
 
 #: ink/annot/browser.lua
 msgid "Highlights"
@@ -4660,6 +4668,7 @@ msgstr "Νέο ράφι"
 msgid "Newer version needed"
 msgstr "Απαιτείται νεότερη έκδοση"
 
+#: ink/annot/browser.lua
 #: ink/view/library.lua
 msgid "Newest first"
 msgstr "Πρώτα τα νεότερα"
@@ -5128,6 +5137,10 @@ msgstr "Ανενεργό: το έγχρωμο μελάνι φαίνεται μα
 msgid "Off: each stroke shows once the pen lifts, which keeps drawing quickest."
 msgstr "Απενεργοποιημένο: κάθε γραμμή εμφανίζεται μόλις σηκωθεί η γραφίδα, ώστε το σχέδιο να μένει όσο πιο γρήγορο γίνεται."
 
+#: ink/annot/browser.lua
+msgid "Oldest first"
+msgstr "Παλαιότερα πρώτα"
+
 #: ink/view/pencase.lua
 msgid "On Android, palm rejection needs a KOReader newer than 2026.07.1 (a nightly build from August 2026 or later). Earlier versions report the pen as a finger, so Ink Away can't tell it from your hand. Your pen draws as it is."
 msgstr "Στο Android, η απόρριψη παλάμης χρειάζεται KOReader νεότερο από το 2026.07.1 (νυχτερινή έκδοση Αυγούστου 2026 ή μεταγενέστερη). Οι παλαιότερες εκδόσεις αναφέρουν το στυλό ως δάχτυλο, οπότε το Ink Away δεν μπορεί να το ξεχωρίσει από το χέρι σας. Το στυλό σας σχεδιάζει όπως είναι."
@@ -5296,6 +5309,7 @@ msgstr "Ή περιστρέψτε το πλαίσιο σε οποιαδήποτ�
 msgid "Orange"
 msgstr "Πορτοκαλί"
 
+#: ink/annot/browser.lua
 #: ink/view/library.lua
 msgid "Order"
 msgstr "Σειρά"
@@ -6791,6 +6805,7 @@ msgstr "Επιλογές αυτοκόλλητων"
 #: ink/annot/browser.lua
 #: ink/board/sheets.lua
 #: ink/guide.lua
+#: ink/reader/inkview.lua
 #: ink/view/images.lua
 #: ink/view/stickers.lua
 #: ink/view/toolbar.lua
@@ -6808,10 +6823,6 @@ msgstr "Κουμπί αυτοκόλλητων στη γραμμή εργαλεί
 #: ink/view/stickers.lua
 msgid "Stickers per page"
 msgstr "Αυτοκόλλητα ανά σελίδα"
-
-#: ink/reader/inkview.lua
-msgid "Stickers…"
-msgstr "Αυτοκόλλητα…"
 
 #: ink/board/sheets.lua
 msgid "Sticky note"

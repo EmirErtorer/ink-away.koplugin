@@ -6,8 +6,9 @@ note is written in a small window beside it and kept with the book's ink
 (ink/reader/notesview.lua): one opened as a full page, or written before.
 
   * KOReader's menu for selected words gets "Handwritten note", next to "Add
-    note": it makes the highlight as KOReader does (its style and colour, its
-    prompt if it asks), then opens the note. The same menu, for a highlight made
+    note": it makes the highlight in KOReader's own style and colour, then opens the
+    note at once (KOReader's list of styles, for a reader set to ask on every
+    highlight, would only be in its way; Highlight still asks). The same menu, for a highlight made
     before (its "…" button), opens that highlight's note.
   * A tap on a highlight with a handwritten note opens the note (KOReader would
     show its typed note); anything amiss and KOReader shows its own.
@@ -49,10 +50,13 @@ local function button(book)
                     this:clear()
                     openNote(book, index)
                 else
-                    -- the highlight as KOReader makes it, then its note
-                    this:showHighlightPrompt(function(new_index)
-                        if new_index then openNote(book, new_index) end
-                    end)
+                    -- the highlight as KOReader makes it once its prompt is answered,
+                    -- then its note
+                    if this.highlight_dialog then UIManager:close(this.highlight_dialog) end
+                    this.highlight_dialog = nil
+                    local new_index = this:saveHighlight(true)
+                    this:clear()
+                    if new_index then openNote(book, new_index) end
                 end
             end,
         }

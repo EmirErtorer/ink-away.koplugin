@@ -1160,6 +1160,10 @@ msgstr "Kitap mürekkebi, Araç çubuğu: solda, sağda, üstte ya da altta. Yin
 msgid "Book notes"
 msgstr "Kitap notları"
 
+#: ink/annot/browser.lua
+msgid "Book order"
+msgstr "Kitap sırası"
+
 #: ink/reader/notesview.lua
 msgid "Book position"
 msgstr "Kitabın yeri"
@@ -2634,6 +2638,7 @@ msgstr "Deneysel. Metne dönüştür, kement içine alınan el yazısının resm
 msgid "Experimental. Convert to text sends a picture of the lassoed writing to your AI service and puts back the text it reads. Set the three below from your service's account and documentation, then lasso some writing and choose Convert to text, with Wi-Fi on."
 msgstr "Deneysel. Metne dönüştür, kement içine alınan el yazısının resmini yapay zekâ hizmetinize gönderir ve okuduğu metni geri koyar. Aşağıdaki üçünü hizmetinizin hesabından ve belgelerinden ayarlayın, sonra Wi-Fi açıkken biraz yazıyı kement içine alıp Metne dönüştür'ü seçin."
 
+#: ink/reader/inkview.lua
 #: ink/view/export.lua
 msgid "Export"
 msgstr "Dışa aktar"
@@ -2733,7 +2738,6 @@ msgid "Exports: %s"
 msgstr "Dışa aktarılanlar: %s"
 
 #: ink/board/sheets.lua
-#: ink/reader/inkview.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
@@ -3337,6 +3341,10 @@ msgstr "Vurgulayıcı"
 #: ink/reader/inkview.lua
 msgid "Highlighter snaps to the text"
 msgstr "Vurgulayıcı metne yapışır"
+
+#: ink/reader/inkview.lua
+msgid "Highlighting and looking up"
+msgstr "Vurgulama ve sözcük arama"
 
 #: ink/annot/browser.lua
 msgid "Highlights"
@@ -4660,6 +4668,7 @@ msgstr "Yeni raf"
 msgid "Newer version needed"
 msgstr "Daha yeni bir sürüm gerekli"
 
+#: ink/annot/browser.lua
 #: ink/view/library.lua
 msgid "Newest first"
 msgstr "Önce en yeni"
@@ -5128,6 +5137,10 @@ msgstr "Kapalı: renkli mürekkep, kalem durana kadar siyah görünür; bu bazı
 msgid "Off: each stroke shows once the pen lifts, which keeps drawing quickest."
 msgstr "Kapalı: her çizgi kalem kalkınca görünür, böylece çizim en hızlı hâlinde kalır."
 
+#: ink/annot/browser.lua
+msgid "Oldest first"
+msgstr "Önce en eski"
+
 #: ink/view/pencase.lua
 msgid "On Android, palm rejection needs a KOReader newer than 2026.07.1 (a nightly build from August 2026 or later). Earlier versions report the pen as a finger, so Ink Away can't tell it from your hand. Your pen draws as it is."
 msgstr "Android'de avuç içi reddi için 2026.07.1'den yeni bir KOReader gerekir (Ağustos 2026 veya sonrasından bir gecelik sürüm). Daha eski sürümler kalemi parmak olarak bildirir; bu yüzden Ink Away onu elinizden ayıramaz. Kaleminiz olduğu gibi çizer."
@@ -5296,6 +5309,7 @@ msgstr "Ya da kutuyu üstündeki halkayla istediğiniz açıya çevirin."
 msgid "Orange"
 msgstr "Turuncu"
 
+#: ink/annot/browser.lua
 #: ink/view/library.lua
 msgid "Order"
 msgstr "Sıra"
@@ -6791,6 +6805,7 @@ msgstr "Çıkartma seçenekleri"
 #: ink/annot/browser.lua
 #: ink/board/sheets.lua
 #: ink/guide.lua
+#: ink/reader/inkview.lua
 #: ink/view/images.lua
 #: ink/view/stickers.lua
 #: ink/view/toolbar.lua
@@ -6808,10 +6823,6 @@ msgstr "Araç çubuğunda çıkartma düğmesi"
 #: ink/view/stickers.lua
 msgid "Stickers per page"
 msgstr "Sayfa başına çıkartma"
-
-#: ink/reader/inkview.lua
-msgid "Stickers…"
-msgstr "Çıkartmalar…"
 
 #: ink/board/sheets.lua
 msgid "Sticky note"

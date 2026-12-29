@@ -1160,6 +1160,10 @@ msgstr "Чернила книги › Панель инструментов: с�
 msgid "Book notes"
 msgstr "Заметок в книге"
 
+#: ink/annot/browser.lua
+msgid "Book order"
+msgstr "Как в книге"
+
 #: ink/reader/notesview.lua
 msgid "Book position"
 msgstr "Положение книги"
@@ -2634,6 +2638,7 @@ msgstr "Экспериментально. «Преобразовать в тек
 msgid "Experimental. Convert to text sends a picture of the lassoed writing to your AI service and puts back the text it reads. Set the three below from your service's account and documentation, then lasso some writing and choose Convert to text, with Wi-Fi on."
 msgstr "Экспериментально. «Преобразовать в текст» отправляет изображение обведённого лассо рукописного текста в ваш ИИ-сервис и возвращает распознанный текст. Задайте три поля ниже по данным учётной записи и документации сервиса, затем обведите лассо рукописный текст и выберите «Преобразовать в текст» при включённом Wi-Fi."
 
+#: ink/reader/inkview.lua
 #: ink/view/export.lua
 msgid "Export"
 msgstr "Экспорт"
@@ -2733,7 +2738,6 @@ msgid "Exports: %s"
 msgstr "Экспорт: %s"
 
 #: ink/board/sheets.lua
-#: ink/reader/inkview.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
@@ -3337,6 +3341,10 @@ msgstr "Текстовыделитель"
 #: ink/reader/inkview.lua
 msgid "Highlighter snaps to the text"
 msgstr "Текстовыделитель прилипает к тексту"
+
+#: ink/reader/inkview.lua
+msgid "Highlighting and looking up"
+msgstr "Выделение и поиск слов"
 
 #: ink/annot/browser.lua
 msgid "Highlights"
@@ -4660,6 +4668,7 @@ msgstr "Новая полка"
 msgid "Newer version needed"
 msgstr "Нужна более новая версия"
 
+#: ink/annot/browser.lua
 #: ink/view/library.lua
 msgid "Newest first"
 msgstr "Сначала новые"
@@ -5128,6 +5137,10 @@ msgstr "Выкл.: цветные чернила остаются чёрными
 msgid "Off: each stroke shows once the pen lifts, which keeps drawing quickest."
 msgstr "Выкл.: каждый штрих появляется, когда перо поднято, — так рисование остаётся самым быстрым."
 
+#: ink/annot/browser.lua
+msgid "Oldest first"
+msgstr "Сначала старые"
+
 #: ink/view/pencase.lua
 msgid "On Android, palm rejection needs a KOReader newer than 2026.07.1 (a nightly build from August 2026 or later). Earlier versions report the pen as a finger, so Ink Away can't tell it from your hand. Your pen draws as it is."
 msgstr "В Android для защиты от касания ладони нужен KOReader новее 2026.07.1 (ночная сборка августа 2026 или позже). Более ранние версии сообщают о ручке как о пальце, и Ink Away не может отличить её от вашей руки. Ваша ручка рисует как есть."
@@ -5296,6 +5309,7 @@ msgstr "Или поверните поле на любой угол кольцо
 msgid "Orange"
 msgstr "Оранжевый"
 
+#: ink/annot/browser.lua
 #: ink/view/library.lua
 msgid "Order"
 msgstr "Порядок"
@@ -6791,6 +6805,7 @@ msgstr "Настройки стикеров"
 #: ink/annot/browser.lua
 #: ink/board/sheets.lua
 #: ink/guide.lua
+#: ink/reader/inkview.lua
 #: ink/view/images.lua
 #: ink/view/stickers.lua
 #: ink/view/toolbar.lua
@@ -6808,10 +6823,6 @@ msgstr "Кнопка стикеров на панели инструментов
 #: ink/view/stickers.lua
 msgid "Stickers per page"
 msgstr "Стикеров на странице"
-
-#: ink/reader/inkview.lua
-msgid "Stickers…"
-msgstr "Стикеры…"
 
 #: ink/board/sheets.lua
 msgid "Sticky note"

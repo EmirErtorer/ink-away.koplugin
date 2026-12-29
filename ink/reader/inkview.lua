@@ -1373,7 +1373,48 @@ function ReaderInkView:openReaderSettings()
         add(ToggleRow:new{ label = _("Show ink while reading"), is_on = self:getSetting("inkaway_book_ink", true) ~= false,
             width = content_w, parent = menu,
             callback = function(on) self:setSetting("inkaway_book_ink", on) end })
+        add(VerticalSpan:new{ width = Screen:scaleBySize(14) })
+        add(self:sheetLabel(_("Toolbar")))
+        add(VerticalSpan:new{ width = Screen:scaleBySize(6) })
+        add(self:segmentedRow({ { "left", _("Left") }, { "right", _("Right") }, { "top", _("Top") },
+                { "bottom", _("Bottom") } }, self._bar_side, content_w,
+            function(side) closeSelf(); self:setToolbarSide(side); self:openReaderSettings() end))
         add(VerticalSpan:new{ width = Screen:scaleBySize(10) })
+        add(ToggleRow:new{ label = _("Fit the toolbar in the margin"), is_on = self:fitsMargin(),
+            width = content_w, parent = menu,
+            callback = function(on) self:setToolbarFit(on) end })
+        add(VerticalSpan:new{ width = Screen:scaleBySize(4) })
+        add(self:sheetHint(_("Sized to the book's margin, clear of the text. Not for PDFs."), content_w))
+        -- (Pen and input is in the Pen sheet, where the pen is)
+        add(VerticalSpan:new{ width = Screen:scaleBySize(8) })
+        local function row(icon, label, fn, act)
+            add(VerticalSpan:new{ width = Screen:scaleBySize(6) })
+            add(self:navRow(icon, label, content_w, function() closeSelf(); fn() end, act))
+        end
+        row("highlighter", _("Highlighting and looking up"), function() self:openWordSettings() end)
+        row("ges_tap", _("Gestures and pen buttons"), function() self:openGestureSettings() end)
+        row("sticker", _("Stickers"), function() self:openStickerOptions() end)
+        row("export", _("Export"), function() self:openExport() end)
+        row("refresh", _("Refresh the screen"), function() self:refreshScreen() end, true)
+        if self.book and self.book:hasInk() then
+            row("trash", _("Delete all annotations on this book\u{2026}"), function() self:confirmDeleteBookInk() end, true)
+        end
+        return content
+    end
+    self:showSheet("_settings_dialog", build)
+end
+
+-- The settings of highlighting and of the words under a finger; Done goes back to
+-- the book's settings.
+function ReaderInkView:openWordSettings()
+    local content_w = self:sheetWidth()
+    local field = "_words_dialog"
+    self:showSheet(field, function(menu)
+        local content = VerticalGroup:new{ align = "left" }
+        local function add(w) table.insert(content, w) end
+        add(self:sheetTitle(_("Highlighting and looking up"), content_w, _("Done"),
+            function() self:closeSheet(field); self:openReaderSettings() end))
+        add(VerticalSpan:new{ width = Screen:scaleBySize(12) })
         add(ToggleRow:new{ label = _("Highlighter snaps to the text"),
             is_on = self:getSetting("inkaway_snap_text", true) ~= false,
             width = content_w, parent = menu,
@@ -1396,39 +1437,8 @@ function ReaderInkView:openReaderSettings()
             callback = function(on) self:setSetting(Lookup.SETTING, on) end })
         add(VerticalSpan:new{ width = Screen:scaleBySize(4) })
         add(self:sheetHint(_("Hold a finger on a word, or drag over more. If your finger draws, pick the lasso first."), content_w))
-        add(VerticalSpan:new{ width = Screen:scaleBySize(14) })
-        add(self:sheetLabel(_("Toolbar")))
-        add(VerticalSpan:new{ width = Screen:scaleBySize(6) })
-        add(self:segmentedRow({ { "left", _("Left") }, { "right", _("Right") }, { "top", _("Top") },
-                { "bottom", _("Bottom") } }, self._bar_side, content_w,
-            function(side) closeSelf(); self:setToolbarSide(side); self:openReaderSettings() end))
-        add(VerticalSpan:new{ width = Screen:scaleBySize(10) })
-        add(ToggleRow:new{ label = _("Fit the toolbar in the margin"), is_on = self:fitsMargin(),
-            width = content_w, parent = menu,
-            callback = function(on) self:setToolbarFit(on) end })
-        add(VerticalSpan:new{ width = Screen:scaleBySize(4) })
-        add(self:sheetHint(_("Sized to the book's margin, clear of the text. Not for PDFs."), content_w))
-        -- (Pen and input is in the Pen sheet, where the pen is)
-        add(VerticalSpan:new{ width = Screen:scaleBySize(14) })
-        add(self:actionButton(_("Stickers\u{2026}"), content_w, function()
-            closeSelf(); self:openStickerOptions() end))
-        add(VerticalSpan:new{ width = Screen:scaleBySize(10) })
-        add(self:actionButton(_("Export\u{2026}"), content_w, function()
-            closeSelf(); self:openExport() end, nil, nil, "export"))
-        add(VerticalSpan:new{ width = Screen:scaleBySize(10) })
-        add(self:actionButton(_("Gestures and pen buttons"), content_w, function()
-            closeSelf(); self:openGestureSettings() end))
-        add(VerticalSpan:new{ width = Screen:scaleBySize(10) })
-        add(self:actionButton(_("Refresh the screen"), content_w, function()
-            closeSelf(); self:refreshScreen() end))
-        if self.book and self.book:hasInk() then
-            add(VerticalSpan:new{ width = Screen:scaleBySize(10) })
-            add(self:actionButton(_("Delete all annotations on this book\u{2026}"), content_w, function()
-                closeSelf(); self:confirmDeleteBookInk() end))
-        end
         return content
-    end
-    self:showSheet("_settings_dialog", build)
+    end)
 end
 
 -- Deleting every annotation on the book takes two confirmations; they then

@@ -30,14 +30,25 @@ versions marked *Prerelease* were test builds.
   and highlights show in their own colour (a very dark ink a little lighter, so it
   reads on black), and pictures and book covers are no longer negatives. Highlights
   there have the full colour they have in the book.
+- The annotations browser sorts by time: Book order, Newest first or Oldest first,
+  beside the filters, the days as headings. A long press on More or Prev goes to the
+  last or the first page.
 - A long press looks up words while annotating a book: hold a finger on a word and
   the dictionary opens over the ink, or drag over more words for the reader's menu
   (highlight, note, translate, Wikipedia...), whatever opens there when reading. The
   pen keeps writing; where the finger draws, it works with the lasso. Long press looks up
   words, in the book's settings and the Ink Away menu, turns it off.
 
+### Changed
+
+- The book's settings (Book ink) fit the screen without scrolling: what highlighting
+  and a long press do has a sheet of its own, and the rest are short rows.
+
 ### Fixed
 
+- Handwritten note opens the note at once when KOReader is set to ask for the style
+  of every highlight: the list of styles came first. The highlight gets KOReader's
+  default style.
 - Erasing in a notebook could fall behind the pen on a large screen such as the
   Kindle Scribe's, while the same grid in a drawing erased smoothly: each time the
   eraser left the glass, even for a moment, the whole page was scaled again. Only

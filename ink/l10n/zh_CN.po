@@ -1160,6 +1160,10 @@ msgstr "书本批注笔迹 › 工具栏：左、右、上或下。同一处的�
 msgid "Book notes"
 msgstr "书本笔记"
 
+#: ink/annot/browser.lua
+msgid "Book order"
+msgstr "按书中顺序"
+
 #: ink/reader/notesview.lua
 msgid "Book position"
 msgstr "书本位置"
@@ -2634,6 +2638,7 @@ msgstr "实验性功能。转为文字会把套索选中的笔迹截图发送至
 msgid "Experimental. Convert to text sends a picture of the lassoed writing to your AI service and puts back the text it reads. Set the three below from your service's account and documentation, then lasso some writing and choose Convert to text, with Wi-Fi on."
 msgstr "实验性功能。转为文字会把套索选中的笔迹截图发送至你的AI服务，返回识别文本。根据服务商账号文档填写下方三项配置，开启Wi-Fi后，套索框选手写内容并选择转为文字即可。"
 
+#: ink/reader/inkview.lua
 #: ink/view/export.lua
 msgid "Export"
 msgstr "导出"
@@ -2733,7 +2738,6 @@ msgid "Exports: %s"
 msgstr "导出目录：%s"
 
 #: ink/board/sheets.lua
-#: ink/reader/inkview.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
@@ -3337,6 +3341,10 @@ msgstr "荧光笔"
 #: ink/reader/inkview.lua
 msgid "Highlighter snaps to the text"
 msgstr "荧光笔自动贴合文字边缘"
+
+#: ink/reader/inkview.lua
+msgid "Highlighting and looking up"
+msgstr "高亮与查词"
 
 #: ink/annot/browser.lua
 msgid "Highlights"
@@ -4660,6 +4668,7 @@ msgstr "新建书架"
 msgid "Newer version needed"
 msgstr "需要更新版本"
 
+#: ink/annot/browser.lua
 #: ink/view/library.lua
 msgid "Newest first"
 msgstr "最新优先"
@@ -5128,6 +5137,10 @@ msgstr "关闭：彩色笔迹落笔时先显示黑色，笔尖停稳后再上色
 msgid "Off: each stroke shows once the pen lifts, which keeps drawing quickest."
 msgstr "关闭：每一笔在抬笔后显示，绘画最流畅。"
 
+#: ink/annot/browser.lua
+msgid "Oldest first"
+msgstr "最早优先"
+
 #: ink/view/pencase.lua
 msgid "On Android, palm rejection needs a KOReader newer than 2026.07.1 (a nightly build from August 2026 or later). Earlier versions report the pen as a finger, so Ink Away can't tell it from your hand. Your pen draws as it is."
 msgstr "Android端防误触需要 KOReader 2026.07.1 之后版本（2026年8月及以后的开发版）。旧版本会把笔识别成手指，Ink Away无法区分，直接按手指处理。"
@@ -5296,6 +5309,7 @@ msgstr "也可以拖动上方圆环旋转选框。"
 msgid "Orange"
 msgstr "橙色"
 
+#: ink/annot/browser.lua
 #: ink/view/library.lua
 msgid "Order"
 msgstr "排序"
@@ -6791,6 +6805,7 @@ msgstr "贴纸选项"
 #: ink/annot/browser.lua
 #: ink/board/sheets.lua
 #: ink/guide.lua
+#: ink/reader/inkview.lua
 #: ink/view/images.lua
 #: ink/view/stickers.lua
 #: ink/view/toolbar.lua
@@ -6808,10 +6823,6 @@ msgstr "工具栏显示贴纸按钮"
 #: ink/view/stickers.lua
 msgid "Stickers per page"
 msgstr "每页贴纸数量"
-
-#: ink/reader/inkview.lua
-msgid "Stickers…"
-msgstr "贴纸…"
 
 #: ink/board/sheets.lua
 msgid "Sticky note"
