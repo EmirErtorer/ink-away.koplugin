@@ -1236,8 +1236,9 @@ do
     local function ges(kind, x, y) return { ges = kind, pos = { x = x, y = y } } end
     local function drag(v, x0, y0, x1, y1)
         v:gripGesture(ges("touch", x0, y0))
-        v:gripGesture(ges("pan", x1, y1))
-        v:gripGesture(ges("pan_release", x1, y1))
+        v:gripGesture(ges("hold", x0, y0))
+        v:gripGesture(ges("hold_pan", x1, y1))
+        v:gripGesture(ges("hold_release", x1, y1))
     end
     span = { 200, 240 }
     local v = open()
@@ -1257,6 +1258,15 @@ do
     drag(v, W / 2, g.y + 5, W / 2, g.y - 100)
     v._reject_finger = false
     ok(v._panel.h == h, "note window: a resting hand does not drag it")
+    -- dragged, swiped or tapped without a hold: nothing; held and let go: nothing either
+    for _i, how in ipairs({ { "pan", "pan_release" }, { "swipe" }, { "tap" }, { "hold", "hold_release", still = true },
+            { "hold", "hold_pan", "pinch" } }) do
+        g = v._grip
+        v:gripGesture(ges("touch", W / 2, g.y + 5))
+        for _j, k in ipairs(how) do v:gripGesture(ges(k, W / 2, g.y + 5 + (how.still and 1 or 120))) end
+        ok(v._panel.h == h and v._panel.w == w and not v._outline and not v._resize,
+            "note window: not resized by " .. table.concat(how, ", "))
+    end
     ok(not v:gripGesture(ges("touch", W / 2, v.view.area_y + 10)), "note window: a touch on the page is the page's")
     drag(v, g.x + 5, g.y + 5, g.x + 900, g.y - 900)
     local mw, mh = v:sizeLimits()

@@ -1,7 +1,7 @@
 --[[
 A short handwritten note on one of the reader's highlights (#135): a small window
 right under the highlight, or above it when there is no room below, as wide as the
-text and about a fifth of the screen tall until its grip is dragged (it then opens
+text and about a fifth of the screen tall until its grip is held and dragged (it then opens
 in that size), the page still showing around it. It is the canvas itself, laid out small, with a strip of tools along its bottom: pen,
 eraser, undo, the highlight's menu, Open as full page and close.
 
@@ -229,7 +229,10 @@ function ShortNote:showOutline(p)
     UIManager:setDirty(self, "fast", r)
 end
 
--- A touch on the grip, to its end. Returns whether the gesture was the grip's.
+-- A touch on the grip, to its end: held first, then dragged, as the line between the
+-- book and its notes (see ink/reader/split.lua), so a brush of the hand or a swipe
+-- resizes nothing. Its outline shows once it is held. Returns whether the gesture
+-- was the grip's.
 function ShortNote:gripGesture(ev)
     local g, d = ev.ges, self._resize
     if g == "touch" then
@@ -243,23 +246,27 @@ function ShortNote:gripGesture(ev)
         return true
     end
     if not d then return false end
-    if g == "pan" or g == "hold_pan" then
+    if g == "hold" then
+        d.held, d.last = true, self:sizeAt(ev.pos)
+        self:showOutline(d.last)
+    elseif g == "pan" or g == "hold_pan" then
+        if not d.held then return true end
         d.last = self:sizeAt(ev.pos)
         local now = self:nowMs()
         if not d.at or now - d.at > 120 then
             d.at = now
             self:showOutline(d.last)
         end
-    elseif g ~= "hold" then   -- (lifted, or a second finger came)
-        if g == "pan_release" or g == "hold_release" then
-            if d.last and ev.pos then d.last = self:sizeAt(ev.pos) end
-        elseif g == "swipe" and ev.end_pos then
-            d.last = self:sizeAt(ev.end_pos)
+    else   -- (lifted, or a second finger came)
+        local shown, p = self._outline, self._panel
+        local to = d.held and (g == "pan_release" or g == "hold_release") and (ev.pos and self:sizeAt(ev.pos) or d.last)
+        self._resize, self._outline = nil, nil
+        if to and (math.abs(to.w - p.w) >= S(4) or math.abs(to.h - p.h) >= S(4)) then
+            self:resizeTo(to, shown)
+        elseif shown then   -- (held and let go: as it was)
+            self._paint_all = true
+            UIManager:setDirty(self, "ui", self:panelRect(shown):combine(self:panelRect(p)))
         end
-        self._resize = nil
-        local shown = self._outline
-        self._outline = nil
-        if d.last then self:resizeTo(d.last, shown) end
     end
     return true
 end

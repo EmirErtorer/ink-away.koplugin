@@ -12,9 +12,9 @@ versions marked *Prerelease* were test builds.
 
 - A handwritten note on a highlight is written in a small window right beside it,
   the page still in sight: a pen, the eraser, undo and the highlight's menu. A tap
-  outside closes it, a tap on the highlight opens it again. Drag the grip along its
-  edge to make it taller, or a corner of it to change its width too, and every note
-  opens in that size. Open as full page gives it a page in the book's notes, and
+  outside closes it, a tap on the highlight opens it again. Hold the grip along
+  its edge, then drag, to make it taller, or a corner of it to change its width too,
+  and every note opens in that size. Open as full page gives it a page in the book's notes, and
   Small window there brings it back. Write a note after highlighting (off by
   default, in the book's settings and the Ink Away menu) opens it under every new
   highlight (#135).
