@@ -146,11 +146,21 @@ msgstr "%1 将等到关闭后再同步"
 msgid "%1, %2"
 msgstr "%1，%2"
 
+#: ink/annot/browser.lua
+#, lua-format
+msgid "%d annotations"
+msgstr "%d 条批注"
+
 #: ink/cards/ui/home.lua
 #: ink/view/cards.lua
 #, lua-format
 msgid "%d cards"
 msgstr "%d 张卡片"
+
+#: ink/view/live.lua
+#, lua-format
+msgid "%d computers watching"
+msgstr "%d 台电脑正在观看"
 
 #: ink/cards/ui/review.lua
 #, lua-format
@@ -329,6 +339,7 @@ msgstr "%s · 第 %d 页"
 msgid "%s, page %d"
 msgstr "%s，第 %d 页"
 
+#: ink/annot/browser.lua
 #: ink/reader/book.lua
 msgid "(Handwritten note)"
 msgstr "（手写笔记）"
@@ -345,10 +356,18 @@ msgstr "（部分）"
 msgid "+ in the pen menu asks for its kind (Fineliner, Gel pen, Ballpoint, Fountain, Pencil, Marker, Highlighter...), then its size and colour."
 msgstr "笔菜单里的 + 先问种类（勾线笔、中性笔、圆珠笔、钢笔、铅笔、荧光马克笔、荧光笔……），再问粗细和颜色。"
 
+#: ink/annot/browser.lua
+msgid "1 annotation"
+msgstr "1 条批注"
+
 #: ink/cards/ui/home.lua
 #: ink/view/cards.lua
 msgid "1 card"
 msgstr "1 张卡片"
+
+#: ink/view/live.lua
+msgid "1 computer watching"
+msgstr "1 台电脑正在观看"
 
 #: ink/view/share.lua
 msgid "1 file received"
@@ -548,8 +567,10 @@ msgstr "荧光笔划过文字会变成阅读器自己的高亮。划到右下角
 msgid "A large part of your notebooks will be removed in the cloud or on this reader. A safety copy is kept on this reader for 30 days."
 msgstr "云端或本机将删除大量笔记本内容，本机已生成安全备份，保留30天。"
 
-#: ink/reader/inkview.lua
 #: ink/view/settings.lua
+msgid "A larger drawing for when it needs the room: zoom in to work on it. Nothing is erased when it is made smaller again."
+msgstr "需要更多空间时可使用更大的画布：放大后进行绘制。再次缩小时不会删除任何内容。"
+
 #: main.lua
 msgid "A line under the words shows what a highlighter stroke will highlight while you draw it, so you can carry on or go back before you lift. Turned off, the highlight simply appears when you lift the pen, as before 4.6, which is lighter on slower readers."
 msgstr "绘制荧光笔笔画时，文字下方的线会显示它将高亮哪些文字，这样您可以在抬笔前继续或退回。关闭后，高亮会在抬笔时直接出现，与 4.6 之前一样，对较慢的阅读器更轻松。"
@@ -643,6 +664,10 @@ msgstr "访问令牌"
 msgid "Across"
 msgstr "横向"
 
+#: ink/reader/notesview.lua
+msgid "Across the screen"
+msgstr "横跨屏幕"
+
 #: ink/penset.lua
 msgid "Acrylic"
 msgstr "丙烯笔"
@@ -655,6 +680,10 @@ msgstr "添加"
 #: ink/reader/hlcolour.lua
 msgid "Add a label"
 msgstr "添加标签"
+
+#: ink/actions.lua
+msgid "Add a page"
+msgstr "添加页面"
 
 #: ink/view/library.lua
 msgid "Add an icon…"
@@ -729,14 +758,27 @@ msgstr "重来"
 msgid "Alignment"
 msgstr "对齐方式"
 
+#: ink/annot/browser.lua
 #: ink/cards/ui/deckview.lua
 #: ink/view/export.lua
 msgid "All"
 msgstr "全部"
 
+#: ink/annot/browser.lua
+msgid "All annotations"
+msgstr "所有批注"
+
+#: ink/annot/browser.lua
+msgid "All books"
+msgstr "所有书"
+
 #: ink/cards/ui/home.lua
 msgid "All caught up"
 msgstr "全部完成"
+
+#: ink/annot/browser.lua
+msgid "All chapters"
+msgstr "所有章节"
 
 #: ink/cards/ui/home.lua
 msgid "All decks"
@@ -757,6 +799,10 @@ msgstr "这本书的所有批注将立即永久删除。"
 #: ink/reader/inkview.lua
 msgid "All of this book's annotations will be deleted now. They wait in Ink Away's trash for 30 days in case you want them back."
 msgstr "本书所有批注将被删除，会放在 Ink Away 回收站保留30天，可恢复。"
+
+#: ink/annot/browser.lua
+msgid "All pens"
+msgstr "所有笔"
 
 #: ink/view/layers.lua
 msgid "All the layers are merged into one drawing, hidden ones too. Undo brings the layers back."
@@ -814,6 +860,11 @@ msgstr "动物"
 msgid "Annotate the book"
 msgstr "批注书籍"
 
+#: ink/annot/browser.lua
+#: ink/launcher.lua
+msgid "Annotations"
+msgstr "批注"
+
 #: ink/guide.lua
 msgid "Annotations and highlights"
 msgstr "批注与高亮"
@@ -825,6 +876,10 @@ msgstr "已删除书籍的批注"
 #: ink/view/trash.lua
 msgid "Annotations on this book"
 msgstr "本书批注"
+
+#: main.lua
+msgid "Another document, or another place in this one, beside the book. Its settings in split screen can show your notes with it."
+msgstr "在书本旁边打开另一个文档，或本书的另一处。在分屏设置中还可以同时显示你的笔记。"
 
 #: ink/reader/notesview.lua
 #: ink/view/links.lua
@@ -891,6 +946,10 @@ msgstr "选区：整页（点击切换）"
 msgid "Arrived: %s"
 msgstr "已收到：%s"
 
+#: ink/view/pagekeys.lua
+msgid "Arrow keys turn pages"
+msgstr "方向键翻页"
+
 #: ink/view/menus.lua
 msgid "Arrowhead size"
 msgstr "箭头大小"
@@ -952,6 +1011,7 @@ msgstr "自动"
 msgid "Automatic sync can slow the reader and use battery. \"Sync now\" runs only when you ask."
 msgstr "自动同步会占用阅读器性能、耗电。「立即同步」仅在你手动触发时运行。"
 
+#: ink/cards/fill.lua
 #: ink/reader/roomtool.lua
 #: ink/view/gestures.lua
 #: ink/view/guide.lua
@@ -997,6 +1057,7 @@ msgstr "页面横栏"
 msgid "Beside the book"
 msgstr "书本旁边"
 
+#: ink/annot/browser.lua
 #: ink/framecover.lua
 #: ink/palette.lua
 msgid "Black"
@@ -1014,6 +1075,7 @@ msgstr "黑侧边"
 msgid "Blank"
 msgstr "空白"
 
+#: ink/annot/browser.lua
 #: ink/folderlook.lua
 #: ink/framecover.lua
 #: ink/palette.lua
@@ -1064,9 +1126,14 @@ msgstr "看板"
 msgid "Bold"
 msgstr "粗体"
 
+#: ink/annot/browser.lua
 #: ink/view/cards.lua
 msgid "Book"
 msgstr "书"
+
+#: ink/view/library.lua
+msgid "Book annotations…"
+msgstr "书中的批注…"
 
 #: ink/reader/inkview.lua
 msgid "Book ink"
@@ -1093,6 +1160,10 @@ msgstr "书本批注笔迹 › 工具栏：左、右、上或下。同一处的�
 msgid "Book notes"
 msgstr "书本笔记"
 
+#: ink/reader/notesview.lua
+msgid "Book position"
+msgstr "书本位置"
+
 #: ink/guide.lua
 msgid "Bookmark"
 msgstr "书签"
@@ -1105,6 +1176,7 @@ msgstr "已添加书签"
 msgid "Bookmark removed"
 msgstr "已移除书签"
 
+#: ink/annot/browser.lua
 #: ink/guide.lua
 msgid "Books"
 msgstr "书籍"
@@ -1113,6 +1185,7 @@ msgstr "书籍"
 msgid "Bookshelf"
 msgstr "Bookshelf"
 
+#: ink/reader/notesview.lua
 #: ink/view/gestures.lua
 msgid "Both"
 msgstr "两者"
@@ -1120,6 +1193,10 @@ msgstr "两者"
 #: ink/view/welcome.lua
 msgid "Both are also in the reader menu: Tools, Ink Away."
 msgstr "这两项也可以在阅读器菜单找到：工具 → Ink Away。"
+
+#: ink/reader/notesview.lua
+msgid "Both: a document and your notes, one above the other or side by side."
+msgstr "两者：一个文档和你的笔记，上下或左右排列。"
 
 #: ink/board/sheets.lua
 #: ink/reader/inkview.lua
@@ -1139,6 +1216,7 @@ msgstr "恢复为此版本？"
 msgid "Bring it back"
 msgstr "恢复"
 
+#: ink/annot/browser.lua
 #: ink/folderlook.lua
 msgid "Brown"
 msgstr "棕色"
@@ -1146,6 +1224,10 @@ msgstr "棕色"
 #: ink/guide.lua
 msgid "Browse"
 msgstr "浏览"
+
+#: ink/reader/docpane.lua
+msgid "Browse files…"
+msgstr "浏览文件…"
 
 #: ink/view/imagebrowser.lua
 msgid "Browse images"
@@ -1180,6 +1262,7 @@ msgstr "书法笔"
 #: ink/cards/ui/cover.lua
 #: ink/reader/capture.lua
 #: ink/reader/cardsbook.lua
+#: ink/reader/docpane.lua
 #: ink/reader/notesview.lua
 #: ink/reader/roomtool.lua
 #: ink/ui/brushmaker.lua
@@ -1251,6 +1334,10 @@ msgstr "卡片已添加。要给它加问题，请选中问题后选择“制作
 msgid "Card cancelled."
 msgstr "卡片已取消。"
 
+#: ink/annot/browser.lua
+msgid "Card previews"
+msgstr "卡片预览"
+
 #: ink/cards/ui/home.lua
 #: ink/guide.lua
 #: ink/view/document.lua
@@ -1305,6 +1392,10 @@ msgstr "黑板色"
 msgid "Change a highlight"
 msgstr "更改高亮"
 
+#: ink/reader/docpane.lua
+msgid "Change document…"
+msgstr "更换文档…"
+
 #: ink/view/selection.lua
 msgid "Change link…"
 msgstr "修改链接…"
@@ -1320,6 +1411,10 @@ msgstr "已被其他地方修改"
 #: ink/view/sync.lua
 msgid "Changes are waiting to be sent."
 msgstr "有修改待上传。"
+
+#: ink/annot/browser.lua
+msgid "Chapter"
+msgstr "章节"
 
 #: ink/coverpicker.lua
 msgid "Charcoal"
@@ -1425,6 +1520,7 @@ msgstr "已经粘贴到页面里的剪贴素材会保留。"
 #: ink/board/sheets.lua
 #: ink/cards/ui/base.lua
 #: ink/launcher.lua
+#: ink/reader/docpane.lua
 #: ink/reader/notesview.lua
 #: ink/reader/roomsui.lua
 #: ink/reader/roomtool.lua
@@ -1440,6 +1536,14 @@ msgstr "已经粘贴到页面里的剪贴素材会保留。"
 #: ink/view/trash.lua
 msgid "Close"
 msgstr "关闭"
+
+#: ink/reader/docpane.lua
+msgid "Close document"
+msgstr "关闭文档"
+
+#: ink/reader/notesview.lua
+msgid "Close split screen"
+msgstr "关闭分屏"
 
 #: ink/guide.lua
 #: ink/view/library.lua
@@ -1576,11 +1680,16 @@ msgstr "已复制"
 msgid "Copied %d item(s). Tap with the lasso to paste."
 msgstr "已复制 %d 项。使用套索点击位置粘贴。"
 
+#: ink/annot/browser.lua
+msgid "Copied to clipboard"
+msgstr "已复制到剪贴板"
+
 #: ink/view/overview.lua
 #, lua-format
 msgid "Copied to “%s”"
 msgstr "已复制到「%s」"
 
+#: ink/annot/browser.lua
 #: ink/reader/capture.lua
 #: ink/view/selection.lua
 #: ink/view/textformat.lua
@@ -1820,6 +1929,7 @@ msgstr "图片保存失败。"
 msgid "Couldn't save the processed image."
 msgstr "处理后的图片保存失败。"
 
+#: ink/view/live.lua
 #: ink/view/share.lua
 msgid "Couldn't start sharing: no free port on this reader."
 msgstr "共享启动失败：阅读器没有可用端口。"
@@ -1829,6 +1939,7 @@ msgid "Cover colour"
 msgstr "封面颜色"
 
 #: ink/guide.lua
+#: ink/reader/capture.lua
 #: ink/view/selection.lua
 msgid "Cover-up card"
 msgstr "遮挡卡"
@@ -1935,6 +2046,7 @@ msgstr "默认"
 msgid "Default (content font)"
 msgstr "默认（正文字体）"
 
+#: ink/annot/browser.lua
 #: ink/board/sheets.lua
 #: ink/reader/inkview.lua
 #: ink/view/cards.lua
@@ -1998,6 +2110,10 @@ msgstr "清理旧剪贴素材"
 msgid "Delete page"
 msgstr "删除页面"
 
+#: ink/annot/browser.lua
+msgid "Delete the annotation"
+msgstr "删除批注"
+
 #: ink/view/menus.lua
 #, lua-format
 msgid "Delete the brush “%s”?"
@@ -2012,6 +2128,10 @@ msgstr "删除模板「%s」？"
 #, lua-format
 msgid "Delete these %d pages?"
 msgstr "删除这 %d 页？"
+
+#: ink/annot/browser.lua
+msgid "Delete this annotation? Its ink is removed from the book's pages."
+msgstr "删除这条批注？它的笔迹会从书页上移除。"
 
 #: ink/view/cards.lua
 msgid "Delete this card?"
@@ -2101,6 +2221,15 @@ msgstr "断开重连，弹窗时点击允许。"
 msgid "Do you also want to keep the notebooks as they are now?"
 msgstr "是否同时保留笔记本当前的样子？"
 
+#: ink/reader/notesview.lua
+msgid "Document"
+msgstr "文档"
+
+#: ink/reader/notesview.lua
+#, lua-format
+msgid "Document: %s"
+msgstr "文档：%s"
+
 #: ink/view/receive.lua
 msgid "Don't ask again"
 msgstr "不再询问"
@@ -2127,6 +2256,7 @@ msgstr "不再提示"
 #: ink/view/images.lua
 #: ink/view/layers.lua
 #: ink/view/library.lua
+#: ink/view/live.lua
 #: ink/view/menus.lua
 #: ink/view/overview.lua
 #: ink/view/paper.lua
@@ -2182,6 +2312,10 @@ msgstr "拖动框选导出区域，单击直接选择整页。"
 #: ink/cards/ui/cover.lua
 msgid "Drag over what to hide. Tap a part to take it away."
 msgstr "在要遮挡的地方拖动。点按某个部分可将其移除。"
+
+#: ink/reader/notesview.lua
+msgid "Drag the bar between the parts to change their sizes."
+msgstr "拖动各部分之间的分隔条来调整大小。"
 
 #: ink/guide.lua
 msgid "Drag the ring above an open text box to turn it to any angle, or pick Reads down or Reads up in Format, Paragraph, for a book's margins."
@@ -2377,9 +2511,12 @@ msgid "Enter the details"
 msgstr "输入信息"
 
 #: ink/board/sheets.lua
-#: ink/reader/notesview.lua
 msgid "Equal halves"
 msgstr "两半相等"
+
+#: ink/reader/notesview.lua
+msgid "Equal sizes"
+msgstr "等分"
 
 #: ink/view/toolbar.lua
 msgid "Erase"
@@ -2461,6 +2598,14 @@ msgstr "本地与云端内容完全一致。"
 #: ink/reader/inkview.lua
 msgid "Everything you drew, wrote and placed on this book goes, on every page. Highlights the highlighter turned into the reader's own stay, and so do the book's notes."
 msgstr "你在本书每页绘制、书写、插入的墨迹都会被移除。使用阅读器原生高亮功能添加的高亮和书籍自带批注会保留。"
+
+#: ink/launcher.lua
+msgid "Everything you wrote in your books"
+msgstr "你在所有书中写下的内容"
+
+#: main.lua
+msgid "Everything you wrote, drew and stuck on this book's pages, as cards that show the ink itself, by chapter. Find them by kind, pen colour or the book's words they are on, and tap one to go there."
+msgstr "你在这本书页面上写下、画下和贴上的一切，按章节以显示笔迹本身的卡片呈现。按类型、笔的颜色或它所在的书中文字查找，轻点一张即可跳转过去。"
 
 #: ink/reader/roomsui.lua
 msgid "Exact lines"
@@ -2667,6 +2812,18 @@ msgstr "填充颜色"
 msgid "Filled shapes and fills: %d"
 msgstr "填充图形数量：%d"
 
+#: ink/launcher.lua
+msgid "Find and go back to what you wrote in this book"
+msgstr "查找并回到你在本书中写下的内容"
+
+#: ink/annot/browser.lua
+msgid "Finding the rest of this book's annotations…"
+msgstr "正在查找这本书的其余批注…"
+
+#: ink/annot/browser.lua
+msgid "Finding this book's annotations…"
+msgstr "正在查找这本书的批注…"
+
 #: ink/penset.lua
 msgid "Fineliner"
 msgstr "勾线笔"
@@ -2698,6 +2855,10 @@ msgstr "首页"
 #: main.lua
 msgid "First page on its own"
 msgstr "单独首页"
+
+#: ink/reader/docpane.lua
+msgid "Fit"
+msgstr "适应"
 
 #: ink/actions.lua
 msgid "Fit the page"
@@ -2949,6 +3110,7 @@ msgstr "鎏金巴洛克"
 msgid "Ginkgo"
 msgstr "银杏"
 
+#: ink/reader/docpane.lua
 #: ink/view/notebook.lua
 msgid "Go"
 msgstr "前往"
@@ -2992,14 +3154,20 @@ msgstr "跳转页面"
 msgid "Go to page %s"
 msgstr "转到第 %s 页"
 
+#: ink/reader/docpane.lua
 #: ink/view/notebook.lua
 #, lua-format
 msgid "Go to page (1–%d)"
 msgstr "跳转页面（1–%d）"
 
+#: ink/reader/docpane.lua
 #: ink/view/notebook.lua
 msgid "Go to page…"
 msgstr "跳转页面…"
+
+#: ink/annot/browser.lua
+msgid "Go to the annotation"
+msgstr "前往批注"
 
 #: ink/actions.lua
 #: ink/view/notebook.lua
@@ -3026,12 +3194,14 @@ msgstr "颗粒质感"
 msgid "Graphite"
 msgstr "石墨"
 
+#: ink/annot/browser.lua
 #: ink/folderlook.lua
 #: ink/palette.lua
 #: ink/view/cards.lua
 msgid "Green"
 msgstr "绿色"
 
+#: ink/annot/browser.lua
 #: ink/palette.lua
 msgid "Grey"
 msgstr "灰色"
@@ -3065,6 +3235,7 @@ msgstr "光环拱"
 msgid "Hammered copper"
 msgstr "锤纹铜"
 
+#: ink/annot/browser.lua
 #: ink/view/notebook.lua
 #: ink/view/settings.lua
 msgid "Handwriting"
@@ -3162,6 +3333,10 @@ msgstr "荧光笔"
 #: ink/reader/inkview.lua
 msgid "Highlighter snaps to the text"
 msgstr "荧光笔自动贴合文字边缘"
+
+#: ink/annot/browser.lua
+msgid "Highlights"
+msgstr "高亮"
 
 #: ink/view/textformat.lua
 msgid "Hold a colour you added to remove it."
@@ -3354,6 +3529,18 @@ msgstr "Ink Away %1 已安装，重启KOReader生效。"
 msgid "Ink Away (drawing canvas)"
 msgstr "Ink Away（绘图画布）"
 
+#: main.lua
+msgid "Ink Away annotations"
+msgstr "Ink Away 批注"
+
+#: ink/reader/book.lua
+msgid "Ink Away could not read all of this book's annotations. A copy of the file is kept in:"
+msgstr "Ink Away 无法读取本书的全部批注。该文件的副本保存在："
+
+#: ink/reader/book.lua
+msgid "Ink Away could not save this book's annotations. The copy saved before is unchanged."
+msgstr "Ink Away 无法保存本书的批注。之前保存的副本未被改动。"
+
 #: ink/reader/book.lua
 msgid "Ink Away could not save this book's ink: its folder can't be written to."
 msgstr "Ink Away无法保存本书墨迹：目标文件夹无写入权限。"
@@ -3396,8 +3583,16 @@ msgid "Ink Away's icon in this bar opens a quick menu from any screen. It shows 
 msgstr "该栏上的Ink Away图标，可在任意页面调出快捷菜单，下次打开菜单时生效。"
 
 #: main.lua
+msgid "Ink Away: a document beside the book"
+msgstr "Ink Away：书本旁边的文档"
+
+#: main.lua
 msgid "Ink Away: annotate the book"
 msgstr "Ink Away：给书籍批注"
+
+#: main.lua
+msgid "Ink Away: annotations (this book's, or every book's)"
+msgstr "Ink Away：批注（本书或所有书）"
 
 #: main.lua
 msgid "Ink Away: book notes (Ink Away outside a book)"
@@ -3426,6 +3621,22 @@ msgstr "Ink Away：本书的看板"
 #: ink/sync/areas.lua
 msgid "Ink on book pages"
 msgstr "书籍页面墨迹批注"
+
+#: ink/annot/browser.lua
+msgid "Ink only"
+msgstr "仅笔迹"
+
+#: ink/annot/browser.lua
+msgid "Ink only: just your ink. Opens at once."
+msgstr "仅墨迹：只有你的墨迹。立即打开。"
+
+#: ink/annot/browser.lua
+msgid "Ink over the book"
+msgstr "书页上的笔迹"
+
+#: ink/annot/browser.lua
+msgid "Ink over the book: your ink on its page (a small picture kept for each)."
+msgstr "书上墨迹：你的墨迹显示在其所在页面上（每条保存一张小图）。"
 
 #: ink/view/pencase.lua
 msgid "Ink shows with the Boox's fast black-and-white refresh as you write, and settles into grey and colour when the pen rests."
@@ -3622,6 +3833,11 @@ msgstr "让多台阅读器上的笔记本、绘图保持一致。"
 msgid "Keep your notebooks the same on all your readers, through your own cloud account."
 msgstr "通过你的云账号，在多台阅读器同步笔记本。"
 
+#: ink/view/live.lua
+#, lua-format
+msgid "Keeps going while you draw. Stops when Ink Away closes or after %d minutes with nobody watching. Use a Wi-Fi you trust."
+msgstr "绘画时持续进行。关闭 Ink Away 或 %d 分钟无人观看后停止。请使用您信任的 Wi-Fi。"
+
 #: ink/view/ocrapi.lua
 msgid "Key"
 msgstr "密钥"
@@ -3654,6 +3870,10 @@ msgstr "标签"
 #: ink/view/settings.lua
 msgid "Landscape"
 msgstr "横向"
+
+#: ink/reader/docpane.lua
+msgid "Larger"
+msgstr "放大"
 
 #: ink/view/settings.lua
 msgid "Larger pages for drawings that need the room: zoom in to work on them. Every page of the notebook changes, except those given a size of their own from the page menu. Nothing is erased when pages are made smaller again."
@@ -3881,6 +4101,32 @@ msgstr "链接"
 msgid "List"
 msgstr "列表"
 
+#: ink/view/live.lua
+msgid "Live on a computer"
+msgstr "在电脑上直播"
+
+#: ink/view/document.lua
+#: ink/view/export.lua
+msgid "Live on a computer (Wi-Fi)…"
+msgstr "在电脑上直播（Wi-Fi）…"
+
+#: ink/view/live.lua
+msgid "Live on a computer stopped"
+msgstr "电脑直播已停止"
+
+#: ink/view/share.lua
+msgid "Live on a computer stopped: Wi-Fi is off"
+msgstr "电脑直播已停止：Wi-Fi已关闭"
+
+#: ink/view/live.lua
+#, lua-format
+msgid "Live on a computer stopped: nobody watched for %d minutes"
+msgstr "电脑直播已停止：%d 分钟无人观看"
+
+#: ink/view/document.lua
+msgid "Live on a computer: on"
+msgstr "在电脑上直播：已开启"
+
 #: ink/view/imagebrowser.lua
 #, lua-format
 msgid "Loading images… %d/%d"
@@ -3978,6 +4224,7 @@ msgid "Make a copy"
 msgstr "复制画笔"
 
 #: ink/guide.lua
+#: ink/reader/capture.lua
 #: ink/view/cards.lua
 #: ink/view/selection.lua
 msgid "Make card"
@@ -4013,6 +4260,10 @@ msgstr "仅手动同步"
 #: ink/sync/errors.lua
 msgid "Many files seem to be missing"
 msgstr "大量文件缺失"
+
+#: ink/view/pagekeys.lua
+msgid "Many page turners and camera remotes send a volume key."
+msgstr "许多翻页器和相机遥控器发送的是音量键。"
 
 #: ink/view/settings.lua
 msgid "Map while panning"
@@ -4144,6 +4395,10 @@ msgstr "下移"
 msgid "Move here"
 msgstr "移到此处"
 
+#: ink/reader/notesview.lua
+msgid "Move it left"
+msgstr "移到左侧"
+
 #: ink/view/pencase.lua
 msgid "Move left"
 msgstr "左移"
@@ -4226,6 +4481,7 @@ msgid "Moved to “%s”"
 msgstr "已移至“%s”"
 
 #: ink/cards/ui/cover.lua
+#, lua-format
 msgid "Moved, this part takes group %d's memory."
 msgstr "移动后，此部位将继承第 %d 组的记忆。"
 
@@ -4383,6 +4639,10 @@ msgstr "下一个"
 msgid "Next page"
 msgstr "下一页"
 
+#: ink/reader/notesview.lua
+msgid "Next to the notes"
+msgstr "笔记旁边"
+
 #: ink/sync/providers/webdav.lua
 msgid "Nextcloud, ownCloud, a NAS or any WebDAV server. Ink Away keeps its notebooks in an \"Ink Away\" folder there."
 msgstr "Nextcloud、ownCloud、NAS 或任何 WebDAV 服务器。Ink Away 把笔记本放在那里的 \"Ink Away\" 文件夹中。"
@@ -4394,6 +4654,18 @@ msgstr "笔尖角度"
 #: ink/view/notebook.lua
 msgid "No PDFs or folders here."
 msgstr "这里没有PDF或文件夹。"
+
+#: ink/annot/browser.lua
+msgid "No annotations in this book yet. Write on its pages with Ink Away's pen, and they show here."
+msgstr "这本书还没有批注。用 Ink Away 的笔在书页上书写，它们就会显示在这里。"
+
+#: ink/annot/browser.lua
+msgid "No annotations match."
+msgstr "没有匹配的批注。"
+
+#: ink/annot/browser.lua
+msgid "No annotations yet. Write on a book's pages with Ink Away's pen, and they show here, book by book."
+msgstr "还没有批注。用 Ink Away 的笔在书页上书写，它们就会按书显示在这里。"
 
 #: ink/view/sync.lua
 msgid "No camera? Open this address in any browser:"
@@ -4411,6 +4683,10 @@ msgstr "这里没有卡片。"
 msgid "No cards yet. Tap + Card to write one."
 msgstr "还没有卡片。点按 + 卡片 来写一张。"
 
+#: ink/annot/browser.lua
+msgid "No chapter"
+msgstr "无章节"
+
 #: ink/view/overview.lua
 msgid "No colour"
 msgstr "无颜色"
@@ -4426,6 +4702,10 @@ msgstr "无网络连接"
 #: ink/cards/ui/home.lua
 msgid "No decks here."
 msgstr "这里没有卡组。"
+
+#: ink/reader/docpane.lua
+msgid "No documents here."
+msgstr "这里没有文档。"
 
 #: ink/view/dialogs.lua
 msgid "No files or folders here."
@@ -4648,6 +4928,7 @@ msgstr "两台设备都修改了笔记本，两个版本都会保留。"
 msgid "Notebooks on this reader and in the cloud stay as they are. This reader stops syncing. You can connect again at any time."
 msgstr "本机和云端的笔记本维持现状，同步暂停。你可以随时重新连接。"
 
+#: ink/reader/notesview.lua
 #: ink/view/stickers.lua
 msgid "Notes"
 msgstr "便签贴纸"
@@ -4806,6 +5087,10 @@ msgstr "关闭可精简工具栏，贴纸入口放到图片菜单下。"
 msgid "Off: colour ink shows black until the pen rests, which reads more clearly on some colour e-ink screens."
 msgstr "关闭：彩色笔迹落笔时先显示黑色，笔尖停稳后再上色，适配部分彩墨屏提升可读性。"
 
+#: ink/view/live.lua
+msgid "Off: each stroke shows once the pen lifts, which keeps drawing quickest."
+msgstr "关闭：每一笔在抬笔后显示，绘画最流畅。"
+
 #: ink/view/pencase.lua
 msgid "On Android, palm rejection needs a KOReader newer than 2026.07.1 (a nightly build from August 2026 or later). Earlier versions report the pen as a finger, so Ink Away can't tell it from your hand. Your pen draws as it is."
 msgstr "Android端防误触需要 KOReader 2026.07.1 之后版本（2026年8月及以后的开发版）。旧版本会把笔识别成手指，Ink Away无法区分，直接按手指处理。"
@@ -4922,6 +5207,10 @@ msgstr "打开看板"
 msgid "Open the book"
 msgstr "打开书"
 
+#: ink/annot/browser.lua
+msgid "Open the handwritten note"
+msgstr "打开手写批注"
+
 #: ink/view/sync.lua
 msgid "Open the sign-in page"
 msgstr "打开登录页面"
@@ -4929,6 +5218,14 @@ msgstr "打开登录页面"
 #: ink/welcome.lua
 msgid "Open them from the reader menu: Tools, Ink Away. Or give them a gesture in Settings, Taps and gestures, Gesture manager: the actions are “Ink Away: annotate the book” and “Ink Away: book notes”."
 msgstr "在阅读器菜单：工具 → Ink Away 打开。也可以在设置-点击与手势-手势管理器分配手势，动作名称为“Ink Away：书籍批注”、“Ink Away：书籍笔记”。"
+
+#: ink/view/live.lua
+msgid "Open this on a computer on the same Wi-Fi to show your page live, in a call or a recording:"
+msgstr "在同一 Wi-Fi 下的电脑上打开此地址，即可在通话或录制中实时展示您的页面："
+
+#: ink/reader/docpane.lua
+msgid "Open with the book"
+msgstr "与书一同打开"
 
 #: ink/board/sheets.lua
 #, lua-format
@@ -4951,6 +5248,7 @@ msgstr "Openverse图库"
 msgid "Or turn the box to any angle with the ring above it."
 msgstr "也可以拖动上方圆环旋转选框。"
 
+#: ink/annot/browser.lua
 #: ink/folderlook.lua
 #: ink/palette.lua
 #: ink/view/cards.lua
@@ -4990,6 +5288,10 @@ msgstr "未打开书籍时，%1 唤起 Ink Away。"
 #: ink/welcome.lua
 msgid "Outside a book, it opens Ink Away."
 msgstr "未打开书籍时，唤起 Ink Away。"
+
+#: ink/reader/inkview.lua
+msgid "Over text it makes a real highlight; elsewhere it stays ink."
+msgstr "在文字上变为真正的高亮，其他地方保留为墨迹。"
 
 #: ink/guide.lua
 #: ink/view/export.lua
@@ -5061,6 +5363,10 @@ msgstr "页面高度"
 msgid "Page numbers"
 msgstr "页码"
 
+#: ink/reader/notesview.lua
+msgid "Page orientation"
+msgstr "页面方向"
+
 #: ink/view/export.lua
 #, lua-format
 msgid "Page range (1–%d), e.g. 3-8"
@@ -5087,10 +5393,11 @@ msgstr "下一页按钮"
 msgid "Page turn buttons"
 msgstr "翻页按钮"
 
+#: ink/reader/docpane.lua
 #: ink/view/notebook.lua
 #: ink/view/settings.lua
 msgid "Page width"
-msgstr "页面宽度"
+msgstr "页宽"
 
 #: ink/view/export.lua
 msgid "Pages"
@@ -5364,6 +5671,7 @@ msgstr "侧边配图"
 msgid "Picture or PDF is missing"
 msgstr "图片或PDF缺失"
 
+#: ink/annot/browser.lua
 #: ink/guide.lua
 #: ink/view/export.lua
 msgid "Pictures"
@@ -5391,6 +5699,7 @@ msgstr "固定在本页"
 msgid "Pinch to zoom, and drag with two fingers to move around the page."
 msgstr "双指捏合缩放，双指拖动平移页面。"
 
+#: ink/annot/browser.lua
 #: ink/folderlook.lua
 #: ink/palette.lua
 #: ink/view/cards.lua
@@ -5421,6 +5730,10 @@ msgstr "罂粟"
 #: ink/view/settings.lua
 msgid "Portrait"
 msgstr "纵向"
+
+#: ink/annot/browser.lua
+msgid "Post-its"
+msgstr "便利贴"
 
 #: ink/view/share.lua
 #, lua-format
@@ -5462,6 +5775,7 @@ msgstr "文字防擦除"
 msgid "Protect text from eraser and Erase pictures, in the eraser's menu, decide what it may take."
 msgstr "橡皮擦菜单里的文字防擦除、擦除图片选项，用来控制擦除对象。"
 
+#: ink/annot/browser.lua
 #: ink/folderlook.lua
 #: ink/palette.lua
 #: ink/view/cards.lua
@@ -5562,6 +5876,7 @@ msgstr "接收 %s：%s / %s"
 msgid "Recovered"
 msgstr "已恢复"
 
+#: ink/annot/browser.lua
 #: ink/folderlook.lua
 #: ink/framecover.lua
 #: ink/palette.lua
@@ -5693,6 +6008,10 @@ msgstr "找不到仓库"
 msgid "Reset colours"
 msgstr "重置颜色"
 
+#: ink/annot/browser.lua
+msgid "Reset filters"
+msgstr "重置筛选"
+
 #: ink/view/updates.lua
 msgid "Restart KOReader"
 msgstr "重启 KOReader"
@@ -5741,6 +6060,10 @@ msgstr "立即复习"
 #: ink/view/textformat.lua
 msgid "Right"
 msgstr "右侧"
+
+#: ink/view/pagekeys.lua
+msgid "Right and Down go forward, Left and Up go back. While you type in a text box, they move in the text."
+msgstr "右和下向后翻，左和上向前翻。在文本框中输入时，它们在文本中移动光标。"
 
 #: ink/reader/roomtool.lua
 msgid "Room"
@@ -5921,6 +6244,7 @@ msgstr "屏幕"
 msgid "Screen clips"
 msgstr "屏幕截图"
 
+#: ink/annot/browser.lua
 #: ink/guide.lua
 #: ink/view/imagebrowser.lua
 #: ink/view/library.lua
@@ -5940,6 +6264,10 @@ msgstr "在线搜图"
 #: ink/view/search.lua
 msgid "Search stopped."
 msgstr "搜索已停止。"
+
+#: ink/annot/browser.lua
+msgid "Search your annotations"
+msgstr "搜索批注"
 
 #: ink/view/search.lua
 msgid "Searching"
@@ -6138,6 +6466,14 @@ msgstr "阅读时显示笔迹"
 msgid "Show me"
 msgstr "查看指引"
 
+#: ink/reader/notesview.lua
+msgid "Show notes in a window"
+msgstr "在窗口中显示笔记"
+
+#: ink/view/live.lua
+msgid "Show strokes as you draw"
+msgstr "绘画时显示笔画"
+
 #: ink/view/menus.lua
 msgid "Show the eraser while erasing"
 msgstr "擦除时显示橡皮擦图标"
@@ -6154,6 +6490,10 @@ msgstr "在资料库中显示"
 msgid "Shown in the names of conflict copies, so you can tell which reader a version came from."
 msgstr "冲突副本名称会带上该标识，方便区分版本来自哪台设备。"
 
+#: ink/reader/notesview.lua
+msgid "Shown with the book"
+msgstr "与书一同显示"
+
 #: ink/guide.lua
 msgid "Shows how your pen, its buttons and your hand arrive. Handy in a bug report."
 msgstr "查看手写笔、侧键和手掌触控输入情况，方便提交问题反馈。"
@@ -6161,6 +6501,11 @@ msgstr "查看手写笔、侧键和手掌触控输入情况，方便提交问题
 #: main.lua
 msgid "Shows two pages next to each other, as a printed book falls open, also for a PDF whose pages are all single ones. Your ink stays on the page you drew it on. A page wider than tall is shown alone. This uses the page view, and switches to it."
 msgstr "双页并排显示，如同实体书翻开；也适用于单页PDF。笔迹保留在对应页面。横向宽页单独显示。该功能会切换到页面视图。"
+
+#: ink/reader/inkview.lua
+#: ink/view/settings.lua
+msgid "Shows what you'll highlight. Off is faster on slow readers."
+msgstr "显示将要高亮的内容。关闭后在慢速设备上更快。"
 
 #: ink/actions.lua
 msgid "Side button"
@@ -6193,6 +6538,10 @@ msgstr "大小"
 msgid "Size of this page"
 msgstr "此页尺寸"
 
+#: ink/reader/inkview.lua
+msgid "Sized to the book's margin, clear of the text. Not for PDFs."
+msgstr "按书的页边距调整，不遮挡文字。不适用于 PDF。"
+
 #: ink/view/notebook.lua
 msgid "Size…"
 msgstr "尺寸…"
@@ -6209,6 +6558,10 @@ msgstr "石板灰"
 #: ink/reader/roomsui.lua
 msgid "Slower than ordinary rooms: when a room needs a line without a mark yet, the book is loaded again, which takes a while in a big book."
 msgstr "比普通文本框慢：当文本框需要获取尚未渲染的行时会重新加载书籍，大文件会比较耗时。"
+
+#: ink/reader/docpane.lua
+msgid "Smaller"
+msgstr "缩小"
 
 #: ink/view/pencase.lua
 msgid "Smooths shaky lines. Higher values steady the stroke but trail your finger slightly."
@@ -6239,9 +6592,17 @@ msgstr "吸附到网格"
 msgid "Soft edge"
 msgstr "柔边"
 
+#: ink/annot/browser.lua
+msgid "Some books have ink not listed yet. Open them once to list it."
+msgstr "有些书的笔迹尚未列出。打开一次即可列出。"
+
 #: ink/view/exportbook.lua
 msgid "Some items can't stay editable"
 msgstr "部分元素无法保持可编辑状态"
+
+#: ink/annot/browser.lua
+msgid "Some of this book's ink is not listed yet. Open the book once to list it."
+msgstr "这本书的部分笔迹尚未列出。打开一次即可列出。"
 
 #: ink/view/exportbook.lua
 msgid "Some pages could not be kept as pictures in this PDF, so the items on them were left out."
@@ -6293,6 +6654,14 @@ msgstr "在文本框覆盖段落的右侧留出空白。"
 #: ink/reader/notesview.lua
 msgid "Split screen"
 msgstr "分屏"
+
+#: ink/reader/docpane.lua
+msgid "Split screen settings…"
+msgstr "分屏设置…"
+
+#: main.lua
+msgid "Split screen: a document beside the book"
+msgstr "分屏：书本旁边的文档"
 
 #: main.lua
 msgid "Split screen: notes beside the book"
@@ -6374,6 +6743,7 @@ msgstr "每次关闭有修改的笔记本时，后台自动触发同步。"
 msgid "Sticker options"
 msgstr "贴纸选项"
 
+#: ink/annot/browser.lua
 #: ink/board/sheets.lua
 #: ink/guide.lua
 #: ink/view/images.lua
@@ -6428,6 +6798,10 @@ msgstr "停止导出？文件不会保存。"
 #: ink/view/exportbook.lua
 msgid "Stop exporting? The images saved so far will be deleted."
 msgstr "停止导出？已保存的图片将会被删除。"
+
+#: ink/view/live.lua
+msgid "Stop live"
+msgstr "停止直播"
 
 #: ink/view/dialogs.lua
 msgid "Stop now?"
@@ -6665,6 +7039,7 @@ msgstr "点击：%1"
 msgid "Tape"
 msgstr "胶带"
 
+#: ink/annot/browser.lua
 #: ink/coverpicker.lua
 #: ink/folderlook.lua
 #: ink/view/cards.lua
@@ -6685,6 +7060,7 @@ msgstr "模板名称"
 msgid "Test pen and touch"
 msgstr "测试手写笔与触控"
 
+#: ink/annot/browser.lua
 #: ink/guide.lua
 #: ink/view/menus.lua
 #: ink/view/textformat.lua
@@ -6700,6 +7076,10 @@ msgstr "文字与图片"
 #, lua-format
 msgid "Text boxes: %d"
 msgstr "文本框：%d"
+
+#: ink/reader/docpane.lua
+msgid "Text size"
+msgstr "文字大小"
 
 #: ink/cards/fill.lua
 msgid "That card has its answer already."
@@ -6770,6 +7150,10 @@ msgstr "导入Ink Away的PDF和图片。"
 msgid "The address does not lead to a WebDAV folder Ink Away can use."
 msgstr "该地址没有指向 Ink Away 可用的 WebDAV 文件夹。"
 
+#: ink/annot/browser.lua
+msgid "The annotation could not be deleted."
+msgstr "无法删除批注。"
+
 #: ink/view/trash.lua
 #, lua-format
 msgid "The annotations of %s are back where the book was. They show again when the book is back in that place."
@@ -6791,6 +7175,10 @@ msgstr ""
 #: ink/board/sheets.lua
 msgid "The board is large, so small words may be hard to read in it. A PDF keeps them clear."
 msgstr "看板很大，图片里的小字可能难以看清。PDF 能保持清晰。"
+
+#: ink/launcher.lua
+msgid "The book and its notes on one screen"
+msgstr "书和它的笔记在同一屏幕上"
 
 #: ink/reader/roomsui.lua
 msgid "The book could not be put back."
@@ -7005,6 +7393,10 @@ msgstr "页面保存为图片+底层文本，支持搜索、选字。排版和�
 msgid "The paragraph at its top began on the page before, so the room starts where the next one does."
 msgstr "顶部段落起始于上一页，因此文本框从下一段开始。"
 
+#: ink/reader/notesview.lua
+msgid "The pen can write on the book when it is on the left or at the top. Move the book to the left?"
+msgstr "书在左侧或顶部时才能用笔在书上书写。把书移到左侧吗？"
+
 #: ink/view/pencase.lua
 msgid "The pen in hand is not one of your pens: + keeps it as a new one."
 msgstr "当前笔不是已保存笔刷：点加号保存为新笔刷。"
@@ -7028,6 +7420,10 @@ msgstr "设备无法建立安全连接，系统时间可能有误。"
 #: ink/sync/errors.lua
 msgid "The reader could not reach the cloud."
 msgstr "设备无法连接云端。"
+
+#: ink/view/gestures.lua
+msgid "The reader's own buttons, a keyboard's Page Up and Page Down, or a Bluetooth page turner."
+msgstr "阅读器自带的按键、键盘的 Page Up 和 Page Down，或蓝牙翻页器。"
 
 #: ink/view/ocrapi.lua
 msgid "The recognition preview could not be opened. Your handwriting was kept."
@@ -7205,6 +7601,10 @@ msgstr "它们保持原有顺序，第一页位于此页码。"
 msgid "Thirds"
 msgstr "三等分"
 
+#: ink/annot/browser.lua
+msgid "This book"
+msgstr "本书"
+
 #: ink/board/view.lua
 msgid "This book can't be shown beside its board."
 msgstr "这本书无法显示在它的看板旁边。"
@@ -7213,6 +7613,10 @@ msgstr "这本书无法显示在它的看板旁边。"
 msgid "This book can't be shown beside its notes."
 msgstr "无法将这本书与其笔记并排显示。"
 
+#: main.lua
+msgid "This book's annotations"
+msgstr "本书的批注"
+
 #: ink/reader/inkview.lua
 msgid "This book's annotations wait in Ink Away's trash for 30 days. To put them back: Ink Away's library, its menu, Trash."
 msgstr "本书批注在Ink Away回收站保留30天。恢复路径：Ink Away资料库 → 菜单 → 回收站。"
@@ -7220,6 +7624,10 @@ msgstr "本书批注在Ink Away回收站保留30天。恢复路径：Ink Away资
 #: ink/reader/roomsui.lua
 msgid "This book's annotations were saved by a newer Ink Away, so they can't be changed here."
 msgstr "本书批注由更高版本Ink Away保存，当前版本无法编辑。"
+
+#: ink/annot/browser.lua
+msgid "This book's ink is not listed yet. Open the book once to list it."
+msgstr "这本书的笔迹尚未列出。打开一次即可列出。"
 
 #: ink/board/book.lua
 #: ink/reader/book.lua
@@ -7234,6 +7642,10 @@ msgstr "本书排版无法在该位置留出空间，请在其他段落新建文
 msgid "This book's notes"
 msgstr "本书的笔记"
 
+#: ink/reader/docpane.lua
+msgid "This book, another page"
+msgstr "本书，另一页"
+
 #: ink/sync/errors.lua
 msgid "This cloud service does not offer that."
 msgstr "该云服务不支持此功能。"
@@ -7242,6 +7654,10 @@ msgstr "该云服务不支持此功能。"
 #, lua-format
 msgid "This copy of Ink Away is not registered with %1 yet. If you made an app of your own at the %1 developer site, enter its details to continue."
 msgstr "此Ink Away尚未在 %1 注册。如果你在 %1 开发者平台自建应用，请填入信息继续。"
+
+#: ink/reader/docpane.lua
+msgid "This document can't be opened beside the book."
+msgstr "无法在书本旁边打开此文档。"
 
 #: ink/sync/errors.lua
 msgid "This file is larger than the cloud sync can send."
@@ -7279,10 +7695,12 @@ msgstr "该段落已有文本框，请在其他段落起始位置新建，或修
 msgid "This passage is not on the board any more."
 msgstr "这段文字已不在看板上。"
 
+#: ink/view/live.lua
 #: ink/view/share.lua
 msgid "This reader can't share over Wi-Fi."
 msgstr "该设备不支持Wi-Fi分享。"
 
+#: ink/view/live.lua
 #: ink/view/share.lua
 msgid "This reader has no address on a network yet. Connect it to Wi-Fi and try again."
 msgstr "设备暂无网络地址，连接Wi-Fi后重试。"
@@ -7370,6 +7788,10 @@ msgstr "要钉上一段文字，在书中选中它并选择“加到看板”。
 msgid "To review"
 msgstr "待复习"
 
+#: ink/reader/book.lua
+msgid "To write on the book beside its notes, put the notes on the right or at the bottom (Split screen settings)."
+msgstr "要在笔记旁边的书上书写，请把笔记放在右侧或下方（分屏设置）。"
+
 #: ink/cards/ui/deckview.lua
 msgid "Today"
 msgstr "今天"
@@ -7387,9 +7809,12 @@ msgstr "请求过于频繁"
 msgid "Toolbar"
 msgstr "工具栏"
 
+#: ink/reader/notesview.lua
+msgid "Toolbar position"
+msgstr "工具栏位置"
+
 #: ink/board/sheets.lua
 #: ink/guide.lua
-#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Toolbar side"
 msgstr "工具栏位置"
@@ -7687,9 +8112,21 @@ msgstr "纵向"
 msgid "View"
 msgstr "查看"
 
+#: ink/view/pagekeys.lua
+msgid "Volume keys turn pages"
+msgstr "音量键翻页"
+
+#: ink/view/pagekeys.lua
+msgid "Volume up is the next page"
+msgstr "音量加为下一页"
+
 #: ink/sync/errors.lua
 msgid "Wait a few minutes. Syncing will carry on by itself."
 msgstr "等待几分钟，同步会自动继续。"
+
+#: ink/view/live.lua
+msgid "Waiting for a computer…"
+msgstr "等待电脑接入…"
 
 #: ink/sync/errors.lua
 msgid "Waiting for you"
@@ -7757,6 +8194,10 @@ msgstr "同步内容"
 msgid "What you draw or write on the pages of a book. KOReader's own highlights are not included."
 msgstr "你在书籍页面上书写绘制的笔迹，不含KOReader原生高亮。"
 
+#: ink/view/library.lua
+msgid "What you wrote, drew and stuck on your books' pages, book by book. Find them by kind, pen colour or words, and tap one to open the book there."
+msgstr "你在各本书页面上写下、画下和贴上的内容，按书排列。按类型、笔的颜色或文字查找，轻点即可在该处打开书。"
+
 #: ink/view/updates.lua
 msgid "What's new"
 msgstr "更新日志"
@@ -7803,6 +8244,10 @@ msgstr "白金"
 msgid "White sides"
 msgstr "白边"
 
+#: ink/reader/docpane.lua
+msgid "Whole page"
+msgstr "整页"
+
 #: ink/view/settings.lua
 msgid "Whole page on screen"
 msgstr "整页显示在屏幕上"
@@ -7827,6 +8272,15 @@ msgstr "酒红色"
 msgid "With a double tap also set, a single two-finger tap waits a moment for a second one."
 msgstr "如果同时设置了双指双击，单次双指单击会短暂等待，判断是否为双击。"
 
+#: ink/annot/browser.lua
+msgid "With a note"
+msgstr "有批注"
+
+#: ink/annot/browser.lua
+msgid "With highlights"
+msgstr "有高亮"
+
+#: ink/annot/browser.lua
 #: ink/view/export.lua
 msgid "With ink"
 msgstr "包含笔迹"
@@ -7838,6 +8292,10 @@ msgstr "安装Bookshelf插件后，可以将绘图保存为书架装饰。"
 #: ink/guide.lua
 msgid "With the lasso, tap a shape or picture to pick it out: move, resize, turn or delete it. On a drawing, a hold with Pan does it too."
 msgstr "套索工具：点击形状/图片选中，移动、缩放、旋转、删除；绘图模式下长按平移也可以唤起选择。"
+
+#: ink/annot/browser.lua
+msgid "Words of the book, or a chapter"
+msgstr "书中文字或章节"
 
 #: ink/penset.lua
 msgid "Write"
@@ -7880,6 +8338,11 @@ msgstr "在本机PDF上书写…"
 msgid "Write on a note with the pen or the Text tool, and it moves with the note."
 msgstr "用手写笔或文字工具在便签上书写，文字会跟随便签移动。"
 
+#: ink/reader/docpane.lua
+#: ink/reader/notesview.lua
+msgid "Write on the book"
+msgstr "在书上书写"
+
 #: ink/view/cards.lua
 msgid "Write straight into a deck: its paper has the question on the top half and the answer on the bottom half."
 msgstr "直接写在卡组里：它的纸上半部分是问题，下半部分是答案。"
@@ -7892,6 +8355,15 @@ msgstr "稍后写答案"
 msgid "Write your answer here, then show the answer."
 msgstr "在这里写下你的答案，然后显示答案。"
 
+#: ink/reader/notesview.lua
+msgid "Writing on the book. Same button: back to notes."
+msgstr "正在书上书写。再点同一按钮：回到笔记。"
+
+#: ink/annot/browser.lua
+msgid "Written with"
+msgstr "书写工具"
+
+#: ink/annot/browser.lua
 #: ink/folderlook.lua
 #: ink/palette.lua
 #: ink/view/textformat.lua
@@ -7968,12 +8440,12 @@ msgstr "你的"
 msgid "Zoom"
 msgstr "缩放"
 
-#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Zoom and Pan buttons"
 msgstr "缩放与平移按钮"
 
 #: ink/board/sheets.lua
+#: ink/reader/notesview.lua
 msgid "Zoom buttons"
 msgstr "缩放按钮"
 
@@ -8131,6 +8603,11 @@ msgstr "现在"
 msgid "off"
 msgstr "关闭"
 
+#: ink/annot/browser.lua
+#, lua-format
+msgid "p. %d"
+msgstr "第 %d 页"
+
 #: ink/board/book.lua
 #, lua-format
 msgid "page %s"
@@ -8205,328 +8682,3 @@ msgstr "‹ 终点"
 #: ink/reader/hlcolour.lua
 msgid "‹ Start"
 msgstr "‹ 起点"
-
-#: ink/reader/book.lua
-msgid "To write on the book beside its notes, put the notes on the right or at the bottom (Split screen settings)."
-msgstr "要在笔记旁边的书上书写，请把笔记放在右侧或下方（分屏设置）。"
-
-#: ink/actions.lua
-msgid "Add a page"
-msgstr "添加页面"
-
-msgid "Another document, or another place in this one, beside the book. Its settings in split screen can show your notes with it."
-msgstr "在书本旁边打开另一个文档，或本书的另一处。在分屏设置中还可以同时显示你的笔记。"
-
-msgid "Browse files…"
-msgstr "浏览文件…"
-
-msgid "Document"
-msgstr "文档"
-
-msgid "Ink Away: a document beside the book"
-msgstr "Ink Away：书本旁边的文档"
-
-msgid "No documents here."
-msgstr "这里没有文档。"
-
-msgid "Page width"
-msgstr "页宽"
-
-msgid "Smaller"
-msgstr "缩小"
-
-msgid "Split screen settings…"
-msgstr "分屏设置…"
-
-msgid "Split screen: a document beside the book"
-msgstr "分屏：书本旁边的文档"
-
-msgid "This document can't be opened beside the book."
-msgstr "无法在书本旁边打开此文档。"
-
-msgid "Whole page"
-msgstr "整页"
-
-msgid "Write on the book"
-msgstr "在书上书写"
-
-msgid "Across the screen"
-msgstr "横跨屏幕"
-
-msgid "Book position"
-msgstr "书本位置"
-
-msgid "Both: a document and your notes, one above the other or side by side."
-msgstr "两者：一个文档和你的笔记，上下或左右排列。"
-
-msgid "Change document…"
-msgstr "更换文档…"
-
-msgid "Close document"
-msgstr "关闭文档"
-
-msgid "Close split screen"
-msgstr "关闭分屏"
-
-msgid "Document: %s"
-msgstr "文档：%s"
-
-msgid "Drag the bar between the parts to change their sizes."
-msgstr "拖动各部分之间的分隔条来调整大小。"
-
-msgid "Equal sizes"
-msgstr "等分"
-
-msgid "Fit"
-msgstr "适应"
-
-msgid "Larger"
-msgstr "放大"
-
-msgid "Next to the notes"
-msgstr "笔记旁边"
-
-msgid "Page orientation"
-msgstr "页面方向"
-
-msgid "Show notes in a window"
-msgstr "在窗口中显示笔记"
-
-msgid "Text size"
-msgstr "文字大小"
-
-msgid "This book, another page"
-msgstr "本书，另一页"
-
-msgid "Toolbar position"
-msgstr "工具栏位置"
-
-msgid "%d annotations"
-msgstr "%d 条批注"
-
-msgid "1 annotation"
-msgstr "1 条批注"
-
-msgid "All annotations"
-msgstr "所有批注"
-
-msgid "All books"
-msgstr "所有书"
-
-msgid "Annotations"
-msgstr "批注"
-
-msgid "Book annotations…"
-msgstr "书中的批注…"
-
-msgid "Delete the annotation"
-msgstr "删除批注"
-
-msgid "Delete this annotation? Its ink is removed from the book's pages."
-msgstr "删除这条批注？它的笔迹会从书页上移除。"
-
-msgid "Everything you wrote, drew and stuck on this book's pages, as cards that show the ink itself, by chapter. Find them by kind, pen colour or the book's words they are on, and tap one to go there."
-msgstr "你在这本书页面上写下、画下和贴上的一切，按章节以显示笔迹本身的卡片呈现。按类型、笔的颜色或它所在的书中文字查找，轻点一张即可跳转过去。"
-
-msgid "Finding the rest of this book's annotations…"
-msgstr "正在查找这本书的其余批注…"
-
-msgid "Finding this book's annotations…"
-msgstr "正在查找这本书的批注…"
-
-msgid "Go to the annotation"
-msgstr "前往批注"
-
-msgid "Ink Away annotations"
-msgstr "Ink Away 批注"
-
-msgid "Ink Away: annotations (this book's, or every book's)"
-msgstr "Ink Away：批注（本书或所有书）"
-
-msgid "Ink only"
-msgstr "仅笔迹"
-
-msgid "Ink over the book"
-msgstr "书页上的笔迹"
-
-msgid "No annotations in this book yet. Write on its pages with Ink Away's pen, and they show here."
-msgstr "这本书还没有批注。用 Ink Away 的笔在书页上书写，它们就会显示在这里。"
-
-msgid "No annotations match."
-msgstr "没有匹配的批注。"
-
-msgid "No annotations yet. Write on a book's pages with Ink Away's pen, and they show here, book by book."
-msgstr "还没有批注。用 Ink Away 的笔在书页上书写，它们就会按书显示在这里。"
-
-msgid "Post-its"
-msgstr "便利贴"
-
-msgid "Search your annotations"
-msgstr "搜索批注"
-
-msgid "Some books have ink not listed yet. Open them once to list it."
-msgstr "有些书的笔迹尚未列出。打开一次即可列出。"
-
-msgid "Some of this book's ink is not listed yet. Open the book once to list it."
-msgstr "这本书的部分笔迹尚未列出。打开一次即可列出。"
-
-msgid "The annotation could not be deleted."
-msgstr "无法删除批注。"
-
-msgid "This book"
-msgstr "本书"
-
-msgid "This book's annotations"
-msgstr "本书的批注"
-
-msgid "This book's ink is not listed yet. Open the book once to list it."
-msgstr "这本书的笔迹尚未列出。打开一次即可列出。"
-
-msgid "What you wrote, drew and stuck on your books' pages, book by book. Find them by kind, pen colour or words, and tap one to open the book there."
-msgstr "你在各本书页面上写下、画下和贴上的内容，按书排列。按类型、笔的颜色或文字查找，轻点即可在该处打开书。"
-
-msgid "Words of the book, or a chapter"
-msgstr "书中文字或章节"
-
-msgid "p. %d"
-msgstr "第 %d 页"
-
-msgid "Over text it makes a real highlight; elsewhere it stays ink."
-msgstr "在文字上变为真正的高亮，其他地方保留为墨迹。"
-
-msgid "Shows what you'll highlight. Off is faster on slow readers."
-msgstr "显示将要高亮的内容。关闭后在慢速设备上更快。"
-
-msgid "Sized to the book's margin, clear of the text. Not for PDFs."
-msgstr "按书的页边距调整，不遮挡文字。不适用于 PDF。"
-
-msgid "Find and go back to what you wrote in this book"
-msgstr "查找并回到你在本书中写下的内容"
-
-msgid "Everything you wrote in your books"
-msgstr "你在所有书中写下的内容"
-
-msgid "Shown with the book"
-msgstr "与书一同显示"
-
-msgid "Writing on the book. Same button: back to notes."
-msgstr "正在书上书写。再点同一按钮：回到笔记。"
-
-msgid "The pen can write on the book when it is on the left or at the top. Move the book to the left?"
-msgstr "书在左侧或顶部时才能用笔在书上书写。把书移到左侧吗？"
-
-msgid "Move it left"
-msgstr "移到左侧"
-
-msgid "Open with the book"
-msgstr "与书一同打开"
-
-msgid "Card previews"
-msgstr "卡片预览"
-
-msgid "Ink only: just your ink. Opens at once."
-msgstr "仅墨迹：只有你的墨迹。立即打开。"
-
-msgid "Ink over the book: your ink on its page (a small picture kept for each)."
-msgstr "书上墨迹：你的墨迹显示在其所在页面上（每条保存一张小图）。"
-
-msgid "The book and its notes on one screen"
-msgstr "书和它的笔记在同一屏幕上"
-msgid "Reset filters"
-msgstr "重置筛选"
-
-msgid "All pens"
-msgstr "所有笔"
-
-msgid "All chapters"
-msgstr "所有章节"
-
-msgid "No chapter"
-msgstr "无章节"
-
-msgid "Written with"
-msgstr "书写工具"
-
-msgid "Chapter"
-msgstr "章节"
-
-msgid "Highlights"
-msgstr "高亮"
-
-msgid "Copied to clipboard"
-msgstr "已复制到剪贴板"
-
-msgid "With highlights"
-msgstr "有高亮"
-
-msgid "%d computers watching"
-msgstr "%d 台电脑正在观看"
-
-msgid "1 computer watching"
-msgstr "1 台电脑正在观看"
-
-msgid "Keeps going while you draw. Stops when Ink Away closes or after %d minutes with nobody watching. Use a Wi-Fi you trust."
-msgstr "绘画时持续进行。关闭 Ink Away 或 %d 分钟无人观看后停止。请使用您信任的 Wi-Fi。"
-
-msgid "Live on a computer"
-msgstr "在电脑上直播"
-
-msgid "Live on a computer (Wi-Fi)…"
-msgstr "在电脑上直播（Wi-Fi）…"
-
-msgid "Live on a computer stopped"
-msgstr "电脑直播已停止"
-
-msgid "Live on a computer stopped: Wi-Fi is off"
-msgstr "电脑直播已停止：Wi-Fi已关闭"
-
-msgid "Live on a computer stopped: nobody watched for %d minutes"
-msgstr "电脑直播已停止：%d 分钟无人观看"
-
-msgid "Live on a computer: on"
-msgstr "在电脑上直播：已开启"
-
-msgid "Off: each stroke shows once the pen lifts, which keeps drawing quickest."
-msgstr "关闭：每一笔在抬笔后显示，绘画最流畅。"
-
-msgid "Open this on a computer on the same Wi-Fi to show your page live, in a call or a recording:"
-msgstr "在同一 Wi-Fi 下的电脑上打开此地址，即可在通话或录制中实时展示您的页面："
-
-msgid "Show strokes as you draw"
-msgstr "绘画时显示笔画"
-
-msgid "Stop live"
-msgstr "停止直播"
-
-msgid "Waiting for a computer…"
-msgstr "等待电脑接入…"
-
-msgid "A larger drawing for when it needs the room: zoom in to work on it. Nothing is erased when it is made smaller again."
-msgstr "需要更多空间时可使用更大的画布：放大后进行绘制。再次缩小时不会删除任何内容。"
-
-msgid "Ink Away could not read all of this book's annotations. A copy of the file is kept in:"
-msgstr "Ink Away 无法读取本书的全部批注。该文件的副本保存在："
-
-msgid "Ink Away could not save this book's annotations. The copy saved before is unchanged."
-msgstr "Ink Away 无法保存本书的批注。之前保存的副本未被改动。"
-
-msgid "The reader's own buttons, a keyboard's Page Up and Page Down, or a Bluetooth page turner."
-msgstr "阅读器自带的按键、键盘的 Page Up 和 Page Down，或蓝牙翻页器。"
-
-msgid "Arrow keys turn pages"
-msgstr "方向键翻页"
-
-msgid "Right and Down go forward, Left and Up go back. While you type in a text box, they move in the text."
-msgstr "右和下向后翻，左和上向前翻。在文本框中输入时，它们在文本中移动光标。"
-
-
-
-
-msgid "Many page turners and camera remotes send a volume key."
-msgstr "许多翻页器和相机遥控器发送的是音量键。"
-
-msgid "Volume keys turn pages"
-msgstr "音量键翻页"
-
-msgid "Volume up is the next page"
-msgstr "音量加为下一页"

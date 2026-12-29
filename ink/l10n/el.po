@@ -146,11 +146,21 @@ msgstr "%1 θα περιμένουν μέχρι να κλείσουν"
 msgid "%1, %2"
 msgstr "%1, %2"
 
+#: ink/annot/browser.lua
+#, lua-format
+msgid "%d annotations"
+msgstr "%d σημειώσεις"
+
 #: ink/cards/ui/home.lua
 #: ink/view/cards.lua
 #, lua-format
 msgid "%d cards"
 msgstr "%d κάρτες"
+
+#: ink/view/live.lua
+#, lua-format
+msgid "%d computers watching"
+msgstr "%d υπολογιστές παρακολουθούν"
 
 #: ink/cards/ui/review.lua
 #, lua-format
@@ -329,6 +339,7 @@ msgstr "%s · σελίδα %d"
 msgid "%s, page %d"
 msgstr "%s, σελίδα %d"
 
+#: ink/annot/browser.lua
 #: ink/reader/book.lua
 msgid "(Handwritten note)"
 msgstr "(Χειρόγραφη σημείωση)"
@@ -345,10 +356,18 @@ msgstr "(μέρος)"
 msgid "+ in the pen menu asks for its kind (Fineliner, Gel pen, Ballpoint, Fountain, Pencil, Marker, Highlighter...), then its size and colour."
 msgstr "Το + στο μενού στυλό ρωτά το είδος (Λεπτός μαρκαδόρος, Στυλό gel, Στυλό διαρκείας, Πένα, Μολύβι, Μαρκαδόρος, Υπογραμμιστής…), μετά μέγεθος και χρώμα."
 
+#: ink/annot/browser.lua
+msgid "1 annotation"
+msgstr "1 σημείωση"
+
 #: ink/cards/ui/home.lua
 #: ink/view/cards.lua
 msgid "1 card"
 msgstr "1 κάρτα"
+
+#: ink/view/live.lua
+msgid "1 computer watching"
+msgstr "1 υπολογιστής παρακολουθεί"
 
 #: ink/view/share.lua
 msgid "1 file received"
@@ -548,8 +567,10 @@ msgstr "Μια γραμμή υπογραμμιστή πάνω σε κείμεν�
 msgid "A large part of your notebooks will be removed in the cloud or on this reader. A safety copy is kept on this reader for 30 days."
 msgstr "Μεγάλο μέρος των σημειωματαρίων σας θα αφαιρεθεί από το cloud ή από αυτή τη συσκευή. Ένα αντίγραφο ασφαλείας φυλάσσεται σε αυτή τη συσκευή για 30 ημέρες."
 
-#: ink/reader/inkview.lua
 #: ink/view/settings.lua
+msgid "A larger drawing for when it needs the room: zoom in to work on it. Nothing is erased when it is made smaller again."
+msgstr "Μεγαλύτερο σχέδιο όταν χρειάζεται χώρο: κάντε μεγέθυνση για να δουλέψετε σε αυτό. Τίποτα δεν σβήνεται όταν μικρύνει ξανά."
+
 #: main.lua
 msgid "A line under the words shows what a highlighter stroke will highlight while you draw it, so you can carry on or go back before you lift. Turned off, the highlight simply appears when you lift the pen, as before 4.6, which is lighter on slower readers."
 msgstr "Μια γραμμή κάτω από τις λέξεις δείχνει τι θα επισημάνει μια πινελιά του μαρκαδόρου όσο τη σχεδιάζετε, ώστε να συνεχίσετε ή να γυρίσετε πίσω πριν σηκώσετε τη γραφίδα. Όταν είναι απενεργοποιημένο, η επισήμανση απλώς εμφανίζεται όταν σηκώνετε τη γραφίδα, όπως πριν από την 4.6, κάτι πιο ελαφρύ για πιο αργές συσκευές."
@@ -643,6 +664,10 @@ msgstr "Διακριτικό πρόσβασης"
 msgid "Across"
 msgstr "Κατά πλάτος"
 
+#: ink/reader/notesview.lua
+msgid "Across the screen"
+msgstr "Σε όλη την οθόνη"
+
 #: ink/penset.lua
 msgid "Acrylic"
 msgstr "Ακρυλικό"
@@ -655,6 +680,10 @@ msgstr "Προσθήκη"
 #: ink/reader/hlcolour.lua
 msgid "Add a label"
 msgstr "Προσθήκη ετικέτας"
+
+#: ink/actions.lua
+msgid "Add a page"
+msgstr "Προσθήκη σελίδας"
 
 #: ink/view/library.lua
 msgid "Add an icon…"
@@ -729,14 +758,27 @@ msgstr "Ξανά"
 msgid "Alignment"
 msgstr "Στοίχιση"
 
+#: ink/annot/browser.lua
 #: ink/cards/ui/deckview.lua
 #: ink/view/export.lua
 msgid "All"
 msgstr "Όλα"
 
+#: ink/annot/browser.lua
+msgid "All annotations"
+msgstr "Όλες οι σημειώσεις"
+
+#: ink/annot/browser.lua
+msgid "All books"
+msgstr "Όλα τα βιβλία"
+
 #: ink/cards/ui/home.lua
 msgid "All caught up"
 msgstr "Όλα ενημερωμένα"
+
+#: ink/annot/browser.lua
+msgid "All chapters"
+msgstr "Όλα τα κεφάλαια"
 
 #: ink/cards/ui/home.lua
 msgid "All decks"
@@ -757,6 +799,10 @@ msgstr "Όλες οι σημειώσεις αυτού του βιβλίου θα
 #: ink/reader/inkview.lua
 msgid "All of this book's annotations will be deleted now. They wait in Ink Away's trash for 30 days in case you want them back."
 msgstr "Όλες οι σημειώσεις αυτού του βιβλίου θα διαγραφούν τώρα. Μένουν στον κάδο του Ink Away για 30 ημέρες, σε περίπτωση που τις θέλετε πίσω."
+
+#: ink/annot/browser.lua
+msgid "All pens"
+msgstr "Όλες οι πένες"
 
 #: ink/view/layers.lua
 msgid "All the layers are merged into one drawing, hidden ones too. Undo brings the layers back."
@@ -814,6 +860,11 @@ msgstr "Ζώα"
 msgid "Annotate the book"
 msgstr "Σχολιασμός του βιβλίου"
 
+#: ink/annot/browser.lua
+#: ink/launcher.lua
+msgid "Annotations"
+msgstr "Σημειώσεις"
+
 #: ink/guide.lua
 msgid "Annotations and highlights"
 msgstr "Σημειώσεις και επισημάνσεις"
@@ -825,6 +876,10 @@ msgstr "Σημειώσεις ενός διαγραμμένου βιβλίου"
 #: ink/view/trash.lua
 msgid "Annotations on this book"
 msgstr "Σημειώσεις σε αυτό το βιβλίο"
+
+#: main.lua
+msgid "Another document, or another place in this one, beside the book. Its settings in split screen can show your notes with it."
+msgstr "Ένα άλλο έγγραφο, ή άλλο σημείο αυτού, δίπλα στο βιβλίο. Οι ρυθμίσεις του διαχωρισμού οθόνης μπορούν να δείξουν και τις σημειώσεις σου."
 
 #: ink/reader/notesview.lua
 #: ink/view/links.lua
@@ -891,6 +946,10 @@ msgstr "Περιοχή: όλη η σελίδα (πατήστε για να επ�
 msgid "Arrived: %s"
 msgstr "Έφτασε: %s"
 
+#: ink/view/pagekeys.lua
+msgid "Arrow keys turn pages"
+msgstr "Τα βελάκια γυρίζουν σελίδα"
+
 #: ink/view/menus.lua
 msgid "Arrowhead size"
 msgstr "Μέγεθος κεφαλής βέλους"
@@ -952,6 +1011,7 @@ msgstr "Αυτόματα"
 msgid "Automatic sync can slow the reader and use battery. \"Sync now\" runs only when you ask."
 msgstr "Ο αυτόματος συγχρονισμός μπορεί να επιβραδύνει τη συσκευή και να καταναλώνει μπαταρία. Το «Συγχρονισμός τώρα» εκτελείται μόνο όταν το ζητήσετε."
 
+#: ink/cards/fill.lua
 #: ink/reader/roomtool.lua
 #: ink/view/gestures.lua
 #: ink/view/guide.lua
@@ -997,6 +1057,7 @@ msgstr "Λωρίδα σε όλη τη σελίδα"
 msgid "Beside the book"
 msgstr "Δίπλα στο βιβλίο"
 
+#: ink/annot/browser.lua
 #: ink/framecover.lua
 #: ink/palette.lua
 msgid "Black"
@@ -1014,6 +1075,7 @@ msgstr "Μαύρες πλευρές"
 msgid "Blank"
 msgstr "Κενή"
 
+#: ink/annot/browser.lua
 #: ink/folderlook.lua
 #: ink/framecover.lua
 #: ink/palette.lua
@@ -1064,9 +1126,14 @@ msgstr "Πίνακες"
 msgid "Bold"
 msgstr "Έντονα"
 
+#: ink/annot/browser.lua
 #: ink/view/cards.lua
 msgid "Book"
 msgstr "Βιβλίο"
+
+#: ink/view/library.lua
+msgid "Book annotations…"
+msgstr "Σημειώσεις στα βιβλία…"
 
 #: ink/reader/inkview.lua
 msgid "Book ink"
@@ -1093,6 +1160,10 @@ msgstr "Μελάνι βιβλίου, Γραμμή εργαλείων: αριστ
 msgid "Book notes"
 msgstr "Σημειώσεις βιβλίου"
 
+#: ink/reader/notesview.lua
+msgid "Book position"
+msgstr "Θέση βιβλίου"
+
 #: ink/guide.lua
 msgid "Bookmark"
 msgstr "Σελιδοδείκτης"
@@ -1105,6 +1176,7 @@ msgstr "Ο σελιδοδείκτης προστέθηκε"
 msgid "Bookmark removed"
 msgstr "Ο σελιδοδείκτης αφαιρέθηκε"
 
+#: ink/annot/browser.lua
 #: ink/guide.lua
 msgid "Books"
 msgstr "Βιβλία"
@@ -1113,6 +1185,7 @@ msgstr "Βιβλία"
 msgid "Bookshelf"
 msgstr "Bookshelf"
 
+#: ink/reader/notesview.lua
 #: ink/view/gestures.lua
 msgid "Both"
 msgstr "Και τα δύο"
@@ -1120,6 +1193,10 @@ msgstr "Και τα δύο"
 #: ink/view/welcome.lua
 msgid "Both are also in the reader menu: Tools, Ink Away."
 msgstr "Και τα δύο υπάρχουν και στο μενού του αναγνώστη: Εργαλεία, Ink Away."
+
+#: ink/reader/notesview.lua
+msgid "Both: a document and your notes, one above the other or side by side."
+msgstr "Και τα δύο: ένα έγγραφο και οι σημειώσεις σου, το ένα πάνω από το άλλο ή δίπλα δίπλα."
 
 #: ink/board/sheets.lua
 #: ink/reader/inkview.lua
@@ -1139,6 +1216,7 @@ msgstr "Επαναφορά αυτής της έκδοσης;"
 msgid "Bring it back"
 msgstr "Επαναφορά"
 
+#: ink/annot/browser.lua
 #: ink/folderlook.lua
 msgid "Brown"
 msgstr "Καφέ"
@@ -1146,6 +1224,10 @@ msgstr "Καφέ"
 #: ink/guide.lua
 msgid "Browse"
 msgstr "Περιήγηση"
+
+#: ink/reader/docpane.lua
+msgid "Browse files…"
+msgstr "Περιήγηση αρχείων…"
 
 #: ink/view/imagebrowser.lua
 msgid "Browse images"
@@ -1180,6 +1262,7 @@ msgstr "Καλλιγραφία"
 #: ink/cards/ui/cover.lua
 #: ink/reader/capture.lua
 #: ink/reader/cardsbook.lua
+#: ink/reader/docpane.lua
 #: ink/reader/notesview.lua
 #: ink/reader/roomtool.lua
 #: ink/ui/brushmaker.lua
@@ -1251,6 +1334,10 @@ msgstr "Η κάρτα προστέθηκε. Για ερώτηση, επιλέξ�
 msgid "Card cancelled."
 msgstr "Η κάρτα ακυρώθηκε."
 
+#: ink/annot/browser.lua
+msgid "Card previews"
+msgstr "Προεπισκόπηση καρτών"
+
 #: ink/cards/ui/home.lua
 #: ink/guide.lua
 #: ink/view/document.lua
@@ -1305,6 +1392,10 @@ msgstr "Πίνακας κιμωλίας"
 msgid "Change a highlight"
 msgstr "Αλλαγή επισήμανσης"
 
+#: ink/reader/docpane.lua
+msgid "Change document…"
+msgstr "Αλλαγή εγγράφου…"
+
 #: ink/view/selection.lua
 msgid "Change link…"
 msgstr "Αλλαγή συνδέσμου…"
@@ -1320,6 +1411,10 @@ msgstr "Άλλαξε στο μεταξύ"
 #: ink/view/sync.lua
 msgid "Changes are waiting to be sent."
 msgstr "Οι αλλαγές περιμένουν να σταλούν."
+
+#: ink/annot/browser.lua
+msgid "Chapter"
+msgstr "Κεφάλαιο"
 
 #: ink/coverpicker.lua
 msgid "Charcoal"
@@ -1425,6 +1520,7 @@ msgstr "Τα αποσπάσματα που βρίσκονται ήδη σε μι
 #: ink/board/sheets.lua
 #: ink/cards/ui/base.lua
 #: ink/launcher.lua
+#: ink/reader/docpane.lua
 #: ink/reader/notesview.lua
 #: ink/reader/roomsui.lua
 #: ink/reader/roomtool.lua
@@ -1440,6 +1536,14 @@ msgstr "Τα αποσπάσματα που βρίσκονται ήδη σε μι
 #: ink/view/trash.lua
 msgid "Close"
 msgstr "Κλείσιμο"
+
+#: ink/reader/docpane.lua
+msgid "Close document"
+msgstr "Κλείσιμο εγγράφου"
+
+#: ink/reader/notesview.lua
+msgid "Close split screen"
+msgstr "Κλείσιμο διαχωρισμού οθόνης"
 
 #: ink/guide.lua
 #: ink/view/library.lua
@@ -1576,11 +1680,16 @@ msgstr "Αντιγράφηκε"
 msgid "Copied %d item(s). Tap with the lasso to paste."
 msgstr "Αντιγράφηκαν %d στοιχεία. Πατήστε με το λάσο για επικόλληση."
 
+#: ink/annot/browser.lua
+msgid "Copied to clipboard"
+msgstr "Αντιγράφηκε στο πρόχειρο"
+
 #: ink/view/overview.lua
 #, lua-format
 msgid "Copied to “%s”"
 msgstr "Αντιγράφηκε στο «%s»"
 
+#: ink/annot/browser.lua
 #: ink/reader/capture.lua
 #: ink/view/selection.lua
 #: ink/view/textformat.lua
@@ -1820,6 +1929,7 @@ msgstr "Δεν ήταν δυνατή η αποθήκευση της εικόνα
 msgid "Couldn't save the processed image."
 msgstr "Δεν ήταν δυνατή η αποθήκευση της επεξεργασμένης εικόνας."
 
+#: ink/view/live.lua
 #: ink/view/share.lua
 msgid "Couldn't start sharing: no free port on this reader."
 msgstr "Δεν ήταν δυνατή η έναρξη κοινής χρήσης: δεν υπάρχει ελεύθερη θύρα σε αυτή τη συσκευή."
@@ -1829,6 +1939,7 @@ msgid "Cover colour"
 msgstr "Χρώμα εξωφύλλου"
 
 #: ink/guide.lua
+#: ink/reader/capture.lua
 #: ink/view/selection.lua
 msgid "Cover-up card"
 msgstr "Κάρτα κάλυψης"
@@ -1935,6 +2046,7 @@ msgstr "Προεπιλογή"
 msgid "Default (content font)"
 msgstr "Προεπιλογή (γραμματοσειρά περιεχομένου)"
 
+#: ink/annot/browser.lua
 #: ink/board/sheets.lua
 #: ink/reader/inkview.lua
 #: ink/view/cards.lua
@@ -1998,6 +2110,10 @@ msgstr "Διαγραφή παλιών αποσπασμάτων"
 msgid "Delete page"
 msgstr "Διαγραφή σελίδας"
 
+#: ink/annot/browser.lua
+msgid "Delete the annotation"
+msgstr "Διαγραφή της σημείωσης"
+
 #: ink/view/menus.lua
 #, lua-format
 msgid "Delete the brush “%s”?"
@@ -2012,6 +2128,10 @@ msgstr "Διαγραφή του προτύπου «%s»;"
 #, lua-format
 msgid "Delete these %d pages?"
 msgstr "Διαγραφή αυτών των %d σελίδων;"
+
+#: ink/annot/browser.lua
+msgid "Delete this annotation? Its ink is removed from the book's pages."
+msgstr "Να διαγραφεί αυτή η σημείωση; Το μελάνι της αφαιρείται από τις σελίδες του βιβλίου."
 
 #: ink/view/cards.lua
 msgid "Delete this card?"
@@ -2101,6 +2221,15 @@ msgstr "Αποσυνδεθείτε και συνδεθείτε ξανά, και 
 msgid "Do you also want to keep the notebooks as they are now?"
 msgstr "Θέλετε να κρατήσετε και τα σημειωματάρια όπως είναι τώρα;"
 
+#: ink/reader/notesview.lua
+msgid "Document"
+msgstr "Έγγραφο"
+
+#: ink/reader/notesview.lua
+#, lua-format
+msgid "Document: %s"
+msgstr "Έγγραφο: %s"
+
 #: ink/view/receive.lua
 msgid "Don't ask again"
 msgstr "Να μην ξαναρωτήσει"
@@ -2127,6 +2256,7 @@ msgstr "Να μην εμφανιστεί ξανά"
 #: ink/view/images.lua
 #: ink/view/layers.lua
 #: ink/view/library.lua
+#: ink/view/live.lua
 #: ink/view/menus.lua
 #: ink/view/overview.lua
 #: ink/view/paper.lua
@@ -2182,6 +2312,10 @@ msgstr "Σύρετε ένα πλαίσιο γύρω από το τμήμα πο�
 #: ink/cards/ui/cover.lua
 msgid "Drag over what to hide. Tap a part to take it away."
 msgstr "Σύρετε πάνω σε ό,τι θέλετε να κρύψετε. Πατήστε ένα μέρος για να το αφαιρέσετε."
+
+#: ink/reader/notesview.lua
+msgid "Drag the bar between the parts to change their sizes."
+msgstr "Σύρε τη γραμμή ανάμεσα στα μέρη για να αλλάξεις το μέγεθός τους."
 
 #: ink/guide.lua
 msgid "Drag the ring above an open text box to turn it to any angle, or pick Reads down or Reads up in Format, Paragraph, for a book's margins."
@@ -2377,9 +2511,12 @@ msgid "Enter the details"
 msgstr "Εισαγωγή στοιχείων"
 
 #: ink/board/sheets.lua
-#: ink/reader/notesview.lua
 msgid "Equal halves"
 msgstr "Ίσα μισά"
+
+#: ink/reader/notesview.lua
+msgid "Equal sizes"
+msgstr "Ίσα μεγέθη"
 
 #: ink/view/toolbar.lua
 msgid "Erase"
@@ -2461,6 +2598,14 @@ msgstr "Όλα είναι ήδη ίδια εδώ και στο cloud."
 #: ink/reader/inkview.lua
 msgid "Everything you drew, wrote and placed on this book goes, on every page. Highlights the highlighter turned into the reader's own stay, and so do the book's notes."
 msgstr "Ό,τι σχεδιάσατε, γράψατε και τοποθετήσατε σε αυτό το βιβλίο φεύγει, σε κάθε σελίδα. Οι επισημάνσεις που ο υπογραμμιστής έκανε δικές του επισημάνσεις του αναγνώστη μένουν, όπως και οι σημειώσεις του βιβλίου."
+
+#: ink/launcher.lua
+msgid "Everything you wrote in your books"
+msgstr "Όλα όσα έγραψες στα βιβλία σου"
+
+#: main.lua
+msgid "Everything you wrote, drew and stuck on this book's pages, as cards that show the ink itself, by chapter. Find them by kind, pen colour or the book's words they are on, and tap one to go there."
+msgstr "Ό,τι έγραψες, σχεδίασες και κόλλησες στις σελίδες αυτού του βιβλίου, ως κάρτες που δείχνουν το ίδιο το μελάνι, ανά κεφάλαιο. Βρες τες κατά είδος, χρώμα πένας ή τις λέξεις του βιβλίου πάνω στις οποίες βρίσκονται, και πάτησε μία για να πας εκεί."
 
 #: ink/reader/roomsui.lua
 msgid "Exact lines"
@@ -2667,6 +2812,18 @@ msgstr "Χρώμα γεμίσματος"
 msgid "Filled shapes and fills: %d"
 msgstr "Γεμισμένα σχήματα και γεμίσματα: %d"
 
+#: ink/launcher.lua
+msgid "Find and go back to what you wrote in this book"
+msgstr "Βρες και γύρνα σε ό,τι έγραψες σε αυτό το βιβλίο"
+
+#: ink/annot/browser.lua
+msgid "Finding the rest of this book's annotations…"
+msgstr "Αναζήτηση των υπόλοιπων σημειώσεων του βιβλίου…"
+
+#: ink/annot/browser.lua
+msgid "Finding this book's annotations…"
+msgstr "Αναζήτηση των σημειώσεων του βιβλίου…"
+
 #: ink/penset.lua
 msgid "Fineliner"
 msgstr "Λεπτός μαρκαδόρος"
@@ -2698,6 +2855,10 @@ msgstr "Πρώτη σελίδα"
 #: main.lua
 msgid "First page on its own"
 msgstr "Η πρώτη σελίδα μόνη της"
+
+#: ink/reader/docpane.lua
+msgid "Fit"
+msgstr "Προσαρμογή"
 
 #: ink/actions.lua
 msgid "Fit the page"
@@ -2949,6 +3110,7 @@ msgstr "Επιχρυσωμένο μπαρόκ"
 msgid "Ginkgo"
 msgstr "Γκίνγκο"
 
+#: ink/reader/docpane.lua
 #: ink/view/notebook.lua
 msgid "Go"
 msgstr "Μετάβαση"
@@ -2992,14 +3154,20 @@ msgstr "Μετάβαση στη σελίδα"
 msgid "Go to page %s"
 msgstr "Μετάβαση στη σελίδα %s"
 
+#: ink/reader/docpane.lua
 #: ink/view/notebook.lua
 #, lua-format
 msgid "Go to page (1–%d)"
 msgstr "Μετάβαση στη σελίδα (1–%d)"
 
+#: ink/reader/docpane.lua
 #: ink/view/notebook.lua
 msgid "Go to page…"
 msgstr "Μετάβαση στη σελίδα…"
+
+#: ink/annot/browser.lua
+msgid "Go to the annotation"
+msgstr "Μετάβαση στη σημείωση"
 
 #: ink/actions.lua
 #: ink/view/notebook.lua
@@ -3026,12 +3194,14 @@ msgstr "Νερά"
 msgid "Graphite"
 msgstr "Γραφίτης"
 
+#: ink/annot/browser.lua
 #: ink/folderlook.lua
 #: ink/palette.lua
 #: ink/view/cards.lua
 msgid "Green"
 msgstr "Πράσινο"
 
+#: ink/annot/browser.lua
 #: ink/palette.lua
 msgid "Grey"
 msgstr "Γκρι"
@@ -3065,6 +3235,7 @@ msgstr "Αψίδα φωτοστέφανου"
 msgid "Hammered copper"
 msgstr "Σφυρήλατος χαλκός"
 
+#: ink/annot/browser.lua
 #: ink/view/notebook.lua
 #: ink/view/settings.lua
 msgid "Handwriting"
@@ -3162,6 +3333,10 @@ msgstr "Υπογραμμιστής"
 #: ink/reader/inkview.lua
 msgid "Highlighter snaps to the text"
 msgstr "Ο υπογραμμιστής προσαρμόζεται στο κείμενο"
+
+#: ink/annot/browser.lua
+msgid "Highlights"
+msgstr "Επισημάνσεις"
 
 #: ink/view/textformat.lua
 msgid "Hold a colour you added to remove it."
@@ -3354,6 +3529,18 @@ msgstr "Το Ink Away %1 εγκαταστάθηκε. Επανεκκινήστε 
 msgid "Ink Away (drawing canvas)"
 msgstr "Ink Away (καμβάς σχεδίασης)"
 
+#: main.lua
+msgid "Ink Away annotations"
+msgstr "Σημειώσεις Ink Away"
+
+#: ink/reader/book.lua
+msgid "Ink Away could not read all of this book's annotations. A copy of the file is kept in:"
+msgstr "Το Ink Away δεν μπόρεσε να διαβάσει όλες τις σημειώσεις αυτού του βιβλίου. Ένα αντίγραφο του αρχείου φυλάσσεται στο:"
+
+#: ink/reader/book.lua
+msgid "Ink Away could not save this book's annotations. The copy saved before is unchanged."
+msgstr "Το Ink Away δεν μπόρεσε να αποθηκεύσει τις σημειώσεις αυτού του βιβλίου. Το αντίγραφο που είχε αποθηκευτεί πριν δεν άλλαξε."
+
 #: ink/reader/book.lua
 msgid "Ink Away could not save this book's ink: its folder can't be written to."
 msgstr "Το Ink Away δεν μπόρεσε να αποθηκεύσει το μελάνι αυτού του βιβλίου: δεν γίνεται εγγραφή στον φάκελό του."
@@ -3396,8 +3583,16 @@ msgid "Ink Away's icon in this bar opens a quick menu from any screen. It shows 
 msgstr "Το εικονίδιο του Ink Away σε αυτή τη γραμμή ανοίγει ένα γρήγορο μενού από οποιαδήποτε οθόνη. Εμφανίζεται την επόμενη φορά που θα ανοίξει το μενού."
 
 #: main.lua
+msgid "Ink Away: a document beside the book"
+msgstr "Ink Away: ένα έγγραφο δίπλα στο βιβλίο"
+
+#: main.lua
 msgid "Ink Away: annotate the book"
 msgstr "Ink Away: σχολιασμός του βιβλίου"
+
+#: main.lua
+msgid "Ink Away: annotations (this book's, or every book's)"
+msgstr "Ink Away: σημειώσεις (αυτού του βιβλίου ή όλων)"
 
 #: main.lua
 msgid "Ink Away: book notes (Ink Away outside a book)"
@@ -3426,6 +3621,22 @@ msgstr "Ink Away: ο πίνακας του βιβλίου"
 #: ink/sync/areas.lua
 msgid "Ink on book pages"
 msgstr "Μελάνι σε σελίδες βιβλίων"
+
+#: ink/annot/browser.lua
+msgid "Ink only"
+msgstr "Μόνο μελάνι"
+
+#: ink/annot/browser.lua
+msgid "Ink only: just your ink. Opens at once."
+msgstr "Μόνο μελάνι: μόνο το μελάνι σου. Ανοίγει αμέσως."
+
+#: ink/annot/browser.lua
+msgid "Ink over the book"
+msgstr "Μελάνι πάνω στο βιβλίο"
+
+#: ink/annot/browser.lua
+msgid "Ink over the book: your ink on its page (a small picture kept for each)."
+msgstr "Μελάνι πάνω στο βιβλίο: το μελάνι σου στη σελίδα του (κρατιέται μια μικρή εικόνα για καθένα)."
 
 #: ink/view/pencase.lua
 msgid "Ink shows with the Boox's fast black-and-white refresh as you write, and settles into grey and colour when the pen rests."
@@ -3622,6 +3833,11 @@ msgstr "Διατηρήστε τα σημειωματάρια και τα σχέ�
 msgid "Keep your notebooks the same on all your readers, through your own cloud account."
 msgstr "Διατηρήστε τα σημειωματάριά σας ίδια σε όλες τις συσκευές σας, μέσω του δικού σας λογαριασμού cloud."
 
+#: ink/view/live.lua
+#, lua-format
+msgid "Keeps going while you draw. Stops when Ink Away closes or after %d minutes with nobody watching. Use a Wi-Fi you trust."
+msgstr "Συνεχίζει όσο σχεδιάζετε. Σταματά όταν κλείσει το Ink Away ή μετά από %d λεπτά χωρίς κανέναν να παρακολουθεί. Χρησιμοποιήστε Wi-Fi που εμπιστεύεστε."
+
 #: ink/view/ocrapi.lua
 msgid "Key"
 msgstr "Κλειδί"
@@ -3654,6 +3870,10 @@ msgstr "Ετικέτες"
 #: ink/view/settings.lua
 msgid "Landscape"
 msgstr "Οριζόντια"
+
+#: ink/reader/docpane.lua
+msgid "Larger"
+msgstr "Μεγαλύτερα"
 
 #: ink/view/settings.lua
 msgid "Larger pages for drawings that need the room: zoom in to work on them. Every page of the notebook changes, except those given a size of their own from the page menu. Nothing is erased when pages are made smaller again."
@@ -3881,6 +4101,32 @@ msgstr "Σύνδεσμοι"
 msgid "List"
 msgstr "Λίστα"
 
+#: ink/view/live.lua
+msgid "Live on a computer"
+msgstr "Ζωντανά σε υπολογιστή"
+
+#: ink/view/document.lua
+#: ink/view/export.lua
+msgid "Live on a computer (Wi-Fi)…"
+msgstr "Ζωντανά σε υπολογιστή (Wi-Fi)…"
+
+#: ink/view/live.lua
+msgid "Live on a computer stopped"
+msgstr "Η ζωντανή προβολή σε υπολογιστή σταμάτησε"
+
+#: ink/view/share.lua
+msgid "Live on a computer stopped: Wi-Fi is off"
+msgstr "Η ζωντανή προβολή σε υπολογιστή σταμάτησε: το Wi-Fi είναι κλειστό"
+
+#: ink/view/live.lua
+#, lua-format
+msgid "Live on a computer stopped: nobody watched for %d minutes"
+msgstr "Η ζωντανή προβολή σε υπολογιστή σταμάτησε: κανείς δεν παρακολούθησε για %d λεπτά"
+
+#: ink/view/document.lua
+msgid "Live on a computer: on"
+msgstr "Ζωντανά σε υπολογιστή: ενεργό"
+
 #: ink/view/imagebrowser.lua
 #, lua-format
 msgid "Loading images… %d/%d"
@@ -3978,6 +4224,7 @@ msgid "Make a copy"
 msgstr "Δημιουργία αντιγράφου"
 
 #: ink/guide.lua
+#: ink/reader/capture.lua
 #: ink/view/cards.lua
 #: ink/view/selection.lua
 msgid "Make card"
@@ -4013,6 +4260,10 @@ msgstr "Μόνο χειροκίνητα"
 #: ink/sync/errors.lua
 msgid "Many files seem to be missing"
 msgstr "Πολλά αρχεία φαίνεται να λείπουν"
+
+#: ink/view/pagekeys.lua
+msgid "Many page turners and camera remotes send a volume key."
+msgstr "Πολλά τηλεχειριστήρια σελίδων και κάμερας στέλνουν πλήκτρο έντασης."
 
 #: ink/view/settings.lua
 msgid "Map while panning"
@@ -4144,6 +4395,10 @@ msgstr "Μετακίνηση κάτω"
 msgid "Move here"
 msgstr "Μετακίνηση εδώ"
 
+#: ink/reader/notesview.lua
+msgid "Move it left"
+msgstr "Μετακίνηση αριστερά"
+
 #: ink/view/pencase.lua
 msgid "Move left"
 msgstr "Μετακίνηση αριστερά"
@@ -4226,6 +4481,7 @@ msgid "Moved to “%s”"
 msgstr "Μετακινήθηκε στο «%s»"
 
 #: ink/cards/ui/cover.lua
+#, lua-format
 msgid "Moved, this part takes group %d's memory."
 msgstr "Μετακινημένο, αυτό το μέρος παίρνει τη μνήμη της ομάδας %d."
 
@@ -4383,6 +4639,10 @@ msgstr "Επόμενο"
 msgid "Next page"
 msgstr "Επόμενη σελίδα"
 
+#: ink/reader/notesview.lua
+msgid "Next to the notes"
+msgstr "Δίπλα στις σημειώσεις"
+
 #: ink/sync/providers/webdav.lua
 msgid "Nextcloud, ownCloud, a NAS or any WebDAV server. Ink Away keeps its notebooks in an \"Ink Away\" folder there."
 msgstr "Nextcloud, ownCloud, ένα NAS ή οποιοσδήποτε διακομιστής WebDAV. Το Ink Away κρατά τα σημειωματάριά του εκεί σε έναν φάκελο \"Ink Away\"."
@@ -4394,6 +4654,18 @@ msgstr "Γωνία πένας"
 #: ink/view/notebook.lua
 msgid "No PDFs or folders here."
 msgstr "Δεν υπάρχουν PDF ή φάκελοι εδώ."
+
+#: ink/annot/browser.lua
+msgid "No annotations in this book yet. Write on its pages with Ink Away's pen, and they show here."
+msgstr "Δεν υπάρχουν ακόμη σημειώσεις σε αυτό το βιβλίο. Γράψε στις σελίδες του με την πένα του Ink Away και θα εμφανιστούν εδώ."
+
+#: ink/annot/browser.lua
+msgid "No annotations match."
+msgstr "Καμία σημείωση δεν ταιριάζει."
+
+#: ink/annot/browser.lua
+msgid "No annotations yet. Write on a book's pages with Ink Away's pen, and they show here, book by book."
+msgstr "Δεν υπάρχουν ακόμη σημειώσεις. Γράψε στις σελίδες ενός βιβλίου με την πένα του Ink Away και θα εμφανιστούν εδώ, βιβλίο προς βιβλίο."
 
 #: ink/view/sync.lua
 msgid "No camera? Open this address in any browser:"
@@ -4411,6 +4683,10 @@ msgstr "Δεν υπάρχουν κάρτες εδώ."
 msgid "No cards yet. Tap + Card to write one."
 msgstr "Δεν υπάρχουν ακόμη κάρτες. Πατήστε + Κάρτα για να γράψετε μία."
 
+#: ink/annot/browser.lua
+msgid "No chapter"
+msgstr "Χωρίς κεφάλαιο"
+
 #: ink/view/overview.lua
 msgid "No colour"
 msgstr "Χωρίς χρώμα"
@@ -4426,6 +4702,10 @@ msgstr "Καμία σύνδεση"
 #: ink/cards/ui/home.lua
 msgid "No decks here."
 msgstr "Δεν υπάρχουν τράπουλες εδώ."
+
+#: ink/reader/docpane.lua
+msgid "No documents here."
+msgstr "Δεν υπάρχουν έγγραφα εδώ."
 
 #: ink/view/dialogs.lua
 msgid "No files or folders here."
@@ -4648,6 +4928,7 @@ msgstr "Σημειωματάρια που άλλαξαν σε δύο συσκε�
 msgid "Notebooks on this reader and in the cloud stay as they are. This reader stops syncing. You can connect again at any time."
 msgstr "Τα σημειωματάρια σε αυτή τη συσκευή και στο cloud μένουν όπως είναι. Αυτή η συσκευή σταματά να συγχρονίζεται. Μπορείτε να συνδεθείτε ξανά οποιαδήποτε στιγμή."
 
+#: ink/reader/notesview.lua
 #: ink/view/stickers.lua
 msgid "Notes"
 msgstr "Σημειώσεις"
@@ -4806,6 +5087,10 @@ msgstr "Απενεργοποιημένο, η γραμμή εργαλείων μ�
 msgid "Off: colour ink shows black until the pen rests, which reads more clearly on some colour e-ink screens."
 msgstr "Ανενεργό: το έγχρωμο μελάνι φαίνεται μαύρο μέχρι να ησυχάσει το στυλό, κάτι που διαβάζεται πιο καθαρά σε ορισμένες έγχρωμες οθόνες e-ink."
 
+#: ink/view/live.lua
+msgid "Off: each stroke shows once the pen lifts, which keeps drawing quickest."
+msgstr "Απενεργοποιημένο: κάθε γραμμή εμφανίζεται μόλις σηκωθεί η γραφίδα, ώστε το σχέδιο να μένει όσο πιο γρήγορο γίνεται."
+
 #: ink/view/pencase.lua
 msgid "On Android, palm rejection needs a KOReader newer than 2026.07.1 (a nightly build from August 2026 or later). Earlier versions report the pen as a finger, so Ink Away can't tell it from your hand. Your pen draws as it is."
 msgstr "Στο Android, η απόρριψη παλάμης χρειάζεται KOReader νεότερο από το 2026.07.1 (νυχτερινή έκδοση Αυγούστου 2026 ή μεταγενέστερη). Οι παλαιότερες εκδόσεις αναφέρουν το στυλό ως δάχτυλο, οπότε το Ink Away δεν μπορεί να το ξεχωρίσει από το χέρι σας. Το στυλό σας σχεδιάζει όπως είναι."
@@ -4922,6 +5207,10 @@ msgstr "Άνοιγμα του πίνακα"
 msgid "Open the book"
 msgstr "Άνοιγμα του βιβλίου"
 
+#: ink/annot/browser.lua
+msgid "Open the handwritten note"
+msgstr "Άνοιγμα χειρόγραφης σημείωσης"
+
 #: ink/view/sync.lua
 msgid "Open the sign-in page"
 msgstr "Άνοιγμα της σελίδας σύνδεσης"
@@ -4929,6 +5218,14 @@ msgstr "Άνοιγμα της σελίδας σύνδεσης"
 #: ink/welcome.lua
 msgid "Open them from the reader menu: Tools, Ink Away. Or give them a gesture in Settings, Taps and gestures, Gesture manager: the actions are “Ink Away: annotate the book” and “Ink Away: book notes”."
 msgstr "Ανοίξτε τα από το μενού του αναγνώστη: Εργαλεία, Ink Away. Ή δώστε τους χειρονομία στις Ρυθμίσεις, Πατήματα και χειρονομίες, Διαχειριστής χειρονομιών: οι ενέργειες είναι «Ink Away: σχολιασμός του βιβλίου» και «Ink Away: σημειώσεις βιβλίου»."
+
+#: ink/view/live.lua
+msgid "Open this on a computer on the same Wi-Fi to show your page live, in a call or a recording:"
+msgstr "Ανοίξτε το σε έναν υπολογιστή στο ίδιο Wi-Fi για να δείξετε τη σελίδα σας ζωντανά, σε μια κλήση ή μια εγγραφή:"
+
+#: ink/reader/docpane.lua
+msgid "Open with the book"
+msgstr "Άνοιγμα μαζί με το βιβλίο"
 
 #: ink/board/sheets.lua
 #, lua-format
@@ -4951,6 +5248,7 @@ msgstr "Openverse"
 msgid "Or turn the box to any angle with the ring above it."
 msgstr "Ή περιστρέψτε το πλαίσιο σε οποιαδήποτε γωνία με τον δακτύλιο από πάνω του."
 
+#: ink/annot/browser.lua
 #: ink/folderlook.lua
 #: ink/palette.lua
 #: ink/view/cards.lua
@@ -4990,6 +5288,10 @@ msgstr "Εκτός βιβλίου, το %1 ανοίγει το Ink Away."
 #: ink/welcome.lua
 msgid "Outside a book, it opens Ink Away."
 msgstr "Εκτός βιβλίου, ανοίγει το Ink Away."
+
+#: ink/reader/inkview.lua
+msgid "Over text it makes a real highlight; elsewhere it stays ink."
+msgstr "Πάνω σε κείμενο γίνεται επισήμανση· αλλού μένει μελάνι."
 
 #: ink/guide.lua
 #: ink/view/export.lua
@@ -5061,6 +5363,10 @@ msgstr "Ύψος σελίδας"
 msgid "Page numbers"
 msgstr "Αριθμοί σελίδων"
 
+#: ink/reader/notesview.lua
+msgid "Page orientation"
+msgstr "Προσανατολισμός σελίδας"
+
 #: ink/view/export.lua
 #, lua-format
 msgid "Page range (1–%d), e.g. 3-8"
@@ -5087,6 +5393,7 @@ msgstr "Κουμπί αλλαγής σελίδας μπροστά"
 msgid "Page turn buttons"
 msgstr "Κουμπιά αλλαγής σελίδας"
 
+#: ink/reader/docpane.lua
 #: ink/view/notebook.lua
 #: ink/view/settings.lua
 msgid "Page width"
@@ -5364,6 +5671,7 @@ msgstr "Εικόνα στα πλάγια"
 msgid "Picture or PDF is missing"
 msgstr "Λείπει εικόνα ή PDF"
 
+#: ink/annot/browser.lua
 #: ink/guide.lua
 #: ink/view/export.lua
 msgid "Pictures"
@@ -5391,6 +5699,7 @@ msgstr "Καρφίτσωμα σε αυτή τη σελίδα"
 msgid "Pinch to zoom, and drag with two fingers to move around the page."
 msgstr "Τσιμπήστε για ζουμ και σύρετε με δύο δάχτυλα για να κινηθείτε στη σελίδα."
 
+#: ink/annot/browser.lua
 #: ink/folderlook.lua
 #: ink/palette.lua
 #: ink/view/cards.lua
@@ -5421,6 +5730,10 @@ msgstr "Παπαρούνα"
 #: ink/view/settings.lua
 msgid "Portrait"
 msgstr "Κάθετη"
+
+#: ink/annot/browser.lua
+msgid "Post-its"
+msgstr "Αυτοκόλλητα χαρτάκια"
 
 #: ink/view/share.lua
 #, lua-format
@@ -5462,6 +5775,7 @@ msgstr "Προστασία κειμένου από τη γόμα"
 msgid "Protect text from eraser and Erase pictures, in the eraser's menu, decide what it may take."
 msgstr "Η Προστασία κειμένου από τη γόμα και το Σβήσιμο εικόνων, στο μενού της γόμας, αποφασίζουν τι μπορεί να πάρει."
 
+#: ink/annot/browser.lua
 #: ink/folderlook.lua
 #: ink/palette.lua
 #: ink/view/cards.lua
@@ -5562,6 +5876,7 @@ msgstr "Λήψη του %s: %s από %s"
 msgid "Recovered"
 msgstr "Ανακτήθηκε"
 
+#: ink/annot/browser.lua
 #: ink/folderlook.lua
 #: ink/framecover.lua
 #: ink/palette.lua
@@ -5693,6 +6008,10 @@ msgstr "Το αποθετήριο δεν βρέθηκε"
 msgid "Reset colours"
 msgstr "Επαναφορά χρωμάτων"
 
+#: ink/annot/browser.lua
+msgid "Reset filters"
+msgstr "Επαναφορά φίλτρων"
+
 #: ink/view/updates.lua
 msgid "Restart KOReader"
 msgstr "Επανεκκίνηση του KOReader"
@@ -5741,6 +6060,10 @@ msgstr "Επανάληψη τώρα"
 #: ink/view/textformat.lua
 msgid "Right"
 msgstr "Δεξιά"
+
+#: ink/view/pagekeys.lua
+msgid "Right and Down go forward, Left and Up go back. While you type in a text box, they move in the text."
+msgstr "Δεξί και Κάτω πάνε μπροστά, Αριστερό και Πάνω πίσω. Όταν γράφετε σε πλαίσιο κειμένου, κινούνται μέσα στο κείμενο."
 
 #: ink/reader/roomtool.lua
 msgid "Room"
@@ -5921,6 +6244,7 @@ msgstr "Οθόνη"
 msgid "Screen clips"
 msgstr "Αποσπάσματα σελίδας"
 
+#: ink/annot/browser.lua
 #: ink/guide.lua
 #: ink/view/imagebrowser.lua
 #: ink/view/library.lua
@@ -5940,6 +6264,10 @@ msgstr "Αναζήτηση online"
 #: ink/view/search.lua
 msgid "Search stopped."
 msgstr "Η αναζήτηση σταμάτησε."
+
+#: ink/annot/browser.lua
+msgid "Search your annotations"
+msgstr "Αναζήτηση στις σημειώσεις"
 
 #: ink/view/search.lua
 msgid "Searching"
@@ -6138,6 +6466,14 @@ msgstr "Εμφάνιση μελανιού κατά την ανάγνωση"
 msgid "Show me"
 msgstr "Δείξε μου"
 
+#: ink/reader/notesview.lua
+msgid "Show notes in a window"
+msgstr "Σημειώσεις σε παράθυρο"
+
+#: ink/view/live.lua
+msgid "Show strokes as you draw"
+msgstr "Εμφάνιση γραμμών κατά τη σχεδίαση"
+
 #: ink/view/menus.lua
 msgid "Show the eraser while erasing"
 msgstr "Εμφάνιση της γόμας κατά το σβήσιμο"
@@ -6154,6 +6490,10 @@ msgstr "Εμφάνιση στη βιβλιοθήκη"
 msgid "Shown in the names of conflict copies, so you can tell which reader a version came from."
 msgstr "Εμφανίζεται στα ονόματα των αντιγράφων σύγκρουσης, ώστε να ξέρετε από ποια συσκευή προήλθε μια έκδοση."
 
+#: ink/reader/notesview.lua
+msgid "Shown with the book"
+msgstr "Εμφανίζεται με το βιβλίο"
+
 #: ink/guide.lua
 msgid "Shows how your pen, its buttons and your hand arrive. Handy in a bug report."
 msgstr "Δείχνει πώς φτάνουν το στυλό σας, τα κουμπιά του και το χέρι σας. Χρήσιμο σε αναφορά σφάλματος."
@@ -6161,6 +6501,11 @@ msgstr "Δείχνει πώς φτάνουν το στυλό σας, τα κου
 #: main.lua
 msgid "Shows two pages next to each other, as a printed book falls open, also for a PDF whose pages are all single ones. Your ink stays on the page you drew it on. A page wider than tall is shown alone. This uses the page view, and switches to it."
 msgstr "Δείχνει δύο σελίδες τη μία δίπλα στην άλλη, όπως ένα ανοιχτό τυπωμένο βιβλίο, ακόμη και σε PDF με μόνο μονές σελίδες. Το μελάνι σας μένει στη σελίδα όπου το σχεδιάσατε. Μια σελίδα πιο φαρδιά από ό,τι ψηλή εμφανίζεται μόνη της. Χρησιμοποιεί την προβολή σελίδας και αλλάζει σε αυτήν."
+
+#: ink/reader/inkview.lua
+#: ink/view/settings.lua
+msgid "Shows what you'll highlight. Off is faster on slow readers."
+msgstr "Δείχνει τι θα επισημάνεις. Κλειστό, πιο γρήγορο σε αργές συσκευές."
 
 #: ink/actions.lua
 msgid "Side button"
@@ -6193,6 +6538,10 @@ msgstr "Μέγεθος"
 msgid "Size of this page"
 msgstr "Μέγεθος αυτής της σελίδας"
 
+#: ink/reader/inkview.lua
+msgid "Sized to the book's margin, clear of the text. Not for PDFs."
+msgstr "Στο πλάτος του περιθωρίου, μακριά από το κείμενο. Όχι για PDF."
+
 #: ink/view/notebook.lua
 msgid "Size…"
 msgstr "Μέγεθος…"
@@ -6209,6 +6558,10 @@ msgstr "Σχιστόλιθος"
 #: ink/reader/roomsui.lua
 msgid "Slower than ordinary rooms: when a room needs a line without a mark yet, the book is loaded again, which takes a while in a big book."
 msgstr "Πιο αργό από τους απλούς χώρους: όταν ένας χώρος χρειάζεται μια γραμμή που δεν έχει ακόμη σημάδι, το βιβλίο φορτώνεται ξανά, κάτι που αργεί σε ένα μεγάλο βιβλίο."
+
+#: ink/reader/docpane.lua
+msgid "Smaller"
+msgstr "Μικρότερα"
 
 #: ink/view/pencase.lua
 msgid "Smooths shaky lines. Higher values steady the stroke but trail your finger slightly."
@@ -6239,9 +6592,17 @@ msgstr "Προσκόλληση στο πλέγμα"
 msgid "Soft edge"
 msgstr "Απαλή άκρη"
 
+#: ink/annot/browser.lua
+msgid "Some books have ink not listed yet. Open them once to list it."
+msgstr "Μερικά βιβλία έχουν μελάνι που δεν έχει καταγραφεί ακόμη. Άνοιξέ τα μία φορά για να καταγραφεί."
+
 #: ink/view/exportbook.lua
 msgid "Some items can't stay editable"
 msgstr "Ορισμένα στοιχεία δεν μπορούν να παραμείνουν επεξεργάσιμα"
+
+#: ink/annot/browser.lua
+msgid "Some of this book's ink is not listed yet. Open the book once to list it."
+msgstr "Μέρος του μελανιού αυτού του βιβλίου δεν έχει καταγραφεί ακόμη. Άνοιξε το βιβλίο μία φορά για να καταγραφεί."
 
 #: ink/view/exportbook.lua
 msgid "Some pages could not be kept as pictures in this PDF, so the items on them were left out."
@@ -6293,6 +6654,14 @@ msgstr "Χώρος δεξιά, δίπλα στις παραγράφους που
 #: ink/reader/notesview.lua
 msgid "Split screen"
 msgstr "Διαχωρισμός οθόνης"
+
+#: ink/reader/docpane.lua
+msgid "Split screen settings…"
+msgstr "Ρυθμίσεις διαχωρισμού οθόνης…"
+
+#: main.lua
+msgid "Split screen: a document beside the book"
+msgstr "Διαχωρισμός οθόνης: ένα έγγραφο δίπλα στο βιβλίο"
 
 #: main.lua
 msgid "Split screen: notes beside the book"
@@ -6374,6 +6743,7 @@ msgstr "Ξεκινά έναν συγχρονισμό στο παρασκήνιο
 msgid "Sticker options"
 msgstr "Επιλογές αυτοκόλλητων"
 
+#: ink/annot/browser.lua
 #: ink/board/sheets.lua
 #: ink/guide.lua
 #: ink/view/images.lua
@@ -6428,6 +6798,10 @@ msgstr "Να διακοπεί η εξαγωγή; Το αρχείο δεν θα �
 #: ink/view/exportbook.lua
 msgid "Stop exporting? The images saved so far will be deleted."
 msgstr "Να διακοπεί η εξαγωγή; Οι εικόνες που έχουν αποθηκευτεί μέχρι τώρα θα διαγραφούν."
+
+#: ink/view/live.lua
+msgid "Stop live"
+msgstr "Διακοπή ζωντανής προβολής"
 
 #: ink/view/dialogs.lua
 msgid "Stop now?"
@@ -6665,6 +7039,7 @@ msgstr "Πάτημα: %1"
 msgid "Tape"
 msgstr "Ταινία"
 
+#: ink/annot/browser.lua
 #: ink/coverpicker.lua
 #: ink/folderlook.lua
 #: ink/view/cards.lua
@@ -6685,6 +7060,7 @@ msgstr "Όνομα προτύπου"
 msgid "Test pen and touch"
 msgstr "Δοκιμή στυλό και αφής"
 
+#: ink/annot/browser.lua
 #: ink/guide.lua
 #: ink/view/menus.lua
 #: ink/view/textformat.lua
@@ -6700,6 +7076,10 @@ msgstr "Κείμενο και εικόνες"
 #, lua-format
 msgid "Text boxes: %d"
 msgstr "Πλαίσια κειμένου: %d"
+
+#: ink/reader/docpane.lua
+msgid "Text size"
+msgstr "Μέγεθος κειμένου"
 
 #: ink/cards/fill.lua
 msgid "That card has its answer already."
@@ -6770,6 +7150,10 @@ msgstr "Τα PDF και οι εικόνες που φέρατε στο Ink Away.
 msgid "The address does not lead to a WebDAV folder Ink Away can use."
 msgstr "Η διεύθυνση δεν οδηγεί σε φάκελο WebDAV που μπορεί να χρησιμοποιήσει το Ink Away."
 
+#: ink/annot/browser.lua
+msgid "The annotation could not be deleted."
+msgstr "Η σημείωση δεν μπόρεσε να διαγραφεί."
+
 #: ink/view/trash.lua
 #, lua-format
 msgid "The annotations of %s are back where the book was. They show again when the book is back in that place."
@@ -6791,6 +7175,10 @@ msgstr ""
 #: ink/board/sheets.lua
 msgid "The board is large, so small words may be hard to read in it. A PDF keeps them clear."
 msgstr "Ο πίνακας είναι μεγάλος, οπότε οι μικρές λέξεις ίσως διαβάζονται δύσκολα. Ένα PDF τις κρατά καθαρές."
+
+#: ink/launcher.lua
+msgid "The book and its notes on one screen"
+msgstr "Το βιβλίο και οι σημειώσεις του σε μία οθόνη"
 
 #: ink/reader/roomsui.lua
 msgid "The book could not be put back."
@@ -7005,6 +7393,10 @@ msgstr "Οι σελίδες αποθηκεύονται ως εικόνες με 
 msgid "The paragraph at its top began on the page before, so the room starts where the next one does."
 msgstr "Η παράγραφος στην κορυφή του ξεκίνησε στην προηγούμενη σελίδα, οπότε ο χώρος ξεκινά εκεί που ξεκινά η επόμενη."
 
+#: ink/reader/notesview.lua
+msgid "The pen can write on the book when it is on the left or at the top. Move the book to the left?"
+msgstr "Η πένα γράφει στο βιβλίο όταν είναι αριστερά ή επάνω. Να μετακινηθεί το βιβλίο αριστερά;"
+
 #: ink/view/pencase.lua
 msgid "The pen in hand is not one of your pens: + keeps it as a new one."
 msgstr "Το στυλό στο χέρι δεν είναι ένα από τα στυλό σας: το + το κρατά ως νέο."
@@ -7028,6 +7420,10 @@ msgstr "Η συσκευή δεν μπόρεσε να κάνει ασφαλή σ�
 #: ink/sync/errors.lua
 msgid "The reader could not reach the cloud."
 msgstr "Η συσκευή δεν μπόρεσε να φτάσει στο cloud."
+
+#: ink/view/gestures.lua
+msgid "The reader's own buttons, a keyboard's Page Up and Page Down, or a Bluetooth page turner."
+msgstr "Τα κουμπιά της συσκευής, τα Page Up και Page Down ενός πληκτρολογίου ή ένα Bluetooth τηλεχειριστήριο σελίδων."
 
 #: ink/view/ocrapi.lua
 msgid "The recognition preview could not be opened. Your handwriting was kept."
@@ -7205,6 +7601,10 @@ msgstr "Μένουν στη σειρά τους, η πρώτη σε αυτή τ�
 msgid "Thirds"
 msgstr "Τρίτα"
 
+#: ink/annot/browser.lua
+msgid "This book"
+msgstr "Αυτό το βιβλίο"
+
 #: ink/board/view.lua
 msgid "This book can't be shown beside its board."
 msgstr "Αυτό το βιβλίο δεν μπορεί να εμφανιστεί δίπλα στον πίνακά του."
@@ -7213,6 +7613,10 @@ msgstr "Αυτό το βιβλίο δεν μπορεί να εμφανιστεί
 msgid "This book can't be shown beside its notes."
 msgstr "Αυτό το βιβλίο δεν μπορεί να εμφανιστεί δίπλα στις σημειώσεις του."
 
+#: main.lua
+msgid "This book's annotations"
+msgstr "Οι σημειώσεις του βιβλίου"
+
 #: ink/reader/inkview.lua
 msgid "This book's annotations wait in Ink Away's trash for 30 days. To put them back: Ink Away's library, its menu, Trash."
 msgstr "Οι σημειώσεις αυτού του βιβλίου περιμένουν 30 ημέρες στον κάδο του Ink Away. Για να τις επαναφέρετε: βιβλιοθήκη του Ink Away, το μενού της, Κάδος."
@@ -7220,6 +7624,10 @@ msgstr "Οι σημειώσεις αυτού του βιβλίου περιμέ�
 #: ink/reader/roomsui.lua
 msgid "This book's annotations were saved by a newer Ink Away, so they can't be changed here."
 msgstr "Οι σημειώσεις αυτού του βιβλίου αποθηκεύτηκαν από νεότερο Ink Away, οπότε δεν αλλάζουν εδώ."
+
+#: ink/annot/browser.lua
+msgid "This book's ink is not listed yet. Open the book once to list it."
+msgstr "Το μελάνι αυτού του βιβλίου δεν έχει καταγραφεί ακόμη. Άνοιξε το βιβλίο μία φορά για να καταγραφεί."
 
 #: ink/board/book.lua
 #: ink/reader/book.lua
@@ -7234,6 +7642,10 @@ msgstr "Η σελιδοποίηση αυτού του βιβλίου δεν μπ
 msgid "This book's notes"
 msgstr "Οι σημειώσεις αυτού του βιβλίου"
 
+#: ink/reader/docpane.lua
+msgid "This book, another page"
+msgstr "Αυτό το βιβλίο, άλλη σελίδα"
+
 #: ink/sync/errors.lua
 msgid "This cloud service does not offer that."
 msgstr "Αυτή η υπηρεσία cloud δεν το προσφέρει."
@@ -7242,6 +7654,10 @@ msgstr "Αυτή η υπηρεσία cloud δεν το προσφέρει."
 #, lua-format
 msgid "This copy of Ink Away is not registered with %1 yet. If you made an app of your own at the %1 developer site, enter its details to continue."
 msgstr "Αυτό το αντίγραφο του Ink Away δεν είναι ακόμη καταχωρισμένο στο %1. Αν δημιουργήσατε δική σας εφαρμογή στον ιστότοπο προγραμματιστών του %1, εισαγάγετε τα στοιχεία της για να συνεχίσετε."
+
+#: ink/reader/docpane.lua
+msgid "This document can't be opened beside the book."
+msgstr "Αυτό το έγγραφο δεν μπορεί να ανοίξει δίπλα στο βιβλίο."
 
 #: ink/sync/errors.lua
 msgid "This file is larger than the cloud sync can send."
@@ -7279,10 +7695,12 @@ msgstr "Αυτή η παράγραφος έχει ήδη έναν χώρο. Σχ
 msgid "This passage is not on the board any more."
 msgstr "Αυτό το απόσπασμα δεν είναι πια στον πίνακα."
 
+#: ink/view/live.lua
 #: ink/view/share.lua
 msgid "This reader can't share over Wi-Fi."
 msgstr "Αυτή η συσκευή δεν μπορεί να μοιραστεί μέσω Wi-Fi."
 
+#: ink/view/live.lua
 #: ink/view/share.lua
 msgid "This reader has no address on a network yet. Connect it to Wi-Fi and try again."
 msgstr "Αυτή η συσκευή δεν έχει ακόμη διεύθυνση σε δίκτυο. Συνδέστε την στο Wi-Fi και δοκιμάστε ξανά."
@@ -7370,6 +7788,10 @@ msgstr "Για να καρφιτσώσεις ένα απόσπασμα, επίλ
 msgid "To review"
 msgstr "Για επανάληψη"
 
+#: ink/reader/book.lua
+msgid "To write on the book beside its notes, put the notes on the right or at the bottom (Split screen settings)."
+msgstr "Για να γράψεις στο βιβλίο δίπλα στις σημειώσεις του, βάλε τις σημειώσεις δεξιά ή κάτω (ρυθμίσεις Διαχωρισμού οθόνης)."
+
 #: ink/cards/ui/deckview.lua
 msgid "Today"
 msgstr "Σήμερα"
@@ -7387,9 +7809,12 @@ msgstr "Πάρα πολλά αιτήματα"
 msgid "Toolbar"
 msgstr "Γραμμή εργαλείων"
 
+#: ink/reader/notesview.lua
+msgid "Toolbar position"
+msgstr "Θέση γραμμής εργαλείων"
+
 #: ink/board/sheets.lua
 #: ink/guide.lua
-#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Toolbar side"
 msgstr "Πλευρά γραμμής εργαλείων"
@@ -7687,9 +8112,21 @@ msgstr "Κάθετα"
 msgid "View"
 msgstr "Προβολή"
 
+#: ink/view/pagekeys.lua
+msgid "Volume keys turn pages"
+msgstr "Τα πλήκτρα έντασης γυρίζουν σελίδα"
+
+#: ink/view/pagekeys.lua
+msgid "Volume up is the next page"
+msgstr "Η αύξηση έντασης είναι η επόμενη σελίδα"
+
 #: ink/sync/errors.lua
 msgid "Wait a few minutes. Syncing will carry on by itself."
 msgstr "Περιμένετε λίγα λεπτά. Ο συγχρονισμός θα συνεχιστεί μόνος του."
+
+#: ink/view/live.lua
+msgid "Waiting for a computer…"
+msgstr "Αναμονή για υπολογιστή…"
 
 #: ink/sync/errors.lua
 msgid "Waiting for you"
@@ -7757,6 +8194,10 @@ msgstr "Τι θα συγχρονίζεται"
 msgid "What you draw or write on the pages of a book. KOReader's own highlights are not included."
 msgstr "Ό,τι σχεδιάζετε ή γράφετε στις σελίδες ενός βιβλίου. Οι δικές του επισημάνσεις του KOReader δεν περιλαμβάνονται."
 
+#: ink/view/library.lua
+msgid "What you wrote, drew and stuck on your books' pages, book by book. Find them by kind, pen colour or words, and tap one to open the book there."
+msgstr "Ό,τι έγραψες, σχεδίασες και κόλλησες στις σελίδες των βιβλίων σου, βιβλίο προς βιβλίο. Βρες τα κατά είδος, χρώμα πένας ή λέξεις και πάτησε ένα για να ανοίξει το βιβλίο εκεί."
+
 #: ink/view/updates.lua
 msgid "What's new"
 msgstr "Τι νέο υπάρχει"
@@ -7803,6 +8244,10 @@ msgstr "Λευκό και χρυσό"
 msgid "White sides"
 msgstr "Λευκές πλευρές"
 
+#: ink/reader/docpane.lua
+msgid "Whole page"
+msgstr "Ολόκληρη σελίδα"
+
 #: ink/view/settings.lua
 msgid "Whole page on screen"
 msgstr "Ολόκληρη η σελίδα στην οθόνη"
@@ -7827,6 +8272,15 @@ msgstr "Κρασί"
 msgid "With a double tap also set, a single two-finger tap waits a moment for a second one."
 msgstr "Αν έχει οριστεί και διπλό πάτημα, ένα μονό πάτημα με δύο δάχτυλα περιμένει λίγο για ένα δεύτερο."
 
+#: ink/annot/browser.lua
+msgid "With a note"
+msgstr "Με σημείωση"
+
+#: ink/annot/browser.lua
+msgid "With highlights"
+msgstr "Με επισημάνσεις"
+
+#: ink/annot/browser.lua
 #: ink/view/export.lua
 msgid "With ink"
 msgstr "Με μελάνι"
@@ -7838,6 +8292,10 @@ msgstr "Με το πρόσθετο Bookshelf εγκατεστημένο, απο�
 #: ink/guide.lua
 msgid "With the lasso, tap a shape or picture to pick it out: move, resize, turn or delete it. On a drawing, a hold with Pan does it too."
 msgstr "Με το λάσο, πατήστε ένα σχήμα ή εικόνα για να το επιλέξετε: μετακίνηση, αλλαγή μεγέθους, περιστροφή ή διαγραφή. Σε ένα σχέδιο το ίδιο κάνει και το παρατεταμένο πάτημα με τη Μετακίνηση."
+
+#: ink/annot/browser.lua
+msgid "Words of the book, or a chapter"
+msgstr "Λέξεις του βιβλίου ή ένα κεφάλαιο"
 
 #: ink/penset.lua
 msgid "Write"
@@ -7880,6 +8338,11 @@ msgstr "Γράψτε σε ένα PDF από αυτή τη συσκευή…"
 msgid "Write on a note with the pen or the Text tool, and it moves with the note."
 msgstr "Γράψτε σε μια σημείωση με το στυλό ή το εργαλείο Κείμενο και μετακινείται μαζί της."
 
+#: ink/reader/docpane.lua
+#: ink/reader/notesview.lua
+msgid "Write on the book"
+msgstr "Γράψε πάνω στο βιβλίο"
+
 #: ink/view/cards.lua
 msgid "Write straight into a deck: its paper has the question on the top half and the answer on the bottom half."
 msgstr "Γράψτε απευθείας σε μια τράπουλα: το χαρτί της έχει την ερώτηση στο πάνω μισό και την απάντηση στο κάτω."
@@ -7892,6 +8355,15 @@ msgstr "Γράψτε την απάντηση αργότερα"
 msgid "Write your answer here, then show the answer."
 msgstr "Γράψτε εδώ την απάντησή σας και μετά δείτε την απάντηση."
 
+#: ink/reader/notesview.lua
+msgid "Writing on the book. Same button: back to notes."
+msgstr "Γράφεις στο βιβλίο. Ίδιο κουμπί: πίσω στις σημειώσεις."
+
+#: ink/annot/browser.lua
+msgid "Written with"
+msgstr "Γραμμένο με"
+
+#: ink/annot/browser.lua
 #: ink/folderlook.lua
 #: ink/palette.lua
 #: ink/view/textformat.lua
@@ -7968,12 +8440,12 @@ msgstr "Η δική σας"
 msgid "Zoom"
 msgstr "Μεγέθυνση"
 
-#: ink/reader/notesview.lua
 #: ink/view/settings.lua
 msgid "Zoom and Pan buttons"
 msgstr "Κουμπιά ζουμ και Μετακίνησης"
 
 #: ink/board/sheets.lua
+#: ink/reader/notesview.lua
 msgid "Zoom buttons"
 msgstr "Κουμπιά ζουμ"
 
@@ -8131,6 +8603,11 @@ msgstr "τώρα"
 msgid "off"
 msgstr "ανενεργό"
 
+#: ink/annot/browser.lua
+#, lua-format
+msgid "p. %d"
+msgstr "σ. %d"
+
 #: ink/board/book.lua
 #, lua-format
 msgid "page %s"
@@ -8205,328 +8682,3 @@ msgstr "‹ Τέλος"
 #: ink/reader/hlcolour.lua
 msgid "‹ Start"
 msgstr "‹ Αρχή"
-
-#: ink/reader/book.lua
-msgid "To write on the book beside its notes, put the notes on the right or at the bottom (Split screen settings)."
-msgstr "Για να γράψεις στο βιβλίο δίπλα στις σημειώσεις του, βάλε τις σημειώσεις δεξιά ή κάτω (ρυθμίσεις Διαχωρισμού οθόνης)."
-
-#: ink/actions.lua
-msgid "Add a page"
-msgstr "Προσθήκη σελίδας"
-
-msgid "Another document, or another place in this one, beside the book. Its settings in split screen can show your notes with it."
-msgstr "Ένα άλλο έγγραφο, ή άλλο σημείο αυτού, δίπλα στο βιβλίο. Οι ρυθμίσεις του διαχωρισμού οθόνης μπορούν να δείξουν και τις σημειώσεις σου."
-
-msgid "Browse files…"
-msgstr "Περιήγηση αρχείων…"
-
-msgid "Document"
-msgstr "Έγγραφο"
-
-msgid "Ink Away: a document beside the book"
-msgstr "Ink Away: ένα έγγραφο δίπλα στο βιβλίο"
-
-msgid "No documents here."
-msgstr "Δεν υπάρχουν έγγραφα εδώ."
-
-msgid "Page width"
-msgstr "Πλάτος σελίδας"
-
-msgid "Smaller"
-msgstr "Μικρότερα"
-
-msgid "Split screen settings…"
-msgstr "Ρυθμίσεις διαχωρισμού οθόνης…"
-
-msgid "Split screen: a document beside the book"
-msgstr "Διαχωρισμός οθόνης: ένα έγγραφο δίπλα στο βιβλίο"
-
-msgid "This document can't be opened beside the book."
-msgstr "Αυτό το έγγραφο δεν μπορεί να ανοίξει δίπλα στο βιβλίο."
-
-msgid "Whole page"
-msgstr "Ολόκληρη σελίδα"
-
-msgid "Write on the book"
-msgstr "Γράψε πάνω στο βιβλίο"
-
-msgid "Across the screen"
-msgstr "Σε όλη την οθόνη"
-
-msgid "Book position"
-msgstr "Θέση βιβλίου"
-
-msgid "Both: a document and your notes, one above the other or side by side."
-msgstr "Και τα δύο: ένα έγγραφο και οι σημειώσεις σου, το ένα πάνω από το άλλο ή δίπλα δίπλα."
-
-msgid "Change document…"
-msgstr "Αλλαγή εγγράφου…"
-
-msgid "Close document"
-msgstr "Κλείσιμο εγγράφου"
-
-msgid "Close split screen"
-msgstr "Κλείσιμο διαχωρισμού οθόνης"
-
-msgid "Document: %s"
-msgstr "Έγγραφο: %s"
-
-msgid "Drag the bar between the parts to change their sizes."
-msgstr "Σύρε τη γραμμή ανάμεσα στα μέρη για να αλλάξεις το μέγεθός τους."
-
-msgid "Equal sizes"
-msgstr "Ίσα μεγέθη"
-
-msgid "Fit"
-msgstr "Προσαρμογή"
-
-msgid "Larger"
-msgstr "Μεγαλύτερα"
-
-msgid "Next to the notes"
-msgstr "Δίπλα στις σημειώσεις"
-
-msgid "Page orientation"
-msgstr "Προσανατολισμός σελίδας"
-
-msgid "Show notes in a window"
-msgstr "Σημειώσεις σε παράθυρο"
-
-msgid "Text size"
-msgstr "Μέγεθος κειμένου"
-
-msgid "This book, another page"
-msgstr "Αυτό το βιβλίο, άλλη σελίδα"
-
-msgid "Toolbar position"
-msgstr "Θέση γραμμής εργαλείων"
-
-msgid "%d annotations"
-msgstr "%d σημειώσεις"
-
-msgid "1 annotation"
-msgstr "1 σημείωση"
-
-msgid "All annotations"
-msgstr "Όλες οι σημειώσεις"
-
-msgid "All books"
-msgstr "Όλα τα βιβλία"
-
-msgid "Annotations"
-msgstr "Σημειώσεις"
-
-msgid "Book annotations…"
-msgstr "Σημειώσεις στα βιβλία…"
-
-msgid "Delete the annotation"
-msgstr "Διαγραφή της σημείωσης"
-
-msgid "Delete this annotation? Its ink is removed from the book's pages."
-msgstr "Να διαγραφεί αυτή η σημείωση; Το μελάνι της αφαιρείται από τις σελίδες του βιβλίου."
-
-msgid "Everything you wrote, drew and stuck on this book's pages, as cards that show the ink itself, by chapter. Find them by kind, pen colour or the book's words they are on, and tap one to go there."
-msgstr "Ό,τι έγραψες, σχεδίασες και κόλλησες στις σελίδες αυτού του βιβλίου, ως κάρτες που δείχνουν το ίδιο το μελάνι, ανά κεφάλαιο. Βρες τες κατά είδος, χρώμα πένας ή τις λέξεις του βιβλίου πάνω στις οποίες βρίσκονται, και πάτησε μία για να πας εκεί."
-
-msgid "Finding the rest of this book's annotations…"
-msgstr "Αναζήτηση των υπόλοιπων σημειώσεων του βιβλίου…"
-
-msgid "Finding this book's annotations…"
-msgstr "Αναζήτηση των σημειώσεων του βιβλίου…"
-
-msgid "Go to the annotation"
-msgstr "Μετάβαση στη σημείωση"
-
-msgid "Ink Away annotations"
-msgstr "Σημειώσεις Ink Away"
-
-msgid "Ink Away: annotations (this book's, or every book's)"
-msgstr "Ink Away: σημειώσεις (αυτού του βιβλίου ή όλων)"
-
-msgid "Ink only"
-msgstr "Μόνο μελάνι"
-
-msgid "Ink over the book"
-msgstr "Μελάνι πάνω στο βιβλίο"
-
-msgid "No annotations in this book yet. Write on its pages with Ink Away's pen, and they show here."
-msgstr "Δεν υπάρχουν ακόμη σημειώσεις σε αυτό το βιβλίο. Γράψε στις σελίδες του με την πένα του Ink Away και θα εμφανιστούν εδώ."
-
-msgid "No annotations match."
-msgstr "Καμία σημείωση δεν ταιριάζει."
-
-msgid "No annotations yet. Write on a book's pages with Ink Away's pen, and they show here, book by book."
-msgstr "Δεν υπάρχουν ακόμη σημειώσεις. Γράψε στις σελίδες ενός βιβλίου με την πένα του Ink Away και θα εμφανιστούν εδώ, βιβλίο προς βιβλίο."
-
-msgid "Post-its"
-msgstr "Αυτοκόλλητα χαρτάκια"
-
-msgid "Search your annotations"
-msgstr "Αναζήτηση στις σημειώσεις"
-
-msgid "Some books have ink not listed yet. Open them once to list it."
-msgstr "Μερικά βιβλία έχουν μελάνι που δεν έχει καταγραφεί ακόμη. Άνοιξέ τα μία φορά για να καταγραφεί."
-
-msgid "Some of this book's ink is not listed yet. Open the book once to list it."
-msgstr "Μέρος του μελανιού αυτού του βιβλίου δεν έχει καταγραφεί ακόμη. Άνοιξε το βιβλίο μία φορά για να καταγραφεί."
-
-msgid "The annotation could not be deleted."
-msgstr "Η σημείωση δεν μπόρεσε να διαγραφεί."
-
-msgid "This book"
-msgstr "Αυτό το βιβλίο"
-
-msgid "This book's annotations"
-msgstr "Οι σημειώσεις του βιβλίου"
-
-msgid "This book's ink is not listed yet. Open the book once to list it."
-msgstr "Το μελάνι αυτού του βιβλίου δεν έχει καταγραφεί ακόμη. Άνοιξε το βιβλίο μία φορά για να καταγραφεί."
-
-msgid "What you wrote, drew and stuck on your books' pages, book by book. Find them by kind, pen colour or words, and tap one to open the book there."
-msgstr "Ό,τι έγραψες, σχεδίασες και κόλλησες στις σελίδες των βιβλίων σου, βιβλίο προς βιβλίο. Βρες τα κατά είδος, χρώμα πένας ή λέξεις και πάτησε ένα για να ανοίξει το βιβλίο εκεί."
-
-msgid "Words of the book, or a chapter"
-msgstr "Λέξεις του βιβλίου ή ένα κεφάλαιο"
-
-msgid "p. %d"
-msgstr "σ. %d"
-
-msgid "Over text it makes a real highlight; elsewhere it stays ink."
-msgstr "Πάνω σε κείμενο γίνεται επισήμανση· αλλού μένει μελάνι."
-
-msgid "Shows what you'll highlight. Off is faster on slow readers."
-msgstr "Δείχνει τι θα επισημάνεις. Κλειστό, πιο γρήγορο σε αργές συσκευές."
-
-msgid "Sized to the book's margin, clear of the text. Not for PDFs."
-msgstr "Στο πλάτος του περιθωρίου, μακριά από το κείμενο. Όχι για PDF."
-
-msgid "Find and go back to what you wrote in this book"
-msgstr "Βρες και γύρνα σε ό,τι έγραψες σε αυτό το βιβλίο"
-
-msgid "Everything you wrote in your books"
-msgstr "Όλα όσα έγραψες στα βιβλία σου"
-
-msgid "Shown with the book"
-msgstr "Εμφανίζεται με το βιβλίο"
-
-msgid "Writing on the book. Same button: back to notes."
-msgstr "Γράφεις στο βιβλίο. Ίδιο κουμπί: πίσω στις σημειώσεις."
-
-msgid "The pen can write on the book when it is on the left or at the top. Move the book to the left?"
-msgstr "Η πένα γράφει στο βιβλίο όταν είναι αριστερά ή επάνω. Να μετακινηθεί το βιβλίο αριστερά;"
-
-msgid "Move it left"
-msgstr "Μετακίνηση αριστερά"
-
-msgid "Open with the book"
-msgstr "Άνοιγμα μαζί με το βιβλίο"
-
-msgid "Card previews"
-msgstr "Προεπισκόπηση καρτών"
-
-msgid "Ink only: just your ink. Opens at once."
-msgstr "Μόνο μελάνι: μόνο το μελάνι σου. Ανοίγει αμέσως."
-
-msgid "Ink over the book: your ink on its page (a small picture kept for each)."
-msgstr "Μελάνι πάνω στο βιβλίο: το μελάνι σου στη σελίδα του (κρατιέται μια μικρή εικόνα για καθένα)."
-
-msgid "The book and its notes on one screen"
-msgstr "Το βιβλίο και οι σημειώσεις του σε μία οθόνη"
-msgid "Reset filters"
-msgstr "Επαναφορά φίλτρων"
-
-msgid "All pens"
-msgstr "Όλες οι πένες"
-
-msgid "All chapters"
-msgstr "Όλα τα κεφάλαια"
-
-msgid "No chapter"
-msgstr "Χωρίς κεφάλαιο"
-
-msgid "Written with"
-msgstr "Γραμμένο με"
-
-msgid "Chapter"
-msgstr "Κεφάλαιο"
-
-msgid "Highlights"
-msgstr "Επισημάνσεις"
-
-msgid "Copied to clipboard"
-msgstr "Αντιγράφηκε στο πρόχειρο"
-
-msgid "With highlights"
-msgstr "Με επισημάνσεις"
-
-msgid "%d computers watching"
-msgstr "%d υπολογιστές παρακολουθούν"
-
-msgid "1 computer watching"
-msgstr "1 υπολογιστής παρακολουθεί"
-
-msgid "Keeps going while you draw. Stops when Ink Away closes or after %d minutes with nobody watching. Use a Wi-Fi you trust."
-msgstr "Συνεχίζει όσο σχεδιάζετε. Σταματά όταν κλείσει το Ink Away ή μετά από %d λεπτά χωρίς κανέναν να παρακολουθεί. Χρησιμοποιήστε Wi-Fi που εμπιστεύεστε."
-
-msgid "Live on a computer"
-msgstr "Ζωντανά σε υπολογιστή"
-
-msgid "Live on a computer (Wi-Fi)…"
-msgstr "Ζωντανά σε υπολογιστή (Wi-Fi)…"
-
-msgid "Live on a computer stopped"
-msgstr "Η ζωντανή προβολή σε υπολογιστή σταμάτησε"
-
-msgid "Live on a computer stopped: Wi-Fi is off"
-msgstr "Η ζωντανή προβολή σε υπολογιστή σταμάτησε: το Wi-Fi είναι κλειστό"
-
-msgid "Live on a computer stopped: nobody watched for %d minutes"
-msgstr "Η ζωντανή προβολή σε υπολογιστή σταμάτησε: κανείς δεν παρακολούθησε για %d λεπτά"
-
-msgid "Live on a computer: on"
-msgstr "Ζωντανά σε υπολογιστή: ενεργό"
-
-msgid "Off: each stroke shows once the pen lifts, which keeps drawing quickest."
-msgstr "Απενεργοποιημένο: κάθε γραμμή εμφανίζεται μόλις σηκωθεί η γραφίδα, ώστε το σχέδιο να μένει όσο πιο γρήγορο γίνεται."
-
-msgid "Open this on a computer on the same Wi-Fi to show your page live, in a call or a recording:"
-msgstr "Ανοίξτε το σε έναν υπολογιστή στο ίδιο Wi-Fi για να δείξετε τη σελίδα σας ζωντανά, σε μια κλήση ή μια εγγραφή:"
-
-msgid "Show strokes as you draw"
-msgstr "Εμφάνιση γραμμών κατά τη σχεδίαση"
-
-msgid "Stop live"
-msgstr "Διακοπή ζωντανής προβολής"
-
-msgid "Waiting for a computer…"
-msgstr "Αναμονή για υπολογιστή…"
-
-msgid "A larger drawing for when it needs the room: zoom in to work on it. Nothing is erased when it is made smaller again."
-msgstr "Μεγαλύτερο σχέδιο όταν χρειάζεται χώρο: κάντε μεγέθυνση για να δουλέψετε σε αυτό. Τίποτα δεν σβήνεται όταν μικρύνει ξανά."
-
-msgid "Ink Away could not read all of this book's annotations. A copy of the file is kept in:"
-msgstr "Το Ink Away δεν μπόρεσε να διαβάσει όλες τις σημειώσεις αυτού του βιβλίου. Ένα αντίγραφο του αρχείου φυλάσσεται στο:"
-
-msgid "Ink Away could not save this book's annotations. The copy saved before is unchanged."
-msgstr "Το Ink Away δεν μπόρεσε να αποθηκεύσει τις σημειώσεις αυτού του βιβλίου. Το αντίγραφο που είχε αποθηκευτεί πριν δεν άλλαξε."
-
-msgid "The reader's own buttons, a keyboard's Page Up and Page Down, or a Bluetooth page turner."
-msgstr "Τα κουμπιά της συσκευής, τα Page Up και Page Down ενός πληκτρολογίου ή ένα Bluetooth τηλεχειριστήριο σελίδων."
-
-msgid "Arrow keys turn pages"
-msgstr "Τα βελάκια γυρίζουν σελίδα"
-
-msgid "Right and Down go forward, Left and Up go back. While you type in a text box, they move in the text."
-msgstr "Δεξί και Κάτω πάνε μπροστά, Αριστερό και Πάνω πίσω. Όταν γράφετε σε πλαίσιο κειμένου, κινούνται μέσα στο κείμενο."
-
-
-
-
-msgid "Many page turners and camera remotes send a volume key."
-msgstr "Πολλά τηλεχειριστήρια σελίδων και κάμερας στέλνουν πλήκτρο έντασης."
-
-msgid "Volume keys turn pages"
-msgstr "Τα πλήκτρα έντασης γυρίζουν σελίδα"
-
-msgid "Volume up is the next page"
-msgstr "Η αύξηση έντασης είναι η επόμενη σελίδα"

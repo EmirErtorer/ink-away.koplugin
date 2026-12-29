@@ -338,6 +338,7 @@ msgstr ""
 msgid "%s, page %d"
 msgstr ""
 
+#: ink/annot/browser.lua
 #: ink/reader/book.lua
 msgid "(Handwritten note)"
 msgstr ""
@@ -5176,6 +5177,10 @@ msgstr ""
 msgid "Open the book"
 msgstr ""
 
+#: ink/annot/browser.lua
+msgid "Open the handwritten note"
+msgstr ""
+
 #: ink/view/sync.lua
 msgid "Open the sign-in page"
 msgstr ""
@@ -8210,6 +8215,10 @@ msgstr ""
 
 #: ink/actions.lua
 msgid "With a double tap also set, a single two-finger tap waits a moment for a second one."
+msgstr ""
+
+#: ink/annot/browser.lua
+msgid "With a note"
 msgstr ""
 
 #: ink/annot/browser.lua

@@ -357,6 +357,7 @@ function M:annSave()
     idx.pending = #missing > 0 and #missing or nil
     -- (when the ink was written: ink changed after it is read against it again)
     idx.mt = require("ink/storage").mtime(require("ink/reader/bookink").path(self.sidecar))
+    AnnIndex.setHand(idx, self:data())
     local ok = pcall(AnnIndex.save, self.sidecar, idx)
     if not ok then logger.warn("Ink Away: could not save the annotations index") end
     self:annRegister(#entries)

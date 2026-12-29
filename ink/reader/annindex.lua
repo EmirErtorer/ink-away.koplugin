@@ -290,11 +290,25 @@ end
 function AnnIndex.save(sidecar, idx)
     local p = AnnIndex.path(sidecar)
     if not p then return false end
-    if #idx.entries == 0 and not idx.pending then
+    if #idx.entries == 0 and not idx.pending and not (idx.hand and next(idx.hand)) then
         os.remove(p)
         return true
     end
     return require("ink/storage").writeAtomic(p, Project.encode(idx)) and true or false
+end
+
+------------------------------------------------------------------------------
+-- Handwritten notes on highlights
+------------------------------------------------------------------------------
+
+-- What the index keeps of them, so a book's ink is not read just to list them:
+-- idx.hand = { [the highlight's date and time] = { m = the KOReader note Ink Away
+-- gave it, s = true for one kept with the book's ink } }, and idx.hand_nb the
+-- notebook that has the others.
+function AnnIndex.setHand(idx, data)
+    idx.hand, idx.hand_nb = {}, data.notes
+    local short = data.hl_short or {}
+    for dt, m in pairs(data.hl_notes or {}) do idx.hand[dt] = { m = m, s = short[dt] ~= nil or nil } end
 end
 
 ------------------------------------------------------------------------------
@@ -389,14 +403,18 @@ local function fold(s)
 end
 
 -- The annotations that match `f` ({ kind, colour, brush, query }; a colour may be
--- "family:<name>"), in their order.
+-- "family:<name>"), in their order; `noted`: only highlights with a note, typed or
+-- handwritten.
 function AnnIndex.filter(entries, f)
-    if not f or (not f.kind and not f.colour and not f.brush and (not f.query or f.query == "")) then return entries end
+    if not f or (not f.kind and not f.colour and not f.brush and not f.noted and (not f.query or f.query == "")) then
+        return entries
+    end
     local q = f.query and f.query ~= "" and fold(f.query) or nil
     local out = {}
     for _i, e in ipairs(entries) do
         local ok = true
         if f.kind and not AnnIndex.hasKind(e, f.kind) then ok = false end
+        if f.noted and not AnnIndex.noted(e) then ok = false end
         if ok and f.brush then
             ok = false
             for _j, b in ipairs(e.brs or {}) do if b == f.brush then ok = true; break end end
@@ -412,6 +430,11 @@ function AnnIndex.filter(entries, f)
         if ok then out[#out + 1] = e end
     end
     return out
+end
+
+-- Has this entry (one of KOReader's highlights) a note, typed or handwritten?
+function AnnIndex.noted(e)
+    return (e.hand ~= nil or (e.kohl and e.note ~= nil and e.note ~= "")) and true or false
 end
 
 -- How many annotations have each kind, brush and colour: { kinds = { k = n },

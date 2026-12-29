@@ -8,6 +8,12 @@ versions marked *Prerelease* were test builds.
 
 ## [Unreleased]
 
+### Added
+
+- The annotations browser shows the handwritten note on a highlight in its own
+  ink, under the passage, and a tap on it opens the note. With a note keeps only
+  the highlights that have one, typed or handwritten (#136).
+
 ## [4.8.0] - 2026-12-25
 
 Every annotation of a book in one place (the annotations browser), your page live on a computer with video and timelapse, writing on the book while its notes are beside it, another document beside the book, Bluetooth page turners, sync to your own WebDAV server or a git repository, larger pages and dashed lines, and fixes for books whose annotations wouldn't load, ink too big on another reader, Dropbox on Android, a freeze on Kobo and the Scribe's eraser.

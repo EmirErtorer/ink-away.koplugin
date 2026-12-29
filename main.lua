@@ -674,7 +674,9 @@ function InkAway:onReaderReady()
     if jump then
         local book = self.book
         UIManager:scheduleIn(0.3, function()
-            if self.book == book then pcall(book.annGoto, book, jump) end
+            if self.book ~= book then return end
+            pcall(book.annGoto, book, jump)
+            if jump.note then book:openHandNote(jump.note) end
         end)
     end
     if self.book and self.book:hasInk() then

@@ -9,9 +9,9 @@ local Jump = {}
 
 local pending
 
--- Open `file` at annotation `e`.
-function Jump.open(file, e)
-    pending = { file = file, xp = e.xp, page = e.page, keys = e.keys }
+-- Open `file` at annotation `e` (`note`: with the highlight's handwritten note).
+function Jump.open(file, e, note)
+    pending = { file = file, xp = e.xp, page = e.page, keys = e.keys, note = note and e.dt or nil }
     local ReaderUI = require("apps/reader/readerui")
     ReaderUI:showReader(file)
 end

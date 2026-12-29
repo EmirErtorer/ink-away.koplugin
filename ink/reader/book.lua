@@ -2535,6 +2535,16 @@ function Book:openHighlightNote(index)
     self:openNotes(self:highlightKey(anno))
 end
 
+-- Open the handwritten note of the highlight with this date and time, once the page
+-- it is on was painted (from the annotations browser).
+function Book:openHandNote(dt)
+    UIManager:nextTick(function()
+        if self._closed then return end
+        local _anno, index = self:findHighlight({ dt = dt })
+        if index then self:openHighlightNote(index) end
+    end)
+end
+
 -- The handwritten note of highlight `hl` has ink (`has`) or none now: the book
 -- keeps which highlights have one, and the highlight gets KOReader's note
 -- "(Handwritten note)" when it has no other, so it shows as a highlight with a

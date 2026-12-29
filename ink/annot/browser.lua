@@ -20,6 +20,7 @@ local AnnIndex = require("ink/reader/annindex")
 local Base = require("ink/cards/ui/base")
 local Look = require("ink/cards/look")
 local Preview = require("ink/annot/preview")
+local HandNotes = require("ink/annot/handnotes")
 local Covers = require("ink/annot/covers")
 local Source = require("ink/annot/source")
 
@@ -84,6 +85,9 @@ end
 
 -- A passage on the Highlights tab: its size, and at most this many lines.
 local PASSAGE_PT, PASSAGE_LINES = 15, 4
+-- The handwritten note under it: at most this tall (more is drawn smaller), and
+-- the room kept for one not read yet.
+local HAND_MAX, HAND_ROOM = 104, 60
 
 local KIND_ICON = { ink = "pen", highlight = "highlighter", note = "booknotes", sticker = "sticker",
     picture = "image", text = "text" }
@@ -114,6 +118,7 @@ local Browser = Base:extend{
     brush = nil,       -- the pen (its style) shown, or all
     chapter = nil,     -- the chapter (or, of every book, the book) shown, or all
     query = nil,       -- words searched
+    noted = nil,       -- only highlights with a note
     page = 1,
     no_hold_tap = true,
 }
@@ -201,6 +206,7 @@ function Browser:matching(skip)
         colour = skip ~= "colour" and self.colour or nil,
         brush = skip ~= "brush" and self.brush or nil,
         query = self.query,
+        noted = skip ~= "noted" and self.noted or nil,
     })
     if self.chapter and skip ~= "chapter" then
         local out = {}
@@ -215,12 +221,13 @@ function Browser:shown() return self:matching(nil) end
 
 -- Is any filter on (the words searched too)?
 function Browser:filtered()
-    return (self.kind or self.colour or self.brush or self.chapter or (self.query and self.query ~= "")) and true or false
+    return (self.kind or self.colour or self.brush or self.chapter or self.noted or (self.query and self.query ~= "")) and true or false
 end
 
 -- Every filter off: all annotations, as the browser opens.
 function Browser:resetFilters()
     self.kind, self.colour, self.brush, self.chapter, self.query = nil, nil, nil, nil, nil
+    self.noted = nil
     self.page = 1
 end
 
@@ -291,7 +298,7 @@ end
 
 function Browser:layout(top, bottom)
     local key = table.concat({ top, bottom, self.kind or "", self.colour or "", self.brush or "", self.chapter or "",
-        self.query or "", #self.entries }, "|")
+        self.query or "", self.noted and "noted" or "", #self.entries }, "|")
     if self.layout_for == key then return self.screens end
     local g = self:grid(bottom - top)
     local list = self:shown()
@@ -462,7 +469,14 @@ function Browser:drawCard(bb, x, y, g, e, keeps, row_h)
     local tw, th = w - 2 * inset, ph - inset
     if isPassage(e) then
         -- a highlight: its passage, lit in its own colour
-        self:drawPassage(bb, x + S(14), y + S(40), tw - S(16), th - S(44), e, 12, keeps)
+        -- (and under it its handwritten note, in the last third)
+        local ph2 = th - S(44)
+        local hh = e.hand and self:handOf(e, true) and max(S(24), floor(ph2 * 0.38)) or 0
+        self:drawPassage(bb, x + S(14), y + S(40), tw - S(16), ph2 - hh, e, 12, keeps)
+        if hh > 0 then
+            Look.rect(bb, x + S(12), y + S(40) + ph2 - hh + S(4), S(2), hh - S(6), Look.LINE)
+            self:drawHand(bb, x + S(20), y + S(40) + ph2 - hh + S(4), tw - S(26), hh - S(6), e)
+        end
     else
         local thumb = self:thumbOf(e, tw, th)
         if thumb then bb:blitFrom(thumb, x + inset, y + inset, 0, 0, tw, th) end
@@ -494,7 +508,8 @@ function Browser:drawCard(bb, x, y, g, e, keeps, row_h)
     -- (and a book without chapters: its words alone, on two lines too)
     local no_ch = not e.ch or e.ch == ""
     local quote = (no_ch or self.scope ~= "all") and e.words and e.words ~= ""
-    local note = e.note and e.note ~= "" and ("\u{270E} " .. e.note) or nil
+    local note = self:typedNote(e)
+    note = note and ("\u{270E} " .. note)
     local day = e.dt and tostring(e.dt):sub(1, 10) or nil
     if isPassage(e) then
         -- (its words are above; under them, of every book its chapter, and its
@@ -582,7 +597,7 @@ function Browser:drawPassageCard(bb, x, y, g, e, keeps, row_h)
         Look.text(bb, where, ix, y + S(25), 12, has_ch and Look.BLACK or Look.MUTED,
             { bold = has_ch, max_w = cx_left - ix - S(8) })
     end
-    local note = e.note and e.note ~= "" and e.note or nil
+    local note = self:typedNote(e)
     local fy = y + h - S(4) - S(24)
     if #foot > 0 then
         Look.text(bb, table.concat(foot, "  \u{00B7}  "), ix, fy, 11, Look.MUTED, { max_w = iw })
@@ -593,10 +608,24 @@ function Browser:drawPassageCard(bb, x, y, g, e, keeps, row_h)
         Look.text(bb, note, ix + S(12), fy, 12, Look.BLACK, { max_w = iw - S(12) })
         fy = fy - S(26)
     end
+    local hand_r
+    if e.hand then
+        local hh = self:handHeight(e, iw)
+        local hy = fy + S(12) - hh
+        Look.rect(bb, ix, hy, S(3), hh, Look.LINE)
+        self:drawHand(bb, ix + S(12), hy, iw - S(12), hh, e)
+        hand_r = { x = ix, y = hy - S(6), w = iw, h = hh + S(12) }
+        fy = hy - S(20)
+    end
     -- the passage, between them
     local ty = y + S(48)
     self:drawPassage(bb, ix, ty, iw, fy + S(10) - ty, e, PASSAGE_PT, keeps)
     self:hit({ x = x, y = y, w = w, h = h }, function() self:goTo(e) end, function() self:cardMenu(e) end)
+    -- (a tap on its handwritten note opens the note)
+    if hand_r then
+        self:hit(hand_r, function() self:goTo(e, true) end, function() self:cardMenu(e) end)
+        self.hits[#self.hits].tag = "hand"
+    end
     -- Copy, left of the page: the whole passage, not only the lines shown
     local label = _("Copy")
     local cw = Look.pillWidth(label, 12, S(64))
@@ -663,9 +692,60 @@ end
 function Browser:passageHeight(e, g)
     local n = #self:wrapPassage(e, g.cell_w - S(36), PASSAGE_PT, PASSAGE_LINES)
     local h = S(48) + n * self:passageLine(PASSAGE_PT) + S(14)
-    if e.note and e.note ~= "" then h = h + S(26) end
+    if self:typedNote(e) then h = h + S(26) end
+    if e.hand then h = h + self:handHeight(e, g.cell_w - S(36)) + S(10) end
     if self.scope == "all" and e.ch and e.ch ~= "" then h = h + S(26) end
     return h + S(14)
+end
+
+-- The note typed on a highlight, not the words Ink Away gives KOReader for a
+-- handwritten one.
+function Browser:typedNote(e)
+    if not e.note or e.note == "" or (e.hand and e.note == e.hand.m) then return nil end
+    return e.note
+end
+
+-- The handwritten note on a highlight, read when needed: of every book, only once
+-- it is drawn (`drawing`), so a long list opens at once.
+function Browser:handOf(e, drawing)
+    if e._hand == nil then
+        local ok, n = pcall(e.src.handNote, e.src, e, self.scope == "all" and not drawing)
+        if ok and n == false then return false end
+        e._hand = ok and n or 0
+    end
+    return e._hand ~= 0 and e._hand or nil
+end
+
+-- How tall it is on a card whose passage is `w` wide (kept: the card is laid out
+-- by it); a line of text when its ink is gone.
+function Browser:handHeight(e, w)
+    if not e._hand_h then
+        local n = self:handOf(e)
+        if n then
+            local _k, h = HandNotes.fit(n, w - S(12), S(HAND_MAX))
+            e._hand_h = max(S(22), h)
+        else
+            e._hand_h = n == false and S(HAND_ROOM) or S(22)
+        end
+    end
+    return e._hand_h
+end
+
+-- The note's ink at (x, y), in w x h.
+function Browser:drawHand(bb, x, y, w, h, e)
+    local n = self:handOf(e, true)
+    if not n then
+        Look.text(bb, e.hand.m or _("(Handwritten note)"), x, y + h / 2, 12, Look.MUTED, { max_w = w })
+        return
+    end
+    local key = "hand|" .. tostring(e) .. "|" .. w .. "|" .. h
+    if self.thumbs[key] == nil then
+        e.src._painter_host = e.src._painter_host or {}
+        local ok, t = pcall(HandNotes.render, n, w, h, e.src._painter_host)
+        self.thumbs[key] = ok and t or false
+    end
+    local t = self.thumbs[key]
+    if t then bb:blitFrom(t, x, y, 0, 0, w, h) end
 end
 
 function Browser:drawPassage(bb, x, y, w, h, e, pt, keeps)
@@ -766,6 +846,15 @@ function Browser:drawChips(bb, x, y, keeps)
             end, "colour:" .. key)
         end
     end
+    -- the highlights with a note, typed or by hand
+    if self.noted or self:passagesOnly() then
+        local n = 0
+        for _i, e in ipairs(self:matching("noted")) do if AnnIndex.noted(e) then n = n + 1 end end
+        if n > 0 or self.noted then
+            items[#items + 1] = self:filterButton(string.format("%s  %d", _("With a note"), n), self.noted ~= nil,
+                function() self:setFilter("noted", not self.noted or nil) end, "noted", "pen")
+        end
+    end
     if self.query and self.query ~= "" then
         local label = "\u{201C}" .. self.query .. "\u{201D}  \u{2715}"
         local w = min(Look.pillWidth(label, 14, S(80)), room - x - pad)
@@ -819,11 +908,12 @@ function Browser:flow(items, x0, room, y, h, wrap_x)
 end
 
 -- A filter that opens a list: a squarer button with a funnel, its choice and a
--- small arrow, so it does not read as one of the kinds above.
-function Browser:filterButton(label, on, fn, tag)
+-- small arrow, so it does not read as one of the kinds above. With `icon`, one
+-- that is only on or off: that icon, and no arrow.
+function Browser:filterButton(label, on, fn, tag, icon_name)
     local pt, h = 14, S(38)
     local icon = S(16)
-    local text = label .. "  \u{25BE}"
+    local text = icon_name and label or (label .. "  \u{25BE}")
     local w = min(Look.textWidth(text, pt, true) + icon + S(34), floor(self.sw * 0.42))
     return { w = w, draw = function(ix, iy)
         local bb, keeps = self._bb, self._keeps
@@ -839,7 +929,12 @@ function Browser:filterButton(label, on, fn, tag)
             Look.rounded(bb, ix, iy, w, h, r, Look.EDGE)
             Look.rounded(bb, ix + S(2), iy + S(2), w - S(4), h - S(4), r - S(2), Look.WHITE)
         end
-        funnel(bb, ix + S(12), floor(iy + (h - icon) / 2), icon, fg)
+        local mask = icon_name and self:iconMask(icon_name, icon)
+        if mask then
+            bb:colorblitFrom(mask, ix + S(12), floor(iy + (h - icon) / 2), 0, 0, mask:getWidth(), mask:getHeight(), fg)
+        else
+            funnel(bb, ix + S(12), floor(iy + (h - icon) / 2), icon, fg)
+        end
         Look.text(bb, text, ix + S(12) + icon + S(8), iy + h / 2, pt, fg,
             { bold = true, max_w = w - icon - S(30) })
         self:hit({ x = ix, y = iy, w = w, h = h }, fn)
@@ -1055,16 +1150,18 @@ function Browser:previewSheet()
     }
 end
 
--- Go to an annotation: in the book open, or opening its book.
-function Browser:goTo(e)
+-- Go to an annotation: in the book open, or opening its book; `note`: and open
+-- the highlight's handwritten note there.
+function Browser:goTo(e, note)
     local src = e.src
     self:closeAll()
     if self.before_go then pcall(self.before_go) end
     if src.book then
         src.book:annGoto(e)
+        if note then src.book:openHandNote(e.dt) end
         return
     end
-    require("ink/annot/jump").open(src.file, e)
+    require("ink/annot/jump").open(src.file, e, note)
 end
 
 function Browser:cardMenu(e)
@@ -1072,7 +1169,9 @@ function Browser:cardMenu(e)
     local title = e.ch or e.src.title
     if page then title = (title and (title .. " \u{00B7} ") or "") .. string.format(_("p. %d"), page) end
     local items = { { label = _("Go to the annotation"), cb = function() self:goTo(e) end } }
-    if not e.kohl then
+    if e.hand then
+        items[2] = { label = _("Open the handwritten note"), cb = function() self:goTo(e, true) end }
+    elseif not e.kohl then
         items[2] = { label = _("Delete the annotation"), cb = function() self:confirmDelete(e) end }
     end
     self:sheets():chooseFromList{ title = title or _("Annotations"), items = items, field = "_annot_card" }

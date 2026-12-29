@@ -13,6 +13,7 @@ never listed.
 local logger = require("logger")
 local AnnIndex = require("ink/reader/annindex")
 local BookInk = require("ink/reader/bookink")
+local HandNotes = require("ink/annot/handnotes")
 local Storage = require("ink/storage")
 local Kohl = require("ink/annot/kohl")
 
@@ -128,20 +129,27 @@ function Source:entries()
     elseif self.sidecar then
         local idx = AnnIndex.load(self.sidecar)
         local mt = Storage.mtime(BookInk.path(self.sidecar))
-        if idx.mt ~= mt then
+        if idx.mt ~= mt or not idx.hand then
             -- the ink changed since it was indexed: read against it
             local ok, err = pcall(function()
                 local _list, missing, by_key = AnnIndex.reconcile(idx, self:data().items)
                 self._by_key = by_key
                 idx.pending = #missing > 0 and #missing or nil
                 idx.mt = mt
+                AnnIndex.setHand(idx, self:data())
                 AnnIndex.save(self.sidecar, idx)
             end)
             if not ok then logger.warn("Ink Away: could not read the book's annotations:", err) end
         end
         entries, pending = idx.entries, idx.pending or 0
+        self._hand, self._hand_nb = idx.hand, idx.hand_nb
     else
         entries, pending = {}, 0
+    end
+    if self.book then
+        local live = {}
+        AnnIndex.setHand(live, self.book:data())
+        self._hand, self._hand_nb = live.hand, live.hand_nb
     end
     entries = Kohl.merge(entries, self:highlights(entries))
     for _i, e in ipairs(entries) do
@@ -173,7 +181,7 @@ function Source:highlights(ink)
                     return okp and p or nil
                 end
                 return type(it.page) == "number" and it.page or nil
-            end)
+            end, self._hand)
             -- (the open book's own contents place each one)
             if ui.toc then
                 for _i, e in ipairs(hl) do
@@ -186,7 +194,7 @@ function Source:highlights(ink)
             return hl
         end
         local c = Kohl.ofFile(self.file)
-        return c and Kohl.entries(c.list, chis) or {}
+        return c and Kohl.entries(c.list, chis, nil, self._hand) or {}
     end)
     if not ok then logger.warn("Ink Away: could not read the book's highlights:", list) end
     return ok and list or {}
@@ -209,6 +217,27 @@ function Source:item(key)
         self._by_key = by_key
     end
     return self._by_key[key]
+end
+
+-- The handwritten note on highlight `e` (see ink/annot/handnotes.lua), or nil when
+-- its ink is gone. `cached`: false instead when a file would have to be read.
+function Source:handNote(e, cached)
+    if not e.hand then return nil end
+    if e.hand.s then
+        if cached and not (self.book or self._data) then return false end
+        local s = (self:data().hl_short or {})[e.dt]
+        return s and HandNotes.of(s.ops, s.sw or s.w) or nil
+    end
+    local path = self._hand_nb
+    if self.book then path = self.book:notesPath()
+    elseif path then
+        local ok, Portable = pcall(require, "ink/sync/portable")
+        local root = ok and Portable.root and Portable.root()
+        if root then path = Portable.resolve(path, root) end
+    end
+    local notes = HandNotes.ofNotebook(path, cached)
+    if not notes then return false end
+    return notes[e.dt]
 end
 
 -- Where a picture placed on the book is kept.
