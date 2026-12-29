@@ -686,11 +686,12 @@ function InkAwayView:finalizeStroke()
     end
     self:markDirty()
     -- erasing on a scaled page (the page shown whole, #64, or beside a toolbar)
-    -- scaled only the erased rects again as it went, which can land a line of
+    -- scaled only the erased rects again as it went. Where those can't be scaled
+    -- as they are in the whole page (see blitExactPiece) that can land a line of
     -- the ruling a pixel off there: the page is scaled whole once more when the
     -- eraser rests, so what shows is what the next redraw will show
     local sr = self._stroke_rect
-    if was_erase and self.view and math.abs((self.view.zoom or 1) - 1) > 1e-6 then
+    if was_erase and not self._piece_exact and self.view and math.abs((self.view.zoom or 1) - 1) > 1e-6 then
         if sr then
             local rects, nr = self:symAreaRects(sr)
             for i = 1, nr do self:queueRescale(rects[i]) end

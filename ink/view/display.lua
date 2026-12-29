@@ -16,6 +16,7 @@ local EinkDrive = require("ink/einkdrive")
 local ElipsaDrive = require("ink/elipsadrive")
 local InkGeom = require("ink/geom")
 local Paint = require("ink/paint")
+local Scaler = require("ink/scaler")
 local Stylus = require("ink/stylus")
 local Symmetry = require("ink/symmetry")
 local Template = require("ink/template")
@@ -238,6 +239,31 @@ function InkAwayView:blitScaledPanel(scx, scy, sw, sh, dw, dh, dx, dy, bw, bh)
     local ax, ay, aw2, ah2 = area:getPhysicalRect(dx, dy, bw, bh)
     self:physView(area):blitFrom(self:physView(scaled), ax, ay, sx2, sy2, aw2, ah2)
     if scaled ~= sub and scaled.free then scaled:free() end
+end
+
+-- Put the area-local box (x0, y0)-(x1, y1) of the whole page as renderView scales
+-- it (the crop and its place, see viewCrop) into area_bb, to the pixel. Returns
+-- false where only a crop can be scaled (see ink/scaler.lua).
+function InkAwayView:blitExactPiece(x0, y0, x1, y1, sx, sy, sw, sh, dw, dh, ox, oy)
+    local area, rot = self.area_bb, self._area_rot or 0
+    local x, y, w, h = x0 - ox, y0 - oy, x1 - x0, y1 - y0
+    if rot == 0 then
+        return Scaler.piece(self.canvas_bb:viewport(sx, sy, sw, sh), dw, dh, x, y, w, h, function(piece)
+            area:blitFrom(piece, x0, y0, 0, 0, w, h)
+        end) == true
+    end
+    local cp = self.canvas_panel_bb
+    if not cp then return false end
+    local px, py, pw, ph = cp:getPhysicalRect(sx, sy, sw, sh)
+    local ax, ay, aw, ah = area:getPhysicalRect(x0, y0, w, h)
+    -- the box in the scaled page's own bytes, turned like the screen's
+    if rot == 1 then x, y = dh - (y + h), x
+    elseif rot == 2 then x, y = dw - (x + w), dh - (y + h)
+    else x, y = y, dw - (x + w) end
+    if rot % 2 == 1 then dw, dh = dh, dw end
+    return Scaler.piece(self:physView(cp):viewport(px, py, pw, ph), dw, dh, x, y, aw, ah, function(piece)
+        self:physView(area):blitFrom(piece, ax, ay, 0, 0, aw, ah)
+    end) == true
 end
 
 ------------------------------------------------------------------------------
@@ -834,7 +860,8 @@ function InkAwayView:runReconcile()
     end
 end
 
--- Scale the page whole again once the eraser rests (see finalizeStroke), and
+-- Where a piece of the page can't be scaled exactly (see ink/scaler.lua): scale it
+-- whole again once the eraser rests (see finalizeStroke), and
 -- show the area-local rect `r` (nil: the whole area) from it. Not at the lift: it
 -- costs about a hundred times the rest of the lift on a large screen, and the
 -- pen waits for it, so an eraser that leaves the glass often fell behind in a
@@ -866,6 +893,28 @@ end
 -- Rendering
 ------------------------------------------------------------------------------
 
+-- The part of the canvas in view (sx, sy, sw, sh), the size it is scaled to
+-- (dw, dh), and where it lands in the area (ox, oy, bw, bh).
+function InkAwayView:viewCrop()
+    local v = self.view
+    local W, H = v.canvas_w, v.canvas_h
+    -- visible crop of the canvas, clamped inside it
+    local sx = math.max(0, math.min(W - 1, math.floor(v.pan_x)))
+    local sy = math.max(0, math.min(H - 1, math.floor(v.pan_y)))
+    local sw = math.max(1, math.min(W - sx, math.ceil(v.area_w / v.zoom)))
+    local sh = math.max(1, math.min(H - sy, math.ceil(v.area_h / v.zoom)))
+
+    local dw = math.max(1, math.floor(sw * v.zoom))
+    local dh = math.max(1, math.floor(sh * v.zoom))
+    -- where the crop lands: a margin when the whole page fits, or a sub-pixel nudge
+    -- when zoomed in, clamped and trimmed so the blit stays inside the area
+    local ox = math.max(0, math.floor((sx - v.pan_x) * v.zoom))
+    local oy = math.max(0, math.floor((sy - v.pan_y) * v.zoom))
+    local bw = math.min(dw, v.area_w - ox)
+    local bh = math.min(dh, v.area_h - oy)
+    return sx, sy, sw, sh, dw, dh, ox, oy, bw, bh
+end
+
 -- Rebuild the on-screen buffer from the master: scale the visible crop of
 -- canvas_bb into area_bb with mupdf's C scaler. One scale of one screenful,
 -- however far zoomed and however much is drawn, is what keeps zoom and pan cheap.
@@ -882,25 +931,11 @@ function InkAwayView:renderView()
     -- the same input batch): its small rect must not replace the full blit
     self._full_blit = true
     local v = self.view
-    local W, H = v.canvas_w, v.canvas_h
     -- sync the mirror before scaling from it (upright, canvas_bb is used directly)
     self:ensureCanvasPanel()
     self:flushCanvasPanel()
 
-    -- visible crop of the canvas, clamped inside it
-    local sx = math.max(0, math.min(W - 1, math.floor(v.pan_x)))
-    local sy = math.max(0, math.min(H - 1, math.floor(v.pan_y)))
-    local sw = math.max(1, math.min(W - sx, math.ceil(v.area_w / v.zoom)))
-    local sh = math.max(1, math.min(H - sy, math.ceil(v.area_h / v.zoom)))
-
-    local dw = math.max(1, math.floor(sw * v.zoom))
-    local dh = math.max(1, math.floor(sh * v.zoom))
-    -- where the crop lands: a margin when the whole page fits, or a sub-pixel nudge
-    -- when zoomed in, clamped and trimmed so the blit stays inside the area
-    local ox = math.max(0, math.floor((sx - v.pan_x) * v.zoom))
-    local oy = math.max(0, math.floor((sy - v.pan_y) * v.zoom))
-    local bw = math.min(dw, v.area_w - ox)
-    local bh = math.min(dh, v.area_h - oy)
+    local sx, sy, sw, sh, dw, dh, ox, oy, bw, bh = self:viewCrop()
     -- clear to white only when the blit leaves part of the area uncovered, which
     -- saves a screenful of fill per frame while panning zoomed in
     if ox > 0 or oy > 0 or bw < v.area_w or bh < v.area_h then
@@ -926,10 +961,20 @@ function InkAwayView:renderViewRect(cx0, cy0, cx1, cy1)
     cx1 = math.min(v.area_w, math.ceil(cx1)); cy1 = math.min(v.area_h, math.ceil(cy1))
     if cx1 <= cx0 or cy1 <= cy0 then return end
     -- the same crop origin and landing offset as renderView
-    local sx = math.max(0, math.min(W - 1, math.floor(v.pan_x)))
-    local sy = math.max(0, math.min(H - 1, math.floor(v.pan_y)))
-    local ox = math.max(0, math.floor((sx - v.pan_x) * v.zoom))
-    local oy = math.max(0, math.floor((sy - v.pan_y) * v.zoom))
+    local sx, sy, vw, vh, vdw, vdh, ox, oy, vbw, vbh = self:viewCrop()
+    self._piece_exact = false
+    if vw ~= vdw or vh ~= vdh then   -- (scaled: that piece of the whole page)
+        -- a changed pixel also shades its neighbours, as far as it is enlarged
+        local pad = math.max(1, math.ceil(v.zoom))
+        local x0, y0 = math.max(cx0 - pad, ox), math.max(cy0 - pad, oy)
+        local x1, y1 = math.min(cx1 + pad, ox + vbw), math.min(cy1 + pad, oy + vbh)
+        if x1 <= x0 or y1 <= y0 then return end
+        if self:blitExactPiece(x0, y0, x1, y1, sx, sy, vw, vh, vdw, vdh, ox, oy) then
+            self._piece_exact = true
+            self:sharpSchedule({ x0 = x0, y0 = y0, x1 = x1, y1 = y1 })
+            return
+        end
+    end
     -- the canvas pixels behind the requested area rect
     local scx0 = math.max(0, math.min(W, sx + math.floor((cx0 - ox) / v.zoom)))
     local scy0 = math.max(0, math.min(H, sy + math.floor((cy0 - oy) / v.zoom)))

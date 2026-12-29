@@ -24,8 +24,8 @@ versions marked *Prerelease* were test builds.
 
 - Erasing in a notebook could fall behind the pen on a large screen such as the
   Kindle Scribe's, while the same grid in a drawing erased smoothly: each time the
-  eraser left the glass, even for a moment, the whole page was scaled again. That
-  waits until the eraser rests.
+  eraser left the glass, even for a moment, the whole page was scaled again. Only
+  the erased pieces are scaled, exactly as they are in the whole page.
 - With SimpleUI or ZenOS showing a wallpaper, the active tool's button was a blank
   white square on black. It shows its icon.
 - Pen pressure on a PocketBook InkPad One uses the pen's own range from the first

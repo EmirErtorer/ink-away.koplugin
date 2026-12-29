@@ -91,15 +91,20 @@ for _, typ in ipairs({ BB.TYPE_BBRGB32, BB.TYPE_BB8 }) do
     end
 end
 -- An eraser that leaves the glass for a moment: the lift must not scale the
--- whole page (slow on a large screen, and the pen waits for it). It happens once, when the eraser rests, and never under a stroke.
-do
+-- whole page (slow on a large screen, and the pen waits for it), nor later: each
+-- piece is scaled exactly (see exactpiece.lua). Where that can't be done it happens
+-- once, when the eraser rests, and never under a stroke.
+for _, exact in ipairs({ true, false }) do
+    local Scaler = require("ink/scaler")
+    local piece = Scaler.piece
+    if not exact then Scaler.piece = function() return nil end end
     G_reader_settings.data.inkaway_nb_fit_page = true
     Device.screen.bb = BB.new(1264, 1680, BB.TYPE_BB8)
     Device.screen:setSize(1264, 1680)
     UIManager.reset()
     local view = dofile(REPO .. "/ink/view.lua"):new{}
     UIManager:show(view)
-    view:newNotebook("music", require("testenv").libraryDir() .. "/lifts")
+    view:newNotebook("music", require("testenv").libraryDir() .. "/lifts" .. tostring(exact))
     ok(math.abs(view.view.zoom - 1) > 1e-6, "lifts: the page is shown scaled")
     view:setTool("erase")
     local whole, orig = 0, view.renderView
@@ -113,11 +118,13 @@ do
     ok(whole == 0, "lifts: six lifts scale the page whole no time (" .. whole .. ")")
     view:onIaTouch(nil, { pos = { x = 300, y = y + 200 } })
     view:runRescale()
-    ok(whole == 0 and view._rescale ~= nil, "lifts: nor while the eraser is down; it waits")
+    ok(whole == 0 and (view._rescale ~= nil) == not exact, "lifts: nor while the eraser is down; it waits")
     view:onIaPanRelease(nil, { pos = { x = 300, y = y + 200 } }); view:flushPending()
     UIManager.fireScheduled()
-    ok(whole == 1 and view._rescale == nil, "lifts: once when it rests (" .. whole .. ")")
+    ok(whole == (exact and 0 or 1) and view._rescale == nil,
+        "lifts: " .. (exact and "nothing is left" or "once") .. " when it rests (" .. whole .. ")")
     view:onCloseWidget()
+    Scaler.piece = piece
 end
 G_reader_settings.data.inkaway_nb_fit_page = nil
 print(("realbb eraser: %d checks, %d failures"):format(checks, failures))
