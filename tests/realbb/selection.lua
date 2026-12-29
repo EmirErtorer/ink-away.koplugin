@@ -13,6 +13,16 @@ _G.G_reader_settings = { data = require("testenv").settings(),
     readSetting = function(self, k) return self.data[k] end,
     saveSetting = function(self, k, v) self.data[k] = v end,
     isTrue = function(self, k) return self.data[k] == true end, nilOrTrue = function() return true end }
+-- (a notebook page is shown scaled: KOReader's own scaler, not the mock's blank one)
+do
+    local Mupdf = require("ffi/mupdf")
+    package.loaded["ui/renderimage"] = setmetatable({
+        scaleBlitBuffer = function(_, bb, w, h)
+            if not w or not h or (bb:getWidth() == w and bb:getHeight() == h) then return bb end
+            return Mupdf.scaleBlitBuffer(bb, w, h)
+        end,
+    }, { __index = require("ui/renderimage") })
+end
 local Device = require("device")
 local UIManager = require("ui/uimanager")
 
