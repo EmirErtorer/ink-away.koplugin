@@ -3,14 +3,16 @@ A book's ink, kept as inkaway.lua in the book's own KOReader folder: the same
 ".sdr" folder as the reader's settings for the book, wherever the "Book metadata
 location" setting puts it (next to the book, in KOReader's docsettings folder,
 or by the book's hash). { version, items = { { op, a }, ... }, notes, rooms,
-rooms_off, rooms_ready, room_marks, exact_marks, hl_notes } (see ink/reader/place.lua for the items; notes is the path of the
+rooms_off, rooms_ready, room_marks, exact_marks, hl_notes, hl_short } (see ink/reader/place.lua for the items; notes is the path of the
 book's notebook, see ink/reader/booknotes.lua; rooms the space made in its text and
 rooms_off whether it is hidden, rooms_ready whether the book is laid out with the
 markers its exact rooms need, see ink/reader/rooms.lua, and room_marks 2 when
 inline elements carry them too; exact_marks the words wrapped in the book's edited copy
 for Make room on exact lines, see ink/reader/exactbook.lua; hl_notes the reader's
 highlights that have a handwritten note in the book's notes, by their date and time,
-with the KOReader note Ink Away gave them, see ink/reader/hlnotes.lua; board is the
+with the KOReader note Ink Away gave them, see ink/reader/hlnotes.lua; hl_short the
+ones written in the small window, by the same date and time: { ops, sw = the
+screen's shorter side in the ink's own pixels, t = when }, see ink/reader/shortnote.lua; board is the
 path of the book's board and board_marks its passages pinned there, see ink/board/book.lua).
 
 The folder is KOReader's. Ink Away only adds its own file to it and never
@@ -43,7 +45,10 @@ BookInk.VERSION = 1
 -- Ink Away shows but does not change (it would write the file without the marks,
 -- and every place the marks moved would be lost): this one reads both.
 BookInk.VERSION_EXACT = 2
-BookInk.READS = 2
+-- One with short notes on highlights is version 3, for the same reason: an older
+-- Ink Away would write the file without them.
+BookInk.VERSION_SHORT = 3
+BookInk.READS = 3
 -- Pictures placed on the book are kept beside its ink, in this folder, and its
 -- ink names them "@book/<file>" (see BookInk.keepPicture).
 BookInk.PICTURES = "inkaway-pictures"
@@ -202,7 +207,7 @@ local function keepCopy(p, kind, s)
     return ok and true or false
 end
 
-local FIELDS = { "notes", "rooms", "rooms_off", "rooms_ready", "room_marks", "exact_marks", "hl_notes", "board",
+local FIELDS = { "notes", "rooms", "rooms_off", "rooms_ready", "room_marks", "exact_marks", "hl_notes", "hl_short", "board",
     "board_marks" }
 
 -- Is nearly all of `old`'s ink in `data` already (then it is an earlier state of
@@ -262,6 +267,7 @@ local function recoverAside(p, data)
             if old.rooms then data.rooms = Rooms.merge(data.rooms, old.rooms) end
             if old.exact_marks then data.exact_marks = BookInk.mergeExact(old.exact_marks, data.exact_marks) end
             if old.hl_notes then data.hl_notes = BookInk.mergeMarks(old.hl_notes, data.hl_notes) end
+            if old.hl_short then data.hl_short = BookInk.mergeShort(old.hl_short, data.hl_short) end
         end
         -- (an older state of the same ink fills nothing: a room removed since stays removed)
         if new_ink or i == 1 then
@@ -356,12 +362,14 @@ end
 -- whether it was split (see Project.assemble).
 local function encode(data)
     local rooms = data.rooms and #data.rooms > 0 and data.rooms or nil
+    local short = data.hl_short and next(data.hl_short) and data.hl_short or nil
     local head = {
-        version = (data.exact_marks and #data.exact_marks > 0) and BookInk.VERSION_EXACT or BookInk.VERSION, notes = data.notes, rooms = rooms,
+        version = short and BookInk.VERSION_SHORT
+            or (data.exact_marks and #data.exact_marks > 0) and BookInk.VERSION_EXACT or BookInk.VERSION, notes = data.notes, rooms = rooms,
         rooms_off = rooms and data.rooms_off or nil, rooms_ready = data.rooms_ready or nil,
         room_marks = data.rooms_ready and data.room_marks or nil,
         exact_marks = data.exact_marks and #data.exact_marks > 0 and data.exact_marks or nil,
-        hl_notes = data.hl_notes and next(data.hl_notes) and data.hl_notes or nil,
+        hl_notes = data.hl_notes and next(data.hl_notes) and data.hl_notes or nil, hl_short = short,
         board = data.board, board_marks = data.board_marks and #data.board_marks > 0 and data.board_marks or nil }
     local parts, costs = {}, {}
     for i, item in ipairs(data.items) do parts[i], costs[i] = itemText(item) end
@@ -435,6 +443,18 @@ function BookInk.mergeMarks(a, b)
     return out
 end
 
+-- The short notes on highlights of both copies: of one in both, the newest.
+function BookInk.mergeShort(a, b)
+    local out
+    for _i, t in ipairs({ a or {}, b or {} }) do
+        for k, v in pairs(t) do
+            out = out or {}
+            if type(v) == "table" and (not out[k] or (v.t or 0) >= (out[k].t or 0)) then out[k] = v end
+        end
+    end
+    return out
+end
+
 -- Two copies of a book's ink in one (for the cloud sync, when two readers drew on
 -- the same book while apart): the items of the first file, then those only the
 -- second has. Nothing is left out; a stroke erased on one reader and not on the
@@ -463,6 +483,7 @@ function BookInk.merge(first_path, second_path)
         room_marks = math.max(a.room_marks or 0, b.room_marks or 0) > 0 and math.max(a.room_marks or 0, b.room_marks or 0) or nil,
         exact_marks = BookInk.mergeExact(b.exact_marks, a.exact_marks),
         hl_notes = BookInk.mergeMarks(a.hl_notes, b.hl_notes),
+        hl_short = BookInk.mergeShort(a.hl_short, b.hl_short),
         board = b.board or a.board, board_marks = b.board and b.board_marks or a.board_marks })
 end
 
@@ -471,7 +492,7 @@ end
 -- see ink/reader/rooms.lua), or highlights with a handwritten note?
 function BookInk.empty(data)
     return #data.items == 0 and not data.notes and not data.board and not (data.rooms and #data.rooms > 0) and not data.rooms_ready
-        and not (data.hl_notes and next(data.hl_notes)) and not (data.exact_marks and #data.exact_marks > 0)
+        and not (data.hl_notes and next(data.hl_notes)) and not (data.hl_short and next(data.hl_short)) and not (data.exact_marks and #data.exact_marks > 0)
 end
 
 -- Keep it. One with no ink, no book notes, no board and no room removes the files, so such
@@ -583,6 +604,7 @@ local function merge(into, from)
     if from.rooms_ready then into.rooms_ready = true end
     if (from.room_marks or 0) > (into.room_marks or 0) then into.room_marks = from.room_marks end
     into.hl_notes = BookInk.mergeMarks(into.hl_notes, from.hl_notes)
+    into.hl_short = BookInk.mergeShort(into.hl_short, from.hl_short)
     into.exact_marks = BookInk.mergeExact(into.exact_marks, from.exact_marks)
     if not into.board then into.board, into.board_marks = from.board, from.board_marks end
     return into

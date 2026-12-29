@@ -3314,6 +3314,7 @@ msgid "Highlight colour"
 msgstr "高亮颜色"
 
 #: ink/reader/notesview.lua
+#: ink/reader/shortnote.lua
 msgid "Highlight menu"
 msgstr "高亮菜单"
 
@@ -5183,6 +5184,10 @@ msgstr "打开 Ink Away"
 msgid "Open as Ink Away notebook"
 msgstr "作为 Ink Away 笔记本打开"
 
+#: ink/reader/shortnote.lua
+msgid "Open as full page"
+msgstr "以整页打开"
+
 #: ink/view/cards.lua
 msgid "Open as notebook"
 msgstr "作为笔记本打开"
@@ -6326,8 +6331,8 @@ msgid "Select words and pick Add to board. A pin shows in the book's margin; tap
 msgstr "选中文字后选“加到看板”。书的页边会出现一枚图钉；点它可预览卡片。"
 
 #: ink/guide.lua
-msgid "Select words and pick Handwritten note, next to Add note: a small window to write in, kept with the book's notes."
-msgstr "选中文字后选“手写批注”（在“添加笔记”旁）：一个小窗口供你书写，保存在书本笔记里。"
+msgid "Select words and pick Handwritten note, next to Add note: a small window opens beside them to write in. Open as full page gives it a page in the book's notes."
+msgstr "选中文字后点“添加批注”旁的“手写批注”：旁边会打开一个小窗口供你书写。“以整页打开”会在书本笔记中为它建一页。"
 
 #: ink/guide.lua
 msgid "Select words in a book and pick Flashcard: the passage as the question, as the answer, or with [bracketed] words hidden."
@@ -7461,6 +7466,10 @@ msgstr "登录超时"
 msgid "The small tab at the end of the toolbar folds it away, and brings it back."
 msgstr "工具栏末端小标签，用于收起/展开工具栏。"
 
+#: main.lua
+msgid "The small window for a handwritten note opens under each highlight you make. Tap outside it to close it; left empty, it leaves no note."
+msgstr "每次高亮后，下方都会打开手写批注的小窗口。点窗口外即可关闭；留空则不会留下批注。"
+
 #: ink/view/notebook.lua
 #, lua-format
 msgid ""
@@ -8304,6 +8313,11 @@ msgstr "书写笔"
 #: ink/view/cards.lua
 msgid "Write a new card"
 msgstr "写一张新卡片"
+
+#: ink/reader/inkview.lua
+#: main.lua
+msgid "Write a note after highlighting"
+msgstr "高亮后写批注"
 
 #: ink/board/sheets.lua
 msgid "Write a word on it"

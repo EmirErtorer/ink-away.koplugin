@@ -343,6 +343,14 @@ function InkAway:addToMainMenu(menu_items)
                 G_reader_settings:saveSetting("inkaway_hl_preview", G_reader_settings:readSetting("inkaway_hl_preview") == false)
             end,
         })
+        table.insert(menu_items.inkaway.sub_item_table, {
+            text = _("Write a note after highlighting"), keep_menu_open = true,
+            help_text = _("The small window for a handwritten note opens under each highlight you make. Tap outside it to close it; left empty, it leaves no note."),
+            checked_func = function() return G_reader_settings:readSetting("inkaway_hl_open_note") == true end,
+            callback = function()
+                G_reader_settings:saveSetting("inkaway_hl_open_note", G_reader_settings:readSetting("inkaway_hl_open_note") ~= true)
+            end,
+        })
         local PenHighlight = self.pen_highlight and require("ink/reader/penhighlight")
         if PenHighlight and PenHighlight.penReader() then
             table.insert(menu_items.inkaway.sub_item_table, {
@@ -594,6 +602,14 @@ end
 function InkAway:onSuspend()
     local ok, SyncManager = pcall(require, "ink/sync/manager")
     if ok then pcall(SyncManager.noteSleep) end
+end
+
+-- A highlight was made or changed (KOReader's event): a new one's note opens if the
+-- person asked for that.
+function InkAway:onAnnotationsModified(ev)
+    if self.book and G_reader_settings:readSetting("inkaway_hl_open_note") == true then
+        self.book:noteAfterHighlight(ev)
+    end
 end
 
 -- The screen turned (or was resized) under the book: what Ink Away had open

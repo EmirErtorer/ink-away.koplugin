@@ -2014,8 +2014,11 @@ end
 
 -- Put a removed highlight back (redo). Returns it as saved now.
 function Book:restoreHighlight(item)
-    return self:addHighlight({ text = item.text, pos0 = item.pos0, pos1 = item.pos1, pboxes = item.pboxes,
+    self._restoring = true
+    local it = self:addHighlight({ text = item.text, pos0 = item.pos0, pos1 = item.pos1, pboxes = item.pboxes,
         ext = item.ext, drawer = item.drawer, color = item.color, note = item.note })
+    self._restoring = nil
+    return it
 end
 
 ------------------------------------------------------------------------------
@@ -2093,6 +2096,7 @@ function Book:annotate()
     if self._view and shown(self._view) then return end
     self._view = nil
     if self._board_view then pcall(function() self._board_view:closeCanvas() end) end   -- (it needs the whole page)
+    if self._short_note then self:closeShortNote() end
     if self:data().read_only then
         local _ = require("ink/l10n")
         require("ink/view").tellAnywhere(_("This book's ink was saved by a newer Ink Away. Update Ink Away to change it."))
@@ -2178,6 +2182,7 @@ function Book:closeViews()
     if self._capture then self._capture:onCancel() end
     if self._view then pcall(function() self._view:closeCanvas() end) end
     if self._notes_view then pcall(function() self._notes_view:closeCanvas() end) end
+    if self._short_note then self:closeShortNote() end
     if self._board_view then pcall(function() self._board_view:closeCanvas() end) end
 end
 
@@ -2186,6 +2191,7 @@ function Book:close()
     if self._capture then self._capture:onCancel() end
     if self._view then pcall(function() self._view:closeCanvas() end) end
     if self._notes_view then pcall(function() self._notes_view:closeCanvas() end) end
+    if self._short_note then self:closeShortNote() end
     if self._board_view then pcall(function() self._board_view:closeCanvas() end) end
     self._view, self._notes_view, self._board_view = nil, nil, nil
     -- pictures no longer shown go now (not at each save, so an undo could still
@@ -2459,6 +2465,7 @@ function Book:openNotes(hl, split, side)
         return
     end
     self._notes_view = nil
+    if self._short_note then self:closeShortNote() end
     if self._board_view then pcall(function() self._board_view:closeCanvas() end) end   -- (one beside the book)
     local ok, NotesView = pcall(require, "ink/reader/notesview")
     if not ok then logger.warn("Ink Away: book notes unavailable:", NotesView); return end
@@ -2518,11 +2525,71 @@ end
 function Book:hasHandNote(anno)
     if not (anno and anno.datetime) or not (self.has_file or self._data) then return false end
     local notes = self:data().hl_notes
-    return notes ~= nil and notes[anno.datetime] ~= nil
+    return notes ~= nil and notes[anno.datetime] ~= nil or self:shortNote(anno.datetime) ~= nil
 end
 
--- Open the handwritten note of the highlight at `index` in the reader's list
--- (a new one when it has none).
+-- The short note on the highlight with this date and time (see
+-- ink/reader/shortnote.lua), or nil.
+function Book:shortNote(dt)
+    local short = dt and self:data().hl_short
+    return short and short[dt] or nil
+end
+
+-- Keep it with the book's ink (nil: none any more).
+function Book:setShortNote(dt, note)
+    local data = self:data()
+    if data.read_only or not dt then return false end
+    data.hl_short = data.hl_short or {}
+    data.hl_short[dt] = note
+    if next(data.hl_short) == nil then data.hl_short = nil end
+    return self:save()
+end
+
+function Book:closeShortNote()
+    local v = self._short_note
+    if v then pcall(v.closeCanvas, v) end
+end
+
+-- Write a short note on the highlight in the small window beside it.
+function Book:openShortNote(anno)
+    if self._short_note and shown(self._short_note) then return self._short_note end
+    local ok, ShortNote = pcall(require, "ink/reader/shortnote")
+    if not ok then logger.warn("Ink Away: the note window is unavailable:", ShortNote); return end
+    local behind = Blitbuffer.new(Screen:getWidth(), Screen:getHeight(), Screen.bb:getType())
+    self:snapshot(behind, true)
+    local view = ShortNote:new{ book = self, behind_bb = behind, highlight = self:highlightKey(anno), anno = anno }
+    self._short_note = view
+    UIManager:show(view)
+    return view
+end
+
+-- A highlight was made (KOReader's event): its note opens at once when that is
+-- asked for, unless something else opened over the page. From the annotation mode,
+-- that comes back when the note closes.
+function Book:noteAfterHighlight(ev)
+    local anno = type(ev) == "table" and ev[1]
+    if type(anno) ~= "table" or ev.nb_highlights_added ~= 1 or not ev.index_modified or ev.nb_notes_added
+            or ev.modify_datetime or self._restoring or (anno.note and anno.note ~= "") then return end
+    UIManager:nextTick(function()
+        if self._closed or self._notes_view or self._board_view or self._short_note or self.surface
+                or not self:hasHighlight(anno) or self:data().read_only then return end
+        local top = UIManager:getTopmostVisibleWidget()
+        local inking = self._view
+        if inking and (top ~= inking or inking.bounds) then return end
+        if not inking and top ~= self.ui and top ~= self.ui.dialog then return end
+        if inking then inking:closeCanvas() end
+        local note = self:openShortNote(anno)
+        if note and inking then
+            note.after_close = function()
+                UIManager:nextTick(function() if not self._closed and not self._view and not self._notes_view then self:annotate() end end)
+            end
+        end
+    end)
+end
+
+-- Open the handwritten note of the highlight at `index` in the reader's list: the
+-- small window for a new one or one written there, the book's notes for one on a
+-- page of theirs.
 function Book:openHighlightNote(index)
     local list = self.ui.annotation and self.ui.annotation.annotations
     local anno = list and list[index]
@@ -2532,7 +2599,12 @@ function Book:openHighlightNote(index)
         require("ink/view").tellAnywhere(_("This book's ink was saved by a newer Ink Away. Update Ink Away to change it."))
         return
     end
-    self:openNotes(self:highlightKey(anno))
+    local viewer = self.integration and self.integration:select(self.ui)
+    if viewer or (self:hasHandNote(anno) and not self:shortNote(anno.datetime)) then
+        return self:openNotes(self:highlightKey(anno))
+    end
+    if self._notes_view and shown(self._notes_view) then self._notes_view:closeCanvas() end
+    self:openShortNote(anno)
 end
 
 -- Open the handwritten note of the highlight with this date and time, once the page

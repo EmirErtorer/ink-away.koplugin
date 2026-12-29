@@ -3314,6 +3314,7 @@ msgid "Highlight colour"
 msgstr "Χρώμα επισήμανσης"
 
 #: ink/reader/notesview.lua
+#: ink/reader/shortnote.lua
 msgid "Highlight menu"
 msgstr "Μενού επισήμανσης"
 
@@ -5183,6 +5184,10 @@ msgstr "Άνοιγμα του Ink Away"
 msgid "Open as Ink Away notebook"
 msgstr "Άνοιγμα ως σημειωματάριο Ink Away"
 
+#: ink/reader/shortnote.lua
+msgid "Open as full page"
+msgstr "Άνοιγμα ως πλήρης σελίδα"
+
 #: ink/view/cards.lua
 msgid "Open as notebook"
 msgstr "Άνοιγμα ως σημειωματάριο"
@@ -6326,8 +6331,8 @@ msgid "Select words and pick Add to board. A pin shows in the book's margin; tap
 msgstr "Επιλέξτε λέξεις και Στον πίνακα. Μια πινέζα εμφανίζεται στο περιθώριο· πατήστε την για να δείτε την κάρτα."
 
 #: ink/guide.lua
-msgid "Select words and pick Handwritten note, next to Add note: a small window to write in, kept with the book's notes."
-msgstr "Επιλέξτε λέξεις και Χειρόγραφη σημείωση, δίπλα στην Προσθήκη σημείωσης: ένα μικρό παράθυρο για γραφή, στις σημειώσεις του βιβλίου."
+msgid "Select words and pick Handwritten note, next to Add note: a small window opens beside them to write in. Open as full page gives it a page in the book's notes."
+msgstr "Επιλέξτε λέξεις και πατήστε Χειρόγραφη σημείωση, δίπλα στην προσθήκη σημείωσης: ανοίγει δίπλα τους ένα μικρό παράθυρο για να γράψετε. Το Άνοιγμα ως πλήρης σελίδα της δίνει μια σελίδα στις σημειώσεις του βιβλίου."
 
 #: ink/guide.lua
 msgid "Select words in a book and pick Flashcard: the passage as the question, as the answer, or with [bracketed] words hidden."
@@ -7461,6 +7466,10 @@ msgstr "Η σύνδεση έληξε"
 msgid "The small tab at the end of the toolbar folds it away, and brings it back."
 msgstr "Η μικρή καρτέλα στο τέλος της γραμμής εργαλείων τη διπλώνει και την επαναφέρει."
 
+#: main.lua
+msgid "The small window for a handwritten note opens under each highlight you make. Tap outside it to close it; left empty, it leaves no note."
+msgstr "Το μικρό παράθυρο για χειρόγραφη σημείωση ανοίγει κάτω από κάθε επισήμανση που κάνετε. Πατήστε έξω από αυτό για να κλείσει· αν μείνει κενό, δεν αφήνει σημείωση."
+
 #: ink/view/notebook.lua
 #, lua-format
 msgid ""
@@ -8304,6 +8313,11 @@ msgstr "Γράψτε"
 #: ink/view/cards.lua
 msgid "Write a new card"
 msgstr "Γράψτε νέα κάρτα"
+
+#: ink/reader/inkview.lua
+#: main.lua
+msgid "Write a note after highlighting"
+msgstr "Σημείωση μετά την επισήμανση"
 
 #: ink/board/sheets.lua
 msgid "Write a word on it"

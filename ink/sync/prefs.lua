@@ -25,7 +25,7 @@ Prefs.KEYS = {
     "inkaway_night_colours", "inkaway_live_colour",
     -- pens and brushes
     "inkaway_pens", "inkaway_brushes", "inkaway_pen_style", "inkaway_pen_strip", "inkaway_pen_ui",
-    "inkaway_arrow_head", "inkaway_stabilizer", "inkaway_symmetry",
+    "inkaway_arrow_head", "inkaway_stabilizer", "inkaway_symmetry", "inkaway_hl_open_note",
     -- snapping, erasing
     "inkaway_snap_grid", "inkaway_snap_angle", "inkaway_snap_text", "inkaway_hold_straighten",
     "inkaway_eraser_outline", "inkaway_erase_whole", "inkaway_erase_bg", "inkaway_text_erase_protect",

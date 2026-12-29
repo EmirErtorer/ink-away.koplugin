@@ -137,6 +137,7 @@ function BoardBook:openBoard(split, o)
     end
     -- (one at a time beside the book)
     if self._notes_view then pcall(function() self._notes_view:closeCanvas() end) end
+    if self._short_note then self:closeShortNote() end
     local ok, BoardView = pcall(require, "ink/board/view")
     if not ok then logger.warn("Ink Away: the board is unavailable:", BoardView); return end
     view = BoardView:new{ book = self, open_path = o and o.path or nil }

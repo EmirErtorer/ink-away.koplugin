@@ -3289,6 +3289,7 @@ msgid "Highlight colour"
 msgstr ""
 
 #: ink/reader/notesview.lua
+#: ink/reader/shortnote.lua
 msgid "Highlight menu"
 msgstr ""
 
@@ -5153,6 +5154,10 @@ msgstr ""
 msgid "Open as Ink Away notebook"
 msgstr ""
 
+#: ink/reader/shortnote.lua
+msgid "Open as full page"
+msgstr ""
+
 #: ink/view/cards.lua
 msgid "Open as notebook"
 msgstr ""
@@ -6280,7 +6285,7 @@ msgid "Select words and pick Add to board. A pin shows in the book's margin; tap
 msgstr ""
 
 #: ink/guide.lua
-msgid "Select words and pick Handwritten note, next to Add note: a small window to write in, kept with the book's notes."
+msgid "Select words and pick Handwritten note, next to Add note: a small window opens beside them to write in. Open as full page gives it a page in the book's notes."
 msgstr ""
 
 #: ink/guide.lua
@@ -7413,6 +7418,10 @@ msgstr ""
 msgid "The small tab at the end of the toolbar folds it away, and brings it back."
 msgstr ""
 
+#: main.lua
+msgid "The small window for a handwritten note opens under each highlight you make. Tap outside it to close it; left empty, it leaves no note."
+msgstr ""
+
 #: ink/view/notebook.lua
 #, lua-format
 msgid ""
@@ -8248,6 +8257,11 @@ msgstr ""
 
 #: ink/view/cards.lua
 msgid "Write a new card"
+msgstr ""
+
+#: ink/reader/inkview.lua
+#: main.lua
+msgid "Write a note after highlighting"
 msgstr ""
 
 #: ink/board/sheets.lua

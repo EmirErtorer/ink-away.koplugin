@@ -31,7 +31,7 @@ local InkAwayView = {}
 
 -- Has the notice yet to be shown?
 function InkAwayView:welcomeDue()
-    return not self:getSetting("inkaway_welcome_seen")
+    return not self.small and not self:getSetting("inkaway_welcome_seen")
 end
 
 -- A wrapped line of text.

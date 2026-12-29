@@ -226,7 +226,7 @@ function Source:handNote(e, cached)
     if e.hand.s then
         if cached and not (self.book or self._data) then return false end
         local s = (self:data().hl_short or {})[e.dt]
-        return s and HandNotes.of(s.ops, s.sw or s.w) or nil
+        return s and HandNotes.of(s.ops, s.sw) or nil
     end
     local path = self._hand_nb
     if self.book then path = self.book:notesPath()

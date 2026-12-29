@@ -421,7 +421,7 @@ function InkAwayView:onShow()
     self:startEinkDrive()
     self:startBooxInk()
     self:startElipsaDrive()
-    UIManager:setDirty(self, "full")
+    UIManager:setDirty(self, self.small and "ui" or "full", self.small and self:smallRect() or nil)
     -- opened here rather than a tick later, so its refresh joins the canvas's and
     -- the screen flashes once, not twice
     if self._library_on_show then
@@ -555,7 +555,7 @@ function InkAwayView:onCloseWidget()
     end
     -- Leave the screen clean (refresh avoids the slow full flash on colour panels);
     -- over a book the reader repaints its page, with the ink, under a plain one.
-    if self.over_book then UIManager:setDirty("all", "ui") else self:refresh(nil, "full") end
+    if self.over_book then UIManager:setDirty("all", "ui", self.small and self:smallRect() or nil) else self:refresh(nil, "full") end
     -- opened from a Bookshelf shelf: it redraws, as the saved notebook may
     -- have a new cover
     if self.after_close then

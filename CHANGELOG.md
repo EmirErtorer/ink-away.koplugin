@@ -10,6 +10,12 @@ versions marked *Prerelease* were test builds.
 
 ### Added
 
+- A handwritten note on a highlight is written in a small window right beside it,
+  the page still in sight: a pen, the eraser, undo and the highlight's menu. A tap
+  outside closes it, a tap on the highlight opens it again, and Open as full page
+  gives it a page in the book's notes. Write a note after highlighting (off by
+  default, in the book's settings and the Ink Away menu) opens it under every new
+  highlight (#135).
 - The annotations browser shows the handwritten note on a highlight in its own
   ink, under the passage, and a tap on it opens the note. With a note keeps only
   the highlights that have one, typed or handwritten (#136).

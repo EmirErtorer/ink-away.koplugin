@@ -1375,6 +1375,10 @@ function ReaderInkView:openReaderSettings()
             callback = function(on) self:setSetting("inkaway_hl_preview", on) end })
         add(VerticalSpan:new{ width = Screen:scaleBySize(4) })
         add(self:sheetHint(_("Shows what you'll highlight. Off is faster on slow readers."), content_w))
+        add(VerticalSpan:new{ width = Screen:scaleBySize(10) })
+        add(ToggleRow:new{ label = _("Write a note after highlighting"),
+            is_on = self:getSetting("inkaway_hl_open_note", false) == true, width = content_w, parent = menu,
+            callback = function(on) self:setSetting("inkaway_hl_open_note", on) end })
         add(VerticalSpan:new{ width = Screen:scaleBySize(14) })
         add(self:sheetLabel(_("Toolbar")))
         add(VerticalSpan:new{ width = Screen:scaleBySize(6) })

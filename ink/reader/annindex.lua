@@ -309,6 +309,7 @@ function AnnIndex.setHand(idx, data)
     idx.hand, idx.hand_nb = {}, data.notes
     local short = data.hl_short or {}
     for dt, m in pairs(data.hl_notes or {}) do idx.hand[dt] = { m = m, s = short[dt] ~= nil or nil } end
+    for dt in pairs(short) do idx.hand[dt] = idx.hand[dt] or { s = true } end
 end
 
 ------------------------------------------------------------------------------

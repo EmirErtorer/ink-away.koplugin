@@ -3314,6 +3314,7 @@ msgid "Highlight colour"
 msgstr "Farbe der Markierung"
 
 #: ink/reader/notesview.lua
+#: ink/reader/shortnote.lua
 msgid "Highlight menu"
 msgstr "Menü Hervorhebung"
 
@@ -5183,6 +5184,10 @@ msgstr "Ink Away öffnen"
 msgid "Open as Ink Away notebook"
 msgstr "Als Ink Away Notizbuch öffnen"
 
+#: ink/reader/shortnote.lua
+msgid "Open as full page"
+msgstr "Als ganze Seite öffnen"
+
 #: ink/view/cards.lua
 msgid "Open as notebook"
 msgstr "Als Notizbuch öffnen"
@@ -6326,8 +6331,8 @@ msgid "Select words and pick Add to board. A pin shows in the book's margin; tap
 msgstr "Wähle Wörter und dann Zur Pinnwand. Am Rand des Buchs erscheint eine Nadel; tippe darauf, um die Karte zu sehen."
 
 #: ink/guide.lua
-msgid "Select words and pick Handwritten note, next to Add note: a small window to write in, kept with the book's notes."
-msgstr "Wähle Wörter und dann Handschriftliche Notiz, neben Notiz hinzufügen: ein kleines Fenster zum Schreiben, bei den Buchnotizen gespeichert."
+msgid "Select words and pick Handwritten note, next to Add note: a small window opens beside them to write in. Open as full page gives it a page in the book's notes."
+msgstr "Wähle Wörter und tippe auf Handschriftliche Notiz neben Notiz hinzufügen: daneben öffnet sich ein kleines Fenster zum Schreiben. Als ganze Seite öffnen gibt ihr eine Seite in den Buchnotizen."
 
 #: ink/guide.lua
 msgid "Select words in a book and pick Flashcard: the passage as the question, as the answer, or with [bracketed] words hidden."
@@ -7461,6 +7466,10 @@ msgstr "Zeitüberschreitung bei der Anmeldung"
 msgid "The small tab at the end of the toolbar folds it away, and brings it back."
 msgstr "Der kleine Reiter am Ende der Werkzeugleiste klappt sie ein und wieder aus."
 
+#: main.lua
+msgid "The small window for a handwritten note opens under each highlight you make. Tap outside it to close it; left empty, it leaves no note."
+msgstr "Das kleine Fenster für eine handschriftliche Notiz öffnet sich unter jeder Markierung, die du machst. Tippe daneben, um es zu schließen; bleibt es leer, entsteht keine Notiz."
+
 #: ink/view/notebook.lua
 #, lua-format
 msgid ""
@@ -8304,6 +8313,11 @@ msgstr "Schreiben"
 #: ink/view/cards.lua
 msgid "Write a new card"
 msgstr "Neue Karte schreiben"
+
+#: ink/reader/inkview.lua
+#: main.lua
+msgid "Write a note after highlighting"
+msgstr "Nach dem Markieren eine Notiz schreiben"
 
 #: ink/board/sheets.lua
 msgid "Write a word on it"

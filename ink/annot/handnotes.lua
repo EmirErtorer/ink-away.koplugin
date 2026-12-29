@@ -35,7 +35,8 @@ function HandNotes.of(ops, pw)
         end
     end
     if x0 == math.huge then return nil end
-    return { ops = ops, x = x0, y = y0, w = max(1, x1 - x0), h = max(1, y1 - y0), pw = pw or Screen:getWidth() }
+    return { ops = ops, x = x0, y = y0, w = max(1, x1 - x0), h = max(1, y1 - y0),
+        pw = pw or min(Screen:getWidth(), Screen:getHeight()) }
 end
 
 local books = {}   -- notebook file -> { mt, notes = { dt -> note } }
@@ -62,7 +63,7 @@ end
 
 -- How a note is drawn `w` wide at most and `h` tall at most: its scale, and its height.
 function HandNotes.fit(note, w, h)
-    local real = Screen:getWidth() / max(1, note.pw)
+    local real = min(Screen:getWidth(), Screen:getHeight()) / max(1, note.pw)
     local k = min(SCALE * real, w / note.w, h / note.h)
     return k, max(1, math.ceil(note.h * k))
 end

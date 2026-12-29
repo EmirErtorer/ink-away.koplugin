@@ -1,7 +1,9 @@
 --[[
 Handwritten notes on the reader's highlights (#77). A highlight's handwritten
-note is a page of the book's notes (ink/reader/booknotes.lua), written in the
-notes window over the page (ink/reader/notesview.lua).
+note is written in a small window beside it and kept with the book's ink
+(ink/reader/shortnote.lua, #135), or is a page of the book's notes
+(ink/reader/booknotes.lua), written in the notes window over the page
+(ink/reader/notesview.lua): one opened as a full page, or written before.
 
   * KOReader's menu for selected words gets "Handwritten note", next to "Add
     note": it makes the highlight as KOReader does (its style and colour, its

@@ -155,7 +155,7 @@ Guide.TOPICS = {
         { icon = "highlighter", title = "Change a highlight",
           text = "Tap a highlight for its colours and Labels (what each colour means to you); there its start and end move a word at a time." },
         { icon = "booknotes", title = "Handwritten note",
-          text = "Select words and pick Handwritten note, next to Add note: a small window to write in, kept with the book's notes." },
+          text = "Select words and pick Handwritten note, next to Add note: a small window opens beside them to write in. Open as full page gives it a page in the book's notes." },
         { glyph = "ges_tap", title = "Bookmark",
           text = "Tap the page's top right corner to add or remove its dog-ear, with the toolbar open. A long press on the page number does it too." },
         { icon = "image", title = "Clip the page",

@@ -3314,6 +3314,7 @@ msgid "Highlight colour"
 msgstr "Vurgu rengi"
 
 #: ink/reader/notesview.lua
+#: ink/reader/shortnote.lua
 msgid "Highlight menu"
 msgstr "Vurgu menüsü"
 
@@ -5183,6 +5184,10 @@ msgstr "Ink Away'i aç"
 msgid "Open as Ink Away notebook"
 msgstr "Ink Away defteri olarak aç"
 
+#: ink/reader/shortnote.lua
+msgid "Open as full page"
+msgstr "Tam sayfa olarak aç"
+
 #: ink/view/cards.lua
 msgid "Open as notebook"
 msgstr "Defter olarak aç"
@@ -6326,8 +6331,8 @@ msgid "Select words and pick Add to board. A pin shows in the book's margin; tap
 msgstr "Kelimeleri seç ve Panoya ekle’yi seç. Kitabın kenarında bir iğne çıkar; kartı görmek için ona dokun."
 
 #: ink/guide.lua
-msgid "Select words and pick Handwritten note, next to Add note: a small window to write in, kept with the book's notes."
-msgstr "Kelimeleri seç ve Not ekle’nin yanındaki El yazısı not’u seç: yazmak için küçük bir pencere, kitap notlarında saklanır."
+msgid "Select words and pick Handwritten note, next to Add note: a small window opens beside them to write in. Open as full page gives it a page in the book's notes."
+msgstr "Kelimeleri seçip Not ekle'nin yanındaki El yazısı not'a dokun: yanlarında yazmak için küçük bir pencere açılır. Tam sayfa olarak aç, nota kitap notlarında bir sayfa verir."
 
 #: ink/guide.lua
 msgid "Select words in a book and pick Flashcard: the passage as the question, as the answer, or with [bracketed] words hidden."
@@ -7461,6 +7466,10 @@ msgstr "Giriş zaman aşımına uğradı"
 msgid "The small tab at the end of the toolbar folds it away, and brings it back."
 msgstr "Araç çubuğunun ucundaki küçük sekme onu katlar ve geri getirir."
 
+#: main.lua
+msgid "The small window for a handwritten note opens under each highlight you make. Tap outside it to close it; left empty, it leaves no note."
+msgstr "El yazısı not için küçük pencere, yaptığın her vurgunun altında açılır. Kapatmak için dışına dokun; boş kalırsa not bırakmaz."
+
 #: ink/view/notebook.lua
 #, lua-format
 msgid ""
@@ -8304,6 +8313,11 @@ msgstr "Yaz"
 #: ink/view/cards.lua
 msgid "Write a new card"
 msgstr "Yeni bir kart yaz"
+
+#: ink/reader/inkview.lua
+#: main.lua
+msgid "Write a note after highlighting"
+msgstr "Vurguladıktan sonra not yaz"
 
 #: ink/board/sheets.lua
 msgid "Write a word on it"

@@ -871,7 +871,7 @@ function NotesView:openStartDocument()
         self:resetSaveState()
     end
     if self.notebook then
-        if self.highlight then self:goToHighlight(info) else self:goToChapter(info) end
+        if self.highlight then self:goToHighlight(info); self:takeShortNote() else self:goToChapter(info) end
     end
 end
 
@@ -895,6 +895,31 @@ function NotesView:goToHighlight(info)
         self._fresh_page = page
         self:markDirty()
         self:nbGoTo(at)
+    end
+end
+
+-- The highlight's short note, opened as a full page: its ink goes to the top of the
+-- page (under what the page has), and once that is saved the book lets go of it.
+function NotesView:takeShortNote()
+    local book, dt = self.book, self.highlight.dt
+    local note = book.shortNote and book:shortNote(dt)
+    if not note then return end
+    local Canvas, Place = require("ink/canvas"), require("ink/reader/place")
+    local nb = self.notebook
+    local ops, y = {}, Screen:scaleBySize(16)
+    for _i, op in ipairs(nb:currentOps() or {}) do
+        ops[#ops + 1] = op
+        local ok, _x0, _y0, _x1, y1 = pcall(Canvas.opBox, op)
+        if ok and y1 then y = math.max(y, y1 + Screen:scaleBySize(16)) end
+    end
+    local s = math.min(self.view.canvas_w, self.view.canvas_h) / (note.sw or self.view.canvas_w)
+    for _i, op in ipairs(note.ops) do ops[#ops + 1] = Place.moved(op, Screen:scaleBySize(18), y, s) end
+    self.canvas:setOps(ops)
+    self:markDirty()
+    self:saveDocument(true)
+    if self.doc_written and not self.dirty then
+        book:setNotesPath(self.doc_path)
+        book:setShortNote(dt, nil)
     end
 end
 

@@ -1092,5 +1092,22 @@ do
     ok(pi.a.u == nil, "units: a fixed-page book's ink gets no unit")
 end
 
+-- Short notes on highlights (ink/reader/shortnote.lua): written as version 3, read
+-- back, joined by the newest, and enough to keep the file.
+do
+    local function note(x, t) return { ops = { { kind = "ink", width = 5, pts = { x, 1, x + 9, 9 } } }, sw = 1264, t = t } end
+    local d = BookInk.new()
+    ok(BookInk.empty(d), "short: an empty book")
+    d.hl_short = { ["2026-12-29 10:00:00"] = note(1, 5) }
+    ok(not BookInk.empty(d), "short: a note keeps the file")
+    local back = require("ink/project").decode(BookInk.encode(d))
+    ok(back.version == 3 and back.hl_short["2026-12-29 10:00:00"].ops[1].pts[3] == 10, "short: written and read back")
+    d.hl_short = {}
+    ok(require("ink/project").decode(BookInk.encode(d)).version == 1, "short: without notes the version is as before")
+    local m = BookInk.mergeShort({ a = note(1, 5), b = note(2, 1) }, { a = note(3, 4), c = note(4, 1) })
+    ok(m.a.ops[1].pts[1] == 1 and m.b and m.c, "short: both copies' notes, the newest of one in both")
+    ok(BookInk.mergeShort(nil, nil) == nil, "short: none")
+end
+
 print(("bookink: %d checks, %d failures"):format(checks, failures))
 os.exit(failures == 0 and 0 or 1)
