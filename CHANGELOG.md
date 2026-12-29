@@ -26,6 +26,8 @@ versions marked *Prerelease* were test builds.
   Kindle Scribe's, while the same grid in a drawing erased smoothly: each time the
   eraser left the glass, even for a moment, the whole page was scaled again. That
   waits until the eraser rests.
+- With SimpleUI or ZenOS showing a wallpaper, the active tool's button was a blank
+  white square on black. It shows its icon.
 
 ## [4.8.0] - 2026-12-25
 

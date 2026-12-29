@@ -11,6 +11,7 @@ local FrameContainer = require("ui/widget/container/framecontainer")
 local GeomUI = require("ui/geometry")
 local HorizontalGroup = require("ui/widget/horizontalgroup")
 local IconWidget = require("ui/widget/iconwidget")
+local flatIcon = require("ink/ui/flaticon")
 local ImageWidget = require("ui/widget/imagewidget")
 local UIManager = require("ui/uimanager")
 local logger = require("logger")
@@ -237,7 +238,7 @@ function InkAwayView:buildToolbar()
         -- the not-found triangle until a restart.
         local icon_path = self:pluginDir() .. "ink/icons/" .. ICON[s.id] .. ".svg"
         local ok_icon, file_icon = pcall(function()
-            return IconWidget:new{ file = icon_path, width = isz, height = isz }
+            return flatIcon{ file = icon_path, width = isz, height = isz }
         end)
         if ok_icon and file_icon then self:setButtonLabel(b, file_icon) end
         -- no fill: KOReader gives a borderless button a white one, which would
@@ -666,7 +667,7 @@ function InkAwayView:panFabIcon(size, on)
         self:freeFabSprites(true)
         local file = self:pluginDir() .. "ink/icons/pan.svg"
         local function icon(o)
-            local ok, w = pcall(IconWidget.new, IconWidget, o)
+            local ok, w = pcall(function() return o.invert and flatIcon(o) or IconWidget:new(o) end)
             return ok and w or nil
         end
         c = { size = size, file = file,

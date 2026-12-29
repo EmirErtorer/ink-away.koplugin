@@ -25,6 +25,7 @@ local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
 local _ = require("ink/l10n")
 local Accent = require("ink/accent")
+local flatIcon = require("ink/ui/flaticon")
 local Paint = require("ink/paint")
 local Palette = require("ink/palette")
 local Raster = require("ink/raster")
@@ -195,8 +196,7 @@ function InkAwayView:tileIcon(name, size, sel)
     end
     local ok, w = pcall(function()
         if sel then
-            return IconWidget:new{ file = self:iconPath(name), width = size, height = size,
-                alpha = false, invert = true }
+            return flatIcon{ file = self:iconPath(name), width = size, height = size, invert = true }
         end
         return IconWidget:new{ file = self:iconPath(name), width = size, height = size, alpha = true }
     end)

@@ -13,7 +13,7 @@ local FrameContainer = require("ui/widget/container/framecontainer")
 local GeomUI = require("ui/geometry")
 local HorizontalGroup = require("ui/widget/horizontalgroup")
 local HorizontalSpan = require("ui/widget/horizontalspan")
-local IconWidget = require("ui/widget/iconwidget")
+local flatIcon = require("ink/ui/flaticon")
 local ImageWidget = require("ui/widget/imagewidget")
 local OverlapGroup = require("ui/widget/overlapgroup")
 local TextWidget = require("ui/widget/textwidget")
@@ -848,7 +848,7 @@ function InkAwayView:clipBubbleWidget()
     if tinted then
         icon = ImageWidget:new{ image = tinted, width = isz, height = isz, image_disposable = false }
     else
-        icon = IconWidget:new{ file = file, width = isz, height = isz }
+        icon = flatIcon{ file = file, width = isz, height = isz }
         icon.invert = true   -- renders on white; inverted it reads white on the black pill
     end
     local label = TextWidget:new{ text = _("Paste"), face = self:faceAt("cfont", math.floor(isz * 0.85)),

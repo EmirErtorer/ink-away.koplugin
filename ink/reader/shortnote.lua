@@ -24,7 +24,7 @@ local FrameContainer = require("ui/widget/container/framecontainer")
 local Geom = require("ui/geometry")
 local HorizontalGroup = require("ui/widget/horizontalgroup")
 local HorizontalSpan = require("ui/widget/horizontalspan")
-local IconWidget = require("ui/widget/iconwidget")
+local flatIcon = require("ink/ui/flaticon")
 local TextWidget = require("ui/widget/textwidget")
 local UIManager = require("ui/uimanager")
 local logger = require("logger")
@@ -178,7 +178,7 @@ function ShortNote:buildToolbar(len, thick)
             end,
             width = w, height = thick, bordersize = 0, radius = 0, margin = 0, padding = 0, show_parent = self }
         local path = self:iconPath(s.icon)
-        local ok, icon = pcall(IconWidget.new, IconWidget, { file = path, width = isz, height = isz })
+        local ok, icon = pcall(flatIcon, { file = path, width = isz, height = isz })
         icon = ok and icon or nil
         if icon and s.label then
             self:setButtonLabel(b, CenterContainer:new{ dimen = Geom:new{ w = w, h = thick },
