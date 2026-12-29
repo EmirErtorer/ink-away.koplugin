@@ -76,7 +76,8 @@ for _, typ in ipairs({ BB.TYPE_BBRGB32, BB.TYPE_BB8 }) do
             tag .. ": live erase reveals the ruling")
         view:onIaPanRelease(nil, { pos = { x = x1, y = y } }); view:flushPending()
         ok(grey(view.canvas_bb, 300, ry) == rule, tag .. ": committed erase keeps the ruling")
-        ok(grey(view.area_bb, ax, ay) == shown, tag .. ": after the lift the screen shows the ruling exactly as before")
+        UIManager.fireScheduled()   -- (the eraser rests: a scaled page is scaled whole again)
+        ok(grey(view.area_bb, ax, ay) == shown, tag .. ": once the eraser rests the screen shows the ruling exactly as before")
         view:composeCanvas(); view:renderView()
         ok(grey(view.canvas_bb, 300, ry) == rule and grey(view.area_bb, ax, ay) == shown,
             tag .. ": the ruling survives a recompose")
@@ -88,6 +89,35 @@ for _, typ in ipairs({ BB.TYPE_BBRGB32, BB.TYPE_BB8 }) do
         view:onCloseWidget()
       end
     end
+end
+-- An eraser that leaves the glass for a moment: the lift must not scale the
+-- whole page (slow on a large screen, and the pen waits for it). It happens once, when the eraser rests, and never under a stroke.
+do
+    G_reader_settings.data.inkaway_nb_fit_page = true
+    Device.screen.bb = BB.new(1264, 1680, BB.TYPE_BB8)
+    Device.screen:setSize(1264, 1680)
+    UIManager.reset()
+    local view = dofile(REPO .. "/ink/view.lua"):new{}
+    UIManager:show(view)
+    view:newNotebook("music", require("testenv").libraryDir() .. "/lifts")
+    ok(math.abs(view.view.zoom - 1) > 1e-6, "lifts: the page is shown scaled")
+    view:setTool("erase")
+    local whole, orig = 0, view.renderView
+    view.renderView = function(self) whole = whole + 1; return orig(self) end
+    local y = view.view.area_y + 500
+    for i = 0, 5 do
+        view:onIaTouch(nil, { pos = { x = 200 + i * 100, y = y } })
+        for x = 1, 80, 8 do view:onIaPan(nil, { pos = { x = 200 + i * 100 + x, y = y } }) end
+        view:onIaPanRelease(nil, { pos = { x = 280 + i * 100, y = y } }); view:flushPending()
+    end
+    ok(whole == 0, "lifts: six lifts scale the page whole no time (" .. whole .. ")")
+    view:onIaTouch(nil, { pos = { x = 300, y = y + 200 } })
+    view:runRescale()
+    ok(whole == 0 and view._rescale ~= nil, "lifts: nor while the eraser is down; it waits")
+    view:onIaPanRelease(nil, { pos = { x = 300, y = y + 200 } }); view:flushPending()
+    UIManager.fireScheduled()
+    ok(whole == 1 and view._rescale == nil, "lifts: once when it rests (" .. whole .. ")")
+    view:onCloseWidget()
 end
 G_reader_settings.data.inkaway_nb_fit_page = nil
 print(("realbb eraser: %d checks, %d failures"):format(checks, failures))

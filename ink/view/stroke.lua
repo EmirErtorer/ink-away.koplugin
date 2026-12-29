@@ -687,10 +687,17 @@ function InkAwayView:finalizeStroke()
     self:markDirty()
     -- erasing on a scaled page (the page shown whole, #64, or beside a toolbar)
     -- scaled only the erased rects again as it went, which can land a line of
-    -- the ruling a pixel off there: the page is scaled whole once more, so what
-    -- shows is what the next redraw will show
-    if was_erase and self.view and math.abs((self.view.zoom or 1) - 1) > 1e-6 then self:renderView() end
+    -- the ruling a pixel off there: the page is scaled whole once more when the
+    -- eraser rests, so what shows is what the next redraw will show
     local sr = self._stroke_rect
+    if was_erase and self.view and math.abs((self.view.zoom or 1) - 1) > 1e-6 then
+        if sr then
+            local rects, nr = self:symAreaRects(sr)
+            for i = 1, nr do self:queueRescale(rects[i]) end
+        else
+            self:queueRescale()
+        end
+    end
     -- A pen whose width changes is drawn live sample by sample, and saved
     -- simplified; draw its footprint again from the saved op, so what shows is
     -- exactly what thumbnails and exports will show.

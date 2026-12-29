@@ -834,6 +834,34 @@ function InkAwayView:runReconcile()
     end
 end
 
+-- Scale the page whole again once the eraser rests (see finalizeStroke), and
+-- show the area-local rect `r` (nil: the whole area) from it. Not at the lift: it
+-- costs about a hundred times the rest of the lift on a large screen, and the
+-- pen waits for it, so an eraser that leaves the glass often fell behind in a
+-- notebook and not in a drawing, which is shown unscaled.
+function InkAwayView:queueRescale(r)
+    r = r or { x0 = 0, y0 = 0, x1 = self.view.area_w, y1 = self.view.area_h }
+    self._rescale = growRect(self._rescale, r.x0, r.y0, r.x1, r.y1)
+    UIManager:unschedule(self._rescale_cb)
+    UIManager:scheduleIn(RECONCILE_SEC, self._rescale_cb)
+end
+
+function InkAwayView:runRescale()
+    UIManager:unschedule(self._rescale_cb)
+    local r = self._rescale
+    if self.closing or not r then self._rescale = nil; return end
+    -- a pen or finger at work, or something lifted off the page: later
+    if self.capturing or (self._pen_state and self._pen_state.down) or self._lifted
+            or self.sel_drag or self.lassoing or self.shape_preview or self._pan_map or self._view_stale then
+        UIManager:scheduleIn(RECONCILE_SEC, self._rescale_cb)
+        return
+    end
+    self._rescale = nil
+    self:renderView()
+    self._area_only = true
+    self:dirtyAreaRect("ui", r, 2)
+end
+
 ------------------------------------------------------------------------------
 -- Rendering
 ------------------------------------------------------------------------------

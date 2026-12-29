@@ -271,6 +271,7 @@ function InkAwayView:init()
         end
     end
     self._reconcile_cb = function() self:runReconcile() end
+    self._rescale_cb = function() self:runRescale() end
     self._pan_settle_cb = function() self:settlePan() end
     self._straighten_cb = function() self:straightenNow() end
     -- Throttled refresh while dragging a lasso selection, so pan events never flood
@@ -491,6 +492,7 @@ function InkAwayView:onCloseWidget()
     UIManager:unschedule(self._autosave_tick)
     UIManager:unschedule(self._live_flush_cb)
     UIManager:unschedule(self._reconcile_cb)
+    UIManager:unschedule(self._rescale_cb)
     UIManager:unschedule(self._pan_settle_cb)
     UIManager:unschedule(self._pen_hold_cb)
     UIManager:unschedule(self._straighten_cb)
