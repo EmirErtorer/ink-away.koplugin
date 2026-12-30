@@ -17,7 +17,7 @@ Part of InkAwayView (see ink/view.lua).
 local Blitbuffer = require("ffi/blitbuffer")
 local Device = require("device")
 local Font = require("ui/font")
-local TextBoxWidget = require("ui/widget/textboxwidget")
+local TextBoxWidget = require("ink/ui/kit").TextBoxWidget
 local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
@@ -322,8 +322,8 @@ function InkAwayView:showSendSheet()
         if prog then
             add(para(prog.label, 16, true))
             add(VerticalSpan:new{ width = S(8) })
-            local ProgressWidget = require("ui/widget/progresswidget")
-            add(ProgressWidget:new{ width = content_w, height = S(12), percentage = prog.fraction })
+            local bar = require("ink/ui/kit").progress(content_w)
+            if bar then bar:setPercentage(prog.fraction); add(bar) end
             add(VerticalSpan:new{ width = S(10) })
             if prog.cancel then
                 add(self:actionButton(_("Cancel"), content_w, function()

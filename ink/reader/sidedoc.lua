@@ -17,6 +17,7 @@ where links can't be made, removed again when it closes.
     d:close()
 ]]
 
+local Kit = require("ink/ui/kit")
 local Blitbuffer = require("ffi/blitbuffer")
 local Device = require("device")
 local Geom = require("ui/geometry")
@@ -241,7 +242,7 @@ end
 
 -- The page shown, into `bb` at (x, y), on white, w x h.
 function SideDoc:draw(bb, x, y)
-    bb:paintRect(x, y, self.w, self.h, Blitbuffer.COLOR_WHITE)
+    Kit.fill(bb, x, y, self.w, self.h, Blitbuffer.COLOR_WHITE)
     local ok, err = pcall(function()
         if self.reflow then
             self.doc:drawCurrentViewByPage(bb, x, y, Geom:new{ x = 0, y = 0, w = self.w, h = self.h }, self.page)

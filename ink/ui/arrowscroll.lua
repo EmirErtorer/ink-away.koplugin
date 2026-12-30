@@ -6,12 +6,13 @@ them instead of the sheet, so a tap on an arrow scrolls most of a screenful.
 ]]
 
 local Blitbuffer = require("ffi/blitbuffer")
-local Button = require("ui/widget/button")
+local Kit = require("ink/ui/kit")
+local Button = Kit.Button
 local Device = require("device")
 local GeomUI = require("ui/geometry")
 local HorizontalGroup = require("ui/widget/horizontalgroup")
 local HorizontalSpan = require("ui/widget/horizontalspan")
-local IconWidget = require("ui/widget/iconwidget")
+local IconWidget = Kit.IconWidget
 local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
@@ -48,6 +49,7 @@ local function classes()
         if not s._is_scrollable then return end
         local total = s._max_scroll_offset_y + s._crop_h
         self[1]:set(s._scroll_offset_y / total, (s._scroll_offset_y + s._crop_h) / total)
+        if Kit.scrollbar(bb, x, y, self.w, self.h, s._scroll_offset_y / total, (s._scroll_offset_y + s._crop_h) / total) then return end
         self[1]:paintTo(bb, x + math.floor((self.w - self[1].width) / 2), y)
     end
     return Scroller, Bar
@@ -85,6 +87,7 @@ function ArrowScroll.new(content, w, h, parent)
     local bw, gap = S(40), S(8)
     classes()
     local VerticalScrollBar = require("ui/widget/verticalscrollbar")
+    Kit.ground(content)
     local scroller = Scroller:new{ dimen = GeomUI:new{ w = w, h = h }, show_parent = parent, content }
     local function by(dir)
         if not scroller._is_scrollable then return end

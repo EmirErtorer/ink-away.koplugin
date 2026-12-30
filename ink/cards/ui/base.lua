@@ -69,7 +69,7 @@ end
 function Base:paintTo(bb, x, y)
     self.hits = {}
     local keeps = {}
-    bb:paintRect(x, y, self.sw, self.sh, Look.WHITE)
+    Look.rect(bb, x, y, self.sw, self.sh, Look.WHITE)
     local ok, err = pcall(self.draw, self, bb, x, y, keeps)
     if not ok then
         require("logger").warn("Ink Away cards: drawing failed:", err)
@@ -275,5 +275,8 @@ end
 
 -- The accent colour, for what a screen paints in it.
 function Base:accent() return Accent.get() end
+
+-- What another theme draws its own way.
+require("ink/ui/skin").variants(Base, "ink/ui/cyber/cards", { "iconMask", "iconPill", "topBar", "pager" }, "Screens")
 
 return Base

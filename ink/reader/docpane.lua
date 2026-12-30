@@ -21,7 +21,8 @@ local Blitbuffer = require("ffi/blitbuffer")
 local Device = require("device")
 local Font = require("ui/font")
 local Geom = require("ui/geometry")
-local TextWidget = require("ui/widget/textwidget")
+local Kit = require("ink/ui/kit")
+local TextWidget = require("ink/ui/kit").TextWidget
 local UIManager = require("ui/uimanager")
 local _ = require("ink/l10n")
 local SideDoc = require("ink/reader/sidedoc")
@@ -115,7 +116,7 @@ end
 -- The strip: the title (cut to fit) and the page, a line under it, the buttons.
 function DocPane:paintDocStrip(bb, x, y)
     local s, d = self._doc_strip, self._side_doc
-    bb:paintRect(x + s.x, y + s.y, s.w, s.h, Blitbuffer.COLOR_WHITE)
+    Kit.fill(bb, x + s.x, y + s.y, s.w, s.h, Blitbuffer.COLOR_WHITE)
     local pad = Screen:scaleBySize(8)
     if not self._doc_label then
         local face = Font:getFace("cfont", 15)
@@ -130,7 +131,7 @@ function DocPane:paintDocStrip(bb, x, y)
     l.title:paintTo(bb, x + s.x + pad, ty)
     l.page:paintTo(bb, x + self._doc_btns.prev.x - pad - l.page:getSize().w, ty)
     if not self._doc_icons then
-        local IconWidget = require("ui/widget/iconwidget")
+        local IconWidget = require("ink/ui/kit").IconWidget
         local sz = Screen:scaleBySize(24)
         self._doc_icons = {}
         for k, icon in pairs({ prev = "chevron.left", next = "chevron.right", menu = "appbar.menu" }) do
@@ -141,7 +142,7 @@ function DocPane:paintDocStrip(bb, x, y)
         local b, sz = self._doc_btns[k], w:getSize()
         w:paintTo(bb, x + b.x + math.floor((b.w - sz.w) / 2), y + b.y + math.floor((b.h - sz.h) / 2))
     end
-    bb:paintRect(x + s.x, y + s.y + s.h - 1, s.w, 1, Blitbuffer.COLOR_GRAY_9)
+    Kit.fill(bb, x + s.x, y + s.y + s.h - 1, s.w, 1, Blitbuffer.COLOR_GRAY_9, "ink")
 end
 
 -- The document's part painted: the strip, the page, and the band beside the
@@ -153,11 +154,11 @@ function DocPane:paintDocPane(bb, x, y)
     bb:blitFrom(self._doc_bb, x + p.x, y + p.y, 0, 0, p.w, p.h)
     local g = self._doc_gap
     if g then
-        bb:paintRect(x + g.x, y + g.y, g.w, g.h, Blitbuffer.COLOR_WHITE)
+        Kit.fill(bb, x + g.x, y + g.y, g.w, g.h, Blitbuffer.COLOR_WHITE)
         if g.w > g.h then
-            bb:paintRect(x + g.x, y + g.y + math.floor(g.h / 2), g.w, 1, Blitbuffer.COLOR_GRAY_9)
+            Kit.fill(bb, x + g.x, y + g.y + math.floor(g.h / 2), g.w, 1, Blitbuffer.COLOR_GRAY_9, "ink")
         else
-            bb:paintRect(x + g.x + math.floor(g.w / 2), y + g.y, 1, g.h, Blitbuffer.COLOR_GRAY_9)
+            Kit.fill(bb, x + g.x + math.floor(g.w / 2), y + g.y, 1, g.h, Blitbuffer.COLOR_GRAY_9, "ink")
         end
     end
 end

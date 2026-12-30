@@ -9,14 +9,14 @@ local Blitbuffer = require("ffi/blitbuffer")
 local Device = require("device")
 local CenterContainer = require("ui/widget/container/centercontainer")
 local Font = require("ui/font")
-local FrameContainer = require("ui/widget/container/framecontainer")
+local FrameContainer = require("ink/ui/kit").FrameContainer
 local GeomUI = require("ui/geometry")
 local HorizontalGroup = require("ui/widget/horizontalgroup")
 local HorizontalSpan = require("ui/widget/horizontalspan")
 local flatIcon = require("ink/ui/flaticon")
 local ImageWidget = require("ui/widget/imagewidget")
 local OverlapGroup = require("ui/widget/overlapgroup")
-local TextWidget = require("ui/widget/textwidget")
+local TextWidget = require("ink/ui/kit").TextWidget
 local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
@@ -89,6 +89,14 @@ function InkAwayView:openTextFont(on_done)
         items[#items + 1] = { text = (self.text_font == path and "\u{2713} " or "") .. name,
             preview_font = path,
             callback = function() pick(path) end }
+    end
+    if require("ink/ui/skin").cyber() then   -- (that theme's own list)
+        local list = {}
+        for i, it in ipairs(items) do
+            local name = it.text:gsub("^\u{2713} ", "")
+            list[i] = { label = name, font = i > 1 and it.preview_font or nil, dark = name ~= it.text, cb = it.callback }
+        end
+        return self:chooseFromList{ title = _("Note font"), items = list, field = "_font_list", per = 9 }
     end
     -- fit the popup inside the drawing area with a margin all round, clear of the
     -- toolbar and the notebook bar

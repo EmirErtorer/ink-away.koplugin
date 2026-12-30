@@ -21,6 +21,7 @@ local Links = require("ink/links")
 local Storage = require("ink/storage")
 
 local Screen = Device.screen
+local Kit = require("ink/ui/kit")
 local MARK = Blitbuffer.Color8(0x55)
 
 local InkAwayView = {}
@@ -61,6 +62,7 @@ function InkAwayView:paintLinks(bb, x, y, br)
         if ax1 <= ax0 or ay1 <= ay0 then return end
     end
     local dot, step, t = S(6), S(10), math.max(1, S(2))
+    local mark = Kit.mark(MARK)
     local lifted = self._lifted
     for _, op in ipairs(links) do
         if not (lifted and lifted[op]) then
@@ -69,7 +71,7 @@ function InkAwayView:paintLinks(bb, x, y, br)
             local ly = math.floor(sy0 + y) - t
             if ly >= ay0 and ly + t <= ay1 and sx1 + x > ax0 and sx0 + x < ax1 then
                 for px = math.floor(math.max(ax0, sx0 + x)), math.floor(math.min(ax1, sx1 + x)) - dot, step do
-                    bb:paintRect(px, ly, dot, t, MARK)
+                    Kit.paint(bb, px, ly, dot, t, mark)
                 end
             end
         end

@@ -6,31 +6,31 @@ Part of InkAwayView (see ink/view.lua).
 ]]
 
 local Blitbuffer = require("ffi/blitbuffer")
-local Button = require("ui/widget/button")
 local CenterContainer = require("ui/widget/container/centercontainer")
 local Device = require("device")
 local Font = require("ui/font")
-local FrameContainer = require("ui/widget/container/framecontainer")
 local Geom = require("ui/geometry")
 local HorizontalGroup = require("ui/widget/horizontalgroup")
 local HorizontalSpan = require("ui/widget/horizontalspan")
-local IconWidget = require("ui/widget/iconwidget")
 local ImageWidget = require("ui/widget/imagewidget")
 local OverlapGroup = require("ui/widget/overlapgroup")
 local Size = require("ui/size")
-local TextBoxWidget = require("ui/widget/textboxwidget")
-local TextWidget = require("ui/widget/textwidget")
 local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
 local _ = require("ink/l10n")
 local Accent = require("ink/accent")
 local flatIcon = require("ink/ui/flaticon")
+local Kit = require("ink/ui/kit")
 local Paint = require("ink/paint")
 local Palette = require("ink/palette")
 local Raster = require("ink/raster")
 local IconMenu = require("ink/ui/iconmenu")
+local Skin = require("ink/ui/skin")
 local Theme = require("ink/ui/theme")
+
+local Button, FrameContainer, IconWidget = Kit.Button, Kit.FrameContainer, Kit.IconWidget
+local TextBoxWidget, TextWidget = Kit.TextBoxWidget, Kit.TextWidget
 
 local Screen = Device.screen
 local WHITE = Blitbuffer.COLOR_WHITE
@@ -784,7 +784,8 @@ function InkAwayView:cachedBrushWave(key, w, h, sel)
     local cache = self._wave_cache
     if not cache then cache = {}; self._wave_cache = cache end
     local st = Raster.STYLES[key] or Raster.STYLES.solid
-    local id = table.concat({ key, w, h, sel and Accent.get().key or 0, Screen.bb:getType() }, "|")
+    local id = table.concat({ key, w, h, sel and Accent.get().key or 0, Screen.bb:getType(),
+        Skin.cyber() and Skin.get().key or "" }, "|")
     local e = cache[id]
     if e and e.st == st then return e.bb end
     if e then e.bb:free() end
@@ -822,5 +823,11 @@ function InkAwayView:showNotice(text, timeout)
         self:tell(text, { timeout = timeout or 2 })
     end
 end
+
+-- What another theme draws its own way.
+Skin.variants(InkAwayView, "ink/ui/cyber/sheets", { "swatchRowFor", "accentButton", "tileIcon", "makeTile", "actionTile",
+    "paperTile", "sheetTitle", "sheetLabel", "labelledRow", "outlinePicker", "sheetHint", "actionButton", "listRow", "pagerRow",
+    "segmentedRow", "tabBar", "colourTileButton", "swatchTile", "wheelTile", "emptySlot", "brushWaveTile", "renderBrushWave",
+    "showNotice" })
 
 return InkAwayView

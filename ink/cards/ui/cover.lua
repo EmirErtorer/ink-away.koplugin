@@ -130,7 +130,7 @@ function Cover:draw(bb, x, y, keeps)
     if self.drag then
         local d = self.drag
         local r = { x = min(d.x0, d.x1), y = min(d.y0, d.y1), w = abs(d.x1 - d.x0), h = abs(d.y1 - d.y0) }
-        bb:paintBorder(r.x, r.y, max(2, r.w), max(2, r.h), max(2, S(2)), Look.BLACK, S(4))
+        Look.outline(bb, r.x, r.y, max(2, r.w), max(2, r.h), S(4), max(2, S(2)), Look.BLACK)
     end
     -- the choices
     local by = y + sh - bar_h

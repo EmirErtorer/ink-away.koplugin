@@ -14,7 +14,6 @@ local _ = require("ink/l10n")
 local Accent = require("ink/accent")
 local Blitbuffer = require("ffi/blitbuffer")
 local PenTest = require("ink/pentest")
-local Theme = require("ink/ui/theme")
 local Palette = require("ink/palette")
 local Storage = require("ink/storage")
 local Stylus = require("ink/stylus")
@@ -58,14 +57,9 @@ function InkAwayView:chooseExportRoot()
     end)
 end
 
--- Use colour {r,g,b} for the buttons (black is {0,0,0}) and remember it; nil
--- goes back to the default, Ink Away green. Only the colour is kept; everything
--- drawn in it is drawn again as it is needed.
-function InkAwayView:setAccent(rgb)
-    self:setSetting("inkaway_accent", rgb and { rgb[1], rgb[2], rgb[3] } or nil)
-    Accent.apply(rgb, self:colorScreen())
-    -- what was built in the old colour: the Paste bubble, the text box's Done
-    -- button and the active tool's icon (brush samples are kept by colour)
+-- Let go of what was built in the old colour: the Paste bubble, the text box's
+-- Done button and the active tool's icon (brush samples are kept by colour).
+function InkAwayView:dropAccentWidgets()
     if self._clip_widget then
         if self._clip_widget.free then self._clip_widget:free() end
         self._clip_widget = nil
@@ -75,6 +69,15 @@ function InkAwayView:setAccent(rgb)
         for _, w in ipairs({ tm.fw, tm.dw }) do if w and w.free then w:free() end end
         self._text_btn_metrics = nil
     end
+end
+
+-- Use colour {r,g,b} for the buttons (black is {0,0,0}) and remember it; nil
+-- goes back to the default, Ink Away green. Only the colour is kept; everything
+-- drawn in it is drawn again as it is needed.
+function InkAwayView:setAccent(rgb)
+    self:setSetting("inkaway_accent", rgb and { rgb[1], rgb[2], rgb[3] } or nil)
+    Accent.apply(rgb, self:colorScreen())
+    self:dropAccentWidgets()
     -- only the toolbar shows the colour on the canvas (its active tool)
     self:updateToolbarActive()
     UIManager:setDirty(self, "ui", self.toolbar and self.toolbar.dimen or nil)
@@ -355,7 +358,7 @@ function InkAwayView:openSettings()
             -- the theme colour, on a colour screen
             add(self:sheetLabel(_("Theme Color"), true))
             add(vspan(6))
-            add(self:accentRow(content_w))
+            add(self:themeColourRow(content_w, self.openSettings))
             add(vspan(16))
             add(ToggleRow:new{ label = _("Colour while drawing"), is_on = self.live_colour,
                 width = content_w, parent = menu,
@@ -514,30 +517,6 @@ function InkAwayView:openSettings()
     self:showSheet("_settings_dialog", build)
 end
 
--- Light, dark or as KOReader's night mode: Ink Away's own controls (see
--- ink/ui/theme.lua). The page is never changed.
-function InkAwayView:openAppearance()
-    self:closeSheet("_settings_dialog")
-    local content_w = self:sheetWidth()
-    local build = function()
-        local content = VerticalGroup:new{ align = "left" }
-        local function add(w) table.insert(content, w) end
-        add(self:sheetTitle(_("Appearance"), content_w, _("Done"), function() self:closeSheet("_appearance") end))
-        add(vspan(12))
-        add(self:segmentedRow({ { "light", _("Light") }, { "dark", _("Dark") }, { "system", _("System") } },
-            Theme.mode(), content_w, function(m)
-                self:setSetting(Theme.SETTING, m)
-                self._paint_all = true
-                self:rebuildSheet("_appearance")
-                UIManager:setDirty("all", "ui")
-            end))
-        add(vspan(6))
-        add(self:sheetHint(_("Dark turns Ink Away's toolbars and menus dark; the page stays as it is. System follows KOReader's night mode."), content_w))
-        return content
-    end
-    self:showSheet("_appearance", build)
-end
-
 -- A quiet note from the maker, one tap from Settings: a QR code for the coffee
 -- page and a few plain words. The code is black on white so it always scans; the
 -- rest takes the theme colour.
@@ -546,7 +525,7 @@ function InkAwayView:openSupport()
     self:closeSheet("_settings_dialog")
     local content_w = self:sheetWidth()
     local build = function()
-        local TextBoxWidget = require("ui/widget/textboxwidget")
+        local TextBoxWidget = require("ink/ui/kit").TextBoxWidget
         local CenterContainer = require("ui/widget/container/centercontainer")
         local Geom = require("ui/geometry")
         local Font = require("ui/font")
@@ -566,8 +545,8 @@ function InkAwayView:openSupport()
             add(vspan(12))
         end
         local a = Accent.get()
-        local FrameContainer = require("ui/widget/container/framecontainer")
-        local TextWidget = require("ui/widget/textwidget")
+        local FrameContainer = require("ink/ui/kit").FrameContainer
+        local TextWidget = require("ink/ui/kit").TextWidget
         add(CenterContainer:new{ dimen = Geom:new{ w = content_w, h = Screen:scaleBySize(34) },
             FrameContainer:new{ background = a.fill, bordersize = 0, radius = Screen:scaleBySize(11),
                 padding = Screen:scaleBySize(6), padding_left = Screen:scaleBySize(14), padding_right = Screen:scaleBySize(14),

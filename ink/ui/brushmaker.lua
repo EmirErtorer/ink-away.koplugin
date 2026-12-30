@@ -12,7 +12,7 @@ local InputContainer = require("ui/widget/container/inputcontainer")
 local Size = require("ui/size")
 local UIManager = require("ui/uimanager")
 local Font = require("ui/font")
-local TextWidget = require("ui/widget/textwidget")
+local TextWidget = require("ink/ui/kit").TextWidget
 local Device = require("device")
 local Brushes = require("ink/brushes")
 local Accent = require("ink/accent")
@@ -283,5 +283,10 @@ function BrushMaker:onCloseWidget()
     -- buffer and leave the panel's edges behind
     UIManager:setDirty("all", "full")
 end
+
+BrushMaker.fields = Brushes.FIELDS
+
+-- What another theme draws its own way.
+require("ink/ui/skin").variants(BrushMaker, "ink/ui/cyber/windows", { "paintTo" }, "BrushMaker")
 
 return BrushMaker

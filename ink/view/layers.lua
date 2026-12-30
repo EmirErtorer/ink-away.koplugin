@@ -25,7 +25,7 @@ local Device = require("device")
 local Font = require("ui/font")
 local HorizontalGroup = require("ui/widget/horizontalgroup")
 local HorizontalSpan = require("ui/widget/horizontalspan")
-local TextWidget = require("ui/widget/textwidget")
+local TextWidget = require("ink/ui/kit").TextWidget
 local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
@@ -629,7 +629,7 @@ function InkAwayView:layerStripAction(kind)
 end
 
 -- A layer's short label: the number of "Layer n", else the start of its name.
-local function shortName(name)
+function InkAwayView.layerShortName(name)
     local n = tostring(name or ""):match("^Layer (%d+)$")
     if n then return n end
     local out, k = {}, 0
@@ -673,7 +673,7 @@ function InkAwayView:drawLayerStrip(bb, ox, oy, r)
             active_at = ry
         else
             local shown = Layers.shown(c, l.id)
-            label(shortName(Layers.label(c, l.id)), x, ry, shown and GLYPH or FAINT, false)
+            label(self.layerShortName(Layers.label(c, l.id)), x, ry, shown and GLYPH or FAINT, false)
             if not shown then   -- a hidden layer: struck through
                 local t = math.max(2, Screen:scaleBySize(2))
                 local lx0, ly0 = x + inset * 2, ry + r.rh - inset * 2
@@ -695,7 +695,7 @@ function InkAwayView:drawLayerStrip(bb, ox, oy, r)
         if dark and not a.custom then bb:invertRect(x + inset, active_at + inset / 2, r.w - 2 * inset, r.rh - inset) end
         local l = Layers.get(c, c.active_layer)
         local shown = Layers.shown(c, c.active_layer)
-        label(shortName(l and Layers.label(c, l.id)), x, active_at, (dark and not a.custom) and Blitbuffer.COLOR_BLACK or a.text, true)
+        label(self.layerShortName(l and Layers.label(c, l.id)), x, active_at, (dark and not a.custom) and Blitbuffer.COLOR_BLACK or a.text, true)
         if not shown then
             -- (the active layer hidden: shown again as soon as something is drawn)
             local t = math.max(2, Screen:scaleBySize(2))
@@ -724,5 +724,8 @@ function InkAwayView:loadLayers(saved)
     if self:layersAllowed() then Layers.load(self.canvas, saved) end
     self:layerCachesDrop()
 end
+
+-- What another theme draws its own way.
+require("ink/ui/skin").variants(InkAwayView, "ink/ui/cyber/chrome", { "drawLayerStrip" })
 
 return InkAwayView

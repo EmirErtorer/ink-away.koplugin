@@ -92,6 +92,10 @@ local function nameFrom(manager)
     end
 end
 
+-- The picture of an option, for those whose tile has one of its own (home screen
+-- plugins know the options by their `icon`, so those names stay).
+local PICTURES = { search = "annots", clipboard = "capture", notebook = "sketchbook" }
+
 -- The tiles to show: { { icon, title, note, glyph, run } } for `plugin` (the Ink
 -- Away module of the KOReader screen that is up). `_` translates, `T` fills %1.
 function Launcher.tiles(plugin, _, T)
@@ -204,7 +208,7 @@ function Launcher.show(plugin)
         for i, t in ipairs(Launcher.tiles(plugin, _, fillIn)) do
             add(vspan(i == 1 and 8 or 6))
             -- the first is the main thing to do, in the theme colour; the others are quiet
-            add(host:actionTile(t.icon, t.title, t.note, content_w, function()
+            add(host:actionTile(PICTURES[t.icon] or t.icon, t.title, t.note, content_w, function()
                 close()
                 UIManager:nextTick(t.run)
             end, nil, t.glyph, i == 1 and "compact" or "quiet"))

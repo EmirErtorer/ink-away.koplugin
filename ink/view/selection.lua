@@ -23,7 +23,9 @@ local Blitbuffer = require("ffi/blitbuffer")
 local HorizontalGroup = require("ui/widget/horizontalgroup")
 local HorizontalSpan = require("ui/widget/horizontalspan")
 local RenderImage = require("ui/renderimage")
-local TextWidget = require("ui/widget/textwidget")
+local Kit = require("ink/ui/kit")
+local Skin = require("ink/ui/skin")
+local TextWidget = require("ink/ui/kit").TextWidget
 local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
@@ -1029,7 +1031,7 @@ local function line(bb, x0, y0, x1, y1, t, cx0, cy0, cx1, cy1, c)
     for i = 0, n do
         local px = math.floor(x0 + (x1 - x0) * i / n)
         local py = math.floor(y0 + (y1 - y0) * i / n)
-        if px >= cx0 and py >= cy0 and px + t <= cx1 and py + t <= cy1 then bb:paintRect(px, py, t, t, c or BLACK) end
+        if px >= cx0 and py >= cy0 and px + t <= cx1 and py + t <= cy1 then Kit.paint(bb, px, py, t, t, c or BLACK) end
     end
 end
 
@@ -1039,7 +1041,7 @@ local function disc(bb, x, y, r, c, cx0, cy0, cx1, cy1)
         local half = math.floor(math.sqrt(r * r - dy * dy))
         local x0, x1 = math.max(cx0, x - half), math.min(cx1, x + half + 1)
         local py = y + dy
-        if py >= cy0 and py < cy1 and x1 > x0 then bb:paintRect(x0, py, x1 - x0, 1, c) end
+        if py >= cy0 and py < cy1 and x1 > x0 then Kit.paint(bb, x0, py, x1 - x0, 1, c) end
     end
 end
 
@@ -1055,6 +1057,10 @@ function InkAwayView:paintSelection(bb, x, y)
     -- black marks, white on a dark paper
     local ink = self:textInk()
     local back = ink == BLACK and WHITE or BLACK
+    -- (another theme has its own colour and square marks; while it is dragged
+    -- the frame stays plain, which the screen shows fastest)
+    local square = Skin.cyber()
+    if square and not (d and d.began) then ink = Kit.mark(ink) end
     for i = 1, 8, 2 do c[i], c[i + 1] = c[i] + x, c[i + 1] + y end
     -- the lifted card
     if d and d.began and d.card and d.kind ~= "turn" then
@@ -1093,7 +1099,7 @@ function InkAwayView:paintSelection(bb, x, y)
         local function bar(bx, by, bw, bh)
             local cx0, cy0 = math.max(bx, ax0), math.max(by, ay0)
             local cx1, cy1 = math.min(bx + bw, ax1), math.min(by + bh, ay1)
-            if cx1 > cx0 and cy1 > cy0 then bb:paintRect(cx0, cy0, cx1 - cx0, cy1 - cy0, ink) end
+            if cx1 > cx0 and cy1 > cy0 then Kit.paint(bb, cx0, cy0, cx1 - cx0, cy1 - cy0, ink) end
         end
         bar(fx0, fy0, fx1 - fx0 + t, t); bar(fx0, fy1, fx1 - fx0 + t, t)
         bar(fx0, fy0, t, fy1 - fy0 + t); bar(fx1, fy0, t, fy1 - fy0 + t)
@@ -1119,14 +1125,16 @@ function InkAwayView:paintSelection(bb, x, y)
     for i = 1, 8, 2 do
         local px = math.max(ax0, math.min(ax1 - hs, math.floor(c[i] - hs / 2)))
         local py = math.max(ay0, math.min(ay1 - hs, math.floor(c[i + 1] - hs / 2)))
-        bb:paintRect(px, py, hs, hs, ink)
+        Kit.paint(bb, px, py, hs, hs, ink)
+        if square then Kit.paint(bb, px + t, py + t, hs - 2 * t, hs - 2 * t, back) end
     end
     if self:selCanTurn() then
         local kx, ky, ey = self:selKnob()
         kx, ky, ey = kx + x, ky + y, ey + y
         line(bb, kx, ey, kx, ky, t, ax0, ay0, ax1, ay1, ink)
-        disc(bb, kx, ky, S(11), ink, ax0, ay0, ax1, ay1)
-        disc(bb, kx, ky, S(6), back, ax0, ay0, ax1, ay1)
+        local knob = square and Kit.diamond or disc
+        knob(bb, kx, ky, S(11), ink, ax0, ay0, ax1, ay1)
+        knob(bb, kx, ky, S(6), back, ax0, ay0, ax1, ay1)
     end
 end
 

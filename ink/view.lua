@@ -14,6 +14,7 @@ local GeomUI = require("ui/geometry")
 local GestureRange = require("ui/gesturerange")
 local InputContainer = require("ui/widget/container/inputcontainer")
 local UIManager = require("ui/uimanager")
+local Kit = require("ink/ui/kit")
 local _ = require("ink/l10n")
 local Accent = require("ink/accent")
 local Brushes = require("ink/brushes")
@@ -1039,7 +1040,7 @@ function InkAwayView:paintTo(bb, x, y)
         if self._bar_lent and self.toolbar then
             -- (lent to annotation mode beside it: blank, the one toolbar is its)
             local sz = self.toolbar:getSize()
-            bb:paintRect(x + (self._bar_x or 0), y + (self._bar_y or 0), sz.w, sz.h, WHITE)
+            Kit.fill(bb, x + (self._bar_x or 0), y + (self._bar_y or 0), sz.w, sz.h, WHITE)
         elseif not self._toolbar_hidden then
             local tx, ty = x + (self._bar_x or 0), y + (self._bar_y or 0)
             self:paintBarMarks(bb, tx, ty)   -- black pill behind the active tool
@@ -1106,10 +1107,10 @@ function InkAwayView:paintSurround(bb, x, y)
     local ax0, ax1 = v.area_x, v.area_x + v.area_w
     -- white as in light: the toolbar and bars painted over it are inverted for
     -- dark, these bands with them (see darkToolbar)
-    if ay0 > 0 then bb:paintRect(x, y, self.screen_w, ay0, WHITE) end
-    if ay1 < self.screen_h then bb:paintRect(x, y + ay1, self.screen_w, self.screen_h - ay1, WHITE) end
-    if ax0 > 0 then bb:paintRect(x, y + ay0, ax0, ay1 - ay0, WHITE) end
-    if ax1 < self.screen_w then bb:paintRect(x + ax1, y + ay0, self.screen_w - ax1, ay1 - ay0, WHITE) end
+    if ay0 > 0 then Kit.fill(bb, x, y, self.screen_w, ay0, WHITE) end
+    if ay1 < self.screen_h then Kit.fill(bb, x, y + ay1, self.screen_w, self.screen_h - ay1, WHITE) end
+    if ax0 > 0 then Kit.fill(bb, x, y + ay0, ax0, ay1 - ay0, WHITE) end
+    if ax1 < self.screen_w then Kit.fill(bb, x + ax1, y + ay0, self.screen_w - ax1, ay1 - ay0, WHITE) end
 end
 
 -- Dark (see ink/ui/theme.lua): the toolbar at (tx, ty) inverted, the pen in
@@ -1132,10 +1133,13 @@ function InkAwayView:darkToolbar(bb, tx, ty)
     if d and Accent.get().custom then Theme.invertRounded(bb, d.x, d.y, d.w, d.h, d.r) end
 end
 
+-- What another theme draws its own way.
+require("ink/ui/skin").variants(InkAwayView, "ink/ui/cyber/chrome", { "paintSurround", "darkToolbar" })
+
 -- Add the methods of every part (ink/view/*.lua) to the class.
 local PARTS = { "viewport", "display", "compose", "stroke", "shapes", "images", "imagebrowser",
     "textedit", "textformat", "lasso", "notebook", "overview", "export", "exportbook", "document", "library", "input", "toolbar", "menus",
-    "settings", "sheetkit", "handwriting", "ocrapi", "wipe", "jobs", "search", "trash", "selection", "links", "wash", "smudge", "pencase", "gestures", "welcome", "guide",
+    "settings", "look", "sheetkit", "handwriting", "ocrapi", "wipe", "jobs", "search", "trash", "selection", "links", "wash", "smudge", "pencase", "gestures", "welcome", "guide",
     "paper", "updates", "layers", "keys", "share", "codepage", "stickers", "receive", "dialogs", "erasecursor", "sync", "cards",
     "sharpzoom", "live", "pagekeys" }
 for _, part in ipairs(PARTS) do

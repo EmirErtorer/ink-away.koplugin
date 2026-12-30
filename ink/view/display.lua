@@ -1189,4 +1189,7 @@ function InkAwayView:paintPageEdges(bb, x, y)
     if fy1 < ay1 and fy1 > ay0 and rgt > lft then bb:paintRect(lft, fy1, rgt - lft, 1, FRAME) end
 end
 
+-- What another theme draws its own way.
+require("ink/ui/skin").variants(InkAwayView, "ink/ui/cyber/chrome", { "paintPageEdges" })
+
 return InkAwayView

@@ -447,7 +447,7 @@ end
 function HLColour:labelledTile(tile, label, w)
     local CenterContainer = require("ui/widget/container/centercontainer")
     local Geom = require("ui/geometry")
-    local TextWidget = require("ui/widget/textwidget")
+    local TextWidget = require("ink/ui/kit").TextWidget
     local Font = require("ui/font")
     local face = Font:getFace("cfont", 12)
     local text = TextWidget:new{ text = label or " ", face = face, max_width = w }

@@ -13,6 +13,8 @@ images with clear corners and reused until Ink Away closes.
 
 local Blitbuffer = require("ffi/blitbuffer")
 
+local Skin = require("ink/ui/skin")
+
 local BLACK = Blitbuffer.COLOR_BLACK
 local WHITE = Blitbuffer.COLOR_WHITE
 local NOTE = Blitbuffer.ColorRGB32(0xC8, 0xC8, 0xC8, 0xFF)   -- a note on black
@@ -122,11 +124,19 @@ end
 -- Use the theme saved in the settings (nil when none was ever chosen): on a
 -- colour screen that colour, or Ink Away green; on a grey screen always black.
 function Accent.apply(saved, colour_screen)
+    Skin.refresh()
     Accent.set(colour_screen and (saved or Accent.SIGNATURE) or nil)
 end
 
 -- The accent in use: { fill, text, note, custom, chromatic, rgb, key }.
 function Accent.get()
+    -- (another theme's own: colours ready to paint, nothing of it to give back)
+    local s = Skin.get()
+    if s then
+        s.accent = s.accent or { rgb = s.rgb.accent, fill = s.c.accent, text = s.c.on_accent, note = s.c.on_accent,
+            custom = false, chromatic = false, key = s.key }
+        return s.accent
+    end
     if not state then Accent.set(nil) end
     return state
 end
@@ -146,6 +156,7 @@ end
 
 -- Fill a rounded rectangle on bb with the accent.
 function Accent.paintRounded(bb, x, y, w, h, r)
+    if Skin.cyber() then return require("ink/ui/cyber/widgets").paintShape(bb, x, y, w, h, "chip_on") end
     local a = Accent.get()
     if not a.chromatic then
         bb:paintRoundedRect(x, y, w, h, a.fill, r)
@@ -159,6 +170,7 @@ end
 -- dragged without a new image per step.
 function Accent.paintBar(bb, x, y, w, h)
     local a = Accent.get()
+    if Skin.cyber() then return require("ink/ui/cyber/shapes").fill(bb, x, y, w, h, a.fill) end
     local r = math.floor(h / 2)
     if not a.chromatic then
         bb:paintRoundedRect(x, y, w, h, a.fill, r)

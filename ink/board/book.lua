@@ -18,6 +18,8 @@ local logger = require("logger")
 local _ = require("ink/l10n")
 -- (the board's own files are read when they are first needed, not with every book)
 
+local Kit = require("ink/ui/kit")
+local Skin = require("ink/ui/skin")
 local Screen = Device.screen
 local floor, max, abs = math.floor, math.max, math.abs
 
@@ -428,21 +430,34 @@ function BoardBook:paintPins(bb, x, y)
     local r = S(7)
     for _i, p in ipairs(pins) do
         local cx, cy = x + p.x, y + p.y
-        if p.mark.n then   -- tied: a piece of its string hangs from it
-            bb:paintRect(cx - max(1, floor(S(1))), cy, max(2, S(2)), S(17), Blitbuffer.COLOR_BLACK)
-        end
-        disc(bb, cx, cy, r + max(1, floor(S(1))), Blitbuffer.COLOR_WHITE)
-        disc(bb, cx, cy, r, Blitbuffer.COLOR_BLACK)
-        if colour and bb.paintRectRGB32 then
-            local red = Blitbuffer.ColorRGB32(206, 40, 48, 255)
-            for dy = -r + 1, r - 1 do
-                local hw = floor(math.sqrt(max(0, (r - 1) * (r - 1) - dy * dy)) + 0.5)
-                if hw > 0 then bb:paintRectRGB32(cx - hw, cy + dy, 2 * hw, 1, red) end
-            end
-        end
-        local d = max(1, floor(r * 0.3))
-        bb:paintRect(cx - floor(r * 0.45), cy - floor(r * 0.45), d, d, Blitbuffer.COLOR_WHITE)
+        if Skin.cyber() then self:paintPlate(bb, cx, cy, r, p.mark.n) else self:paintPin(bb, cx, cy, r, p.mark.n, colour) end
     end
+end
+
+-- A pin in the Cyber theme: a diamond on a plate, its string a short line.
+function BoardBook:paintPlate(bb, cx, cy, r, tied)
+    local w, h = bb:getWidth(), bb:getHeight()
+    if tied then Kit.paint(bb, cx - 1, cy, max(2, S(2)), S(17), Skin.c("mark")) end
+    Kit.diamond(bb, cx, cy, r + S(3), Skin.c("bg"), 0, 0, w, h)
+    Kit.diamond(bb, cx, cy, r, Skin.c("accent"), 0, 0, w, h)
+end
+
+-- A round red pin with a glint, a piece of string hanging from a tied one.
+function BoardBook:paintPin(bb, cx, cy, r, tied, colour)
+    if tied then
+        bb:paintRect(cx - max(1, floor(S(1))), cy, max(2, S(2)), S(17), Blitbuffer.COLOR_BLACK)
+    end
+    disc(bb, cx, cy, r + max(1, floor(S(1))), Blitbuffer.COLOR_WHITE)
+    disc(bb, cx, cy, r, Blitbuffer.COLOR_BLACK)
+    if colour and bb.paintRectRGB32 then
+        local red = Blitbuffer.ColorRGB32(206, 40, 48, 255)
+        for dy = -r + 1, r - 1 do
+            local hw = floor(math.sqrt(max(0, (r - 1) * (r - 1) - dy * dy)) + 0.5)
+            if hw > 0 then bb:paintRectRGB32(cx - hw, cy + dy, 2 * hw, 1, red) end
+        end
+    end
+    local d = max(1, floor(r * 0.3))
+    bb:paintRect(cx - floor(r * 0.45), cy - floor(r * 0.45), d, d, Blitbuffer.COLOR_WHITE)
 end
 
 -- The pin a tap at (x, y) is on.

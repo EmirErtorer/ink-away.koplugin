@@ -632,4 +632,7 @@ function InkAwayView:recomputeArea()
     InkGeom.clampPan(v)
 end
 
+-- What another theme draws its own way.
+require("ink/ui/skin").variants(InkAwayView, "ink/ui/cyber/chrome", { "paintPanMap" })
+
 return InkAwayView

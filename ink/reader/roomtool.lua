@@ -31,6 +31,8 @@ local _ = require("ink/l10n")
 
 local Screen = Device.screen
 local S = function(px) return Screen:scaleBySize(px) end
+local Kit = require("ink/ui/kit")
+local Skin = require("ink/ui/skin")
 local BLACK, WHITE = Blitbuffer.COLOR_BLACK, Blitbuffer.COLOR_WHITE
 local GREY = Blitbuffer.COLOR_GRAY
 local SHEET = "_room_sheet"
@@ -245,8 +247,8 @@ local function dashed(bb, x, y, w, h, t, c)
         local p = 0
         while p < len do f(p, math.min(dash, len - p)); p = p + dash + gap end
     end
-    run(w, function(p, l) bb:paintRect(x + p, y, l, t, c); bb:paintRect(x + p, y + h - t, l, t, c) end)
-    run(h, function(p, l) bb:paintRect(x, y + p, t, l, c); bb:paintRect(x + w - t, y + p, t, l, c) end)
+    run(w, function(p, l) Kit.paint(bb, x + p, y, l, t, c); Kit.paint(bb, x + p, y + h - t, l, t, c) end)
+    run(h, function(p, l) Kit.paint(bb, x, y + p, t, l, c); Kit.paint(bb, x + w - t, y + p, t, l, c) end)
 end
 
 function RoomTool:paintTo(bb, x, y)
@@ -255,7 +257,7 @@ function RoomTool:paintTo(bb, x, y)
     for _i, e in ipairs(self.boxes) do
         if not (self.room and self.room.id == e.room.id) then
             local b = e.box
-            dashed(bb, x + b.x, y + b.y, b.w, b.h, S(2), GREY)
+            dashed(bb, x + b.x, y + b.y, b.w, b.h, S(2), Skin.cyber() and Skin.c("mark") or GREY)
         end
     end
     -- what the box will free: shaded, with a dashed edge
@@ -265,18 +267,18 @@ function RoomTool:paintTo(bb, x, y)
         local px1, py1 = math.min(self.dimen.w, pb.x + pb.w), math.min(self.dimen.h, pb.y + pb.h)
         if px1 > px0 and py1 > py0 then
             bb:darkenRect(x + px0, y + py0, px1 - px0, py1 - py0, 0.18)
-            dashed(bb, x + px0, y + py0, px1 - px0, py1 - py0, S(2), BLACK)
+            dashed(bb, x + px0, y + py0, px1 - px0, py1 - py0, S(2), Kit.mark(BLACK))
         end
     end
     -- the box itself, with its corners
     local r = self.rect
     if r then
-        bb:paintBorder(x + r.x, y + r.y, r.w, r.h, S(2), BLACK)
+        Kit.edge(bb, x + r.x, y + r.y, r.w, r.h, S(2), BLACK, nil, "mark")
         if r.w > S(8) and r.h > S(8) then bb:paintBorder(x + r.x + S(2), y + r.y + S(2), r.w - S(4), r.h - S(4), 1, WHITE) end
         local hs = S(14)
         for _i, c in ipairs({ { r.x, r.y }, { r.x + r.w, r.y }, { r.x, r.y + r.h }, { r.x + r.w, r.y + r.h } }) do
             bb:paintRect(x + c[1] - hs / 2, y + c[2] - hs / 2, hs, hs, WHITE)
-            bb:paintBorder(x + c[1] - hs / 2, y + c[2] - hs / 2, hs, hs, S(2), BLACK)
+            Kit.edge(bb, x + c[1] - hs / 2, y + c[2] - hs / 2, hs, hs, S(2), BLACK, nil, "mark")
         end
     end
 end
