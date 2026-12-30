@@ -192,11 +192,6 @@ function Sheets.listRow(self, icon, title, notes, w, cb, hold_cb)
         table.insert(texts, VerticalSpan:new{ width = S(1) })
         table.insert(texts, Line:new{ text = note, kind = "small", size = 12, color = "muted", max_width = tw, shrink = false })
     end
-    -- (an arrow written at either end of a label is drawn as an icon there)
-    local tail
-    label = label:gsub("^\u{2039} ", function() icon = "back"; return "" end)
-    label = label:gsub("%s+\u{203A}$", function() tail = "forward"; return "" end)
-    icon = tail or icon
     local iw = icon and Icon:new{ name = icon, size = isz, accent = "accent" } or hspan(isz)
     local row = HorizontalGroup:new{ align = "center", hspan(pad), iw, hspan(pad), texts,
         hspan(max(0, w - (2 * pad + isz + texts:getSize().w))) }
