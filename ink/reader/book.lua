@@ -89,7 +89,9 @@ function Book:save()
     if kept then
         local ok, Sync = pcall(require, "ink/sync/manager")   -- (cloud sync: a change is waiting to be sent)
         if ok then pcall(Sync.bookSaved) end
-        pcall(self.annSave, self)   -- (its annotations index, see ink/reader/annbuild.lua)
+        -- (its annotations index, see ink/reader/annbuild.lua: after writing on the
+        -- pages it is written once the ink is grouped, never while the pen is at work)
+        if not self._ann_late then pcall(self.annSave, self) end
     end
     return kept ~= nil
 end
@@ -421,9 +423,7 @@ function Book:setPageOps(ops, came_from, shown)
     self._index = idx
     if idx and self._ikey_base then self._index_key = self._ikey_base .. "#" .. self.rev end
     self._placed = nil
-    -- the annotations of these pages, grouped again from where they are now
-    local aok, aerr = pcall(self.annPagesChanged, self, ops, map)
-    if not aok then logger.warn("Ink Away: annotations index:", aerr) end
+    self:annPagesChanged()   -- (its annotations are grouped later, away from the pen)
     return map, keep
 end
 
@@ -2229,10 +2229,10 @@ function Book:close()
     -- pictures no longer shown go now (not at each save, so an undo could still
     -- bring one back while the book was open)
     if self._data and not self._data.read_only then pcall(BookInk.prunePictures, self.sidecar, self._data.items) end
+    if self._ann_dirty then pcall(self.annFinish, self, 0.5) end
     self._placed, self._index, self._painter, self._placed_s = nil, nil, nil, nil
     self._closed = true
     self._ann_backfill = nil
-    if self._ann_dirty then pcall(self.annSave, self) end
     require("ink/wash").clearCache()
 end
 

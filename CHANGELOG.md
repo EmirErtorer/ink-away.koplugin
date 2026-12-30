@@ -46,6 +46,17 @@ versions marked *Prerelease* were test builds.
 
 ### Fixed
 
+- Writing in a book is as quick as in 4.7.0 again. Since 4.7.1 every stroke sorted
+  all the ink on the page for the annotations browser, longer with each one, so the
+  pen lagged and froze on a page with a lot of ink. That is done after you leave
+  annotation mode.
+- A book's annotations written after the annotations browser was opened are in it
+  the next time too, and saving no longer slows down once it has been opened.
+- Kindle Scribe and reMarkable: Ink Away gives the pen back to KOReader completely when
+  it closes, as before 4.7.1.
+- Kobo: a pen whose side button KOReader still took for held kept highlighting (or
+  erasing) even after Ink Away was closed and opened again. Opening it lets the
+  button go.
 - Handwritten note opens the note at once when KOReader is set to ask for the style
   of every highlight: the list of styles came first. The highlight gets KOReader's
   default style.

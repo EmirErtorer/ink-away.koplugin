@@ -183,6 +183,8 @@ function Browser:load()
     else
         self.sources = { Source.fromFile(self.file) }
     end
+    -- (what was just written on the open book is grouped before it is read)
+    if self.book and self.book._ann_late then pcall(self.book.annFinish, self.book, 0.3) end
     self.entries, self.pending = {}, 0
     -- (the Books tab needs only each book's count: the list of every book has it)
     local books_only = self.scope == "all" and self.tab == "books"

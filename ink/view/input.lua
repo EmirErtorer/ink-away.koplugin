@@ -165,6 +165,12 @@ function InkAwayView:takeStylus()
     self._stylus_cb = cb
     ours[cb] = true
     if #holders == 0 then
+        -- KOReader remembers a Kobo pen's held button until it hears it let go. Let
+        -- go while KOReader listens to nothing (a book opening, a popup), it stays
+        -- held, and every stroke highlights or erases: opening Ink Away clears it.
+        if not inp.wacom_protocol then
+            inp.stylus_eraser_active, inp.stylus_highlighter_active = false, false
+        end
         local cur = inp.stylus_callback
         outside_cb = (cur and not ours[cur]) and cur or nil
     end
@@ -677,7 +683,7 @@ end
 -- hand that rests on the screen before writing leaves no stray mark.
 function InkAwayView:penDropFingerOps()
     -- (the pen's own stroke, held over a lift: it may go on, see penUp)
-    if self._pen_bridge and self.capturing and self.pending_lift then return end
+    if self._lift_held and self.capturing and self.pending_lift then return end
     if self.capturing then
         UIManager:unschedule(self._finalize)
         self.pending_lift = nil
@@ -715,8 +721,8 @@ function InkAwayView:penDown(slot, facts)
     if act ~= Stylus.ACT_DRAW then self:holdAction(act) end
     -- a stroke held over the last lift goes on only with the same tool in hand
     -- (the pen back with its button let go draws a stroke of its own)
-    if self._pen_bridge then
-        self._pen_bridge = nil
+    if self._lift_held then
+        self._lift_held = nil
         if not (self.penBridgesLift and self:penBridgesLift()) then self:flushPending() end
     end
     self:booxInkContact()
@@ -785,7 +791,7 @@ function InkAwayView:penUp()
         if self.pending_lift and self.penBridgesLift and self:penBridgesLift() then
             -- a stroke the view keeps open a moment: the pen that lost the glass
             -- for a frame or two goes on with it (see penBridgesLift)
-            self._pen_bridge = true
+            self._lift_held = true
             UIManager:unschedule(self._finalize)
             UIManager:scheduleIn(PEN_BRIDGE_SEC, self._finalize)
         else

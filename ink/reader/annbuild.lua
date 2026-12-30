@@ -2,10 +2,10 @@
 The annotations index of the book open (see ink/reader/annindex.lua), kept up to
 date as its ink changes. Mixed into Book (ink/reader/book.lua).
 
-  * Writing on a page: when the annotation mode hands a page's ink back
-    (Book:setPageOps), that page's items are grouped again from where they are
-    on the screen right then, so the index is exact and costs no extra drawing.
-    The file is written with the ink (Book:save).
+  * Writing on a page: nothing while the annotation mode is on, so a stroke never
+    waits for it (Book:annPagesChanged). Once it closes, the page shown is grouped
+    from where its ink is on the screen and any others while the reader is idle
+    (Book:annLater); the browser and a closing book ask for it at once (annFinish).
   * Ink no annotation has yet (from an older Ink Away, or brought by sync): grouped
     a page at a time while the reader is idle, from where the book says its words
     are (Book:annBackfill). A page shown before that is grouped at once from the
@@ -99,11 +99,15 @@ function M:annState()
         return idx.entries, self._ann_state.missing
     end
     self:annKeys()
-    local entries, missing, _by_key, changed = AnnIndex.reconcile(idx, data.items, self._ann_keycache)
+    local entries, missing, by_key, changed = AnnIndex.reconcile(idx, data.items, self._ann_keycache)
     self._ann_state = { rev = self.rev, items = data.items, missing = missing }
     local set = {}
     for _i, it in ipairs(missing) do set[it] = true end
-    self._ann_missing = #missing > 0 and set or nil
+    -- (an annotation part of which was erased is grouped again too: its box and words)
+    for _i, e in ipairs(entries) do
+        if e.stale then for _j, k in ipairs(e.keys) do set[by_key[k]] = true end end
+    end
+    self._ann_missing = next(set) and set or nil
     if changed then self._ann_dirty = true end
     return entries, missing
 end
@@ -319,32 +323,61 @@ function M:annGroupPages(pages, shown, by_page)
     return fresh
 end
 
--- The annotation mode gave back the ink of the pages shown (Book:setPageOps):
--- `ops` on the screen, `map` op -> item.
-function M:annPagesChanged(ops, map)
-    if self.surface or not self.sidecar then
-        -- (a viewer plugin's page: grouped from where the book says the ink is)
-        local pages = {}
-        for _i, p in ipairs(self:visiblePages() or {}) do pages[p] = true end
-        self:annGroupPages(pages)
-        return
-    end
-    local pages = {}
-    for _i, p in ipairs(self:readerPages() or {}) do pages[p] = true end
-    local shown
-    if not self.ui.paging then
-        local _keys, _by, of = self:annKeys()
-        local doc = self:readerDoc()
-        local placed = placeScreen(ops, function(op) return map[op] end, of)
-        shown = {}
-        for p in pairs(pages) do shown[p] = {} end
-        for _i, p in ipairs(placed) do
-            local pg = Place.pageOf(p.item, doc)
-            if pg and shown[pg] then table.insert(shown[pg], p) end
+-- The ink of the pages shown changed (Book:setPageOps, after every stroke). Only
+-- noted: grouping a page reads the book's words under all of its ink, which took
+-- longer with each stroke on it and held the pen up. The ink is grouped once the
+-- annotation mode closes (annLater), or before the index is read (annFinish).
+function M:annPagesChanged()
+    self._ann_dirty, self._ann_late = true, true
+    self._ann_state = nil
+    if not self._view then self:annLater() end
+end
+
+-- Group what was written, a moment after the annotation mode closed: the page
+-- shown from the screen, the others while the reader is idle.
+function M:annLater()
+    if not self._ann_late or self._ann_timer then return end
+    self._ann_timer = true
+    require("ui/uimanager"):scheduleIn(0.5, function()
+        self._ann_timer = nil
+        -- (writing again: its closing asks for this once more)
+        if self._closed or self._view or not self._ann_late then return end
+        self._ann_late = nil
+        local ok, err = pcall(function()
+            self:annShown()
+            -- (one already going starts again by itself from the ink as it is now)
+            if not self._ann_backfill then self:annBackfill() end
+        end)
+        if not ok then logger.warn("Ink Away: annotations index:", err) end
+    end)
+end
+
+-- Group the page shown from the screen, if any of its ink has no annotation.
+function M:annShown()
+    self:annState()
+    if not self._ann_missing or self.surface then return end
+    local placed = self:pageOps()
+    if placed then self:annSeen(placed, true) end
+end
+
+-- Group what was written now, for at most about `budget` seconds (a page at
+-- least), and write the index: before the browser reads it, and as the book
+-- closes. What is left over is grouped the next time the book is idle.
+function M:annFinish(budget)
+    if not self.sidecar then return end
+    self._ann_late = nil
+    self:annShown()
+    self:annState()
+    if self._ann_missing then
+        local list, by_page = self:annPagesLeft()
+        local t0 = os.clock()
+        for _i, page in ipairs(list) do
+            pcall(self.annGroupPages, self, { [page] = true }, nil, by_page)
+            if os.clock() - t0 > budget then break end
         end
+        self._ann_state = nil
     end
-    local fresh = self:annGroupPages(pages, shown)
-    if setting(Ann.CROPS_KEY) then self:annCrops(fresh, ops, function(i) return map[ops[i]] end) end
+    self:annSave()
 end
 
 -- Write the index (after the ink was saved), and the book's line in the list of
@@ -386,8 +419,10 @@ function M:annRegister(n)
 end
 
 -- The pages shown now were painted (Book:paintInk): any of their items with no
--- annotation yet are grouped from the screen, exactly.
-function M:annSeen(placed)
+-- annotation yet are grouped from the screen, exactly. Not while the annotation
+-- mode is on (unless `now`): the pen comes first.
+function M:annSeen(placed, now)
+    if self._view and not now then return end
     if not (self._ann_missing and placed and not self.surface and self.sidecar) then return end
     local hit = false
     for _i, item in ipairs(placed.items or {}) do if self._ann_missing[item] then hit = true; break end end
@@ -412,16 +447,9 @@ function M:annSeen(placed)
     self:annSave()
 end
 
--- Ink no annotation has: grouped a few pages at a time while the reader is idle.
--- `done()` is called once it is all indexed (or at once when nothing is missing).
-function M:annBackfill(done)
-    local _entries, missing = self:annState()
-    if #missing == 0 or not self.sidecar then
-        if self._ann_dirty then self:annSave() end
-        if done then done() end
-        return
-    end
-    -- which page each item is on, found once: every page grouped below uses it
+-- The pages with ink to group (a list), and the items of every page.
+function M:annPagesLeft()
+    -- which page each item is on, found once: every page grouped uses it
     local by_page
     if self.ui.paging then
         by_page = Place.index(self:data().items, { kind = "paging" })
@@ -432,15 +460,27 @@ function M:annBackfill(done)
             by_page = ok and idx or {}
         end
     end
-    local want = {}
-    for _i, item in ipairs(missing) do want[item] = true end
-    local list = {}
+    local want, list = self._ann_missing or {}, {}
     for p, items in pairs(by_page) do
         for _j, item in ipairs(items) do
             if want[item] then list[#list + 1] = p; break end
         end
     end
     table.sort(list)
+    return list, by_page
+end
+
+-- Ink no annotation has: grouped a few pages at a time while the reader is idle.
+-- `done()` is called once it is all indexed (or at once when nothing is missing).
+function M:annBackfill(done)
+    self:annState()
+    if not self._ann_missing or not self.sidecar then
+        self._ann_backfill = nil
+        if self._ann_dirty then self:annSave() end
+        if done then done() end
+        return
+    end
+    local list, by_page = self:annPagesLeft()
     local UIManager = require("ui/uimanager")
     local time = require("ui/time")
     local i = 1
@@ -450,7 +490,7 @@ function M:annBackfill(done)
     local function step()
         if self._ann_backfill ~= token or self._closed then return end
         -- (not while writing on the book: it would fight for the same pages)
-        if self._view then return UIManager:scheduleIn(2, step) end
+        if self._view or self._pen_preview then return UIManager:scheduleIn(2, step) end
         -- the ink changed meanwhile: start again from it as it is now
         if self.rev ~= rev then return self:annBackfill(done) end
         -- a page at a time, for a moment at most, then the reader answers taps

@@ -1127,7 +1127,7 @@ function ReaderInkView:onCloseWidget()
     if owned then book._view = nil end
     local ok, err = pcall(InkAwayView.onCloseWidget, self)
     -- (a viewer plugin's surface let go and those listening told, after the ink is kept)
-    if owned then book:finishAnnotation() end
+    if owned then book:finishAnnotation(); book:annLater() end
     if book then book:repaint() end
     -- (beside the notes: they are painted whole again, under where this was)
     local notes = self.bounds and book and book._notes_view

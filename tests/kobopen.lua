@@ -90,5 +90,40 @@ for _, palm in ipairs({ false, true }) do
     ok(not v._watch_state or not v._watch_state.down, tag .. ": closing leaves no pen held")
 end
 
+-- A side button let go while KOReader listens to nothing (a book opening, a popup:
+-- Input:inhibitInput) stays held in KOReader, and every stroke highlighted, even
+-- after closing Ink Away and opening it again. Opening Ink Away clears it.
+for _, palm in ipairs({ false, true }) do
+    local tag = palm and "palm rejection on" or "palm rejection off"
+    local w = H.newWorld({ kobo = true, palm = palm })
+    local v = w.view
+    button(w, C.BTN_STYLUS2, true)
+    w.input:inhibitInput(true)
+    button(w, C.BTN_STYLUS2, false)
+    w.input:inhibitInput(false)
+    ok(w.input.stylus_highlighter_active == true, tag .. ": KOReader still has the button held")
+    -- close, and open again on the same Input
+    local Device = require("device")
+    local was = Device.input
+    Device.input = w.input
+    v:releaseStylus()
+    v:takeStylus()
+    ok(w.input.stylus_highlighter_active == false, tag .. ": opening Ink Away lets the button go")
+    if palm then
+        stroke(w, 200, 300)
+        ok(last(w) and last(w).style ~= "highlighter", tag .. ": and the pen draws as the pen")
+        stroke(w, 200, 600, C.BTN_STYLUS2)
+        ok(last(w).style == "highlighter", tag .. ": while the button still highlights when held")
+    end
+    -- a Wacom pen's Input is left as it is
+    v:releaseStylus()
+    w.input.wacom_protocol, w.input.stylus_highlighter_active = true, true
+    v:takeStylus()
+    ok(w.input.stylus_highlighter_active == true, tag .. ": a Wacom pen's button is left alone")
+    v:releaseStylus()
+    w.input.wacom_protocol = false
+    Device.input = was
+end
+
 print(("kobopen: %d checks, %d failures"):format(checks, failures))
 os.exit(failures == 0 and 0 or 1)

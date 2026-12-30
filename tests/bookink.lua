@@ -364,6 +364,25 @@ do
     local from = { [placed.ops[1]] = a5 }
     local map, now = b:setPageOps({ placed.ops[1], ink(50, 450) }, from, shown)
     ok(map[placed.ops[1]] == a5 and #now == 2, "save: the unchanged stroke keeps its item")
+    -- a stroke never waits for the annotations index: nothing is grouped at the
+    -- lift, nor written by a save, until the annotation mode closes
+    do
+        local grouped, wrote = 0, 0
+        local group, save, data = Book.annGroupPages, Book.annSave, b._data
+        Book.annGroupPages = function(...) grouped = grouped + 1; return group(...) end
+        Book.annSave = function() wrote = wrote + 1 end
+        local BI = require("ink/reader/bookink")
+        local saveAny = BI.saveAny
+        BI.saveAny = function(dirs) return dirs[1] end
+        b._view, b.sidecar, b.dirs = {}, "/nonexistent", { "/nonexistent" }
+        local items, rev, index, pl = data.items, b.rev, b._index, b._placed
+        for i = 1, 20 do b:setPageOps({ placed.ops[1], ink(50, 450 + i) }, from, now) end
+        b:save()
+        ok(grouped == 0 and wrote == 0 and b._ann_late == true, "pen: strokes and saves leave the index for later")
+        BI.saveAny, Book.annGroupPages, Book.annSave = saveAny, group, save
+        data.items, b.rev, b._index, b._placed = items, rev, index, pl
+        b._view, b.sidecar, b.dirs, b._ann_late, b._ann_dirty = nil, nil, nil, nil, nil
+    end
     local has = {}
     for _, it in ipairs(b._data.items) do has[it] = true end
     ok(has[a5] and not has[a6] and has[hidden] and #b._data.items == 4,

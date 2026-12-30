@@ -242,5 +242,21 @@ do
     ok(AnnIndex.kindOf({ kind = "erase" }, wash, cat) == nil, "kind: an eraser stroke is none")
 end
 
+-- saving after the browser has shown the entries: what it notes on them (the open
+-- book itself) is not written, and stays on them
+do
+    local dir = os.tmpname(); os.remove(dir); os.execute("mkdir -p '" .. dir .. "'")
+    local book = {}; book.me = book
+    local e = { keys = { "a" }, offs = { 0, 0 }, page = 3, words = "some words", src = book, page_now = 4,
+        book_title = "T", _wrap = book }
+    local idx = AnnIndex.new(); idx.entries[1] = e
+    local fine, saved = pcall(AnnIndex.save, dir, idx)
+    local back = AnnIndex.load(dir)
+    local r = back.entries[1]
+    ok(fine and saved and r and r.page == 3 and r.words == "some words" and r.keys[1] == "a", "file: written after the browser")
+    ok(r and r.src == nil and r._wrap == nil and r.page_now == nil and e.src == book, "file: without the browser's own notes")
+    os.execute("rm -r '" .. dir .. "'")
+end
+
 print(("annindex: %d checks, %d failures"):format(checks, failures))
 os.exit(failures == 0 and 0 or 1)

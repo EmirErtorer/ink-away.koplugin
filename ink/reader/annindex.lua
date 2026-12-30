@@ -287,6 +287,9 @@ function AnnIndex.load(sidecar)
     return AnnIndex.new()
 end
 
+-- What the browser's Source notes on an entry while it is shown (ink/annot/source.lua).
+local PASSING = { src = true, page_now = true, book_title = true }
+
 function AnnIndex.save(sidecar, idx)
     local p = AnnIndex.path(sidecar)
     if not p then return false end
@@ -294,7 +297,18 @@ function AnnIndex.save(sidecar, idx)
         os.remove(p)
         return true
     end
-    return require("ink/storage").writeAtomic(p, Project.encode(idx)) and true or false
+    -- the browser notes things of its own on the entries it shows (the open book
+    -- itself, how a card was laid out): left out, as writing the book out never
+    -- ended in a file, only in a long wait
+    local out = {}
+    for k, v in pairs(idx) do out[k] = v end
+    out.entries = {}
+    for i, e in ipairs(idx.entries) do
+        local t = {}
+        for k, v in pairs(e) do if not PASSING[k] and k:sub(1, 1) ~= "_" then t[k] = v end end
+        out.entries[i] = t
+    end
+    return require("ink/storage").writeAtomic(p, Project.encode(out)) and true or false
 end
 
 ------------------------------------------------------------------------------
