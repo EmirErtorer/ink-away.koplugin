@@ -237,7 +237,7 @@ local function card(self, bb, x, y, c, it)
     local bx, by = x + S(4), y + S(2)
     local t, cut = Skin.size("stroke"), Skin.size("cut")
     -- the box the picture takes: a cover's own shape, the room's for the rest
-    local px, py, pw, ph = bx, by, aw, ah
+    local px, py, pw, ph
     local img = not (it.folder or it.icon) and self.cache[it]
     if img then
         pw, ph = img:getWidth(), img:getHeight()
@@ -251,8 +251,8 @@ local function card(self, bb, x, y, c, it)
         px, py = bx + floor((aw - pw) / 2), by + floor((ah - ph) / 2)
         folder(bb, it, px, py, pw, ph)
     else
-        pw = min(aw, floor(ah * 0.8))
-        px = bx + floor((aw - pw) / 2)
+        pw, ph = min(aw, floor(ah * 0.8)), ah
+        px, py = bx + floor((aw - pw) / 2), by
         Shapes.chamferBox(bb, px, py, pw, ph, cut, "r", t, Skin.c("soft"), Skin.c("line"))
         if it.icon then
             Draw.icon(bb, it.icon:match("([^/]+)%.svg$") or it.icon, px, py, pw, ph, floor(min(pw, ph) * 0.45), "ink", "accent")

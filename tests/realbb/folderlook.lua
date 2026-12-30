@@ -10,6 +10,9 @@ require("setupkoenv")
 package.path = REPO .. "/?.lua;" .. package.path   -- (KOReader's own modules, not the mocks)
 local BB = require("ffi/blitbuffer")
 local Mupdf = require("ffi/mupdf")
+-- the theme asks the screen and the settings
+package.loaded["device"] = dofile(REPO .. "/tests/mock/device.lua")
+_G.G_reader_settings = { readSetting = function() end, isTrue = function() return false end }
 -- KOReader's renderers as ui/renderimage drives them (it needs the whole app)
 local NnSVG = require("libs/libkoreader-nnsvg")
 package.loaded["ui/renderimage"] = {
