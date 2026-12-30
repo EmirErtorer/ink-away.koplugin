@@ -259,6 +259,7 @@ end
 -- that sets it, or "" for Ink Away's green.
 function Page.accentCSS(a)
     if not a then return "" end
+    if a.css then return a.css end   -- (a theme's own)
     return ":root{--acc:" .. a.fill .. ";--acc-ink:" .. a.ink .. "}"
 end
 

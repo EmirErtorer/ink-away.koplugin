@@ -71,5 +71,16 @@ use{ [Skin.SETTING] = "cyber", night_mode = true }
 local night = Skin.c("bg"):getColorRGB32()
 ok(day.r + night.r == 255 and day.g + night.g == 255 and day.b + night.b == 255, "night mode shows the scheme as chosen")
 
+-- the pages other devices see: every colour the pages use, in both sides
+local Web, Page = require("ink/ui/cyber/web"), require("ink/share/page")
+for _i, s in ipairs(Themes.SCHEMES) do
+    use{ [Skin.SETTING] = "cyber", [Skin.SCHEME] = s.id }
+    local css = Web.css()
+    local _s, sides = css:gsub("%-%-acc%-ink:#%x%x%x%x%x%x;", "")
+    ok(sides == 3 and not css:find("nil", 1, true), s.id .. ": the web pages have their colours")
+end
+ok(Page.accentCSS({ css = "x{}" }) == "x{}", "a theme's own CSS is used")
+ok(Page.accentCSS(Page.accent({ 1, 2, 3 }, false)):find("#010203", 1, true), "Classic keeps its accent on the web pages")
+
 print(("skin: %d checks, %d failures"):format(checks, failures))
 os.exit(failures == 0 and 0 or 1)

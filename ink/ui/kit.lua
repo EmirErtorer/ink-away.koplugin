@@ -66,6 +66,15 @@ function Kit.mark(classic)
     return Skin.c(dark and "mark" or "mark_light")
 end
 
+-- A frame t thick over the page: `classic` is the colour Classic draws it in.
+function Kit.markFrame(bb, x, y, w, h, classic, t)
+    local c = Kit.mark(classic)
+    Kit.paint(bb, x, y, w, t, c)
+    Kit.paint(bb, x, y + h - t, w, t, c)
+    Kit.paint(bb, x, y, t, h, c)
+    Kit.paint(bb, x + w - t, y, t, h, c)
+end
+
 -- A filled diamond of radius r at (x, y), as rows, clipped to a box.
 function Kit.diamond(bb, x, y, r, c, cx0, cy0, cx1, cy1)
     for dy = -r, r do
