@@ -8750,3 +8750,52 @@ msgstr "‹ Конец"
 #: ink/reader/hlcolour.lua
 msgid "‹ Start"
 msgstr "‹ Начало"
+
+#: ink/view/look.lua
+msgid "Classic"
+msgstr "Классика"
+
+#: ink/view/look.lua
+msgid "Cyber"
+msgstr "Кибер"
+
+#: ink/view/look.lua
+msgid "Mono"
+msgstr "Моно"
+
+#: ink/view/look.lua
+msgid "Neon"
+msgstr "Неон"
+
+#: ink/view/look.lua
+msgid "Synthwave"
+msgstr "Синтвейв"
+
+#: ink/view/look.lua
+msgid "Bloodline"
+msgstr "Кровь"
+
+#: ink/view/look.lua
+msgid "Terminal"
+msgstr "Терминал"
+
+#: ink/view/look.lua
+msgid "Amber"
+msgstr "Янтарь"
+
+#: ink/view/look.lua
+msgid "Main colour"
+msgstr "Основной цвет"
+
+#: ink/view/look.lua
+msgid "Second colour"
+msgstr "Второй цвет"
+
+#: ink/ui/cyber/sheets.lua
+#, c-format
+msgid "Sector %02d / %02d"
+msgstr "Сектор %02d / %02d"
+
+#: ink/ui/cyber/controls.lua
+msgid "On"
+msgstr "Вкл."

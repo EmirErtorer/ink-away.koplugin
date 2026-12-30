@@ -413,6 +413,7 @@ do
     local EXPECTED = {
         ["ink/penset.lua"] = true,
         ["ink/ui/brushmaker.lua"] = true,
+        ["ink/ui/cyber/windows.lua"] = true,   -- (the brush maker's fields)
         ["ink/view/gestures.lua"] = true,
         ["ink/view/guide.lua"] = true,
         ["ink/view/input.lua"] = true,

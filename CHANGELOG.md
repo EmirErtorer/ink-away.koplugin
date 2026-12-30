@@ -10,6 +10,11 @@ versions marked *Prerelease* were test builds.
 
 ### Added
 
+- Themes: Settings, Colour chooses how all of Ink Away looks. Classic is the look it
+  has, and Cyber is a cyberpunk one in the style of the CyberUI plugin, in the
+  toolbars, menus, library, notebooks, annotations, flashcards, Board and keyboard. It
+  has seven colour schemes (Neon by default) or two colours of your own, dark or
+  light. Your pages and exports never change.
 - A handwritten note on a highlight is written in a small window right beside it,
   the page still in sight: a pen, the eraser, undo and the highlight's menu. A tap
   outside closes it, a tap on the highlight opens it again. Hold the grip along
@@ -38,6 +43,7 @@ versions marked *Prerelease* were test builds.
 
 ### Fixed
 
+- The eraser's settings fit the screen in languages with long names, such as Russian.
 - Erasing in a notebook could fall behind the pen on a large screen such as the
   Kindle Scribe's, while the same grid in a drawing erased smoothly: each time the
   eraser left the glass, even for a moment, the whole page was scaled again. Only

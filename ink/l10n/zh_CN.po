@@ -8750,3 +8750,52 @@ msgstr "‹ 终点"
 #: ink/reader/hlcolour.lua
 msgid "‹ Start"
 msgstr "‹ 起点"
+
+#: ink/view/look.lua
+msgid "Classic"
+msgstr "经典"
+
+#: ink/view/look.lua
+msgid "Cyber"
+msgstr "赛博"
+
+#: ink/view/look.lua
+msgid "Mono"
+msgstr "单色"
+
+#: ink/view/look.lua
+msgid "Neon"
+msgstr "霓虹"
+
+#: ink/view/look.lua
+msgid "Synthwave"
+msgstr "合成波"
+
+#: ink/view/look.lua
+msgid "Bloodline"
+msgstr "血脉"
+
+#: ink/view/look.lua
+msgid "Terminal"
+msgstr "终端"
+
+#: ink/view/look.lua
+msgid "Amber"
+msgstr "琥珀"
+
+#: ink/view/look.lua
+msgid "Main colour"
+msgstr "主色"
+
+#: ink/view/look.lua
+msgid "Second colour"
+msgstr "第二种颜色"
+
+#: ink/ui/cyber/sheets.lua
+#, c-format
+msgid "Sector %02d / %02d"
+msgstr "分区 %02d / %02d"
+
+#: ink/ui/cyber/controls.lua
+msgid "On"
+msgstr "开启"

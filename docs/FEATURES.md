@@ -265,6 +265,7 @@ With the [Bookshelf](https://github.com/AndyHazz/bookshelf.koplugin) plugin inst
 
 | | |
 |---|---|
+| **Themes** | Classic, or Cyber: a cyberpunk look for every toolbar, menu and screen, in seven colour schemes (Neon, Synthwave, Bloodline, Terminal, Amber, Graphite, Mono) or your own two colours, dark or light. Your pages stay as they are. |
 | **Dark mode** | Light, Dark or following KOReader's night mode, for Ink Away's toolbars, menus and library. Your page and colours are never changed. |
 | **Palm rejection** | Rest your hand on the screen while the pen writes (on by default on Kindle Scribe and reMarkable). The pen can still tap the toolbar and menus. |
 | **Stylus buttons** | The eraser end erases, and holding the side button makes the pen a highlighter, on pens that have them. Both work while reading too, without opening the annotation mode. You can set them to anything else. |

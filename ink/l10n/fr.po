@@ -8750,3 +8750,52 @@ msgstr "‹ Fin"
 #: ink/reader/hlcolour.lua
 msgid "‹ Start"
 msgstr "‹ Début"
+
+#: ink/view/look.lua
+msgid "Classic"
+msgstr "Classique"
+
+#: ink/view/look.lua
+msgid "Cyber"
+msgstr "Cyber"
+
+#: ink/view/look.lua
+msgid "Mono"
+msgstr "Mono"
+
+#: ink/view/look.lua
+msgid "Neon"
+msgstr "Néon"
+
+#: ink/view/look.lua
+msgid "Synthwave"
+msgstr "Synthwave"
+
+#: ink/view/look.lua
+msgid "Bloodline"
+msgstr "Lignée"
+
+#: ink/view/look.lua
+msgid "Terminal"
+msgstr "Terminal"
+
+#: ink/view/look.lua
+msgid "Amber"
+msgstr "Ambre"
+
+#: ink/view/look.lua
+msgid "Main colour"
+msgstr "Couleur principale"
+
+#: ink/view/look.lua
+msgid "Second colour"
+msgstr "Deuxième couleur"
+
+#: ink/ui/cyber/sheets.lua
+#, c-format
+msgid "Sector %02d / %02d"
+msgstr "Secteur %02d / %02d"
+
+#: ink/ui/cyber/controls.lua
+msgid "On"
+msgstr "Activé"
