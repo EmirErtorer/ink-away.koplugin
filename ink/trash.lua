@@ -25,6 +25,7 @@ the tab back in its place.
 
 local Folder = require("ink/folder")
 local Project = require("ink/project")
+local SafeCopy = require("ink/safecopy")
 local Storage = require("ink/storage")
 
 local Trash = {}
@@ -135,12 +136,12 @@ local function putPath(root, path, item)
     item.when = Trash.now()
     item.place = binderPlace(Storage.dirName(path), Storage.baseName(path))
     local stored = Storage.join(dirOf(root), item.id .. suffix(item))
-    local ok, err = os.rename(path, stored)
+    local ok, err = SafeCopy.move(path, stored)
     if not ok then return nil, err end
     Folder.update(Storage.dirName(path), function(d) Folder.forget(d, Storage.baseName(path)) end)
     data.items[#data.items + 1] = item
     if not save(root, data) then
-        os.rename(stored, path)   -- keep it where it was rather than lose track of it
+        SafeCopy.move(stored, path)   -- keep it where it was rather than lose track of it
         rebind(Storage.dirName(path), Storage.baseName(path), item.place)
         return nil, "the trash could not be written"
     end
@@ -307,7 +308,7 @@ function Trash.restore(root, id, insert_page)
         end
     end
     local stored = Storage.join(dirOf(root), item.id .. suffix(item))
-    local ok, err = os.rename(stored, target)
+    local ok, err = SafeCopy.move(stored, target)
     if not ok then return nil, err end
     rebind(dir, Storage.baseName(target), item.place)
     drop(root, data, id)
@@ -369,7 +370,7 @@ function Trash.forget(root, id)
     local function note(doc) local pdf = sentPdfOf(doc); if pdf then pdfs[pdf] = true end end
     if item.kind == "doc" then
         note(base .. "." .. Project.EXT)
-        os.remove(base .. "." .. Project.EXT)
+        SafeCopy.remove(base .. "." .. Project.EXT)
     elseif item.kind == "page" then
         os.remove(base .. ".page")
     elseif item.kind == "picture" then

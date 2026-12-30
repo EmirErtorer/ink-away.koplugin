@@ -7728,6 +7728,10 @@ msgstr "Αυτό το έγγραφο δεν μπορεί να ανοίξει δ�
 msgid "This file is larger than the cloud sync can send."
 msgstr "Αυτό το αρχείο είναι μεγαλύτερο από όσο μπορεί να στείλει ο συγχρονισμός cloud."
 
+#: ink/view/document.lua
+msgid "This file was damaged, so its last good copy was opened. The latest changes may be missing."
+msgstr "Αυτό το αρχείο είχε καταστραφεί, γι' αυτό άνοιξε το τελευταίο καλό αντίγραφό του. Ίσως λείπουν οι πιο πρόσφατες αλλαγές."
+
 #: ink/view/sync.lua
 msgid "This is the version you have."
 msgstr "Αυτή είναι η έκδοση που έχετε."

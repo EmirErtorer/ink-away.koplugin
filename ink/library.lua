@@ -6,6 +6,7 @@ Plain Lua, so the headless tests drive it.
 
 local Folder = require("ink/folder")
 local Project = require("ink/project")
+local SafeCopy = require("ink/safecopy")
 local Storage = require("ink/storage")
 
 local Library = {}
@@ -76,11 +77,20 @@ end
 -- { name, path, mtime }.
 function Library.list(dir, root, sort)
     local folders, docs, pics = {}, {}, {}
-    for _, e in ipairs(Storage.list(dir)) do
+    local here, cut = Storage.list(dir), false
+    -- (a save the reader restarted in the middle of: the document is put back first)
+    for _, e in ipairs(here) do
+        local name = e.name:match("^(.+)%.tmp$")
+        if name and Library.isDocument(name) and SafeCopy.cutOff(Storage.join(dir, name)) then
+            cut = Project.load(Storage.join(dir, name)) and true or cut
+        end
+    end
+    for _, e in ipairs(cut and Storage.list(dir) or here) do
         if e.name:sub(1, 1) ~= "." then
             if e.mode == "directory" then
                 if not (dir == root and Library.INTERNAL[e.name]) then folders[#folders + 1] = e end
             elseif e.mode == "file" and Library.isDocument(e.name) then
+                if e.size == 0 then Project.load(e.path) end   -- (lost in a save: its copy is put back)
                 docs[#docs + 1] = e
             elseif e.mode == "file" and Library.isPicture(e.name) then
                 pics[#pics + 1] = e
@@ -114,7 +124,7 @@ function Library.move(path, dir)
         local ext = Storage.baseName(path):match("%.([^.]+)$") or Project.EXT
         target = Storage.uniquePath(dir, Storage.stem(path), ext)
     end
-    local ok, err = os.rename(path, target)
+    local ok, err = SafeCopy.move(path, target)
     if not ok then return nil, err end
     return target
 end

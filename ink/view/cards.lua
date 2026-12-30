@@ -744,7 +744,7 @@ function InkAwayView:cardsRenameDeck(path, done)
                 return self:tell(string.format(_("There is already something called \u{201C}%s\u{201D} here."), name))
             end
             if self.doc_path == path then self:saveDocument() end
-            local ok, err = os.rename(path, new)
+            local ok, err = require("ink/safecopy").move(path, new)
             if not ok then return self:tell(_("Could not rename.\n") .. tostring(err)) end
             local dir = Storage.dirName(path)
             pcall(function()

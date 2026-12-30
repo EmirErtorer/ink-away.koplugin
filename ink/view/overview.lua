@@ -977,7 +977,7 @@ function InkAwayView:overviewRenameTab(it)
                         _("There is already something called \u{201C}%s\u{201D} here."), name))
                     return
                 end
-                local ok, err = os.rename(it.path, new)
+                local ok, err = require("ink/safecopy").move(it.path, new)
                 if not ok then
                     self:tell(_("Could not rename.\n") .. tostring(err))
                     return

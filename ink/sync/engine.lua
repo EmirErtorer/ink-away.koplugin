@@ -273,6 +273,10 @@ local function doUpload(ctx, key, rel)
     local path = abs(ctx, rel)
     local before = stat(path)
     if not before then return nil, Errors.make("IA-S401", "gone: " .. rel) end
+    -- (an empty document was lost in a save: the good one in the cloud must stay)
+    if before.size == 0 and (rel:find("%.inkaway$") or rel:find("%.lua$")) then
+        return nil, Errors.make("IA-S401", "empty: " .. rel)
+    end
     if before.size > ctx.limits.max_file then return nil, Errors.make("IA-S306", rel) end
     -- the file as it is now, copied, so a save while it uploads cannot tear it
     local snap = path .. Engine.TMP

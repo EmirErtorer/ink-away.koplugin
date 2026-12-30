@@ -293,7 +293,7 @@ end
 -- opened; on failure the open document stays as it was.
 function InkAwayView:openDocument(path)
     if path == self.doc_path and self.doc_written then return true end
-    local data, err = Project.load(path)
+    local data, err, restored = Project.load(path)
     if not data then
         self:tell(_("Could not open that file.\n") .. tostring(err))
         return false
@@ -324,6 +324,9 @@ function InkAwayView:openDocument(path)
     self:resetSaveState()
     self:rememberDoc(path)
     self:syncNoteOpened(path)   -- (cloud sync: it must not be replaced while it is open)
+    if restored then
+        self:tell(_("This file was damaged, so its last good copy was opened. The latest changes may be missing."))
+    end
     if self:nbIsDeck() and not self:getSetting("inkaway_cards_bar_tip") then
         -- (once: where this deck's Review and Study all are)
         self:setSetting("inkaway_cards_bar_tip", true)
@@ -363,7 +366,7 @@ function InkAwayView:openStartDocument()
         if nb and Storage.exists(nb) then path = nb end
     end
     path = path or self:getSetting("inkaway_last_doc")
-    if path and Storage.exists(path) and self:openDocument(path) then return end
+    if path and (Storage.exists(path) or require("ink/safecopy").cutOff(path)) and self:openDocument(path) then return end
     self.doc_path = Storage.uniquePath(self:libraryDir(), Library.defaultName(self:docKindLabel("drawing")), Project.EXT)
     self.doc_written = false
     self:resetSaveState()
@@ -503,7 +506,7 @@ function InkAwayView:renameDocument(name)
         return
     end
     if self.doc_written then
-        local ok, err = os.rename(self.doc_path, new)
+        local ok, err = require("ink/safecopy").move(self.doc_path, new)
         if not ok then
             self:tell(_("Could not rename.\n") .. tostring(err))
             return

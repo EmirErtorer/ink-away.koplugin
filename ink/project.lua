@@ -6,6 +6,7 @@ can define data but cannot run code.
 ]]
 
 local Storage = require("ink/storage")
+local SafeCopy = require("ink/safecopy")
 
 local Project = {}
 
@@ -392,25 +393,60 @@ function Project.isBoard(data)
     return type(data) == "table" and data.kind == "board"
 end
 
+-- Write a document's text to `path`, an earlier save of it kept beside it (see
+-- ink/safecopy.lua). Returns ok, err.
+function Project.write(path, text)
+    local ok, err = Storage.writeAtomic(path, text, SafeCopy.due(path) and path .. SafeCopy.EXT or nil)
+    if ok then Storage.syncDir(path) end
+    return ok, err
+end
+
 -- Write the canvas to a file at `path`. Returns ok, err.
 function Project.save(canvas, path, extra)
-    return Storage.writeAtomic(path, Project.serialize(canvas, extra))
+    return Project.write(path, Project.serialize(canvas, extra))
 end
 
 -- Write a notebook to a file at `path`. Returns ok, err.
 function Project.saveNotebook(nb, path, cache, extra)
-    return Storage.writeAtomic(path, Project.serializeNotebook(nb, cache, extra))
+    return Project.write(path, Project.serializeNotebook(nb, cache, extra))
 end
 
--- Read a project file. Returns { w, h, ops } or nil, err. A save cut short
--- after its temporary file was written leaves only that file; it is read then.
-function Project.load(path)
+-- The text of the file at `path`, or nil, err.
+local function readText(path)
     local f, err = io.open(path, "rb")
-    if not f then f = io.open(path .. ".tmp", "rb") end
     if not f then return nil, err end
-    local data = f:read("*a")
+    local text = f:read("*a")
     f:close()
-    return Project.deserialize(data)
+    return text
+end
+
+-- Is `text` damaged: empty, or not a whole chunk? (One there was no memory to read
+-- is not, nor one that reads but is something else.)
+local function damaged(text)
+    if not text or text == "" then return true end
+    local chunk, err = loadData(text, "inkaway-project")
+    return not chunk and not tostring(err):find("memory", 1, true)
+end
+
+-- Read a project file. Returns { w, h, ops } or nil, err. When it is missing or
+-- damaged, the save that was cut short or the copy kept beside it is read and put
+-- back in its place; the third value is then true.
+function Project.load(path)
+    local text, err = readText(path)
+    local data
+    if text then
+        data, err = Project.deserialize(text)
+        if data or not damaged(text) then return data, err end
+    end
+    for _i, other in ipairs(SafeCopy.others(path)) do
+        local kept = readText(other)
+        data = Project.deserialize(kept)
+        if data then
+            SafeCopy.putBack(path, kept)
+            return data, nil, true
+        end
+    end
+    return nil, err
 end
 
 return Project

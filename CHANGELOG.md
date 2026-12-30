@@ -51,6 +51,13 @@ versions marked *Prerelease* were test builds.
 
 ### Fixed
 
+- A notebook, drawing or board could be lost: when the reader ran out of space, or
+  restarted in the middle of a save, an empty file could take the good one's place
+  ("Could not open that file. empty"). A save now takes its place only once all of it
+  is on the disk, and one that fails says so and leaves the file as it was.
+- Notebooks, drawings and boards keep an earlier save beside them (Name.inkaway.old),
+  as ink in books has. A damaged one opens from it by itself.
+- An empty notebook is never sent to the cloud over a good one.
 - Writing in a book is as quick as in 4.7.0 again. Since 4.7.1 every stroke sorted
   all the ink on the page for the annotations browser, longer with each one, so the
   pen lagged and froze on a page with a lot of ink. That is done after you leave

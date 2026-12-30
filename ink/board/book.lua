@@ -307,7 +307,7 @@ function BoardBook:pinInFile(path, p)
     if near then cx, cy = near.x + near.w / 2, near.y + near.h + it.h / 2 + 22 * m.u end
     it.x, it.y = m:freePlace(it.w, it.h, cx, cy, 22 * m.u)
     m:apply{ add = { it } }
-    local ok, werr = require("ink/storage").writeAtomic(path, m:serialize(data.w, data.h, { book = data.book, export = data.export }))
+    local ok, werr = Project.write(path, m:serialize(data.w, data.h, { book = data.book, export = data.export }))
     if not ok then
         logger.warn("Ink Away board: could not save:", werr)
         return _("Could not save the board.")

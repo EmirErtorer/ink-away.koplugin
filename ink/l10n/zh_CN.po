@@ -7728,6 +7728,10 @@ msgstr "无法在书本旁边打开此文档。"
 msgid "This file is larger than the cloud sync can send."
 msgstr "文件大小超出同步上限。"
 
+#: ink/view/document.lua
+msgid "This file was damaged, so its last good copy was opened. The latest changes may be missing."
+msgstr "此文件已损坏，因此打开了它的最后一个完好副本。最近的更改可能会缺失。"
+
 #: ink/view/sync.lua
 msgid "This is the version you have."
 msgstr "这是你当前版本。"

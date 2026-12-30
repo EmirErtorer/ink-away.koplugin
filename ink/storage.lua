@@ -223,34 +223,75 @@ function Storage.uniquePath(dir, base, ext)
     base = base:gsub("[/\\]", "_")
     local path = Storage.join(dir, base .. "." .. ext)
     local n = 2
-    while Storage.exists(path) do
+    -- (a name whose document is gone but whose copy is not could bring back the wrong one)
+    while Storage.exists(path) or Storage.exists(path .. ".old") do
         path = Storage.join(dir, string.format("%s (%d).%s", base, n, ext))
         n = n + 1
     end
     return path
 end
 
+-- What the system answers when a file system cannot sync at all, which is no
+-- failure to write: EROFS, EINVAL, ENOSYS and ENOTSUP, on Linux and macOS.
+local CANNOT_SYNC = { [30] = true, [22] = true, [38] = true, [78] = true, [95] = true, [45] = true }
+
+-- Send what was written to the open file `f` to the disk. Returns false and why
+-- when the disk refused it (full, or failing).
+local function syncFile(f)
+    local flushed, ferr = f:flush()
+    if not flushed then return false, ferr end
+    local uok, util = pcall(require, "ffi/util")
+    if not (uok and util and util.fsyncOpenedFile) then return true end
+    local ran, synced, why = pcall(util.fsyncOpenedFile, f)
+    if not ran or synced ~= false then return true end
+    if CANNOT_SYNC[require("ffi").errno()] then return true end
+    return false, why
+end
+
+-- Send the names in the folder of `path` to the disk, so a rename there outlives
+-- a restart.
+function Storage.syncDir(path)
+    local uok, util = pcall(require, "ffi/util")
+    if uok and util and util.fsyncDirectory then pcall(util.fsyncDirectory, Storage.dirName(path)) end
+end
+
+-- Rename `tmp` over `path`. Where a file cannot be renamed over another, the old
+-- one is moved aside until the new one is in its place. Returns ok, err.
+local function takePlace(tmp, path)
+    local ok, err = os.rename(tmp, path)
+    if ok then return true end
+    local aside = path .. ".aside"
+    os.remove(aside)
+    if not os.rename(path, aside) then return false, err end
+    ok, err = os.rename(tmp, path)
+    if ok then os.remove(aside) else os.rename(aside, path) end
+    return ok, err
+end
+
 -- Write `s` to `path` without ever leaving a half-written file: it goes to a
--- temporary file first, which is synced and then renamed over the old one.
--- Returns ok, err.
-function Storage.writeAtomic(path, s)
+-- temporary file first, which takes the old one's place only once all of it is on
+-- the disk. With `keep`, the old one stays as that path. Returns ok, err; when it
+-- fails the file at `path` is as it was.
+function Storage.writeAtomic(path, s, keep)
     local tmp = path .. ".tmp"
     local f, err = io.open(tmp, "wb")
     if not f then return false, err end
-    local wrote, werr = f:write(s)
-    if wrote then
-        local uok, util = pcall(require, "ffi/util")
-        if uok and util and util.fsyncOpenedFile then pcall(util.fsyncOpenedFile, f) end
+    local ok, werr = f:write(s)
+    if ok then ok, werr = syncFile(f) end
+    local closed, cerr = f:close()
+    if ok and not closed then ok, werr = closed, cerr end
+    if ok and Storage.size(tmp) ~= #s then ok, werr = false, "the file came out short" end
+    if not ok then os.remove(tmp); return false, werr end
+    if keep then
+        os.remove(keep)
+        if not os.rename(path, keep) then keep = nil end
     end
-    f:close()
-    if not wrote then os.remove(tmp); return false, werr end
-    local ok, rerr = os.rename(tmp, path)
+    ok, err = takePlace(tmp, path)
     if not ok then
-        -- some file systems refuse to rename over an existing file
-        os.remove(path)
-        ok, rerr = os.rename(tmp, path)
+        if keep then os.rename(keep, path) end
+        os.remove(tmp)
+        return false, err
     end
-    if not ok then os.remove(tmp); return false, rerr end
     return true
 end
 

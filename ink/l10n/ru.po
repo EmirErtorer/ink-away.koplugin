@@ -7728,6 +7728,10 @@ msgstr "Этот документ нельзя открыть рядом с кн
 msgid "This file is larger than the cloud sync can send."
 msgstr "Этот файл больше, чем может отправить синхронизация с облаком."
 
+#: ink/view/document.lua
+msgid "This file was damaged, so its last good copy was opened. The latest changes may be missing."
+msgstr "Этот файл был повреждён, поэтому открыта его последняя исправная копия. Самых последних изменений может не быть."
+
 #: ink/view/sync.lua
 msgid "This is the version you have."
 msgstr "Это версия, которая у вас есть."

@@ -516,12 +516,9 @@ function BookInk.save(sidecar_dir, data)
         Storage.writeAtomic(p .. ".rejected", text)
         return false, "encode"
     end
-    if isFile(p) then
-        os.remove(p .. ".old")
-        os.rename(p, p .. ".old")
-    end
-    local ok = Storage.writeAtomic(p, text)
-    if not ok and isFile(p .. ".old") and not isFile(p) then os.rename(p .. ".old", p) end
+    -- (a file cut off by a full disk or a restart never takes the good copy's place)
+    local ok, err = Storage.writeAtomic(p, text, require("ink/safecopy").looksWhole(p) and p .. ".old" or nil)
+    if ok then Storage.syncDir(p) else logger.warn("Ink Away: the book's ink could not be saved:", err) end
     return ok and true or false
 end
 

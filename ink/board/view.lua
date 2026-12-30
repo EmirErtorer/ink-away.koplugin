@@ -1232,7 +1232,7 @@ function BoardView:saveDocument(force)
         if Storage.exists(path) then path = Storage.uniquePath(Storage.dirName(path), Storage.stem(path), Project.EXT) end
     end
     local v = self.view
-    local ok, err = Storage.writeAtomic(path, self.model:serialize(v.canvas_w, v.canvas_h,
+    local ok, err = Project.write(path, self.model:serialize(v.canvas_w, v.canvas_h,
         { book = self.board_book, export = self.export_opts }))
     if not ok then
         logger.warn("InkAway: saving failed:", path, err)
