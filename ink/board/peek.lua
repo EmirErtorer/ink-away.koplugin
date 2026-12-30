@@ -7,7 +7,7 @@ the board itself.
 
 local Device = require("device")
 local Blitbuffer = require("ffi/blitbuffer")
-local FrameContainer = require("ui/widget/container/framecontainer")
+local FrameContainer = require("ink/ui/kit").FrameContainer
 local ImageWidget = require("ui/widget/imagewidget")
 local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")

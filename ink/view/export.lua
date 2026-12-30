@@ -6,6 +6,7 @@ bookshelf ornaments.
 Part of InkAwayView (see ink/view.lua).
 ]]
 
+local Kit = require("ink/ui/kit")
 local Device = require("device")
 local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")
@@ -903,7 +904,7 @@ function InkAwayView:paintCropOverlay(bb, x, y)
     local cy1 = math.max(y + v.area_y, math.min(y + v.area_y + v.area_h, c.y1))
     if cx1 < cx0 then cx0, cx1 = cx1, cx0 end
     if cy1 < cy0 then cy0, cy1 = cy1, cy0 end
-    Paint.outline(bb, cx0, cy0, cx1 - cx0, cy1 - cy0, self:textInk(), 2)
+    Kit.markFrame(bb, cx0, cy0, cx1 - cx0, cy1 - cy0, self:textInk(), 2)
 end
 
 return InkAwayView

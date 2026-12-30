@@ -13,9 +13,9 @@ bar down a side also keeps them as _btn_h and _bar_w.
 ]]
 
 local Blitbuffer = require("ffi/blitbuffer")
-local Button = require("ui/widget/button")
+local Button = require("ink/ui/kit").Button
 local Device = require("device")
-local FrameContainer = require("ui/widget/container/framecontainer")
+local FrameContainer = require("ink/ui/kit").FrameContainer
 local HorizontalGroup = require("ui/widget/horizontalgroup")
 local flatIcon = require("ink/ui/flaticon")
 local ImageWidget = require("ui/widget/imagewidget")
@@ -184,6 +184,9 @@ function VBar:vbarHas(id)
     for _i, e in ipairs(self._toolbar_icons or {}) do if e.id == id then return true end end
     return false
 end
+
+-- What another theme draws its own way.
+require("ink/ui/skin").variants(VBar, "ink/ui/cyber/chrome", { "drawActiveToolPill", "drawToolbarIcons", "paintBadge" }, "VBar")
 
 -- Add these to a view class.
 function VBar.into(Class)

@@ -3,7 +3,7 @@ The font chooser: KOReader's Menu with each row drawn in its own font, so the li
 previews the fonts.
 ]]
 
-local Button = require("ui/widget/button")
+local Button = require("ink/ui/kit").Button
 local Device = require("device")
 local InputContainer = require("ui/widget/container/inputcontainer")
 local Menu = require("ui/widget/menu")

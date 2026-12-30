@@ -24,6 +24,7 @@ local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
 local logger = require("logger")
+local Kit = require("ink/ui/kit")
 local _ = require("ink/l10n")
 local Canvas = require("ink/canvas")
 local InkAwayView = require("ink/view")
@@ -78,7 +79,7 @@ function ReaderInkView:paintSurround(bb, x, y)
         --  inside the book: on white, as over the whole screen)
         if self.toolbar and not self._toolbar_hidden then
             local sz = self.toolbar:getSize()
-            bb:paintRect(x + (self._bar_x or 0), y + (self._bar_y or 0), sz.w, sz.h, Blitbuffer.COLOR_WHITE)
+            Kit.fill(bb, x + (self._bar_x or 0), y + (self._bar_y or 0), sz.w, sz.h, Blitbuffer.COLOR_WHITE)
         end
         return
     end
@@ -853,7 +854,7 @@ function ReaderInkView:paintDogear(bb)
     local s = Screen:scaleBySize(22)
     local x1, y0 = d.x + d.w, d.y
     for i = 0, s - 1 do
-        bb:paintRect(x1 - s + i, y0 + i, s - i, 1, Blitbuffer.COLOR_BLACK)
+        Kit.fill(bb, x1 - s + i, y0 + i, s - i, 1, Blitbuffer.COLOR_BLACK, "mark")
     end
 end
 
@@ -958,7 +959,7 @@ local function navigatingPaintTo(self, bb, x, y)
     if not self._toolbar_hidden then
         local tx, ty = x + (self._bar_x or 0), y + (self._bar_y or 0)
         local size = self.toolbar:getSize()
-        bb:paintRect(tx, ty, size.w, size.h, Blitbuffer.COLOR_WHITE)
+        Kit.fill(bb, tx, ty, size.w, size.h, Blitbuffer.COLOR_WHITE)
         self:paintBarMarks(bb, tx, ty)
         self.toolbar:paintTo(bb, tx, ty)
         self:paintBarIcons(bb, tx, ty)
@@ -1317,6 +1318,11 @@ function ReaderInkView:drawFabs(bb)
     if self._bar_toggle_hidden or self.editing_text then return end
     local r = self:fabRect("bar")
     if not r then return end
+    self:drawBarTab(bb, r)
+end
+
+-- The tab itself, at rect r.
+function ReaderInkView:drawBarTab(bb, r)
     local fill, edge = Blitbuffer.Color8(0xF0), Blitbuffer.Color8(0xB4)
     bb:paintRoundedRect(r.x, r.y, r.w, r.h, edge, Screen:scaleBySize(8))
     local b = Screen:scaleBySize(1)
@@ -1483,5 +1489,8 @@ end
 
 -- The gear in the canvas's sheets opens these over a book.
 function ReaderInkView:openSettings() self:openReaderSettings() end
+
+-- What another theme draws its own way.
+require("ink/ui/skin").variants(ReaderInkView, "ink/ui/cyber/chrome", { "drawBarTab" })
 
 return ReaderInkView

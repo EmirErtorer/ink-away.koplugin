@@ -14,10 +14,12 @@ local HorizontalGroup = require("ui/widget/horizontalgroup")
 local HorizontalSpan = require("ui/widget/horizontalspan")
 local InputContainer = require("ui/widget/container/inputcontainer")
 local OverlapGroup = require("ui/widget/overlapgroup")
-local TextWidget = require("ui/widget/textwidget")
 local UIManager = require("ui/uimanager")
 local WidgetContainer = require("ui/widget/container/widgetcontainer")
 local Accent = require("ink/accent")
+local Kit = require("ink/ui/kit")
+local Skin = require("ink/ui/skin")
+local TextWidget = Kit.TextWidget
 local Theme = require("ink/ui/theme")
 local Paint = require("ink/paint")
 
@@ -65,13 +67,17 @@ local ToggleRow = InputContainer:extend{
     label = "", is_on = false, width = nil, callback = nil, parent = nil,
 }
 function ToggleRow:init()
-    self.sw_h = Screen:scaleBySize(30)
-    self.sw_w = Screen:scaleBySize(54)
+    self:_sizes()
     self:_build()
     if Device:isTouchDevice() then
         self.ges_events = { Tap = { GestureRange:new{ ges = "tap",
             range = function() return self.dimen end } } }
     end
+end
+-- The size of the switch.
+function ToggleRow:_sizes()
+    self.sw_h = Screen:scaleBySize(30)
+    self.sw_w = Screen:scaleBySize(54)
 end
 function ToggleRow:_switch()
     local w, h = self.sw_w, self.sw_h
@@ -302,5 +308,9 @@ function SliderRow:paintTo(bb, x, y)
     self.dimen.x, self.dimen.y = x, y
     InputContainer.paintTo(self, bb, x, y)
 end
+
+-- (another theme draws them its own way)
+Skin.variants(ToggleRow, "ink/ui/cyber/controls", { "_sizes", "_switch" }, "Toggle")
+Skin.variants(SliderRow, "ink/ui/cyber/controls", { "_build", "_apply" }, "Slider")
 
 return { ToggleRow = ToggleRow, SliderRow = SliderRow }

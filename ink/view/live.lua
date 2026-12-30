@@ -21,7 +21,9 @@ Nothing can be changed on the reader from the page. Part of InkAwayView.
 local Blitbuffer = require("ffi/blitbuffer")
 local Device = require("device")
 local Font = require("ui/font")
-local TextBoxWidget = require("ui/widget/textboxwidget")
+local Kit = require("ink/ui/kit")
+local Skin = require("ink/ui/skin")
+local TextBoxWidget = require("ink/ui/kit").TextBoxWidget
 local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
@@ -411,6 +413,10 @@ function InkAwayView:paintLiveDot(bb, ox, oy)
     local x = ox + self._btn_w * (idx - 1) + math.floor((self._btn_w - isz) / 2) - math.floor(d / 2)
     local y = oy + math.floor((self._bar_h - isz) / 2) - math.floor(d / 4)
     x, y = math.max(ox + self._btn_w * (idx - 1) + 1, x), math.max(oy + 1, y)
+    if Skin.cyber() then   -- (a square light)
+        Kit.paint(bb, x, y, d, d, Skin.c("bg"))
+        return Kit.paint(bb, x + 2, y + 2, d - 4, d - 4, Skin.c("accent"))
+    end
     bb:paintRoundedRect(x, y, d, d, Blitbuffer.COLOR_BLACK, math.floor(d / 2))
     local w = math.max(2, math.floor(d / 6))
     bb:paintRoundedRect(x + w, y + w, d - 2 * w, d - 2 * w, Blitbuffer.COLOR_WHITE, math.floor((d - 2 * w) / 2))
@@ -469,5 +475,8 @@ function InkAwayView:showLiveSheet()
     self._live_viewers_shown = self:liveViewers()
     self:showSheet("_live_dialog", build)
 end
+
+-- What another theme draws its own way.
+require("ink/ui/skin").variants(InkAwayView, "ink/ui/cyber/chrome", { "paintLiveDot" })
 
 return InkAwayView

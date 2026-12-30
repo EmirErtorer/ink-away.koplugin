@@ -10,6 +10,7 @@ local InputContainer = require("ui/widget/container/inputcontainer")
 local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
 local UIManager = require("ui/uimanager")
+local Kit = require("ink/ui/kit")
 local Clipboard = require("ink/clipboard")
 local Clips = require("ink/clips")
 local Storage = require("ink/storage")
@@ -65,15 +66,15 @@ end
 function Capture:paintIndicator(bb, x, y)
     local size, inset = Screen:scaleBySize(30), Screen:scaleBySize(8)
     local left, top = x + self.dimen.w - inset - size, y + inset
-    bb:paintRoundedRect(left, top, size, size, Blitbuffer.COLOR_WHITE, Screen:scaleBySize(4))
+    Kit.box(bb, left, top, size, size, Blitbuffer.COLOR_WHITE, Screen:scaleBySize(4), "bg")
     local pad, leg, line = Screen:scaleBySize(6), Screen:scaleBySize(7), math.max(1, Screen:scaleBySize(1))
     for _, px in ipairs({ left + pad, left + size - pad - leg }) do
-        bb:paintRect(px, top + pad, leg, line, Blitbuffer.COLOR_BLACK)
-        bb:paintRect(px, top + size - pad - line, leg, line, Blitbuffer.COLOR_BLACK)
+        Kit.fill(bb, px, top + pad, leg, line, Blitbuffer.COLOR_BLACK, "ink")
+        Kit.fill(bb, px, top + size - pad - line, leg, line, Blitbuffer.COLOR_BLACK, "ink")
     end
     for _, py in ipairs({ top + pad, top + size - pad - leg }) do
-        bb:paintRect(left + pad, py, line, leg, Blitbuffer.COLOR_BLACK)
-        bb:paintRect(left + size - pad - line, py, line, leg, Blitbuffer.COLOR_BLACK)
+        Kit.fill(bb, left + pad, py, line, leg, Blitbuffer.COLOR_BLACK, "ink")
+        Kit.fill(bb, left + size - pad - line, py, line, leg, Blitbuffer.COLOR_BLACK, "ink")
     end
 end
 

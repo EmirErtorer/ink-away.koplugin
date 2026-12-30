@@ -257,8 +257,11 @@ function FolderLook.iconPreview(path, sz, bg)
     local ok, m = pcall(mask, path, sz, sz)
     if not (ok and m) then return nil end
     local t = Blitbuffer.new(sz, sz, Blitbuffer.TYPE_BBRGB32)
-    t:fill(Blitbuffer.Color8(bg or 0xE6))
-    t:colorblitFromRGB32(m, 0, 0, 0, 0, sz, sz, Blitbuffer.ColorRGB32(0x22, 0x22, 0x22, 0xFF))
+    local theme = require("ink/ui/skin").get()
+    local ground, ink = theme and theme.rgb.soft, theme and theme.rgb.ink
+    if theme then require("ink/ui/cyber/shapes").fill(t, 0, 0, sz, sz, shade(ground, 1))
+    else t:fill(Blitbuffer.Color8(bg or 0xE6)) end
+    t:colorblitFromRGB32(m, 0, 0, 0, 0, sz, sz, ink and shade(ink, 1) or Blitbuffer.ColorRGB32(0x22, 0x22, 0x22, 0xFF))
     m:free()
     return t
 end

@@ -11,7 +11,8 @@ local Font = require("ui/font")
 local GeomUI = require("ui/geometry")
 local GestureRange = require("ui/gesturerange")
 local InputContainer = require("ui/widget/container/inputcontainer")
-local TextWidget = require("ui/widget/textwidget")
+local TextWidget = require("ink/ui/kit").TextWidget
+local Kit = require("ink/ui/kit")
 local Theme = require("ink/ui/theme")
 
 local Screen = Device.screen
@@ -34,14 +35,14 @@ function Strip:getSize() return GeomUI:new{ w = self.w, h = self.h } end
 
 function Strip:paintTo(bb, x, y)
     self.dimen.x, self.dimen.y = x, y
-    bb:paintRect(x, y, self.w, self.h, WHITE)
+    Kit.fill(bb, x, y, self.w, self.h, WHITE)
     if self.bb then bb:blitFrom(self.bb, x, y, 0, 0, self.w, self.h) end
     if self.note then
         -- a tool too big for the strip is shown smaller, and says so
         local t = TextWidget:new{ text = self.note, face = Font:getFace("cfont", 12), fgcolor = LABEL }
         local sz = t:getSize()
         local m = Screen:scaleBySize(3)
-        bb:paintRect(x + self.w - sz.w - 2 * m, y + self.h - sz.h - m, sz.w + 2 * m, sz.h + m, WHITE)
+        Kit.fill(bb, x + self.w - sz.w - 2 * m, y + self.h - sz.h - m, sz.w + 2 * m, sz.h + m, WHITE)
         t:paintTo(bb, x + self.w - sz.w - m, y + self.h - sz.h)
         t:free()
     end

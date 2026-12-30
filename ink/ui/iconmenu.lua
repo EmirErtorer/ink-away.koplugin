@@ -6,13 +6,13 @@ and scrolls when it is taller than the screen.
 
 local Blitbuffer = require("ffi/blitbuffer")
 local Device = require("device")
-local FrameContainer = require("ui/widget/container/framecontainer")
 local GeomUI = require("ui/geometry")
 local GestureRange = require("ui/gesturerange")
 local InputContainer = require("ui/widget/container/inputcontainer")
 local MovableContainer = require("ui/widget/container/movablecontainer")
 local Size = require("ui/size")
 local UIManager = require("ui/uimanager")
+local FrameContainer = require("ink/ui/kit").FrameContainer
 local Theme = require("ink/ui/theme")
 
 local Screen = Device.screen

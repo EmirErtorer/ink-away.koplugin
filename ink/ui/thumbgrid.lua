@@ -14,8 +14,8 @@ local Geom = require("ui/geometry")
 local GestureRange = require("ui/gesturerange")
 local InputContainer = require("ui/widget/container/inputcontainer")
 local RenderImage = require("ui/renderimage")
-local TextBoxWidget = require("ui/widget/textboxwidget")
-local TextWidget = require("ui/widget/textwidget")
+local TextBoxWidget = require("ink/ui/kit").TextBoxWidget
+local TextWidget = require("ink/ui/kit").TextWidget
 local UIManager = require("ui/uimanager")
 local _ = require("ink/l10n")
 local Accent = require("ink/accent")
@@ -174,13 +174,18 @@ function ThumbGrid:cellRect(slot)
     return { x = x, y = y, w = cw, h = ch, item = self.items[self.gpage * self.per + slot + 1] }
 end
 
+-- The width and height a thumbnail may take in cell c.
+function ThumbGrid:thumbRoom(c)
+    return c.w - 2 * self.pad, c.h - self.label_h - 2 * self.pad
+end
+
 -- Render (and cache) every thumbnail on the current grid page.
 function ThumbGrid:prepare()
     if not self.render then return end
     for slot = 0, self.per - 1 do
         local c = self:cellRect(slot)
         if c.item and not c.item.folder and not c.item.icon and self.cache[c.item] == nil then
-            local ok, bb = pcall(self.render, c.item, c.w - 2 * self.pad, c.h - self.label_h - 2 * self.pad)
+            local ok, bb = pcall(self.render, c.item, self:thumbRoom(c))
             self.cache[c.item] = ok and bb or false
         end
     end
@@ -712,5 +717,8 @@ function ThumbGrid:onCloseWidget()
     UIManager:setDirty("all", "ui")   -- repaint what is underneath, without a flash
     if self.on_close then self.on_close() end
 end
+
+-- What another theme draws its own way.
+require("ink/ui/skin").variants(ThumbGrid, "ink/ui/cyber/thumbgrid", { "thumbRoom", "paintCrumbs", "paintTo" })
 
 return ThumbGrid

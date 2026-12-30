@@ -17,6 +17,7 @@ Away's top bar and pills, pages turned by swipe or the page keys.
 
 local Blitbuffer = require("ffi/blitbuffer")
 local UIManager = require("ui/uimanager")
+local Skin = require("ink/ui/skin")
 local _ = require("ink/l10n")
 local AnnIndex = require("ink/reader/annindex")
 local Base = require("ink/cards/ui/base")
@@ -77,7 +78,7 @@ local function funnel(bb, x, y, size, color)
         else
             w = stem
         end
-        bb:paintRect(x + floor((size - w) / 2), y + row, w, 1, color)
+        Look.rect(bb, x + floor((size - w) / 2), y + row, w, 1, color)
     end
 end
 
@@ -553,7 +554,7 @@ function Browser:drawHead(bb, x, y, w, b)
         tw = Look.text(bb, b.head, x, cy, P(16), Look.BLACK, { bold = true, max_w = w })
     end
     local lx = x + tw + Z(12)
-    if not b.src and lx < x + w then bb:paintRect(lx, cy, x + w - lx, 1, Look.LINE) end
+    if not b.src and lx < x + w then Look.rect(bb, lx, cy, x + w - lx, 1, Look.LINE) end
 end
 
 -- A card: the preview, its page on a tab, its kinds and colours; under it the
@@ -582,7 +583,7 @@ function Browser:drawCard(bb, x, y, g, e, keeps, row_h)
         local thumb = self:thumbOf(e, tw, th)
         self:putThumb(bb, thumb, x + inset, y + inset, tw, th, keeps)
     end
-    bb:paintRect(x + inset, y + ph, tw, 1, Look.LINE)
+    Look.rect(bb, x + inset, y + ph, tw, 1, Look.LINE)
     -- its page, on a tab at the top left
     local page = e.src:pageOf(e)
     local page_r
@@ -600,7 +601,7 @@ function Browser:drawCard(bb, x, y, g, e, keeps, row_h)
         local mask = self:iconMask(KIND_ICON[k] or "pen", isz)
         if mask then
             ix = ix - isz - Z(4)
-            bb:colorblitFrom(mask, ix, y + Z(11), 0, 0, mask:getWidth(), mask:getHeight(), Look.MUTED)
+            Look.stamp(bb, mask, ix, y + Z(11), Look.MUTED)
         end
     end
     -- under it: the chapter (or the book), and the words it is on
@@ -876,7 +877,7 @@ function Browser:drawHand(bb, x, y, w, h, e)
         Look.text(bb, e.hand.m or _("(Handwritten note)"), x, y + h / 2, P(12), Look.MUTED, { max_w = w })
         return
     end
-    local look = Theme.dark() and "dark" or "true"
+    local look = Theme.dark() and not Skin.cyber() and "dark" or "true"
     local key = "hand|" .. tostring(e) .. "|" .. w .. "|" .. h .. look
     if self.thumbs[key] == nil then
         e.src._painter_host = e.src._painter_host or {}
@@ -927,7 +928,7 @@ end
 
 function Browser:thumbOf(e, w, h)
     local crop = setting(CROPS_KEY) and true or false
-    local dark = Theme.dark()
+    local dark = Theme.dark() and not Skin.cyber()   -- (that one shows paper as it is)
     local key = tostring(e) .. "|" .. w .. "|" .. h .. "|" .. tostring(crop) .. tostring(dark)
     local t = self.thumbs[key]
     if t == nil then
@@ -1093,7 +1094,7 @@ function Browser:filterButton(label, on, fn, tag, icon_name)
         end
         local mask = icon_name and self:iconMask(icon_name, icon)
         if mask then
-            bb:colorblitFrom(mask, ix + S(12), floor(iy + (h - icon) / 2), 0, 0, mask:getWidth(), mask:getHeight(), fg)
+            Look.stamp(bb, mask, ix + S(12), floor(iy + (h - icon) / 2), fg)
         else
             funnel(bb, ix + S(12), floor(iy + (h - icon) / 2), icon, fg)
         end
@@ -1104,6 +1105,13 @@ function Browser:filterButton(label, on, fn, tag, icon_name)
     end }
 end
 
+-- The mark of a colour to pick at (mx, my), ringed when it is picked.
+function Browser:colourMark(bb, mx, my, rr, on, col, keeps)
+    if on then Look.ring(bb, mx, my, rr + S(2), S(3), Look.BLACK, Look.WHITE) end
+    Look.disc(bb, mx, my, rr - S(3), col.fill, col.chromatic)
+    if col.chromatic then Look.keepDisc(keeps, mx, my, rr - S(3)) end
+end
+
 -- A round colour to pick, `rr` across half; ringed when picked.
 function Browser:colourDot(hex, on, rr, fn, tag)
     local h = S(38)
@@ -1112,9 +1120,7 @@ function Browser:colourDot(hex, on, rr, fn, tag)
         local rgb = { tonumber(hex:sub(1, 2), 16), tonumber(hex:sub(3, 4), 16), tonumber(hex:sub(5, 6), 16) }
         local col = Look.colour(rgb)
         local mx, my = ix + rr, floor(iy + h / 2)
-        if on then Look.ring(bb, mx, my, rr + S(2), S(3), Look.BLACK, Look.WHITE) end
-        Look.disc(bb, mx, my, rr - S(3), col.fill, col.chromatic)
-        if col.chromatic then Look.keepDisc(keeps, mx, my, rr - S(3)) end
+        self:colourMark(bb, mx, my, rr, on, col, keeps)
         self:hit({ x = ix, y = iy, w = 2 * rr, h = h }, fn)
         self.hits[#self.hits].tag = tag
     end }
@@ -1228,8 +1234,7 @@ function Browser:drawEmpty(bb, x, y)
     Look.textBox(bb, msg, x + pad * 3, y + S(60), sw - 6 * pad, S(160), 17, Look.MUTED, { align = "center" })
     local icon = self:iconMask("pen", S(64))
     if icon then
-        bb:colorblitFrom(icon, x + floor((sw - icon:getWidth()) / 2), y + S(230), 0, 0, icon:getWidth(), icon:getHeight(),
-            Look.SOFT)
+        Look.stamp(bb, icon, x + floor((sw - icon:getWidth()) / 2), y + S(230), Look.SOFT)
     end
 end
 
@@ -1698,7 +1703,7 @@ function Browser:drawBook(bb, x, y, w, h, src, keeps)
         local ix, iy = x + floor((w - iw) / 2), y + h - ih
         Look.shadow(bb, ix, iy, iw, ih, S(4), S(5))
         bb:blitFrom(img, ix, iy, 0, 0, iw, ih)
-        bb:paintBorder(ix, iy, iw, ih, 1, Look.LINE, 0)
+        Look.outline(bb, ix, iy, iw, ih, 0, 1, Look.LINE)
         keeps[#keeps + 1] = { ix, iy, iw, ih, 0 }   -- (a cover, dark, is no negative)
     else
         local c = Look.colour(nil)
@@ -1733,6 +1738,9 @@ function Browser:backToBooks()
     self:load()
     self:refresh()
 end
+
+-- What another theme draws its own way.
+Skin.variants(Browser, "ink/ui/cyber/cards", { "paintLit", "colourMark" }, "Browser")
 
 -- Open the browser. o: { book (the Book open), file (a book not open), scope,
 -- start_at (the page being read: the browser opens at its annotations),

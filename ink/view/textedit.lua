@@ -7,7 +7,9 @@ Part of InkAwayView (see ink/view.lua).
 local Blitbuffer = require("ffi/blitbuffer")
 local Device = require("device")
 local Font = require("ui/font")
-local TextWidget = require("ui/widget/textwidget")
+local Kit = require("ink/ui/kit")
+local Skin = require("ink/ui/skin")
+local TextWidget = require("ink/ui/kit").TextWidget
 local UIManager = require("ui/uimanager")
 local _ = require("ink/l10n")
 local Accent = require("ink/accent")
@@ -156,8 +158,8 @@ function InkAwayView:textEditButtons()
         -- the sheets' look: a grey rounded "Format" button and the "Done" pill in
         -- the accent
         local face = Font:getFace("cfont", 15)
-        local fw = TextWidget:new{ text = _("Format"), face = face, bold = true, fgcolor = Blitbuffer.COLOR_BLACK }
-        local dw = TextWidget:new{ text = _("Done"), face = face, bold = true, fgcolor = Accent.get().text }
+        local fw = TextWidget:new{ text = _("Format"), face = face, bold = true, kind = "label", fgcolor = Blitbuffer.COLOR_BLACK }
+        local dw = TextWidget:new{ text = _("Done"), face = face, bold = true, kind = "label", fgcolor = Accent.get().text }
         local fs, ds = fw:getSize(), dw:getSize()
         local hpad = Screen:scaleBySize(16)
         local h = math.max(Screen:scaleBySize(34), math.max(fs.h, ds.h) + Screen:scaleBySize(12))
@@ -348,6 +350,7 @@ function InkAwayView:showTextKeyboard()
         scrollDown = function() end,
     }
     local kb = VirtualKeyboard:new{ keyboard_layer = 2, inputbox = inputbox }
+    Kit.keyboard(kb)
     -- the keyboard closes itself on Back (Esc on a keyboard): forget it then,
     -- so the box knows it is gone and a physical keyboard types on
     local closed = kb.onCloseWidget
@@ -856,9 +859,10 @@ end
 -- A filled disc of radius r centred on (x, y), as rows.
 local function disc(bb, x, y, r, c)
     x, y = math.floor(x + 0.5), math.floor(y + 0.5)
+    if Skin.cyber() then return Kit.paint(bb, x - r, y - r, 2 * r + 1, 2 * r + 1, c) end   -- (a square one)
     for dy = -r, r do
         local half = math.floor(math.sqrt(r * r - dy * dy))
-        bb:paintRect(x - half, y + dy, 2 * half + 1, 1, c)
+        Kit.paint(bb, x - half, y + dy, 2 * half + 1, 1, c)
     end
 end
 
@@ -867,7 +871,7 @@ local function stroke(bb, x0, y0, x1, y1, t, c)
     local n = math.max(1, math.floor(math.max(math.abs(x1 - x0), math.abs(y1 - y0))))
     local h = math.floor(t / 2)
     for i = 0, n do
-        bb:paintRect(math.floor(x0 + (x1 - x0) * i / n + 0.5) - h, math.floor(y0 + (y1 - y0) * i / n + 0.5) - h, t, t, c)
+        Kit.paint(bb, math.floor(x0 + (x1 - x0) * i / n + 0.5) - h, math.floor(y0 + (y1 - y0) * i / n + 0.5) - h, t, t, c)
     end
 end
 
@@ -875,6 +879,7 @@ end
 -- the ink with a mark in the paper's colour, a cross to move, a double arrow
 -- along the lines to resize, and a ring on a stem to turn.
 function InkAwayView:paintTextGrips(bb, x, y, ink, mark)
+    if Skin.cyber() then ink, mark = Skin.c("mark"), Skin.c("on_mark") end
     local g = self:textGrips()
     local pts = self:textGripPoints()
     local t = math.max(2, math.floor(g.r / 5))
@@ -882,8 +887,8 @@ function InkAwayView:paintTextGrips(bb, x, y, ink, mark)
     local m = pts.move
     local mx, my = m.x + x, m.y + y
     disc(bb, mx, my, g.r, ink)
-    bb:paintRect(mx - a, my - math.floor(t / 2), 2 * a + 1, t, mark)
-    bb:paintRect(mx - math.floor(t / 2), my - a, t, 2 * a + 1, mark)
+    Kit.paint(bb, mx - a, my - math.floor(t / 2), 2 * a + 1, t, mark)
+    Kit.paint(bb, mx - math.floor(t / 2), my - a, t, 2 * a + 1, mark)
     local rz = pts.resize
     local rx, ry = rz.x + x, rz.y + y
     disc(bb, rx, ry, g.r, ink)
@@ -965,7 +970,7 @@ function InkAwayView:paintTextOverlay(bb, x, y)
     local function drawBtn(rr, label)
         local bx, by = rr.x + x, rr.y + y
         if rr.dark then Accent.paintRounded(bb, bx, by, rr.w, rr.h, m.radius)
-        else bb:paintRoundedRect(bx, by, rr.w, rr.h, TILE_BG, m.radius) end
+        else Kit.box(bb, bx, by, rr.w, rr.h, TILE_BG, m.radius) end
         local sz = label:getSize()
         label:paintTo(bb, math.floor(bx + (rr.w - sz.w) / 2), math.floor(by + (rr.h - sz.h) / 2))
     end

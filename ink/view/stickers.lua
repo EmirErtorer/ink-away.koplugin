@@ -12,10 +12,10 @@ Part of InkAwayView (see ink/view.lua).
 ]]
 
 local Blitbuffer = require("ffi/blitbuffer")
-local Button = require("ui/widget/button")
+local Button = require("ink/ui/kit").Button
 local Device = require("device")
 local Export = require("ink/export")
-local FrameContainer = require("ui/widget/container/framecontainer")
+local FrameContainer = require("ink/ui/kit").FrameContainer
 local HorizontalGroup = require("ui/widget/horizontalgroup")
 local HorizontalSpan = require("ui/widget/horizontalspan")
 local ImageWidget = require("ui/widget/imagewidget")
@@ -396,13 +396,13 @@ function InkAwayView:stickerTile(item, body, w, h, chosen)
     local btn = Button:new{ text = "", width = w, height = h, bordersize = 0, radius = Screen:scaleBySize(14),
         background = TILE_BG, margin = 0, padding = 0, callback = cb, hold_callback = hold, show_parent = self }
     if item.kind == "add" then
-        local TextWidget = require("ui/widget/textwidget")
+        local TextWidget = require("ink/ui/kit").TextWidget
         local Font = require("ui/font")
         self:setButtonLabel(btn, TextWidget:new{ text = "+", face = Font:getFace("cfont", 54), bold = true,
             fgcolor = Blitbuffer.COLOR_BLACK })
     elseif item.kind == "newfolder" or item.kind == "folder" or item.kind == "up" then
         -- an icon over a name: a folder, the way back, or a new folder
-        local TextWidget = require("ui/widget/textwidget")
+        local TextWidget = require("ink/ui/kit").TextWidget
         local Font = require("ui/font")
         local isz = math.floor(math.min(w, h) * 0.42)
         local label = item.kind == "folder" and item.name
@@ -667,7 +667,7 @@ function InkAwayView:openStickers(cat)
             if p >= 1 and p <= pages then st.page = p; again() end
         end)
         add(vspan(12))
-        local TextWidget = require("ui/widget/textwidget")
+        local TextWidget = require("ink/ui/kit").TextWidget
         local Font = require("ui/font")
         local mid = math.floor(content_w * 0.2)
         local side = math.floor((content_w - mid - 2 * gap) / 2)

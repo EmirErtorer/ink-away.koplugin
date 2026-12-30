@@ -9,6 +9,7 @@ Mixed into a view class with Split.into(Class); the view has `split` ("right",
 and setSplit(side, force), which lays it out again.
 ]]
 
+local Kit = require("ink/ui/kit")
 local Blitbuffer = require("ffi/blitbuffer")
 local Device = require("device")
 local UIManager = require("ui/uimanager")
@@ -96,18 +97,19 @@ end
 function Split:paintDivider(bb, x, y, frac, dragging)
     local _book, _panel, band = self:splitRects(nil, frac)
     local bx, by = x + band.x, y + band.y
-    bb:paintRect(bx, by, band.w, band.h, dragging and Blitbuffer.Color8(0x44) or Blitbuffer.Color8(0xEE))
+    Kit.fill(bb, bx, by, band.w, band.h, dragging and Blitbuffer.Color8(0x44) or Blitbuffer.Color8(0xEE), dragging and "accent" or "bg")
     local t = math.max(1, Screen:scaleBySize(1))
     local gl, gw = Screen:scaleBySize(44), Screen:scaleBySize(5)
     local ink = dragging and Blitbuffer.COLOR_WHITE or Blitbuffer.COLOR_BLACK
+    local role, grip = dragging and "on_accent" or "ink", dragging and "on_accent" or "accent"   -- (another theme's colours)
     if band.w > band.h then
-        bb:paintRect(bx, by + math.floor(band.h / 2), band.w, t, dragging and ink or Blitbuffer.Color8(0x99))
-        bb:paintRoundedRect(bx + math.floor((band.w - gl) / 2), by + math.floor((band.h - gw) / 2), gl, gw, ink,
-            math.floor(gw / 2))
+        Kit.fill(bb, bx, by + math.floor(band.h / 2), band.w, t, dragging and ink or Blitbuffer.Color8(0x99), role)
+        Kit.box(bb, bx + math.floor((band.w - gl) / 2), by + math.floor((band.h - gw) / 2), gl, gw, ink,
+            math.floor(gw / 2), grip, "tb")
     else
-        bb:paintRect(bx + math.floor(band.w / 2), by, t, band.h, dragging and ink or Blitbuffer.Color8(0x99))
-        bb:paintRoundedRect(bx + math.floor((band.w - gw) / 2), by + math.floor((band.h - gl) / 2), gw, gl, ink,
-            math.floor(gw / 2))
+        Kit.fill(bb, bx + math.floor(band.w / 2), by, t, band.h, dragging and ink or Blitbuffer.Color8(0x99), role)
+        Kit.box(bb, bx + math.floor((band.w - gw) / 2), by + math.floor((band.h - gl) / 2), gw, gl, ink,
+            math.floor(gw / 2), grip, "tb")
     end
 end
 

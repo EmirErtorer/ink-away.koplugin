@@ -10,7 +10,7 @@ local GeomUI = require("ui/geometry")
 local HorizontalGroup = require("ui/widget/horizontalgroup")
 local HorizontalSpan = require("ui/widget/horizontalspan")
 local RenderImage = require("ui/renderimage")
-local TextWidget = require("ui/widget/textwidget")
+local TextWidget = require("ink/ui/kit").TextWidget
 local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
@@ -1030,5 +1030,8 @@ function InkAwayView:paintNotebookBar(bb, x, y)
     local count_x = self._nb_overview.x + self._nb_overview.w
     self._nb_count = { x = count_x, y = sy0, w = math.max(1, self._nb_plus.x - count_x), h = h }
 end
+
+-- What another theme draws its own way.
+require("ink/ui/skin").variants(InkAwayView, "ink/ui/cyber/chrome", { "paintNotebookBar" })
 
 return InkAwayView

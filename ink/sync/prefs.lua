@@ -23,6 +23,7 @@ Prefs.KEYS = {
     -- colours
     "inkaway_custom_colors", "inkaway_hl_palette", "inkaway_hl_labels", "inkaway_accent", "inkaway_accent_recent",
     "inkaway_night_colours", "inkaway_live_colour",
+    "inkaway_ui_theme", "inkaway_cyber_scheme", "inkaway_cyber_mode", "inkaway_cyber_accent", "inkaway_cyber_accent2",
     -- pens and brushes
     "inkaway_pens", "inkaway_brushes", "inkaway_pen_style", "inkaway_pen_strip", "inkaway_pen_ui",
     "inkaway_arrow_head", "inkaway_stabilizer", "inkaway_symmetry", "inkaway_hl_open_note",

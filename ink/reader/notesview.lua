@@ -25,7 +25,8 @@ itself, laid out small:
 local Blitbuffer = require("ffi/blitbuffer")
 local Device = require("device")
 local Font = require("ui/font")
-local TextWidget = require("ui/widget/textwidget")
+local Kit = require("ink/ui/kit")
+local TextWidget = require("ink/ui/kit").TextWidget
 local UIManager = require("ui/uimanager")
 local _ = require("ink/l10n")
 local BookNotes = require("ink/reader/booknotes")
@@ -359,24 +360,24 @@ function NotesView:paintSurround(bb, x, y)
         local ax0, ay0 = math.max(p.x, v.area_x), math.max(p.y, v.area_y)
         local ax1, ay1 = math.min(p.x + p.w, v.area_x + v.area_w), math.min(p.y + p.h, v.area_y + v.area_h)
         if ax1 <= ax0 or ay1 <= ay0 then
-            bb:paintRect(x + p.x, y + p.y, p.w, p.h, Blitbuffer.COLOR_WHITE)
+            Kit.fill(bb, x + p.x, y + p.y, p.w, p.h, Blitbuffer.COLOR_WHITE)
         else
             local white = Blitbuffer.COLOR_WHITE
-            if ay0 > p.y then bb:paintRect(x + p.x, y + p.y, p.w, ay0 - p.y, white) end
-            if ay1 < p.y + p.h then bb:paintRect(x + p.x, y + ay1, p.w, p.y + p.h - ay1, white) end
-            if ax0 > p.x then bb:paintRect(x + p.x, y + ay0, ax0 - p.x, ay1 - ay0, white) end
-            if ax1 < p.x + p.w then bb:paintRect(x + ax1, y + ay0, p.x + p.w - ax1, ay1 - ay0, white) end
+            if ay0 > p.y then Kit.fill(bb, x + p.x, y + p.y, p.w, ay0 - p.y, white) end
+            if ay1 < p.y + p.h then Kit.fill(bb, x + p.x, y + ay1, p.w, p.y + p.h - ay1, white) end
+            if ax0 > p.x then Kit.fill(bb, x + p.x, y + ay0, ax0 - p.x, ay1 - ay0, white) end
+            if ax1 < p.x + p.w then Kit.fill(bb, x + ax1, y + ay0, p.x + p.w - ax1, ay1 - ay0, white) end
         end
         -- (the toolbar along the divider: on white, whatever was there before)
         local bs = self._bar_strip
-        if bs then bb:paintRect(x + bs.x, y + bs.y, bs.w, bs.h, Blitbuffer.COLOR_WHITE) end
+        if bs then Kit.fill(bb, x + bs.x, y + bs.y, bs.w, bs.h, Blitbuffer.COLOR_WHITE) end
         self:paintDivider(bb, x, y, nil, false)
         if self._divider_frac then self:paintDivider(bb, x, y, self._divider_frac, true) end
     else
         if self.behind_bb then bb:blitFrom(self.behind_bb, x, y, 0, 0, W, H)
-        else bb:paintRect(x, y, W, H, Blitbuffer.COLOR_WHITE) end
-        bb:paintRect(x + p.x - b, y + p.y - b, p.w + 2 * b, p.h + 2 * b, Blitbuffer.COLOR_BLACK)
-        bb:paintRect(x + p.x, y + p.y, p.w, p.h, Blitbuffer.COLOR_WHITE)
+        else Kit.fill(bb, x, y, W, H, Blitbuffer.COLOR_WHITE) end
+        Kit.fill(bb, x + p.x - b, y + p.y - b, p.w + 2 * b, p.h + 2 * b, Blitbuffer.COLOR_BLACK, "ink")
+        Kit.fill(bb, x + p.x, y + p.y, p.w, p.h, Blitbuffer.COLOR_WHITE)
     end
     local s = self._strip
     local buttons, taken = self:stripButtons()
@@ -389,11 +390,11 @@ function NotesView:paintSurround(bb, x, y)
         local pad, r = Screen:scaleBySize(3), Screen:scaleBySize(4)
         local bx, by = x + b2.x, y + s.y + pad
         local bh = s.h - 2 * pad
-        bb:paintBorder(bx, by, b2.w, bh, Screen:scaleBySize(1), Blitbuffer.COLOR_BLACK, r)
+        Kit.edge(bb, bx, by, b2.w, bh, Screen:scaleBySize(1), Blitbuffer.COLOR_BLACK, r)
         local sz = b2.text:getSize()
         b2.text:paintTo(bb, bx + math.floor((b2.w - sz.w) / 2), by + math.floor((bh - sz.h) / 2))
     end
-    bb:paintRect(x + s.x, y + s.y + s.h - 1, s.w, 1, Blitbuffer.COLOR_GRAY_9)
+    Kit.fill(bb, x + s.x, y + s.y + s.h - 1, s.w, 1, Blitbuffer.COLOR_GRAY_9, "ink")
     if Theme.invert() then bb:invertRect(x + s.x, y + s.y, s.w, s.h) end   -- dark: the strip is a control
 end
 
@@ -417,7 +418,8 @@ function NotesView:stripText(room)
     if self._strip_w and self._strip_text == text and self._strip_max == max_w then return self._strip_w end
     if self._strip_w then self._strip_w:free() end
     self._strip_text, self._strip_max = text, max_w
-    self._strip_w = TextWidget:new{ text = text, face = Font:getFace("smallinfofont"), max_width = max_w }
+    self._strip_w = TextWidget:new{ text = text, face = Font:getFace("smallinfofont"), kind = "heading",
+        max_width = max_w }
     return self._strip_w
 end
 

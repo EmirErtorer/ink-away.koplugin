@@ -14,10 +14,16 @@ read on a dark control as black ones are on a light one.
 The mode is Light, Dark or System; System, the default, follows KOReader's night mode. When
 KOReader's night mode is on it already inverts the whole screen, so the controls
 are inverted here only when that would not give the look chosen.
+
+This is the Classic theme's way. Another theme (ink/ui/skin.lua) paints its own
+dark colours, so nothing is inverted for it; only what keeps its colours is
+turned over under KOReader's night mode, as everywhere.
 ]]
 
 local Blitbuffer = require("ffi/blitbuffer")
 local Device = require("device")
+
+local Skin = require("ink/ui/skin")
 
 local Theme = {}
 
@@ -47,6 +53,7 @@ end
 
 -- Should the controls look dark?
 function Theme.dark()
+    if Skin.cyber() then return Skin.dark() end
     local m = Theme.mode()
     if m == "system" then return Theme.nightMode() end
     return m == "dark"
@@ -63,6 +70,7 @@ end
 -- Must the controls be inverted here to look as chosen? (KOReader's night mode
 -- inverts them already.)
 function Theme.invert()
+    if Skin.cyber() then return false end
     return Theme.dark() ~= Theme.nightMode()
 end
 
@@ -93,6 +101,7 @@ end
 -- control's inversion here does too; they come out right when the look is dark
 -- (in day mode Ink Away inverts the control, in night mode KOReader does).
 function Theme.keepInverted()
+    if Skin.cyber() then return Theme.nightMode() end
     return Theme.dark()
 end
 

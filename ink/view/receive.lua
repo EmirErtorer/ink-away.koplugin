@@ -21,7 +21,7 @@ Part of InkAwayView (see ink/view.lua).
 
 local Device = require("device")
 local Font = require("ui/font")
-local TextBoxWidget = require("ui/widget/textboxwidget")
+local TextBoxWidget = require("ink/ui/kit").TextBoxWidget
 local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")

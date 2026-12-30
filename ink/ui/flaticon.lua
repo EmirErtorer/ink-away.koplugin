@@ -7,7 +7,7 @@ square. The icon is only rendered when first painted, so setting it back here
 is in time.
 ]]
 
-local IconWidget = require("ui/widget/iconwidget")
+local IconWidget = require("ink/ui/kit").IconWidget
 
 return function(o)
     local icon = IconWidget:new(o)

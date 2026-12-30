@@ -5,9 +5,9 @@ Part of InkAwayView (see ink/view.lua).
 ]]
 
 local Blitbuffer = require("ffi/blitbuffer")
-local Button = require("ui/widget/button")
+local Button = require("ink/ui/kit").Button
 local Device = require("device")
-local FrameContainer = require("ui/widget/container/framecontainer")
+local FrameContainer = require("ink/ui/kit").FrameContainer
 local HorizontalGroup = require("ui/widget/horizontalgroup")
 local HorizontalSpan = require("ui/widget/horizontalspan")
 local OverlapGroup = require("ui/widget/overlapgroup")
@@ -160,15 +160,24 @@ function InkAwayView:openEraserSettings()
                 if strip.dimen then UIManager:setDirty(menu, "fast", strip.dimen) end
             end })
         add(vspan(14))
-        local pictures = ToggleRow:new{ label = _("Erase pictures"), is_on = self.erase_bg,
-            compact = true, parent = menu,
-            callback = function(on) self.erase_bg = on; self:setSetting("inkaway_erase_bg", on) end }
-        local whole = ToggleRow:new{ label = _("Erase whole strokes"), is_on = self.erase_whole,
-            compact = true, parent = menu,
-            callback = function(on) self.erase_whole = on; self:setSetting("inkaway_erase_whole", on) end }
-        add(HorizontalGroup:new{ align = "center", pictures,
-            HorizontalSpan:new{ width = math.max(Screen:scaleBySize(16), content_w - pictures.width - whole.width) },
-            whole })
+        -- side by side, or a row each where the names are too long for that
+        local function toggles(w)
+            local pictures = ToggleRow:new{ label = _("Erase pictures"), is_on = self.erase_bg,
+                compact = not w, width = w, parent = menu,
+                callback = function(on) self.erase_bg = on; self:setSetting("inkaway_erase_bg", on) end }
+            local whole = ToggleRow:new{ label = _("Erase whole strokes"), is_on = self.erase_whole,
+                compact = not w, width = w, parent = menu,
+                callback = function(on) self.erase_whole = on; self:setSetting("inkaway_erase_whole", on) end }
+            return pictures, whole
+        end
+        local pictures, whole = toggles()
+        local between = content_w - pictures.width - whole.width
+        if between >= Screen:scaleBySize(16) then
+            add(HorizontalGroup:new{ align = "center", pictures, HorizontalSpan:new{ width = between }, whole })
+        else
+            pictures, whole = toggles(content_w)
+            add(pictures); add(vspan(10)); add(whole)
+        end
         add(vspan(10))
         add(ToggleRow:new{ label = _("Show the eraser while erasing"), is_on = self.eraser_outline,
             width = content_w, parent = menu,

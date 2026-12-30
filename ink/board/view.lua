@@ -18,7 +18,8 @@ local Blitbuffer = require("ffi/blitbuffer")
 local Device = require("device")
 local Font = require("ui/font")
 local RenderImage = require("ui/renderimage")
-local TextBoxWidget = require("ui/widget/textboxwidget")
+local Kit = require("ink/ui/kit")
+local TextBoxWidget = require("ink/ui/kit").TextBoxWidget
 local UIManager = require("ui/uimanager")
 local logger = require("logger")
 local _ = require("ink/l10n")
@@ -257,7 +258,7 @@ end
 function BoardView:paintSurround(bb, x, y)
     if not self.split then return InkAwayView.paintSurround(self, bb, x, y) end
     local p = self._panel
-    bb:paintRect(x + p.x, y + p.y, p.w, p.h, Blitbuffer.COLOR_WHITE)
+    Kit.fill(bb, x + p.x, y + p.y, p.w, p.h, Blitbuffer.COLOR_WHITE)
     self:paintDivider(bb, x, y, nil, false)
     if self._divider_frac then self:paintDivider(bb, x, y, self._divider_frac, true) end
 end
@@ -702,7 +703,7 @@ function BoardView:paintPageEdges(bb, x, y)
         end
         for _i, h in ipairs(one and self:handles(one) or {}) do
             local s = S(16)
-            self:clipRect(bb, ox, oy, h.x - s / 2, h.y - s / 2, s, s, Blitbuffer.COLOR_BLACK)
+            self:clipRect(bb, ox, oy, h.x - s / 2, h.y - s / 2, s, s, Kit.mark(Blitbuffer.COLOR_BLACK))
             self:clipRect(bb, ox, oy, h.x - s / 2 + S(3), h.y - s / 2 + S(3), s - 2 * S(3), s - 2 * S(3), Blitbuffer.COLOR_WHITE)
         end
     end
@@ -713,7 +714,7 @@ function BoardView:clipRect(bb, ox, oy, x, y, w, h, color)
     local v = self.view
     local x0, y0 = max(0, floor(x + 0.5)), max(0, floor(y + 0.5))
     local x1, y1 = min(v.area_w, floor(x + w + 0.5)), min(v.area_h, floor(y + h + 0.5))
-    if x1 > x0 and y1 > y0 then bb:paintRect(ox + x0, oy + y0, x1 - x0, y1 - y0, color) end
+    if x1 > x0 and y1 > y0 then Kit.paint(bb, ox + x0, oy + y0, x1 - x0, y1 - y0, color) end
 end
 
 -- The thick frame of a selected or aimed-at item, as a window px box.
@@ -728,10 +729,10 @@ end
 function BoardView:paintFrame(bb, ox, oy, it)
     local f = self:frameBox(it)
     local t = S(3)
-    self:clipRect(bb, ox, oy, f.x0 - t, f.y0 - t, f.x1 - f.x0 + 2 * t, t, Blitbuffer.COLOR_BLACK)
-    self:clipRect(bb, ox, oy, f.x0 - t, f.y1, f.x1 - f.x0 + 2 * t, t, Blitbuffer.COLOR_BLACK)
-    self:clipRect(bb, ox, oy, f.x0 - t, f.y0, t, f.y1 - f.y0, Blitbuffer.COLOR_BLACK)
-    self:clipRect(bb, ox, oy, f.x1, f.y0, t, f.y1 - f.y0, Blitbuffer.COLOR_BLACK)
+    self:clipRect(bb, ox, oy, f.x0 - t, f.y0 - t, f.x1 - f.x0 + 2 * t, t, Kit.mark(Blitbuffer.COLOR_BLACK))
+    self:clipRect(bb, ox, oy, f.x0 - t, f.y1, f.x1 - f.x0 + 2 * t, t, Kit.mark(Blitbuffer.COLOR_BLACK))
+    self:clipRect(bb, ox, oy, f.x0 - t, f.y0, t, f.y1 - f.y0, Kit.mark(Blitbuffer.COLOR_BLACK))
+    self:clipRect(bb, ox, oy, f.x1, f.y0, t, f.y1 - f.y0, Kit.mark(Blitbuffer.COLOR_BLACK))
 end
 
 -- What an empty board says.
@@ -748,7 +749,8 @@ function BoardView:paintHint(bb, ox, oy)
         end
         table.insert(lines, _("Then tie things together with string."))
         self._hint = TextBoxWidget:new{ text = table.concat(lines, "\n\n"), width = w, alignment = "center",
-            face = Font:getFace("cfont", 18), fgcolor = Blitbuffer.Color8(0x55) }
+            face = Font:getFace("cfont", 18), fgcolor = Blitbuffer.Color8(0x55),
+            color = Kit.mark(Blitbuffer.Color8(0x55)) }
         self._hint_w = w
     end
     local h = self._hint:getSize().h

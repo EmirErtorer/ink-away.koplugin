@@ -5,20 +5,21 @@ Part of InkAwayView (see ink/view.lua).
 ]]
 
 local Blitbuffer = require("ffi/blitbuffer")
-local Button = require("ui/widget/button")
+local Button = require("ink/ui/kit").Button
 local Device = require("device")
-local FrameContainer = require("ui/widget/container/framecontainer")
+local FrameContainer = require("ink/ui/kit").FrameContainer
 local GeomUI = require("ui/geometry")
 local HorizontalGroup = require("ui/widget/horizontalgroup")
-local IconWidget = require("ui/widget/iconwidget")
+local IconWidget = require("ink/ui/kit").IconWidget
 local flatIcon = require("ink/ui/flaticon")
 local ImageWidget = require("ui/widget/imagewidget")
 local UIManager = require("ui/uimanager")
 local logger = require("logger")
 local _ = require("ink/l10n")
 local Font = require("ui/font")
-local TextWidget = require("ui/widget/textwidget")
+local TextWidget = require("ink/ui/kit").TextWidget
 local Accent = require("ink/accent")
+local Skin = require("ink/ui/skin")
 local Theme = require("ink/ui/theme")
 local InkGeom = require("ink/geom")
 local Paint = require("ink/paint")
@@ -754,6 +755,21 @@ function InkAwayView:drawPenStrip(bb, ox, oy, r)
     end
 end
 
+-- Stamp a control's sprite at (x, y).
+function InkAwayView:stampFab(bb, name, x, y, w, h)
+    bb:alphablitFrom(self:fabSprite(name, w, h), x, y, 0, 0, w, h)
+end
+
+-- The way back from a followed link: a dark pill at (x, y).
+function InkAwayView:drawBackFab(bb, x, y, w, h)
+    Accent.paintRounded(bb, x, y, w, h, math.floor(h / 2))
+    local t = TextWidget:new{ text = "\u{2039} " .. _("Back"), face = Font:getFace("cfont", 15), bold = true,
+        fgcolor = Accent.get().text }
+    local sz = t:getSize()
+    t:paintTo(bb, x + math.floor((w - sz.w) / 2), y + math.floor((h - sz.h) / 2))
+    t:free()
+end
+
 -- Paint the floating controls onto the screen buffer, last in paintTo so they
 -- sit on top. With `br` (an area-local region paint) only the ones it reaches
 -- are painted again; the rest of the screen is untouched.
@@ -767,7 +783,7 @@ function InkAwayView:drawFabs(bb, ox, oy, br)
            and r.y < v.area_y + br.y1 and v.area_y + br.y0 < r.y + r.h
     end
     local function stamp(name, r)
-        bb:alphablitFrom(self:fabSprite(name, r.w, r.h), ox + r.x, oy + r.y, 0, 0, r.w, r.h)
+        self:stampFab(bb, name, ox + r.x, oy + r.y, r.w, r.h)
     end
     -- dark (see ink/ui/theme.lua): a round control inverted within its shape
     local dark = Theme.invert()
@@ -826,15 +842,14 @@ function InkAwayView:drawFabs(bb, ox, oy, br)
     if not self._back_hidden then
         local r = self:fabRect("back")
         if reached(r) then
-            Accent.paintRounded(bb, ox + r.x, oy + r.y, r.w, r.h, math.floor(r.h / 2))
-            local t = TextWidget:new{ text = "\u{2039} " .. _("Back"), face = Font:getFace("cfont", 15), bold = true,
-                fgcolor = Accent.get().text }
-            local sz = t:getSize()
-            t:paintTo(bb, ox + r.x + math.floor((r.w - sz.w) / 2), oy + r.y + math.floor((r.h - sz.h) / 2))
-            t:free()
+            self:drawBackFab(bb, ox + r.x, oy + r.y, r.w, r.h)
             if Accent.get().custom then keepColour(r) else darken(r) end
         end
     end
 end
+
+-- What another theme draws its own way.
+Skin.variants(InkAwayView, "ink/ui/cyber/chrome", { "drawActiveToolPill", "drawToolbarIcons", "stampFab", "drawVbarTab",
+    "drawPanFab", "drawBackFab", "drawPenStrip" })
 
 return InkAwayView

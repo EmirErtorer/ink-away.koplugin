@@ -835,6 +835,10 @@ msgstr ""
 msgid "Always"
 msgstr ""
 
+#: ink/view/look.lua
+msgid "Amber"
+msgstr ""
+
 #: ink/view/exportbook.lua
 msgid "An editable PDF can't hold these as annotations:"
 msgstr ""
@@ -911,7 +915,7 @@ msgstr ""
 msgid "App key"
 msgstr ""
 
-#: ink/view/settings.lua
+#: ink/view/look.lua
 msgid "Appearance"
 msgstr ""
 
@@ -1012,6 +1016,7 @@ msgstr ""
 
 #: ink/cards/fill.lua
 #: ink/reader/roomtool.lua
+#: ink/ui/cyber/chrome.lua
 #: ink/view/gestures.lua
 #: ink/view/guide.lua
 #: ink/view/menus.lua
@@ -1072,6 +1077,10 @@ msgstr ""
 
 #: ink/view/notebook.lua
 msgid "Blank"
+msgstr ""
+
+#: ink/view/look.lua
+msgid "Bloodline"
 msgstr ""
 
 #: ink/annot/browser.lua
@@ -1270,6 +1279,7 @@ msgstr ""
 #: ink/reader/roomtool.lua
 #: ink/ui/brushmaker.lua
 #: ink/ui/colorpicker.lua
+#: ink/ui/cyber/windows.lua
 #: ink/view/cards.lua
 #: ink/view/dialogs.lua
 #: ink/view/export.lua
@@ -1499,6 +1509,10 @@ msgstr ""
 msgid "Choose the old folder again, or start syncing this folder as a new library."
 msgstr ""
 
+#: ink/view/look.lua
+msgid "Classic"
+msgstr ""
+
 #: ink/cards/ui/review.lua
 msgid "Clear"
 msgstr ""
@@ -1529,6 +1543,9 @@ msgstr ""
 #: ink/reader/notesview.lua
 #: ink/reader/roomsui.lua
 #: ink/reader/roomtool.lua
+#: ink/ui/cyber/cards.lua
+#: ink/ui/cyber/thumbgrid.lua
+#: ink/ui/cyber/windows.lua
 #: ink/ui/pentestscreen.lua
 #: ink/ui/thumbgrid.lua
 #: ink/view/dialogs.lua
@@ -1961,14 +1978,17 @@ msgid "Create"
 msgstr ""
 
 #: ink/ui/brushmaker.lua
+#: ink/ui/cyber/windows.lua
 msgid "Create brush"
 msgstr ""
 
 #: ink/palette.lua
+#: ink/view/look.lua
 msgid "Custom"
 msgstr ""
 
 #: ink/ui/colorpicker.lua
+#: ink/ui/cyber/windows.lua
 msgid "Custom colour"
 msgstr ""
 
@@ -1990,6 +2010,10 @@ msgstr ""
 msgid "Cut or copy, then on any page of any notebook: the page menu, Paste."
 msgstr ""
 
+#: ink/view/look.lua
+msgid "Cyber"
+msgstr ""
+
 #: ink/view/notebook.lua
 #: ink/view/settings.lua
 msgid "Daily"
@@ -1999,7 +2023,7 @@ msgstr ""
 msgid "Damaged download"
 msgstr ""
 
-#: ink/view/settings.lua
+#: ink/view/look.lua
 msgid "Dark"
 msgstr ""
 
@@ -2011,7 +2035,7 @@ msgstr ""
 msgid "Dark mode"
 msgstr ""
 
-#: ink/view/settings.lua
+#: ink/view/look.lua
 msgid "Dark turns Ink Away's toolbars and menus dark; the page stays as it is. System follows KOReader's night mode."
 msgstr ""
 
@@ -2245,6 +2269,7 @@ msgstr ""
 #: ink/reader/hlcolour.lua
 #: ink/reader/inkview.lua
 #: ink/reader/roomsui.lua
+#: ink/ui/cyber/sheets.lua
 #: ink/view/dialogs.lua
 #: ink/view/document.lua
 #: ink/view/gestures.lua
@@ -2253,6 +2278,7 @@ msgstr ""
 #: ink/view/layers.lua
 #: ink/view/library.lua
 #: ink/view/live.lua
+#: ink/view/look.lua
 #: ink/view/menus.lua
 #: ink/view/overview.lua
 #: ink/view/paper.lua
@@ -2884,6 +2910,7 @@ msgstr ""
 msgid "Floating Frame"
 msgstr ""
 
+#: ink/ui/cyber/thumbgrid.lua
 #: ink/view/library.lua
 #: ink/view/links.lua
 #: ink/view/overview.lua
@@ -3173,6 +3200,7 @@ msgid "Grain"
 msgstr ""
 
 #: ink/folderlook.lua
+#: ink/view/look.lua
 msgid "Graphite"
 msgstr ""
 
@@ -4024,7 +4052,7 @@ msgstr ""
 msgid "Library: %s"
 msgstr ""
 
-#: ink/view/settings.lua
+#: ink/view/look.lua
 msgid "Light"
 msgstr ""
 
@@ -4220,6 +4248,10 @@ msgstr ""
 msgid "Mahogany"
 msgstr ""
 
+#: ink/view/look.lua
+msgid "Main colour"
+msgstr ""
+
 #: ink/view/cards.lua
 #: ink/view/overview.lua
 #: ink/view/stickers.lua
@@ -4364,6 +4396,10 @@ msgstr ""
 
 #: ink/view/ocrapi.lua
 msgid "Model"
+msgstr ""
+
+#: ink/view/look.lua
+msgid "Mono"
 msgstr ""
 
 #: ink/view/notebook.lua
@@ -4552,6 +4588,10 @@ msgstr ""
 
 #: ink/coverpicker.lua
 msgid "Navy"
+msgstr ""
+
+#: ink/view/look.lua
+msgid "Neon"
 msgstr ""
 
 #: ink/cards/ui/deckview.lua
@@ -5089,6 +5129,7 @@ msgstr ""
 msgid "Oak"
 msgstr ""
 
+#: ink/ui/cyber/controls.lua
 #: ink/view/settings.lua
 #: ink/view/sync.lua
 #: main.lua
@@ -5109,6 +5150,10 @@ msgstr ""
 
 #: ink/annot/browser.lua
 msgid "Oldest first"
+msgstr ""
+
+#: ink/ui/cyber/controls.lua
+msgid "On"
 msgstr ""
 
 #: ink/view/pencase.lua
@@ -5296,6 +5341,7 @@ msgstr ""
 msgid "Other boards…"
 msgstr ""
 
+#: ink/ui/cyber/sheets.lua
 #: ink/view/selection.lua
 #: ink/view/sheetkit.lua
 msgid "Outline"
@@ -6147,6 +6193,7 @@ msgid "Save as template…"
 msgstr ""
 
 #: ink/ui/brushmaker.lua
+#: ink/ui/cyber/windows.lua
 msgid "Save brush"
 msgstr ""
 
@@ -6298,8 +6345,17 @@ msgstr ""
 msgid "Search…"
 msgstr ""
 
+#: ink/view/look.lua
+msgid "Second colour"
+msgstr ""
+
 #: ink/actions.lua
 msgid "Second side button"
+msgstr ""
+
+#: ink/ui/cyber/sheets.lua
+#, lua-format
+msgid "Sector %02d / %02d"
 msgstr ""
 
 #: ink/sync/errors.lua
@@ -6959,7 +7015,11 @@ msgstr ""
 msgid "Syncs just before the reader sleeps, which uses Wi-Fi and battery."
 msgstr ""
 
-#: ink/view/settings.lua
+#: ink/view/look.lua
+msgid "Synthwave"
+msgstr ""
+
+#: ink/view/look.lua
 msgid "System"
 msgstr ""
 
@@ -7064,7 +7124,12 @@ msgstr ""
 msgid "Template name"
 msgstr ""
 
+#: ink/view/look.lua
+msgid "Terminal"
+msgstr ""
+
 #: ink/guide.lua
+#: ink/ui/cyber/windows.lua
 #: ink/ui/pentestscreen.lua
 #: ink/view/pencase.lua
 msgid "Test pen and touch"

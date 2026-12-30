@@ -19,15 +19,16 @@ fits.
 ]]
 
 local Blitbuffer = require("ffi/blitbuffer")
-local Button = require("ui/widget/button")
+local Kit = require("ink/ui/kit")
+local Button = require("ink/ui/kit").Button
 local CenterContainer = require("ui/widget/container/centercontainer")
 local Device = require("device")
-local FrameContainer = require("ui/widget/container/framecontainer")
+local FrameContainer = require("ink/ui/kit").FrameContainer
 local Geom = require("ui/geometry")
 local HorizontalGroup = require("ui/widget/horizontalgroup")
 local HorizontalSpan = require("ui/widget/horizontalspan")
 local flatIcon = require("ink/ui/flaticon")
-local TextWidget = require("ui/widget/textwidget")
+local TextWidget = require("ink/ui/kit").TextWidget
 local UIManager = require("ui/uimanager")
 local logger = require("logger")
 local _ = require("ink/l10n")
@@ -306,7 +307,7 @@ function ShortNote:paintTo(bb, x, y)
     local p = self._outline
     if not p then return end
     -- where it would be, while it is dragged
-    bb:paintBorder(x + p.x, y + p.y, p.w, p.h, max(2, S(3)), Blitbuffer.COLOR_BLACK, S(12))
+    Kit.edge(bb, x + p.x, y + p.y, p.w, p.h, max(2, S(3)), Blitbuffer.COLOR_BLACK, S(12), "mark")
 end
 
 -- The grip: a bar in the middle, and a corner at each end.
@@ -320,15 +321,15 @@ function ShortNote:paintGrip(bb, x, y)
             Blitbuffer.COLOR_BLACK)
     end
     local len, t = S(44), max(2, S(5))
-    bb:paintRoundedRect(x + g.x + floor((g.w - len) / 2), y + g.y + floor((g.h - t) / 2), len, t, ink, floor(t / 2))
+    Kit.box(bb, x + g.x + floor((g.w - len) / 2), y + g.y + floor((g.h - t) / 2), len, t, ink, floor(t / 2), "accent", "tb")
     local arm, th, inset = S(11), max(2, S(3)), S(7)
     local cy = self._grip_top and y + g.y + inset or y + g.y + g.h - inset - th
     local ay = self._grip_top and cy or cy + th - arm
     local lx, rx = x + g.x + inset, x + g.x + g.w - inset
-    bb:paintRect(lx, cy, arm, th, ink)
-    bb:paintRect(lx, ay, th, arm, ink)
-    bb:paintRect(rx - arm, cy, arm, th, ink)
-    bb:paintRect(rx - th, ay, th, arm, ink)
+    Kit.fill(bb, lx, cy, arm, th, ink, "ink")
+    Kit.fill(bb, lx, ay, th, arm, ink, "ink")
+    Kit.fill(bb, rx - arm, cy, arm, th, ink, "ink")
+    Kit.fill(bb, rx - th, ay, th, arm, ink, "ink")
 end
 
 -- The strip of tools, `len` wide and `thick` tall: the drawing ones at the left, the
@@ -437,7 +438,7 @@ function ShortNote:onSetDimensions() self:closeCanvas() end
 function ShortNote:paintSurround(bb, x, y)
     local p, r = self._panel, S(12)
     if self.behind_bb then bb:blitFrom(self.behind_bb, x, y, 0, 0, self.screen_w, self.screen_h)
-    else bb:paintRect(x, y, self.screen_w, self.screen_h, Blitbuffer.COLOR_WHITE) end
+    else Kit.fill(bb, x, y, self.screen_w, self.screen_h, Blitbuffer.COLOR_WHITE) end
     local b = max(1, S(1.5))
     Look.shadow(bb, x + p.x, y + p.y, p.w, p.h, r, S(5))
     Look.rounded(bb, x + p.x, y + p.y, p.w, p.h, r, Blitbuffer.COLOR_BLACK)

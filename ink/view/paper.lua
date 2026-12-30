@@ -16,13 +16,15 @@ Part of InkAwayView (see ink/view.lua).
 ]]
 
 local Blitbuffer = require("ffi/blitbuffer")
-local Button = require("ui/widget/button")
+local Kit = require("ink/ui/kit")
+local Skin = require("ink/ui/skin")
+local Button = require("ink/ui/kit").Button
 local Device = require("device")
 local Font = require("ui/font")
 local HorizontalGroup = require("ui/widget/horizontalgroup")
 local HorizontalSpan = require("ui/widget/horizontalspan")
 local ImageWidget = require("ui/widget/imagewidget")
-local TextWidget = require("ui/widget/textwidget")
+local TextWidget = require("ink/ui/kit").TextWidget
 local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
@@ -123,11 +125,11 @@ end
 function InkAwayView:cachedPaperDot(rgb, d)
     local cache = self._wave_cache
     if not cache then cache = {}; self._wave_cache = cache end
-    local id = table.concat({ "paperdot", rgb[1], rgb[2], rgb[3], d, Screen.bb:getType() }, "|")
+    local id = table.concat({ "paperdot", Skin.version(), rgb[1], rgb[2], rgb[3], d, Screen.bb:getType() }, "|")
     local e = cache[id]
     if e then return e.bb end
     local bb = Blitbuffer.new(d, d, Screen.bb:getType())
-    bb:paintRect(0, 0, d, d, Paint.TILE_BG)
+    Kit.fill(bb, 0, 0, d, d, Paint.TILE_BG, "soft")
     local r = math.floor(d / 2)
     local fill = Paint.uiFill(rgb)
     if Paint.isChromatic(fill) then bb:paintRoundedRectRGB32(0, 0, d, d, fill, r)
@@ -138,11 +140,11 @@ function InkAwayView:cachedPaperDot(rgb, d)
 end
 
 -- The Settings button for the paper colour: a dot of it and `label`, w wide.
-function InkAwayView:paperColourButton(label, w, cb)
-    local rgb = self:paperRGB() or WHITE_RGB
+function InkAwayView:paperColourButton(label, w, cb, rgb)
+    rgb = rgb or self:paperRGB() or WHITE_RGB
     local h = S(48)
     local d = S(20)
-    local text = TextWidget:new{ text = label, face = Font:getFace("cfont", 17), bold = true, fgcolor = BLACK,
+    local text = TextWidget:new{ text = label, face = Font:getFace("cfont", 17), bold = true, fgcolor = BLACK, kind = "label",
         max_width = w - d - S(24) }
     local row = HorizontalGroup:new{ align = "center", fgcolor = BLACK }
     local ok, dot = pcall(function() return self:cachedPaperDot(rgb, d) end)

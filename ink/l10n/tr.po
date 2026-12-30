@@ -8761,3 +8761,52 @@ msgstr "‹ Son"
 #: ink/reader/hlcolour.lua
 msgid "‹ Start"
 msgstr "‹ Baş"
+
+#: ink/view/look.lua
+msgid "Classic"
+msgstr "Klasik"
+
+#: ink/view/look.lua
+msgid "Cyber"
+msgstr "Siber"
+
+#: ink/view/look.lua
+msgid "Mono"
+msgstr "Mono"
+
+#: ink/view/look.lua
+msgid "Neon"
+msgstr "Neon"
+
+#: ink/view/look.lua
+msgid "Synthwave"
+msgstr "Synthwave"
+
+#: ink/view/look.lua
+msgid "Bloodline"
+msgstr "Kan bağı"
+
+#: ink/view/look.lua
+msgid "Terminal"
+msgstr "Terminal"
+
+#: ink/view/look.lua
+msgid "Amber"
+msgstr "Kehribar"
+
+#: ink/view/look.lua
+msgid "Main colour"
+msgstr "Ana renk"
+
+#: ink/view/look.lua
+msgid "Second colour"
+msgstr "İkinci renk"
+
+#: ink/ui/cyber/sheets.lua
+#, c-format
+msgid "Sector %02d / %02d"
+msgstr "Bölüm %02d / %02d"
+
+#: ink/ui/cyber/controls.lua
+msgid "On"
+msgstr "Açık"

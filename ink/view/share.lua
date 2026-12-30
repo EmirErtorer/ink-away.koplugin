@@ -17,7 +17,7 @@ Part of InkAwayView (see ink/view.lua).
 local Blitbuffer = require("ffi/blitbuffer")
 local Device = require("device")
 local Font = require("ui/font")
-local TextBoxWidget = require("ui/widget/textboxwidget")
+local TextBoxWidget = require("ink/ui/kit").TextBoxWidget
 local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
@@ -26,6 +26,7 @@ local Geom = require("ui/geometry")
 local logger = require("logger")
 local _ = require("ink/l10n")
 local Accent = require("ink/accent")
+local Skin = require("ink/ui/skin")
 local Export = require("ink/export")
 local Folder = require("ink/folder")
 local FolderLook = require("ink/folderlook")
@@ -70,8 +71,10 @@ end
 
 -- The page's theme colour: the reader's own (a preset, one from the wheel, or
 -- black) on a colour screen, and Ink Away's green on a grey one, where the
--- reader's theme is always black. nil means the green the page starts with.
+-- reader's theme is always black. nil means the green the page starts with. The
+-- Cyber theme brings its own colours and shapes.
 local function pageAccent(colour_screen)
+    if Skin.cyber() then return { css = require("ink/ui/cyber/web").css() } end
     if not colour_screen then return nil end
     local a = Accent.get()
     if a.rgb then return Page.accent(a.rgb, a.dark_text) end
@@ -322,8 +325,8 @@ function InkAwayView:showSendSheet()
         if prog then
             add(para(prog.label, 16, true))
             add(VerticalSpan:new{ width = S(8) })
-            local ProgressWidget = require("ui/widget/progresswidget")
-            add(ProgressWidget:new{ width = content_w, height = S(12), percentage = prog.fraction })
+            local bar = require("ink/ui/kit").progress(content_w)
+            if bar then bar:setPercentage(prog.fraction); add(bar) end
             add(VerticalSpan:new{ width = S(10) })
             if prog.cancel then
                 add(self:actionButton(_("Cancel"), content_w, function()
@@ -601,10 +604,10 @@ local function progressPage(job, here, cancel, accent)
         .. 'p{color:#6b7066;margin:6px 0}.bar{height:12px;border-radius:6px;background:#e3e6df;overflow:hidden;margin:18px 0}'
         .. '.bar i{display:block;height:100%;background:' .. (accent and accent.fill or '#9fd665') .. ';width:' .. pct .. '%}'
         .. 'a{display:inline-block;margin-top:14px;padding:8px 16px;border-radius:999px;background:#eef1ea;color:inherit;'
-        .. 'text-decoration:none;font-weight:600}</style></head><body><main>'
+        .. 'text-decoration:none;font-weight:600}' .. (accent and accent.css or '') .. '</style></head><body><main>'
         .. '<h1>Preparing ' .. Http.html(job.name) .. '</h1><p>' .. Http.html(what) .. '</p>'
         .. '<div class="bar"><i></i></div><p>The download starts by itself when it\'s ready.</p>'
-        .. '<a href="' .. Http.html(cancel) .. '">Cancel</a></main></body></html>'
+        .. '<a class="stop" href="' .. Http.html(cancel) .. '">Cancel</a></main></body></html>'
 end
 
 -- A short page with a way back to the library.
