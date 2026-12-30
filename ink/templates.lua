@@ -7,6 +7,7 @@ Plain Lua, so the headless tests drive it.
 
 local Notebook = require("ink/notebook")
 local Project = require("ink/project")
+local SafeCopy = require("ink/safecopy")
 local Storage = require("ink/storage")
 
 local Templates = {}
@@ -58,7 +59,7 @@ function Templates.load(root, name)
 end
 
 function Templates.remove(root, name)
-    return os.remove(Templates.path(root, name)) ~= nil
+    return SafeCopy.remove(Templates.path(root, name)) ~= nil
 end
 
 return Templates

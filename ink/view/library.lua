@@ -176,7 +176,7 @@ function InkAwayView:openLibrary(dir, over_grid)
         -- its Close (or Back) leaves Ink Away: back to the book or the file browser
         -- it was opened from, as the canvas's own close does
         local leave = grid.closed_by_button
-        if leave then UIManager:nextTick(function() self:closeCanvas() end) end
+        if leave then UIManager:nextTick(function() self:exitCanvas() end) end
     end
     UIManager:show(self._library)
 end

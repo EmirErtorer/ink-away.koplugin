@@ -424,7 +424,9 @@ end
 -- ink/safecopy.lua). On a full reader that copy is given up for the new save, once
 -- the file it stands in for is known to open. Returns ok, err.
 function Project.write(path, text)
-    local ok, err = Storage.writeAtomic(path, text, SafeCopy.due(path) and path .. SafeCopy.EXT or nil)
+    local keep = SafeCopy.due(path) and path .. SafeCopy.EXT or nil
+    local ok, err = Storage.writeAtomic(path, text, keep)
+    if ok and keep then Storage.touch(keep) end   -- (its age counts from when it was kept)
     if not ok and Storage.isFull(err) and Storage.exists(path .. SafeCopy.EXT)
             and Project.deserialize(readText(path) or "") and SafeCopy.forget(path) then
         ok, err = Storage.writeAtomic(path, text)
@@ -450,7 +452,7 @@ function Project.load(path)
         local kept = readText(other)
         data = Project.deserialize(kept)
         if data then
-            SafeCopy.putBack(path, kept)
+            SafeCopy.putBack(path, other, kept)
             return data, nil, true
         end
     end

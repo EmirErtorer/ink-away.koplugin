@@ -355,6 +355,49 @@ eq(raw.pages[1].ops[1].path, J.root .. "/Images/pic.png", "a picture inside the 
 eq(raw.pages[1].ops[2].path, J.root .. "/" .. att, "a picture from elsewhere is found among the attachments")
 ok(data ~= nil, "the notebook reads on the other reader")
 
+------------------------------------------------------------------------------
+-- A save cut off, or going on, while the sync looks (see ink/safecopy.lua)
+------------------------------------------------------------------------------
+do
+    local c = Mock.cloud()
+    local P, Q = reader(c, "P"), reader(c, "Q")
+    write(P.root .. "/Book.inkaway", doc(1)); write(P.root .. "/Other.inkaway", doc(9))
+    run(P); run(Q)
+    os.rename(P.root .. "/Book.inkaway", P.root .. "/Book.inkaway.old")
+    write(P.root .. "/Book.inkaway.tmp", doc(2))
+    local w = run(P)
+    ok(c.files["book.inkaway"] and w.deleted == 0 and w.waiting == 1, "between a save's two renames: not deleted in the cloud, it waits")
+    run(Q)
+    ok(exists(Q.root .. "/Book.inkaway"), "nor on the other reader")
+    ok(read(P.root .. "/Book.inkaway.tmp") == doc(2) and not exists(P.root .. "/Book.inkaway"), "the sync leaves the save's files alone")
+    ok(Project.load(P.root .. "/Book.inkaway"), "put back when opened")
+    run(P); run(Q)
+    eq(read(Q.root .. "/Book.inkaway"), doc(2), "and sent then")
+    -- emptied, with a copy beside it: it waits; without one: the cloud's comes back
+    write(P.root .. "/Book.inkaway", ""); write(P.root .. "/Book.inkaway.old", doc(1))
+    run(P)
+    ok(c.files["book.inkaway"] and read(P.root .. "/Book.inkaway") == "", "emptied, a copy beside it: it waits to be opened")
+    os.remove(P.root .. "/Book.inkaway.old")
+    run(P)
+    eq(read(P.root .. "/Book.inkaway"), doc(2), "emptied, no copy: the cloud's version comes back")
+    write(P.root .. "/Book.inkaway", ("\0"):rep(300))
+    run(P)
+    eq(read(P.root .. "/Book.inkaway"), doc(2), "full of zeros: the same")
+    -- both changed, this one empty
+    write(Q.root .. "/Book.inkaway", doc(3, '["by"]="Q",')); run(Q)
+    write(P.root .. "/Book.inkaway", "")
+    w = run(P)
+    eq(read(P.root .. "/Book.inkaway"), doc(3, '["by"]="Q",'), "emptied here, changed there: theirs")
+    eq(w.conflicts, 0, "with no conflict copy of nothing")
+    -- an empty one the cloud never had is not sent
+    write(P.root .. "/New.inkaway", ""); run(P)
+    ok(not c.files["new.inkaway"], "an empty new notebook is not sent")
+    -- really deleted
+    os.remove(P.root .. "/Book.inkaway"); os.remove(P.root .. "/Book.inkaway.old")
+    run(P); run(Q)
+    ok(not exists(Q.root .. "/Book.inkaway"), "one really deleted still goes everywhere")
+end
+
 print(string.format("engine: %d checks, %d failed", checks, fails))
 os.execute("rm -rf '" .. BASE .. "'")
 os.exit(fails == 0 and 0 or 1)

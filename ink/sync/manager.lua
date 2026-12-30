@@ -22,6 +22,7 @@ local Providers = require("ink/sync/providers")
 local Runner = require("ink/sync/runner")
 local Schedule = require("ink/sync/schedule")
 local State = require("ink/sync/state")
+local SafeCopy = require("ink/safecopy")
 local Storage = require("ink/storage")
 
 local Manager = {}
@@ -671,7 +672,7 @@ function Manager.resolveConflict(copy, how)
     elseif how == "original" then
         local b, berr = Backup.put(Manager.backupDir(), entry.copy, copy_path, os.time())
         if not b then return nil, Errors.make("IA-S402", berr) end
-        os.remove(copy_path)
+        SafeCopy.remove(copy_path)
         dropConflict(st, copy)
     elseif how == "copy" then
         if Storage.exists(orig_path) then
@@ -682,6 +683,8 @@ function Manager.resolveConflict(copy, how)
             os.remove(orig_path)
             if not os.rename(copy_path, orig_path) then return nil, Errors.make("IA-S402", "rename") end
         end
+        SafeCopy.forget(orig_path)   -- (of the version not chosen)
+        SafeCopy.forget(copy_path)
         dropConflict(st, copy)
     else
         return nil, Errors.make("IA-S503", "unknown choice")

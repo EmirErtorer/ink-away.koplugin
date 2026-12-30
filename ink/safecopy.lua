@@ -57,6 +57,7 @@ end
 function SafeCopy.move(from, to)
     local ok, err = os.rename(from, to)
     if not ok then return ok, err end
+    os.remove(from .. ".tmp")   -- (left by a save that was cut off long ago)
     if Storage.exists(from .. SafeCopy.EXT) then
         -- (a change of case only is the same file on a case-blind file system)
         if from:lower() ~= to:lower() then os.remove(to .. SafeCopy.EXT) end
@@ -73,6 +74,7 @@ end
 -- Delete the document at `path` and its copy.
 function SafeCopy.remove(path)
     SafeCopy.forget(path)
+    os.remove(path .. ".tmp")
     return os.remove(path)
 end
 
@@ -96,10 +98,15 @@ function SafeCopy.clear(dir, depth)
     return n
 end
 
--- Did the reader stop in the middle of saving the document at `path`, with neither
--- the old file nor the finished new one in its place?
+-- Did the reader stop in the middle of saving the document at `path`, with the
+-- new save finished but not in its place, and the old one not there either?
 function SafeCopy.cutOff(path)
-    return not Storage.exists(path) and Storage.exists(path .. SafeCopy.EXT) and Storage.exists(path .. ".tmp")
+    return not Storage.exists(path) and complete(path .. ".tmp")
+end
+
+-- Is there something to open at `path`: the document, or what can stand in for it?
+function SafeCopy.present(path)
+    return Storage.exists(path) or complete(path .. ".tmp") or complete(path .. SafeCopy.EXT)
 end
 
 -- What to read when the document at `path` cannot be: the save that was not
@@ -112,13 +119,22 @@ function SafeCopy.others(path)
     return out
 end
 
--- Put `text`, read from a copy, back as the document at `path`. What was there is
--- kept as "Name.inkaway.damaged" when it holds anything.
-function SafeCopy.putBack(path, text)
+-- Put `text`, read from `from` (one of SafeCopy.others), back as the document at
+-- `path`. What was there is kept as "Name.inkaway.damaged" when it holds anything.
+function SafeCopy.putBack(path, from, text)
     if (Storage.size(path) or 0) > 0 and not Storage.exists(path .. ".damaged") then
         os.rename(path, path .. ".damaged")
     end
-    return Storage.writeAtomic(path, text)
+    -- (written through a name of its own: the cut-off save may be the only good one,
+    -- and a restart here must not cost it)
+    local ok, err = Storage.writeAtomic(path, text, nil, ".put")
+    if ok then
+        Storage.syncDir(path)
+        os.remove(path .. ".tmp")
+    elseif from == path .. ".tmp" then
+        ok, err = os.rename(from, path)   -- (no room to write it again)
+    end
+    return ok, err
 end
 
 return SafeCopy

@@ -241,6 +241,62 @@ do
 end
 
 ------------------------------------------------------------------------------
+-- When the copy is replaced: every 5 minutes at most, however often it is saved
+------------------------------------------------------------------------------
+do
+    clean()
+    local now, renewed, last, oldest = os.time(), 0, nil, 0
+    local time, mtime, touch, stamp = os.time, Storage.mtime, Storage.touch, {}
+    local clock = now
+    os.time = function(t) if t then return time(t) end return clock end
+    Storage.touch = function(p) stamp[p] = clock end
+    Storage.mtime = function(p) return Storage.exists(p) and (stamp[p] or clock) or nil end
+    local bytes, by = 0, {}
+    io.open = function(p, mode)
+        local f, err = real.open(p, mode)
+        if not f or not (mode or ""):find("w") then return f, err end
+        return { write = function(self, s) bytes = bytes + #s; f:write(s); return self end,
+            flush = function() return f:flush() end, close = function() return f:close() end }
+    end
+    -- half an hour of drawing, saved every 10 seconds
+    local size = 0
+    for i = 1, 180 do
+        clock = now + i * 10
+        bytes = 0
+        assert(Project.saveNotebook(book(1 + i % 7), PATH))
+        size = Storage.size(PATH)
+        ok(bytes == size, "save " .. i .. " writes the notebook once")
+        local c = readAll(PATH .. ".old")
+        if c and c ~= last then renewed = renewed + 1; by[#by + 1] = i * 10; last = c end
+        if c and #by > 0 then oldest = math.max(oldest, i * 10 - by[#by]) end
+    end
+    io.open, os.time, Storage.mtime, Storage.touch = real.open, time, mtime, touch
+    ok(renewed >= 6 and renewed <= 7, "180 saves in half an hour renew the copy 6 or 7 times (" .. renewed .. ")")
+    ok(oldest <= 310, "it is never more than about 5 minutes old (" .. oldest .. " s)")
+end
+
+------------------------------------------------------------------------------
+-- Names: long ones, and a stale temporary file
+------------------------------------------------------------------------------
+do
+    local long = ("\207\137"):rep(200)   -- (Greek, two bytes a letter)
+    local p = Storage.uniquePath(DIR, long, "inkaway")
+    ok(Project.saveNotebook(book(1), p) and Project.saveNotebook(book(2), p) and Storage.exists(p .. ".old"), "a very long name is cut to one that saves")
+    ok(#Storage.stem(p) % 2 == 0, "never in the middle of a letter")
+    ok(Storage.fileName(long .. ".inkaway", "inkaway") == Storage.baseName(p), "renaming to it, too")
+    ok(Storage.fileName("Short.INKAWAY", "inkaway") == "Short.INKAWAY" and Storage.fileName("a/b", "inkaway") == "a_b.inkaway", "others are as typed")
+    SafeCopy.remove(p)
+    clean()
+    assert(Project.saveNotebook(book(3), PATH))
+    writeAll(PATH .. ".tmp", Project.serializeNotebook(book(1)))
+    local it = Trash.putDocument(DIR, PATH, true)
+    local _f, docs = Library.list(DIR)
+    local back2 = false
+    for _i, d in ipairs(docs) do if d.path == PATH then back2 = true end end
+    ok(it and not back2 and not Storage.exists(PATH), "a deleted notebook does not come back from an old temporary file")
+end
+
+------------------------------------------------------------------------------
 -- A book's ink: an empty file never takes the good copy's place
 ------------------------------------------------------------------------------
 local side = Storage.join(DIR, "Book.sdr")

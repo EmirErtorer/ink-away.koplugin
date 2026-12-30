@@ -37,6 +37,7 @@ local Library = require("ink/library")
 local Project = require("ink/project")
 local Search = require("ink/search")
 local Split = require("ink/reader/split")
+local SafeCopy = require("ink/safecopy")
 local Storage = require("ink/storage")
 local VBar = require("ink/reader/vbar")
 local DocPane = require("ink/reader/docpane")
@@ -246,7 +247,7 @@ function NotesView:buildToolbar()
         for i, s in ipairs(specs) do if s.id == "sticker" then table.remove(specs, i); break end end
     end
     table.insert(specs, { id = "full", icon = "fullscreen", cb = function() self:expand() end })
-    table.insert(specs, { id = "exit", icon = "exit", cb = function() self:closeCanvas() end })
+    table.insert(specs, { id = "exit", icon = "exit", cb = function() self:exitCanvas() end })
     self:buildVBar(specs, self._panel_h or self.screen_h, self.split and self._split_bar or nil)
 end
 
@@ -888,12 +889,12 @@ end
 function NotesView:openStartDocument()
     -- another notebook chosen to go beside the book: as it is, no chapter pages
     if self.other_path then
-        if Storage.exists(self.other_path) and self:openDocument(self.other_path) then return end
+        if SafeCopy.present(self.other_path) and self:openDocument(self.other_path) then return end
         self.other_path = nil
     end
     local info = self.book:notesInfo()
     local path = self:notesPathFor(info)
-    if not (Storage.exists(path) and self:openDocument(path)) then
+    if not (SafeCopy.present(path) and self:openDocument(path)) then
         self:startNotebook({ style = self.nb_style,
             size = self.nb_size or self.grid_size or 40,
             strength = self.nb_strength or self.grid_strength or 45 })

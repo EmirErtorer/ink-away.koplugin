@@ -7737,6 +7737,10 @@ msgid "Drawings and boards too. If a file is damaged, its last good copy opens i
 msgstr "Και για σχέδια και πίνακες. Αν ένα αρχείο καταστραφεί, ανοίγει το τελευταίο καλό αντίγραφό του. Τα αντίγραφα πιάνουν περίπου όσο χώρο και τα ίδια τα αρχεία. Ανενεργό: τα αντίγραφα διαγράφονται και ένα κατεστραμμένο σημειωματάριο μπορεί να χαθεί οριστικά."
 
 #: ink/view/document.lua
+msgid "Your latest changes could not be saved:\n%s\n\nFree some space on the reader and try again. Leaving again drops them."
+msgstr "Οι τελευταίες αλλαγές σου δεν αποθηκεύτηκαν:\n%s\n\nΕλευθέρωσε λίγο χώρο στη συσκευή και δοκίμασε ξανά. Αν βγεις ξανά, θα χαθούν."
+
+#: ink/view/document.lua
 msgid "This file was damaged, so its last good copy was opened. The latest changes may be missing."
 msgstr "Αυτό το αρχείο είχε καταστραφεί, γι' αυτό άνοιξε το τελευταίο καλό αντίγραφό του. Ίσως λείπουν οι πιο πρόσφατες αλλαγές."
 

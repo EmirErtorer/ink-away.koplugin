@@ -7737,6 +7737,10 @@ msgid "Drawings and boards too. If a file is damaged, its last good copy opens i
 msgstr "Także rysunków i tablic. Jeśli plik jest uszkodzony, otwiera się jego ostatnia dobra kopia. Kopie zajmują mniej więcej tyle miejsca co same pliki. Wyłączone: kopie są usuwane, a uszkodzony notatnik może przepaść na zawsze."
 
 #: ink/view/document.lua
+msgid "Your latest changes could not be saved:\n%s\n\nFree some space on the reader and try again. Leaving again drops them."
+msgstr "Nie udało się zapisać ostatnich zmian:\n%s\n\nZwolnij trochę miejsca na czytniku i spróbuj ponownie. Ponowne wyjście je odrzuci."
+
+#: ink/view/document.lua
 msgid "This file was damaged, so its last good copy was opened. The latest changes may be missing."
 msgstr "Ten plik był uszkodzony, więc otwarto jego ostatnią dobrą kopię. Może brakować najnowszych zmian."
 

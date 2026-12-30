@@ -37,6 +37,7 @@ local Project = require("ink/project")
 local Rope = require("ink/board/rope")
 local Scene = require("ink/board/scene")
 local Split = require("ink/reader/split")
+local SafeCopy = require("ink/safecopy")
 local Storage = require("ink/storage")
 local Transform = require("ink/transform")
 local VBar = require("ink/reader/vbar")
@@ -187,7 +188,7 @@ function BoardView:buildToolbar()
         table.insert(specs, { id = "split", icon = self.split and "fullscreen" or "split",
             cb = function() self:setSplit(not self.split and self:splitSide() or nil) end })
     end
-    table.insert(specs, { id = "exit", icon = "exit", cb = function() self:closeCanvas() end })
+    table.insert(specs, { id = "exit", icon = "exit", cb = function() self:exitCanvas() end })
     local side = self:boardBarSide()
     local across = side == "top" or side == "bottom"
     self:buildVBar(specs, across and self._panel.w or self._panel.h, side)
@@ -1213,7 +1214,7 @@ function BoardView:openStartDocument()
     local info = self.book and self.book:notesInfo() or nil
     local path = self.open_path
     if not path and self.book then path = BoardFile.forBook(self:libraryDir(), self.book:boardPath(), info) end
-    if path and Storage.exists(path) and self:openDocument(path) then return end
+    if path and SafeCopy.present(path) and self:openDocument(path) then return end
     self.board_book = self:bookHead()
     self.doc_path = path or self.new_dir and Storage.uniquePath(self.new_dir, Library.defaultName(_("Board")), Project.EXT)
         or BoardFile.newPath(self:libraryDir(), Library.defaultName(_("Board")))
@@ -1240,9 +1241,9 @@ function BoardView:saveDocument(force)
             self._save_failed = true
             self:tell(string.format(_("Could not save:\n%s\n\n%s"), path, tostring(err)))
         end
-        return false
+        return false, err
     end
-    self._save_failed = nil
+    self._save_failed, self._leave_unsaved = nil, nil
     local fresh = not self.doc_written
     if fresh then Folder.update(Storage.dirName(path), function(d) Folder.add(d, Storage.baseName(path)) end) end
     self.doc_path, self.doc_written = path, true

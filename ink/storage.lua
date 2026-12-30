@@ -151,6 +151,13 @@ function Storage.mtime(p)
     return fs and p and fs.attributes(p, "modification") or nil
 end
 
+-- Make now the time the file at `p` was last changed. (Some storage refuses; then
+-- it keeps its own.)
+function Storage.touch(p)
+    local fs = getLfs()
+    if fs and fs.touch then pcall(fs.touch, p) end
+end
+
 -- Copy the file `src` to `dst` (written safely). Returns ok, err.
 function Storage.copyFile(src, dst)
     local f, err = io.open(src, "rb")
@@ -209,18 +216,29 @@ function Storage.stem(path)
     return base:match("^(.+)%.[^.]+$") or base
 end
 
+Storage.NAME_MAX = 180   -- bytes of a document's name
+
+-- `base` cut to a length every file system takes, with room for what is added to it
+-- ("(2)", ".inkaway.old", the sync's own names), never in the middle of a letter.
+local function shortBase(base)
+    if #base <= Storage.NAME_MAX then return base end
+    local n = Storage.NAME_MAX
+    while n > 1 and base:byte(n + 1) >= 0x80 and base:byte(n + 1) < 0xC0 do n = n - 1 end
+    return (base:sub(1, n):gsub("%s+$", ""))
+end
+
 -- A file name from what was typed: path separators replaced, and ".ext" added
 -- unless it is already there.
 function Storage.fileName(name, ext)
     name = name:gsub("[/\\]", "_")
-    if not name:lower():match("%." .. ext .. "$") then name = name .. "." .. ext end
-    return name
+    if name:lower():match("%." .. ext .. "$") then name, ext = name:sub(1, -#ext - 2), name:sub(-#ext) end
+    return shortBase(name) .. "." .. ext
 end
 
 -- A path in `dir` for `base`.`ext` that nothing uses yet: "base.ext", else
 -- "base (2).ext", "base (3).ext" and so on.
 function Storage.uniquePath(dir, base, ext)
-    base = base:gsub("[/\\]", "_")
+    base = shortBase((base:gsub("[/\\]", "_")))
     local path = Storage.join(dir, base .. "." .. ext)
     local n = 2
     -- (a name whose document is gone but whose copy is not could bring back the wrong one)
@@ -291,10 +309,10 @@ end
 
 -- Write `s` to `path` without ever leaving a half-written file: it goes to a
 -- temporary file first, which takes the old one's place only once all of it is on
--- the disk. With `keep`, the old one stays as that path. Returns ok, err; when it
--- fails the file at `path` is as it was.
-function Storage.writeAtomic(path, s, keep)
-    local tmp = path .. ".tmp"
+-- the disk. With `keep`, the old one stays as that path; `ext` names the temporary
+-- file (".tmp"). Returns ok, err; when it fails the file at `path` is as it was.
+function Storage.writeAtomic(path, s, keep, ext)
+    local tmp = path .. (ext or ".tmp")
     local f, err = io.open(tmp, "wb")
     if not f then return false, err end
     local ok, werr = f:write(s)
@@ -304,8 +322,11 @@ function Storage.writeAtomic(path, s, keep)
     if ok and not allThere(tmp, s) then ok, werr = false, Storage.SHORT end
     if not ok then os.remove(tmp); return false, werr end
     if keep then
+        -- (the folder is synced between the renames, so a power cut at any of them
+        -- leaves one of the files under a name that is looked for)
+        Storage.syncDir(path)
         os.remove(keep)
-        if not os.rename(path, keep) then keep = nil end
+        if os.rename(path, keep) then Storage.syncDir(path) else keep = nil end
     end
     ok, err = takePlace(tmp, path)
     if not ok then

@@ -8500,6 +8500,15 @@ msgstr ""
 msgid "Your first four saved pens in a small strip at the bottom of the page, one tap away."
 msgstr ""
 
+#: ink/view/document.lua
+#, lua-format
+msgid ""
+"Your latest changes could not be saved:\n"
+"%s\n"
+"\n"
+"Free some space on the reader and try again. Leaving again drops them."
+msgstr ""
+
 #: ink/guide.lua
 msgid "Your own brushes"
 msgstr ""

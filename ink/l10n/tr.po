@@ -7737,6 +7737,10 @@ msgid "Drawings and boards too. If a file is damaged, its last good copy opens i
 msgstr "Çizimler ve panolar için de. Bir dosya bozulursa yerine son sağlam kopyası açılır. Kopyalar, dosyaların kendisi kadar yer kaplar. Kapalı: kopyalar silinir ve bozulan bir defter tamamen kaybolabilir."
 
 #: ink/view/document.lua
+msgid "Your latest changes could not be saved:\n%s\n\nFree some space on the reader and try again. Leaving again drops them."
+msgstr "Son değişikliklerin kaydedilemedi:\n%s\n\nOkuyucuda biraz yer aç ve tekrar dene. Bir daha çıkarsan kaybolurlar."
+
+#: ink/view/document.lua
 msgid "This file was damaged, so its last good copy was opened. The latest changes may be missing."
 msgstr "Bu dosya bozulmuştu, bu yüzden son sağlam kopyası açıldı. En son değişiklikler eksik olabilir."
 

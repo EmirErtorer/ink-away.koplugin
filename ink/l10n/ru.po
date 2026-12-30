@@ -7737,6 +7737,10 @@ msgid "Drawings and boards too. If a file is damaged, its last good copy opens i
 msgstr "Рисунков и досок тоже. Если файл повреждён, вместо него открывается последняя исправная копия. Копии занимают примерно столько же места, сколько сами файлы. Выключено: копии удаляются, и повреждённый блокнот может быть потерян навсегда."
 
 #: ink/view/document.lua
+msgid "Your latest changes could not be saved:\n%s\n\nFree some space on the reader and try again. Leaving again drops them."
+msgstr "Не удалось сохранить последние изменения:\n%s\n\nОсвободите место на устройстве и попробуйте ещё раз. При повторном выходе они пропадут."
+
+#: ink/view/document.lua
 msgid "This file was damaged, so its last good copy was opened. The latest changes may be missing."
 msgstr "Этот файл был повреждён, поэтому открыта его последняя исправная копия. Самых последних изменений может не быть."
 

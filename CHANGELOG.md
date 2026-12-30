@@ -60,6 +60,13 @@ versions marked *Prerelease* were test builds.
   the copies off, which frees their space, and a full reader gives one up when a
   save would not fit otherwise. Cloud sync does not send them.
 - An empty notebook is never sent to the cloud over a good one.
+- A power cut at any point of a save, or while a damaged notebook is being put back,
+  leaves one that opens.
+- Cloud sync no longer takes a notebook that is being saved for a deleted one, and an
+  emptied notebook with no copy left comes back from the cloud.
+- Leaving a notebook that could not be saved (a full reader) says so and stays, once,
+  in place of dropping the latest changes.
+- A very long name is cut to a length that saves.
 - Writing in a book is as quick as in 4.7.0 again. Since 4.7.1 every stroke sorted
   all the ink on the page for the annotations browser, longer with each one, so the
   pen lagged and froze on a page with a lot of ink. That is done after you leave

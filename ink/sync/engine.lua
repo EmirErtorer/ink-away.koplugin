@@ -133,6 +133,21 @@ end
 
 local function lower(rel) return State.key(rel) end
 
+-- What a save left at `rel`, a notebook here: "saving" while its file is out of its
+-- place or lost and can still be put back (see ink/safecopy.lua), "lost" when it is
+-- empty or no document and nothing can stand in for it, else nil. A file that is
+-- only away for a moment must not look deleted.
+local function savedState(ctx, rel)
+    if not rel:find("%.inkaway$") then return nil end
+    local path = abs(ctx, rel)
+    if not Storage.exists(path) then
+        -- (looked at again: the save may have finished in between)
+        return (SafeCopy.cutOff(path) or Storage.exists(path)) and "saving" or nil
+    end
+    if SafeCopy.looksWhole(path) then return nil end
+    return #SafeCopy.others(path) > 0 and "saving" or "lost"
+end
+
 -- "Name (conflict Boox 2026-11-03).ext" in the folder of `rel`, not used yet.
 local function conflictRel(ctx, rel)
     local dir = rel:match("^(.*)/[^/]*$")
@@ -581,6 +596,13 @@ function Engine.run(ctx)
             if st.size > ctx.limits.hash_max or not rem.hash then return false end
             return remoteKind(ctx, abs(ctx, rel), rem.hash) == rem.hash
         end)
+        local saved = savedState(ctx, rel)
+        if saved == "saving" then
+            action = "none"
+            res.waiting = res.waiting + 1
+        elseif saved == "lost" and rem then
+            action = "download"   -- (the cloud's is the good one)
+        end
         if action ~= "none" and (not ctx.only or ctx.only[key]) then
             plan[#plan + 1] = { key = key, rel = rel, action = action }
         end
@@ -633,6 +655,7 @@ function Engine.run(ctx)
                 elseif action == "download" then return doDownload(ctx, key, rel, rem, seen_stat[key])
                 elseif action == "conflict" then return doConflict(ctx, key, rel, rem, seen_stat[key])
                 elseif action == "delete_remote" then
+                    if Storage.exists(abs(ctx, rel)) or savedState(ctx, rel) then return nil, Errors.make("IA-S504", rel) end
                     local b = S.data.files[key]
                     local r, e = try(ctx, function() return ctx.provider:delete(rel, b and b.rev) end)
                     if r or (e and e.code == "IA-S307") then

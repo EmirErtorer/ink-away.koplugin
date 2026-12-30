@@ -7801,6 +7801,99 @@ do
     ok(y == 2480 - 1500 - 4 and y > 700, "menu: and at the foot when it is high")
 end
 
+-- a notebook that cannot be saved is not left silently; damaged and cut-off ones
+-- open again, and nothing is ever written over one that does not open
+do
+    local InkAwayView = require("ink/view")
+    local Storage, Project = require("ink/storage"), require("ink/project")
+    local Storage_write = Storage.writeAtomic
+    local LIB2 = Storage.join(G_reader_settings.data.inkaway_library_dir or require("testenv").libraryDir(), "Safe")
+    Storage.ensureDir(LIB2)
+    local function put(p, t) local f = assert(io.open(p, "wb")); f:write(t); f:close() end
+    local function get(p) local f = io.open(p, "rb"); if not f then return nil end local t = f:read("*a"); f:close(); return t end
+    local function full(on)
+        Storage.writeAtomic = on and function() return false, "No space left on device" end or Storage_write
+    end
+    local function mark(v) v.canvas:addShape("rect", nil, { 10, 10, 90, 90 }, 4) end
+    local last = G_reader_settings.data.inkaway_last_doc
+    UIManager.reset()
+    local v = InkAwayView:new{}
+    v:newNotebook("lines", LIB2); mark(v)
+    ok(v:saveDocument(true), "safe: a notebook to lose")
+    local path, before = v.doc_path, nil
+    before = get(path)
+    v:newDrawing(LIB2); mark(v); v:saveDocument(true)
+    local other = v.doc_path
+    v:openDocument(path); mark(v)
+    local ops = #v.canvas.ops
+
+    local closed, told = 0, nil
+    v.closeCanvas = function() closed = closed + 1 end
+    v.tell = function(_self, text) told = text end
+    full(true)
+    v:exitCanvas()
+    ok(closed == 0 and told and told:find("No space", 1, true), "safe: Exit with a full reader stays, and says why")
+    ok(#v.canvas.ops == ops and get(path) == before, "safe: with the drawing and the file as they were")
+    full(false)
+    v:exitCanvas()
+    ok(closed == 1 and get(path) ~= before, "safe: with room again, it is saved and closes")
+    mark(v); full(true); told = nil
+    ok(v:openDocument(other) == false and v.doc_path == path and told, "safe: another document does not take its place unsaved")
+    v:exitCanvas()
+    ok(closed == 2, "safe: leaving again goes")
+    v._leave_unsaved = nil; told = nil
+    v:newNotebook("lines", LIB2)
+    ok(v.doc_path == path and told, "safe: nor a new one")
+    full(false)
+    ok(v:openDocument(other) and v.doc_path == other, "safe: once saved it opens")
+    v:saveDocument(true); v.closeCanvas, v.tell = nil, nil
+    v:onCloseWidget(); UIManager.reset()
+
+    -- started again on a last document in each kind of trouble
+    require("testenv").remember_last_doc = true
+    local whole = get(path)
+    local copy = Project.serialize(require("ink/canvas").new(100, 100))
+    local function start(main, tmp, old)
+        for _i, x in ipairs({ "", ".tmp", ".old", ".damaged" }) do os.remove(path .. x) end
+        if main then put(path, main) end
+        if tmp then put(path .. ".tmp", tmp) end
+        if old then put(path .. ".old", old) end
+        UIManager.reset()   -- (forgets the last document too)
+        G_reader_settings.data.inkaway_last_doc = path
+        local w = InkAwayView:new{}
+        local at, written = w.doc_path, w.doc_written
+        mark(w); w:saveDocument(true)
+        local saved = w.doc_path
+        w:onCloseWidget(); UIManager.reset()
+        return at == path and written, saved
+    end
+    ok(start(whole), "safe: whole: opens")
+    ok(start("", nil, copy), "safe: emptied: opens from its copy")
+    ok(start(nil, whole, nil), "safe: missing, the cut-off save there: opens")
+    ok(start(nil, nil, copy), "safe: missing, its copy there: opens")
+    ok(start(whole:sub(1, 200), nil, copy), "safe: cut in half: opens from its copy")
+    local opened, saved = start("", nil, nil)
+    ok(not opened and saved ~= path and get(path) == "", "safe: beyond help: a new drawing starts under another name")
+    opened, saved = start("return { broken", nil, nil)
+    ok(not opened and saved ~= path and get(path) == "return { broken", "safe: and the damaged file is never written over")
+    -- no memory to read it is not damage
+    put(path, whole); put(path .. ".old", copy)
+    local real_load = Project.deserialize
+    Project.deserialize = function() return nil, "not enough memory" end
+    local d, err = Project.load(path)
+    Project.deserialize = real_load
+    ok(not d and err == "not enough memory" and get(path) == whole, "safe: too large for the memory: left alone, and said so")
+    -- an error while the text is made leaves the file
+    local ser = Project.serializeNotebook
+    Project.serializeNotebook = function() error("not enough memory", 0) end
+    local ran = pcall(Project.saveNotebook, {}, path)
+    Project.serializeNotebook = ser
+    ok(not ran and get(path) == whole, "safe: out of memory in the middle of a save: the file is as it was")
+    G_reader_settings.data.inkaway_last_doc = last
+    require("testenv").remember_last_doc = false
+    Storage.removeTree(LIB2)
+end
+
 print(("view: %d checks, %d failures"):format(checks, failures))
 require("testenv").cleanup()
 os.exit(failures == 0 and 0 or 1)

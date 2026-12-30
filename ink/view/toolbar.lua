@@ -167,7 +167,7 @@ function InkAwayView:buildToolbar()
         { id = "menu",  label = "\u{2699}", cb = function() self:openSettings() end },   -- gear
         { id = "library", label = _("Library"), cb = function() self:openLibrary() end },
         { id = "file",  label = _("File"),  cb = function() self:openDocumentSheet() end },
-        { id = "exit",  label = _("Exit"),  cb = function() self:closeCanvas() end },
+        { id = "exit",  label = _("Exit"),  cb = function() self:exitCanvas() end },
     }
     if not self:stickersInToolbar() then
         for i, s in ipairs(specs) do if s.id == "sticker" then table.remove(specs, i); break end end

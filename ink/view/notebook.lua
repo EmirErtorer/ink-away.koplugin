@@ -783,7 +783,7 @@ function InkAwayView:startPdfNotebook(path, dir)
     local pages = 1
     pcall(function() pages = doc:getPageCount() or 1 end)
     if not pages or pages < 1 then pages = 1 end
-    self:beginDocument("notebook", Storage.stem(path), function()
+    local begun = self:beginDocument("notebook", Storage.stem(path), function()
         self:closeNotebookPDF()
         self._nb_pdf_doc, self._nb_pdf_path = doc, path
         self:clearBackground()
@@ -791,6 +791,7 @@ function InkAwayView:startPdfNotebook(path, dir)
             style = "blank", size = self.grid_size or 40, strength = self.grid_strength or 45, pdf_path = path,
         }, pages))
     end, dir)
+    if not begun then pcall(doc.close, doc); return end
     self:saveDocument(true)
 end
 
@@ -914,7 +915,7 @@ function InkAwayView:newNotebookFromTemplate(name, dir)
         self:tell(_("Could not open that template."))
         return
     end
-    self:beginDocument("notebook", name, function()
+    local begun = self:beginDocument("notebook", name, function()
         local nb = Notebook.new(self.screen_w, self.screen_h, { style = style or "lines",
             size = self.nb_size or self.grid_size or 40, strength = self.nb_strength or self.grid_strength or 45 })
         nb.pages[1].ops, nb.pages[1].title = Notebook.deepcopy(page.ops or {}), page.title
@@ -922,7 +923,7 @@ function InkAwayView:newNotebookFromTemplate(name, dir)
         self.save_area = nil
         self:enterNotebook(nb)
     end, dir)
-    self:saveDocument(true)
+    if begun then self:saveDocument(true) end
 end
 
 -- The notebook paper styles, as { style, label } pairs for the choosers, six to

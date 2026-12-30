@@ -18,6 +18,7 @@ local Folder = require("ink/folder")
 local Library = require("ink/library")
 local Palette = require("ink/palette")
 local Project = require("ink/project")
+local SafeCopy = require("ink/safecopy")
 local Storage = require("ink/storage")
 local ToggleRow = require("ink/ui/controls").ToggleRow
 
@@ -186,9 +187,9 @@ function InkAwayView:saveDocument(force)
             self._save_failed = true
             self:tell(string.format(_("Could not save:\n%s\n\n%s"), path, tostring(err)))
         end
-        return false
+        return false, err
     end
-    self._save_failed = nil
+    self._save_failed, self._leave_unsaved = nil, nil
     if not self.doc_written then   -- a new document joins the end of its folder's tabs
         Folder.update(Storage.dirName(path), function(d) Folder.add(d, Storage.baseName(path)) end)
     end
@@ -220,6 +221,26 @@ end
 -- New, open and rename
 ------------------------------------------------------------------------------
 
+-- Can the open document be left? When it cannot be saved, the person is told and it
+-- stays open, once: leaving again goes, without the changes that were not saved.
+function InkAwayView:mayLeave()
+    self:flushPending()
+    local warned = self._leave_unsaved
+    if self.editing_text then self:finishTextEdit(true) end
+    self._save_failed = true   -- (told here, not by the save too)
+    local ok, err = self:saveDocument()
+    if ok ~= false then
+        self._save_failed, self._leave_unsaved = nil, nil
+        return true
+    end
+    self._leave_unsaved = true
+    if warned then return true end
+    self:tell(string.format(
+        _("Your latest changes could not be saved:\n%s\n\nFree some space on the reader and try again. Leaving again drops them."),
+        tostring(err)))
+    return false
+end
+
 -- Settle anything half-done (a stroke, a text box, a selected image) and save
 -- the open document, before another one replaces it.
 function InkAwayView:leaveDocument()
@@ -250,11 +271,13 @@ end
 
 -- Start a new, empty document of `kind` in folder `dir` (the open document's by
 -- default), named `name` (a dated default when nil). `setup` builds it: it
--- clears the canvas or enters notebook mode.
+-- clears the canvas or enters notebook mode. Returns whether it was started (see
+-- mayLeave).
 function InkAwayView:beginDocument(kind, name, setup, dir)
     local moved
     dir, moved = self:writableDir(dir or self:docDir())
     if self:inDeckFolder(dir) then dir = self:libraryDir() end
+    if not self:mayLeave() then return false end
     self:leaveDocument()
     self.doc_path = Storage.uniquePath(dir, name or Library.defaultName(self:docKindLabel(kind)), Project.EXT)
     self.doc_written = false
@@ -262,6 +285,7 @@ function InkAwayView:beginDocument(kind, name, setup, dir)
     setup()
     self:resetSaveState()
     if moved then self:noteNotImported("new") end
+    return true
 end
 
 -- Replace the drawing with `ops`, dropping every selection and cached image.
@@ -299,6 +323,7 @@ function InkAwayView:openDocument(path)
         return false
     end
     if Project.isBoard(data) then self:showBoard(path); return false end
+    if not self:mayLeave() then return false end
     self:leaveDocument()
     self.save_area = nil
     self._sharp_slow = nil   -- (another document: see view/sharpzoom.lua)
@@ -358,15 +383,15 @@ end
 -- last document, else a new drawing.
 function InkAwayView:openStartDocument()
     -- a document asked for by path (a notebook tapped on a Bookshelf shelf)
-    if self.open_path and Storage.exists(self.open_path) and self:openDocument(self.open_path) then return end
+    if self.open_path and SafeCopy.present(self.open_path) and self:openDocument(self.open_path) then return end
     self:mergeLegacyFolders()
     local path = self:adoptOldSession()
     if not path and self:getSetting("inkaway_start") == "notebooks" then
         local nb = self:getSetting("inkaway_last_notebook")
-        if nb and Storage.exists(nb) then path = nb end
+        if nb and SafeCopy.present(nb) then path = nb end
     end
     path = path or self:getSetting("inkaway_last_doc")
-    if path and (Storage.exists(path) or require("ink/safecopy").cutOff(path)) and self:openDocument(path) then return end
+    if path and SafeCopy.present(path) and self:openDocument(path) then return end
     self.doc_path = Storage.uniquePath(self:libraryDir(), Library.defaultName(self:docKindLabel("drawing")), Project.EXT)
     self.doc_written = false
     self:resetSaveState()
@@ -444,7 +469,7 @@ end
 -- Pick a picture and start a drawing over it, named after it and saved at once.
 function InkAwayView:newFromImage(dir)
     self:pickImageFile(function(path)
-        self:beginDocument("drawing", Storage.stem(path), function()
+        local begun = self:beginDocument("drawing", Storage.stem(path), function()
             self:exitNotebook()
             self:clearBackground()
             self.paper = self:defaultPaper()
@@ -452,7 +477,7 @@ function InkAwayView:newFromImage(dir)
             self:loadBackground(path)
             self:resetTransientMemory()
         end, dir)
-        self:saveDocument(true)
+        if begun then self:saveDocument(true) end
     end)
 end
 
@@ -506,7 +531,7 @@ function InkAwayView:renameDocument(name)
         return
     end
     if self.doc_written then
-        local ok, err = require("ink/safecopy").move(self.doc_path, new)
+        local ok, err = SafeCopy.move(self.doc_path, new)
         if not ok then
             self:tell(_("Could not rename.\n") .. tostring(err))
             return

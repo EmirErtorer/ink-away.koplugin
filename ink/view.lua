@@ -572,7 +572,7 @@ function InkAwayView:onCloseWidget()
 end
 
 function InkAwayView:onIaClose()
-    self:closeCanvas()
+    self:exitCanvas()
     return true
 end
 
@@ -1006,6 +1006,11 @@ end
 function InkAwayView:closeCanvas()
     self:flushPending()
     UIManager:close(self)
+end
+
+-- Close it as the person asks to: not at once with changes that cannot be saved.
+function InkAwayView:exitCanvas()
+    if self:mayLeave() then self:closeCanvas() end
 end
 
 ------------------------------------------------------------------------------

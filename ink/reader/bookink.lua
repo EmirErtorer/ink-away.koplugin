@@ -518,6 +518,11 @@ function BookInk.save(sidecar_dir, data)
     end
     -- (a file cut off by a full disk or a restart never takes the good copy's place)
     local ok, err = Storage.writeAtomic(p, text, require("ink/safecopy").looksWhole(p) and p .. ".old" or nil)
+    -- (a full reader: the copy's space goes to the new ink, once the file itself is known to read)
+    if not ok and Storage.isFull(err) and isFile(p .. ".old") and BookInk.valid(p) then
+        os.remove(p .. ".old")
+        ok, err = Storage.writeAtomic(p, text)
+    end
     if ok then Storage.syncDir(p) else logger.warn("Ink Away: the book's ink could not be saved:", err) end
     return ok and true or false
 end

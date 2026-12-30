@@ -28,6 +28,11 @@ function lfs.mkdir(path)
     return lfs.attributes(path, "mode") == "directory" or nil
 end
 
+function lfs.touch(path)
+    sh("touch " .. q(path))
+    return true
+end
+
 function lfs.rmdir(path)
     sh("rmdir " .. q(path))
     return lfs.attributes(path, "mode") == nil or nil
