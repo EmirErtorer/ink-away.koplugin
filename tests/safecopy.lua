@@ -114,6 +114,40 @@ for _i, at in ipairs({ "write", "flush", "close" }) do
 end
 
 ------------------------------------------------------------------------------
+-- A disk that cannot sync still saves; one that lost the data does not
+------------------------------------------------------------------------------
+do
+    local ffi, had, size = require("ffi"), package.loaded["ffi/util"], Storage.size
+    for code, saves in pairs({ [1] = true, [9] = true, [22] = true, [38] = true, [95] = true, [5] = false, [28] = false, [122] = false }) do
+        clean()
+        assert(Project.saveNotebook(book(3), PATH))
+        package.loaded["ffi/util"] = { fsyncOpenedFile = function() ffi.errno(code); return false, "error " .. code end }
+        local saved = Project.saveNotebook(book(4), PATH)
+        package.loaded["ffi/util"] = had
+        ok((saved and true or false) == saves, "sync error " .. code .. (saves and ": it is saved" or ": it is refused"))
+        ok(pagesAt(PATH) == (saves and 4 or 3), "sync error " .. code .. ": the right pages are there")
+    end
+    -- a size the system gives late, or not at all
+    for _i, wrong in ipairs({ 0, false }) do
+        clean()
+        Storage.size = function() return wrong or nil end
+        local saved = Project.saveNotebook(book(4), PATH)
+        Storage.size = size
+        ok(saved and pagesAt(PATH) == 4, "a wrong size alone does not stop a save")
+    end
+    -- a folder whose files cannot be renamed over one another, stopped or not
+    clean()
+    assert(Project.saveNotebook(book(3), PATH)); writeAll(PATH .. ".old", readAll(PATH))
+    os.rename = function(from, to)
+        if Storage.exists(to) then return nil, "exists" end
+        return real.rename(from, to)
+    end
+    ok(Project.saveNotebook(book(4), PATH), "saved where a rename never replaces")
+    os.rename = real.rename
+    ok(pagesAt(PATH) == 4 and not Storage.exists(PATH .. ".aside"), "with nothing left aside")
+end
+
+------------------------------------------------------------------------------
 -- A file already damaged comes back from its copy
 ------------------------------------------------------------------------------
 for what, text in pairs({ empty = "", zeros = ("\0"):rep(500), half = Project.serializeNotebook(book(6)):sub(1, 200) }) do

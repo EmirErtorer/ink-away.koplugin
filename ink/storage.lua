@@ -231,9 +231,10 @@ function Storage.uniquePath(dir, base, ext)
     return path
 end
 
--- What the system answers when a file system cannot sync at all, which is no
--- failure to write: EROFS, EINVAL, ENOSYS and ENOTSUP, on Linux and macOS.
-local CANNOT_SYNC = { [30] = true, [22] = true, [38] = true, [78] = true, [95] = true, [45] = true }
+-- What the system answers when the data did not reach the disk: EIO, ENOSPC and
+-- EDQUOT, on Linux and macOS. Anything else means the file system cannot sync,
+-- which some cannot, and is no failure to write.
+local NOT_WRITTEN = { [5] = true, [28] = true, [122] = true, [69] = true }
 
 -- Send what was written to the open file `f` to the disk. Returns false and why
 -- when the disk refused it (full, or failing).
@@ -244,8 +245,19 @@ local function syncFile(f)
     if not (uok and util and util.fsyncOpenedFile) then return true end
     local ran, synced, why = pcall(util.fsyncOpenedFile, f)
     if not ran or synced ~= false then return true end
-    if CANNOT_SYNC[require("ffi").errno()] then return true end
-    return false, why
+    if NOT_WRITTEN[require("ffi").errno()] then return false, why end
+    return true
+end
+
+-- Is all of `s` in the file at `path`? When the size the system gives does not
+-- match, the file itself is read before it is called short.
+local function allThere(path, s)
+    if Storage.size(path) == #s then return true end
+    local f = io.open(path, "rb")
+    if not f then return false end
+    local same = f:read("*a") == s
+    f:close()
+    return same
 end
 
 -- Send the names in the folder of `path` to the disk, so a rename there outlives
@@ -280,7 +292,7 @@ function Storage.writeAtomic(path, s, keep)
     if ok then ok, werr = syncFile(f) end
     local closed, cerr = f:close()
     if ok and not closed then ok, werr = closed, cerr end
-    if ok and Storage.size(tmp) ~= #s then ok, werr = false, "the file came out short" end
+    if ok and not allThere(tmp, s) then ok, werr = false, "the file came out short" end
     if not ok then os.remove(tmp); return false, werr end
     if keep then
         os.remove(keep)
