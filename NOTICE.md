@@ -19,6 +19,14 @@ slot cursors is what keeps palm rejection reliable on the Kindle Scribe, and tha
 the digitizer's current pressure can be read directly (an EVIOCGABS ioctl) on
 firmwares that send no pressure events. The code here is written independently.
 
+## Fonts
+
+The Cyber theme uses two fonts, both under the SIL Open Font License 1.1 (the
+licences are beside them in `ink/fonts/`):
+
+- Oxanium, by Severin Meyer.
+- Share Tech Mono, by Carrois Apostrophe.
+
 ## Handwriting recognition
 
 `ink/data/hwr_en.bin` is a small neural network trained by the author to read
