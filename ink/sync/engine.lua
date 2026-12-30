@@ -34,6 +34,7 @@ local Plan = require("ink/sync/plan")
 local Portable = require("ink/sync/portable")
 local Refs = require("ink/sync/refs")
 local State = require("ink/sync/state")
+local SafeCopy = require("ink/safecopy")
 local Storage = require("ink/storage")
 
 local Engine = {}
@@ -350,6 +351,7 @@ local function doDownload(ctx, key, rel, rem, seen)
         os.remove(tmp)
         return nil, Errors.make("IA-S402", "replace " .. rel .. ": " .. tostring(rwhy))
     end
+    SafeCopy.forget(abs(ctx, rel))   -- (of the version before; the next save keeps this one)
     local st = stat(abs(ctx, rel))
     agree(ctx, key, rel, rem, st, localHash(ctx, abs(ctx, rel), st.size))
     return true
@@ -642,7 +644,7 @@ function Engine.run(ctx)
                     local bok, berr = backupOf(ctx, rel)
                     if not bok then return nil, berr end
                     if changedSince(ctx, rel, seen_stat[key]) then return nil, Errors.make("IA-S504", rel) end
-                    os.remove(abs(ctx, rel))
+                    SafeCopy.remove(abs(ctx, rel))
                     S.data.files[key] = nil; S.data.remote[key] = nil
                     return true
                 elseif action == "adopt" then

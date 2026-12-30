@@ -189,6 +189,58 @@ for _i, e in ipairs(Storage.list(Storage.join(DIR, ".trash"))) do if e.name:find
 ok(left == 0, "deleted for good, its copy too")
 
 ------------------------------------------------------------------------------
+-- A full reader gives the copy up for the new save; the copies can be turned off
+------------------------------------------------------------------------------
+do
+    local writeAtomic, calls = Storage.writeAtomic, 0
+    -- the disk has room only when the copy is gone, or never
+    local function full(ever)
+        calls = 0
+        Storage.writeAtomic = function(p, s, keep)
+            calls = calls + 1
+            if ever and not Storage.exists(p .. ".old") then return writeAtomic(p, s, keep) end
+            return false, "No space left on device"
+        end
+    end
+    local function two() clean(); assert(Project.saveNotebook(book(3), PATH)); assert(Project.saveNotebook(book(4), PATH)) end
+    two(); full(true)
+    ok(Project.saveNotebook(book(5), PATH) and calls == 2, "a full reader: saved on the second try")
+    Storage.writeAtomic = writeAtomic
+    ok(pagesAt(PATH) == 5 and not Storage.exists(PATH .. ".old"), "in the copy's space")
+    ok(Project.saveNotebook(book(6), PATH) and Storage.exists(PATH .. ".old"), "and the copy comes back with room")
+    two(); full(false)
+    ok(not Project.saveNotebook(book(5), PATH) and calls == 2, "no room even so: it says so")
+    Storage.writeAtomic = writeAtomic
+    ok(pagesAt(PATH) == 4, "and the notebook is as it was")
+    two(); writeAll(PATH, "return { broken"); full(true)
+    ok(not Project.saveNotebook(book(5), PATH) and Storage.exists(PATH .. ".old"), "the copy of a damaged file is never given up")
+    Storage.writeAtomic = function() calls = calls + 1; return false, "Input/output error" end
+    two = nil; calls = 0
+    ok(not Project.saveNotebook(book(5), PATH) and calls == 1 and Storage.exists(PATH .. ".old"), "nor for another error")
+    Storage.writeAtomic = writeAtomic
+
+    local had = rawget(_G, "G_reader_settings")
+    local off = false
+    rawset(_G, "G_reader_settings", { readSetting = function(_self, k) if k == SafeCopy.SETTING and off then return false end end })
+    ok(SafeCopy.on(), "copies are kept unless turned off")
+    clean(); assert(Project.saveNotebook(book(3), PATH)); assert(Project.saveNotebook(book(4), PATH))
+    local sub = Storage.join(DIR, "Folder"); Storage.ensureDir(sub)
+    local inside, hurt = Storage.join(sub, "Inside.inkaway"), Storage.join(sub, "Hurt.inkaway")
+    for _i, p in ipairs({ inside, hurt }) do assert(Project.saveNotebook(book(1), p)); assert(Project.saveNotebook(book(2), p)) end
+    writeAll(hurt, readAll(hurt):sub(1, -20))
+    writeAll(Storage.join(sub, "mine.old"), "not ours")
+    off = true
+    ok(SafeCopy.clear(DIR) == 2, "turned off: the copies are deleted, in folders too")
+    ok(not Storage.exists(PATH .. ".old") and not Storage.exists(inside .. ".old"), "those of whole files")
+    ok(pagesAt(PATH) == 4 and pagesAt(inside) == 2, "the notebooks stay")
+    ok(pagesAt(hurt) == 1, "a damaged one still opens from its copy")
+    ok(Storage.exists(Storage.join(sub, "mine.old")), "other files are not touched")
+    assert(Project.saveNotebook(book(5), PATH))
+    ok(not Storage.exists(PATH .. ".old"), "and none is made")
+    rawset(_G, "G_reader_settings", had)
+end
+
+------------------------------------------------------------------------------
 -- A book's ink: an empty file never takes the good copy's place
 ------------------------------------------------------------------------------
 local side = Storage.join(DIR, "Book.sdr")

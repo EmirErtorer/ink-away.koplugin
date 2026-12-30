@@ -56,7 +56,9 @@ versions marked *Prerelease* were test builds.
   ("Could not open that file. empty"). A save now takes its place only once all of it
   is on the disk, and one that fails says so and leaves the file as it was.
 - Notebooks, drawings and boards keep an earlier save beside them (Name.inkaway.old),
-  as ink in books has. A damaged one opens from it by itself.
+  as ink in books has. A damaged one opens from it by itself. Settings, Files turns
+  the copies off, which frees their space, and a full reader gives one up when a
+  save would not fit otherwise. Cloud sync does not send them.
 - An empty notebook is never sent to the cloud over a good one.
 - Writing in a book is as quick as in 4.7.0 again. Since 4.7.1 every stroke sorted
   all the ink on the page for the annotations browser, longer with each one, so the

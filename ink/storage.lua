@@ -249,6 +249,8 @@ local function syncFile(f)
     return true
 end
 
+Storage.SHORT = "the file came out short"
+
 -- Is all of `s` in the file at `path`? When the size the system gives does not
 -- match, the file itself is read before it is called short.
 local function allThere(path, s)
@@ -258,6 +260,13 @@ local function allThere(path, s)
     local same = f:read("*a") == s
     f:close()
     return same
+end
+
+-- Does `err`, from a write that failed, say there is no room left?
+function Storage.isFull(err)
+    err = tostring(err)
+    return err:find("No space", 1, true) ~= nil or err:lower():find("quota", 1, true) ~= nil
+        or err == Storage.SHORT
 end
 
 -- Send the names in the folder of `path` to the disk, so a rename there outlives
@@ -292,7 +301,7 @@ function Storage.writeAtomic(path, s, keep)
     if ok then ok, werr = syncFile(f) end
     local closed, cerr = f:close()
     if ok and not closed then ok, werr = closed, cerr end
-    if ok and not allThere(tmp, s) then ok, werr = false, "the file came out short" end
+    if ok and not allThere(tmp, s) then ok, werr = false, Storage.SHORT end
     if not ok then os.remove(tmp); return false, werr end
     if keep then
         os.remove(keep)

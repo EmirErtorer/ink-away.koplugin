@@ -2409,6 +2409,10 @@ msgstr ""
 msgid "Drawings"
 msgstr ""
 
+#: ink/view/settings.lua
+msgid "Drawings and boards too. If a file is damaged, its last good copy opens instead. The copies take about as much space as the files themselves. Off: the copies are deleted, and a damaged notebook may be lost for good."
+msgstr ""
+
 #: ink/view/document.lua
 msgid "Drawings and notebooks from the old “drawing projects” and “notebook projects” folders are now in the library."
 msgstr ""
@@ -3804,6 +3808,10 @@ msgstr ""
 
 #: ink/view/settings.lua
 msgid "KOReader's input.lua has been replaced, most likely by another pen plugin, so the pen may act oddly in Ink Away. Updating or reinstalling KOReader puts its own back, or copy frontend/device/input.lua from the KOReader download for your version. Use Ink Away and other pen plugins one at a time."
+msgstr ""
+
+#: ink/view/settings.lua
+msgid "Keep a backup copy of each notebook"
 msgstr ""
 
 #: ink/view/exportbook.lua

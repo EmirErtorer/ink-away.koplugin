@@ -7728,6 +7728,14 @@ msgstr "Bu belge kitabın yanında açılamıyor."
 msgid "This file is larger than the cloud sync can send."
 msgstr "Bu dosya, bulut eşitlemesinin gönderebileceğinden büyük."
 
+#: ink/view/settings.lua
+msgid "Keep a backup copy of each notebook"
+msgstr "Her defterin yedek kopyasını tut"
+
+#: ink/view/settings.lua
+msgid "Drawings and boards too. If a file is damaged, its last good copy opens instead. The copies take about as much space as the files themselves. Off: the copies are deleted, and a damaged notebook may be lost for good."
+msgstr "Çizimler ve panolar için de. Bir dosya bozulursa yerine son sağlam kopyası açılır. Kopyalar, dosyaların kendisi kadar yer kaplar. Kapalı: kopyalar silinir ve bozulan bir defter tamamen kaybolabilir."
+
 #: ink/view/document.lua
 msgid "This file was damaged, so its last good copy was opened. The latest changes may be missing."
 msgstr "Bu dosya bozulmuştu, bu yüzden son sağlam kopyası açıldı. En son değişiklikler eksik olabilir."

@@ -7728,6 +7728,14 @@ msgstr "无法在书本旁边打开此文档。"
 msgid "This file is larger than the cloud sync can send."
 msgstr "文件大小超出同步上限。"
 
+#: ink/view/settings.lua
+msgid "Keep a backup copy of each notebook"
+msgstr "为每个笔记本保留备份副本"
+
+#: ink/view/settings.lua
+msgid "Drawings and boards too. If a file is damaged, its last good copy opens instead. The copies take about as much space as the files themselves. Off: the copies are deleted, and a damaged notebook may be lost for good."
+msgstr "绘图和看板也包括在内。如果文件损坏，会改为打开最后一个完好的副本。副本占用的空间与文件本身差不多。关闭：副本会被删除，损坏的笔记本可能会永久丢失。"
+
 #: ink/view/document.lua
 msgid "This file was damaged, so its last good copy was opened. The latest changes may be missing."
 msgstr "此文件已损坏，因此打开了它的最后一个完好副本。最近的更改可能会缺失。"

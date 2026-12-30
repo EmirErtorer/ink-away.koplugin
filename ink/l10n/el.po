@@ -7728,6 +7728,14 @@ msgstr "Αυτό το έγγραφο δεν μπορεί να ανοίξει δ�
 msgid "This file is larger than the cloud sync can send."
 msgstr "Αυτό το αρχείο είναι μεγαλύτερο από όσο μπορεί να στείλει ο συγχρονισμός cloud."
 
+#: ink/view/settings.lua
+msgid "Keep a backup copy of each notebook"
+msgstr "Διατήρηση αντιγράφου ασφαλείας κάθε σημειωματαρίου"
+
+#: ink/view/settings.lua
+msgid "Drawings and boards too. If a file is damaged, its last good copy opens instead. The copies take about as much space as the files themselves. Off: the copies are deleted, and a damaged notebook may be lost for good."
+msgstr "Και για σχέδια και πίνακες. Αν ένα αρχείο καταστραφεί, ανοίγει το τελευταίο καλό αντίγραφό του. Τα αντίγραφα πιάνουν περίπου όσο χώρο και τα ίδια τα αρχεία. Ανενεργό: τα αντίγραφα διαγράφονται και ένα κατεστραμμένο σημειωματάριο μπορεί να χαθεί οριστικά."
+
 #: ink/view/document.lua
 msgid "This file was damaged, so its last good copy was opened. The latest changes may be missing."
 msgstr "Αυτό το αρχείο είχε καταστραφεί, γι' αυτό άνοιξε το τελευταίο καλό αντίγραφό του. Ίσως λείπουν οι πιο πρόσφατες αλλαγές."

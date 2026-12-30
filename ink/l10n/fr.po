@@ -7728,6 +7728,14 @@ msgstr "Ce document ne peut pas s’ouvrir à côté du livre."
 msgid "This file is larger than the cloud sync can send."
 msgstr "Ce fichier est plus gros que ce que la synchronisation cloud peut envoyer."
 
+#: ink/view/settings.lua
+msgid "Keep a backup copy of each notebook"
+msgstr "Garder une copie de secours de chaque carnet"
+
+#: ink/view/settings.lua
+msgid "Drawings and boards too. If a file is damaged, its last good copy opens instead. The copies take about as much space as the files themselves. Off: the copies are deleted, and a damaged notebook may be lost for good."
+msgstr "Les dessins et les tableaux aussi. Si un fichier est endommagé, sa dernière bonne copie s'ouvre à la place. Les copies prennent à peu près autant de place que les fichiers eux-mêmes. Désactivé : les copies sont supprimées et un carnet endommagé peut être perdu pour de bon."
+
 #: ink/view/document.lua
 msgid "This file was damaged, so its last good copy was opened. The latest changes may be missing."
 msgstr "Ce fichier était endommagé, sa dernière bonne copie a donc été ouverte. Les modifications les plus récentes manquent peut-être."

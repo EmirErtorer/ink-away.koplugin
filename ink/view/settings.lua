@@ -15,6 +15,7 @@ local Accent = require("ink/accent")
 local Blitbuffer = require("ffi/blitbuffer")
 local PenTest = require("ink/pentest")
 local Palette = require("ink/palette")
+local SafeCopy = require("ink/safecopy")
 local Storage = require("ink/storage")
 local Stylus = require("ink/stylus")
 local Topbar = require("ink/topbar")
@@ -501,6 +502,16 @@ function InkAwayView:openSettings()
                 callback = function(on) self:setSetting("inkaway_hl_preview", on) end })
             add(vspan(4))
             add(self:sheetHint(_("Shows what you'll highlight. Off is faster on slow readers."), content_w))
+            -- the copy kept beside each document (see ink/safecopy.lua)
+            add(vspan(14))
+            add(ToggleRow:new{ label = _("Keep a backup copy of each notebook"), is_on = SafeCopy.on(),
+                width = content_w, parent = menu,
+                callback = function(on)
+                    self:setSetting(SafeCopy.SETTING, on)
+                    if not on then SafeCopy.clear(self:libraryDir()) end
+                end })
+            add(vspan(4))
+            add(self:sheetHint(_("Drawings and boards too. If a file is damaged, its last good copy opens instead. The copies take about as much space as the files themselves. Off: the copies are deleted, and a damaged notebook may be lost for good."), content_w))
             -- (palm rejection, the stabilizer and the pen test are in the Pen
             -- sheet's Pen and input, set from where the pen is)
         end

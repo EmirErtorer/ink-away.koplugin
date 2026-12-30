@@ -393,14 +393,6 @@ function Project.isBoard(data)
     return type(data) == "table" and data.kind == "board"
 end
 
--- Write a document's text to `path`, an earlier save of it kept beside it (see
--- ink/safecopy.lua). Returns ok, err.
-function Project.write(path, text)
-    local ok, err = Storage.writeAtomic(path, text, SafeCopy.due(path) and path .. SafeCopy.EXT or nil)
-    if ok then Storage.syncDir(path) end
-    return ok, err
-end
-
 -- Write the canvas to a file at `path`. Returns ok, err.
 function Project.save(canvas, path, extra)
     return Project.write(path, Project.serialize(canvas, extra))
@@ -426,6 +418,22 @@ local function damaged(text)
     if not text or text == "" then return true end
     local chunk, err = loadData(text, "inkaway-project")
     return not chunk and not tostring(err):find("memory", 1, true)
+end
+
+-- Write a document's text to `path`, an earlier save of it kept beside it (see
+-- ink/safecopy.lua). On a full reader that copy is given up for the new save, once
+-- the file it stands in for is known to open. Returns ok, err.
+function Project.write(path, text)
+    local ok, err = Storage.writeAtomic(path, text, SafeCopy.due(path) and path .. SafeCopy.EXT or nil)
+    if not ok and Storage.isFull(err) and Storage.exists(path .. SafeCopy.EXT)
+            and Project.deserialize(readText(path) or "") and SafeCopy.forget(path) then
+        ok, err = Storage.writeAtomic(path, text)
+    end
+    if ok then
+        if not SafeCopy.on() then SafeCopy.forget(path) end
+        Storage.syncDir(path)
+    end
+    return ok, err
 end
 
 -- Read a project file. Returns { w, h, ops } or nil, err. When it is missing or
