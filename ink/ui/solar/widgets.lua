@@ -42,9 +42,10 @@ function Widgets.paintShape(bb, x, y, w, h, variant, corners, cut)
     end
 end
 
--- What a frame gets besides its shape: a panel its second line and a tendril in
+-- A frame: its shape, and besides it a panel its second line and a tendril in
 -- two of its corners, and in black and white a quiet box its edge.
-function Widgets.dressFrame(frame, bb, x, y, w, h, cut, corners, fill, line)
+function Widgets.paintFrame(frame, bb, x, y, w, h, cut, corners, fill, line)
+    Shapes.chamferBox(bb, x, y, w, h, cut, corners, math.max(1, frame.bordersize), fill, line)
     if line and fill and h >= S(150) and w >= S(200) and cut > 0 then
         local g = S(4)
         Shapes.chamferFrame(bb, x + g, y + g, w - 2 * g, h - 2 * g, cut - g, corners, Skin.size("hair"), Skin.c("line"))

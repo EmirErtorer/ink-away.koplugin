@@ -2,7 +2,8 @@
 The shapes of the themes, built only from KOReader's C rectangle fills so
 they stay fast in any rotation: plain and cut corner boxes, outlines, corner
 brackets, stripes, barcodes, ruler ticks and small marks. These are Cyber's;
-Solar's rounded ones stand in for them (ink/ui/solar/shapes.lua). Colours come
+Solar's rounded ones and Comic's leaning ones stand in for them
+(ink/ui/solar/shapes.lua, ink/ui/comic/shapes.lua). Colours come
 from ink/ui/skin.lua.
 ]]
 
@@ -213,7 +214,9 @@ end
 -- Cyber's own whichever theme is on, for a picture of it.
 Shapes.sharp = { chamfer = Shapes.chamfer, chamferFrame = Shapes.chamferFrame, cutCorners = Shapes.cutCorners, ticks = Shapes.ticks }
 
-Skin.restyle(Shapes, "ink/ui/solar/shapes", { "chamfer", "chamferFrame", "cutCorners", "chamferBox", "brackets", "sideBrackets",
-    "stripes", "ticks", "dot", "ring", "strip" })
+local SHAPES = { "chamfer", "chamferFrame", "cutCorners", "chamferBox", "brackets", "sideBrackets", "stripes", "ticks", "dot", "ring" }
+Skin.restyle(Shapes, "ink/ui/comic/shapes", SHAPES)
+SHAPES[#SHAPES + 1] = "strip"
+Skin.restyle(Shapes, "ink/ui/solar/shapes", SHAPES)
 
 return Shapes

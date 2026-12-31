@@ -1251,6 +1251,10 @@ msgstr "Resimlere gözat"
 msgid "Browse notebooks"
 msgstr "Defterlere gözat"
 
+#: ink/view/look.lua
+msgid "Bubblegum"
+msgstr "Balonlu sakız"
+
 #: ink/view/stickers.lua
 msgid "Bubbles"
 msgstr "Balonlar"
@@ -1626,6 +1630,10 @@ msgstr "Renk: %s"
 #: ink/view/overview.lua
 msgid "Colour…"
 msgstr "Renk…"
+
+#: ink/view/look.lua
+msgid "Comic"
+msgstr "Çizgi roman"
 
 #: ink/cards/ui/deckview.lua
 msgid "Coming up"
@@ -2943,6 +2951,7 @@ msgstr "Çevir"
 msgid "Floating Frame"
 msgstr "Yüzen Çerçeve"
 
+#: ink/ui/comic/thumbgrid.lua
 #: ink/ui/cyber/thumbgrid.lua
 #: ink/ui/solar/thumbgrid.lua
 #: ink/view/library.lua
@@ -4347,6 +4356,10 @@ msgstr "Kendinize göre yapın"
 msgid "Making a notebook in Library › Imported › PDFs…"
 msgstr "Kitaplık › Alınanlar › PDF'ler içinde defter hazırlanıyor…"
 
+#: ink/view/look.lua
+msgid "Manga"
+msgstr "Manga"
+
 #: ink/view/sync.lua
 msgid "Manual only"
 msgstr "Yalnızca elle"
@@ -4731,6 +4744,10 @@ msgstr "Daha yeni bir sürüm gerekli"
 msgid "Newest first"
 msgstr "Önce en yeni"
 
+#: ink/view/look.lua
+msgid "Newsprint"
+msgstr "Gazete kâğıdı"
+
 #: ink/reader/cardsbook.lua
 #: ink/view/imagebrowser.lua
 #: ink/view/stickers.lua
@@ -4928,6 +4945,10 @@ msgstr "Orada okunabilen yazı yok."
 #: ink/sync/errors.lua
 msgid "Nobody allowed the sign-in in time, or it was refused."
 msgstr "Kimse girişe zamanında izin vermedi ya da giriş reddedildi."
+
+#: ink/view/look.lua
+msgid "Noir"
+msgstr "Kara film"
 
 #: ink/view/export.lua
 msgid "None of the pages has ink."
@@ -5463,6 +5484,7 @@ msgstr "Sayfa"
 msgid "Page %d"
 msgstr "Sayfa %d"
 
+#: ink/ui/comic/sheets.lua
 #: ink/ui/solar/sheets.lua
 #: ink/view/notebook.lua
 #, lua-format
@@ -5843,6 +5865,10 @@ msgstr "Ajanda"
 #: ink/coverpicker.lua
 msgid "Plum"
 msgstr "Erik"
+
+#: ink/view/look.lua
+msgid "Pop"
+msgstr "Pop"
 
 #: ink/notebookcover.lua
 msgid "Poppy"
@@ -8296,6 +8322,10 @@ msgstr "Dikey"
 #: ink/view/library.lua
 msgid "View"
 msgstr "Görüntüle"
+
+#: ink/view/look.lua
+msgid "Villain"
+msgstr "Kötü adam"
 
 #: ink/view/pagekeys.lua
 msgid "Volume keys turn pages"

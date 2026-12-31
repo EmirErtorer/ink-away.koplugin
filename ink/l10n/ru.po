@@ -1251,6 +1251,10 @@ msgstr "Обзор изображений"
 msgid "Browse notebooks"
 msgstr "Обзор блокнотов"
 
+#: ink/view/look.lua
+msgid "Bubblegum"
+msgstr "Жвачка"
+
 #: ink/view/stickers.lua
 msgid "Bubbles"
 msgstr "Выноски"
@@ -1626,6 +1630,10 @@ msgstr "Цвет: %s"
 #: ink/view/overview.lua
 msgid "Colour…"
 msgstr "Цвет…"
+
+#: ink/view/look.lua
+msgid "Comic"
+msgstr "Комикс"
 
 #: ink/cards/ui/deckview.lua
 msgid "Coming up"
@@ -2943,6 +2951,7 @@ msgstr "Отразить"
 msgid "Floating Frame"
 msgstr "Плавающая рамка"
 
+#: ink/ui/comic/thumbgrid.lua
 #: ink/ui/cyber/thumbgrid.lua
 #: ink/ui/solar/thumbgrid.lua
 #: ink/view/library.lua
@@ -4347,6 +4356,10 @@ msgstr "Настройте под себя"
 msgid "Making a notebook in Library › Imported › PDFs…"
 msgstr "Создаётся блокнот в «Библиотека › Полученные › PDF»…"
 
+#: ink/view/look.lua
+msgid "Manga"
+msgstr "Манга"
+
 #: ink/view/sync.lua
 msgid "Manual only"
 msgstr "Только вручную"
@@ -4731,6 +4744,10 @@ msgstr "Нужна более новая версия"
 msgid "Newest first"
 msgstr "Сначала новые"
 
+#: ink/view/look.lua
+msgid "Newsprint"
+msgstr "Газета"
+
 #: ink/reader/cardsbook.lua
 #: ink/view/imagebrowser.lua
 #: ink/view/stickers.lua
@@ -4928,6 +4945,10 @@ msgstr "Там не удалось прочитать письмо."
 #: ink/sync/errors.lua
 msgid "Nobody allowed the sign-in in time, or it was refused."
 msgstr "Никто не разрешил вход вовремя, либо он был отклонён."
+
+#: ink/view/look.lua
+msgid "Noir"
+msgstr "Нуар"
 
 #: ink/view/export.lua
 msgid "None of the pages has ink."
@@ -5463,6 +5484,7 @@ msgstr "Страница"
 msgid "Page %d"
 msgstr "Страница %d"
 
+#: ink/ui/comic/sheets.lua
 #: ink/ui/solar/sheets.lua
 #: ink/view/notebook.lua
 #, lua-format
@@ -5843,6 +5865,10 @@ msgstr "Планер"
 #: ink/coverpicker.lua
 msgid "Plum"
 msgstr "Слива"
+
+#: ink/view/look.lua
+msgid "Pop"
+msgstr "Поп"
 
 #: ink/notebookcover.lua
 msgid "Poppy"
@@ -8296,6 +8322,10 @@ msgstr "По вертикали"
 #: ink/view/library.lua
 msgid "View"
 msgstr "Просмотр"
+
+#: ink/view/look.lua
+msgid "Villain"
+msgstr "Злодей"
 
 #: ink/view/pagekeys.lua
 msgid "Volume keys turn pages"

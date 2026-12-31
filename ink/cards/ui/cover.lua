@@ -49,7 +49,7 @@ function Cover:setup()
     self.colour = self.host:cardsColour(self.doc.nb.deck)
     -- The title bar carries a second line of help here (how to group), so it is
     -- taller than elsewhere. Only this screen, not Base:topBar's callers.
-    self.top_h = S(Skin.solar() and 140 or 100)
+    self.top_h = S(Skin.solar() and 140 or Skin.comic() and 136 or 100)
 end
 
 -- Page rect to screen rect, and back.
@@ -74,7 +74,7 @@ function Cover:draw(bb, x, y, keeps)
     -- start at the same x, which is the left padding plus the back arrow's box
     -- (topBar does x + pad + S(42) when it draws a back arrow), and step down a
     -- line each from the same first line.
-    local help_x = x + pad + S(Skin.solar() and 50 or 42)
+    local help_x = x + pad + S((Skin.solar() or Skin.comic()) and 50 or 42)
     local help_y = y + (Skin.solar() and S(61) or self.top_h / 2) + S(13) + S(19)
     Look.text(bb, _("Hold to group. Parts with the same number are one question."),
         help_x, help_y, 12, Look.MUTED, { max_w = room })

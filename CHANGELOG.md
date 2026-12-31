@@ -20,6 +20,10 @@ versions marked *Prerelease* were test builds.
     titles, vines, leaf-shaped buttons and arched folders, in four colour schemes or two
     colours of your own. Black and white, on by itself on a grey screen, draws
     everything in pure ink and paper: clearer, less ghosting and half the memory.
+  - Comic is a printed comic book: lettered titles, ink outlines with hard shadows,
+    dots of screentone, bursts, and folders that are comic covers. It has six colour
+    schemes (Pop by default, and Manga, all ink and paper, on a grey screen) or two
+    colours of your own, light or dark.
 - A handwritten note on a highlight is written in a small window right beside it,
   the page still in sight: a pen, the eraser, undo and the highlight's menu. A tap
   outside closes it, a tap on the highlight opens it again. Hold the grip along

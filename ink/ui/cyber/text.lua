@@ -2,14 +2,16 @@
 Text for the themes: a line measured and painted in any colour (KOReader's
 own text path is grey only), with letter spacing, capitals the way each language
 writes them, ellipsis and word wrap. Cyber's faces are Oxanium and, for figures
-and small notes, Share Tech Mono; Solar's are in ink/ui/solar/style.lua (all in
-ink/fonts). Letters they lack come from KOReader's own fonts. Widths are kept per
+and small notes, Share Tech Mono; Solar's and Comic's are in their style.lua (all
+in ink/fonts). Letters they lack come from KOReader's own fonts, or are put
+together from a letter and its mark. Widths are kept per
 face and string.
 
 A spec, from Text.spec, is a face with how it is set: { face, tracking, caps,
 height, ascent }.
 ]]
 
+local Blitbuffer = require("ffi/blitbuffer")
 local Font = require("ui/font")
 local RenderText = require("ui/rendertext")
 local TextWidget = require("ui/widget/textwidget")
@@ -49,18 +51,18 @@ end
 -- The face `role` ("display", "title", "body" or "mono") at `size`, KOReader's
 -- own when the file cannot be read.
 function Text.face(role, size)
-    local file = FILES[role]
-    if Skin.solar() then
-        file = require("ink/ui/solar/style").file(role, Text.language())
+    local file, style = FILES[role] .. ".ttf", Skin.style()
+    if style then
+        file = style.file(role, Text.language())
         if not file then return Font:getFace((role == "display" or role == "title") and "tfont" or "cfont", size) end
     end
-    return Font:getFace(fontDir() .. file .. ".ttf", size) or Font:getFace("cfont", size)
+    return Font:getFace(fontDir() .. file, size) or Font:getFace("cfont", size)
 end
 
 -- How much the face of a role is made larger or smaller than the size asked for,
 -- as faces differ in how large they look.
 function Text.scale(role)
-    return (Skin.solar() and require("ink/ui/solar/style").SCALE or SCALE)[role]
+    return (Skin.style() or { SCALE = SCALE }).SCALE[role]
 end
 
 -- The spec for `role` at `size` base pixels, in capitals with `caps`; `track`
@@ -68,9 +70,9 @@ end
 local specs = {}
 function Text.spec(role, size, caps, track)
     size = math.max(7, math.floor(size * Text.scale(role) + 0.5))
-    local solar = Skin.solar()
-    if solar then caps, track = false, nil end   -- (its letters are drawn to stand as they are)
-    local id = table.concat({ role, size, caps and "c" or "", track or 0, Skin.px(100), solar and Text.language() or "" }, "|")
+    local style = Skin.style()
+    if style and not style.CAPS then caps, track = false, nil end   -- (Solar's letters stand as they are)
+    local id = table.concat({ Skin.id(), role, size, caps and "c" or "", track or 0, Skin.px(100), style and Text.language() or "" }, "|")
     local f = specs[id]
     if f then return f end
     local face = Text.face(role, size)
@@ -167,6 +169,41 @@ local shaped = setmetatable({}, { __mode = "k" })   -- face -> { str -> shaped l
 local glyphs = setmetatable({}, { __mode = "k" })   -- face -> { code point -> glyph }
 local GLYPHS_PER_FACE = 1024
 
+-- Letters put together where a face has the letter and the mark but not the two as
+-- one: the letter, the mark, and whether it goes under it or on its right.
+local COMPOSED = {
+    [0x11E] = { 0x47, 0x2D8 }, [0x11F] = { 0x67, 0x2D8 }, [0x130] = { 0x49, 0x2D9 },                      -- G g with a breve, I with a dot
+    [0x15E] = { 0x53, 0xB8, "under" }, [0x15F] = { 0x73, 0xB8, "under" },                                 -- S s with a cedilla
+    [0x104] = { 0x41, 0x2DB, "right" }, [0x118] = { 0x45, 0x2DB, "right" },                               -- A E with an ogonek
+    [0x106] = { 0x43, 0xB4 }, [0x143] = { 0x4E, 0xB4 }, [0x15A] = { 0x53, 0xB4 }, [0x179] = { 0x5A, 0xB4 },   -- C N S Z with an acute
+    [0x17B] = { 0x5A, 0x2D9 },                                                                            -- Z with a dot
+}
+
+local COMBINING = { [0x2D8] = 0x306, [0x2D9] = 0x307 }   -- the same mark where only that is there
+
+-- A letter of COMPOSED as a glyph of its own, or nil when the face has it already
+-- or lacks a part of it.
+local function composed(face, cp)
+    local parts = COMPOSED[cp]
+    local ft = face.ftsize
+    if not parts or not ft.hasGlyph or ft:hasGlyph(cp) or not ft:hasGlyph(parts[1]) then return nil end
+    local mark = ft:hasGlyph(parts[2]) and parts[2] or COMBINING[parts[2]]
+    if not (mark and ft:hasGlyph(mark)) then return nil end
+    local a, m = RenderText:getGlyph(face, parts[1], false), RenderText:getGlyph(face, mark, false)
+    local aw, ah, mw, mh = a.bb:getWidth(), a.bb:getHeight(), m.bb:getWidth(), m.bb:getHeight()
+    -- where the mark lies from the letter's corner
+    local mx = parts[3] == "right" and aw - mw or math.floor((aw - mw) / 2 + 0.5)
+    local gap = math.max(1, math.floor(ah * 0.07))
+    local my = parts[3] and ah - math.floor(mh * 0.15) or -mh - gap
+    local left, top = math.min(0, mx), math.min(0, my)
+    local w, h = math.max(aw, mx + mw) - left, math.max(ah, my + mh) - top
+    local bb = Blitbuffer.new(w, h, Blitbuffer.TYPE_BB8)
+    bb:fill(Blitbuffer.COLOR_BLACK)
+    bb:blitFrom(a.bb, -left, -top, 0, 0, aw, ah)
+    bb:colorblitFrom(m.bb, mx - left, my - top, 0, 0, mw, mh, Blitbuffer.COLOR_WHITE)
+    return { bb = bb, l = a.l + left, t = a.t - top, ax = a.ax }
+end
+
 -- A glyph of `face`: KOReader's (its cache keys each glyph by a string built
 -- for every lookup), kept here by code point once asked for. The glyphs stay
 -- valid while held: KOReader frees them only when nothing refers to them.
@@ -175,7 +212,7 @@ local function glyphOf(face, cp)
     if not g then g = { n = 0 }; glyphs[face] = g end
     local glyph = g[cp]
     if glyph then return glyph end
-    glyph = RenderText:getGlyph(face, cp, false)
+    glyph = composed(face, cp) or RenderText:getGlyph(face, cp, false)
     if g.n >= GLYPHS_PER_FACE then g = { n = 0 }; glyphs[face] = g end
     g[cp], g.n = glyph, g.n + 1
     return glyph

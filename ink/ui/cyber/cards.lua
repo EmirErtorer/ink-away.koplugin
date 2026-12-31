@@ -4,7 +4,8 @@ are drawn from (ink/cards/look.lua): cut boxes for round ones, square marks for
 discs, its own type, pills as its buttons, and a flashcard as a data card: paper
 in a cut frame, a band with the deck's name, striped and locked until the answer
 is shown. Every part is as large as the classic one, so screens keep their layout.
-What Solar has its own of is in ink/ui/solar/cards.lua.
+What Solar and Comic have their own of is in ink/ui/solar/cards.lua and
+ink/ui/comic/cards.lua.
 ]]
 
 local _ = require("ink/l10n")
@@ -93,6 +94,9 @@ function Cards.rounded(bb, x, y, w, h, _r, color)
         return
     end
     Shapes.chamfer(bb, x, y, w, h, cut, corners, colourOf(color))
+    if Skin.comic() and (color == L.PANEL or color == L.TILE) and h >= S(40) then
+        Shapes.frame(bb, x, y, w, h, Skin.size("hair"), Skin.c("ink"))
+    end
 end
 
 function Cards.rect(bb, x, y, w, h, color)
@@ -184,7 +188,7 @@ function Cards.pill(bb, x, y, w, h, text, style, c, pt)
         Shapes.chamfer(bb, x, y, w, h, cut, corners, c.fill)
         color = c.text
     else
-        if style == "white" or style == "outline" then
+        if (style == "white" or style == "outline") and not Skin.comic() then   -- (whose own is filled)
             if Skin.solar() then Shapes.chamfer(bb, x, y, w, h, floor(h / 2), "trbl", Skin.c("bg"))
             else fill(bb, x + S(2), y + S(8), w - S(4), h - S(10), Skin.c("bg")) end
         end
@@ -211,7 +215,7 @@ end
 
 function Cards.badge(bb, cx, cy, n, c)
     local spec = Text.spec("mono", 14)
-    local s = n > 999 and "999+" or string.format(Skin.solar() and "%d" or "%02d", n)
+    local s = n > 999 and "999+" or string.format(Skin.style() and "%d" or "%02d", n)
     local h = S(26)
     local w = max(S(30), Text.width(spec, s) + S(14))
     local x, y = floor(cx - w / 2), floor(cy - h / 2)
@@ -232,9 +236,12 @@ function Cards.seal(bb, cx, cy, r, c)
     Shapes.chamferBox(bb, cx - r, cy - r, 2 * r, 2 * r, floor(r * 0.35), "rl", max(2, S(3)), Skin.c("bg"), c.fill)
 end
 
+-- The line of a fold.
+function Cards.foldLine(bb, x, y, w, color) Shapes.ticks(bb, x, y - S(4), w, S(8), S(11), Skin.size("stroke"), color) end
+
 -- The fold across a card at y: a line of ticks with a notch cut into each edge.
 function Cards.fold(bb, x, y, w, n, t)
-    Shapes.ticks(bb, x + n + S(10), y - S(4), w - 2 * n - S(20), S(8), S(11), Skin.size("stroke"), made({ 150, 150, 150 }))
+    Cards.foldLine(bb, x + n + S(10), y, w - 2 * n - S(20), made({ 150, 150, 150 }))
     for i = 0, n do
         local d = n - i
         for _j, yy in ipairs({ y - i, y + i }) do
@@ -413,6 +420,7 @@ function Screens.topBar(self, bb, x, y, title, actions, back, _keeps, subtitle)
     local h, gap = S(38), S(8)
     local top_h = self.top_h - (Skin.solar() and Draw.ruleHeight() or 0)
     local py = y + floor((top_h - h) / 2)
+    Draw.band(bb, x, y, self.sw, self.top_h)
     local right = x + self.sw - self.pad
     local function put(label, icon, variant, fn, hold)
         local w = Draw.buttonWidth(label, icon)
@@ -431,7 +439,7 @@ function Screens.topBar(self, bb, x, y, title, actions, back, _keeps, subtitle)
     end
     local tx = x + self.pad
     if back then
-        Draw.button(bb, tx, py, h, h, nil, "back", Skin.solar() and "icon" or "icon_on")
+        Draw.button(bb, tx, py, h, h, nil, "back", Skin.style() and "icon" or "icon_on")
         self:hit({ x = x, y = y, w = h + 2 * self.pad, h = self.top_h }, back)
         tx = tx + h + S(12)
     end
@@ -504,5 +512,8 @@ end
 Skin.restyle(Cards, "ink/ui/solar/cards", { "cutFor", "disc", "ring", "pattern", "badgeShape", "seal", "fold", "maskFrame" })
 Skin.restyle(Screens, "ink/ui/solar/cards", { "paintTitle", "pageMark" }, "Screens")
 Skin.restyle(Browser, "ink/ui/solar/cards", { "colourMark" }, "Browser")
+Skin.restyle(Cards, "ink/ui/comic/cards", { "cutFor", "foldLine", "disc", "ring", "pattern", "badgeShape", "seal", "maskFrame" })
+Skin.restyle(Screens, "ink/ui/comic/cards", { "paintTitle" }, "Screens")
+Skin.restyle(Browser, "ink/ui/comic/cards", { "colourMark" }, "Browser")
 
 return Cards

@@ -15,16 +15,18 @@ local Skin = require("ink/ui/skin")
 local Icons = {}
 
 local DIR = (debug.getinfo(1, "S").source:match("^@(.*/)ui/cyber/icons%.lua$") or "./ink/") .. "icons/"
-local masks = { cyber = {}, solar = {} }   -- theme -> "name|size" -> a mask, or false when there is none
+local masks = { cyber = {}, solar = {}, comic = {} }   -- theme -> "name|size" -> a mask, or false when there is none
 
 -- The file of icon `name`, or nil (an accent layer most icons lack).
 local function fileOf(name)
     if name:find("/", 1, true) then return name end
-    local own = DIR .. (Skin.solar() and "solar/" or "cyber/") .. name .. ".svg"
+    local own = DIR .. Skin.id() .. "/" .. name .. ".svg"
     if lfs.attributes(own, "mode") == "file" then return own end
     if name:find(".accent", 1, true) then return nil end
-    local classic = DIR .. name .. ".svg"
-    return lfs.attributes(classic, "mode") == "file" and classic or nil
+    -- (Ink Away's own, and for the ones only the themes have, Cyber's)
+    for _i, file in ipairs({ DIR .. name .. ".svg", DIR .. "cyber/" .. name .. ".svg" }) do
+        if lfs.attributes(file, "mode") == "file" then return file end
+    end
 end
 
 -- The icon as a mask: 255 where its lines are, 0 elsewhere.
@@ -45,7 +47,7 @@ end
 
 -- The kept mask of an icon at a size, or false.
 local function maskOf(name, size)
-    local key, kept = name .. "|" .. size, masks[Skin.solar() and "solar" or "cyber"]
+    local key, kept = name .. "|" .. size, masks[Skin.id()]
     if kept[key] == nil then
         local file = fileOf(name)
         local ok, m = pcall(function() return file and render(file, size) end)
@@ -79,5 +81,7 @@ function Icons.draw(bb, name, x, y, size, color, accent)
     if a then Icons.blit(bb, a, x, y, accent and Skin.c(accent) or color) end
     return true
 end
+
+Skin.restyle(Icons, "ink/ui/comic/icons", { "draw" })
 
 return Icons

@@ -3,7 +3,7 @@ The themes as data: Classic, which is Ink Away's own look and takes its colour
 from ink/accent.lua, Cyber, the Cyberdeck style of CyberUI
 (https://github.com/emirertorer/CyberUI.koplugin), and Solar, the Art Nouveau
 garden of SolarUI (https://github.com/emirertorer/SolarUI.koplugin), each with
-the same colour schemes as there. A scheme gives each role a colour, light and dark: bg (the ground), ink (text
+the same colour schemes as there, and Comic, a printed comic book. A scheme gives each role a colour, light and dark: bg (the ground), ink (text
 and lines), muted (notes), line (hairlines), soft (quiet fills), accent (what is
 chosen, the main action) and accent2 (a second one). What the screens show is
 worked out from these in ink/ui/skin.lua.
@@ -14,7 +14,7 @@ local Color = require("ink/ui/cyber/color")
 local Themes = {}
 
 -- The themes, in the order they are offered.
-Themes.LIST = { "classic", "cyber", "solar" }
+Themes.LIST = { "classic", "cyber", "solar", "comic" }
 
 -- A palette from its colours in the order of the roles.
 local function pal(bg, ink, muted, line, soft, accent, accent2)
@@ -26,6 +26,17 @@ local function garden(bg, ink, muted, line, soft, accent, accent2, leaf, stem, g
     local p = pal(bg, ink, muted, line, soft, accent, accent2)
     p.leaf, p.stem, p.gold, p.pale, p.bloom, p.bloom2 = leaf, stem, gold, pale, bloom, bloom2
     p.sky, p.sage, p.glass, p.cream = sky, sage, glass, cream
+    return p
+end
+
+-- The same with Comic's inks after them: pop (lettering and bursts), band (behind a
+-- screen's name) and the tone on it, tone (dots on the ground), tint (the patch
+-- under an icon), cover and its rays (a folder), and in the dark the shade boxes
+-- throw and the edge of the letters, which are ink when not given.
+local function inks(bg, ink, muted, line, soft, accent, accent2, pop, band, band_tone, tone, tint, cover, cover_ray, shade, edge)
+    local p = pal(bg, ink, muted, line, soft, accent, accent2)
+    p.pop, p.band, p.band_tone, p.tone, p.tint = pop, band, band_tone, tone, tint
+    p.cover, p.cover_ray, p.shade, p.edge = cover, cover_ray, shade, edge
     return p
 end
 
@@ -80,10 +91,44 @@ Themes.SCHEMES.solar = {
             "#8A7850", "#B8A070", "#D9BC7C", "#A88F58", "#C29A5E", "#D6C097", "#5E5038", "#5A4C34", "#9C7E4C", "#3A2F1F") },
 }
 
+Themes.SCHEMES.comic = {
+    { id = "pop", name = "Pop",
+        light = inks("#FFFFFF", "#111111", "#565656", "#C9C9C9", "#FFF3C4", "#E3262E", "#1273C4",
+            "#FFD51E", "#5CC4F2", "#A9E0F9", "#A6DBF6", "#FFD51E", "#35AEE8", "#8AD3F5"),
+        dark = inks("#14172B", "#FFF6DC", "#B3AEC4", "#474C70", "#262B4C", "#E8333B", "#3E8BE8",
+            "#FFD51E", "#263C86", "#3A56B4", "#2B3158", "#C98A12", "#263C86", "#3A56B4", "#3E6BE0", "#000000") },
+    { id = "manga", name = "Manga", grey = true,
+        light = inks("#FFFFFF", "#000000", "#3C3C3C", "#8C8C8C", "#FFFFFF", "#000000", "#000000",
+            "#FFFFFF", "#FFFFFF", "#000000", "#000000", "#FFFFFF", "#FFFFFF", "#000000"),
+        dark = inks("#000000", "#FFFFFF", "#C8C8C8", "#777777", "#000000", "#FFFFFF", "#FFFFFF",
+            "#FFFFFF", "#000000", "#FFFFFF", "#FFFFFF", "#000000", "#000000", "#FFFFFF", "#FFFFFF", "#000000") },
+    { id = "newsprint", name = "Newsprint", grey = true,
+        light = inks("#F5EAD0", "#2A1D16", "#6F5D4B", "#C9B793", "#E9DAB4", "#B8352C", "#2F6F73",
+            "#F2C14E", "#E3B25A", "#F0CE8C", "#DCC79A", "#EFBE52", "#5E9A97", "#8DBBB4"),
+        dark = inks("#211A15", "#F3E6C8", "#B5A68C", "#54463A", "#382D24", "#D9563F", "#5FA39F",
+            "#F2C14E", "#4B3626", "#6B4E34", "#3D3027", "#9A6A20", "#35605E", "#4B807C", "#8A5A3C", "#000000") },
+    { id = "noir", name = "Noir", grey = true,
+        light = inks("#F4F1EC", "#0D0D0D", "#555555", "#BDB8B0", "#E2DDD5", "#C4121F", "#2B2B2B",
+            "#FFFFFF", "#CFC9BF", "#E4DFD7", "#D3CDC3", "#E79096", "#8E8A84", "#B9B4AC"),
+        dark = inks("#0A0A0A", "#F2EEE8", "#A5A09A", "#454240", "#221F1E", "#E01B2B", "#D8D3CB",
+            "#F2EEE8", "#1E1B1A", "#3A3533", "#262322", "#8E0F1A", "#2B2725", "#4A4441", "#8E0F1A", "#000000") },
+    { id = "villain", name = "Villain",
+        light = inks("#F7F4FF", "#1D1033", "#5E5378", "#CBC1E3", "#E6DDF7", "#6B2FB3", "#2E8B3A",
+            "#B6F23C", "#C3A2F2", "#DDC8FA", "#D6C6F2", "#B6F23C", "#8E5BD6", "#B08BE8"),
+        dark = inks("#150B26", "#EEF9D8", "#A99BC4", "#4A3570", "#2A1A47", "#A6F02E", "#C77DFF",
+            "#B6F23C", "#3F2170", "#5B349A", "#2D1C4C", "#6E9E1E", "#4C2A86", "#6B40B4", "#7A3BD0", "#000000") },
+    { id = "bubblegum", name = "Bubblegum",
+        light = inks("#FFF7FB", "#2B1230", "#75587A", "#E6C6DC", "#FFE1EF", "#D92B80", "#1697A6",
+            "#7FE7E0", "#FFA9CE", "#FFCDE3", "#FFCBE1", "#7FE7E0", "#4FCBCB", "#9BE8E4"),
+        dark = inks("#241027", "#FFE9F4", "#C7A3C0", "#593459", "#3D1E41", "#FF6FB5", "#58DDE0",
+            "#7FE7E0", "#5F2566", "#85398C", "#3F1F44", "#B03A7E", "#1C6F7C", "#2B96A0", "#1C8F98", "#000000") },
+}
+
 -- The two colours the reader's own scheme starts from.
 Themes.CUSTOM = {
     cyber = { accent = { 0x24, 0x57, 0xD6 }, accent2 = { 0x0F, 0x80, 0x76 } },
     solar = { accent = { 0x2F, 0x5D, 0x46 }, accent2 = { 0xC8, 0x69, 0x4A } },
+    comic = { accent = { 0xE8, 0x5D, 0x04 }, accent2 = { 0x00, 0x8A, 0x8A } },
 }
 
 local WHITE, BLACK = { 255, 255, 255 }, { 0, 0, 0 }
@@ -111,6 +156,17 @@ function Themes.custom(id, accent, accent2)
         return { id = "custom", name = "Custom", light = made(base.light, accent, accent2, 0.7, 0.85),
             dark = made(base.dark, d1, d2, 0.6, 0.8) }
     end
+    if id == "comic" then
+        -- the first colour is what is chosen, the second the lettering, bands and covers
+        local pop, night = Color.mix(accent2, WHITE, 0.5), { 0x12, 0x12, 0x1C }
+        local function dim(c, much) return Color.mix(c, night, much) end
+        return { id = "custom", name = "Custom",
+            light = inks(WHITE, "#111111", "#565656", "#C9C9C9", Color.mix(accent, WHITE, 0.86), accent, accent2, pop,
+                Color.mix(accent2, WHITE, 0.4), Color.mix(accent2, WHITE, 0.68), Color.mix(accent2, WHITE, 0.7), pop,
+                Color.mix(accent2, WHITE, 0.15), Color.mix(accent2, WHITE, 0.5)),
+            dark = inks(night, "#F7F4EA", "#A9A9B4", "#4A4A58", dim(d1, 0.8), d1, d2, Color.mix(d2, WHITE, 0.4), dim(d2, 0.62),
+                dim(d2, 0.4), dim(d2, 0.78), dim(d1, 0.35), dim(d2, 0.5), dim(d2, 0.25), dim(d2, 0.35), BLACK) }
+    end
     return { id = "custom", name = "Custom",
         light = pal(WHITE, BLACK, "#555555", Color.mix(accent, WHITE, 0.7), Color.mix(accent, WHITE, 0.85), accent, accent2),
         dark = pal(BLACK, Color.mix(d2, WHITE, 0.6), "#A6A6A6", Color.mix(d1, BLACK, 0.6), Color.mix(d1, BLACK, 0.75),
@@ -125,6 +181,7 @@ end
 -- The scheme theme `id` starts with, on a colour screen or a grey one.
 function Themes.default(id, colour)
     if id == "solar" then return Themes.SCHEMES.solar[1] end
+    if id == "comic" then return Themes.scheme("comic", colour and "pop" or "manga") end
     return Themes.scheme("cyber", colour and "neon" or "mono")
 end
 

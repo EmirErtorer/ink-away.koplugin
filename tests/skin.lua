@@ -55,6 +55,49 @@ use{ [Skin.SETTING] = "cyber", inkaway_solar_mode = "light", inkaway_solar_schem
 ok(Skin.dark() and Skin.scheme().id == "neon" and not Skin.dark("solar") and Skin.scheme("solar").id == "sepia",
     "each theme keeps its own choices")
 
+-- Comic, whose own versions are the ones of ink/ui/comic
+package.loaded["ink/ui/comic/restyled"] = { draw = function() return "comic" end }
+Skin.restyle(shared, "ink/ui/comic/restyled", { "draw" })
+use{ [Skin.SETTING] = "solar" }
+ok(shared.draw() == "solar" and not Skin.comic(), "Solar keeps its own beside Comic's")
+use{ [Skin.SETTING] = "comic" }
+ok(shared.draw() == "comic" and Skin.comic() and not Skin.solar() and not Skin.mono(), "Comic runs its own")
+ok(Skin.scheme().id == "pop" and not Skin.dark(), "Comic starts as Pop, light by day")
+ok(Skin.exact() == "body", "an address is not set in letters that are all capitals")
+for _i, role in ipairs({ "pop", "band", "band_tone", "tone", "tint", "cover", "cover_ray", "shade", "edge", "plate" }) do
+    for _j, s in ipairs(Themes.SCHEMES.comic) do
+        use{ [Skin.SETTING] = "comic", inkaway_comic_scheme = s.id, inkaway_comic_mode = "dark" }
+        ok(Skin.get().rgb[role], "Comic, " .. s.id .. " has " .. role)
+    end
+    use{ [Skin.SETTING] = "comic", inkaway_comic_scheme = "custom" }
+    ok(Skin.get().rgb[role], "and so has the reader's own")
+end
+for _i, s in ipairs(Themes.SCHEMES.comic) do
+    for _j, mode in ipairs({ "light", "dark" }) do
+        use{ [Skin.SETTING] = "comic", inkaway_comic_scheme = s.id, inkaway_comic_mode = mode }
+        local rgb = Skin.get().rgb
+        ok(Color.contrast(rgb.band, rgb.ink) >= 4.5, s.id .. " " .. mode .. ": text reads on the header")
+        ok(Color.contrast(rgb.pop, rgb.on_plate) >= 4.5, s.id .. " " .. mode .. ": and on a notice")
+    end
+end
+colour = false
+use{ [Skin.SETTING] = "comic" }
+ok(Skin.scheme().id == "manga", "a grey screen gets Manga")
+colour = true
+
+-- the font files the themes name are there
+for _i, theme in ipairs({ "solar", "comic" }) do
+    local style = require("ink/ui/" .. theme .. "/style")
+    for _j, role in ipairs({ "display", "title", "body", "mono" }) do
+        for _k, lang in ipairs({ "en", "tr", "ru" }) do
+            local name = style.file(role, lang)
+            local f = name and io.open("ink/fonts/" .. name, "rb")
+            ok(name == nil or f, theme .. ": the font of " .. role .. " in " .. lang .. " is there")
+            if f then f:close() end
+        end
+    end
+end
+
 -- black and white: by itself on a grey screen, never when switched off
 colour = false
 use{ [Skin.SETTING] = "solar" }

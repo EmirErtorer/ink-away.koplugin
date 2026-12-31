@@ -30,10 +30,12 @@ local FIELD = "_appearance"
 local function S(px) return Screen:scaleBySize(px) end
 local function vspan(px) return VerticalSpan:new{ width = S(px) } end
 
-local NAMES = { classic = _("Classic"), cyber = _("Cyber"), solar = _("Solar") }
+local NAMES = { classic = _("Classic"), cyber = _("Cyber"), solar = _("Solar"), comic = _("Comic") }
 local SCHEME_NAMES = { mono = _("Mono"), graphite = _("Graphite"), neon = _("Neon"), synthwave = _("Synthwave"),
     bloodline = _("Bloodline"), terminal = _("Terminal"), amber = _("Amber"),
-    garden = _("Garden"), peacock = _("Peacock"), rosewood = _("Rosewood"), sepia = _("Sepia"), custom = _("Custom") }
+    garden = _("Garden"), peacock = _("Peacock"), rosewood = _("Rosewood"), sepia = _("Sepia"),
+    pop = _("Pop"), manga = _("Manga"), newsprint = _("Newsprint"), noir = _("Noir"), villain = _("Villain"),
+    bubblegum = _("Bubblegum"), custom = _("Custom") }
 
 local InkAwayView = {}
 
@@ -54,7 +56,7 @@ function InkAwayView:lookChanged(reopen)
     if reopen then reopen(self) end
 end
 
--- Use theme `id` ("classic", "cyber" or "solar"); `reopen` as above.
+-- Use theme `id` (one of Themes.LIST); `reopen` as above.
 function InkAwayView:setTheme(id, reopen)
     if id == Skin.id() then return end
     self:setSetting(Skin.SETTING, id ~= "classic" and id or nil)
@@ -124,6 +126,29 @@ local function solarPicture(bb, x, y, w, h, c, p, d)
     Round.chamferFrame(bb, x + w - m - floor(w * 0.36), d.by, floor(w * 0.36), d.bh, S(9), "tb", S(2), ink)
 end
 
+-- The same in Comic's: a masthead with its lettering, a burst, and buttons that
+-- throw a shadow.
+local function comicPicture(bb, x, y, w, h, c, p, d)
+    local Leaning = require("ink/ui/comic/shapes")
+    local bar, m, u, ink = d.bar, d.m, d.u, c(p.ink)
+    local shade = c(p.shade or p.ink)
+    Shapes.fill(bb, x, y, w, h, c(p.bg))
+    Shapes.fill(bb, x, y, w, bar, c(p.band))
+    Leaning.box(bb, x + S(3), y + S(3), bar, bar - S(6), S(3), S(2), c(p.accent), ink)
+    for i = 1, 4 do Shapes.frame(bb, x + floor(w * (0.16 + 0.19 * i)), y + floor((bar - u) / 2), u, u, S(2), ink) end
+    Shapes.fill(bb, x, y + bar, w, S(3), ink)
+    local lx, ly, lw, lh = x + m, y + bar + S(8), floor(w * 0.4), max(S(8), floor(h * 0.13))
+    Leaning.box(bb, lx, ly, lw, lh, S(3), S(1), c(p.pop), c(p.edge or p.ink), S(2), shade)
+    -- (dots that shrink away from the name)
+    for i = 0, 5 do
+        local r = max(1, floor(S(3) * (1 - i / 7) + 0.5))
+        local dx = lx + lw + S(9) + i * S(8)
+        if dx + r < x + w - S(4) then Leaning.dot(bb, dx, ly + floor(lh / 2), r, c(p.tone)) end
+    end
+    Leaning.box(bb, x + m, d.by, floor(w * 0.42), d.bh, S(4), S(2), c(p.accent), ink, S(3), shade)
+    Leaning.box(bb, x + w - m - floor(w * 0.36), d.by, floor(w * 0.36), d.bh, 0, S(2), c(p.bg), ink, S(3), shade)
+end
+
 -- The same in Classic's: round boxes on white, in the reader's accent.
 local function classicPicture(bb, x, y, w, h, colour, d)
     local bar, m, u = d.bar, d.m, d.u
@@ -167,6 +192,7 @@ local function preview(id, chosen)
         local s, dark = Skin.scheme(id), Skin.dark(id)
         local p = dark and s.dark or s.light
         if id == "cyber" then return cyberPicture(bb, x, y, w, h, c, p, d) end
+        if id == "comic" then return comicPicture(bb, x, y, w, h, c, p, d) end
         if Skin.monochrome() then
             local ink, bg = dark and "#FFFFFF" or "#000000", dark and "#000000" or "#FFFFFF"
             p = { bg = bg, ink = ink, muted = ink, accent = ink, accent2 = ink, gold = bg }

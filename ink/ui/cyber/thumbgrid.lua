@@ -108,6 +108,7 @@ end
 
 local function header(self, bb, x, y)
     local h, gap, t = S(36), S(6), Draw.ruleHeight()
+    Draw.band(bb, x, y, self.sw, self.top_h)
     local by = y + floor((self.top_h - t - h) / 2)
     local right = x + self.sw - self.pad
     local actions = self.actions or {}
@@ -383,5 +384,6 @@ end
 
 Skin.restyle(Grid, "ink/ui/solar/thumbgrid", { "backButton", "paintTitle", "folder", "tabShape", "cardFrame", "selectedFrame",
     "tick", "footer", "emptyHead", "emptyBox" })
+Skin.restyle(Grid, "ink/ui/comic/thumbgrid", { "backButton", "paintTitle", "folder", "cardFrame", "selectedFrame", "emptyHead", "emptyBox" })
 
 return Grid

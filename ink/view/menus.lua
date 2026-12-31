@@ -413,7 +413,7 @@ function InkAwayView:openFillColor()
     -- the others a hairline
     local function swatch(e)
         local selected = sameColor(self.fill_color, e.rgb)
-        if Skin.solar() then
+        if Skin.style() then
             return self:swatchTile(e.rgb, selected, sw, function() self.fill_color = { e.rgb[1], e.rgb[2], e.rgb[3] }; self:openFillColor() end)
         end
         local inner = sw - Screen:scaleBySize(8)

@@ -2,7 +2,8 @@
 The Cyber theme's switch, slider and progress bar: CyberUI's framed ON / OFF
 switch, and its row of cells with a marker where the value is. They stand in for
 the parts of ink/ui/controls.lua that draw; what a tap or a drag does is the same.
-Solar's switch and bars are in ink/ui/solar/controls.lua.
+Solar's switch and bars are in ink/ui/solar/controls.lua, Comic's in
+ink/ui/comic/controls.lua.
 ]]
 
 local Geom = require("ui/geometry")
@@ -112,5 +113,6 @@ function Controls.progress(w)
 end
 
 Skin.restyle(Controls, "ink/ui/solar/controls", { "cells", "slide", "switch" })
+Skin.restyle(Controls, "ink/ui/comic/controls", { "cells", "slide", "switch" })
 
 return Controls

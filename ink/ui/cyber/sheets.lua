@@ -1,7 +1,8 @@
 --[[
 The Cyber theme's sheet pieces: what ink/view/sheetkit.lua builds its sheets
 from (title row, buttons, tiles, rows of choices, tabs, swatches, brush samples),
-in CyberUI's shapes; the ones Solar has its own of are in ink/ui/solar/sheets.lua.
+in CyberUI's shapes; the ones Solar and Comic have their own of are in
+ink/ui/solar/sheets.lua and ink/ui/comic/sheets.lua.
 Each takes the same arguments as the classic function of the same name, which
 hands over to it while a theme is on (Skin.variants).
 ]]
@@ -52,8 +53,11 @@ function Sheets.ruler(w, h)
     end)
 end
 
+-- The title as it is painted, from its line of text.
+function Sheets.titleLine(line) return line end
+
 -- What stands before a sheet's title where there is room for it: nothing here, a
--- small plant in Solar.
+-- small plant in Solar, a burst in Comic.
 function Sheets.titleMark(_title, _room, _h) return nil end
 
 -- The title, ruler ticks, the extra buttons and the main one in the accent.
@@ -78,8 +82,8 @@ function Sheets.sheetTitle(self, title, content_w, pill_label, pill_cb, title_si
     local pw = max(S(72), label:getWidth() + S(28))
     add(button{ variant = "primary", cut = S(9), width = pw, height = h, callback = pill_cb, show_parent = self,
         content = label }, pw)
-    local tw = Line:new{ text = title, kind = "display", size = title_size and title_size + 1 or 23,
-        max_width = content_w - right_w - S(10) }
+    local tw = Sheets.titleLine(Line:new{ text = title, kind = "display", size = title_size and title_size + 1 or 23,
+        max_width = content_w - right_w - S(10) })
     local mark = Sheets.titleMark(title, content_w - right_w - tw:getWidth(), h)
     local mid = max(S(6), content_w - right_w - tw:getWidth() - (mark and mark:getSize().w or 0))
     local row = HorizontalGroup:new{ align = "center", tw, Sheets.ruler(mid, h) }
@@ -480,5 +484,6 @@ end
 
 Skin.restyle(Sheets, "ink/ui/solar/sheets", { "ruler", "titleMark", "actionTile", "rowMark", "rowFrame", "tabBar", "pageMark",
     "sector", "colourBox", "swatchEdge" })
+Skin.restyle(Sheets, "ink/ui/comic/sheets", { "titleLine", "titleMark", "ruler", "actionTile", "sector", "swatchEdge" })
 
 return Sheets

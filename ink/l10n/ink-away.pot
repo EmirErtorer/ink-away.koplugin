@@ -1250,6 +1250,10 @@ msgstr ""
 msgid "Browse notebooks"
 msgstr ""
 
+#: ink/view/look.lua
+msgid "Bubblegum"
+msgstr ""
+
 #: ink/view/stickers.lua
 msgid "Bubbles"
 msgstr ""
@@ -1624,6 +1628,10 @@ msgstr ""
 #: ink/view/cards.lua
 #: ink/view/overview.lua
 msgid "Colour…"
+msgstr ""
+
+#: ink/view/look.lua
+msgid "Comic"
 msgstr ""
 
 #: ink/cards/ui/deckview.lua
@@ -2918,6 +2926,7 @@ msgstr ""
 msgid "Floating Frame"
 msgstr ""
 
+#: ink/ui/comic/thumbgrid.lua
 #: ink/ui/cyber/thumbgrid.lua
 #: ink/ui/solar/thumbgrid.lua
 #: ink/view/library.lua
@@ -4322,6 +4331,10 @@ msgstr ""
 msgid "Making a notebook in Library › Imported › PDFs…"
 msgstr ""
 
+#: ink/view/look.lua
+msgid "Manga"
+msgstr ""
+
 #: ink/view/sync.lua
 msgid "Manual only"
 msgstr ""
@@ -4706,6 +4719,10 @@ msgstr ""
 msgid "Newest first"
 msgstr ""
 
+#: ink/view/look.lua
+msgid "Newsprint"
+msgstr ""
+
 #: ink/reader/cardsbook.lua
 #: ink/view/imagebrowser.lua
 #: ink/view/stickers.lua
@@ -4897,6 +4914,10 @@ msgstr ""
 
 #: ink/sync/errors.lua
 msgid "Nobody allowed the sign-in in time, or it was refused."
+msgstr ""
+
+#: ink/view/look.lua
+msgid "Noir"
 msgstr ""
 
 #: ink/view/export.lua
@@ -5433,6 +5454,7 @@ msgstr ""
 msgid "Page %d"
 msgstr ""
 
+#: ink/ui/comic/sheets.lua
 #: ink/ui/solar/sheets.lua
 #: ink/view/notebook.lua
 #, lua-format
@@ -5806,6 +5828,10 @@ msgstr ""
 
 #: ink/coverpicker.lua
 msgid "Plum"
+msgstr ""
+
+#: ink/view/look.lua
+msgid "Pop"
 msgstr ""
 
 #: ink/notebookcover.lua
@@ -8240,6 +8266,10 @@ msgstr ""
 #: ink/annot/browser.lua
 #: ink/view/library.lua
 msgid "View"
+msgstr ""
+
+#: ink/view/look.lua
+msgid "Villain"
 msgstr ""
 
 #: ink/view/pagekeys.lua

@@ -76,9 +76,9 @@ function Kit.markFrame(bb, x, y, w, h, classic, t)
 end
 
 -- A filled knob of radius r at (x, y), as rows, clipped to a box: a diamond in
--- Cyber, a disc in Solar.
+-- Cyber, a disc in Solar and Comic.
 function Kit.knob(bb, x, y, r, c, cx0, cy0, cx1, cy1)
-    local round = Skin.solar()
+    local round = Skin.round()
     for dy = -r, r do
         local half = round and math.floor(math.sqrt(r * r - dy * dy) + 0.5) or r - math.abs(dy)
         local x0, x1 = math.max(cx0, x - half), math.min(cx1, x + half + 1)
@@ -87,9 +87,9 @@ function Kit.knob(bb, x, y, r, c, cx0, cy0, cx1, cy1)
 end
 
 -- A handle s across over the page, with its corner at (x, y): a square, a disc in
--- Solar.
+-- Solar and Comic.
 function Kit.handle(bb, x, y, s, color)
-    if Skin.solar() then return shapes().dot(bb, x + math.floor(s / 2), y + math.floor(s / 2), math.floor(s / 2), color) end
+    if Skin.round() then return shapes().dot(bb, x + math.floor(s / 2), y + math.floor(s / 2), math.floor(s / 2), color) end
     return Kit.paint(bb, x, y, s, s, color)
 end
 

@@ -1,13 +1,13 @@
 --[[
 The theme in use. Classic is Ink Away's own look: everything is drawn by the code
-that has always drawn it and nothing here takes part. The other themes, Cyber
-and Solar, give every colour, face and size by role, and bring their own versions
-of the controls. ink/ui/cyber/ draws both; where Solar's differ, its own are in
-ink/ui/solar/.
+that has always drawn it and nothing here takes part. The other themes, Cyber,
+Solar and Comic, give every colour, face and size by role, and bring their own
+versions of the controls. ink/ui/cyber/ draws them all; where Solar's or Comic's
+differ, their own are in ink/ui/solar/ and ink/ui/comic/.
 
 A screen asks Skin.themed() whether to draw itself in a theme, and Skin.c("ink")
 for a colour. Skin.variants puts the themes' version beside a module's classic
-functions, and Skin.restyle puts Solar's beside Cyber's, so the ones before stay
+functions, and Skin.restyle puts one theme's beside Cyber's, so the ones before stay
 as they are and a caller never has to know.
 
 KOReader's night mode turns the whole screen's colours over after they are
@@ -24,7 +24,7 @@ local Screen = Device.screen
 
 local Skin = {}
 
-Skin.SETTING = "inkaway_ui_theme"            -- "classic" | "cyber" | "solar"
+Skin.SETTING = "inkaway_ui_theme"            -- "classic" | "cyber" | "solar" | "comic"
 Skin.MONO = "inkaway_solar_mono"             -- Solar in black and white: true, false, or nil to go by the screen
 
 -- Each theme keeps its own choices: its scheme's id, "dark", "light" or
@@ -34,6 +34,8 @@ local KEYS = {
         accent = "inkaway_cyber_accent", accent2 = "inkaway_cyber_accent2" },
     solar = { scheme = "inkaway_solar_scheme", mode = "inkaway_solar_mode",
         accent = "inkaway_solar_accent", accent2 = "inkaway_solar_accent2" },
+    comic = { scheme = "inkaway_comic_scheme", mode = "inkaway_comic_mode",
+        accent = "inkaway_comic_accent", accent2 = "inkaway_comic_accent2" },
 }
 
 local current        -- the look worked out, false for Classic
@@ -93,12 +95,12 @@ function Skin.scheme(id)
 end
 
 -- "dark", "light" or "system", for theme `id`: until the reader changes it Cyber
--- is dark and Solar goes with the system.
+-- is dark and the others go with the system.
 function Skin.mode(id)
     id = id or Skin.id()
     local m = setting(Skin.key("mode", id))
     if m == "light" or m == "system" or m == "dark" then return m end
-    return id == "solar" and "system" or "dark"
+    return id == "cyber" and "dark" or "system"
 end
 
 -- Does theme `id` look dark?
@@ -150,6 +152,12 @@ local function resolve()
     -- a tab or a notice floating over the page: ink, unless that is as light as paper
     local inky = Color.contrast(seen.ink, white) >= 1.3
     seen.plate, seen.on_plate = inky and seen.ink or seen.bg, inky and seen.bg or seen.ink
+    if seen.pop then   -- (Comic's are on its yellow, and what it does not say is ink)
+        seen.plate, seen.on_plate = seen.pop, Color.readableOn(seen.pop, black, white)
+        seen.shade, seen.edge = seen.shade or seen.ink, seen.edge or seen.ink
+        -- (its lettering is heavy, so white does wherever it reads at all well)
+        if Color.contrast(seen.accent, white) >= 4 then seen.on_accent = white end
+    end
     -- a mark over the page, which is light whatever the look is: the light
     -- palette's accent, dark enough to read on paper
     local mark = colour and not mono and Color.parse(scheme.light.accent) or black
@@ -164,7 +172,7 @@ local function resolve()
         c[role] = Color.toScreen(night and turned(rgb) or rgb, colour)
         own[c[role]] = true
     end
-    current = { id = id, solar = id == "solar", mono = mono, c = c, rgb = seen, own = own, scheme = scheme, colour = colour,
+    current = { id = id, solar = id == "solar", comic = id == "comic", mono = mono, c = c, rgb = seen, own = own, scheme = scheme, colour = colour,
         night = night, faces = {},
         key = table.concat({ id, scheme.id, Color.hex(seen.accent), Color.hex(seen.accent2), Skin.dark() and "d" or "l",
             night and "n" or "", mono and "m" or "" }, "|") }
@@ -185,6 +193,24 @@ function Skin.solar()
     local t = Skin.get()
     return t and t.solar or false
 end
+
+-- Is it Comic?
+function Skin.comic()
+    local t = Skin.get()
+    return t and t.comic or false
+end
+
+-- Are its small marks (a handle, a pin, a light) round?
+function Skin.round() return Skin.solar() or Skin.comic() end
+
+-- The type and buttons of the theme in use as data, nil for Cyber's.
+function Skin.style()
+    if Skin.solar() then return require("ink/ui/solar/style") end
+    if Skin.comic() then return require("ink/ui/comic/style") end
+end
+
+-- The face for bold text that has to be read letter by letter.
+function Skin.exact() return (Skin.style() or {}).EXACT or "title" end
 
 -- Is it Solar in black and white?
 function Skin.mono()
@@ -215,7 +241,7 @@ end
 function Skin.px(n) return Screen:scaleBySize(n) end
 
 -- The sizes of the theme's shapes, in base pixels.
-local SIZE = { stroke = 2, hair = 1, cut = 12, cut_small = 8, bracket = 16, gap = 2 }
+local SIZE = { stroke = 2, hair = 1, bold = 3, cut = 12, cut_small = 8, bracket = 16, gap = 2 }
 local SOLAR_SIZE = { stroke = 2, hair = 1, cut = 16, cut_small = 10, bracket = 16, gap = 2 }   -- (its corners are round)
 function Skin.size(k) return Screen:scaleBySize((Skin.solar() and SOLAR_SIZE or SIZE)[k]) end
 
@@ -260,7 +286,10 @@ end
 -- Give a module the themes' own versions of its functions, beside the classic ones.
 function Skin.variants(into, name, names, part) return swap(Skin.themed, into, name, names, part) end
 
--- Give a module of ink/ui/cyber Solar's versions of its functions.
-function Skin.restyle(into, name, names, part) return swap(Skin.solar, into, name, names, part) end
+-- Give a module of ink/ui/cyber the versions of its functions one theme has:
+-- Comic's when `name` is a module of ink/ui/comic, else Solar's.
+function Skin.restyle(into, name, names, part)
+    return swap(name:find("^ink/ui/comic/") and Skin.comic or Skin.solar, into, name, names, part)
+end
 
 return Skin

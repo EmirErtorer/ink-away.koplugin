@@ -2,8 +2,8 @@
 The themes' widgets, each a stand-in for the KOReader widget the classic
 look is built from, taking the same options and answering the same calls: a line
 of text, wrapped text, an icon, a frame and a button. They draw in the theme's
-colours, faces and corners (Solar's kinds of text and button are in
-ink/ui/solar/style.lua). Classic colours they are given are translated
+colours, faces and corners (Solar's and Comic's kinds of text and button are in
+their style.lua). Classic colours they are given are translated
 (Skin.translate); options of their own say more:
 
   Text    kind = "display" | "title" | "label" | "body" | "small" | "mono" | "micro",
@@ -47,7 +47,7 @@ local KINDS = {
 -- How a kind of text is set in the theme in use.
 local function kindOf(kind)
     if not kind then return nil end
-    return (Skin.solar() and require("ink/ui/solar/style").KINDS or KINDS)[kind]
+    return (Skin.style() or { KINDS = KINDS }).KINDS[kind]
 end
 
 -- KOReader's own interface faces; any other face is one the reader chose.
@@ -69,7 +69,7 @@ local function specFor(o, size)
         local h, a = f.ftsize:getHeightAndAscender()
         return { face = f, tracking = 0, caps = false, height = math.ceil(h), ascent = math.ceil(a) }
     end
-    return Text.spec(o.bold and "title" or "body", size or f and f.orig_size or 16, o.caps, o.caps and 1 or 0)
+    return Text.spec(o.bold and Skin.exact() or "body", size or f and f.orig_size or 16, o.caps, o.caps and 1 or 0)
 end
 
 local Line = Widget:extend{}
@@ -192,6 +192,11 @@ local function cutOf(o, h)
     return min(h >= S(64) and Skin.size("cut") or Skin.size("cut_small"), floor(h / 3))
 end
 
+-- Paint a frame's shape in its box.
+function Widgets.paintFrame(frame, bb, x, y, w, h, cut, corners, fill, line)
+    Shapes.chamferBox(bb, x, y, w, h, cut, corners, max(1, frame.bordersize), fill, line)
+end
+
 local Frame = FrameContainer:extend{}
 Widgets.Frame = Frame
 
@@ -206,8 +211,7 @@ function Frame:paintTo(bb, x, y)
     local corners = self.corners or (bh >= S(120) and "tb" or "r")
     local fill = self.fill and Skin.c(self.fill) or Skin.translate(self.background, "fill")
     local line = self.bordersize > 0 and (self.line and Skin.c(self.line) or Skin.translate(self.color or Blitbuffer.COLOR_BLACK, "line"))
-    Shapes.chamferBox(bb, bx, by, bw, bh, cut, corners, max(1, self.bordersize), fill, line or nil)
-    if Skin.solar() then require("ink/ui/solar/widgets").dressFrame(self, bb, bx, by, bw, bh, cut, corners, fill, line) end
+    Widgets.paintFrame(self, bb, bx, by, bw, bh, cut, corners, fill, line or nil)
     if self.stripes then
         Shapes.stripes(bb, bx, by, bw, bh, "d", S(10), S(4), Skin.c(self.stripes))
     end
@@ -241,7 +245,7 @@ local VARIANTS = {
 
 -- The colour role of the text and icon on a button of this variant.
 function Widgets.textRole(variant)
-    local set = Skin.solar() and require("ink/ui/solar/style").VARIANTS or VARIANTS
+    local set = (Skin.style() or { VARIANTS = VARIANTS }).VARIANTS
     return (set[variant] or set.soft).text
 end
 
@@ -284,6 +288,7 @@ function Widgets.button(o)
     local c = {}
     for k, v in pairs(o) do c[k] = v end
     local text, icon = o.text, o.icon
+    if text == "+" and Skin.comic() then text, icon = nil, "plus" end   -- (a speck in its lettering)
     c.text, c.text_func = "", nil
     c.icon = nil
     if not c.background then c.background = Blitbuffer.COLOR_WHITE end   -- (never painted)
@@ -328,6 +333,7 @@ function Widgets.button(o)
     return b
 end
 
-Skin.restyle(Widgets, "ink/ui/solar/widgets", { "paintShape" })
+Skin.restyle(Widgets, "ink/ui/solar/widgets", { "paintShape", "paintFrame" })
+Skin.restyle(Widgets, "ink/ui/comic/widgets", { "paintShape", "paintFrame" })
 
 return Widgets

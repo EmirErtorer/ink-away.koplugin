@@ -1251,6 +1251,10 @@ msgstr "Περιήγηση εικόνων"
 msgid "Browse notebooks"
 msgstr "Περιήγηση σημειωματαρίων"
 
+#: ink/view/look.lua
+msgid "Bubblegum"
+msgstr "Τσιχλόφουσκα"
+
 #: ink/view/stickers.lua
 msgid "Bubbles"
 msgstr "Φούσκες"
@@ -1626,6 +1630,10 @@ msgstr "Χρώμα: %s"
 #: ink/view/overview.lua
 msgid "Colour…"
 msgstr "Χρώμα…"
+
+#: ink/view/look.lua
+msgid "Comic"
+msgstr "Κόμικ"
 
 #: ink/cards/ui/deckview.lua
 msgid "Coming up"
@@ -2943,6 +2951,7 @@ msgstr "Αναστροφή"
 msgid "Floating Frame"
 msgstr "Πλωτό πλαίσιο"
 
+#: ink/ui/comic/thumbgrid.lua
 #: ink/ui/cyber/thumbgrid.lua
 #: ink/ui/solar/thumbgrid.lua
 #: ink/view/library.lua
@@ -4347,6 +4356,10 @@ msgstr "Κάντε τα δικά σας"
 msgid "Making a notebook in Library › Imported › PDFs…"
 msgstr "Δημιουργία σημειωματαρίου στη Βιβλιοθήκη › Εισαγμένα › PDF…"
 
+#: ink/view/look.lua
+msgid "Manga"
+msgstr "Μάνγκα"
+
 #: ink/view/sync.lua
 msgid "Manual only"
 msgstr "Μόνο χειροκίνητα"
@@ -4731,6 +4744,10 @@ msgstr "Απαιτείται νεότερη έκδοση"
 msgid "Newest first"
 msgstr "Πρώτα τα νεότερα"
 
+#: ink/view/look.lua
+msgid "Newsprint"
+msgstr "Εφημερίδα"
+
 #: ink/reader/cardsbook.lua
 #: ink/view/imagebrowser.lua
 #: ink/view/stickers.lua
@@ -4928,6 +4945,10 @@ msgstr "Δεν διαβάστηκε γράψιμο εκεί."
 #: ink/sync/errors.lua
 msgid "Nobody allowed the sign-in in time, or it was refused."
 msgstr "Κανείς δεν επέτρεψε τη σύνδεση εγκαίρως, ή απορρίφθηκε."
+
+#: ink/view/look.lua
+msgid "Noir"
+msgstr "Νουάρ"
 
 #: ink/view/export.lua
 msgid "None of the pages has ink."
@@ -5463,6 +5484,7 @@ msgstr "Σελίδα"
 msgid "Page %d"
 msgstr "Σελίδα %d"
 
+#: ink/ui/comic/sheets.lua
 #: ink/ui/solar/sheets.lua
 #: ink/view/notebook.lua
 #, lua-format
@@ -5843,6 +5865,10 @@ msgstr "Ατζέντα"
 #: ink/coverpicker.lua
 msgid "Plum"
 msgstr "Δαμάσκηνο"
+
+#: ink/view/look.lua
+msgid "Pop"
+msgstr "Ποπ"
 
 #: ink/notebookcover.lua
 msgid "Poppy"
@@ -8296,6 +8322,10 @@ msgstr "Κάθετα"
 #: ink/view/library.lua
 msgid "View"
 msgstr "Προβολή"
+
+#: ink/view/look.lua
+msgid "Villain"
+msgstr "Κακός"
 
 #: ink/view/pagekeys.lua
 msgid "Volume keys turn pages"

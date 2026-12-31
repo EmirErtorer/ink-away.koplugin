@@ -859,7 +859,7 @@ end
 -- A filled disc of radius r centred on (x, y), as rows.
 local function disc(bb, x, y, r, c)
     x, y = math.floor(x + 0.5), math.floor(y + 0.5)
-    if Skin.themed() and not Skin.solar() then return Kit.paint(bb, x - r, y - r, 2 * r + 1, 2 * r + 1, c) end   -- (a square one)
+    if Skin.themed() and not Skin.round() then return Kit.paint(bb, x - r, y - r, 2 * r + 1, 2 * r + 1, c) end   -- (a square one)
     for dy = -r, r do
         local half = math.floor(math.sqrt(r * r - dy * dy))
         Kit.paint(bb, x - half, y + dy, 2 * half + 1, 1, c)

@@ -33,6 +33,11 @@ The Solar theme uses three more, under the same licence:
 - Milonga, by Pablo Impallari, Brenda Gallo and Rodrigo Fuenzalida.
 - Gabriela, by Eduardo Tunni.
 
+The Comic theme uses two more, under the same licence:
+
+- Bangers, by Vernon Adams.
+- Comic Neue, by Craig Rozynski.
+
 ## Handwriting recognition
 
 `ink/data/hwr_en.bin` is a small neural network trained by the author to read

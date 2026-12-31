@@ -1251,6 +1251,10 @@ msgstr "Sfoglia le immagini"
 msgid "Browse notebooks"
 msgstr "Sfoglia i quaderni"
 
+#: ink/view/look.lua
+msgid "Bubblegum"
+msgstr "Gomma da masticare"
+
 #: ink/view/stickers.lua
 msgid "Bubbles"
 msgstr "Fumetti"
@@ -1626,6 +1630,10 @@ msgstr "Colore: %s"
 #: ink/view/overview.lua
 msgid "Colour…"
 msgstr "Colore…"
+
+#: ink/view/look.lua
+msgid "Comic"
+msgstr "Fumetto"
 
 #: ink/cards/ui/deckview.lua
 msgid "Coming up"
@@ -2943,6 +2951,7 @@ msgstr "Ribalta"
 msgid "Floating Frame"
 msgstr "Cornice fluttuante"
 
+#: ink/ui/comic/thumbgrid.lua
 #: ink/ui/cyber/thumbgrid.lua
 #: ink/ui/solar/thumbgrid.lua
 #: ink/view/library.lua
@@ -4347,6 +4356,10 @@ msgstr "Rendili tuoi"
 msgid "Making a notebook in Library › Imported › PDFs…"
 msgstr "Creo un quaderno in Libreria › Importati › PDF…"
 
+#: ink/view/look.lua
+msgid "Manga"
+msgstr "Manga"
+
 #: ink/view/sync.lua
 msgid "Manual only"
 msgstr "Solo manuale"
@@ -4731,6 +4744,10 @@ msgstr "Serve una versione più recente"
 msgid "Newest first"
 msgstr "Prima i più recenti"
 
+#: ink/view/look.lua
+msgid "Newsprint"
+msgstr "Carta da giornale"
+
 #: ink/reader/cardsbook.lua
 #: ink/view/imagebrowser.lua
 #: ink/view/stickers.lua
@@ -4928,6 +4945,10 @@ msgstr "Nessuna scrittura leggibile lì."
 #: ink/sync/errors.lua
 msgid "Nobody allowed the sign-in in time, or it was refused."
 msgstr "Nessuno ha consentito l'accesso in tempo, oppure è stato rifiutato."
+
+#: ink/view/look.lua
+msgid "Noir"
+msgstr "Noir"
 
 #: ink/view/export.lua
 msgid "None of the pages has ink."
@@ -5463,6 +5484,7 @@ msgstr "Pagina"
 msgid "Page %d"
 msgstr "Pagina %d"
 
+#: ink/ui/comic/sheets.lua
 #: ink/ui/solar/sheets.lua
 #: ink/view/notebook.lua
 #, lua-format
@@ -5843,6 +5865,10 @@ msgstr "Agenda"
 #: ink/coverpicker.lua
 msgid "Plum"
 msgstr "Prugna"
+
+#: ink/view/look.lua
+msgid "Pop"
+msgstr "Pop"
 
 #: ink/notebookcover.lua
 msgid "Poppy"
@@ -8296,6 +8322,10 @@ msgstr "Verticale"
 #: ink/view/library.lua
 msgid "View"
 msgstr "Visualizza"
+
+#: ink/view/look.lua
+msgid "Villain"
+msgstr "Cattivo"
 
 #: ink/view/pagekeys.lua
 msgid "Volume keys turn pages"

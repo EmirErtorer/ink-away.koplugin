@@ -4,7 +4,8 @@ down a side), the notebook's bar, the floating buttons and strips, and the map
 of a pan. Each function has the arguments of the classic one it stands in for
 (ink/view/toolbar.lua, ink/reader/vbar.lua, ink/view/layers.lua, notebook.lua,
 viewport.lua) and leaves the same rectangles behind for the taps. What Solar draws
-its own way is in ink/ui/solar/chrome.lua.
+or Comic draws its own way is in
+ink/ui/solar/chrome.lua and ink/ui/comic/chrome.lua.
 ]]
 
 local _ = require("ink/l10n")
@@ -49,8 +50,12 @@ function Chrome.darkToolbar() end
 function Chrome.edge(bb, x, y, w, h, _side, _step) fill(bb, x, y, w, h, Skin.c("ink")) end
 
 -- The active tool's tile. Its icon is painted over it in the accent's own ink.
-local function activeTile(self, bb, x, y, w, h)
+function Chrome.toolTile(bb, x, y, w, h)
     Shapes.chamfer(bb, x, y, w, h, min(Skin.size("cut_small"), floor(h / 3)), "r", Skin.c("accent"))
+end
+
+local function activeTile(self, bb, x, y, w, h)
+    Chrome.toolTile(bb, x, y, w, h)
     self._pill_rect = { x = x, y = y, w = w, h = h, r = 0 }
 end
 
@@ -343,5 +348,6 @@ function Chrome.paintPageEdges(self, bb, x, y)
 end
 
 Skin.restyle(Chrome, "ink/ui/solar/chrome", { "edge", "light", "turnTile", "countText", "countFrame" })
+Skin.restyle(Chrome, "ink/ui/comic/chrome", { "toolTile", "light", "turnTile", "countText", "countFrame" })
 
 return Chrome

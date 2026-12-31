@@ -413,7 +413,7 @@ function InkAwayView:paintLiveDot(bb, ox, oy)
     local x = ox + self._btn_w * (idx - 1) + math.floor((self._btn_w - isz) / 2) - math.floor(d / 2)
     local y = oy + math.floor((self._bar_h - isz) / 2) - math.floor(d / 4)
     x, y = math.max(ox + self._btn_w * (idx - 1) + 1, x), math.max(oy + 1, y)
-    if Skin.solar() then return require("ink/ui/cyber/chrome").light(bb, x, y, d) end
+    if Skin.style() then return require("ink/ui/cyber/chrome").light(bb, x, y, d) end
     if Skin.themed() then   -- (a square light)
         Kit.paint(bb, x, y, d, d, Skin.c("bg"))
         return Kit.paint(bb, x + 2, y + 2, d - 4, d - 4, Skin.c("accent"))

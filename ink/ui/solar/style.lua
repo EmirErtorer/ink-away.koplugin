@@ -8,7 +8,7 @@ round all the way.
 
 local Style = {}
 
-local FILES = { display = "Griffy-Regular", title = "Milonga-Regular", body = "Gabriela-Regular", mono = "Gabriela-Regular" }
+local FILES = { display = "Griffy-Regular.ttf", title = "Milonga-Regular.ttf", body = "Gabriela-Regular.ttf", mono = "Gabriela-Regular.ttf" }
 
 -- Languages with letters Griffy lacks have their titles in Milonga, those in
 -- Cyrillic have everything in Gabriela, and those none of the three can write

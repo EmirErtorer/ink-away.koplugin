@@ -402,7 +402,9 @@ function InkAwayView:free()
     live_views[self] = nil
     if next(live_views) == nil then
         Accent.free()
-        if package.loaded["ink/ui/solar/art"] then package.loaded["ink/ui/solar/art"].free() end
+        for _i, name in ipairs({ "ink/ui/solar/art", "ink/ui/comic/tone" }) do   -- the themes' kept drawings
+            if package.loaded[name] then package.loaded[name].free() end
+        end
         local ok_cp, ColorPicker = pcall(require, "ink/ui/colorpicker")   -- its colour wheel
         if ok_cp and ColorPicker.freeCache then ColorPicker.freeCache() end
     end

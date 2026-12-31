@@ -434,7 +434,8 @@ function BoardBook:paintPins(bb, x, y)
     end
 end
 
--- A pin in another theme: a diamond on a plate in Cyber, a flower in Solar, its
+-- A pin in another theme: a diamond on a plate in Cyber, a flower in Solar, a burst
+-- in Comic, its
 -- string a short line.
 function BoardBook:paintPlate(bb, cx, cy, r, tied)
     local w, h = bb:getWidth(), bb:getHeight()
@@ -442,6 +443,10 @@ function BoardBook:paintPlate(bb, cx, cy, r, tied)
     if Skin.solar() then
         local s = 2 * r + S(6)
         if require("ink/ui/solar/art").draw(bb, "flower", cx - floor(s / 2), cy - floor(s / 2), s, s, "daisy") then return end
+    end
+    if Skin.comic() then
+        local s = 2 * r + S(10)
+        return require("ink/ui/comic/tone").burst(bb, cx - floor(s / 2), cy - floor(s / 2), s, s, "accent", "ink", 9)
     end
     Kit.knob(bb, cx, cy, r + S(3), Skin.c("bg"), 0, 0, w, h)
     Kit.knob(bb, cx, cy, r, Skin.c("accent"), 0, 0, w, h)

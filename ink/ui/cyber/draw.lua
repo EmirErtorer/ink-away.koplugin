@@ -50,7 +50,7 @@ end
 
 -- A button of a variant (ink/ui/cyber/widgets.lua) with an icon, a label or both.
 function Draw.button(bb, x, y, w, h, text, icon, variant)
-    Widgets.paintShape(bb, x, y, w, h, variant or "soft", nil, not Skin.solar() and variant ~= "icon" and variant ~= "icon_on" and S(8) or nil)
+    Widgets.paintShape(bb, x, y, w, h, variant or "soft", nil, not Skin.style() and variant ~= "icon" and variant ~= "icon_on" and S(8) or nil)
     local role = Widgets.textRole(variant or "soft")
     local accent = role == "ink" and "accent" or nil
     local isz = S(20)
@@ -67,6 +67,10 @@ function Draw.button(bb, x, y, w, h, text, icon, variant)
     end
     Text.draw(bb, x0, y + floor((h - spec.height) / 2), spec, s, Skin.c(role))
 end
+
+-- What a screen's header stands on, before anything of it is painted: the ground
+-- as it is, a band of colour in Comic.
+function Draw.band() end
 
 -- How much of a header's height the line under it takes.
 function Draw.ruleHeight() return Skin.size("stroke") end
@@ -90,5 +94,6 @@ function Draw.title(bb, text, x, y, w, h, size)
 end
 
 Skin.restyle(Draw, "ink/ui/solar/draw", { "title", "panel", "rule", "ruleHeight" })
+Skin.restyle(Draw, "ink/ui/comic/draw", { "title", "panel", "band", "rule", "ruleHeight" })
 
 return Draw
