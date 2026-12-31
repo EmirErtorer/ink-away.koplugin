@@ -38,6 +38,7 @@ end
 -- "light", "dark" or "system" (the default: the controls go dark with KOReader's
 -- night mode, as the rest of KOReader does).
 function Theme.mode()
+    if Skin.stock() then return "system" end   -- (as everything else in KOReader)
     local m = setting(Theme.SETTING)
     if m == "light" or m == "dark" then return m end
     return "system"

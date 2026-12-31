@@ -5,6 +5,10 @@ Solar and Comic, give every colour, face and size by role, and bring their own
 versions of the controls. ink/ui/cyber/ draws them all; where Solar's or Comic's
 differ, their own are in ink/ui/solar/ and ink/ui/comic/.
 
+The KOReader theme draws nothing of its own at all: its sheets are KOReader's own
+windows (ink/ui/stock/), and Skin.stockVariants puts them beside a module's classic
+functions. What is not a sheet is Classic's, in black and white.
+
 A screen asks Skin.themed() whether to draw itself in a theme, and Skin.c("ink")
 for a colour. Skin.variants puts the themes' version beside a module's classic
 functions, and Skin.restyle puts one theme's beside Cyber's, so the ones before stay
@@ -24,7 +28,7 @@ local Screen = Device.screen
 
 local Skin = {}
 
-Skin.SETTING = "inkaway_ui_theme"            -- "classic" | "cyber" | "solar" | "comic"
+Skin.SETTING = "inkaway_ui_theme"            -- "classic" | "koreader" | "cyber" | "solar" | "comic"
 Skin.MONO = "inkaway_solar_mono"             -- Solar in black and white: true, false, or nil to go by the screen
 
 -- Each theme keeps its own choices: its scheme's id, "dark", "light" or
@@ -39,6 +43,7 @@ local KEYS = {
 }
 
 local current        -- the look worked out, false for Classic
+local stock          -- is it the KOReader theme (nil until asked)
 local grey_screen    -- set by Skin.setGrey
 local version = 0
 
@@ -71,7 +76,7 @@ end
 -- The theme's id.
 function Skin.id()
     local id = setting(Skin.SETTING)
-    return KEYS[id] and id or "classic"
+    return (KEYS[id] or id == "koreader") and id or "classic"
 end
 
 -- The setting that holds `what` ("scheme", "mode", "accent", "accent2") for
@@ -129,7 +134,7 @@ local INK_ROLES = { ink = true, muted = true, line = true, accent = true, accent
 local function resolve()
     version = version + 1
     local id = Skin.id()
-    if id == "classic" then current = false; return end
+    if not KEYS[id] then current = false; return end
     local scheme, colour, night = Skin.scheme(), Skin.colourScreen(), nightMode()
     local mono = id == "solar" and Skin.monochrome()
     local seen = {}
@@ -185,8 +190,14 @@ function Skin.get()
     return current
 end
 
--- Is a theme other than Classic on?
+-- Is a theme on that draws in its own way (not Classic, nor KOReader's)?
 function Skin.themed() return Skin.get() and true or false end
+
+-- Is it the KOReader theme, whose windows are KOReader's own?
+function Skin.stock()
+    if stock == nil then stock = Skin.id() == "koreader" end
+    return stock
+end
 
 -- Is it Solar?
 function Skin.solar()
@@ -219,7 +230,7 @@ function Skin.mono()
 end
 
 -- Work the look out again (a setting changed, a view opens).
-function Skin.refresh() current = nil; Skin.get() end
+function Skin.refresh() current, stock = nil, nil; Skin.get() end
 
 -- Counts how often the look was worked out, for what is drawn once and kept.
 function Skin.version() Skin.get(); return version end
@@ -285,6 +296,9 @@ end
 
 -- Give a module the themes' own versions of its functions, beside the classic ones.
 function Skin.variants(into, name, names, part) return swap(Skin.themed, into, name, names, part) end
+
+-- Give a module the KOReader theme's versions of its functions, beside the others.
+function Skin.stockVariants(into, name, names, part) return swap(Skin.stock, into, name, names, part) end
 
 -- Give a module of ink/ui/cyber the versions of its functions one theme has:
 -- Comic's when `name` is a module of ink/ui/comic, else Solar's.

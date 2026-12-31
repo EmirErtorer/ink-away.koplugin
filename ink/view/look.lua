@@ -30,7 +30,7 @@ local FIELD = "_appearance"
 local function S(px) return Screen:scaleBySize(px) end
 local function vspan(px) return VerticalSpan:new{ width = S(px) } end
 
-local NAMES = { classic = _("Classic"), cyber = _("Cyber"), solar = _("Solar"), comic = _("Comic") }
+local NAMES = { classic = _("Classic"), koreader = "KOReader", cyber = _("Cyber"), solar = _("Solar"), comic = _("Comic") }
 local SCHEME_NAMES = { mono = _("Mono"), graphite = _("Graphite"), neon = _("Neon"), synthwave = _("Synthwave"),
     bloodline = _("Bloodline"), terminal = _("Terminal"), amber = _("Amber"),
     garden = _("Garden"), peacock = _("Peacock"), rosewood = _("Rosewood"), sepia = _("Sepia"),
@@ -174,6 +174,24 @@ local function classicPicture(bb, x, y, w, h, colour, d)
     round(x + w - m - floor(w * 0.36), d.by, floor(w * 0.36), d.bh, grey)
 end
 
+-- The same in KOReader's: one of its windows, plain boxes with thin lines between.
+local function koreaderPicture(bb, x, y, w, h, d)
+    local white, grey, black = Blitbuffer.COLOR_WHITE, Blitbuffer.Color8(0xAA), Blitbuffer.COLOR_BLACK
+    Shapes.fill(bb, x, y, w, h, white)
+    Shapes.fill(bb, x + S(3), y + S(2), d.bar, d.bar - S(4), black)
+    for i = 1, 4 do Shapes.frame(bb, x + floor(w * (0.16 + 0.19 * i)), y + floor((d.bar - d.u) / 2), d.u, d.u, S(1), black) end
+    Shapes.fill(bb, x, y + d.bar, w, S(1), black)
+    local bx, by, bw = x + d.m, y + d.bar + floor(d.m * 0.7), w - 2 * d.m
+    local bh = y + h - by - floor(d.m * 0.7)
+    Shapes.frame(bb, bx, by, bw, bh, S(2), black)
+    for i = 0, 2 do
+        local ry = by + floor(bh * i / 3)
+        if i > 0 then Shapes.fill(bb, bx + S(2), ry, bw - 2 * S(2), S(1), grey) end
+        local tw = floor(bw * (i == 1 and 0.3 or 0.44))
+        Shapes.fill(bb, bx + floor((bw - tw) / 2), ry + floor(bh / 6) - S(1), tw, S(3), black)
+    end
+end
+
 -- A small picture of theme `id`: a window with a toolbar and buttons, in the
 -- theme's own shapes and the colours it would have.
 local function preview(id, chosen)
@@ -189,6 +207,7 @@ local function preview(id, chosen)
         local d = { bar = floor(h * 0.24), m = S(9), u = S(8), bh = floor(h * 0.24) }
         d.by = y + h - d.m - d.bh
         if id == "classic" then return classicPicture(bb, x, y, w, h, colour, d) end
+        if id == "koreader" then return koreaderPicture(bb, x, y, w, h, d) end
         local s, dark = Skin.scheme(id), Skin.dark(id)
         local p = dark and s.dark or s.light
         if id == "cyber" then return cyberPicture(bb, x, y, w, h, c, p, d) end
@@ -286,6 +305,12 @@ end
 -- controls, see ink/ui/theme.lua; the page is never changed), then the theme's
 -- colours. `reopen` opens the sheet they are on again, `menu` is that sheet.
 function InkAwayView:addLookRows(add, width, reopen, menu)
+    if Skin.stock() then
+        -- (nothing else to choose: light or dark is KOReader's night mode)
+        local names = {}
+        for i, id in ipairs(Themes.LIST) do names[i] = { id, NAMES[id] } end
+        return add(self:labelledRow(_("Theme"), names, Skin.id(), width, function(id) self:setTheme(id, reopen) end), 0)
+    end
     local themed = Skin.themed()
     add(self:themeRow(width, reopen), 0)
     add(self:segmentedRow({ { "light", _("Light") }, { "dark", _("Dark") }, { "system", _("System") } },

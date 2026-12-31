@@ -15,6 +15,7 @@ local Accent = require("ink/accent")
 local Blitbuffer = require("ffi/blitbuffer")
 local PenTest = require("ink/pentest")
 local Palette = require("ink/palette")
+local Skin = require("ink/ui/skin")
 local SafeCopy = require("ink/safecopy")
 local Storage = require("ink/storage")
 local Stylus = require("ink/stylus")
@@ -297,8 +298,12 @@ function InkAwayView:openSettings()
 
         -- the choices are in four short tabs, so the sheet never scrolls: how Ink
         -- Away looks comes first and opens first, then the tab last used
-        local tabs = { { "theme", _("Theme"), "palette" }, { "screen", _("Screen"), "fullscreen" }, { "page", _("Page"), "page" },
-            { "files", _("Files"), "folder" } }
+        local tabs = { { "theme", _("Theme"), "palette", stock_icon = "appbar.contrast" },
+            { "screen", _("Screen"), "fullscreen", stock_icon = "appbar.settings" },
+            { "page", _("Page"), "page", stock_icon = "appbar.pageview" },
+            { "files", _("Files"), "folder", stock_icon = "appbar.filebrowser" } }
+        -- (KOReader's top menu has no title bar: what is on ours is in a tab of its own)
+        if Skin.stock() then tabs[#tabs + 1] = { "more", _("More"), stock_icon = "appbar.menu" } end
         local tab = self:getSetting("inkaway_settings_tab", "theme")
         local known = false
         for _i, t in ipairs(tabs) do if t[1] == tab then known = true end end
@@ -379,6 +384,11 @@ function InkAwayView:openSettings()
                 add(w)
             end, content_w, self.openSettings, menu)
             if self:colorScreen() then self:addColourInkRows(add, content_w, menu) end
+        elseif tab == "more" then
+            for _i, r in ipairs({ { _("Gestures and pen buttons"), self.openGestureSettings }, { _("Sync"), self.openSync },
+                { _("Updates"), self.openUpdates }, { _("Guide"), self.openGuide }, { _("Support"), self.openSupport } }) do
+                add(act(r[1], content_w, function() r[2](self) end))
+            end
         elseif tab == "page" then
             -- grid (canvas) or paper (notebook), and beside it the paper's colour
             local paper_name = Palette.paperName(self:paperRGB())
@@ -518,6 +528,7 @@ function InkAwayView:openSettings()
             -- (palm rejection, the stabilizer and the pen test are in the Pen
             -- sheet's Pen and input, set from where the pen is)
         end
+        if Skin.stock() then return content end
         add(vspan(16))
         -- the gestures, and beside them Updates (what is new, when there is news)
         local upd_w = math.floor(content_w * 0.34)
@@ -528,7 +539,7 @@ function InkAwayView:openSettings()
             self:actionButton(_("Updates"), upd_w, function() closeSelf(); self:openUpdates() end, nil, nil, "update") })
         return content
     end
-    self:showSheet("_settings_dialog", build)
+    self:showSheet("_settings_dialog", build, { menu = true })
 end
 
 -- A quiet note from the maker, one tap from Settings: a QR code for the coffee

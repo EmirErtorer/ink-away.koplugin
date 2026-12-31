@@ -1285,6 +1285,8 @@ msgstr ""
 #: ink/ui/brushmaker.lua
 #: ink/ui/colorpicker.lua
 #: ink/ui/cyber/windows.lua
+#: ink/ui/stock/dialogs.lua
+#: ink/ui/stock/numbers.lua
 #: ink/view/cards.lua
 #: ink/view/dialogs.lua
 #: ink/view/export.lua
@@ -1553,6 +1555,9 @@ msgstr ""
 #: ink/ui/cyber/thumbgrid.lua
 #: ink/ui/cyber/windows.lua
 #: ink/ui/pentestscreen.lua
+#: ink/ui/stock/dialogs.lua
+#: ink/ui/stock/sheets.lua
+#: ink/ui/stock/words.lua
 #: ink/ui/thumbgrid.lua
 #: ink/view/dialogs.lua
 #: ink/view/guide.lua
@@ -2047,6 +2052,14 @@ msgstr ""
 msgid "Dark turns Ink Away's toolbars and menus dark; the page stays as it is. System follows KOReader's night mode."
 msgstr ""
 
+#: ink/ui/stock/sheets.lua
+msgid "Dashes"
+msgstr ""
+
+#: ink/ui/stock/sheets.lua
+msgid "Dashes and dots"
+msgstr ""
+
 #: ink/view/textformat.lua
 msgid "Date"
 msgstr ""
@@ -2278,6 +2291,7 @@ msgstr ""
 #: ink/reader/inkview.lua
 #: ink/reader/roomsui.lua
 #: ink/ui/cyber/sheets.lua
+#: ink/ui/stock/sheets.lua
 #: ink/view/dialogs.lua
 #: ink/view/document.lua
 #: ink/view/gestures.lua
@@ -2302,6 +2316,7 @@ msgstr ""
 msgid "Done"
 msgstr ""
 
+#: ink/ui/stock/sheets.lua
 #: ink/view/settings.lua
 msgid "Dots"
 msgstr ""
@@ -2929,6 +2944,7 @@ msgstr ""
 #: ink/ui/comic/thumbgrid.lua
 #: ink/ui/cyber/thumbgrid.lua
 #: ink/ui/solar/thumbgrid.lua
+#: ink/ui/stock/words.lua
 #: ink/view/library.lua
 #: ink/view/links.lua
 #: ink/view/overview.lua
@@ -3861,6 +3877,7 @@ msgstr ""
 msgid "Keep for (days)"
 msgstr ""
 
+#: ink/ui/stock/dialogs.lua
 #: ink/view/dialogs.lua
 msgid "Keep going"
 msgstr ""
@@ -4440,6 +4457,7 @@ msgstr ""
 
 #: ink/cards/ui/base.lua
 #: ink/ui/thumbgrid.lua
+#: ink/view/settings.lua
 msgid "More"
 msgstr ""
 
@@ -4456,6 +4474,7 @@ msgid "More settings…"
 msgstr ""
 
 #: ink/cards/ui/home.lua
+#: ink/ui/stock/sheets.lua
 msgid "More…"
 msgstr ""
 
@@ -5160,6 +5179,8 @@ msgstr ""
 msgid "Now pages %d–%d"
 msgstr ""
 
+#: ink/ui/stock/dialogs.lua
+#: ink/ui/stock/numbers.lua
 #: ink/view/dialogs.lua
 msgid "OK"
 msgstr ""
@@ -5352,6 +5373,10 @@ msgstr ""
 msgid "Openverse"
 msgstr ""
 
+#: ink/ui/stock/words.lua
+msgid "Options"
+msgstr ""
+
 #: ink/view/textformat.lua
 msgid "Or turn the box to any angle with the ring above it."
 msgstr ""
@@ -5381,6 +5406,7 @@ msgid "Other boards…"
 msgstr ""
 
 #: ink/ui/cyber/sheets.lua
+#: ink/ui/stock/sheets.lua
 #: ink/view/selection.lua
 #: ink/view/sheetkit.lua
 msgid "Outline"
@@ -6721,6 +6747,10 @@ msgstr ""
 msgid "Solar"
 msgstr ""
 
+#: ink/ui/stock/sheets.lua
+msgid "Solid"
+msgstr ""
+
 #: ink/annot/browser.lua
 msgid "Some books have ink not listed yet. Open them once to list it."
 msgstr ""
@@ -6906,6 +6936,7 @@ msgstr ""
 msgid "Stipple"
 msgstr ""
 
+#: ink/ui/stock/dialogs.lua
 #: ink/view/dialogs.lua
 #: ink/view/share.lua
 #: ink/view/sync.lua
@@ -6929,6 +6960,7 @@ msgstr ""
 msgid "Stop live"
 msgstr ""
 
+#: ink/ui/stock/dialogs.lua
 #: ink/view/dialogs.lua
 msgid "Stop now?"
 msgstr ""
@@ -6992,6 +7024,7 @@ msgstr ""
 msgid "Study all"
 msgstr ""
 
+#: ink/ui/stock/words.lua
 #: ink/view/settings.lua
 msgid "Support"
 msgstr ""
@@ -7011,6 +7044,11 @@ msgstr ""
 
 #: ink/view/settings.lua
 msgid "Symmetry"
+msgstr ""
+
+#: ink/ui/stock/words.lua
+#: ink/view/settings.lua
+msgid "Sync"
 msgstr ""
 
 #: ink/view/sync.lua
@@ -8144,6 +8182,10 @@ msgstr ""
 
 #: ink/guide.lua
 msgid "Type a size"
+msgstr ""
+
+#: ink/ui/stock/numbers.lua
+msgid "Type a value"
 msgstr ""
 
 #: ink/board/sheets.lua

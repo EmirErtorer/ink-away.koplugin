@@ -11,22 +11,42 @@ local Kit = {}
 
 local function own() return require("ink/ui/cyber/widgets") end
 
+-- While a sheet of the KOReader theme is being built, the parts it is made of
+-- (ink/ui/stock/part.lua).
+local function parts()
+    if not Skin.stock() then return nil end
+    local Part = require("ink/ui/stock/part")
+    return Part.building and Part or nil
+end
+
 -- A stand-in for KOReader's widget class `path`: `make(options)` builds the
--- theme's version. Everything else the class answers still comes from it.
-local function standIn(path, make)
+-- theme's version, `part(options)` the fields of its part in a sheet of the KOReader
+-- theme (none: the widget itself is used there). Everything else the class answers still comes from it.
+local function standIn(path, make, part)
     return setmetatable({
         new = function(_, o)
             if Skin.themed() then return make(o or {}) end
+            local Part = part and parts()
+            if Part then return Part:new(part(o or {})) end
             return require(path):new(o)
         end,
     }, { __index = function(_, k) return require(path)[k] end })
 end
 
-Kit.TextWidget = standIn("ui/widget/textwidget", function(o) return own().Line:new(o) end)
-Kit.TextBoxWidget = standIn("ui/widget/textboxwidget", function(o) return own().textBox(o) end)
-Kit.IconWidget = standIn("ui/widget/iconwidget", function(o) return own().Icon:new(o) end)
+Kit.TextWidget = standIn("ui/widget/textwidget", function(o) return own().Line:new(o) end, function(o)
+    return { kind = "text", text = o.text, bold = o.bold }
+end)
+Kit.TextBoxWidget = standIn("ui/widget/textboxwidget", function(o) return own().textBox(o) end, function(o)
+    return { kind = "text", text = o.text, bold = o.bold, w = o.width }
+end)
+Kit.IconWidget = standIn("ui/widget/iconwidget", function(o) return own().Icon:new(o) end, function()
+    return { kind = "nothing" }   -- (words only)
+end)
 Kit.FrameContainer = standIn("ui/widget/container/framecontainer", function(o) return own().Frame:new(o) end)
-Kit.Button = standIn("ui/widget/button", function(o) return own().button(o) end)
+Kit.Button = standIn("ui/widget/button", function(o) return own().button(o) end, function(o)
+    return { kind = "button", text = o.text, w = o.width, h = o.height, cb = o.callback, hold = o.hold_callback,
+        enabled = o.enabled }
+end)
 
 ------------------------------------------------------------------------------
 -- Painting straight onto the screen: the classic colour is what the classic
