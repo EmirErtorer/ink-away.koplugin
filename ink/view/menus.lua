@@ -128,6 +128,25 @@ function InkAwayView:eraserSample(w, h, d)
     return bb
 end
 
+-- The eraser at its real size on screen (at this zoom), as its outline shows while
+-- erasing; one too big for the strip is shown smaller. Also gives the function that
+-- shows it again after a change.
+function InkAwayView:eraserStrip(menu, content_w)
+    local strip = Strip:new{ w = content_w - 2 * Screen:scaleBySize(3), h = Screen:scaleBySize(96) }
+    local function preview()
+        local real = math.max(1, self.eraser_width * self:penZoom())
+        local shown = math.min(real, strip.h - Screen:scaleBySize(8))
+        strip.note = shown < real and string.format(_("shown at %d%%"), math.floor(shown / real * 100 + 0.5)) or nil
+        strip:setImage(self:eraserSample(strip.w, strip.h, shown))
+    end
+    preview()
+    return FrameContainer:new{ bordersize = Screen:scaleBySize(1), color = HAIRLINE, radius = Screen:scaleBySize(10),
+        padding = Screen:scaleBySize(2), margin = 0, background = WHITE, strip }, function()
+            preview()
+            if strip.dimen then UIManager:setDirty(menu, "fast", strip.dimen) end
+        end
+end
+
 -- The eraser sheet: the eraser at its real size, a size slider, the Erase
 -- pictures and Erase whole strokes toggles, and Protect text from eraser.
 function InkAwayView:openEraserSettings()
@@ -140,25 +159,14 @@ function InkAwayView:openEraserSettings()
         local function add(w) table.insert(content, w) end
         add(self:sheetTitle(_("Eraser"), content_w, _("Done"), closeSelf))
         add(vspan(12))
-        -- the eraser at its real size on screen (at this zoom), as its outline
-        -- shows while erasing; one too big for the strip is shown smaller
-        local strip = Strip:new{ w = content_w - 2 * Screen:scaleBySize(3), h = Screen:scaleBySize(96) }
-        local function preview()
-            local real = math.max(1, self.eraser_width * self:penZoom())
-            local shown = math.min(real, strip.h - Screen:scaleBySize(8))
-            strip.note = shown < real and string.format(_("shown at %d%%"), math.floor(shown / real * 100 + 0.5)) or nil
-            strip:setImage(self:eraserSample(strip.w, strip.h, shown))
-        end
-        preview()
-        add(FrameContainer:new{ bordersize = Screen:scaleBySize(1), color = HAIRLINE, radius = Screen:scaleBySize(10),
-            padding = Screen:scaleBySize(2), margin = 0, background = WHITE, strip })
+        local strip, preview = self:eraserStrip(menu, content_w)
+        add(strip)
         add(vspan(10))
         add(SliderRow:new{ label = _("Size"), value = self.eraser_width, min = 4, max = 120,
             width = content_w, parent = menu, format = pxfmt, unit = "px",
             on_set = function(v)
                 self.eraser_width = math.max(1, v)
                 preview()
-                if strip.dimen then UIManager:setDirty(menu, "fast", strip.dimen) end
             end })
         add(vspan(14))
         -- side by side, or a row each where the names are too long for that
@@ -235,6 +243,7 @@ function InkAwayView:openShapePicker()
             self:flushShape(); self.shape, self.shape_arrow = "line", nil
             self:refreshToolLabels(); self:openShapePicker()
         end)
+        if Skin.stock() then return select_btn end   -- (the variants have a line of their own)
         local caretW = Screen:scaleBySize(30)
         local inset = Screen:scaleBySize(5)
         local caretIsz = caretW - Screen:scaleBySize(8)
@@ -283,6 +292,10 @@ function InkAwayView:openShapePicker()
             shapeTile("sh_ellipse", "ellipse"), HorizontalSpan:new{ width = gap },
             shapeTile("sh_triangle", "triangle"),
         }
+        if Skin.stock() then
+            shapeRow = VerticalGroup:new{ shapeRow,
+                self:navRow(nil, _("Line / arrow / curve"), content_w, function() self:openShapeLineMenu() end) }
+        end
         -- the paint bucket, a wide tile with a label (the lasso has its own
         -- toolbar button)
         local toolH = Screen:scaleBySize(80)
@@ -291,6 +304,10 @@ function InkAwayView:openShapePicker()
                 self:flushShape(); self.tool = "fill"; self:refreshToolLabels()
                 closeSelf()
             end, _("Paint bucket"), _("hold to pick colour"), function() self:openFillColor() end)
+        if Skin.stock() then
+            toolRow = HorizontalGroup:new{ toolRow,
+                self:actionButton(_("Fill colour"), content_w, function() self:openFillColor() end) }
+        end
         -- three compact toggles (switch right after its label) spread across one row
         -- (`w`: a row of its own instead, that wide)
         local function toggle(label, on, cb, w)
@@ -382,11 +399,13 @@ function InkAwayView:openShapeLineMenu()
         tile("sh_cdarrow", "curve", "both") }
 
     -- arrowhead size: a full-width text button
-    local ahRow = Button:new{ text = string.format(_("Arrowhead size: %d px"), self.arrow_head),
-        width = content_w, height = Screen:scaleBySize(48), bordersize = 0,
-        radius = Screen:scaleBySize(14), background = TILE_BG, margin = 0, padding = 0,
-        text_font_size = 17, show_parent = self,
-        callback = function() closeSelf(); self:openArrowSize() end }
+    local function ahRow()
+        return Button:new{ text = string.format(_("Arrowhead size: %d px"), self.arrow_head),
+            width = content_w, height = Screen:scaleBySize(48), bordersize = 0,
+            radius = Screen:scaleBySize(14), background = TILE_BG, margin = 0, padding = 0,
+            text_font_size = 17, show_parent = self,
+            callback = function() closeSelf(); self:openArrowSize() end }
+    end
 
     local build = function()
         return VerticalGroup:new{ align = "left",
@@ -394,7 +413,7 @@ function InkAwayView:openShapeLineMenu()
                 function() closeSelf(); self:openShapePicker() end, 20), vspan(16),
             row1, vspan(gap),
             row2, vspan(16),
-            ahRow,
+            ahRow(),
         }
     end
     self:showSheet("_shape_line_dialog", build)
@@ -413,7 +432,7 @@ function InkAwayView:openFillColor()
     -- the others a hairline
     local function swatch(e)
         local selected = sameColor(self.fill_color, e.rgb)
-        if Skin.style() then
+        if Skin.style() or Skin.stock() then
             return self:swatchTile(e.rgb, selected, sw, function() self.fill_color = { e.rgb[1], e.rgb[2], e.rgb[3] }; self:openFillColor() end)
         end
         local inner = sw - Screen:scaleBySize(8)
@@ -500,5 +519,8 @@ function InkAwayView:openTextSettings()
     end
     self:showSheet("_text_settings", build)
 end
+
+-- What the KOReader theme says in words.
+Skin.stockVariants(InkAwayView, "ink/ui/stock/pens", { "eraserStrip" })
 
 return InkAwayView
