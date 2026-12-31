@@ -140,7 +140,10 @@ function Reading.read(content)
         elseif not last and (p.kind == "hint" or p.kind == "text") or aside(p) and p.text:find("://", 1, true) then
             say(p)   -- (an address to type is never hidden)
         elseif aside(p) then
-            if list[i - 1].kind == "text" then under = p.text else giveHelp(last, p.text) end
+            local over = list[i - 1]
+            if under then under = under .. "\n\n" .. p.text
+            elseif over.kind == "text" and not aside(over) then under = p.text
+            else giveHelp(last, p.text) end
         else
             model.rows[#model.rows + 1] = p.row or { p }
             if p.kind ~= "text" then

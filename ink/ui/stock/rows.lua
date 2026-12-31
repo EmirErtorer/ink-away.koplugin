@@ -62,7 +62,7 @@ local make = {}
 function make.button(part, _sheet, choosing)
     local b = { text = words(part), callback = part.cb or function() end, hold_callback = part.hold }
     if b.text == "" and part.icon then b.text = Words.of(part.icon) end
-    if choosing and part.on ~= nil and b.text then b.checked_func = function() return part.on end end
+    if (part.tile or choosing) and part.on ~= nil then b.checked_func = function() return part.on end end
     if part.enabled == false then b.enabled = false end
     return b
 end
@@ -116,10 +116,11 @@ local function pagerRow(part)
 end
 
 -- Is one of the plain buttons of the sheet marked as not the chosen one? Then its
--- filled buttons are the chosen of several, and not the main thing to do.
+-- filled buttons are the chosen of several, and not the main thing to do. (A tile is
+-- always one of several.)
 local function choosing(model)
     for _i, row in ipairs(model.rows) do
-        for _j, p in ipairs(row) do if p.kind == "button" and p.on == false then return true end end
+        for _j, p in ipairs(row) do if p.kind == "button" and p.on == false and not p.tile then return true end end
     end
     return false
 end

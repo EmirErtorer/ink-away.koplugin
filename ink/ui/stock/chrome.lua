@@ -111,7 +111,8 @@ end
 function Chrome.drawPenStrip(self, bb, ox, oy, r)
     box(bb, ox + r.x, oy + r.y, r.w, r.h)
     local case, zoom, inset = self:penset(), self.view.zoom or 1, S(3)
-    local tw, th, line = r.slot - 2 * inset, r.sh - 2 * inset, max(3, S(3))
+    local line = max(3, S(3))
+    local tw, th = r.slot - 2 * inset, r.sh - 3 * inset - line   -- (a gap over the line, seen at night)
     for i = 1, r.n do
         local x, y = ox + r.x + r.pad + (i - 1) * (r.slot + r.pad) + inset, oy + r.y + r.pad
         local p = case.favs[i]
@@ -139,7 +140,7 @@ function Chrome.drawLayerStrip(self, bb, ox, oy, r)
     for pos = #c.layers, 1, -1 do
         local l = c.layers[pos]
         local on = l.id == c.active_layer
-        if on then bb:paintRect(x, ry, r.w, r.rh, BLACK) end
+        if on then bb:paintRect(x, ry, r.w, pos == 1 and y + r.h - ry or r.rh, BLACK) end
         words(bb, self.layerShortName(Layers.label(c, l.id)), 17, on, on and WHITE or BLACK, x, ry, r.w, r.rh)
         if not Layers.shown(c, l.id) then
             local t = max(2, S(2))

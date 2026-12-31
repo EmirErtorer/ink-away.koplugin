@@ -293,7 +293,7 @@ end
 -- Called from paintTo before the transparent toolbar, so the icon lands on top.
 function InkAwayView:drawActiveToolPill(bb, ox, oy)
     if self._toolbar_hidden or not self._active_btn_idx or not self._btn_w or not self._bar_h then return end
-    local m = Screen:scaleBySize(7)
+    local m = Skin.stock() and 0 or Screen:scaleBySize(7)   -- (KOReader turns the whole button over)
     local cx = ox + self._btn_w * (self._active_btn_idx - 1)
     local r = Screen:scaleBySize(9)
     Accent.paintRounded(bb, cx + m, oy + m, self._btn_w - 2 * m, self._bar_h - 2 * m, r)

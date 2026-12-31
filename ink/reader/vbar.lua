@@ -23,6 +23,7 @@ local VerticalGroup = require("ui/widget/verticalgroup")
 local logger = require("logger")
 local Accent = require("ink/accent")
 local Paint = require("ink/paint")
+local Skin = require("ink/ui/skin")
 
 local Screen = Device.screen
 
@@ -135,7 +136,7 @@ end
 -- The rounded pill behind the active tool; (ox, oy) is the bar's top-left.
 function VBar:drawActiveToolPill(bb, ox, oy)
     if not (self._active_btn_idx and self._btn_h and self._bar_w) then return end
-    local m = Screen:scaleBySize(5)
+    local m = Skin.stock() and 0 or Screen:scaleBySize(5)
     local x, y, w, h = self:vbarCell(self._active_btn_idx, ox, oy)
     local r = Screen:scaleBySize(9)
     Accent.paintRounded(bb, x + m, y + m, w - 2 * m, h - 2 * m, r)
@@ -186,7 +187,7 @@ function VBar:vbarHas(id)
 end
 
 -- What another theme draws its own way.
-require("ink/ui/skin").variants(VBar, "ink/ui/cyber/chrome", { "drawActiveToolPill", "drawToolbarIcons", "paintBadge" }, "VBar")
+Skin.variants(VBar, "ink/ui/cyber/chrome", { "drawActiveToolPill", "drawToolbarIcons", "paintBadge" }, "VBar")
 
 -- Add these to a view class.
 function VBar.into(Class)
