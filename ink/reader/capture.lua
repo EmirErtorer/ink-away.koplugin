@@ -209,14 +209,14 @@ function Capture:confirmSelection()
                 host:actionButton(_("Cover-up card"), half, host.makecover, false, "small", "hideparts") },
             VerticalSpan:new{ width = Screen:scaleBySize(10) },
             HorizontalGroup:new{ align = "center",
-                host:actionButton(_("Copy"), half, host.copy, true),
+                host:actionButton(_("Copy"), half, host.copy, "main"),
                 HorizontalSpan:new{ width = gap },
                 host:actionButton(_("Select again"), half, host.again) } }
     end
     local r = self.selection
     local upper = r.y + r.h / 2 < self.dimen.h / 2
     self._confirmation = host
-    host:showSheet(SHEET, build, {
+    host:showSheet(SHEET, build, { away = true,
         bottom_y = upper and (Screen:getHeight() - Screen:scaleBySize(6)) or nil,
         on_close = function()
             if self._confirmation == host then self._confirmation = nil; self:selectAgain() end

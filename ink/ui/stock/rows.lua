@@ -16,10 +16,13 @@ function Rows.explain(text)
     UIManager:show(require("ui/widget/infomessage"):new{ text = text })
 end
 
--- The button of a colour: filled with it, and ticked when it is the one in use.
+-- The button of a colour: filled with it, with its name when it has one, and ticked
+-- when it is the one in use.
 function Rows.swatch(part)
     local fill = require("ink/paint").uiFill(part.rgb)
-    return { text = part.on and "\u{2713}" or "", background = fill, stock_rgb = part.rgb,
+    local text = part.text or ""
+    if part.on then text = text .. (text ~= "" and "  " or "") .. "\u{2713}" end
+    return { text = text, background = fill, stock_rgb = part.rgb,
         callback = part.cb or function() end, hold_callback = part.hold }
 end
 

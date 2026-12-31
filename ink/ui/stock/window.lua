@@ -27,6 +27,7 @@ local Window = ButtonDialog:extend{
     tap_pos = nil,        -- where the tap that closed it landed
     anchor = nil,         -- function() -> { x, y, w, h, gap }: sit beside this screen
                           -- rect, `gap` away, instead of in the middle
+    edge = nil,           -- { y, down }: its bottom at y, or its top with `down`
 }
 
 -- The title in bold and under it what the sheet says before its first control.
@@ -81,7 +82,13 @@ end
 
 function Window:init()
     if self.keep_open then self.dismissable = false end
-    if self.anchor then
+    if self.edge then
+        self.anchor = function()
+            local x = math.floor((Device.screen:getWidth() - self.movable:getSize().w) / 2)
+            return Geom:new{ x = x, y = self.edge.y, w = 0, h = 0 }, self.edge.down
+        end
+    end
+    if self.anchor and not self.edge then
         local beside = self.anchor
         self.width_factor = self.width_factor or 0.62
         self.anchor = function()

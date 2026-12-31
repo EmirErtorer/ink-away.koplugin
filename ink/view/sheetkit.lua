@@ -116,7 +116,8 @@ end
 -- hangs from the toolbar unless opts.bottom_y pins its bottom edge there, or
 -- from the top always with opts.top (clear of the keyboard); opts.on_close runs
 -- when a tap outside it or Back closes it, opts.on_closed however it closes;
--- with opts.keep_open a tap outside leaves it open.
+-- with opts.keep_open a tap outside leaves it open. (opts.away: it is put there to
+-- leave what it is about in sight, so the KOReader theme does too.)
 function InkAwayView:showSheet(field, build, opts)
     opts = opts or {}
     -- every field a sheet was shown in, so closing the view closes them all

@@ -85,7 +85,7 @@ function Peek.open(book, model, id, info)
             add(host:actionButton(host:passageLabel(it), content_w, function()
                 close()
                 book:goToPassage(it.src)
-            end, true, nil, "open"), 12)
+            end, "main", nil, "open"), 12)
         end
         add(host:actionButton(_("Open the board"), content_w, function()
             close()
@@ -94,7 +94,7 @@ function Peek.open(book, model, id, info)
                 local card = view and view.model:get(at)
                 if card then view:showItem(card, true) end
             end)
-        end, at == id or not it.src, nil, "board"), at ~= id and 8 or 12)
+        end, (at == id or not it.src) and "main" or nil, nil, "board"), at ~= id and 8 or 12)
         return g
     end)
     return host

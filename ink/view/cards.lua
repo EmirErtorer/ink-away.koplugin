@@ -915,7 +915,7 @@ function InkAwayView:cardsPendingSheet()
             self:actionButton(_("Lasso the answer"), content_w, function()
                 close()
                 self:setTool("lasso")
-            end, true),
+            end, "main"),
             VerticalSpan:new{ width = gap },
             self:actionButton(_("Write the answer later"), content_w, function()
                 close(); self:cardsFinishPending(nil)

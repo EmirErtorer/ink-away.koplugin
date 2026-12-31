@@ -46,8 +46,11 @@ function Sheets.makeTile(_self, name, w, h, _size, sel, cb, label, sublabel, hol
         on = sel and true or false, cb = cb, hold = hold_cb }
 end
 
-function Sheets.actionTile(_self, icon, title, note, w, cb, hold_cb)
-    return button{ w = w, text = title, icon = icon, help = note, cb = cb, hold = hold_cb }
+-- `style` is "chosen" and "quiet" where one of several tiles is the one in use.
+function Sheets.actionTile(_self, icon, title, note, w, cb, hold_cb, _glyph, style)
+    local on
+    if style == "chosen" then on = true elseif style == "quiet" then on = false end
+    return button{ w = w, text = title, icon = icon, help = note, cb = cb, hold = hold_cb, on = on }
 end
 
 function Sheets.paperTile(_self, _style, label, w, h, sel, cb)
@@ -81,13 +84,21 @@ function Sheets.outlinePicker(_self, current, width, onpick)
         options = { { "solid", _("Solid") }, { "dash", _("Dashes") }, { "dot", _("Dots") }, { "dashdot", _("Dashes and dots") } } }
 end
 
--- `dark` says it is the chosen one of several, or the main thing to do: only when
--- it is false for some of them is it a choice (see ink/ui/stock/rows.lua).
+-- `dark` is true for the chosen one of several and "main" for the main thing to do,
+-- which is never ticked. (A plain true is a choice only in a sheet where it is false
+-- for others, see ink/ui/stock/rows.lua.)
 function Sheets.actionButton(_self, label, w, cb, dark, _size, icon)
+    if dark == "main" then dark = nil end
     return button{ w = w, text = label, icon = icon, cb = cb, on = dark }
 end
 
+-- A line of a list; with the icon of a check box it is a line to tick.
+local TICKED = { check = true, uncheck = false }
 function Sheets.listRow(_self, icon, title, notes, w, cb, hold_cb)
+    if TICKED[icon] ~= nil then
+        if notes and #notes > 0 then title = title .. "  (" .. table.concat(notes, ", ") .. ")" end
+        return Part:new{ kind = "check", w = w, text = title, on = TICKED[icon], cb = cb }
+    end
     return button{ w = w, text = title, icon = icon, notes = notes, cb = cb, hold = hold_cb, list = true }
 end
 
