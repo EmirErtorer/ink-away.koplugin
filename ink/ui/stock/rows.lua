@@ -42,7 +42,7 @@ function Rows.openChoices(part, change)
                 change(function() part.current = o[1]; part.onpick(o[1]) end)
             end } }
     end
-    dialog = ButtonDialog:new{ title = part.label, title_align = "center", buttons = rows, width_factor = 0.7 }
+    dialog = ButtonDialog:new{ modal = true, title = part.label, title_align = "center", buttons = rows, width_factor = 0.7 }
     UIManager:show(dialog)
 end
 

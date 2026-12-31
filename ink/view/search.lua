@@ -224,4 +224,7 @@ function InkAwayView:openSearchResult(hit, from)
     end
 end
 
+-- The KOReader theme has the results in KOReader's own list.
+require("ink/ui/skin").stockVariants(InkAwayView, "ink/ui/stock/lists", { "showSearchResults" })
+
 return InkAwayView

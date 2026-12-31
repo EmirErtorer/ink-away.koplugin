@@ -221,6 +221,13 @@ end
 -- A page's name in the lists: its title, or its number.
 local function pageName(p, i) return p.title or string.format(_("Page %d"), i) end
 
+-- What a link to page `i` of notebook `nb`, at `path`, keeps.
+function InkAwayView:linkTo(path, nb, i)
+    local p, same = nb.pages[i], path == self.doc_path
+    return { path = (not same) and path or nil, id = p.id, page = i,
+        label = same and pageName(p, i) or (Storage.stem(path) .. " \u{203A} " .. pageName(p, i)) }
+end
+
 -- Choose the page a link leads to: a page of this notebook, or of any other
 -- one found from the library's folders. on_pick(to) gets it; on_cancel() runs
 -- when the sheet is closed without a choice.
@@ -255,9 +262,7 @@ function InkAwayView:chooseLinkTarget(on_pick, on_cancel)
                         function()
                             picked = true
                             close()
-                            local same = st.path == self.doc_path
-                            on_pick({ path = (not same) and st.path or nil, id = p.id, page = i,
-                                label = same and pageName(p, i) or (Storage.stem(st.path) .. " \u{203A} " .. pageName(p, i)) })
+                            on_pick(self:linkTo(st.path, st.nb, i))
                         end }
                 end
             else
@@ -402,5 +407,8 @@ function InkAwayView:nbMakeContents()
     self:saveDocument()
     self:showNotice(string.format(_("Contents: %d page(s) listed"), #entries))
 end
+
+-- The KOReader theme has the pages and notebooks in KOReader's own list.
+require("ink/ui/skin").stockVariants(InkAwayView, "ink/ui/stock/lists", { "chooseLinkTarget" })
 
 return InkAwayView
