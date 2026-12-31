@@ -60,6 +60,11 @@ local FAMILY_LABEL = {
 local SWATCH = { black = "000000", grey = "909090", brown = "8b4513", red = "d82020", orange = "f08000",
     yellow = "f0d000", green = "20a030", teal = "00a0a0", blue = "2050e0", purple = "8030c0", pink = "f060b0" }
 
+-- A colour "rrggbb" as { r, g, b }.
+local function rgbOf(hex)
+    return { tonumber(hex:sub(1, 2), 16), tonumber(hex:sub(3, 4), 16), tonumber(hex:sub(5, 6), 16) }
+end
+
 -- How light a colour "rrggbb" looks.
 local function lightness(hex)
     return 0.299 * tonumber(hex:sub(1, 2), 16) + 0.587 * tonumber(hex:sub(3, 4), 16)
@@ -149,6 +154,11 @@ local Browser = Base:extend{
     noted = nil,       -- only highlights with a note
     page = 1,
     no_hold_tap = true,
+    -- (what the KOReader theme's list says the same way, see ink/ui/stock/annotations.lua)
+    KIND_LABEL = KIND_LABEL,
+    FAMILY_LABEL = FAMILY_LABEL,
+    isPassage = isPassage,
+    rgbOf = rgbOf,
 }
 
 -- Ink Away's own sheets (lists, questions, a line to type), as the quick menu
@@ -454,6 +464,7 @@ local function authorsOf(src)
     a = a:gsub("%s*\n%s*", ", "):gsub("^%s+", ""):gsub("%s+$", "")
     return a ~= "" and a or nil
 end
+Browser.authorsOf = authorsOf
 
 function Browser:title()
     if self.scope == "all" then return _("Annotations"), nil end
@@ -521,10 +532,7 @@ function Browser:drawList(bb, x, y, keeps)
         cy = cy + b.h
     end
     if self.pending > 0 then
-        local msg = self._filling and _("Finding the rest of this book's annotations\u{2026}")
-            or (self.scope == "all" and _("Some books have ink not listed yet. Open them once to list it.")
-                or _("Some of this book's ink is not listed yet. Open the book once to list it."))
-        Look.text(bb, msg, x + sw / 2, y + sh - S(70), 13, Look.MUTED, { align = "center", max_w = sw - 2 * pad })
+        Look.text(bb, self:waitingText(), x + sw / 2, y + sh - S(70), 13, Look.MUTED, { align = "center", max_w = sw - 2 * pad })
     end
     self:pager(bb, x, y + sh - S(52), self.page, #screens, function(dir) self:turn(dir) end)
 end
@@ -658,8 +666,7 @@ function Browser:drawCard(bb, x, y, g, e, keeps, row_h)
     for i = 1, n_dots do
         local c = dots[n_dots - i + 1]   -- (right to left, so the first is leftmost)
         local cx = x + w - Z(14) - more_w - (i - 1) * Z(16)
-        local rgb = { tonumber(c:sub(1, 2), 16), tonumber(c:sub(3, 4), 16), tonumber(c:sub(5, 6), 16) }
-        local col = Look.colour(rgb)
+        local col = Look.colour(rgbOf(c))
         Look.disc(bb, cx, ty, Z(6), col.fill, col.chromatic)
         if col.chromatic then Look.keepDisc(keeps, cx, ty, Z(6)) end
     end
@@ -898,8 +905,7 @@ end
 
 -- How highlight `e` is lit: { drawer, lit (its colour, lighter), ink }.
 function Browser:passageLook(e)
-    local rgb = e.rgb or (e.cols and e.cols[1] and { tonumber(e.cols[1]:sub(1, 2), 16),
-        tonumber(e.cols[1]:sub(3, 4), 16), tonumber(e.cols[1]:sub(5, 6), 16) }) or { 255, 255, 51 }
+    local rgb = e.rgb or (e.cols and e.cols[1] and rgbOf(e.cols[1])) or { 255, 255, 51 }
     local ink = Look.colour(rgb)
     -- (the colour itself, as in the book; on a grey screen a light grey, so the words read)
     local lit = ink.chromatic and ink or { fill = Blitbuffer.Color8(0xCC), chromatic = false }
@@ -926,8 +932,18 @@ function Browser:paintLit(bb, x, y, text, w, lh, pt, look, keeps)
     end
 end
 
+-- Are the ink's previews over a picture of the page?
+function Browser:cropsShown() return setting(CROPS_KEY) and true or false end
+
+-- Show them so, or the ink only.
+function Browser:setCrops(on)
+    G_reader_settings:saveSetting(CROPS_KEY, on or nil)
+    self:freeThumbs()
+    self:refresh()
+end
+
 function Browser:thumbOf(e, w, h)
-    local crop = setting(CROPS_KEY) and true or false
+    local crop = self:cropsShown()
     local dark = Theme.dark() and not Skin.themed()   -- (that one shows paper as it is)
     local key = tostring(e) .. "|" .. w .. "|" .. h .. "|" .. tostring(crop) .. tostring(dark)
     local t = self.thumbs[key]
@@ -1117,8 +1133,7 @@ function Browser:colourDot(hex, on, rr, fn, tag)
     local h = S(38)
     return { w = 2 * rr, draw = function(ix, iy)
         local bb, keeps = self._bb, self._keeps
-        local rgb = { tonumber(hex:sub(1, 2), 16), tonumber(hex:sub(3, 4), 16), tonumber(hex:sub(5, 6), 16) }
-        local col = Look.colour(rgb)
+        local col = Look.colour(rgbOf(hex))
         local mx, my = ix + rr, floor(iy + h / 2)
         self:colourMark(bb, mx, my, rr, on, col, keeps)
         self:hit({ x = ix, y = iy, w = 2 * rr, h = h }, fn)
@@ -1220,18 +1235,27 @@ function Browser:chapterMenu()
         function(v) self:setFilter("chapter", v) end)
 end
 
-function Browser:drawEmpty(bb, x, y)
-    local sw, pad = self.sw, self.pad
-    local msg
+-- What the browser says when some of the ink is not listed yet.
+function Browser:waitingText()
+    return self._filling and _("Finding the rest of this book's annotations\u{2026}")
+        or (self.scope == "all" and _("Some books have ink not listed yet. Open them once to list it.")
+            or _("Some of this book's ink is not listed yet. Open the book once to list it."))
+end
+
+-- What it says when there is nothing to list.
+function Browser:emptyText()
     if self.pending > 0 then
-        msg = self._filling and _("Finding this book's annotations\u{2026}")
+        return self._filling and _("Finding this book's annotations\u{2026}")
             or _("This book's ink is not listed yet. Open the book once to list it.")
     elseif self.scope == "all" then
-        msg = _("No annotations yet. Write on a book's pages with Ink Away's pen, and they show here, book by book.")
-    else
-        msg = _("No annotations in this book yet. Write on its pages with Ink Away's pen, and they show here.")
+        return _("No annotations yet. Write on a book's pages with Ink Away's pen, and they show here, book by book.")
     end
-    Look.textBox(bb, msg, x + pad * 3, y + S(60), sw - 6 * pad, S(160), 17, Look.MUTED, { align = "center" })
+    return _("No annotations in this book yet. Write on its pages with Ink Away's pen, and they show here.")
+end
+
+function Browser:drawEmpty(bb, x, y)
+    local sw, pad = self.sw, self.pad
+    Look.textBox(bb, self:emptyText(), x + pad * 3, y + S(60), sw - 6 * pad, S(160), 17, Look.MUTED, { align = "center" })
     local icon = self:iconMask("pen", S(64))
     if icon then
         Look.stamp(bb, icon, x + floor((sw - icon:getWidth()) / 2), y + S(230), Look.SOFT)
@@ -1336,7 +1360,7 @@ function Browser:viewSheet()
             setting(SIZE_KEY) or "normal", w, choose(SIZE_KEY, "normal")), 14)
         add(host:sheetLabel(_("Card previews"), true), 16)
         add(host:segmentedRow({ { false, _("Ink only") }, { true, _("Ink over the book") } },
-            setting(CROPS_KEY) and true or false, w, choose(CROPS_KEY, false)), 6)
+            self:cropsShown(), w, choose(CROPS_KEY, false)), 6)
         add(host:sheetHint(_("Ink only: just your ink. Opens at once.") .. "\n"
             .. _("Ink over the book: your ink on its page (a small picture kept for each)."), w), 6)
         return g
@@ -1577,13 +1601,18 @@ function Browser:confirmDelete(e)
             if not (ok and done) then
                 require("ink/view").tellAnywhere(_("The annotation could not be deleted."))
             end
-            self.peek = nil
             e.src:reload()
-            self:freeThumbs()
-            self:load()
-            self:refresh()
+            self:deleted()
         end,
     }
+end
+
+-- An annotation was deleted: the list without it.
+function Browser:deleted()
+    self.peek = nil
+    self:freeThumbs()
+    self:load()
+    self:refresh()
 end
 
 ------------------------------------------------------------------------------
@@ -1597,17 +1626,21 @@ function Browser:drawTabs(bb, x, y, keeps)
     for _i, t in ipairs({ { "books", _("Books") }, { "cards", _("All annotations") } }) do
         local w = Look.pillWidth(t[2], 15, S(110))
         local on = self.tab == t[1]
-        self:hit(Look.pill(bb, cx, y, w, h, t[2], on and "accent" or "grey", nil, 15, keeps), function()
-            if self.tab == t[1] then return end
-            self.tab = t[1]
-            self:resetFilters()
-            self:freeThumbs()
-            self:load()
-            self:refresh()
-        end)
+        self:hit(Look.pill(bb, cx, y, w, h, t[2], on and "accent" or "grey", nil, 15, keeps),
+            function() self:showTab(t[1]) end)
         cx = cx + w + S(10)
     end
     return y + h
+end
+
+-- Show a tab of every book: "books" or "cards".
+function Browser:showTab(tab)
+    if self.tab == tab then return end
+    self.tab = tab
+    self:resetFilters()
+    self:freeThumbs()
+    self:load()
+    self:refresh()
 end
 
 -- The books with annotations: the open one first, then the most recently written in.
@@ -1634,24 +1667,34 @@ function Browser:booksShown()
     return (v == "ink" or v == "highlights") and v or "all"
 end
 
--- The Books tab's choice: every book, those with ink, those with highlights
--- (shown when some books have one and not the other). Returns the bottom.
-function Browser:drawBooksChoice(bb, x, y, keeps)
+-- The Books tab's choices, { key, name, how many }: every book, those with ink, those
+-- with highlights. None when every book has both.
+function Browser:booksChoices()
     local n_all, n_ink, n_hl = #self:books("all"), #self:books("ink"), #self:books("highlights")
-    if n_ink == n_all and n_hl == n_all and self:booksShown() == "all" then return y end
+    if n_ink == n_all and n_hl == n_all and self:booksShown() == "all" then return {} end
+    return { { "all", _("All"), n_all }, { "ink", _("With ink"), n_ink }, { "highlights", _("With highlights"), n_hl } }
+end
+
+-- List the books with "all", "ink" or "highlights".
+function Browser:showBooks(which)
+    local G = rawget(_G, "G_reader_settings")
+    if G then G:saveSetting(BOOKS_KEY, which ~= "all" and which or nil) end
+    self.bpage = 1
+    self:refresh()
+end
+
+-- Those choices, drawn. Returns the bottom.
+function Browser:drawBooksChoice(bb, x, y, keeps)
+    local choices = self:booksChoices()
+    if #choices == 0 then return y end
     local h = S(38)
     local cx = x + self.pad
     local cur = self:booksShown()
-    for _i, c in ipairs({ { "all", _("All"), n_all }, { "ink", _("With ink"), n_ink },
-            { "highlights", _("With highlights"), n_hl } }) do
+    for _i, c in ipairs(choices) do
         local label = string.format("%s  %d", c[2], c[3])
         local w = Look.pillWidth(label, 14, S(50))
-        self:hit(Look.pill(bb, cx, y, w, h, label, cur == c[1] and "accent" or "outline", nil, 14, keeps), function()
-            local G = rawget(_G, "G_reader_settings")
-            if G then G:saveSetting(BOOKS_KEY, c[1] ~= "all" and c[1] or nil) end
-            self.bpage = 1
-            self:refresh()
-        end)
+        self:hit(Look.pill(bb, cx, y, w, h, label, cur == c[1] and "accent" or "outline", nil, 14, keeps),
+            function() self:showBooks(c[1]) end)
         self.hits[#self.hits].tag = "books:" .. c[1]
         cx = cx + w + S(8)
     end
@@ -1752,5 +1795,6 @@ function Browser.open(o)
     UIManager:show(b)
     return b
 end
+Skin.stockVariants(Browser, "ink/ui/stock/annotations", { "open" })
 
 return Browser

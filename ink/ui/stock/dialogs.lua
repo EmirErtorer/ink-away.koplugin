@@ -116,14 +116,27 @@ function Dialogs.promptText(self, o)
     dialog:onShowKeyboard()
 end
 
+-- What a line of a list says, without the check mark some lists write before the
+-- chosen one: KOReader's windows put their own.
+local function plain(label) return (label:gsub("^\u{2713} ", "")) end
+
+-- Is one of `items` the chosen one? (Then the others say they are not: a filled
+-- line alone is only the main thing to do.)
+local function choosing(items)
+    for _i, it in ipairs(items) do if it.dark == false then return true end end
+    return false
+end
+
 -- A choice from a list, see InkAwayView:chooseFromList: buttons for a few, KOReader's
 -- list with pages for many.
 local FEW = 10
 function Dialogs.chooseFromList(self, o)
     local field = o.field or "_list"
     self:closeSheet(field)
+    local picked
     local function pick(it)
         return function()
+            picked = true
             self:closeSheet(field)
             if o.on_back then o.on_back() end
             it.cb()
@@ -136,15 +149,20 @@ function Dialogs.chooseFromList(self, o)
     for _i, it in ipairs(o.items) do all[#all + 1] = it end
     for _i, it in ipairs(o.footer or {}) do all[#all + 1] = it end
     if #all > FEW then
-        local list = {}
+        local list, one = {}, choosing(all)
         for i, it in ipairs(all) do
-            list[i] = { text = it.label, bold = it.dark or nil, callback = pick(it) }
+            list[i] = { text = plain(it.label), callback = pick(it) }
+            if one and it.dark then list.current = i end
         end
         local S = require("device").screen
         local menu
         menu = require("ui/widget/menu"):new{ title = o.title, item_table = list, is_popout = true, is_borderless = false,
             width = math.floor(S:getWidth() * 0.9), height = math.floor(S:getHeight() * 0.9),
-            close_callback = function() self:closeSheet(field); back() end }
+            close_callback = function()
+                if picked then return end
+                self:closeSheet(field)
+                back()
+            end }
         local box = require("ui/widget/container/centercontainer"):new{ dimen = S:getSize(), modal = true, menu }
         menu.show_parent = box
         return keep(self, field, box)
@@ -156,7 +174,7 @@ function Dialogs.chooseFromList(self, o)
         end) }
         if o.note or (#o.items == 0 and o.empty) then g[#g + 1] = self:sheetHint(#o.items == 0 and o.empty or o.note, 0) end
         for _i, it in ipairs(all) do
-            g[#g + 1] = Part:new{ kind = "button", text = it.label, on = it.dark and true or false, cb = pick(it) }
+            g[#g + 1] = Part:new{ kind = "button", text = plain(it.label), on = it.dark, cb = pick(it) }
         end
         return g
     end)
@@ -169,7 +187,7 @@ function Dialogs.askNumber(self, o)
     local value = o.value
     local part = require("ink/ui/stock/controls").slider{ label = o.label or "", value = value, min = o.min, max = o.max,
         step = o.step, format = o.format, on_set = function(v) value = v end }
-    local spin = Numbers.window(part, both(o.title, o.note))
+    local spin = Numbers.window(part, o.title, nil, o.note)
     keep(self, field, spin, function() o.on_done(value) end)
 end
 
