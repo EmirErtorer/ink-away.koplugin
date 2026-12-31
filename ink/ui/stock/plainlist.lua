@@ -98,7 +98,7 @@ function PlainList.menu(title, rows)
             end
         end
     end
-    dialog = require("ui/widget/buttondialog"):new{ title = title, title_align = "center", buttons = rows }
+    dialog = require("ui/widget/buttondialog"):new{ modal = true, title = title, title_align = "center", buttons = rows }
     UIManager:show(dialog)
 end
 

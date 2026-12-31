@@ -116,20 +116,17 @@ function Dialogs.promptText(self, o)
     dialog:onShowKeyboard()
 end
 
--- What a line of a list says, without the check mark some lists write before the
--- chosen one: KOReader's windows put their own.
-local function plain(label) return (label:gsub("^\u{2713} ", "")) end
-
--- Is one of `items` the chosen one? (Then the others say they are not: a filled
--- line alone is only the main thing to do.)
-local function choosing(items)
-    for _i, it in ipairs(items) do if it.dark == false then return true end end
-    return false
-end
-
 -- A choice from a list, see InkAwayView:chooseFromList: buttons for a few, KOReader's
 -- list with pages for many.
 local FEW = 10
+
+-- Is it the one in use? It is dark in such a list. (Dark with an icon, it is the main
+-- thing to do instead.)
+local function chosen(it) return it.dark and not it.icon and true or false end
+
+-- What it is called, without a check mark of its own.
+local function name(it) return (it.label:gsub("^\u{2713} ", "")) end
+
 function Dialogs.chooseFromList(self, o)
     local field = o.field or "_list"
     self:closeSheet(field)
@@ -149,17 +146,17 @@ function Dialogs.chooseFromList(self, o)
     for _i, it in ipairs(o.items) do all[#all + 1] = it end
     for _i, it in ipairs(o.footer or {}) do all[#all + 1] = it end
     if #all > FEW then
-        local list, one = {}, choosing(all)
+        local list = {}
         for i, it in ipairs(all) do
-            list[i] = { text = plain(it.label), callback = pick(it) }
-            if one and it.dark then list.current = i end
+            list[i] = { text = name(it), mandatory = chosen(it) and "\u{2713}" or nil, callback = pick(it) }
+            if chosen(it) then list.current = i end
         end
         local S = require("device").screen
         local menu
         menu = require("ui/widget/menu"):new{ title = o.title, item_table = list, is_popout = true, is_borderless = false,
             width = math.floor(S:getWidth() * 0.9), height = math.floor(S:getHeight() * 0.9),
             close_callback = function()
-                if picked then return end
+                if picked then return end   -- (KOReader's list calls this after a choice as well)
                 self:closeSheet(field)
                 back()
             end }
@@ -174,7 +171,7 @@ function Dialogs.chooseFromList(self, o)
         end) }
         if o.note or (#o.items == 0 and o.empty) then g[#g + 1] = self:sheetHint(#o.items == 0 and o.empty or o.note, 0) end
         for _i, it in ipairs(all) do
-            g[#g + 1] = Part:new{ kind = "button", text = plain(it.label), on = it.dark, cb = pick(it) }
+            g[#g + 1] = Part:new{ kind = "button", text = name(it), on = chosen(it), cb = pick(it) }
         end
         return g
     end)
@@ -186,8 +183,8 @@ function Dialogs.askNumber(self, o)
     self:closeSheet(field)
     local value = o.value
     local part = require("ink/ui/stock/controls").slider{ label = o.label or "", value = value, min = o.min, max = o.max,
-        step = o.step, format = o.format, on_set = function(v) value = v end }
-    local spin = Numbers.window(part, o.title, nil, o.note)
+        step = o.step, format = o.format, help = o.note, on_set = function(v) value = v end }
+    local spin = Numbers.window(part, o.title)
     keep(self, field, spin, function() o.on_done(value) end)
 end
 
