@@ -45,9 +45,22 @@ local function walk(w, out)
         return
     end
     if getmetatable(w) == HorizontalGroup then
-        local row = {}
-        for _i, c in ipairs(w) do cells(c, row) end
-        if #row == 1 then out[#out + 1] = row[1] elseif #row > 1 then out[#out + 1] = { row = row } end
+        local row, words, columns = {}, {}, false
+        for _i, c in ipairs(w) do
+            local before = #row
+            cells(c, row)
+            columns = columns or #row > before + 1
+        end
+        local tap = false
+        for _i, c in ipairs(row) do
+            if c.kind == "text" then words[#words + 1] = c.text elseif c.kind ~= "picture" then tap = true end
+        end
+        if #row > 1 and not tap then   -- (a line of words, or lines beside a picture)
+            for _i, c in ipairs(row) do if columns or c.kind == "picture" then out[#out + 1] = c end end
+            if not columns and #words > 0 then
+                out[#out + 1] = Part:new{ kind = "text", text = table.concat(words, " "), bold = row[1].bold }
+            end
+        elseif #row == 1 then out[#out + 1] = row[1] elseif #row > 1 then out[#out + 1] = { row = row } end
         return
     end
     if #w == 0 then
@@ -91,6 +104,13 @@ local function nameChoices(list)
     return out
 end
 
+-- Is `p` something said in passing? A paragraph in grey is, as a hint is.
+local function aside(p)
+    if p.kind == "hint" then return true end
+    local v = p.kind == "text" and not p.bold and p.color and p.color:getColor8().a
+    return v and v >= 0x40 and v < 0xC0
+end
+
 -- An explanation belongs to the control over it: it shows on a long press there.
 local function giveHelp(target, text)
     if target.row then target = target.row[#target.row] end
@@ -105,23 +125,31 @@ function Reading.read(content)
     walk(content, list)
     list = nameChoices(list)
     local model = { intro = {}, pictures = {}, rows = {} }
-    local last
-    for _i, p in ipairs(list) do
+    local last, under   -- the last control, what the heading after it explains
+    local function say(p)
+        model.intro[#model.intro + 1] = p.text
+        if p.bold then model.bold = model.bold or {}; model.bold[#model.intro] = true end
+    end
+    for i, p in ipairs(list) do
         if p.kind == "title" then
             model.title = p
         elseif p.kind == "tabs" then
             model.tabs = p
         elseif p.kind == "picture" then
             model.pictures[#model.pictures + 1] = p.widget
-        elseif p.kind == "hint" then
-            if last then giveHelp(last, p.text) else model.intro[#model.intro + 1] = p.text end
-        elseif p.kind == "text" and not last then
-            model.intro[#model.intro + 1] = p.text
+        elseif not last and (p.kind == "hint" or p.kind == "text") or aside(p) and p.text:find("://", 1, true) then
+            say(p)   -- (an address to type is never hidden)
+        elseif aside(p) then
+            if list[i - 1].kind == "text" then under = p.text else giveHelp(last, p.text) end
         else
             model.rows[#model.rows + 1] = p.row or { p }
-            if p.kind ~= "text" then last = p end
+            if p.kind ~= "text" then
+                last = p
+                if under then giveHelp(p, under); under = nil end
+            end
         end
     end
+    if under then giveHelp(last, under) end
     return model
 end
 

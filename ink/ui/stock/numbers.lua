@@ -53,7 +53,7 @@ local function typeIn(part, title, change)
     local InputDialog = require("ui/widget/inputdialog")
     local function plain(v) return part.edit_text and part.edit_text(v) or Numbers.shown(part, v):match("%-?[%d%.]+") or tostring(v) end
     local dialog
-    dialog = InputDialog:new{ title = title, input = plain(part.value), input_type = "number",
+    dialog = InputDialog:new{ modal = true, title = title, input = plain(part.value), input_type = "number",
         description = string.format("%s\u{2013}%s%s", plain(part.min), plain(part.max), part.unit and (" " .. part.unit) or ""),
         buttons = { {
             { text = _("Cancel"), id = "close", callback = function() UIManager:close(dialog) end },
@@ -77,7 +77,7 @@ function Numbers.window(part, title, change)
     local count = math.floor((part.max - part.min) / part.step + 0.5) + 1
     if not unit and count > MOST then return nil end
     local SpinWidget = require("ui/widget/spinwidget")
-    local o = { title_text = title, width_factor = 0.7, value_hold_step = math.max(1, math.floor(count / 10)) }
+    local o = { modal = true, title_text = title, width_factor = 0.7, value_hold_step = math.max(1, math.floor(count / 10)) }
     if unit then
         local whole = part.step == math.floor(part.step)
         o.value, o.value_min, o.value_max, o.value_step = part.value, part.min, part.max, part.step

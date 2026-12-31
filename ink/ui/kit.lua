@@ -37,7 +37,7 @@ Kit.TextWidget = standIn("ui/widget/textwidget", function(o) return own().Line:n
     return { kind = "text", text = o.text, bold = o.bold }
 end)
 Kit.TextBoxWidget = standIn("ui/widget/textboxwidget", function(o) return own().textBox(o) end, function(o)
-    return { kind = "text", text = o.text, bold = o.bold, w = o.width }
+    return { kind = "text", text = o.text, bold = o.bold, w = o.width, color = o.fgcolor }
 end)
 Kit.IconWidget = standIn("ui/widget/iconwidget", function(o) return own().Icon:new(o) end, function()
     return { kind = "nothing" }   -- (words only)

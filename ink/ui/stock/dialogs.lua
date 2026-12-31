@@ -108,7 +108,7 @@ function Dialogs.promptText(self, o)
     local row = { { text = _("Cancel"), id = "close", callback = cancel } }
     if o.extra then row[#row + 1] = { text = o.extra.text, callback = function() finish(o.extra.callback) end } end
     row[#row + 1] = { text = o.ok_text, is_enter_default = not o.lines, callback = ok }
-    dialog = require("ui/widget/inputdialog"):new{ title = o.title, input = o.input or "", input_hint = o.hint,
+    dialog = require("ui/widget/inputdialog"):new{ modal = true, title = o.title, input = o.input or "", input_hint = o.hint,
         description = o.description, input_type = o.input_type, text_type = o.text_type, allow_newline = o.lines ~= nil,
         text_height = o.lines and require("device").screen:scaleBySize(28) * o.lines or nil, buttons = { row } }
     if o.toggle then switch(dialog, o.toggle, function(v) on = v end) end
@@ -119,6 +119,14 @@ end
 -- A choice from a list, see InkAwayView:chooseFromList: buttons for a few, KOReader's
 -- list with pages for many.
 local FEW = 10
+
+-- Is it the one in use? It is dark in such a list. (Dark with an icon, it is the main
+-- thing to do instead.)
+local function chosen(it) return it.dark and not it.icon and true or false end
+
+-- What it is called, without a check mark of its own.
+local function name(it) return (it.label:gsub("^\u{2713} ", "")) end
+
 function Dialogs.chooseFromList(self, o)
     local field = o.field or "_list"
     self:closeSheet(field)
@@ -138,7 +146,8 @@ function Dialogs.chooseFromList(self, o)
     if #all > FEW then
         local list = {}
         for i, it in ipairs(all) do
-            list[i] = { text = it.label, bold = it.dark or nil, callback = pick(it) }
+            list[i] = { text = name(it), mandatory = chosen(it) and "\u{2713}" or nil, callback = pick(it) }
+            if chosen(it) then list.current = i end
         end
         local S = require("device").screen
         local menu
@@ -156,7 +165,7 @@ function Dialogs.chooseFromList(self, o)
         end) }
         if o.note or (#o.items == 0 and o.empty) then g[#g + 1] = self:sheetHint(#o.items == 0 and o.empty or o.note, 0) end
         for _i, it in ipairs(all) do
-            g[#g + 1] = Part:new{ kind = "button", text = it.label, on = it.dark and true or false, cb = pick(it) }
+            g[#g + 1] = Part:new{ kind = "button", text = name(it), on = chosen(it), cb = pick(it) }
         end
         return g
     end)
@@ -205,7 +214,7 @@ function Dialogs.showProgress(self, o)
         local now = os.time()   -- (an e-ink refresh a second at most)
         if self[field] and shown_at ~= now then
             shown_at = now
-            UIManager:setDirty(self[field], "ui")
+            UIManager:setDirty(self[field], "ui", bar.dimen)
         end
     end
     function handle.close()
@@ -221,7 +230,7 @@ end
 function Dialogs.browseFiles(self, o)
     local start = (o.start and Storage.isDir(o.start)) and o.start or self:homeDir()
     if not o.folders then return self:browseKoreaderFiles(start, o.on_pick, o.accept) end
-    UIManager:show(require("ui/widget/pathchooser"):new{ modal = self.modal, path = start, select_file = false,
+    UIManager:show(require("ui/widget/pathchooser"):new{ modal = true, path = start, select_file = false,
         select_directory = true, onConfirm = function(dir)
             self:uncovered()
             o.on_pick(dir)

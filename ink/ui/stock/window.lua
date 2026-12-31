@@ -8,7 +8,10 @@ with the page turn buttons.
 
 local ButtonDialog = require("ui/widget/buttondialog")
 local Device = require("device")
+local Font = require("ui/font")
 local Geom = require("ui/geometry")
+local ScrollTextWidget = require("ui/widget/scrolltextwidget")
+local Size = require("ui/size")
 local TextBoxWidget = require("ui/widget/textboxwidget")
 local UIManager = require("ui/uimanager")
 local Part = require("ink/ui/stock/part")
@@ -29,14 +32,32 @@ local Window = ButtonDialog:extend{
                           -- rect, `gap` away, instead of in the middle
 }
 
--- The title in bold and under it what the sheet says before its first control.
-local function heading(model)
-    local title = model.title and model.title.text
-    local said = table.concat(model.intro, "\n\n")
-    if not title or title == "" then return said ~= "" and said or nil end
-    if said == "" then return title end
-    if not TextBoxWidget.PTF_HEADER then return title .. "\n\n" .. said end
-    return TextBoxWidget.PTF_HEADER .. TextBoxWidget.PTF_BOLD_START .. title .. TextBoxWidget.PTF_BOLD_END .. "\n\n" .. said
+local Screen = Device.screen
+
+-- `text` in bold, inside a text that marks it so.
+local function bold(text) return TextBoxWidget.PTF_BOLD_START .. text .. TextBoxWidget.PTF_BOLD_END end
+
+-- What the sheet says before its first control, as one text: a line between two
+-- things said, none between the points of a list. nil when it says nothing.
+local function said(model)
+    local text
+    for i, line in ipairs(model.intro) do
+        local sep = line:sub(1, 3) == "\u{2022}" and "\n" or "\n\n"
+        if model.bold and model.bold[i] then line = bold(line) end
+        text = text and text .. sep .. line or line
+    end
+    return text
+end
+
+-- About how high `text` is, `width` wide in KOReader's face for a window.
+local function roughHeight(text, width, face)
+    local per_line, lines = math.max(1, width / (face.size * 0.52)), 0
+    for line in (text .. "\n"):gmatch("([^\n]*)\n") do
+        local _s, letters = line:gsub("[^\128-\191]", "")
+        local _t, wide = line:gsub("[\227-\237]", "")   -- (Chinese, Japanese, Korean)
+        lines = lines + math.max(1, math.ceil((letters + wide) / per_line))
+    end
+    return lines * face.size * 1.3
 end
 
 -- Build the sheet's content and take from it what the window shows.
@@ -48,17 +69,45 @@ function Window:read()
     IconMenu.building = nil
     local model = Reading.read(content)
     self.model = model
-    self.title = heading(model)
     self.buttons = self:guarded(Rows.make(model, self))
-    self._added_widgets = nil
-    if #model.pictures > 0 then
-        self._added_widgets = {}
-        for i, w in ipairs(model.pictures) do
-            w.not_focusable = true
-            self._added_widgets[i] = w
+    self:head(model)
+    self.layout = nil
+end
+
+-- The sizes of what a window says: KOReader's own, and smaller ones for a long text.
+local SIZES = { 24, 20, 18, 16 }
+
+-- What stands over the buttons: the title in bold with what the sheet says under it,
+-- then its pictures. A text that leaves no room for the buttons is made smaller, as
+-- KOReader's messages are, and scrolls when that is not enough.
+function Window:head(model)
+    local title, text, over = model.title and model.title.text, said(model), {}
+    if title == "" then title = nil end
+    for i, w in ipairs(model.pictures) do over[i] = w end
+    if text then
+        local width = math.floor(math.min(Screen:getWidth(), Screen:getHeight()) * (self.width_factor or 0.9))
+            - 2 * (Size.border.window + Size.padding.button + self.info_padding + self.info_margin)
+        local room = 0.95 * (Screen:getHeight() - (math.min(#self.buttons, 5) + 0.5) * Screen:scaleBySize(50))
+        for _i, w in ipairs(over) do room = room - w:getSize().h end
+        local fits
+        for _i, size in ipairs(SIZES) do
+            self.info_face = Font:getFace("infofont", size)
+            fits = roughHeight((title or "") .. "\n\n" .. text, width, self.info_face) <= room
+            if fits then break end
+        end
+        local header = (title or model.bold) and TextBoxWidget.PTF_HEADER or ""
+        if fits then
+            title = header .. (title and bold(title) .. "\n\n" or "") .. text
+        else
+            title = title and header .. bold(title)
+            self.info_face = Font:getFace("infofont", 20)
+            table.insert(over, 1, ScrollTextWidget:new{ text = header .. text, face = self.info_face, width = width,
+                height = math.floor(room * 0.85), dialog = self })
         end
     end
-    self.layout = nil
+    self.title = title
+    for _i, w in ipairs(over) do w.not_focusable = true end
+    self._added_widgets = #over > 0 and over or nil
 end
 
 -- KOReader's button paints its check mark again after its callback. Once that
@@ -72,7 +121,7 @@ function Window:guarded(rows)
             b.callback = function()
                 local built, button = self.built, self.buttontable and self.buttontable.button_by_id[b.id]
                 cb()
-                if button and (self.gone or built ~= self.built) then button.no_refresh_checkmark = true end
+                if button and (self.gone or built ~= self.built) then button.checked_func = nil end
             end
         end
     end
@@ -92,7 +141,7 @@ function Window:init()
         end
     end
     self:read()
-    ButtonDialog.init(self)
+    self:layOut()
     if Device:hasKeys() then
         local g = Device.input.group
         if self.keep_open then self.key_events.Close = { { g.Back } } end
@@ -101,18 +150,40 @@ function Window:init()
     end
 end
 
+-- KOReader's window from what was read. (Before August 2025 it had no place for
+-- widgets over its buttons: they are put there afterwards.)
+function Window:layOut()
+    ButtonDialog.init(self)
+    if ButtonDialog.addWidget then return end
+    local group = self.movable[1][1]
+    for i, w in ipairs(self._added_widgets or {}) do table.insert(group, 1 + i, w) end
+end
+
+-- What moves the focus with the arrow keys: the window, or in an older KOReader its
+-- table of buttons.
+function Window:focuser() return self.moveFocusTo and self or self.buttontable end
+
 -- Build it again in place, after a control changed something.
 function Window:rebuild()
     if self.gone then return end
     local before = self.movable:getSize()
     local moved = self.movable:getMovedOffset()
     local scrolled = self:getScrolledOffset()
+    local focus = self:focuser()
+    local x, y = focus.selected and focus.selected.x, focus.selected and focus.selected.y
+    local item = x and focus.layout and focus.layout[y] and focus.layout[y][x]
+    local shown = item and item.frame and item.frame.invert
     self:free()
     self.cropping_widget = nil
     self:read()
-    ButtonDialog.init(self)
+    self:layOut()
     if moved then self.movable:setMovedOffset(moved) end
     if scrolled then self:setScrolledOffset(scrolled) end
+    if shown then   -- (the arrow keys were in use: they go on from there)
+        focus = self:focuser()
+        y = math.min(y, #focus.layout)
+        focus:moveFocusTo(math.min(x, #focus.layout[y]), y)
+    end
     local now = self.movable:getSize()
     if now.w == before.w and now.h == before.h then
         self.movable._anchor_ensured = true   -- (it stays where it is)

@@ -35,14 +35,17 @@ function Rows.openChoices(part, change)
     local dialog
     local rows = {}
     for i, o in ipairs(part.options) do
-        rows[i] = { { text = o[2], no_refresh_checkmark = true,
-            checked_func = function() return o[1] == part.current end,
+        rows[i] = { { text = o[2], id = i, checked_func = function() return o[1] == part.current end,
             callback = function()
+                -- (KOReader's button would paint its check mark again, over what is there then)
+                dialog.buttontable.button_by_id[i].checked_func = nil
                 UIManager:close(dialog)
                 change(function() part.current = o[1]; part.onpick(o[1]) end)
             end } }
     end
-    dialog = ButtonDialog:new{ title = part.label, title_align = "center", buttons = rows, width_factor = 0.7 }
+    dialog = ButtonDialog:new{ modal = true, title = part.label, title_align = "center", buttons = rows, width_factor = 0.7,
+        -- (without KOReader's flash: it would take the sheet under it along)
+        onCloseWidget = function(w) UIManager:setDirty(nil, "ui", w.movable.dimen) end }
     UIManager:show(dialog)
 end
 
@@ -142,8 +145,9 @@ function Rows.make(model, sheet)
                 local fn = make[p.kind]
                 if fn then
                     local b = fn(p, sheet, pick)
-                    if p.help and not b.hold_callback then
-                        b.hold_callback = function() Rows.explain(p.help) end
+                    local help = p.help or not p.list and p.notes and table.concat(p.notes, "\n")
+                    if help and help ~= "" and not b.hold_callback then
+                        b.hold_callback = function() Rows.explain(help) end
                     end
                     row[#row + 1] = b
                 end

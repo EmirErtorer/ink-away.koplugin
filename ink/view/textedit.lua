@@ -159,7 +159,8 @@ function InkAwayView:textEditButtons()
         -- the accent
         local face = Font:getFace("cfont", 15)
         local fw = TextWidget:new{ text = _("Format"), face = face, bold = true, kind = "label", fgcolor = Blitbuffer.COLOR_BLACK }
-        local dw = TextWidget:new{ text = _("Done"), face = face, bold = true, kind = "label", fgcolor = Accent.get().text }
+        local dw = TextWidget:new{ text = _("Done"), face = face, bold = true, kind = "label",
+            fgcolor = Skin.stock() and Blitbuffer.COLOR_BLACK or Accent.get().text }
         local fs, ds = fw:getSize(), dw:getSize()
         local hpad = Screen:scaleBySize(16)
         local h = math.max(Screen:scaleBySize(34), math.max(fs.h, ds.h) + Screen:scaleBySize(12))
@@ -969,13 +970,22 @@ function InkAwayView:paintTextOverlay(bb, x, y)
     local m = self._text_btn_metrics
     local function drawBtn(rr, label)
         local bx, by = rr.x + x, rr.y + y
-        if rr.dark then Accent.paintRounded(bb, bx, by, rr.w, rr.h, m.radius)
-        else Kit.box(bb, bx, by, rr.w, rr.h, TILE_BG, m.radius) end
+        self:paintTextButton(bb, bx, by, rr)
         local sz = label:getSize()
         label:paintTo(bb, math.floor(bx + (rr.w - sz.w) / 2), math.floor(by + (rr.h - sz.h) / 2))
     end
     drawBtn(btns.format, m.fw)
     drawBtn(btns.done, m.dw)
 end
+
+-- The face of Format or Done (`rr` as textEditButtons gives it), its word drawn after.
+function InkAwayView:paintTextButton(bb, x, y, rr)
+    local radius = self._text_btn_metrics.radius
+    if rr.dark then Accent.paintRounded(bb, x, y, rr.w, rr.h, radius)
+    else Kit.box(bb, x, y, rr.w, rr.h, TILE_BG, radius) end
+end
+
+-- What the KOReader theme draws its own way.
+Skin.stockVariants(InkAwayView, "ink/ui/stock/chrome", { "paintTextButton" })
 
 return InkAwayView

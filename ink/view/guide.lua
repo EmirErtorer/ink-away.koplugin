@@ -210,4 +210,7 @@ function InkAwayView:buildGuide()
     return content
 end
 
+-- What the KOReader theme shows its own way.
+require("ink/ui/skin").stockVariants(InkAwayView, "ink/ui/stock/guide", { "guideTile", "guideCard" })
+
 return InkAwayView

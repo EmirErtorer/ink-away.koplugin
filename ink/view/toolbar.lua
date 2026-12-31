@@ -851,5 +851,6 @@ end
 -- What another theme draws its own way.
 Skin.variants(InkAwayView, "ink/ui/cyber/chrome", { "drawActiveToolPill", "drawToolbarIcons", "stampFab", "drawVbarTab",
     "drawPanFab", "drawBackFab", "drawPenStrip" })
+Skin.stockVariants(InkAwayView, "ink/ui/stock/chrome", { "stampFab", "drawVbarTab", "drawPanFab", "drawBackFab", "drawPenStrip" })
 
 return InkAwayView
