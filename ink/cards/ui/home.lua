@@ -109,7 +109,7 @@ end
 function Home:draw(bb, x, y, keeps)
     local sw, sh, pad = self.sw, self.sh, self.pad
     self:topBar(bb, x, y, _("Cards"), {
-        { "+ " .. _("Deck"), function() self.host:cardsNewDeckPrompt(function() self:load(); self:refresh() end) end },
+        { "+ " .. _("Deck"), function() self:newDeck() end },
         { nil, function() self.host:cardsGuide() end, icon = "contents" },
     }, nil, keeps)
     local cy = y + self.top_h + pad
@@ -164,7 +164,7 @@ function Home:draw(bb, x, y, keeps)
             end
         end
         self:hit({ x = tx, y = ty, w = cell_w, h = cell_h }, function() self.host:openCardsDeck(d.path, self) end,
-            function() self.host:cardsDeckMenu(d.path, function() self:load(); self:refresh() end, self) end)
+            function() self.host:cardsDeckMenu(d.path, function() self:reload() end, self) end)
     end
     self:pager(bb, x, y + sh - S(52), self.page, pages, function(dir)
         self.page = self.page + dir
@@ -195,17 +195,9 @@ function Home:drawToday(bb, x, y, keeps)
     local bw = Look.text(bb, big, lx, y + S(48), 44, Look.BLACK, { bold = true })
     Look.text(bb, t.due == 1 and _("card to review today") or _("cards to review today"), lx + bw + S(12), y + S(48), 16,
         Look.MUTED, { max_w = w - bw - S(260) })
-    local parts = {}
-    if t.new > 0 then parts[#parts + 1] = string.format(_("%d new"), t.new) end
-    if t.learn > 0 then parts[#parts + 1] = string.format(_("%d learning"), t.learn) end
-    if t.review > 0 then parts[#parts + 1] = string.format(_("%d to review"), t.review) end
-    local line = #parts > 0 and table.concat(parts, "  \u{00B7}  ") or _("All caught up")
-    Look.text(bb, line, lx, y + S(92), 15, Look.BLACK, { max_w = w - S(260) })
+    Look.text(bb, self:madeOf(), lx, y + S(92), 15, Look.BLACK, { max_w = w - S(260) })
     -- the streak, and the last seven days as bars
-    local streak = Log.streak(now)
-    local sline = streak > 0 and string.format(streak == 1 and _("%d day in a row") or _("%d days in a row"), streak)
-        or _("Start a streak today")
-    Look.text(bb, sline, lx, y + S(132), 14, Look.MUTED, { max_w = floor(w * 0.45) })
+    Look.text(bb, Home.streakText(now), lx, y + S(132), 14, Look.MUTED, { max_w = floor(w * 0.45) })
     local days = Log.lastDays(7, now)
     local most = 1
     for _i, dd in ipairs(days) do most = max(most, dd.n) end
@@ -228,14 +220,57 @@ function Home:drawToday(bb, x, y, keeps)
     local rh = S(52)
     local rx, ry = px + w - S(24) - rw, y + S(26)
     if t.due > 0 then
-        self:hit(Look.pill(bb, rx, ry, rw, rh, _("Review all"), "accent", nil, 17, keeps),
-            function() self.host:cardsStartReview(nil, { from = self }) end)
+        self:hit(Look.pill(bb, rx, ry, rw, rh, _("Review all"), "accent", nil, 17, keeps), function() self:review() end)
     else
-        self:hit(Look.pill(bb, rx, ry, rw, rh, _("Study ahead"), "grey", nil, 17), function()
-            self.host:cardsStartReview(nil, { from = self, cram = true })
-        end)
+        self:hit(Look.pill(bb, rx, ry, rw, rh, _("Study ahead"), "grey", nil, 17), function() self:review() end)
     end
     return y + h
+end
+
+-- What today's cards are, in words: "5 new, 3 learning, 7 to review".
+function Home:madeOf()
+    local t = self.total
+    local parts = {}
+    if t.new > 0 then parts[#parts + 1] = string.format(_("%d new"), t.new) end
+    if t.learn > 0 then parts[#parts + 1] = string.format(_("%d learning"), t.learn) end
+    if t.review > 0 then parts[#parts + 1] = string.format(_("%d to review"), t.review) end
+    return #parts > 0 and table.concat(parts, "  \u{00B7}  ") or _("All caught up")
+end
+
+-- The days in a row with a review, in words.
+function Home.streakText(now)
+    local streak = Log.streak(now)
+    return streak > 0 and string.format(streak == 1 and _("%d day in a row") or _("%d days in a row"), streak)
+        or _("Start a streak today")
+end
+
+-- Review every deck's due cards or, with none due, study them all.
+function Home:review()
+    self.host:cardsStartReview(nil, { from = self, cram = self.total.due == 0 or nil })
+end
+
+-- A new deck, named first.
+function Home:newDeck()
+    self.host:cardsNewDeckPrompt(function() self:reload() end)
+end
+
+-- The choices of which decks are listed: { label, key }: all, those with something
+-- due, then each folder.
+function Home:filters()
+    local out = {
+        { label = string.format("%s  %d", _("All decks"), self.total.decks), key = "all" },
+        { label = string.format("%s  %d", _("Due"), self:countDue()), key = "due" },
+    }
+    for _i, f in ipairs(self.folders) do out[#out + 1] = { label = f, key = f } end
+    return out
+end
+
+-- List the decks of choice `key`.
+function Home:choose(key)
+    self.filter = key
+    self.page = 1
+    self:freeThumbs()
+    self:refresh()
 end
 
 -- The collection chips: All decks, Due, then each folder; those that do not
@@ -243,11 +278,7 @@ end
 function Home:drawChips(bb, x, y, keeps)
     local pad = self.pad
     local h = S(38)
-    local chips = {
-        { label = string.format("%s  %d", _("All decks"), self.total.decks), key = "all" },
-        { label = string.format("%s  %d", _("Due"), self:countDue()), key = "due" },
-    }
-    for _i, f in ipairs(self.folders) do chips[#chips + 1] = { label = f, key = f } end
+    local chips = self:filters()
     local cx = x + pad
     local room = x + self.sw - pad
     local more_w = Look.pillWidth(_("More\u{2026}"), 14, S(70))
@@ -265,7 +296,7 @@ function Home:drawChips(bb, x, y, keeps)
         end
         local on = c.key == self.filter
         local r = Look.pill(bb, cx, y, w, h, c.label, on and "accent" or "outline", nil, 14, keeps)
-        self:hit(r, function() self.filter = c.key; self.page = 1; self:freeThumbs(); self:refresh() end)
+        self:hit(r, function() self:choose(c.key) end)
         cx = cx + w + S(8)
     end
     return y + h
@@ -279,12 +310,12 @@ end
 
 -- The folders that did not fit, in a list.
 function Home:chooseFolder(chips)
-    self.host:cardsPickFrom(_("Collections"), chips, function(c)
-        self.filter = c.key
-        self.page = 1
-        self:freeThumbs()
-        self:refresh()
-    end)
+    self.host:cardsPickFrom(_("Collections"), chips, function(c) self:choose(c.key) end)
+end
+
+-- How to start, with no deck yet.
+function Home.howText()
+    return _("Lasso some writing on any page and choose Make card. Or start a deck and write cards on flashcard paper: the question on the top half, the answer below. In a book, select a passage and choose Flashcard.")
 end
 
 -- No deck yet: a stack of blank cards and how to start.
@@ -298,12 +329,10 @@ function Home:drawEmpty(bb, x, y, keeps)
     local ty = sy + h + S(40)
     Look.text(bb, _("No flashcards yet"), x + sw / 2, ty, 22, Look.BLACK, { align = "center", bold = true })
     local tw = floor(sw * 0.8)
-    local th = Look.textBox(bb,
-        _("Lasso some writing on any page and choose Make card. Or start a deck and write cards on flashcard paper: the question on the top half, the answer below. In a book, select a passage and choose Flashcard."),
-        x + floor((sw - tw) / 2), ty + S(28), tw, S(160), 15, Look.MUTED, { align = "center" })
+    local th = Look.textBox(bb, Home.howText(), x + floor((sw - tw) / 2), ty + S(28), tw, S(160), 15, Look.MUTED, { align = "center" })
     local bw = Look.pillWidth(_("New deck"), 17, S(180))
     self:hit(Look.pill(bb, x + floor((sw - bw) / 2), ty + S(40) + th, bw, S(52), _("New deck"), "accent", nil, 17, keeps),
-        function() self.host:cardsNewDeckPrompt(function() self:load(); self:refresh() end) end)
+        function() self:newDeck() end)
 end
 
 function Home:onSwipe(dir)

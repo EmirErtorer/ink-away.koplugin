@@ -209,12 +209,7 @@ function DeckView:draw(bb, x, y, keeps)
     local per_row = wide and 4 or 2
     local tw = floor((gw - (per_row - 1) * tile_gap) / per_row)
     local th = wide and floor(stack_h * 0.42) or floor((stack_h - tile_gap) / 2)
-    local stats = {
-        { self.counts.fresh, _("New") },
-        { self.counts.learn, _("Learning") },
-        { self.counts.review, _("To review") },
-        { self.counts.mature, _("Known well") },
-    }
+    local stats = self:numbers()
     for i, st in ipairs(stats) do
         local col, row = (i - 1) % per_row, floor((i - 1) / per_row)
         local tx, ty = gx + col * (tw + tile_gap), cy + row * (th + tile_gap)
@@ -225,13 +220,9 @@ function DeckView:draw(bb, x, y, keeps)
     if wide then self:drawForecast(bb, gx, cy + th + S(10), gw, keeps) end
     cy = cy + stack_h + S(16)
     -- remembered, and the week ahead
-    local Log = require("ink/cards/log")
-    local ret = Log.retention(30)
-    local note = {}
-    if ret then note[#note + 1] = string.format(_("Remembered %d%% of reviews (30 days)"), floor(ret * 100 + 0.5)) end
-    if self.counts.paused > 0 then note[#note + 1] = string.format(_("%d paused"), self.counts.paused) end
-    if #note > 0 then
-        Look.text(bb, table.concat(note, "  \u{00B7}  "), x + pad, cy + S(8), 14, Look.MUTED, { max_w = sw - 2 * pad })
+    local note = self:noteText()
+    if note then
+        Look.text(bb, note, x + pad, cy + S(8), 14, Look.MUTED, { max_w = sw - 2 * pad })
         cy = cy + S(24)
     end
     if not wide then cy = self:drawForecast(bb, x + pad, cy, sw - 2 * pad, keeps) + S(14) end
@@ -242,23 +233,19 @@ function DeckView:draw(bb, x, y, keeps)
     local due = self.counts.due
     if due > 0 then
         self:hit(self:iconPill(bb, x + pad, cy, rw, bh, "refresh", string.format(_("Review %d"), due), "accent", 17, keeps),
-            function() self.host:cardsStartReview({ self.path }, { from = self }) end)
+            function() self:review() end)
     else
-        self:hit(self:iconPill(bb, x + pad, cy, rw, bh, "check", _("All done today"), "grey", 16), function()
-            self.host:showNotice(self.counts.next and _("Nothing is due. Study all goes through every card anyway.")
-                or _("Nothing is due."))
-        end)
+        self:hit(self:iconPill(bb, x + pad, cy, rw, bh, "check", _("All done today"), "grey", 16),
+            function() self:review() end)
     end
-    self:hit(self:iconPill(bb, x + pad + rw + S(10), cy, ow, bh, "overview", _("Study all"), "outline", 16), function()
-        self.host:cardsStartReview({ self.path }, { from = self, cram = true })
-    end)
+    self:hit(self:iconPill(bb, x + pad + rw + S(10), cy, ow, bh, "overview", _("Study all"), "outline", 16),
+        function() self:review(true) end)
     self:hit(self:iconPill(bb, x + pad + rw + ow + S(20), cy, ow, bh, "addcard", _("Card"), "outline", 16), function()
         self.host:cardsWriteNew(self.path)
     end)
     cy = cy + bh + S(16)
     -- the filters
-    local chips = { { "all", _("All") }, { "due", _("Due") }, { "new", _("New") }, { "paused", _("Paused") },
-        { "hard", _("Struggling") } }
+    local chips = DeckView.filters()
     local cx = x + pad
     for _i, ch in ipairs(chips) do
         local w = Look.pillWidth(ch[2], 14, S(56))
@@ -310,6 +297,40 @@ function DeckView:draw(bb, x, y, keeps)
         self:freeThumbs()
         self:refresh()
     end)
+end
+
+-- What the deck holds: { how many, name } for each state.
+function DeckView:numbers()
+    return {
+        { self.counts.fresh, _("New") },
+        { self.counts.learn, _("Learning") },
+        { self.counts.review, _("To review") },
+        { self.counts.mature, _("Known well") },
+    }
+end
+
+-- How much was remembered lately and how many cards are paused, in words, or nil.
+function DeckView:noteText()
+    local ret = require("ink/cards/log").retention(30)
+    local note = {}
+    if ret then note[#note + 1] = string.format(_("Remembered %d%% of reviews (30 days)"), floor(ret * 100 + 0.5)) end
+    if self.counts.paused > 0 then note[#note + 1] = string.format(_("%d paused"), self.counts.paused) end
+    return #note > 0 and table.concat(note, "  \u{00B7}  ") or nil
+end
+
+-- The choices of which cards are listed: { key, name }.
+function DeckView.filters()
+    return { { "all", _("All") }, { "due", _("Due") }, { "new", _("New") }, { "paused", _("Paused") },
+        { "hard", _("Struggling") } }
+end
+
+-- Review what is due (or say that nothing is), or with `all` study every card.
+function DeckView:review(all)
+    if all or self.counts.due > 0 then
+        return self.host:cardsStartReview({ self.path }, { from = self, cram = all })
+    end
+    self.host:showNotice(self.counts.next and _("Nothing is due. Study all goes through every card anyway.")
+        or _("Nothing is due."))
 end
 
 -- The reviews of the next seven days as bars, today first. Returns where it ends.
@@ -386,6 +407,18 @@ function DeckView:drawPreview(bb, x, y, keeps)
     local gap = S(10)
     local bw = floor((sw - 2 * pad - (cols - 1) * gap) / cols)
     local bh = S(52)
+    for i, a in ipairs(self:cardActions(c)) do
+        local col, row = (i - 1) % cols, floor((i - 1) / cols)
+        local r = Look.pill(bb, x + pad + col * (bw + gap), by + row * (bh + gap), bw, bh, a[1],
+            i == 1 and "accent" or "outline", nil, 15, keeps)
+        self:hit(r, a[2])
+    end
+end
+
+-- What can be done with the card shown whole: { name, what it does }.
+function DeckView:cardActions(c)
+    local page = c.page
+    local card = type(page.card) == "table" and page.card or {}
     local acts = {
         { _("Edit"), function() self.host:cardsEdit(self.path, page.id) end },
         { card.sus and _("Resume") or _("Pause"), function()
@@ -400,12 +433,7 @@ function DeckView:drawPreview(bb, x, y, keeps)
             self.host:cardsDeleteAsk(self.doc, page, function() self.preview = nil; self:afterChange() end) end },
     }
     if card.kind == "cover" or card.hid then table.remove(acts, 4) end
-    for i, a in ipairs(acts) do
-        local col, row = (i - 1) % cols, floor((i - 1) / cols)
-        local r = Look.pill(bb, x + pad + col * (bw + gap), by + row * (bh + gap), bw, bh, a[1],
-            i == 1 and "accent" or "outline", nil, 15, keeps)
-        self:hit(r, a[2])
-    end
+    return acts
 end
 
 -- After the deck's menu: `p` its new path, or false when it was deleted.

@@ -24,6 +24,7 @@ local Look = require("ink/cards/look")
 local Make = require("ink/cards/make")
 local Notebook = require("ink/notebook")
 local Project = require("ink/project")
+local Skin = require("ink/ui/skin")
 local Storage = require("ink/storage")
 local Store = require("ink/cards/store")
 
@@ -467,17 +468,22 @@ function InkAwayView:cardsLeave()
     UIManager:nextTick(function() self:closeCanvas() end)
 end
 
+-- The class of a Cards screen: "home", "deckview", "review" or "cover".
+local function screenClass(name)
+    return require((Skin.stock() and "ink/ui/stock/cards_" or "ink/cards/ui/") .. name)
+end
+
 -- Cards: the home of the decks. o.deck opens that deck over it.
 function InkAwayView:openCards(o)
     o = o or {}
-    local home = self:cardsShow(require("ink/cards/ui/home"):new{ host = self })
+    local home = self:cardsShow(screenClass("home"):new{ host = self })
     if o.deck then self:openCardsDeck(o.deck, home) end
     return home
 end
 
 -- One deck: its cards and numbers, over `parent` (whose counts it updates).
 function InkAwayView:openCardsDeck(path, parent)
-    return self:cardsShow(require("ink/cards/ui/deckview"):new{ host = self, path = path, parent_screen = parent,
+    return self:cardsShow(screenClass("deckview"):new{ host = self, path = path, parent_screen = parent,
         flash_open = false })
 end
 
@@ -512,7 +518,7 @@ function InkAwayView:cardsStartReview(paths, o)
     if paths and #paths == 1 then title = Storage.stem(paths[1])
     else title = o.cram and _("Study ahead") or _("Review") end
     local from = o.from
-    return self:cardsShow(require("ink/cards/ui/review"):new{ host = self, session = session, title = title,
+    return self:cardsShow(screenClass("review"):new{ host = self, session = session, title = title,
         on_close = function() if from and from.reload then pcall(from.reload, from) end end })
 end
 
@@ -651,7 +657,7 @@ function InkAwayView:cardsCoverEdit(path, id, cb, on_cancel)
     local doc = self:cardsDoc(path)
     local page = doc and self:cardsPage(doc, id)
     if not page then return end
-    return self:cardsShow(require("ink/cards/ui/cover"):new{ host = self, doc = doc, page = page,
+    return self:cardsShow(screenClass("cover"):new{ host = self, doc = doc, page = page,
         flash_open = false, on_saved = cb, on_cancel = on_cancel })
 end
 
@@ -781,6 +787,7 @@ function InkAwayView:cardsNewPerDay(path, done)
     local start = tonumber(d.new_per_day) or Deck.NEW_PER_DAY
     self:askNumber{ title = _("New cards a day"), value = start, min = 0, max = 100, step = 5,
         note = _("How many cards this deck starts each day. Cards already started keep coming back."),
+        format = Skin.stock() and function(v) return string.format("%d", v) end or nil,
         on_done = function(v)
             v = math.floor(v + 0.5)
             if v == start then return end
