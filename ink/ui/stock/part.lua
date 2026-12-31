@@ -17,7 +17,7 @@ Part.__index = Part
 -- ink/ui/kit.lua are parts too.)
 Part.building = false
 
--- A part of `kind`: "title", "text", "hint", "button", "choice", "check",
+-- A part of `kind`: "title", "text", "heading", "hint", "button", "choice", "check",
 -- "value", "tabs", "pager", "swatch" or "picture". The other fields of `o` are
 -- what that kind needs (see ink/ui/stock/rows.lua).
 function Part:new(o)

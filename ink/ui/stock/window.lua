@@ -72,7 +72,7 @@ function Window:guarded(rows)
             b.callback = function()
                 local built, button = self.built, self.buttontable and self.buttontable.button_by_id[b.id]
                 cb()
-                if button and (self.gone or built ~= self.built) then button.no_refresh_checkmark = true end
+                if button and (self.gone or built ~= self.built) then button.checked_func = nil end
             end
         end
     end
@@ -92,13 +92,19 @@ function Window:init()
         end
     end
     self:read()
-    ButtonDialog.init(self)
+    self:layOut()
     if Device:hasKeys() then
         local g = Device.input.group
         if self.keep_open then self.key_events.Close = { { g.Back } } end
         if g.PgFwd then self.key_events.WindowPageFwd = { { g.PgFwd } } end
         if g.PgBack then self.key_events.WindowPageBack = { { g.PgBack } } end
     end
+end
+
+-- KOReader's window from what was read, and what its buttons show besides words.
+function Window:layOut()
+    ButtonDialog.init(self)
+    Rows.dress(self.buttons, self.buttontable)
 end
 
 -- Build it again in place, after a control changed something.
@@ -110,7 +116,7 @@ function Window:rebuild()
     self:free()
     self.cropping_widget = nil
     self:read()
-    ButtonDialog.init(self)
+    self:layOut()
     if moved then self.movable:setMovedOffset(moved) end
     if scrolled then self:setScrolledOffset(scrolled) end
     local now = self.movable:getSize()
