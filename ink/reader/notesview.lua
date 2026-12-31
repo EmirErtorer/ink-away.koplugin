@@ -693,10 +693,10 @@ function NotesView:openSplitSheet()
                 false, nil, "menu")), 14)
         if self:docOnly() then
             add(self:actionButton(_("Close split screen"), content_w, function() close(); self:closeCanvas() end,
-                true, nil, "exit"), 10)
+                "main", nil, "exit"), 10)
         else
             add(self:actionButton(_("Show notes in a window"), content_w, function() close(); self:setSplit(nil) end,
-                true, nil, "booknotes"), 10)
+                "main", nil, "booknotes"), 10)
         end
         return g
     end

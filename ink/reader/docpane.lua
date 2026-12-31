@@ -381,7 +381,7 @@ function DocPane:openDocMenu()
                 else
                     self:setSideMode(DocPane.NOTES)
                 end
-            end, true, nil, "exit"))
+            end, "main", nil, "exit"))
         return g
     end
     self:showSheet(field, build, self:docSheetPlace())

@@ -449,7 +449,7 @@ function InkAwayView:showArrivals()
         for k = 1, math.min(#list, 4) do
             local a = list[k]
             add(self:actionButton(#list == 1 and _("Open") or string.format(_("Open %s"), a.name), content_w,
-                function() self:openArrived(a) end, k == 1))
+                function() self:openArrived(a) end, k == 1 and "main"))
             add(VerticalSpan:new{ width = S(8) })
         end
         if #list > 4 then

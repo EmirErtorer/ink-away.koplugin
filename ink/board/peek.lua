@@ -85,7 +85,7 @@ function Peek.open(book, model, id, info)
             add(host:actionButton(host:passageLabel(it), content_w, function()
                 close()
                 book:goToPassage(it.src)
-            end, true, nil, "open"), 12)
+            end, "main", nil, "open"), 12)
         end
         add(host:actionButton(_("Open the board"), content_w, function()
             close()

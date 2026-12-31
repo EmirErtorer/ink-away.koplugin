@@ -381,7 +381,7 @@ function InkAwayView:syncSignInTyped(pending)
         add(self:actionButton(_("Type the code"), content_w, function()
             close()
             self:syncAskCode(pending)
-        end, true, nil, "text"))
+        end, "main", nil, "text"))
         add(vspan(8))
         add(self:sheetHint(_("No camera? Open this address in any browser:") .. "\n" .. pending.url, content_w, 11))
         return g
@@ -507,7 +507,7 @@ function InkAwayView:syncSignInForm(pending)
             add(self:actionButton(_("Enter the details"), content_w, function()
                 close()
                 self:syncAskForm(pending)
-            end, true, nil, "text"))
+            end, "main", nil, "text"))
         end
         if mod.HELP then add(vspan(10)); add(self:sheetHint(mod.HELP, content_w, 13)) end
         return g
