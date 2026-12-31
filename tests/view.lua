@@ -1640,6 +1640,7 @@ do
     ok(rendered == 1 and full == 1, ("refresh: the screen drawn again and refreshed in full (%d, %d)"):format(rendered, full))
     ok(view:runAction("refresh") and full == 2, "refresh: and from the action itself")
     -- and from Settings, which closes first
+    G_reader_settings.data.inkaway_settings_tab = "screen"
     view:openSettings()
     local rb = findButton(view._settings_dialog, "Refresh the screen")
     ok(rb ~= nil, "refresh: Settings has a Refresh the screen button")
@@ -7638,17 +7639,22 @@ do
     view:closeSheet("_settings_dialog")
     UIManager:close(view)
     G_reader_settings.data.inkaway_live_colour = nil
-    -- Settings is four short tabs (three on a grey screen), so it never scrolls
+    -- Settings is four short tabs, so it never scrolls
     G_reader_settings.data.inkaway_settings_tab = nil
     UIManager.reset()
     view = dofile("ink/view.lua"):new{}
     UIManager:show(view)
     view:openSettings()
     local dlg = view._settings_dialog
-    for _i, tab in ipairs({ "Screen", "Colour", "Page", "Files" }) do
-        ok(find(dlg, labelled(tab)) ~= nil, "settings tabs: " .. tab .. " on a colour screen")
+    for _i, tab in ipairs({ "Theme", "Screen", "Page", "Files" }) do
+        ok(find(dlg, labelled(tab)) ~= nil, "settings tabs: " .. tab .. " is there")
     end
-    ok(find(dlg, labelled("Toolbar side")) ~= nil and find(dlg, labelled("Ghosting")) ~= nil, "settings tabs: Screen opens first, with the toolbar and ghosting")
+    for _i, name in ipairs({ "Classic", "Cyber", "Solar", "Theme Color", "Colour while drawing" }) do
+        ok(find(dlg, labelled(name)) ~= nil, "settings tabs: Theme opens first, with " .. name)
+    end
+    pressIn(dlg, "Screen")
+    dlg = view._settings_dialog
+    ok(find(dlg, labelled("Toolbar side")) ~= nil and find(dlg, labelled("Ghosting")) ~= nil, "settings tabs: Screen has the toolbar and ghosting")
     ok(find(dlg, labelled("Symmetry")) == nil and find(dlg, labelled("Theme Color")) == nil, "settings tabs: and not the other tabs' choices")
     ok(find(dlg, labelled("Gestures and pen buttons")) ~= nil, "settings tabs: the gestures and Updates stay on every tab")
     local function tabText(label)
@@ -7669,8 +7675,9 @@ do
     G_reader_settings.data.inkaway_settings_tab = "colour"
     view:openSettings()
     dlg = view._settings_dialog
-    ok(find(dlg, labelled("Colour")) == nil and find(dlg, labelled("Page")) ~= nil, "settings tabs: no Colour tab on a grey screen")
-    ok(find(dlg, labelled("Toolbar side")) ~= nil, "settings tabs: and a remembered Colour tab falls back to Screen")
+    ok(find(dlg, labelled("Solar")) ~= nil, "settings tabs: the themes are offered on a grey screen, first for a tab that is gone")
+    ok(find(dlg, labelled("Theme Color")) == nil and find(dlg, labelled("Colour while drawing")) == nil,
+        "settings tabs: without the choices about colour")
     view:closeSheet("_settings_dialog")
     UIManager:close(view)
     G_reader_settings.data.inkaway_settings_tab = nil

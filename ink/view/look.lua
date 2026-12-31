@@ -1,6 +1,7 @@
 --[[
-How Ink Away looks: the Appearance sheet (the theme, light or dark, and the
-Cyber theme's colours), and what is drawn again when one of them changes.
+How Ink Away looks: the choice of theme, light or dark, the theme's colours and
+Solar's black and white. They are the first tab of Settings and, from a book,
+a sheet of their own. Also what is drawn again when one of them changes.
 Part of InkAwayView (see ink/view.lua).
 ]]
 
@@ -14,6 +15,8 @@ local Blitbuffer = require("ffi/blitbuffer")
 local _ = require("ink/l10n")
 local Accent = require("ink/accent")
 local Color = require("ink/ui/cyber/color")
+local ToggleRow = require("ink/ui/controls").ToggleRow
+local Drawn = require("ink/ui/drawn")
 local Kit = require("ink/ui/kit")
 local Shapes = require("ink/ui/cyber/shapes")
 local Skin = require("ink/ui/skin")
@@ -21,20 +24,18 @@ local Theme = require("ink/ui/theme")
 local Themes = require("ink/ui/themes")
 
 local Screen = Device.screen
-local floor = math.floor
+local floor, max = math.floor, math.max
 local FIELD = "_appearance"
 
 local function S(px) return Screen:scaleBySize(px) end
 local function vspan(px) return VerticalSpan:new{ width = S(px) } end
 
-local NAMES = { classic = _("Classic"), cyber = _("Cyber") }
+local NAMES = { classic = _("Classic"), cyber = _("Cyber"), solar = _("Solar") }
 local SCHEME_NAMES = { mono = _("Mono"), graphite = _("Graphite"), neon = _("Neon"), synthwave = _("Synthwave"),
-    bloodline = _("Bloodline"), terminal = _("Terminal"), amber = _("Amber"), custom = _("Custom") }
+    bloodline = _("Bloodline"), terminal = _("Terminal"), amber = _("Amber"),
+    garden = _("Garden"), peacock = _("Peacock"), rosewood = _("Rosewood"), sepia = _("Sepia"), custom = _("Custom") }
 
 local InkAwayView = {}
-
--- A picture w x h painted by draw(bb, x, y, w, h).
-local function picture(w, h, draw) return require("ink/ui/cyber/sheets").drawn(w, h, draw) end
 
 ------------------------------------------------------------------------------
 -- Changing it
@@ -53,30 +54,30 @@ function InkAwayView:lookChanged(reopen)
     if reopen then reopen(self) end
 end
 
--- Use theme `id` ("classic" or "cyber").
-function InkAwayView:setTheme(id)
+-- Use theme `id` ("classic", "cyber" or "solar"); `reopen` as above.
+function InkAwayView:setTheme(id, reopen)
     if id == Skin.id() then return end
     self:setSetting(Skin.SETTING, id ~= "classic" and id or nil)
-    self:lookChanged(self.openAppearance)
-end
-
--- Use one of the Cyber theme's colour schemes; `reopen` as above.
-function InkAwayView:setScheme(id, reopen)
-    self:setSetting(Skin.SCHEME, id)
     self:lookChanged(reopen)
 end
 
--- Choose colour `which` (Skin.ACCENT or Skin.ACCENT2) of the reader's own scheme
+-- Use one of the colour schemes of the theme in use.
+function InkAwayView:setScheme(id, reopen)
+    self:setSetting(Skin.key("scheme"), id)
+    self:lookChanged(reopen)
+end
+
+-- Choose colour `which` ("accent" or "accent2") of the reader's own scheme
 -- on the colour wheel.
 function InkAwayView:chooseSchemeColour(which, title, reopen)
-    local first = which == Skin.ACCENT
+    local key = Skin.key(which)
     self:closeSheet(FIELD)
     self:closeSheet("_settings_dialog")
     UIManager:show(require("ink/ui/colorpicker"):new{
         title = title,
-        color = self:getSetting(which) or (first and Themes.CUSTOM_ACCENT or Themes.CUSTOM_ACCENT2),
+        color = self:getSetting(key) or Themes.CUSTOM[Skin.id()][which],
         on_pick = function(rgb)
-            self:setSetting(which, { rgb[1], rgb[2], rgb[3] })
+            self:setSetting(key, { rgb[1], rgb[2], rgb[3] })
             self:setScheme("custom", reopen)
         end,
     })
@@ -86,86 +87,128 @@ end
 -- The pieces of the sheet
 ------------------------------------------------------------------------------
 
--- A small picture of theme `id`: a window with a toolbar and a button, in the
+-- A window with a toolbar and two buttons in Cyber's shapes and the colours `p`.
+local function cyberPicture(bb, x, y, w, h, c, p, d)
+    local Sharp, bar, m, u = Shapes.sharp, d.bar, d.m, d.u
+    Shapes.fill(bb, x, y, w, h, c(p.bg))
+    Sharp.chamfer(bb, x + S(2), y + S(2), bar, bar - S(2), S(5), "r", c(p.accent))
+    for i = 1, 4 do Shapes.frame(bb, x + floor(w * (0.16 + 0.19 * i)), y + floor((bar - u) / 2), u, u, S(2), c(p.ink)) end
+    Shapes.fill(bb, x, y + bar, w, S(2), c(p.ink))
+    Shapes.fill(bb, x + m, y + bar + m, floor(w * 0.34), S(5), c(p.ink))
+    Sharp.ticks(bb, x + m + floor(w * 0.4), y + bar + m, w - 2 * m - floor(w * 0.4), S(5), S(6), S(1), c(p.muted))
+    Sharp.chamfer(bb, x + m, d.by, floor(w * 0.42), d.bh, S(6), "rl", c(p.accent))
+    Sharp.chamferFrame(bb, x + w - m - floor(w * 0.36), d.by, floor(w * 0.36), d.bh, S(6), "rl", S(2), c(p.ink))
+end
+
+-- The same in Solar's: leaves for buttons, and a daisy by the title.
+local function solarPicture(bb, x, y, w, h, c, p, d)
+    local Round = require("ink/ui/solar/shapes")
+    local bar, m, u, ink = d.bar, d.m, d.u, c(p.ink)
+    Shapes.fill(bb, x, y, w, h, c(p.bg))
+    Round.chamfer(bb, x + S(2), y + S(2), bar, bar - S(4), S(6), "tb", c(p.accent))
+    for i = 1, 4 do
+        Shapes.ring(bb, x + floor(w * (0.16 + 0.19 * i)) + floor(u / 2), y + floor(bar / 2), floor(u / 2), S(2), ink)
+    end
+    Shapes.fill(bb, x, y + bar, w, S(1), ink)
+    local r = max(S(4), floor(h * 0.09))
+    local fx, fy = x + m + r, y + bar + m + floor(r * 0.7)
+    for i = 0, 5 do
+        local a = math.rad(i * 60)
+        Shapes.dot(bb, fx + floor(math.cos(a) * r * 0.8 + 0.5), fy + floor(math.sin(a) * r * 0.8 + 0.5), max(2, floor(r * 0.5)), c(p.accent2))
+    end
+    Shapes.dot(bb, fx, fy, max(2, floor(r * 0.45)), c(p.gold or p.accent))
+    local tx = fx + 2 * r
+    Shapes.strip(bb, tx, fy - S(2), floor(w * 0.3), S(5), ink)
+    Shapes.fill(bb, tx + floor(w * 0.34), fy, max(1, x + w - m - tx - floor(w * 0.34)), S(1), c(p.muted))
+    Round.chamfer(bb, x + m, d.by, floor(w * 0.42), d.bh, S(9), "tb", c(p.accent))
+    Round.chamferFrame(bb, x + w - m - floor(w * 0.36), d.by, floor(w * 0.36), d.bh, S(9), "tb", S(2), ink)
+end
+
+-- The same in Classic's: round boxes on white, in the reader's accent.
+local function classicPicture(bb, x, y, w, h, colour, d)
+    local bar, m, u = d.bar, d.m, d.u
+    local a = colour and (InkAwayView._saved_accent or Accent.SIGNATURE) or { 0, 0, 0 }
+    local white, grey, black = Blitbuffer.COLOR_WHITE, Blitbuffer.Color8(0xDD), Blitbuffer.COLOR_BLACK
+    local accent = Color.toScreen(a, colour)
+    -- (a rounded box in any colour, from rectangles)
+    local function round(rx, ry, rw, rh, col)
+        local r = floor(math.min(rw, rh) / 2)
+        for i = 0, r - 1 do
+            local inset = floor(r - math.sqrt(r * r - (r - i - 0.5) ^ 2) + 0.5)
+            Shapes.fill(bb, rx + inset, ry + i, rw - 2 * inset, 1, col)
+            Shapes.fill(bb, rx + inset, ry + rh - 1 - i, rw - 2 * inset, 1, col)
+        end
+        Shapes.fill(bb, rx, ry + r, rw, rh - 2 * r, col)
+    end
+    Shapes.fill(bb, x, y, w, h, white)
+    round(x + S(3), y + S(3), bar, bar - S(5), accent)
+    for i = 1, 4 do round(x + floor(w * (0.16 + 0.19 * i)), y + floor((bar - u) / 2), u, u, black) end
+    Shapes.fill(bb, x, y + bar, w, S(1), grey)
+    round(x + m, y + bar + m, floor(w * 0.44), S(5), black)
+    round(x + m, d.by, floor(w * 0.42), d.bh, accent)
+    round(x + w - m - floor(w * 0.36), d.by, floor(w * 0.36), d.bh, grey)
+end
+
+-- A small picture of theme `id`: a window with a toolbar and buttons, in the
 -- theme's own shapes and the colours it would have.
 local function preview(id, chosen)
     local colour = Skin.colourScreen()
     local function c(rgb) return Color.toScreen(Color.parse(rgb), colour) end
     return function(bb, x, y, w, h)
-        local cyber = Skin.cyber()
+        local themed = Skin.themed()
         local t = S(chosen and 4 or 1)
-        local edge = cyber and Skin.c(chosen and "ink" or "line") or (chosen and Blitbuffer.COLOR_BLACK or Blitbuffer.Color8(0x99))
+        local edge = themed and Skin.c(chosen and "ink" or "line") or (chosen and Blitbuffer.COLOR_BLACK or Blitbuffer.Color8(0x99))
         Shapes.frame(bb, x, y, w, h, t, edge)
         local g = S(chosen and 6 or 5)
         x, y, w, h = x + g, y + g, w - 2 * g, h - 2 * g
-        local bar, m, u = floor(h * 0.24), S(9), S(8)
-        local by, bh = y + h - m - floor(h * 0.24), floor(h * 0.24)
-        if id == "cyber" then
-            local s = Skin.scheme()
-            local p = Skin.dark() and s.dark or s.light
-            Shapes.fill(bb, x, y, w, h, c(p.bg))
-            Shapes.chamfer(bb, x + S(2), y + S(2), bar, bar - S(2), S(5), "r", c(p.accent))
-            for i = 1, 4 do Shapes.frame(bb, x + floor(w * (0.16 + 0.19 * i)), y + floor((bar - u) / 2), u, u, S(2), c(p.ink)) end
-            Shapes.fill(bb, x, y + bar, w, S(2), c(p.ink))
-            Shapes.fill(bb, x + m, y + bar + m, floor(w * 0.34), S(5), c(p.ink))
-            Shapes.ticks(bb, x + m + floor(w * 0.4), y + bar + m, w - 2 * m - floor(w * 0.4), S(5), S(6), S(1), c(p.muted))
-            Shapes.chamfer(bb, x + m, by, floor(w * 0.42), bh, S(6), "rl", c(p.accent))
-            Shapes.chamferFrame(bb, x + w - m - floor(w * 0.36), by, floor(w * 0.36), bh, S(6), "rl", S(2), c(p.ink))
-            return
+        local d = { bar = floor(h * 0.24), m = S(9), u = S(8), bh = floor(h * 0.24) }
+        d.by = y + h - d.m - d.bh
+        if id == "classic" then return classicPicture(bb, x, y, w, h, colour, d) end
+        local s, dark = Skin.scheme(id), Skin.dark(id)
+        local p = dark and s.dark or s.light
+        if id == "cyber" then return cyberPicture(bb, x, y, w, h, c, p, d) end
+        if Skin.monochrome() then
+            local ink, bg = dark and "#FFFFFF" or "#000000", dark and "#000000" or "#FFFFFF"
+            p = { bg = bg, ink = ink, muted = ink, accent = ink, accent2 = ink, gold = bg }
         end
-        local a = colour and (InkAwayView._saved_accent or Accent.SIGNATURE) or { 0, 0, 0 }
-        local white, grey, black = Blitbuffer.COLOR_WHITE, Blitbuffer.Color8(0xDD), Blitbuffer.COLOR_BLACK
-        local accent = Color.toScreen(a, colour)
-        -- (a rounded box in any colour, from rectangles)
-        local function round(rx, ry, rw, rh, col)
-            local r = floor(math.min(rw, rh) / 2)
-            for i = 0, r - 1 do
-                local inset = floor(r - math.sqrt(r * r - (r - i - 0.5) ^ 2) + 0.5)
-                Shapes.fill(bb, rx + inset, ry + i, rw - 2 * inset, 1, col)
-                Shapes.fill(bb, rx + inset, ry + rh - 1 - i, rw - 2 * inset, 1, col)
-            end
-            Shapes.fill(bb, rx, ry + r, rw, rh - 2 * r, col)
-        end
-        Shapes.fill(bb, x, y, w, h, white)
-        round(x + S(3), y + S(3), bar, bar - S(5), accent)
-        for i = 1, 4 do round(x + floor(w * (0.16 + 0.19 * i)), y + floor((bar - u) / 2), u, u, black) end
-        Shapes.fill(bb, x, y + bar, w, S(1), grey)
-        round(x + m, y + bar + m, floor(w * 0.44), S(5), black)
-        round(x + m, by, floor(w * 0.42), bh, accent)
-        round(x + w - m - floor(w * 0.36), by, floor(w * 0.36), bh, grey)
+        solarPicture(bb, x, y, w, h, c, p, d)
     end
 end
 
 -- The themes side by side, each as its picture with its name under it.
-function InkAwayView:themeRow(width)
+function InkAwayView:themeRow(width, reopen)
     InkAwayView._saved_accent = self:getSetting("inkaway_accent")
     local gap = S(14)
     local n = #Themes.LIST
     local w = floor((width - (n - 1) * gap) / n)
-    local h = math.min(floor(w * 0.5), S(112))
+    local h = math.min(floor(w * 0.6), S(112))
     local row = HorizontalGroup:new{ align = "top" }
     for i, id in ipairs(Themes.LIST) do
         local on = id == Skin.id()
         if i > 1 then row[#row + 1] = HorizontalSpan:new{ width = gap } end
         local tile = Kit.Button:new{ text = "", width = w, height = h, bordersize = 0, radius = 0, margin = 0, padding = 0,
-            variant = "plain", content = picture(w, h, preview(id, on)), show_parent = self,
-            callback = function() self:setTheme(id) end }
-        if not Skin.cyber() then self:setButtonLabel(tile, picture(w, h, preview(id, on))) end
+            variant = "plain", content = Drawn.box(w, h, preview(id, on)), show_parent = self,
+            callback = function() self:setTheme(id, reopen) end }
+        if not Skin.themed() then
+            local pic = Drawn.box(w, h, preview(id, on))
+            pic.fgcolor = Blitbuffer.COLOR_BLACK   -- (KOReader turns a tapped label's colour over)
+            self:setButtonLabel(tile, pic)
+        end
         local name = self:sheetLabel(NAMES[id], on)
         row[#row + 1] = VerticalGroup:new{ align = "center", Theme.keep(tile), vspan(6), name }
     end
     return row
 end
 
--- The Cyber theme's colours: a tile for each scheme, its ground, text and accent
--- as three bands, four in a row; under them the reader's own two when chosen.
+-- The theme's colours: a tile for each scheme, its ground, text and accent
+-- as three bands, four in a row (or all five); under them the reader's own two when chosen.
 function InkAwayView:schemeRow(width, reopen)
     local list = {}
-    for _i, s in ipairs(Themes.SCHEMES) do if s.grey or Skin.colourScreen() then list[#list + 1] = s end end
+    for _i, s in ipairs(Themes.SCHEMES[Skin.id()]) do if s.grey or Skin.colourScreen() then list[#list + 1] = s end end
     if Skin.colourScreen() then
-        list[#list + 1] = Themes.custom(self:getSetting(Skin.ACCENT), self:getSetting(Skin.ACCENT2))
+        list[#list + 1] = Themes.custom(Skin.id(), self:getSetting(Skin.key("accent")), self:getSetting(Skin.key("accent2")))
     end
-    local cols, gap = 4, S(10)
+    local cols, gap = #list == 5 and 5 or 4, S(10)
     local w, h = floor((width - (cols - 1) * gap) / cols), S(40)
     local current = Skin.scheme().id
     local g, row = VerticalGroup:new{ align = "left" }, nil
@@ -195,47 +238,67 @@ function InkAwayView:schemeRow(width, reopen)
     end
     g[#g + 1] = row
     if current == "custom" then
-        local half = floor((width - S(12)) / 2)
+        local half, start = floor((width - S(12)) / 2), Themes.CUSTOM[Skin.id()]
         local function pick(which, label, rgb)
             return self:paperColourButton(label, half, function() self:chooseSchemeColour(which, label, reopen) end, rgb)
         end
         g[#g + 1] = vspan(12)
         g[#g + 1] = HorizontalGroup:new{ align = "center",
-            pick(Skin.ACCENT, _("Main colour"), self:getSetting(Skin.ACCENT) or Themes.CUSTOM_ACCENT),
+            pick("accent", _("Main colour"), self:getSetting(Skin.key("accent")) or start.accent),
             HorizontalSpan:new{ width = S(12) },
-            pick(Skin.ACCENT2, _("Second colour"), self:getSetting(Skin.ACCENT2) or Themes.CUSTOM_ACCENT2) }
+            pick("accent2", _("Second colour"), self:getSetting(Skin.key("accent2")) or start.accent2) }
     end
     return g
 end
 
--- The colours of the theme in use: Classic's accent, or Cyber's schemes.
-function InkAwayView:themeColourRow(width, reopen)
-    if Skin.cyber() then return self:schemeRow(width, reopen) end
-    return self:accentRow(width)
+------------------------------------------------------------------------------
+-- The choices together
+------------------------------------------------------------------------------
+
+-- Every choice about the look, added one by one with add(widget, space above):
+-- the theme, then light, dark or as KOReader's night mode (for Ink Away's own
+-- controls, see ink/ui/theme.lua; the page is never changed), then the theme's
+-- colours. `reopen` opens the sheet they are on again, `menu` is that sheet.
+function InkAwayView:addLookRows(add, width, reopen, menu)
+    local themed = Skin.themed()
+    add(self:themeRow(width, reopen), 0)
+    add(self:segmentedRow({ { "light", _("Light") }, { "dark", _("Dark") }, { "system", _("System") } },
+        themed and Skin.mode() or Theme.mode(), width, function(m)
+            self:setSetting(themed and Skin.key("mode") or Theme.SETTING, m)
+            self:lookChanged(reopen)
+        end), 14)
+    add(self:sheetHint(_("Dark turns Ink Away's toolbars and menus dark; the page stays as it is. System follows KOReader's night mode."), width), 6)
+    if Skin.solar() then
+        add(ToggleRow:new{ label = _("Black and white"), is_on = Skin.mono(), width = width, parent = menu,
+            callback = function(on)
+                self:setSetting(Skin.MONO, on)
+                self:lookChanged(reopen)
+            end }, 12)
+        -- (on a colour screen it speaks for itself, and the sheet has more on it)
+        if not Skin.colourScreen() then add(self:sheetHint(_("Everything in black and white, drawings as ink outlines: clearer on screens without colour, with less ghosting."), width), 4) end
+    end
+    if themed and not Skin.mono() then add(self:schemeRow(width, reopen), 14) end
+    if not themed and self:colorScreen() then
+        add(self:sheetLabel(_("Theme Color"), true), 14)
+        add(self:accentRow(width), 6)
+    end
 end
 
 ------------------------------------------------------------------------------
 -- The sheet
 ------------------------------------------------------------------------------
 
--- The theme, then light, dark or as KOReader's night mode, for Ink Away's own
--- controls (see ink/ui/theme.lua). The page is never changed.
 function InkAwayView:openAppearance()
     self:closeSheet("_settings_dialog")
     self:closeSheet(FIELD)
     local content_w = self:sheetWidth()
-    self:showSheet(FIELD, function()
+    self:showSheet(FIELD, function(menu)
         local g = VerticalGroup:new{ align = "left",
-            self:sheetTitle(_("Appearance"), content_w, _("Done"), function() self:closeSheet(FIELD) end) }
-        local function add(w, space) g[#g + 1] = vspan(space); g[#g + 1] = w end
-        add(self:themeRow(content_w), 14)
-        add(self:segmentedRow({ { "light", _("Light") }, { "dark", _("Dark") }, { "system", _("System") } },
-            Skin.cyber() and Skin.mode() or Theme.mode(), content_w, function(m)
-                self:setSetting(Skin.cyber() and Skin.MODE or Theme.SETTING, m)
-                self:lookChanged(self.openAppearance)
-            end), 16)
-        add(self:sheetHint(_("Dark turns Ink Away's toolbars and menus dark; the page stays as it is. System follows KOReader's night mode."), content_w), 6)
-        if Skin.cyber() then add(self:schemeRow(content_w, self.openAppearance), 14) end
+            self:sheetTitle(_("Theme"), content_w, _("Done"), function() self:closeSheet(FIELD) end), vspan(14) }
+        self:addLookRows(function(w, space)
+            if space > 0 then g[#g + 1] = vspan(space) end
+            g[#g + 1] = w
+        end, content_w, self.openAppearance, menu)
         return g
     end)
 end

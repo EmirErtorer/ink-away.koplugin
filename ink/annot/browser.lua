@@ -877,7 +877,7 @@ function Browser:drawHand(bb, x, y, w, h, e)
         Look.text(bb, e.hand.m or _("(Handwritten note)"), x, y + h / 2, P(12), Look.MUTED, { max_w = w })
         return
     end
-    local look = Theme.dark() and not Skin.cyber() and "dark" or "true"
+    local look = Theme.dark() and not Skin.themed() and "dark" or "true"
     local key = "hand|" .. tostring(e) .. "|" .. w .. "|" .. h .. look
     if self.thumbs[key] == nil then
         e.src._painter_host = e.src._painter_host or {}
@@ -928,7 +928,7 @@ end
 
 function Browser:thumbOf(e, w, h)
     local crop = setting(CROPS_KEY) and true or false
-    local dark = Theme.dark() and not Skin.cyber()   -- (that one shows paper as it is)
+    local dark = Theme.dark() and not Skin.themed()   -- (that one shows paper as it is)
     local key = tostring(e) .. "|" .. w .. "|" .. h .. "|" .. tostring(crop) .. tostring(dark)
     local t = self.thumbs[key]
     if t == nil then

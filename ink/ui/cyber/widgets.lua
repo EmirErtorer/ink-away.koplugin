@@ -1,8 +1,9 @@
 --[[
-The Cyber theme's widgets, each a stand-in for the KOReader widget the classic
+The themes' widgets, each a stand-in for the KOReader widget the classic
 look is built from, taking the same options and answering the same calls: a line
 of text, wrapped text, an icon, a frame and a button. They draw in the theme's
-colours, faces and cut corners. Classic colours they are given are translated
+colours, faces and corners (Solar's kinds of text and button are in
+ink/ui/solar/style.lua). Classic colours they are given are translated
 (Skin.translate); options of their own say more:
 
   Text    kind = "display" | "title" | "label" | "body" | "small" | "mono" | "micro",
@@ -43,6 +44,12 @@ local KINDS = {
     mono = { "mono", 14 }, micro = { "mono", 11, true }, number = { "mono", 26 },
 }
 
+-- How a kind of text is set in the theme in use.
+local function kindOf(kind)
+    if not kind then return nil end
+    return (Skin.solar() and require("ink/ui/solar/style").KINDS or KINDS)[kind]
+end
+
 -- KOReader's own interface faces; any other face is one the reader chose.
 local UI_FACES = { cfont = true, tfont = true, ffont = true, hfont = true, infofont = true, smallinfofont = true,
     smallinfofontbold = true, smalltfont = true, x_smallinfofont = true, x_smalltfont = true, xx_smallinfofont = true,
@@ -51,7 +58,7 @@ local UI_FACES = { cfont = true, tfont = true, ffont = true, hfont = true, infof
 -- The spec for a text widget's options: its kind, at `size` when given, else
 -- the face it was given, in the theme's own type.
 local function specFor(o, size)
-    local k = o.kind and KINDS[o.kind]
+    local k = kindOf(o.kind)
     if k then
         local caps = k[3]
         if o.caps ~= nil then caps = o.caps end
@@ -78,8 +85,8 @@ function Line:init()
         local least = size and max(9, floor(size * 0.72))
         while size and size > least and Text.width(self.spec, self.text) > self.max_width do
             size = size - 1
-            local k = self.kind and KINDS[self.kind]
-            self.spec = Text.spec(self.spec.role, size / (self.spec.role == "mono" and 1 or 0.95), self.spec.caps,
+            local k = kindOf(self.kind)
+            self.spec = Text.spec(self.spec.role, size / Text.scale(self.spec.role), self.spec.caps,
                 k and k[4] and size > least + 2 and k[4] or 0)
             if self.spec.size > size then break end
         end
@@ -200,6 +207,7 @@ function Frame:paintTo(bb, x, y)
     local fill = self.fill and Skin.c(self.fill) or Skin.translate(self.background, "fill")
     local line = self.bordersize > 0 and (self.line and Skin.c(self.line) or Skin.translate(self.color or Blitbuffer.COLOR_BLACK, "line"))
     Shapes.chamferBox(bb, bx, by, bw, bh, cut, corners, max(1, self.bordersize), fill, line or nil)
+    if Skin.solar() then require("ink/ui/solar/widgets").dressFrame(self, bb, bx, by, bw, bh, cut, corners, fill, line) end
     if self.stripes then
         Shapes.stripes(bb, bx, by, bw, bh, "d", S(10), S(4), Skin.c(self.stripes))
     end
@@ -232,7 +240,10 @@ local VARIANTS = {
 }
 
 -- The colour role of the text and icon on a button of this variant.
-function Widgets.textRole(variant) return (VARIANTS[variant] or VARIANTS.soft).text end
+function Widgets.textRole(variant)
+    local set = Skin.solar() and require("ink/ui/solar/style").VARIANTS or VARIANTS
+    return (set[variant] or set.soft).text
+end
 
 -- Paint a button's shape: (x, y, w, h), its variant, and a cut and corners of
 -- its own if it has them.
@@ -316,5 +327,7 @@ function Widgets.button(o)
     b._doFeedbackHighlight, b._undoFeedbackHighlight = flash, flash
     return b
 end
+
+Skin.restyle(Widgets, "ink/ui/solar/widgets", { "paintShape" })
 
 return Widgets

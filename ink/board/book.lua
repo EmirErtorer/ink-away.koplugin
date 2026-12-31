@@ -430,16 +430,21 @@ function BoardBook:paintPins(bb, x, y)
     local r = S(7)
     for _i, p in ipairs(pins) do
         local cx, cy = x + p.x, y + p.y
-        if Skin.cyber() then self:paintPlate(bb, cx, cy, r, p.mark.n) else self:paintPin(bb, cx, cy, r, p.mark.n, colour) end
+        if Skin.themed() then self:paintPlate(bb, cx, cy, r, p.mark.n) else self:paintPin(bb, cx, cy, r, p.mark.n, colour) end
     end
 end
 
--- A pin in the Cyber theme: a diamond on a plate, its string a short line.
+-- A pin in another theme: a diamond on a plate in Cyber, a flower in Solar, its
+-- string a short line.
 function BoardBook:paintPlate(bb, cx, cy, r, tied)
     local w, h = bb:getWidth(), bb:getHeight()
     if tied then Kit.paint(bb, cx - 1, cy, max(2, S(2)), S(17), Skin.c("mark")) end
-    Kit.diamond(bb, cx, cy, r + S(3), Skin.c("bg"), 0, 0, w, h)
-    Kit.diamond(bb, cx, cy, r, Skin.c("accent"), 0, 0, w, h)
+    if Skin.solar() then
+        local s = 2 * r + S(6)
+        if require("ink/ui/solar/art").draw(bb, "flower", cx - floor(s / 2), cy - floor(s / 2), s, s, "daisy") then return end
+    end
+    Kit.knob(bb, cx, cy, r + S(3), Skin.c("bg"), 0, 0, w, h)
+    Kit.knob(bb, cx, cy, r, Skin.c("accent"), 0, 0, w, h)
 end
 
 -- A round red pin with a glint, a piece of string hanging from a tied one.

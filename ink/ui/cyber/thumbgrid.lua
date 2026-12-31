@@ -3,7 +3,8 @@ The Cyber theme's grid of cards (ink/ui/thumbgrid.lua: the library, the page
 overview, the choosers): covers with a cut corner on the bare ground, folders as
 stacked frames, the path as a row of plates, and "SECTOR 01 / 04" between the
 paging buttons. The cards lie where the classic ones do, and the same rectangles
-are left behind for the taps.
+are left behind for the taps. The parts Solar has its own of are in
+ink/ui/solar/thumbgrid.lua.
 ]]
 
 local _ = require("ink/l10n")
@@ -25,7 +26,7 @@ local fill = Shapes.fill
 local Grid = {}
 
 -- A picture as it is, in KOReader's night mode too.
-local function picture(bb, img, x, y, w, h)
+function Grid.picture(bb, img, x, y, w, h)
     bb:blitFrom(img, x, y, 0, 0, w, h)
     if Theme.nightMode() then bb:invertRect(x, y, w, h) end
 end
@@ -60,7 +61,8 @@ function Grid.paintCrumbs(self, bb, x0, y, room)
     local crumbs, n = self.crumbs, #self.crumbs
     local spec, tspec = Text.spec("body", 15), Text.spec("title", 19)
     local pad, chip_h = S(9), S(32)
-    local chip_y = y + floor((self.top_h - chip_h) / 2)
+    local row_h = Skin.solar() and self.top_h - Draw.ruleHeight() or self.top_h
+    local chip_y = y + floor((row_h - chip_h) / 2)
     local cap_a, cap_c = max(S(56), floor(room * 0.4)) - 2 * pad, max(S(56), floor(room * 0.6))
     local ws = {}
     for k = 1, n - 1 do ws[k] = min(cap_a, Text.width(spec, Text.shown(spec, crumbs[k][1]))) + 2 * pad end
@@ -70,7 +72,7 @@ function Grid.paintCrumbs(self, bb, x0, y, room)
     local parts = require("ink/ui/thumbgrid").fitCrumbs(ws, room, sep, ell, S(40))
     for k, e in ipairs(parts) do
         if e.i == n then
-            Draw.left(bb, tspec, crumbs[n][1], cx, y, e.w, self.top_h, "ink")
+            Draw.left(bb, tspec, crumbs[n][1], cx, y, e.w, row_h, "ink")
         else
             Shapes.chamfer(bb, cx, chip_y, e.w, chip_h, S(7), "r", Skin.c("soft"))
             if e.more then Draw.icon(bb, "more", cx, chip_y, e.w, chip_h, S(16), "ink")
@@ -80,15 +82,32 @@ function Grid.paintCrumbs(self, bb, x0, y, room)
         end
         cx = cx + e.w
         if k < #parts then
-            Draw.icon(bb, "nav_next", cx, y, sep, self.top_h, S(12), "accent")
+            Draw.icon(bb, "nav_next", cx, y, sep, row_h, S(12), "accent")
             cx = cx + sep
         end
     end
     self._crumb_hits = hits
 end
 
+-- The way back, h across.
+function Grid.backButton(bb, x, y, h)
+    Shapes.chamfer(bb, x, y, h, h, S(9), "t", Skin.c("accent"))
+    Draw.icon(bb, "nav_prev", x, y, h, h, S(20), "on_accent")
+end
+
+-- The screen's name in the room it has.
+function Grid.paintTitle(bb, title, x, y, room, h)
+    local size = 24
+    while size > 15 do
+        local spec = Text.spec("display", size, true, 2)
+        if Text.width(spec, Text.shown(spec, title)) <= room then break end
+        size = size - 1
+    end
+    Draw.title(bb, title, x, y, room, h, size)
+end
+
 local function header(self, bb, x, y)
-    local h, gap, t = S(36), S(6), Skin.size("stroke")
+    local h, gap, t = S(36), S(6), Draw.ruleHeight()
     local by = y + floor((self.top_h - t - h) / 2)
     local right = x + self.sw - self.pad
     local actions = self.actions or {}
@@ -121,8 +140,7 @@ local function header(self, bb, x, y)
     local tx = x + self.pad
     self._back = nil
     if self.on_back then
-        Shapes.chamfer(bb, tx, by, h, h, S(9), "t", Skin.c("accent"))
-        Draw.icon(bb, "nav_prev", tx, by, h, h, S(20), "on_accent")
+        Grid.backButton(bb, tx, by, h)
         self._back = { x = x, y = y, w = h + 2 * self.pad, h = self.top_h }
         tx = tx + h + S(10)
     end
@@ -131,15 +149,9 @@ local function header(self, bb, x, y)
     if self.crumbs and #self.crumbs > 1 then
         Grid.paintCrumbs(self, bb, tx, y, room)
     else
-        local size = 24
-        while size > 15 do
-            local spec = Text.spec("display", size, true, 2)
-            if Text.width(spec, Text.shown(spec, self.title)) <= room then break end
-            size = size - 1
-        end
-        Draw.title(bb, self.title, tx, y, room, self.top_h - t, size)
+        Grid.paintTitle(bb, self.title, tx, y, room, self.top_h - t)
     end
-    fill(bb, x, y + self.top_h - t, self.sw, t, Skin.c("ink"))
+    Draw.rule(bb, x, y + self.top_h, self.sw, self.title)
 end
 
 ------------------------------------------------------------------------------
@@ -147,7 +159,7 @@ end
 ------------------------------------------------------------------------------
 
 -- A folder's own colour and icon, when the reader gave it one.
-local function lookOf(it)
+function Grid.lookOf(it)
     local look = it.look
     if not look then return nil, "folder" end
     local rgb = look.color and FolderLook.rgb(look.color)
@@ -155,7 +167,7 @@ local function lookOf(it)
 end
 
 -- How many things are in the folder an item is, counted once.
-local function countOf(it)
+function Grid.countOf(it)
     if it._count == nil then
         it._count = false
         if it.path then
@@ -170,10 +182,17 @@ local function countOf(it)
     return it._count
 end
 
+-- What reads on a folder of colour rgb (ink on one without).
+function Grid.inkOn(rgb)
+    if not rgb then return "ink" end
+    return Color.toScreen(Color.readableOn(Skin.get().night and { 255 - rgb[1], 255 - rgb[2], 255 - rgb[3] } or rgb,
+        { 0, 0, 0 }, { 255, 255, 255 }), Skin.get().colour)
+end
+
 -- A folder: two frames behind, the front with its icon, a strip that counts what
 -- is in it.
-local function folder(bb, it, x, y, w, h)
-    local rgb, icon = lookOf(it)
+function Grid.folder(bb, it, x, y, w, h)
+    local rgb, icon = Grid.lookOf(it)
     local t, off, cut = Skin.size("stroke"), S(6), Skin.size("cut")
     local ink, front = Skin.c("ink"), rgb and Skin.show(rgb) or Skin.c("soft")
     for i = 2, 1, -1 do
@@ -183,14 +202,15 @@ local function folder(bb, it, x, y, w, h)
     Shapes.chamferBox(bb, fx, fy, fw, fh, cut, "r", t, front, ink)
     local strip = S(20)
     fill(bb, fx, fy + fh - strip, fw, strip, ink)
-    local spec, n = Text.spec("mono", 11, true), countOf(it)
+    local spec, n = Text.spec("mono", 11, true), Grid.countOf(it)
     Draw.centred(bb, spec, n and string.format("%s // %02d", _("Folder"), n) or _("Folder"), fx + S(3), fy + fh - strip, fw - S(6), strip, "on_ink")
     local isz = floor(min(fw, fh - strip) * 0.5)
-    local on = "ink"
-    if rgb then on = Color.toScreen(Color.readableOn(Skin.get().night and { 255 - rgb[1], 255 - rgb[2], 255 - rgb[3] } or rgb,
-        { 0, 0, 0 }, { 255, 255, 255 }), Skin.get().colour) end
+    local on = Grid.inkOn(rgb)
     Draw.icon(bb, icon, fx, fy, fw, fh - strip, isz, on, not rgb and "accent" or on)
 end
+
+-- The plate of a tab, lit for the one open.
+function Grid.tabShape(bb, x, y, w, h, selected) Widgets.paintShape(bb, x, y, w, h, selected and "chip_on" or "soft") end
 
 -- The column of tabs at the left.
 local function tabs(self, bb, x, y)
@@ -201,12 +221,12 @@ local function tabs(self, bb, x, y)
         local t = r.tab
         if t then
             local rx, ry, rw = x + r.x, y + r.y, r.w - self.pad
-            Widgets.paintShape(bb, rx, ry, rw, r.h, t.selected and "chip_on" or "soft")
+            Grid.tabShape(bb, rx, ry, rw, r.h, t.selected)
             local role = t.selected and "on_accent" or "ink"
             fill(bb, rx + S(4), ry + S(8), S(5), r.h - S(16), t.color and Grid.asIs(t.color) or Skin.c(role))
             local lx = rx + S(15)
             if t.folder then
-                local rgb, icon = lookOf(t)
+                local rgb, icon = Grid.lookOf(t)
                 Icons.draw(bb, icon, lx, ry + floor((r.h - S(22)) / 2), S(22), rgb and not t.selected and Skin.show(rgb) or role, role)
                 lx = lx + S(29)
             end
@@ -232,42 +252,56 @@ end
 -- Cards
 ------------------------------------------------------------------------------
 
+-- The box of a cover or a page, its picture painted already; of an empty or an
+-- icon's card with `soft`.
+function Grid.cardFrame(bb, x, y, w, h, soft)
+    local t, cut = Skin.size("stroke"), Skin.size("cut")
+    if soft then return Shapes.chamferBox(bb, x, y, w, h, cut, "r", t, Skin.c("soft"), Skin.c("line")) end
+    Shapes.cutCorners(bb, x, y, w, h, cut, "r", Skin.c("bg"))
+    Shapes.chamferFrame(bb, x, y, w, h, cut, "r", t, Skin.c("ink"))
+end
+
+-- What frames the card that is open.
+function Grid.selectedFrame(bb, x, y, w, h)
+    local m, t = S(3), Skin.size("stroke")
+    Shapes.chamferFrame(bb, x - m, y - m, w + 2 * m, h + 2 * m, Skin.size("cut"), "r", m + t, Skin.c("accent"))
+end
+
+-- The box a card is ticked in, d across.
+function Grid.tick(bb, x, y, d, on)
+    fill(bb, x, y, d, d, Skin.c(on and "accent" or "bg"))
+    Shapes.frame(bb, x, y, d, d, Skin.size("stroke"), Skin.c("ink"))
+    if on then Draw.icon(bb, "check", x, y, d, d, S(18), "on_accent") end
+end
+
 local function card(self, bb, x, y, c, it)
     local aw, ah = Grid.thumbRoom(self, c)
     local bx, by = x + S(4), y + S(2)
-    local t, cut = Skin.size("stroke"), Skin.size("cut")
     -- the box the picture takes: a cover's own shape, the room's for the rest
     local px, py, pw, ph
     local img = not (it.folder or it.icon) and self.cache[it]
     if img then
         pw, ph = img:getWidth(), img:getHeight()
         px, py = bx + floor((aw - pw) / 2), by + floor((ah - ph) / 2)
-        picture(bb, img, px, py, pw, ph)
-        Shapes.cutCorners(bb, px, py, pw, ph, cut, "r", Skin.c("bg"))
-        Shapes.chamferFrame(bb, px, py, pw, ph, cut, "r", t, Skin.c("ink"))
+        Grid.picture(bb, img, px, py, pw, ph)
+        Grid.cardFrame(bb, px, py, pw, ph)
     elseif it.folder then
         pw = min(aw, floor(ah * 0.95))
         ph = min(ah, floor(pw * 1.05))
         px, py = bx + floor((aw - pw) / 2), by + floor((ah - ph) / 2)
-        folder(bb, it, px, py, pw, ph)
+        Grid.folder(bb, it, px, py, pw, ph)
     else
         pw, ph = min(aw, floor(ah * 0.8)), ah
         px, py = bx + floor((aw - pw) / 2), by
-        Shapes.chamferBox(bb, px, py, pw, ph, cut, "r", t, Skin.c("soft"), Skin.c("line"))
+        Grid.cardFrame(bb, px, py, pw, ph, true)
         if it.icon then
             Draw.icon(bb, it.icon:match("([^/]+)%.svg$") or it.icon, px, py, pw, ph, floor(min(pw, ph) * 0.45), "ink", "accent")
         end
     end
-    if it.selected then
-        local m = S(3)
-        Shapes.chamferFrame(bb, px - m, py - m, pw + 2 * m, ph + 2 * m, cut, "r", m + t, Skin.c("accent"))
-    end
+    if it.selected then Grid.selectedFrame(bb, px, py, pw, ph) end
     if it.checked ~= nil then
         local d = S(28)
-        local kx, ky = px + pw - d - S(4), py + cut + S(2)
-        fill(bb, kx, ky, d, d, Skin.c(it.checked and "accent" or "bg"))
-        Shapes.frame(bb, kx, ky, d, d, t, Skin.c("ink"))
-        if it.checked then Draw.icon(bb, "check", kx, ky, d, d, S(18), "on_accent") end
+        Grid.tick(bb, px + pw - d - S(4), py + Skin.size("cut") + S(2), d, it.checked)
     end
     -- its name, on the accent when it is the one open
     local spec, lh = Text.spec("title", 14), self.label_h
@@ -287,7 +321,7 @@ end
 ------------------------------------------------------------------------------
 
 -- The paging buttons and where the grid is, as a number and a row of cells.
-local function footer(self, bb, x, y)
+function Grid.footer(self, bb, x, y)
     local pages, page = self:gridCount(), self.gpage
     self._prev, self._next = nil, nil
     if pages < 2 then return end
@@ -316,6 +350,14 @@ local function footer(self, bb, x, y)
     end
 end
 
+-- What stands over the words of a grid with nothing in it: how much room it
+-- takes, and itself.
+function Grid.emptyHead() return S(66) end
+function Grid.emptyBox(bb, x, y, w, h)
+    Shapes.brackets(bb, x, y, w, h, Skin.size("bracket"), Skin.size("stroke"), Skin.c("ink"))
+    Draw.icon(bb, "inbox", x, y + S(16), w, S(36), S(36), "ink", "accent")
+end
+
 function Grid.paintTo(self, bb, x, y)
     self:prepare()
     fill(bb, x, y, self.sw, self.sh, Skin.c("bg"))
@@ -325,18 +367,21 @@ function Grid.paintTo(self, bb, x, y)
         local aw, ah = self.sw - self.tab_w, self.sh - self.top_h - self.bot_h
         local w = floor(aw * 0.8)
         local tw = Widgets.textBox{ text = self.empty_text, kind = "body", size = 16, color = "ink", width = w - S(48), alignment = "center" }
-        local h = tw:getSize().h + S(90)
+        local top = Grid.emptyHead()
+        local h = tw:getSize().h + top + S(24)
         local bx, by = x + self.tab_w + floor((aw - w) / 2), y + self.top_h + floor((ah - h) / 2)
-        Shapes.brackets(bb, bx, by, w, h, Skin.size("bracket"), Skin.size("stroke"), Skin.c("ink"))
-        Draw.icon(bb, "inbox", bx, by + S(16), w, S(36), S(36), "ink", "accent")
-        tw:paintTo(bb, bx + S(24), by + S(66))
+        Grid.emptyBox(bb, bx, by, w, h)
+        tw:paintTo(bb, bx + S(24), by + top)
         tw:free()
     end
     for slot = 0, self.per - 1 do
         local c = self:cellRect(slot)
         if c.item then card(self, bb, x + c.x, y + c.y, c, c.item) end
     end
-    footer(self, bb, x, y)
+    Grid.footer(self, bb, x, y)
 end
+
+Skin.restyle(Grid, "ink/ui/solar/thumbgrid", { "backButton", "paintTitle", "folder", "tabShape", "cardFrame", "selectedFrame",
+    "tick", "footer", "emptyHead", "emptyBox" })
 
 return Grid

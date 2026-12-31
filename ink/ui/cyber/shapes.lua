@@ -1,10 +1,13 @@
 --[[
-The shapes of the Cyber theme, built only from KOReader's C rectangle fills so
+The shapes of the themes, built only from KOReader's C rectangle fills so
 they stay fast in any rotation: plain and cut corner boxes, outlines, corner
-brackets, stripes, barcodes and ruler ticks. Colours come from ink/ui/skin.lua.
+brackets, stripes, barcodes, ruler ticks and small marks. These are Cyber's;
+Solar's rounded ones stand in for them (ink/ui/solar/shapes.lua). Colours come
+from ink/ui/skin.lua.
 ]]
 
 local Color = require("ink/ui/cyber/color")
+local Skin = require("ink/ui/skin")
 
 local Shapes = {}
 
@@ -150,6 +153,19 @@ function Shapes.ticks(bb, x, y, w, h, period, t, c)
     for xx = 0, w - 1, period do fill(bb, x + xx, y, t, h, c) end
 end
 
+-- A small mark of radius r round (cx, cy): a dot, a handle, a light. Square here.
+function Shapes.dot(bb, cx, cy, r, c)
+    fill(bb, floor(cx - r), floor(cy - r), 2 * r, 2 * r, c)
+end
+
+-- Its edge, `t` thick.
+function Shapes.ring(bb, cx, cy, r, t, c)
+    Shapes.frame(bb, floor(cx - r), floor(cy - r), 2 * r, 2 * r, t, c)
+end
+
+-- A small strip of colour (a pen's colour, a band).
+function Shapes.strip(bb, x, y, w, h, c) fill(bb, x, y, w, h, c) end
+
 -- A straight line `t` pixels thick between two points, drawn as runs of the
 -- C rectangle fill (one per row for a shallow line, one per column for a steep one).
 function Shapes.line(bb, x0, y0, x1, y1, t, c)
@@ -193,5 +209,11 @@ function Shapes.polygon(bb, pts, c)
         end
     end
 end
+
+-- Cyber's own whichever theme is on, for a picture of it.
+Shapes.sharp = { chamfer = Shapes.chamfer, chamferFrame = Shapes.chamferFrame, cutCorners = Shapes.cutCorners, ticks = Shapes.ticks }
+
+Skin.restyle(Shapes, "ink/ui/solar/shapes", { "chamfer", "chamferFrame", "cutCorners", "chamferBox", "brackets", "sideBrackets",
+    "stripes", "ticks", "dot", "ring", "strip" })
 
 return Shapes

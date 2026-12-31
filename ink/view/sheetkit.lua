@@ -805,7 +805,7 @@ function InkAwayView:cachedBrushWave(key, w, h, sel)
     if not cache then cache = {}; self._wave_cache = cache end
     local st = Raster.STYLES[key] or Raster.STYLES.solid
     local id = table.concat({ key, w, h, sel and Accent.get().key or 0, Screen.bb:getType(),
-        Skin.cyber() and Skin.get().key or "" }, "|")
+        Skin.themed() and Skin.get().key or "" }, "|")
     local e = cache[id]
     if e and e.st == st then return e.bb end
     if e then e.bb:free() end

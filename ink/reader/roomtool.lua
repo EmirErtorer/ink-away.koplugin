@@ -257,7 +257,7 @@ function RoomTool:paintTo(bb, x, y)
     for _i, e in ipairs(self.boxes) do
         if not (self.room and self.room.id == e.room.id) then
             local b = e.box
-            dashed(bb, x + b.x, y + b.y, b.w, b.h, S(2), Skin.cyber() and Skin.c("mark") or GREY)
+            dashed(bb, x + b.x, y + b.y, b.w, b.h, S(2), Skin.themed() and Skin.c("mark") or GREY)
         end
     end
     -- what the box will free: shaded, with a dashed edge

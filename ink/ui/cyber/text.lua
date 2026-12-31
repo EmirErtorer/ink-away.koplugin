@@ -1,9 +1,10 @@
 --[[
-Text for the Cyber theme: a line measured and painted in any colour (KOReader's
+Text for the themes: a line measured and painted in any colour (KOReader's
 own text path is grey only), with letter spacing, capitals the way each language
-writes them, ellipsis and word wrap. The faces are Oxanium and, for figures and
-small notes, Share Tech Mono (ink/fonts); letters they lack come from KOReader's
-own fonts. Widths are kept per face and string.
+writes them, ellipsis and word wrap. Cyber's faces are Oxanium and, for figures
+and small notes, Share Tech Mono; Solar's are in ink/ui/solar/style.lua (all in
+ink/fonts). Letters they lack come from KOReader's own fonts. Widths are kept per
+face and string.
 
 A spec, from Text.spec, is a face with how it is set: { face, tracking, caps,
 height, ascent }.
@@ -48,15 +49,28 @@ end
 -- The face `role` ("display", "title", "body" or "mono") at `size`, KOReader's
 -- own when the file cannot be read.
 function Text.face(role, size)
-    return Font:getFace(fontDir() .. FILES[role] .. ".ttf", size) or Font:getFace("cfont", size)
+    local file = FILES[role]
+    if Skin.solar() then
+        file = require("ink/ui/solar/style").file(role, Text.language())
+        if not file then return Font:getFace((role == "display" or role == "title") and "tfont" or "cfont", size) end
+    end
+    return Font:getFace(fontDir() .. file .. ".ttf", size) or Font:getFace("cfont", size)
+end
+
+-- How much the face of a role is made larger or smaller than the size asked for,
+-- as faces differ in how large they look.
+function Text.scale(role)
+    return (Skin.solar() and require("ink/ui/solar/style").SCALE or SCALE)[role]
 end
 
 -- The spec for `role` at `size` base pixels, in capitals with `caps`; `track`
 -- adds base pixels between the letters.
 local specs = {}
 function Text.spec(role, size, caps, track)
-    size = math.max(7, math.floor(size * SCALE[role] + 0.5))
-    local id = table.concat({ role, size, caps and "c" or "", track or 0, Skin.px(100) }, "|")
+    size = math.max(7, math.floor(size * Text.scale(role) + 0.5))
+    local solar = Skin.solar()
+    if solar then caps, track = false, nil end   -- (its letters are drawn to stand as they are)
+    local id = table.concat({ role, size, caps and "c" or "", track or 0, Skin.px(100), solar and Text.language() or "" }, "|")
     local f = specs[id]
     if f then return f end
     local face = Text.face(role, size)
@@ -65,6 +79,12 @@ function Text.spec(role, size, caps, track)
         height = math.ceil(height), ascent = math.ceil(ascent) }
     specs[id] = f
     return f
+end
+
+-- The language Ink Away is shown in.
+function Text.language()
+    local G = rawget(_G, "G_reader_settings")
+    return G and G.readSetting and G:readSetting("language") or "en"
 end
 
 local ELLIPSIS = "…"
@@ -173,19 +193,13 @@ local function shapedLine(face, s)
     return tw
 end
 
--- The language Ink Away is shown in.
-local function language()
-    local G = rawget(_G, "G_reader_settings")
-    return G and G.readSetting and G:readSetting("language") or "en"
-end
-
 local showns = setmetatable({}, { __mode = "k" })   -- face spec -> { language, n, map = str -> shown }
 local SHOWN_PER_SPEC = 512
 
 -- The string as it is shown with this spec (in capitals when it asks for them).
 function Text.shown(spec, s)
     s = tostring(s or "")
-    local lang = language()
+    local lang = Text.language()
     local memo = showns[spec]
     if not memo or memo.language ~= lang or memo.n >= SHOWN_PER_SPEC then
         memo = { language = lang, n = 0, map = {} }

@@ -53,7 +53,7 @@ end
 
 -- Should the controls look dark?
 function Theme.dark()
-    if Skin.cyber() then return Skin.dark() end
+    if Skin.themed() then return Skin.dark() end
     local m = Theme.mode()
     if m == "system" then return Theme.nightMode() end
     return m == "dark"
@@ -70,7 +70,7 @@ end
 -- Must the controls be inverted here to look as chosen? (KOReader's night mode
 -- inverts them already.)
 function Theme.invert()
-    if Skin.cyber() then return false end
+    if Skin.themed() then return false end
     return Theme.dark() ~= Theme.nightMode()
 end
 
@@ -101,7 +101,7 @@ end
 -- control's inversion here does too; they come out right when the look is dark
 -- (in day mode Ink Away inverts the control, in night mode KOReader does).
 function Theme.keepInverted()
-    if Skin.cyber() then return Theme.nightMode() end
+    if Skin.themed() then return Theme.nightMode() end
     return Theme.dark()
 end
 

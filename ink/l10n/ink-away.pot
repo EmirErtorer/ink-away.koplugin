@@ -865,6 +865,7 @@ msgstr ""
 
 #: ink/annot/browser.lua
 #: ink/launcher.lua
+#: ink/ui/solar/flowers.lua
 msgid "Annotations"
 msgstr ""
 
@@ -913,10 +914,6 @@ msgstr ""
 
 #: ink/sync/config.lua
 msgid "App key"
-msgstr ""
-
-#: ink/view/look.lua
-msgid "Appearance"
 msgstr ""
 
 #: ink/sync/config.lua
@@ -1069,6 +1066,10 @@ msgstr ""
 
 #: ink/framecover.lua
 msgid "Black and gold"
+msgstr ""
+
+#: ink/view/look.lua
+msgid "Black and white"
 msgstr ""
 
 #: ink/framecover.lua
@@ -1354,6 +1355,7 @@ msgstr ""
 #: ink/annot/browser.lua
 #: ink/cards/ui/home.lua
 #: ink/guide.lua
+#: ink/ui/solar/flowers.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/notebook.lua
@@ -1587,10 +1589,8 @@ msgid "Collections"
 msgstr ""
 
 #: ink/coverpicker.lua
-#: ink/guide.lua
 #: ink/reader/hlcolour.lua
 #: ink/view/selection.lua
-#: ink/view/settings.lua
 #: ink/view/textformat.lua
 msgid "Colour"
 msgstr ""
@@ -1598,6 +1598,10 @@ msgstr ""
 #: ink/view/library.lua
 #: ink/view/stickers.lua
 msgid "Colour and icon…"
+msgstr ""
+
+#: ink/guide.lua
+msgid "Colour ink"
 msgstr ""
 
 #: ink/reader/hlcolour.lua
@@ -2029,10 +2033,6 @@ msgstr ""
 
 #: ink/palette.lua
 msgid "Dark grey"
-msgstr ""
-
-#: ink/guide.lua
-msgid "Dark mode"
 msgstr ""
 
 #: ink/view/look.lua
@@ -2598,6 +2598,10 @@ msgstr ""
 msgid "Everything fits on one page."
 msgstr ""
 
+#: ink/view/look.lua
+msgid "Everything in black and white, drawings as ink outlines: clearer on screens without colour, with less ghosting."
+msgstr ""
+
 #: ink/view/trash.lua
 msgid "Everything in it is deleted for good."
 msgstr ""
@@ -2915,6 +2919,7 @@ msgid "Floating Frame"
 msgstr ""
 
 #: ink/ui/cyber/thumbgrid.lua
+#: ink/ui/solar/thumbgrid.lua
 #: ink/view/library.lua
 #: ink/view/links.lua
 #: ink/view/overview.lua
@@ -3081,6 +3086,10 @@ msgstr ""
 
 #: ink/view/stickers.lua
 msgid "Fun"
+msgstr ""
+
+#: ink/view/look.lua
+msgid "Garden"
 msgstr ""
 
 #: ink/penset.lua
@@ -4035,6 +4044,7 @@ msgstr ""
 #: ink/actions.lua
 #: ink/launcher.lua
 #: ink/reader/notesview.lua
+#: ink/ui/solar/flowers.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
@@ -5423,6 +5433,7 @@ msgstr ""
 msgid "Page %d"
 msgstr ""
 
+#: ink/ui/solar/sheets.lua
 #: ink/view/notebook.lua
 #, lua-format
 msgid "Page %d of %d"
@@ -5478,6 +5489,7 @@ msgstr ""
 msgid "Page width"
 msgstr ""
 
+#: ink/ui/solar/flowers.lua
 #: ink/view/export.lua
 msgid "Pages"
 msgstr ""
@@ -5630,6 +5642,7 @@ msgid "Paused"
 msgstr ""
 
 #: ink/notebookcover.lua
+#: ink/view/look.lua
 msgid "Peacock"
 msgstr ""
 
@@ -6155,6 +6168,10 @@ msgstr ""
 msgid "Rooms in this book (%d)"
 msgstr ""
 
+#: ink/view/look.lua
+msgid "Rosewood"
+msgstr ""
+
 #: main.lua
 msgid "Run the pen's eraser end over a highlight or over Ink Away's ink on the page: it goes, without opening the annotation mode. The eraser settings of the annotation mode apply. The part of the pen is the one set to Eraser in Gestures and pen buttons."
 msgstr ""
@@ -6446,6 +6463,10 @@ msgstr ""
 msgid "Sent from your phone (%d)"
 msgstr ""
 
+#: ink/view/look.lua
+msgid "Sepia"
+msgstr ""
+
 #: ink/view/share.lua
 msgid "Served by your reader over your Wi-Fi. When you're done, close Phone or computer (Wi-Fi) on the reader."
 msgstr ""
@@ -6467,6 +6488,7 @@ msgstr ""
 msgid "Set the model"
 msgstr ""
 
+#: ink/ui/solar/flowers.lua
 #: ink/view/settings.lua
 msgid "Settings"
 msgstr ""
@@ -6480,6 +6502,14 @@ msgid "Settings, Screen: zoomed in, the ink is drawn again at that size, so it s
 msgstr ""
 
 #: ink/guide.lua
+msgid "Settings, Theme: Colour while drawing, and Keep colours in night mode."
+msgstr ""
+
+#: ink/guide.lua
+msgid "Settings, Theme: a whole look for Ink Away, light or dark, in the colours you like. Your pages stay as they are."
+msgstr ""
+
+#: ink/guide.lua
 msgid "Settings, Updates: the latest release, and prereleases apart. Once a day, opening on Wi-Fi, Ink Away looks; a dot on Settings means news."
 msgstr ""
 
@@ -6489,14 +6519,6 @@ msgstr ""
 
 #: ink/guide.lua
 msgid "Settings, beside the paper or the grid: cream, sandpaper, kraft, chalkboard and more (white or black on grey). On a dark one black ink shows white."
-msgstr ""
-
-#: ink/guide.lua
-msgid "Settings, the round button by Guide: light, dark, or as KOReader's night mode. The page keeps its colours."
-msgstr ""
-
-#: ink/guide.lua
-msgid "Settings: the theme colour, and Colour while drawing."
 msgstr ""
 
 #: ink/guide.lua
@@ -6667,6 +6689,10 @@ msgstr ""
 
 #: ink/brushes.lua
 msgid "Soft edge"
+msgstr ""
+
+#: ink/view/look.lua
+msgid "Solar"
 msgstr ""
 
 #: ink/annot/browser.lua
@@ -7606,12 +7632,24 @@ msgstr ""
 msgid "Their pages"
 msgstr ""
 
+#: ink/reader/inkview.lua
+#: ink/ui/solar/flowers.lua
+#: ink/view/look.lua
+#: ink/view/settings.lua
+msgid "Theme"
+msgstr ""
+
+#: ink/view/look.lua
 #: ink/view/settings.lua
 msgid "Theme Color"
 msgstr ""
 
 #: ink/view/cards.lua
 msgid "Theme colour"
+msgstr ""
+
+#: ink/guide.lua
+msgid "Themes"
 msgstr ""
 
 #: ink/board/view.lua

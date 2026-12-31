@@ -836,6 +836,10 @@ msgstr "Cerca anche dentro le pagine (più lento)"
 msgid "Always"
 msgstr "Sempre"
 
+#: ink/view/look.lua
+msgid "Amber"
+msgstr "Ambra"
+
 #: ink/view/exportbook.lua
 msgid "An editable PDF can't hold these as annotations:"
 msgstr "Un PDF modificabile non può contenere questi elementi come annotazioni:"
@@ -862,6 +866,7 @@ msgstr "Annota il libro"
 
 #: ink/annot/browser.lua
 #: ink/launcher.lua
+#: ink/ui/solar/flowers.lua
 msgid "Annotations"
 msgstr "Annotazioni"
 
@@ -911,10 +916,6 @@ msgstr "Oro antico"
 #: ink/sync/config.lua
 msgid "App key"
 msgstr "Chiave dell'app"
-
-#: ink/view/settings.lua
-msgid "Appearance"
-msgstr "Aspetto"
 
 #: ink/sync/config.lua
 msgid "Application (client) ID"
@@ -1013,6 +1014,7 @@ msgstr "La sincronizzazione automatica può rallentare il lettore e consumare ba
 
 #: ink/cards/fill.lua
 #: ink/reader/roomtool.lua
+#: ink/ui/cyber/chrome.lua
 #: ink/view/gestures.lua
 #: ink/view/guide.lua
 #: ink/view/menus.lua
@@ -1067,6 +1069,10 @@ msgstr "Nero"
 msgid "Black and gold"
 msgstr "Nero e oro"
 
+#: ink/view/look.lua
+msgid "Black and white"
+msgstr "Bianco e nero"
+
 #: ink/framecover.lua
 msgid "Black sides"
 msgstr "Lati neri"
@@ -1074,6 +1080,10 @@ msgstr "Lati neri"
 #: ink/view/notebook.lua
 msgid "Blank"
 msgstr "Vuota"
+
+#: ink/view/look.lua
+msgid "Bloodline"
+msgstr "Stirpe"
 
 #: ink/annot/browser.lua
 #: ink/folderlook.lua
@@ -1271,6 +1281,7 @@ msgstr "Calligrafia"
 #: ink/reader/roomtool.lua
 #: ink/ui/brushmaker.lua
 #: ink/ui/colorpicker.lua
+#: ink/ui/cyber/windows.lua
 #: ink/view/cards.lua
 #: ink/view/dialogs.lua
 #: ink/view/export.lua
@@ -1345,6 +1356,7 @@ msgstr "Anteprima delle schede"
 #: ink/annot/browser.lua
 #: ink/cards/ui/home.lua
 #: ink/guide.lua
+#: ink/ui/solar/flowers.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/notebook.lua
@@ -1500,6 +1512,10 @@ msgstr "Nessuna"
 msgid "Choose the old folder again, or start syncing this folder as a new library."
 msgstr "Scegli di nuovo la vecchia cartella oppure sincronizza questa cartella come nuova libreria."
 
+#: ink/view/look.lua
+msgid "Classic"
+msgstr "Classico"
+
 #: ink/cards/ui/review.lua
 msgid "Clear"
 msgstr "Cancella"
@@ -1530,6 +1546,9 @@ msgstr "I ritagli già su una pagina restano lì."
 #: ink/reader/notesview.lua
 #: ink/reader/roomsui.lua
 #: ink/reader/roomtool.lua
+#: ink/ui/cyber/cards.lua
+#: ink/ui/cyber/thumbgrid.lua
+#: ink/ui/cyber/windows.lua
 #: ink/ui/pentestscreen.lua
 #: ink/ui/thumbgrid.lua
 #: ink/view/dialogs.lua
@@ -1571,10 +1590,8 @@ msgid "Collections"
 msgstr "Raccolte"
 
 #: ink/coverpicker.lua
-#: ink/guide.lua
 #: ink/reader/hlcolour.lua
 #: ink/view/selection.lua
-#: ink/view/settings.lua
 #: ink/view/textformat.lua
 msgid "Colour"
 msgstr "Colore"
@@ -1583,6 +1600,10 @@ msgstr "Colore"
 #: ink/view/stickers.lua
 msgid "Colour and icon…"
 msgstr "Colore e icona…"
+
+#: ink/guide.lua
+msgid "Colour ink"
+msgstr "Inchiostro a colori"
 
 #: ink/reader/hlcolour.lua
 msgid "Colour labels"
@@ -1972,14 +1993,17 @@ msgid "Create"
 msgstr "Crea"
 
 #: ink/ui/brushmaker.lua
+#: ink/ui/cyber/windows.lua
 msgid "Create brush"
 msgstr "Crea pennello"
 
 #: ink/palette.lua
+#: ink/view/look.lua
 msgid "Custom"
 msgstr "Personalizzato"
 
 #: ink/ui/colorpicker.lua
+#: ink/ui/cyber/windows.lua
 msgid "Custom colour"
 msgstr "Colore personalizzato"
 
@@ -2001,6 +2025,10 @@ msgstr "Taglialo"
 msgid "Cut or copy, then on any page of any notebook: the page menu, Paste."
 msgstr "Taglia o copia, poi in qualsiasi pagina di qualsiasi quaderno: menu della pagina, Incolla."
 
+#: ink/view/look.lua
+msgid "Cyber"
+msgstr "Cyber"
+
 #: ink/view/notebook.lua
 #: ink/view/settings.lua
 msgid "Daily"
@@ -2010,7 +2038,7 @@ msgstr "Giornaliero"
 msgid "Damaged download"
 msgstr "Download danneggiato"
 
-#: ink/view/settings.lua
+#: ink/view/look.lua
 msgid "Dark"
 msgstr "Scuro"
 
@@ -2018,11 +2046,7 @@ msgstr "Scuro"
 msgid "Dark grey"
 msgstr "Grigio scuro"
 
-#: ink/guide.lua
-msgid "Dark mode"
-msgstr "Modalità scura"
-
-#: ink/view/settings.lua
+#: ink/view/look.lua
 msgid "Dark turns Ink Away's toolbars and menus dark; the page stays as it is. System follows KOReader's night mode."
 msgstr "Scuro rende scure le barre degli strumenti e i menu di Ink Away; la pagina resta com’è. Sistema segue la modalità notturna di KOReader."
 
@@ -2256,6 +2280,7 @@ msgstr "Non mostrare più"
 #: ink/reader/hlcolour.lua
 #: ink/reader/inkview.lua
 #: ink/reader/roomsui.lua
+#: ink/ui/cyber/sheets.lua
 #: ink/view/dialogs.lua
 #: ink/view/document.lua
 #: ink/view/gestures.lua
@@ -2264,6 +2289,7 @@ msgstr "Non mostrare più"
 #: ink/view/layers.lua
 #: ink/view/library.lua
 #: ink/view/live.lua
+#: ink/view/look.lua
 #: ink/view/menus.lua
 #: ink/view/overview.lua
 #: ink/view/paper.lua
@@ -2400,6 +2426,10 @@ msgstr ""
 #: ink/drawingshelf.lua
 msgid "Drawings"
 msgstr "Disegni"
+
+#: ink/view/settings.lua
+msgid "Drawings and boards too. If a file is damaged, its last good copy opens instead. The copies take about as much space as the files themselves. Off: the copies are deleted, and a damaged notebook may be lost for good."
+msgstr "Anche di disegni e bacheche. Se un file è danneggiato, si apre la sua ultima copia integra. Le copie occupano circa lo stesso spazio dei file stessi. Disattivato: le copie vengono eliminate e un quaderno danneggiato può andare perso per sempre."
 
 #: ink/view/document.lua
 msgid "Drawings and notebooks from the old “drawing projects” and “notebook projects” folders are now in the library."
@@ -2585,6 +2615,10 @@ msgstr "Tutto il resto funziona come al solito."
 #: ink/board/sheets.lua
 msgid "Everything fits on one page."
 msgstr "Tutto sta in una pagina."
+
+#: ink/view/look.lua
+msgid "Everything in black and white, drawings as ink outlines: clearer on screens without colour, with less ghosting."
+msgstr "Tutto in bianco e nero, i disegni come contorni a inchiostro: più nitido sugli schermi senza colore, con meno immagini fantasma."
 
 #: ink/view/trash.lua
 msgid "Everything in it is deleted for good."
@@ -2909,6 +2943,8 @@ msgstr "Ribalta"
 msgid "Floating Frame"
 msgstr "Cornice fluttuante"
 
+#: ink/ui/cyber/thumbgrid.lua
+#: ink/ui/solar/thumbgrid.lua
 #: ink/view/library.lua
 #: ink/view/links.lua
 #: ink/view/overview.lua
@@ -3077,6 +3113,10 @@ msgstr "Rovere fumé"
 msgid "Fun"
 msgstr "Svago"
 
+#: ink/view/look.lua
+msgid "Garden"
+msgstr "Giardino"
+
 #: ink/penset.lua
 msgid "Gel pen"
 msgstr "Penna gel"
@@ -3198,6 +3238,7 @@ msgid "Grain"
 msgstr "Venatura"
 
 #: ink/folderlook.lua
+#: ink/view/look.lua
 msgid "Graphite"
 msgstr "Grafite"
 
@@ -3803,6 +3844,10 @@ msgstr "Il gestore dei gesti di KOReader è disattivato, quindi Ink Away non ha 
 msgid "KOReader's input.lua has been replaced, most likely by another pen plugin, so the pen may act oddly in Ink Away. Updating or reinstalling KOReader puts its own back, or copy frontend/device/input.lua from the KOReader download for your version. Use Ink Away and other pen plugins one at a time."
 msgstr "L'input.lua di KOReader è stato sostituito, molto probabilmente da un altro plugin per la penna, quindi la penna può comportarsi in modo strano in Ink Away. Aggiornando o reinstallando KOReader torna quello originale, oppure copia frontend/device/input.lua dal download della tua versione di KOReader. Usa Ink Away e gli altri plugin per la penna uno alla volta."
 
+#: ink/view/settings.lua
+msgid "Keep a backup copy of each notebook"
+msgstr "Conserva una copia di riserva di ogni quaderno"
+
 #: ink/view/exportbook.lua
 msgid "Keep as pictures"
 msgstr "Tieni come immagini"
@@ -4024,6 +4069,7 @@ msgstr "Lascia che uno spazio inizi su qualsiasi riga, non solo a un paragrafo. 
 #: ink/actions.lua
 #: ink/launcher.lua
 #: ink/reader/notesview.lua
+#: ink/ui/solar/flowers.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
@@ -4049,7 +4095,7 @@ msgstr "Cartella della libreria: %s"
 msgid "Library: %s"
 msgstr "Libreria: %s"
 
-#: ink/view/settings.lua
+#: ink/view/look.lua
 msgid "Light"
 msgstr "Chiaro"
 
@@ -4245,6 +4291,10 @@ msgstr "Creato «%s»"
 msgid "Mahogany"
 msgstr "Mogano"
 
+#: ink/view/look.lua
+msgid "Main colour"
+msgstr "Colore principale"
+
 #: ink/view/cards.lua
 #: ink/view/overview.lua
 #: ink/view/stickers.lua
@@ -4390,6 +4440,10 @@ msgstr "Menta"
 #: ink/view/ocrapi.lua
 msgid "Model"
 msgstr "Modello"
+
+#: ink/view/look.lua
+msgid "Mono"
+msgstr "Mono"
 
 #: ink/view/notebook.lua
 #: ink/view/settings.lua
@@ -4578,6 +4632,10 @@ msgstr "Naviga"
 #: ink/coverpicker.lua
 msgid "Navy"
 msgstr "Blu marino"
+
+#: ink/view/look.lua
+msgid "Neon"
+msgstr "Neon"
 
 #: ink/cards/ui/deckview.lua
 #: ink/cards/ui/review.lua
@@ -5119,6 +5177,7 @@ msgstr "OK"
 msgid "Oak"
 msgstr "Rovere"
 
+#: ink/ui/cyber/controls.lua
 #: ink/view/settings.lua
 #: ink/view/sync.lua
 #: main.lua
@@ -5140,6 +5199,10 @@ msgstr "Disattivato: ogni tratto appare quando sollevi la penna, così il disegn
 #: ink/annot/browser.lua
 msgid "Oldest first"
 msgstr "Prima i meno recenti"
+
+#: ink/ui/cyber/controls.lua
+msgid "On"
+msgstr "Acceso"
 
 #: ink/view/pencase.lua
 msgid "On Android, palm rejection needs a KOReader newer than 2026.07.1 (a nightly build from August 2026 or later). Earlier versions report the pen as a finger, so Ink Away can't tell it from your hand. Your pen draws as it is."
@@ -5326,6 +5389,7 @@ msgstr "Nome dell’ornamento"
 msgid "Other boards…"
 msgstr "Altre bacheche…"
 
+#: ink/ui/cyber/sheets.lua
 #: ink/view/selection.lua
 #: ink/view/sheetkit.lua
 msgid "Outline"
@@ -5399,6 +5463,7 @@ msgstr "Pagina"
 msgid "Page %d"
 msgstr "Pagina %d"
 
+#: ink/ui/solar/sheets.lua
 #: ink/view/notebook.lua
 #, lua-format
 msgid "Page %d of %d"
@@ -5454,6 +5519,7 @@ msgstr "Pulsanti di cambio pagina"
 msgid "Page width"
 msgstr "Larghezza pagina"
 
+#: ink/ui/solar/flowers.lua
 #: ink/view/export.lua
 msgid "Pages"
 msgstr "Pagine"
@@ -5612,6 +5678,7 @@ msgid "Paused"
 msgstr "In pausa"
 
 #: ink/notebookcover.lua
+#: ink/view/look.lua
 msgid "Peacock"
 msgstr "Pavone"
 
@@ -6137,6 +6204,10 @@ msgstr "Spazi in questo libro"
 msgid "Rooms in this book (%d)"
 msgstr "Spazi in questo libro (%d)"
 
+#: ink/view/look.lua
+msgid "Rosewood"
+msgstr "Palissandro"
+
 #: main.lua
 msgid "Run the pen's eraser end over a highlight or over Ink Away's ink on the page: it goes, without opening the annotation mode. The eraser settings of the annotation mode apply. The part of the pen is the one set to Eraser in Gestures and pen buttons."
 msgstr "Passa l’estremità gomma della penna su un’evidenziazione o sull’inchiostro di Ink Away nella pagina: sparisce, senza aprire la modalità annotazione. Valgono le impostazioni della gomma della modalità annotazione. Quella parte della penna è quella impostata su Gomma in Gesti e pulsanti della penna."
@@ -6183,6 +6254,7 @@ msgid "Save as template…"
 msgstr "Salva come modello…"
 
 #: ink/ui/brushmaker.lua
+#: ink/ui/cyber/windows.lua
 msgid "Save brush"
 msgstr "Salva pennello"
 
@@ -6344,9 +6416,18 @@ msgstr "Ricerca…"
 msgid "Search…"
 msgstr "Ricerca…"
 
+#: ink/view/look.lua
+msgid "Second colour"
+msgstr "Secondo colore"
+
 #: ink/actions.lua
 msgid "Second side button"
 msgstr "Secondo pulsante laterale"
+
+#: ink/ui/cyber/sheets.lua
+#, lua-format
+msgid "Sector %02d / %02d"
+msgstr "Settore %02d / %02d"
 
 #: ink/sync/errors.lua
 msgid "Secure connection failed"
@@ -6428,6 +6509,10 @@ msgstr "Inviato dal tuo telefono"
 msgid "Sent from your phone (%d)"
 msgstr "Inviato dal tuo telefono (%d)"
 
+#: ink/view/look.lua
+msgid "Sepia"
+msgstr "Seppia"
+
 #: ink/view/share.lua
 msgid "Served by your reader over your Wi-Fi. When you're done, close Phone or computer (Wi-Fi) on the reader."
 msgstr "Servito dal tuo lettore sul tuo Wi-Fi. Quando hai finito, chiudi Telefono o computer (Wi-Fi) sul lettore."
@@ -6449,6 +6534,7 @@ msgstr "Imposta la chiave"
 msgid "Set the model"
 msgstr "Imposta il modello"
 
+#: ink/ui/solar/flowers.lua
 #: ink/view/settings.lua
 msgid "Settings"
 msgstr "Impostazioni"
@@ -6462,6 +6548,14 @@ msgid "Settings, Screen: zoomed in, the ink is drawn again at that size, so it s
 msgstr "Impostazioni, Schermo: con lo zoom l’inchiostro viene ridisegnato a quella dimensione e resta nitido. Sui lettori vecchi può rallentare."
 
 #: ink/guide.lua
+msgid "Settings, Theme: Colour while drawing, and Keep colours in night mode."
+msgstr "Impostazioni, Tema: Colore mentre disegni, Mantieni i colori in modalità notturna."
+
+#: ink/guide.lua
+msgid "Settings, Theme: a whole look for Ink Away, light or dark, in the colours you like. Your pages stay as they are."
+msgstr "Impostazioni, Tema: un aspetto completo per Ink Away, chiaro o scuro, nei colori che preferisci. Le tue pagine restano come sono."
+
+#: ink/guide.lua
 msgid "Settings, Updates: the latest release, and prereleases apart. Once a day, opening on Wi-Fi, Ink Away looks; a dot on Settings means news."
 msgstr "Impostazioni, Aggiornamenti: l’ultima versione, e le versioni preliminari a parte. Una volta al giorno, aprendosi in Wi-Fi, Ink Away controlla; un punto su Impostazioni significa novità."
 
@@ -6472,14 +6566,6 @@ msgstr "Impostazioni, All’apertura di Ink Away: l’ultimo documento, la Libre
 #: ink/guide.lua
 msgid "Settings, beside the paper or the grid: cream, sandpaper, kraft, chalkboard and more (white or black on grey). On a dark one black ink shows white."
 msgstr "Impostazioni, accanto a carta o griglia: crema, carta vetrata, kraft, lavagna e altro (bianco o nero su grigio). Su una scura l’inchiostro nero appare bianco."
-
-#: ink/guide.lua
-msgid "Settings, the round button by Guide: light, dark, or as KOReader's night mode. The page keeps its colours."
-msgstr "Impostazioni, il pulsante rotondo accanto a Guida: chiaro, scuro, o come la modalità notturna di KOReader. La pagina mantiene i suoi colori."
-
-#: ink/guide.lua
-msgid "Settings: the theme colour, and Colour while drawing."
-msgstr "Impostazioni: il colore del tema e Colore mentre disegni."
 
 #: ink/guide.lua
 msgid "Several pages at once"
@@ -6650,6 +6736,10 @@ msgstr "Aggancia alla griglia"
 #: ink/brushes.lua
 msgid "Soft edge"
 msgstr "Bordo morbido"
+
+#: ink/view/look.lua
+msgid "Solar"
+msgstr "Solar"
 
 #: ink/annot/browser.lua
 msgid "Some books have ink not listed yet. Open them once to list it."
@@ -7005,7 +7095,11 @@ msgstr "La sincronizzazione eliminerebbe gran parte dei tuoi quaderni nel cloud,
 msgid "Syncs just before the reader sleeps, which uses Wi-Fi and battery."
 msgstr "Sincronizza poco prima che il lettore vada in stop, usando Wi-Fi e batteria."
 
-#: ink/view/settings.lua
+#: ink/view/look.lua
+msgid "Synthwave"
+msgstr "Synthwave"
+
+#: ink/view/look.lua
 msgid "System"
 msgstr "Sistema"
 
@@ -7110,7 +7204,12 @@ msgstr "Parlami delle versioni preliminari"
 msgid "Template name"
 msgstr "Nome del modello"
 
+#: ink/view/look.lua
+msgid "Terminal"
+msgstr "Terminale"
+
 #: ink/guide.lua
+#: ink/ui/cyber/windows.lua
 #: ink/ui/pentestscreen.lua
 #: ink/view/pencase.lua
 msgid "Test pen and touch"
@@ -7588,6 +7687,14 @@ msgstr "Non è stato possibile caricare l’elenco di parole."
 msgid "Their pages"
 msgstr "Le loro pagine"
 
+#: ink/reader/inkview.lua
+#: ink/ui/solar/flowers.lua
+#: ink/view/look.lua
+#: ink/view/settings.lua
+msgid "Theme"
+msgstr "Tema"
+
+#: ink/view/look.lua
 #: ink/view/settings.lua
 msgid "Theme Color"
 msgstr "Colore del tema"
@@ -7595,6 +7702,10 @@ msgstr "Colore del tema"
 #: ink/view/cards.lua
 msgid "Theme colour"
 msgstr "Colore del tema"
+
+#: ink/guide.lua
+msgid "Themes"
+msgstr "Temi"
 
 #: ink/board/view.lua
 msgid "Then tie things together with string."
@@ -7727,18 +7838,6 @@ msgstr "Questo documento non può essere aperto accanto al libro."
 #: ink/sync/errors.lua
 msgid "This file is larger than the cloud sync can send."
 msgstr "Questo file è più grande di quanto la sincronizzazione cloud possa inviare."
-
-#: ink/view/settings.lua
-msgid "Keep a backup copy of each notebook"
-msgstr "Conserva una copia di riserva di ogni quaderno"
-
-#: ink/view/settings.lua
-msgid "Drawings and boards too. If a file is damaged, its last good copy opens instead. The copies take about as much space as the files themselves. Off: the copies are deleted, and a damaged notebook may be lost for good."
-msgstr "Anche di disegni e bacheche. Se un file è danneggiato, si apre la sua ultima copia integra. Le copie occupano circa lo stesso spazio dei file stessi. Disattivato: le copie vengono eliminate e un quaderno danneggiato può andare perso per sempre."
-
-#: ink/view/document.lua
-msgid "Your latest changes could not be saved:\n%s\n\nFree some space on the reader and try again. Leaving again drops them."
-msgstr "Non è stato possibile salvare le ultime modifiche:\n%s\n\nLibera un po' di spazio sul lettore e riprova. Uscendo di nuovo andranno perse."
 
 #: ink/view/document.lua
 msgid "This file was damaged, so its last good copy was opened. The latest changes may be missing."
@@ -8494,6 +8593,11 @@ msgstr "I tuoi mazzi e le carte di oggi"
 msgid "Your first four saved pens in a small strip at the bottom of the page, one tap away."
 msgstr "Le tue prime quattro penne salvate in una piccola fascia in fondo alla pagina, a un tocco di distanza."
 
+#: ink/view/document.lua
+#, lua-format
+msgid "Your latest changes could not be saved:\n%s\n\nFree some space on the reader and try again. Leaving again drops them."
+msgstr "Non è stato possibile salvare le ultime modifiche:\n%s\n\nLibera un po' di spazio sul lettore e riprova. Uscendo di nuovo andranno perse."
+
 #: ink/guide.lua
 msgid "Your own brushes"
 msgstr "I tuoi pennelli"
@@ -8777,52 +8881,3 @@ msgstr "‹ Fine"
 #: ink/reader/hlcolour.lua
 msgid "‹ Start"
 msgstr "‹ Inizio"
-
-#: ink/view/look.lua
-msgid "Classic"
-msgstr "Classico"
-
-#: ink/view/look.lua
-msgid "Cyber"
-msgstr "Cyber"
-
-#: ink/view/look.lua
-msgid "Mono"
-msgstr "Mono"
-
-#: ink/view/look.lua
-msgid "Neon"
-msgstr "Neon"
-
-#: ink/view/look.lua
-msgid "Synthwave"
-msgstr "Synthwave"
-
-#: ink/view/look.lua
-msgid "Bloodline"
-msgstr "Stirpe"
-
-#: ink/view/look.lua
-msgid "Terminal"
-msgstr "Terminale"
-
-#: ink/view/look.lua
-msgid "Amber"
-msgstr "Ambra"
-
-#: ink/view/look.lua
-msgid "Main colour"
-msgstr "Colore principale"
-
-#: ink/view/look.lua
-msgid "Second colour"
-msgstr "Secondo colore"
-
-#: ink/ui/cyber/sheets.lua
-#, c-format
-msgid "Sector %02d / %02d"
-msgstr "Settore %02d / %02d"
-
-#: ink/ui/cyber/controls.lua
-msgid "On"
-msgstr "Acceso"

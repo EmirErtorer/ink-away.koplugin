@@ -90,7 +90,7 @@ function InkAwayView:openTextFont(on_done)
             preview_font = path,
             callback = function() pick(path) end }
     end
-    if require("ink/ui/skin").cyber() then   -- (that theme's own list)
+    if require("ink/ui/skin").themed() then   -- (that theme's own list)
         local list = {}
         for i, it in ipairs(items) do
             local name = it.text:gsub("^\u{2713} ", "")

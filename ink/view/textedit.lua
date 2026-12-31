@@ -859,7 +859,7 @@ end
 -- A filled disc of radius r centred on (x, y), as rows.
 local function disc(bb, x, y, r, c)
     x, y = math.floor(x + 0.5), math.floor(y + 0.5)
-    if Skin.cyber() then return Kit.paint(bb, x - r, y - r, 2 * r + 1, 2 * r + 1, c) end   -- (a square one)
+    if Skin.themed() and not Skin.solar() then return Kit.paint(bb, x - r, y - r, 2 * r + 1, 2 * r + 1, c) end   -- (a square one)
     for dy = -r, r do
         local half = math.floor(math.sqrt(r * r - dy * dy))
         Kit.paint(bb, x - half, y + dy, 2 * half + 1, 1, c)
@@ -879,7 +879,7 @@ end
 -- the ink with a mark in the paper's colour, a cross to move, a double arrow
 -- along the lines to resize, and a ring on a stem to turn.
 function InkAwayView:paintTextGrips(bb, x, y, ink, mark)
-    if Skin.cyber() then ink, mark = Skin.c("mark"), Skin.c("on_mark") end
+    if Skin.themed() then ink, mark = Skin.c("mark"), Skin.c("on_mark") end
     local g = self:textGrips()
     local pts = self:textGripPoints()
     local t = math.max(2, math.floor(g.r / 5))

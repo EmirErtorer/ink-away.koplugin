@@ -1,5 +1,5 @@
 --[[
-The Cyber theme on the pages other devices see in their browser (Phone or
+The theme on the pages other devices see in their browser (Phone or
 computer, Live, the page while a file is made): CSS that follows the page's own
 and changes its colours and shapes. The colours are the reader's scheme; the Live
 page's light and dark button picks the scheme's light or dark side.
@@ -26,6 +26,19 @@ button:not(.main):not(.rec){background:var(--chip)}
 .bar i{background:repeating-linear-gradient(90deg,var(--acc) 0 12px,transparent 12px 15px)!important}
 ]]
 
+-- Solar's: leaves for buttons and boxes, round marks and a book's letters.
+local SOLAR_SHAPES = [[
+body{font-family:Gabriela,"Iowan Old Style",Palatino,Georgia,serif}
+header{border-bottom:2px solid var(--ink)}
+.brand{color:var(--acc)!important}
+.folder,.doc,.files,.add,#note{border:2px solid var(--ink)!important;border-radius:20px 0 20px 0!important;overflow:hidden}
+.btn,.levels label,button,a.stop{border-radius:14px 0 14px 0!important}
+button:not(.main):not(.rec){background:var(--chip)}
+.doc img{border-bottom:1px solid var(--ink)}
+.bar{background:var(--chip)!important;border-radius:99px!important}
+.bar i{border-radius:99px!important}
+]]
+
 -- One side of the scheme as the pages' variables.
 local function side(p)
     local rgb = {}
@@ -41,7 +54,7 @@ function Web.css()
     local scheme = Skin.scheme()
     local dark, light = side(scheme.dark), side(scheme.light)
     return ":root{" .. (Skin.dark() and dark or light) .. "}body.light{" .. light .. "}body.dark{" .. dark .. "}"
-        .. "body{background:var(--bg)!important;color:var(--ink)!important}p{color:var(--mute)!important}" .. SHAPES
+        .. "body{background:var(--bg)!important;color:var(--ink)!important}p{color:var(--mute)!important}" .. (Skin.solar() and SOLAR_SHAPES or SHAPES)
 end
 
 return Web

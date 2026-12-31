@@ -1057,10 +1057,10 @@ function InkAwayView:paintSelection(bb, x, y)
     -- black marks, white on a dark paper
     local ink = self:textInk()
     local back = ink == BLACK and WHITE or BLACK
-    -- (another theme has its own colour and square marks; while it is dragged
+    -- (another theme has its own colour and marks; while it is dragged
     -- the frame stays plain, which the screen shows fastest)
-    local square = Skin.cyber()
-    if square and not (d and d.began) then ink = Kit.mark(ink) end
+    local themed = Skin.themed()
+    if themed and not (d and d.began) then ink = Kit.mark(ink) end
     for i = 1, 8, 2 do c[i], c[i + 1] = c[i] + x, c[i + 1] + y end
     -- the lifted card
     if d and d.began and d.card and d.kind ~= "turn" then
@@ -1125,14 +1125,14 @@ function InkAwayView:paintSelection(bb, x, y)
     for i = 1, 8, 2 do
         local px = math.max(ax0, math.min(ax1 - hs, math.floor(c[i] - hs / 2)))
         local py = math.max(ay0, math.min(ay1 - hs, math.floor(c[i + 1] - hs / 2)))
-        Kit.paint(bb, px, py, hs, hs, ink)
-        if square then Kit.paint(bb, px + t, py + t, hs - 2 * t, hs - 2 * t, back) end
+        Kit.handle(bb, px, py, hs, ink)
+        if themed then Kit.handle(bb, px + t, py + t, hs - 2 * t, back) end
     end
     if self:selCanTurn() then
         local kx, ky, ey = self:selKnob()
         kx, ky, ey = kx + x, ky + y, ey + y
         line(bb, kx, ey, kx, ky, t, ax0, ay0, ax1, ay1, ink)
-        local knob = square and Kit.diamond or disc
+        local knob = themed and Kit.knob or disc
         knob(bb, kx, ky, S(11), ink, ax0, ay0, ax1, ay1)
         knob(bb, kx, ky, S(6), back, ax0, ay0, ax1, ay1)
     end

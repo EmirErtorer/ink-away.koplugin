@@ -19,6 +19,7 @@ local TextWidget = require("ink/ui/kit").TextWidget
 local UIManager = require("ui/uimanager")
 local _ = require("ink/l10n")
 local Accent = require("ink/accent")
+local Skin = require("ink/ui/skin")
 local Theme = require("ink/ui/theme")
 local Paint = require("ink/paint")
 
@@ -70,7 +71,7 @@ local ThumbGrid = InputContainer:extend{
 function ThumbGrid:init()
     local sw, sh = Screen:getWidth(), Screen:getHeight()
     self.sw, self.sh = sw, sh
-    self.top_h = Screen:scaleBySize(54)
+    self.top_h = Screen:scaleBySize(Skin.solar() and 66 or 54)   -- (Solar has a vine under it)
     self.bot_h = Screen:scaleBySize(58)
     self.pad = Screen:scaleBySize(12)
     self.label_h = Screen:scaleBySize(22)
@@ -719,6 +720,6 @@ function ThumbGrid:onCloseWidget()
 end
 
 -- What another theme draws its own way.
-require("ink/ui/skin").variants(ThumbGrid, "ink/ui/cyber/thumbgrid", { "thumbRoom", "paintCrumbs", "paintTo" })
+Skin.variants(ThumbGrid, "ink/ui/cyber/thumbgrid", { "thumbRoom", "paintCrumbs", "paintTo" })
 
 return ThumbGrid

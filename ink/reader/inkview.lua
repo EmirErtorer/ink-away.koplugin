@@ -1373,7 +1373,6 @@ function ReaderInkView:openReaderSettings()
         local function add(w) table.insert(content, w) end
         add(self:sheetTitle(_("Book ink"), content_w, _("Done"), closeSelf, nil, {
             { icon = "cloud", cb = function() closeSelf(); self:openSync() end },
-            { icon = "appearance", cb = function() closeSelf(); self:openAppearance() end },
             { label = _("Guide"), cb = function() self:openGuide() end } }))
         add(VerticalSpan:new{ width = Screen:scaleBySize(12) })
         add(ToggleRow:new{ label = _("Show ink while reading"), is_on = self:getSetting("inkaway_book_ink", true) ~= false,
@@ -1397,6 +1396,7 @@ function ReaderInkView:openReaderSettings()
             add(VerticalSpan:new{ width = Screen:scaleBySize(6) })
             add(self:navRow(icon, label, content_w, function() closeSelf(); fn() end, act))
         end
+        row("palette", _("Theme"), function() self:openAppearance() end)
         row("highlighter", _("Highlighting and looking up"), function() self:openWordSettings() end)
         row("ges_tap", _("Gestures and pen buttons"), function() self:openGestureSettings() end)
         row("sticker", _("Stickers"), function() self:openStickerOptions() end)

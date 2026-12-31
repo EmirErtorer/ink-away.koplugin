@@ -1,5 +1,5 @@
 --[[
-KOReader's own widgets that Ink Away puts on screen, dressed in the Cyber theme:
+KOReader's own widgets that Ink Away puts on screen, dressed in the theme in use:
 the text field, the on-screen keyboard and the file list. They stay KOReader's
 (their taps, layouts, languages and refreshes); only how they paint changes.
 ]]
@@ -32,15 +32,17 @@ local function recolour(paint, w, bb, x, y, bw, bh, ground, inset)
     mask:free()
 end
 
--- A text field: the theme's ground in an ink frame with one cut corner.
+-- A text field: the theme's ground in an ink frame with one cut corner (a leaf in
+-- Solar).
 function Dress.field(input)
     local paint = input.paintTo
     function input:paintTo(bb, x, y)
         local sz = self:getSize()
         local cut = Skin.size("cut_small")
         recolour(paint, self, bb, x, y, sz.w, sz.h, "bg", (self.bordersize or 0) + 1)
-        Shapes.cutCorners(bb, x, y, sz.w, sz.h, cut, "r", Skin.c("bg"))
-        Shapes.chamferFrame(bb, x, y, sz.w, sz.h, cut, "r", Skin.size("stroke"), Skin.c("ink"))
+        local corners = Skin.solar() and "tb" or "r"
+        Shapes.cutCorners(bb, x, y, sz.w, sz.h, cut, corners, Skin.c("bg"))
+        Shapes.chamferFrame(bb, x, y, sz.w, sz.h, cut, corners, Skin.size("stroke"), Skin.c("ink"))
     end
 end
 
@@ -78,9 +80,13 @@ local function dressKey(key)
         local g = max(1, S(1))
         local on = self.background == Blitbuffer.COLOR_LIGHT_GRAY or lit
         local role = on and "on_accent" or special and "accent" or "ink"
-        Shapes.chamfer(bb, x + g, y + g, w - 2 * g, h - 2 * g, S(6), "r", Skin.c(on and "accent" or "soft"))
+        local corners = Skin.solar() and "trbl" or "r"
+        Shapes.chamfer(bb, x + g, y + g, w - 2 * g, h - 2 * g, S(6), corners, Skin.c(on and "accent" or "soft"))
+        if Skin.mono() and not on then Shapes.chamferFrame(bb, x + g, y + g, w - 2 * g, h - 2 * g, S(6), corners, g, Skin.c("ink")) end
         if (self.inner_bordersize or 0) > 0 then Shapes.frame(bb, x + g, y + g, w - 2 * g, h - 2 * g, S(2), Skin.c("ink")) end
-        if key.key == " " then
+        if key.key == " " and Skin.solar() then
+            Shapes.strip(bb, x + floor(w * 0.2), y + floor(h / 2) - S(2), floor(w * 0.6), S(4), Skin.c("muted"))
+        elseif key.key == " " then
             Shapes.ticks(bb, x + floor(w * 0.2), y + floor(h / 2) - S(4), floor(w * 0.6), S(8), S(10), S(2), Skin.c("muted"))
         else
             local size = floor(h / S(1) * 0.42)

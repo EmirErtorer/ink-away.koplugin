@@ -74,7 +74,7 @@ end
 -- reader's theme is always black. nil means the green the page starts with. The
 -- Cyber theme brings its own colours and shapes.
 local function pageAccent(colour_screen)
-    if Skin.cyber() then return { css = require("ink/ui/cyber/web").css() } end
+    if Skin.themed() then return { css = require("ink/ui/cyber/web").css() } end
     if not colour_screen then return nil end
     local a = Accent.get()
     if a.rgb then return Page.accent(a.rgb, a.dark_text) end

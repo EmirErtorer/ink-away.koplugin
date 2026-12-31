@@ -10,11 +10,16 @@ versions marked *Prerelease* were test builds.
 
 ### Added
 
-- Themes: Settings, Colour chooses how all of Ink Away looks. Classic is the look it
-  has, and Cyber is a cyberpunk one in the style of the CyberUI plugin, in the
-  toolbars, menus, library, notebooks, annotations, flashcards, Board and keyboard. It
-  has seven colour schemes (Neon by default) or two colours of your own, dark or
-  light. Your pages and exports never change.
+- Themes: Theme, the first tab of Settings (and a row of its own in a book's settings),
+  chooses how all of Ink Away looks, in the toolbars, menus, library, notebooks,
+  annotations, flashcards, Board and keyboard. Your pages and exports never change.
+  - Classic is the look it has.
+  - Cyber is a cyberpunk one in the style of the CyberUI plugin, with seven colour
+    schemes (Neon by default) or two colours of your own, dark or light.
+  - Solar is an Art Nouveau garden in the style of the SolarUI plugin: flowers by the
+    titles, vines, leaf-shaped buttons and arched folders, in four colour schemes or two
+    colours of your own. Black and white, on by itself on a grey screen, draws
+    everything in pure ink and paper: clearer, less ghosting and half the memory.
 - A handwritten note on a highlight is written in a small window right beside it,
   the page still in sight: a pen, the eraser, undo and the highlight's menu. A tap
   outside closes it, a tap on the highlight opens it again. Hold the grip along

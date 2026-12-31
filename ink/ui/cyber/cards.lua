@@ -4,6 +4,7 @@ are drawn from (ink/cards/look.lua): cut boxes for round ones, square marks for
 discs, its own type, pills as its buttons, and a flashcard as a data card: paper
 in a cut frame, a band with the deck's name, striped and locked until the answer
 is shown. Every part is as large as the classic one, so screens keep their layout.
+What Solar has its own of is in ink/ui/solar/cards.lua.
 ]]
 
 local _ = require("ink/l10n")
@@ -36,7 +37,7 @@ local function made(rgb)
 end
 
 -- The colour to paint for one a screen asked for: `use` is "fill" or "text".
-local function colourOf(color, use)
+function Cards.colourOf(color, use)
     if type(color) == "string" then return Skin.c(color) end
     if not color then return Skin.c("ink") end
     if ready[color] or Skin.get().own[color] then return color end
@@ -68,8 +69,10 @@ end
 -- Shapes
 ------------------------------------------------------------------------------
 
+local colourOf = Cards.colourOf
+
 -- The cut and the cut corners of a box this tall.
-local function cutFor(w, h)
+function Cards.cutFor(w, h)
     if min(w, h) < S(14) then return 0 end
     if h >= S(90) then return Skin.size("cut"), "tb" end
     return min(Skin.size("cut_small"), floor(h / 3)), "r"
@@ -83,7 +86,7 @@ function Cards.rounded(bb, x, y, w, h, _r, color)
     local L = look()
     if color == L.WHITE and edge and x >= edge.x and y >= edge.y and x + w <= edge.x + edge.w and y + h <= edge.y + edge.h
         and x - edge.x <= S(4) then return end   -- (filled with its outline already)
-    local cut, corners = cutFor(w, h)
+    local cut, corners = Cards.cutFor(w, h)
     if (color == L.EDGE or color == L.BLACK) and min(w, h) >= S(16) then
         Shapes.chamferBox(bb, x, y, w, h, cut, corners, Skin.size("stroke"), Skin.c("bg"), Skin.c("ink"))
         edge = { x = x, y = y, w = w, h = h }
@@ -108,7 +111,7 @@ function Cards.ring(bb, cx, cy, r, t, color)
 end
 
 function Cards.outline(bb, x, y, w, h, _r, t, color)
-    local cut, corners = cutFor(w, h)
+    local cut, corners = Cards.cutFor(w, h)
     Shapes.chamferFrame(bb, floor(x), floor(y), floor(w), floor(h), cut, corners, max(1, t), colourOf(color))
 end
 
@@ -177,10 +180,14 @@ function Cards.pill(bb, x, y, w, h, text, style, c, pt)
     local role = Widgets.textRole(variant)
     local color = Skin.c(role)
     if style == "deck" and c then
-        Shapes.chamfer(bb, x, y, w, h, min(Skin.size("cut_small"), floor(h / 3)), "r", c.fill)
+        local cut, corners = Cards.cutFor(w, min(h, S(80)))
+        Shapes.chamfer(bb, x, y, w, h, cut, corners, c.fill)
         color = c.text
     else
-        if style == "white" or style == "outline" then fill(bb, x + S(2), y + S(8), w - S(4), h - S(10), Skin.c("bg")) end
+        if style == "white" or style == "outline" then
+            if Skin.solar() then Shapes.chamfer(bb, x, y, w, h, floor(h / 2), "trbl", Skin.c("bg"))
+            else fill(bb, x + S(2), y + S(8), w - S(4), h - S(10), Skin.c("bg")) end
+        end
         Widgets.paintShape(bb, x, y, w, h, variant)
     end
     if text and text ~= "" then
@@ -196,14 +203,19 @@ function Cards.pillWidth(text, pt, least)
     return max(least or S(84), Text.width(pillSpec(pt), pillLabel(text)) + S(26))
 end
 
+-- A badge's shape with a rim of the page round it.
+function Cards.badgeShape(bb, x, y, w, h, color)
+    fill(bb, x - S(2), y - S(2), w + S(4), h + S(4), Skin.c("bg"))
+    Shapes.chamfer(bb, x, y, w, h, S(6), "l", color)
+end
+
 function Cards.badge(bb, cx, cy, n, c)
     local spec = Text.spec("mono", 14)
-    local s = n > 999 and "999+" or string.format("%02d", n)
+    local s = n > 999 and "999+" or string.format(Skin.solar() and "%d" or "%02d", n)
     local h = S(26)
     local w = max(S(30), Text.width(spec, s) + S(14))
     local x, y = floor(cx - w / 2), floor(cy - h / 2)
-    Shapes.fill(bb, x - S(2), y - S(2), w + S(4), h + S(4), Skin.c("bg"))
-    Shapes.chamfer(bb, x, y, w, h, S(6), "l", c and c.fill or Skin.c("accent2"))
+    Cards.badgeShape(bb, x, y, w, h, c and c.fill or Skin.c("accent2"))
     Draw.centred(bb, spec, s, x, y, w, h, c and c.text or "on_accent2")
 end
 
@@ -215,6 +227,25 @@ function Cards.pattern(bb, x, y, w, h, c)
     Shapes.stripes(bb, floor(x), floor(y), floor(w), floor(h), "d", S(14), S(4), c.tint)
 end
 
+-- The seal on a locked side, r to each side of (cx, cy).
+function Cards.seal(bb, cx, cy, r, c)
+    Shapes.chamferBox(bb, cx - r, cy - r, 2 * r, 2 * r, floor(r * 0.35), "rl", max(2, S(3)), Skin.c("bg"), c.fill)
+end
+
+-- The fold across a card at y: a line of ticks with a notch cut into each edge.
+function Cards.fold(bb, x, y, w, n, t)
+    Shapes.ticks(bb, x + n + S(10), y - S(4), w - 2 * n - S(20), S(8), S(11), Skin.size("stroke"), made({ 150, 150, 150 }))
+    for i = 0, n do
+        local d = n - i
+        for _j, yy in ipairs({ y - i, y + i }) do
+            fill(bb, x - 1, yy, d + 1, 1, Skin.c("bg"))
+            fill(bb, x + w - d, yy, d + 1, 1, Skin.c("bg"))
+            fill(bb, x + d, yy, t, 1, Skin.c("ink"))
+            fill(bb, x + w - d - t, yy, t, 1, Skin.c("ink"))
+        end
+    end
+end
+
 -- The locked side of a card: striped, in brackets, a square seal with `letter`,
 -- `label` on a chip under it.
 function Cards.cardBack(bb, x, y, w, h, c, letter, label)
@@ -222,12 +253,13 @@ function Cards.cardBack(bb, x, y, w, h, c, letter, label)
     local m = S(4)
     local ix, iy, iw, ih = x + m, y + m, w - 2 * m, h - 2 * m
     if iw <= 0 or ih <= 0 then return end
-    fill(bb, ix, iy, iw, ih, Skin.c("bg"))
+    local arm = min(S(26), floor(min(iw, ih) / 4))
+    if Skin.solar() then Shapes.chamfer(bb, ix, iy, iw, ih, arm, "tb", Skin.c("bg")) else fill(bb, ix, iy, iw, ih, Skin.c("bg")) end
     Cards.pattern(bb, ix, iy, iw, ih, c)
-    Shapes.brackets(bb, ix, iy, iw, ih, min(S(26), floor(min(iw, ih) / 4)), Skin.size("stroke"), Skin.c("ink"))
+    Shapes.brackets(bb, ix, iy, iw, ih, arm, Skin.size("stroke"), Skin.c("ink"))
     local r = max(S(16), min(floor(min(iw, ih) * 0.2), S(46)))
     local cx, cy = x + floor(w / 2), y + floor(h / 2) - (label and S(20) or 0)
-    Shapes.chamferBox(bb, cx - r, cy - r, 2 * r, 2 * r, floor(r * 0.35), "rl", max(2, S(3)), Skin.c("bg"), c.fill)
+    Cards.seal(bb, cx, cy, r, c)
     if letter and letter ~= "" then
         Draw.centred(bb, Text.spec("display", max(13, floor(r / S(1) * 0.95)), true), letter, cx - r, cy - r, 2 * r, 2 * r, "ink")
     end
@@ -263,7 +295,7 @@ function Cards.card(bb, x, y, w, h, o)
         tag_w = Text.width(spec, o.tag) + S(16)
         local th = floor(band_h * 0.62)
         local tx, ty = x + w - pad - tag_w, y + floor((band_h - th) / 2)
-        Shapes.chamfer(bb, tx, ty, tag_w, th, S(5), "r", Skin.c("bg"))
+        Shapes.chamfer(bb, tx, ty, tag_w, th, Skin.solar() and floor(th / 2) or S(5), Skin.solar() and "trbl" or "r", Skin.c("bg"))
         Draw.centred(bb, spec, o.tag, tx, ty, tag_w, th, "ink")
     end
     if o.title then
@@ -278,18 +310,8 @@ function Cards.card(bb, x, y, w, h, o)
         local fold = floor((top + bottom) / 2)
         out.front_box = { x = fx, y = top, w = fw, h = fold - top - S(4) }
         if o.front then out.front = face(bb, o.front, fx, top, fw, fold - top - S(4), o.keeps) end
-        -- the fold: a line of ticks with a notch cut into each edge
         local n = max(S(8), floor(min(w, h) * 0.025))
-        Shapes.ticks(bb, x + n + S(10), fold - S(4), w - 2 * n - S(20), S(8), S(11), Skin.size("stroke"), made({ 150, 150, 150 }))
-        for i = 0, n do
-            local d = n - i
-            for _j, yy in ipairs({ fold - i, fold + i }) do
-                fill(bb, x - 1, yy, d + 1, 1, Skin.c("bg"))
-                fill(bb, x + w - d, yy, d + 1, 1, Skin.c("bg"))
-                fill(bb, x + d, yy, t, 1, Skin.c("ink"))
-                fill(bb, x + w - d - t, yy, t, 1, Skin.c("ink"))
-            end
-        end
+        Cards.fold(bb, x, fold, w, n, t)
         local by, bh = fold + S(6), bottom - fold - S(6)
         out.back_box = { x = fx, y = by, w = fw, h = bh }
         if o.back == "covered" then
@@ -346,6 +368,7 @@ end
 function Cards.mask(bb, x, y, w, h, asked, c)
     x, y, w, h = floor(x), floor(y), floor(w), floor(h)
     fill(bb, x, y, w, h, asked and c.fill or Skin.c("bg"))
+    if Skin.mono() then Shapes.frame(bb, x, y, w, h, max(1, S(1)), Skin.c("ink")) end
     if asked then
         if h >= S(14) and w >= S(14) then
             Draw.centred(bb, Text.spec("mono", max(10, min(24, floor(h / S(1) * 0.7)))), "?", x, y, w, h, c.text)
@@ -383,9 +406,13 @@ function Screens.iconPill(_self, bb, x, y, w, h, name, label, style, pt)
     return r
 end
 
+-- A screen's name in the room it has.
+function Screens.paintTitle(bb, title, x, y, room, h) Draw.title(bb, title, x, y, room, h, 23) end
+
 function Screens.topBar(self, bb, x, y, title, actions, back, _keeps, subtitle)
     local h, gap = S(38), S(8)
-    local py = y + floor((self.top_h - h) / 2)
+    local top_h = self.top_h - (Skin.solar() and Draw.ruleHeight() or 0)
+    local py = y + floor((top_h - h) / 2)
     local right = x + self.sw - self.pad
     local function put(label, icon, variant, fn, hold)
         local w = Draw.buttonWidth(label, icon)
@@ -404,20 +431,20 @@ function Screens.topBar(self, bb, x, y, title, actions, back, _keeps, subtitle)
     end
     local tx = x + self.pad
     if back then
-        Draw.button(bb, tx, py, h, h, nil, "back", "icon_on")
+        Draw.button(bb, tx, py, h, h, nil, "back", Skin.solar() and "icon" or "icon_on")
         self:hit({ x = x, y = y, w = h + 2 * self.pad, h = self.top_h }, back)
         tx = tx + h + S(12)
     end
     local room = max(S(40), right - tx)
     if subtitle then
         -- (where the classic ones are, as a screen may add lines under them)
-        local mid = y + floor(self.top_h / 2)
-        Draw.left(bb, Text.spec("display", 18, true, 1), title, tx, mid - S(23), room, S(26), "ink")
+        local mid = y + floor(top_h / 2)
+        Draw.left(bb, Text.spec("display", 18, true, 1), title, tx, mid - S(Skin.solar() and 22 or 23), room, S(26), "ink")
         Draw.left(bb, Text.spec("mono", 12), subtitle, tx, mid + S(4), room, S(18), "muted")
     else
-        Draw.title(bb, title, tx, y, room, self.top_h, 23)
+        Screens.paintTitle(bb, title, tx, y, room, top_h)
     end
-    fill(bb, x, y + self.top_h - S(2), self.sw, S(2), Skin.c("ink"))
+    Draw.rule(bb, x, y + self.top_h, self.sw, title)
     return room
 end
 
@@ -435,8 +462,12 @@ function Screens.pager(self, bb, x, y, page, pages, go)
         self:hit({ x = rx, y = y, w = w, h = side }, function() go(1) end, function() go(pages - page) end)
         self.hits[#self.hits].tag = "next"
     end
-    Draw.centred(bb, Text.spec("mono", 15, true), require("ink/ui/cyber/sheets").sector(page, pages), x + w + 2 * self.pad, y,
-        self.sw - 2 * (w + 2 * self.pad), side, "muted")
+    Screens.pageMark(bb, x + w + 2 * self.pad, y, self.sw - 2 * (w + 2 * self.pad), side, page, pages)
+end
+
+-- Which page this is, in the middle of a box.
+function Screens.pageMark(bb, x, y, w, h, page, pages)
+    Draw.centred(bb, Text.spec("mono", 15, true), require("ink/ui/cyber/sheets").sector(page, pages), x, y, w, h, "muted")
 end
 
 ------------------------------------------------------------------------------
@@ -469,5 +500,9 @@ function Browser.colourMark(_self, bb, mx, my, rr, on, col)
     fill(bb, mx - r, my - r, 2 * r, 2 * r, col.fill)
     Shapes.frame(bb, mx - rr, my - rr, 2 * rr, 2 * rr, on and S(3) or max(1, S(1)), Skin.c(on and "ink" or "line"))
 end
+
+Skin.restyle(Cards, "ink/ui/solar/cards", { "cutFor", "disc", "ring", "pattern", "badgeShape", "seal", "fold", "maskFrame" })
+Skin.restyle(Screens, "ink/ui/solar/cards", { "paintTitle", "pageMark" }, "Screens")
+Skin.restyle(Browser, "ink/ui/solar/cards", { "colourMark" }, "Browser")
 
 return Cards

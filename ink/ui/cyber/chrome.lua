@@ -1,9 +1,10 @@
 --[[
-The Cyber theme's drawing screen around the page: the toolbar (across the top or
+The themes' drawing screen around the page: the toolbar (across the top or
 down a side), the notebook's bar, the floating buttons and strips, and the map
 of a pan. Each function has the arguments of the classic one it stands in for
 (ink/view/toolbar.lua, ink/reader/vbar.lua, ink/view/layers.lua, notebook.lua,
-viewport.lua) and leaves the same rectangles behind for the taps.
+viewport.lua) and leaves the same rectangles behind for the taps. What Solar draws
+its own way is in ink/ui/solar/chrome.lua.
 ]]
 
 local _ = require("ink/l10n")
@@ -43,6 +44,10 @@ function Chrome.darkToolbar() end
 -- The toolbar
 ------------------------------------------------------------------------------
 
+-- The edge of a bar towards the page, the box (x, y, w, h) on its `side`; a
+-- button of the bar is `_step` long.
+function Chrome.edge(bb, x, y, w, h, _side, _step) fill(bb, x, y, w, h, Skin.c("ink")) end
+
 -- The active tool's tile. Its icon is painted over it in the accent's own ink.
 local function activeTile(self, bb, x, y, w, h)
     Shapes.chamfer(bb, x, y, w, h, min(Skin.size("cut_small"), floor(h / 3)), "r", Skin.c("accent"))
@@ -61,7 +66,7 @@ function Chrome.drawToolbarIcons(self, bb, ox, oy)
     if not self._bar_h then return end
     ox, oy = ox or 0, oy or 0
     local t = Skin.size("stroke")
-    fill(bb, 0, (self.dimen and self.dimen.y or 0) + self._bar_h - t, self.screen_w, t, Skin.c("ink"))
+    Chrome.edge(bb, 0, (self.dimen and self.dimen.y or 0) + self._bar_h - t, self.screen_w, t, "bottom", self._btn_w)
     if self._btn_w then self:paintPenMark(bb, ox, oy, self._btn_w, self._bar_h) end
     self:paintUpdateDot(bb, ox, oy)
     self:paintLiveDot(bb, ox, oy)
@@ -74,12 +79,12 @@ function Chrome.paintPenMark(self, bb, x, y, w, h)
     local mw, mh, e = max(8, floor(isz * 0.8)), max(5, S(5)), max(1, S(1))
     local mx = x + floor((w - mw) / 2)
     local my = min(y + floor((h + isz) / 2) + S(1), y + h - S(4) - mh)
-    fill(bb, mx, my, mw, mh, Skin.c("bg"))
-    fill(bb, mx + e, my + e, mw - 2 * e, mh - 2 * e, Skin.show(self.pen_color or { 0, 0, 0 }))
+    Shapes.strip(bb, mx, my, mw, mh, Skin.c("bg"))
+    Shapes.strip(bb, mx + e, my + e, mw - 2 * e, mh - 2 * e, Skin.show(self.pen_color or { 0, 0, 0 }))
     self._pen_mark_rect = { x = mx, y = my, w = mw, h = mh }
 end
 
--- "On air" on the File button: a lit square in a frame.
+-- "On air" on the File button: a light in a frame.
 function Chrome.paintLiveDot(self, bb, ox, oy)
     if not (self._live and self._btn_w and self._bar_h and self._toolbar_icons) or self._toolbar_hidden then return end
     for i, e in ipairs(self._toolbar_icons) do
@@ -88,12 +93,17 @@ function Chrome.paintLiveDot(self, bb, ox, oy)
             local cx = ox + self._btn_w * (i - 1)
             local x = max(cx + 1, cx + floor((self._btn_w - isz) / 2) - floor(d / 2))
             local y = max(oy + 1, oy + floor((self._bar_h - isz) / 2) - floor(d / 4))
-            fill(bb, x, y, d, d, Skin.c("bg"))
-            Shapes.frame(bb, x, y, d, d, max(1, S(1)), Skin.c("ink"))
-            local k = floor(d / 3)
-            fill(bb, x + k, y + k, d - 2 * k, d - 2 * k, Skin.c("accent"))
+            Chrome.light(bb, x, y, d)
         end
     end
+end
+
+-- That light, d across.
+function Chrome.light(bb, x, y, d)
+    fill(bb, x, y, d, d, Skin.c("bg"))
+    Shapes.frame(bb, x, y, d, d, max(1, S(1)), Skin.c("ink"))
+    local k = floor(d / 3)
+    fill(bb, x + k, y + k, d - 2 * k, d - 2 * k, Skin.c("accent"))
 end
 
 -- A toolbar down a side: the active tile, the edge line, the pen's colour and
@@ -110,11 +120,11 @@ function Chrome.VBar.drawToolbarIcons(self, bb, ox, oy)
     if not self._bar_w then return end
     ox, oy = ox or 0, oy or 0
     local side, thick, len = self._vb_side or "left", self._vb_thick or self._bar_w, self._vbar_h or self.screen_h
-    local t, ink = Skin.size("stroke"), Skin.c("ink")
-    if side == "right" then fill(bb, ox, oy, t, len, ink)
-    elseif side == "top" then fill(bb, ox, oy + thick - t, len, t, ink)
-    elseif side == "bottom" then fill(bb, ox, oy, len, t, ink)
-    else fill(bb, ox + thick - t, oy, t, len, ink) end
+    local t = Skin.size("stroke")
+    if side == "right" then Chrome.edge(bb, ox, oy, t, len, "left", self._btn_h)
+    elseif side == "top" then Chrome.edge(bb, ox, oy + thick - t, len, t, "bottom", self._btn_h)
+    elseif side == "bottom" then Chrome.edge(bb, ox, oy, len, t, "top", self._btn_h)
+    else Chrome.edge(bb, ox + thick - t, oy, t, len, "right", self._btn_h) end
     local want = self.pen_style == "highlighter" and "highlight" or "pen"
     for i, e in ipairs(self._toolbar_icons or {}) do
         if e.id == want or (want == "highlight" and e.id == "pen" and not self:vbarHas("highlight")) then
@@ -197,7 +207,7 @@ function Chrome.drawPenStrip(self, bb, ox, oy, r)
     for i = 1, r.n do
         local x, y = ox + r.x + r.pad + (i - 1) * (r.slot + r.pad), oy + r.y + r.pad
         local p = case.favs[i]
-        if case.sel == i then fill(bb, x, y, r.slot, r.sh, Skin.c("accent")) end
+        if case.sel == i then Shapes.chamfer(bb, x, y, r.slot, r.sh, Skin.solar() and S(5) or 0, "trbl", Skin.c("accent")) end
         local sample = self:cachedPenSample(p, tw, th, max(1, min(p.width * zoom, floor(th * 0.4))))
         if sample then
             bb:blitFrom(sample, x + inset, y + inset, 0, 0, tw, th)
@@ -235,13 +245,20 @@ end
 -- The notebook's bar and the pan map
 ------------------------------------------------------------------------------
 
+-- The tile a page turn stands on, the way back when `back`.
+function Chrome.turnTile(bb, x, y, w, h, back) Shapes.chamfer(bb, x, y, w, h, S(7), back and "l" or "r", Skin.c("soft")) end
+
+-- The counter's words and frame.
+function Chrome.countText(index, count) return string.format("%02d / %02d", index, count) end
+function Chrome.countFrame(bb, x, y, w, h) Shapes.chamferFrame(bb, x, y, w, h, S(7), "r", Skin.size("hair"), Skin.c("ink")) end
+
 function Chrome.paintNotebookBar(self, bb, x, y)
     local v, nb, h, w = self.view, self.notebook, self.nb_bar_h, self.screen_w
     local top, t = y + v.area_y + v.area_h, Skin.size("stroke")
     fill(bb, x, top, w, h, Skin.c("bg"))
-    fill(bb, x, top, w, t, Skin.c("ink"))
     local isz = self._icon_sz or max(20, floor(h * 0.6))
     local zone = self._btn_w or isz * 2
+    Chrome.edge(bb, x, top, w, t, "top", zone)
     local cy = top + t + floor((h - t) / 2)
     local function icon(name, cx) Icons.draw(bb, name, floor(cx - isz / 2), cy - floor(isz / 2), isz, "ink", "accent") end
     -- the page turns: a tile at each end, taps taken half a column further in
@@ -250,17 +267,17 @@ function Chrome.paintNotebookBar(self, bb, x, y)
     local bw, bh = max(isz + S(14), floor(zone * 0.92)), h - t - S(8)
     for i, cx in ipairs({ prev_cx, next_cx }) do
         local bx = max(x + S(4), min(x + w - S(4) - bw, floor(cx - bw / 2)))
-        Shapes.chamfer(bb, bx, cy - floor(bh / 2), bw, bh, S(7), i == 1 and "l" or "r", Skin.c("soft"))
+        Chrome.turnTile(bb, bx, cy - floor(bh / 2), bw, bh, i == 1)
         centredIcon(bb, i == 1 and "nav_prev" or "nav_next", bx, cy - floor(bh / 2), bw, bh, isz, "ink")
     end
     self._nb_prev = { x = x, y = top, w = floor(prev_cx + zone) - x, h = h }
     self._nb_next = { x = floor(next_cx - zone), y = top, w = x + w - floor(next_cx - zone), h = h }
     -- the counter, "03 / 12" in a frame
     local spec = Text.spec("mono", 17)
-    local count = string.format("%02d / %02d", nb.index, nb:count())
+    local count = Chrome.countText(nb.index, nb:count())
     local cw = Text.width(spec, count) + S(22)
     local mid = x + w / 2
-    Shapes.chamferFrame(bb, floor(mid - cw / 2), cy - floor(bh / 2), cw, bh, S(7), "r", Skin.size("hair"), Skin.c("ink"))
+    Chrome.countFrame(bb, floor(mid - cw / 2), cy - floor(bh / 2), cw, bh)
     centred(bb, spec, count, floor(mid - cw / 2), cy - floor(bh / 2), cw, bh, "ink")
     local off = max(floor(zone * 1.5), floor(cw / 2 + isz * 1.1))
     local ocx = max(floor(mid - off), prev_cx + zone)
@@ -289,9 +306,10 @@ function Chrome.paintPanMap(self, bb, x, y)
     local ox, oy = x + v.area_x, y + v.area_y
     panel(bb, ox + card.x, oy + card.y, card.w, card.h, "tb")
     fill(bb, ox + m.x, oy + m.y, m.w, m.h, Skin.c("soft"))
-    Shapes.ticks(bb, ox + m.x, oy + m.y, m.w, S(4), S(10), Skin.size("hair"), Skin.c("muted"))
+    if not Skin.solar() then Shapes.ticks(bb, ox + m.x, oy + m.y, m.w, S(4), S(10), Skin.size("hair"), Skin.c("muted")) end
     fill(bb, ox + i.x, oy + i.y, i.w, i.h, Skin.c("accent"))
-    Shapes.brackets(bb, ox + i.x, oy + i.y, i.w, i.h, S(8), line, Skin.c("ink"))
+    if Skin.mono() then Shapes.frame(bb, ox + m.x, oy + m.y, m.w, m.h, Skin.size("hair"), Skin.c("ink"))
+    elseif not Skin.solar() then Shapes.brackets(bb, ox + i.x, oy + i.y, i.w, i.h, S(8), line, Skin.c("ink")) end
 end
 
 -- The page's edges inside the drawing area: a line, its corners marked heavier.
@@ -323,5 +341,7 @@ function Chrome.paintPageEdges(self, bb, x, y)
         end
     end
 end
+
+Skin.restyle(Chrome, "ink/ui/solar/chrome", { "edge", "light", "turnTile", "countText", "countFrame" })
 
 return Chrome

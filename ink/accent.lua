@@ -156,7 +156,7 @@ end
 
 -- Fill a rounded rectangle on bb with the accent.
 function Accent.paintRounded(bb, x, y, w, h, r)
-    if Skin.cyber() then return require("ink/ui/cyber/widgets").paintShape(bb, x, y, w, h, "chip_on") end
+    if Skin.themed() then return require("ink/ui/cyber/widgets").paintShape(bb, x, y, w, h, "chip_on") end
     local a = Accent.get()
     if not a.chromatic then
         bb:paintRoundedRect(x, y, w, h, a.fill, r)
@@ -170,7 +170,7 @@ end
 -- dragged without a new image per step.
 function Accent.paintBar(bb, x, y, w, h)
     local a = Accent.get()
-    if Skin.cyber() then return require("ink/ui/cyber/shapes").fill(bb, x, y, w, h, a.fill) end
+    if Skin.themed() then return require("ink/ui/cyber/shapes").strip(bb, x, y, w, h, a.fill) end
     local r = math.floor(h / 2)
     if not a.chromatic then
         bb:paintRoundedRect(x, y, w, h, a.fill, r)

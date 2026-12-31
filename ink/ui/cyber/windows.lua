@@ -51,7 +51,7 @@ function Windows.ColorPicker.paintTo(self, bb, x, y)
     local wx, wy, D = self:wheelRect()
     wx, wy = wx + x, wy + y
     bb:blitFrom(wheelFor(D), wx, wy, 0, 0, D, D)
-    -- brightness: cells from black to the full colour, a marker where it is
+    -- brightness: parts from black to the full colour, a marker where it is
     local sx, cy, sw = self:sliderRect()
     sx, cy = sx + x, cy + y
     local th, n, gap = S(18), 24, Skin.size("gap")
@@ -82,13 +82,13 @@ function Windows.ColorPicker.paintTo(self, bb, x, y)
         Draw.button(bb, rr.x + x, rr.y + y, rr.w, rr.h, e.label, nil,
             e.action == "use" and "primary" or e.action == "save" and "secondary" or "soft")
     end
-    -- where the colour is on the wheel: a square ring
+    -- where the colour is on the wheel
     local R = D / 2
     local mx = floor(wx + R + math.cos(self.h * 2 * math.pi) * self.s * R)
     local my = floor(wy + R + math.sin(self.h * 2 * math.pi) * self.s * R)
     local mr = S(8)
-    Shapes.frame(bb, mx - mr, my - mr, 2 * mr, 2 * mr, S(3), Skin.show({ 0, 0, 0 }))
-    Shapes.frame(bb, mx - mr + S(3), my - mr + S(3), 2 * mr - 2 * S(3), 2 * mr - 2 * S(3), max(1, S(1)), Skin.show({ 255, 255, 255 }))
+    Shapes.ring(bb, mx, my, mr, S(3), Skin.show({ 0, 0, 0 }))
+    Shapes.ring(bb, mx, my, mr - S(3), max(1, S(1)), Skin.show({ 255, 255, 255 }))
 end
 
 ------------------------------------------------------------------------------
@@ -112,8 +112,7 @@ function Windows.BrushMaker.paintTo(self, bb, x, y)
         local val, th = self.params[f.id] or f.min, S(18)
         local frac = max(0, min(1, (val - f.min) / (f.max - f.min)))
         Draw.left(bb, body, _(f.label), rx, cy - floor(self.row_h / 2), tx - rx - S(6), self.row_h, "ink")
-        Controls.cells(bb, tx, cy - floor(th / 2), tw, th, frac)
-        fill(bb, tx + floor(frac * (tw - S(5))), cy - floor(th / 2) - S(4), S(5), th + S(8), Skin.c("ink"))
+        Controls.slide(bb, tx, cy - floor(th / 2), tw, th, frac)
         Draw.centred(bb, mono, tostring(floor((f.step and val or frac * 100) + 0.5)), tx + tw + S(4), cy - floor(self.row_h / 2),
             S(40), self.row_h, "ink")
     end

@@ -24,6 +24,7 @@ local PenSample = require("ink/ui/pensample")
 local SliderRow = require("ink/ui/controls").SliderRow
 local Strip = require("ink/ui/strip")
 local ToggleRow = require("ink/ui/controls").ToggleRow
+local Skin = require("ink/ui/skin")
 
 local Screen = Device.screen
 local BLACK = Blitbuffer.COLOR_BLACK
@@ -291,8 +292,9 @@ function InkAwayView:openShapePicker()
                 closeSelf()
             end, _("Paint bucket"), _("hold to pick colour"), function() self:openFillColor() end)
         -- three compact toggles (switch right after its label) spread across one row
-        local function toggle(label, on, cb)
-            return ToggleRow:new{ label = label, is_on = on, compact = true, parent = menu, callback = cb }
+        -- (`w`: a row of its own instead, that wide)
+        local function toggle(label, on, cb, w)
+            return ToggleRow:new{ label = label, is_on = on, compact = not w, width = w, parent = menu, callback = cb }
         end
         local fillRow = toggle(_("Fill"), self.shape_fill, function(on)
             self.shape_fill = on end)
@@ -323,6 +325,13 @@ function InkAwayView:openShapePicker()
             fillRow, HorizontalSpan:new{ width = slack },
             gridRow, HorizontalSpan:new{ width = slack },
             snap45Row }
+        -- a row each where the names are too long for one row
+        if totalW + 2 * Screen:scaleBySize(16) > content_w then
+            togglesRow = VerticalGroup:new{ align = "left",
+                toggle(_("Fill"), self.shape_fill, fillRow.callback, content_w), vspan(10),
+                toggle(_("Snap to grid"), self.snap_grid, gridRow.callback, content_w), vspan(10),
+                toggle(_("Snap to 45\u{00B0}"), self.snap_angle, snap45Row.callback, content_w) }
+        end
         return VerticalGroup:new{ align = "left",
             self:sheetTitle(_("Shapes"), content_w, _("Done"), closeSelf), vspan(16),
             shapeRow, vspan(16),
@@ -404,6 +413,9 @@ function InkAwayView:openFillColor()
     -- the others a hairline
     local function swatch(e)
         local selected = sameColor(self.fill_color, e.rgb)
+        if Skin.solar() then
+            return self:swatchTile(e.rgb, selected, sw, function() self.fill_color = { e.rgb[1], e.rgb[2], e.rgb[3] }; self:openFillColor() end)
+        end
         local inner = sw - Screen:scaleBySize(8)
         local btn = self:colourTileButton(e.rgb, inner, inner, Screen:scaleBySize(12),
             function() self.fill_color = { e.rgb[1], e.rgb[2], e.rgb[3] }; self:openFillColor() end)

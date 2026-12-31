@@ -1,8 +1,9 @@
 --[[
 The Cyber theme's sheet pieces: what ink/view/sheetkit.lua builds its sheets
 from (title row, buttons, tiles, rows of choices, tabs, swatches, brush samples),
-in CyberUI's shapes. Each takes the same arguments as the classic function of
-the same name, which hands over to it while the theme is on (Skin.variants).
+in CyberUI's shapes; the ones Solar has its own of are in ink/ui/solar/sheets.lua.
+Each takes the same arguments as the classic function of the same name, which
+hands over to it while a theme is on (Skin.variants).
 ]]
 
 local Blitbuffer = require("ffi/blitbuffer")
@@ -14,9 +15,9 @@ local HorizontalSpan = require("ui/widget/horizontalspan")
 local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
-local Widget = require("ui/widget/widget")
 local _ = require("ink/l10n")
 local Color = require("ink/ui/cyber/color")
+local Drawn = require("ink/ui/drawn")
 local Icons = require("ink/ui/cyber/icons")
 local Paint = require("ink/paint")
 local Raster = require("ink/raster")
@@ -35,21 +36,14 @@ local function hspan(w) return HorizontalSpan:new{ width = w } end
 local function vspan(px) return VerticalSpan:new{ width = S(px) } end
 
 -- A box of w x h that paints itself with fn(bb, x, y, w, h).
-local Drawn = Widget:extend{}
-Sheets.Drawn = Drawn
-function Drawn:getSize() return Geom:new{ w = self.w, h = self.h } end
-function Drawn:paintTo(bb, x, y)
-    self.dimen = Geom:new{ x = x, y = y, w = self.w, h = self.h }
-    self.draw(bb, floor(x), floor(y), self.w, self.h)
-end
-function Sheets.drawn(w, h, fn) return Drawn:new{ w = w, h = h, draw = fn } end
+Sheets.drawn = Drawn.box
 
 ------------------------------------------------------------------------------
 -- Title and text
 ------------------------------------------------------------------------------
 
 -- Ruler ticks filling what is left of a title row, w wide.
-local function ruler(w, h)
+function Sheets.ruler(w, h)
     return Sheets.drawn(w, h, function(bb, x, y)
         local pad, th = S(10), S(8)
         if w > S(44) then
@@ -57,6 +51,10 @@ local function ruler(w, h)
         end
     end)
 end
+
+-- What stands before a sheet's title where there is room for it: nothing here, a
+-- small plant in Solar.
+function Sheets.titleMark(_title, _room, _h) return nil end
 
 -- The title, ruler ticks, the extra buttons and the main one in the accent.
 function Sheets.sheetTitle(self, title, content_w, pill_label, pill_cb, title_size, extra)
@@ -82,8 +80,10 @@ function Sheets.sheetTitle(self, title, content_w, pill_label, pill_cb, title_si
         content = label }, pw)
     local tw = Line:new{ text = title, kind = "display", size = title_size and title_size + 1 or 23,
         max_width = content_w - right_w - S(10) }
-    local mid = max(S(6), content_w - right_w - tw:getWidth())
-    local row = HorizontalGroup:new{ align = "center", tw, ruler(mid, h) }
+    local mark = Sheets.titleMark(title, content_w - right_w - tw:getWidth(), h)
+    local mid = max(S(6), content_w - right_w - tw:getWidth() - (mark and mark:getSize().w or 0))
+    local row = HorizontalGroup:new{ align = "center", tw, Sheets.ruler(mid, h) }
+    if mark then table.insert(row, 1, mark) end
     for _i, w in ipairs(right) do row[#row + 1] = w end
     return row
 end
@@ -197,8 +197,11 @@ function Sheets.listRow(self, icon, title, notes, w, cb, hold_cb)
         hspan(max(0, w - (2 * pad + isz + texts:getSize().w))) }
     return button{ variant = "soft", width = w, height = max(S(50), texts:getSize().h + S(16)), content = row, callback = cb,
         hold_callback = hold_cb, show_parent = self,
-        paint = function(bb, x, y, _w, h) Shapes.fill(bb, x, y, S(3), h, Skin.c("accent")) end }
+        paint = Sheets.rowMark }
 end
+
+-- What marks a row of a list at its left edge.
+function Sheets.rowMark(bb, x, y, _w, h) Shapes.fill(bb, x, y, S(3), h, Skin.c("accent")) end
 
 -- A row that opens more of its kind: an icon, its name, and an arrow at the end
 -- (none for one that acts at once: `act`).
@@ -217,9 +220,15 @@ end
 -- Rows of choices
 ------------------------------------------------------------------------------
 
--- Cells side by side in one frame, the chosen one filled with ink. `cells`
--- holds { content(role), on, cb, hold }; `h` is the row's height.
+-- The frame round a row of cells, `h` tall.
+function Sheets.rowFrame(row, _h)
+    return Widgets.Frame:new{ bordersize = Skin.size("stroke"), padding = 0, margin = 0, line = "ink", row }
+end
+
+-- Cells side by side in one frame, the chosen one filled. `cells` holds
+-- { content(role), on, cb, hold }; `h` is the row's height.
 local function frameRow(self, cells, width, h)
+    local chosen = Widgets.textRole("seg_on")
     local n, stroke = #cells, Skin.size("stroke")
     local inner = width - 2 * stroke
     local cw = floor(inner / n)
@@ -227,9 +236,9 @@ local function frameRow(self, cells, width, h)
     for i, c in ipairs(cells) do
         local w = i == n and inner - cw * (n - 1) or cw
         row[#row + 1] = button{ variant = c.on and "seg_on" or "seg", width = w, height = h - 2 * stroke,
-            content = c.content(c.on and "on_ink" or "ink", w), callback = c.cb, hold_callback = c.hold, show_parent = self }
+            content = c.content(c.on and chosen or "ink", w), callback = c.cb, hold_callback = c.hold, show_parent = self }
     end
-    return Widgets.Frame:new{ bordersize = stroke, padding = 0, margin = 0, line = "ink", row }
+    return Sheets.rowFrame(row, h)
 end
 
 function Sheets.segmentedRow(self, options, current, width, onpick)
@@ -281,8 +290,13 @@ function Sheets.pagerRow(self, page, pages, w, _gap, on_turn)
     local mid = w - 2 * side
     return HorizontalGroup:new{ align = "center", arrow("back", -1, false),
         CenterContainer:new{ dimen = Geom:new{ w = mid, h = side },
-            Line:new{ text = Sheets.sector(page + 1, pages), kind = "mono", max_width = mid - S(8) } },
+            Sheets.pageMark(page + 1, pages, mid - S(8)) },
         arrow("forward", 1, page + 1 < pages) }
+end
+
+-- What stands between the arrows of a paged list, at most w wide.
+function Sheets.pageMark(page, pages, w)
+    return Line:new{ text = Sheets.sector(page, pages), kind = "mono", max_width = w }
 end
 
 -- "SECTOR 02 / 05": where a paged list is.
@@ -325,12 +339,15 @@ end
 -- A tile that is the colour it gives.
 function Sheets.colourTileButton(self, rgb, w, h, _radius, cb, hold_cb)
     return button{ variant = "plain", width = w, height = h, callback = cb, hold_callback = hold_cb, show_parent = self,
-        paint = function(bb, x, y) Shapes.fill(bb, x, y, w, h, Skin.show(rgb)) end }
+        paint = function(bb, x, y) Sheets.colourBox(bb, x, y, w, h, Skin.show(rgb)) end }
 end
+
+-- A box of a colour the reader can choose.
+function Sheets.colourBox(bb, x, y, w, h, c) Shapes.fill(bb, x, y, w, h, c) end
 
 -- Paint a swatch's edge: a hairline, or for the chosen one a thick frame with a
 -- gap and its corner marked in the accent.
-local function swatchEdge(bb, x, y, w, h, selected)
+function Sheets.swatchEdge(bb, x, y, w, h, selected)
     if selected then
         Shapes.frame(bb, x, y, w, h, S(3), Skin.c("ink"))
         local k = S(11)
@@ -347,8 +364,8 @@ function Sheets.swatchTile(self, rgb, selected, w, cb, hold_cb, h)
     return button{ variant = "plain", width = w, height = h, callback = cb, hold_callback = hold_cb, show_parent = self,
         paint = function(bb, x, y)
             local m = selected and S(5) or S(3)
-            Shapes.fill(bb, x + m, y + m, w - 2 * m, h - 2 * m, fill)
-            swatchEdge(bb, x, y, w, h, selected)
+            Sheets.colourBox(bb, x + m, y + m, w - 2 * m, h - 2 * m, fill)
+            Sheets.swatchEdge(bb, x, y, w, h, selected)
         end }
 end
 
@@ -379,7 +396,7 @@ function Sheets.wheelTile(self, w, h, cb)
     return button{ variant = "plain", width = w, height = h, callback = cb, show_parent = self,
         paint = function(bb, x, y)
             bb:blitFrom(wheel, x + floor((w - d) / 2), y + floor((h - d) / 2), 0, 0, d, d)
-            swatchEdge(bb, x, y, w, h, false)
+            Sheets.swatchEdge(bb, x, y, w, h, false)
         end }
 end
 
@@ -460,5 +477,8 @@ function Sheets.toast(text, timeout)
     end
     return n
 end
+
+Skin.restyle(Sheets, "ink/ui/solar/sheets", { "ruler", "titleMark", "actionTile", "rowMark", "rowFrame", "tabBar", "pageMark",
+    "sector", "colourBox", "swatchEdge" })
 
 return Sheets

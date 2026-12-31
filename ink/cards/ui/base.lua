@@ -19,6 +19,7 @@ local UIManager = require("ui/uimanager")
 local _ = require("ink/l10n")
 local Accent = require("ink/accent")
 local Look = require("ink/cards/look")
+local Skin = require("ink/ui/skin")
 local Theme = require("ink/ui/theme")
 
 local Screen = Device.screen
@@ -37,7 +38,7 @@ local Base = InputContainer:extend{
 function Base:init()
     self.sw, self.sh = Screen:getWidth(), Screen:getHeight()
     self.dimen = Geom:new{ x = 0, y = 0, w = self.sw, h = self.sh }
-    self.top_h = S(56)
+    self.top_h = S(Skin.solar() and 72 or 56)   -- (Solar has a vine under it)
     self.pad = S(14)
     self.hits = {}
     self.icons = {}
@@ -280,6 +281,6 @@ end
 function Base:accent() return Accent.get() end
 
 -- What another theme draws its own way.
-require("ink/ui/skin").variants(Base, "ink/ui/cyber/cards", { "iconMask", "iconPill", "topBar", "pager" }, "Screens")
+Skin.variants(Base, "ink/ui/cyber/cards", { "iconMask", "iconPill", "topBar", "pager" }, "Screens")
 
 return Base

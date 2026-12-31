@@ -1,9 +1,9 @@
 --[[
-The Cyber theme's icons: square line icons (ink/icons/cyber) drawn in any
-colour. Each is turned once per size into a mask of where its lines are, and
+The themes' icons, drawn in any colour: Cyber's square ones (ink/icons/cyber) and
+Solar's round ones, which are SolarUI's (ink/icons/solar). Each is turned once per size into a mask of where its lines are, and
 reused. An icon may have a second layer (<name>.accent.svg: a tip, a light)
-drawn over it in another colour. A name with no Cyber icon falls back on the
-classic one.
+drawn over it in another colour. A name the theme has no icon for falls back on
+the classic one.
 ]]
 
 local Blitbuffer = require("ffi/blitbuffer")
@@ -15,12 +15,12 @@ local Skin = require("ink/ui/skin")
 local Icons = {}
 
 local DIR = (debug.getinfo(1, "S").source:match("^@(.*/)ui/cyber/icons%.lua$") or "./ink/") .. "icons/"
-local masks = {}   -- "name|size" -> a mask, or false when there is none
+local masks = { cyber = {}, solar = {} }   -- theme -> "name|size" -> a mask, or false when there is none
 
 -- The file of icon `name`, or nil (an accent layer most icons lack).
 local function fileOf(name)
     if name:find("/", 1, true) then return name end
-    local own = DIR .. "cyber/" .. name .. ".svg"
+    local own = DIR .. (Skin.solar() and "solar/" or "cyber/") .. name .. ".svg"
     if lfs.attributes(own, "mode") == "file" then return own end
     if name:find(".accent", 1, true) then return nil end
     local classic = DIR .. name .. ".svg"
@@ -45,13 +45,13 @@ end
 
 -- The kept mask of an icon at a size, or false.
 local function maskOf(name, size)
-    local key = name .. "|" .. size
-    if masks[key] == nil then
+    local key, kept = name .. "|" .. size, masks[Skin.solar() and "solar" or "cyber"]
+    if kept[key] == nil then
         local file = fileOf(name)
         local ok, m = pcall(function() return file and render(file, size) end)
-        masks[key] = ok and m or false
+        kept[key] = ok and m or false
     end
-    return masks[key]
+    return kept[key]
 end
 
 -- The mask of icon `name` (255 where its lines are), or false; not to be freed.

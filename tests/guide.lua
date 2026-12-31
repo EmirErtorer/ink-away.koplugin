@@ -63,7 +63,7 @@ do
     ok(ids.pens and ids.notebooks and ids.library and ids.export, "kindle canvas: the canvas topics")
     ok(not ids.books, "kindle canvas: no book topic outside a book")
     local reader = Guide.cards(Guide.topic("reader"), kindle)
-    ok(not has(reader, function(c) return c.title == "Colour" end), "grey: no colour card")
+    ok(not has(reader, function(c) return c.title == "Colour ink" end), "grey: no colour card")
     ok(not has(reader, function(c) return c.title == "Palm rejection" end), "finger-only: no palm rejection card")
     ok(not has(reader, function(c) return c.title == "Faster drawing" end), "off Android: no device tips")
     local gest = Guide.cards(Guide.topic("gestures"), kindle)
@@ -73,7 +73,7 @@ do
     -- a pen reader with palm rejection on, colour, Android, a Boox
     local boox = ctx({ canvas = true, pen_capable = true, pen = true, colour = true, android = true, boox = true })
     reader = Guide.cards(Guide.topic("reader"), boox)
-    ok(has(reader, function(c) return c.title == "Colour" end), "colour: the colour card")
+    ok(has(reader, function(c) return c.title == "Colour ink" end), "colour: the colour card")
     ok(has(reader, function(c) return c.title == "Fast refresh on a Boox" end), "boox: its card")
     ok(has(reader, function(c) return c.title == "Faster drawing" end), "android: device tips")
     gest = Guide.cards(Guide.topic("gestures"), boox)

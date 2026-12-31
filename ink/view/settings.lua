@@ -247,6 +247,26 @@ function InkAwayView:setFabSide(side)
     self:openSettings()
 end
 
+-- How colour ink behaves, on a colour screen: the last rows of the Theme tab.
+function InkAwayView:addColourInkRows(add, content_w, menu)
+    add(vspan(16))
+    add(ToggleRow:new{ label = _("Colour while drawing"), is_on = self.live_colour,
+        width = content_w, parent = menu,
+        callback = function(on) self.live_colour = on; self:setSetting("inkaway_live_colour", on) end })
+    add(vspan(4))
+    add(self:sheetHint(_("Off: colour ink shows black until the pen rests, which reads more clearly on some colour e-ink screens."), content_w))
+    add(vspan(16))
+    add(ToggleRow:new{ label = _("Keep colours in night mode"),
+        is_on = self:getSetting("inkaway_night_colours", true) ~= false,
+        width = content_w, parent = menu, callback = function(on)
+            self:setSetting("inkaway_night_colours", on)
+            self:nightModeChanged(true)
+        end })
+    add(vspan(4))
+    add(self:sheetHint(_("In KOReader's night mode, ink, paper and pictures keep their colours: blue stays blue, a picture shows as itself, and dark ink turns light so it reads on the dark page."), content_w))
+    add(vspan(16))
+end
+
 -- The settings sheet (gear): orientation, the grid or notebook paper, the
 -- symmetry and ghosting options, and where files are kept.
 function InkAwayView:openSettings()
@@ -267,7 +287,6 @@ function InkAwayView:openSettings()
         add(self:sheetTitle(_("Settings"), content_w, _("Done"), closeSelf, nil, {
             { icon = "cloud", cb = function() closeSelf(); self:openSync() end },
             { icon = "coffee", cb = function() self:openSupport() end },
-            { icon = "appearance", cb = function() self:openAppearance() end },
             { label = _("Guide"), cb = function() self:openGuide() end } }))
         add(vspan(16))
         -- news from the update check, on top (where a long sheet never hides it)
@@ -276,16 +295,14 @@ function InkAwayView:openSettings()
             add(vspan(16))
         end
 
-        -- the choices are in four short tabs (Colour only on a colour screen), so
-        -- the sheet never scrolls; the tab last used opens first
-        local tabs = { { "screen", _("Screen"), "fullscreen" } }
-        if self:colorScreen() then tabs[#tabs + 1] = { "colour", _("Colour"), "palette" } end
-        tabs[#tabs + 1] = { "page", _("Page"), "page" }
-        tabs[#tabs + 1] = { "files", _("Files"), "folder" }
-        local tab = self:getSetting("inkaway_settings_tab", "screen")
+        -- the choices are in four short tabs, so the sheet never scrolls: how Ink
+        -- Away looks comes first and opens first, then the tab last used
+        local tabs = { { "theme", _("Theme"), "palette" }, { "screen", _("Screen"), "fullscreen" }, { "page", _("Page"), "page" },
+            { "files", _("Files"), "folder" } }
+        local tab = self:getSetting("inkaway_settings_tab", "theme")
         local known = false
         for _i, t in ipairs(tabs) do if t[1] == tab then known = true end end
-        if not known then tab = "screen" end
+        if not known then tab = "theme" end
         add(self:tabBar(tabs, tab, content_w, function(v)
             self:setSetting("inkaway_settings_tab", v); self:openSettings()
         end))
@@ -355,27 +372,13 @@ function InkAwayView:openSettings()
             add(vspan(10))
             -- one full refresh now, as the "Refresh the screen" gesture does
             add(act(_("Refresh the screen"), content_w, function() self:refreshScreen() end, nil, "refresh"))
-        elseif tab == "colour" then
-            -- the theme colour, on a colour screen
-            add(self:sheetLabel(_("Theme Color"), true))
-            add(vspan(6))
-            add(self:themeColourRow(content_w, self.openSettings))
-            add(vspan(16))
-            add(ToggleRow:new{ label = _("Colour while drawing"), is_on = self.live_colour,
-                width = content_w, parent = menu,
-                callback = function(on) self.live_colour = on; self:setSetting("inkaway_live_colour", on) end })
-            add(vspan(4))
-            add(self:sheetHint(_("Off: colour ink shows black until the pen rests, which reads more clearly on some colour e-ink screens."), content_w))
-            add(vspan(16))
-            add(ToggleRow:new{ label = _("Keep colours in night mode"),
-                is_on = self:getSetting("inkaway_night_colours", true) ~= false,
-                width = content_w, parent = menu, callback = function(on)
-                    self:setSetting("inkaway_night_colours", on)
-                    self:nightModeChanged(true)
-                end })
-            add(vspan(4))
-            add(self:sheetHint(_("In KOReader's night mode, ink, paper and pictures keep their colours: blue stays blue, a picture shows as itself, and dark ink turns light so it reads on the dark page."), content_w))
-            add(vspan(16))
+        elseif tab == "theme" then
+            -- the theme and its colours, then what colour ink does on a colour screen
+            self:addLookRows(function(w, space)
+                if space > 0 then add(vspan(space)) end
+                add(w)
+            end, content_w, self.openSettings, menu)
+            if self:colorScreen() then self:addColourInkRows(add, content_w, menu) end
         elseif tab == "page" then
             -- grid (canvas) or paper (notebook), and beside it the paper's colour
             local paper_name = Palette.paperName(self:paperRGB())

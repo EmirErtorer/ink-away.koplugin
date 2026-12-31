@@ -1,5 +1,5 @@
 --[[
-What the Cyber theme's screens that paint themselves share: text and icons in
+What the themes' screens that paint themselves share: text and icons in
 the middle of a box, a panel, a labelled button, and the title row of a window.
 ]]
 
@@ -50,7 +50,7 @@ end
 
 -- A button of a variant (ink/ui/cyber/widgets.lua) with an icon, a label or both.
 function Draw.button(bb, x, y, w, h, text, icon, variant)
-    Widgets.paintShape(bb, x, y, w, h, variant or "soft", nil, variant ~= "icon" and variant ~= "icon_on" and S(8) or nil)
+    Widgets.paintShape(bb, x, y, w, h, variant or "soft", nil, not Skin.solar() and variant ~= "icon" and variant ~= "icon_on" and S(8) or nil)
     local role = Widgets.textRole(variant or "soft")
     local accent = role == "ink" and "accent" or nil
     local isz = S(20)
@@ -68,6 +68,16 @@ function Draw.button(bb, x, y, w, h, text, icon, variant)
     Text.draw(bb, x0, y + floor((h - spec.height) / 2), spec, s, Skin.c(role))
 end
 
+-- How much of a header's height the line under it takes.
+function Draw.ruleHeight() return Skin.size("stroke") end
+
+-- The line under a screen's header, whose row ends at y; `_title` picks the flower
+-- Solar puts on it.
+function Draw.rule(bb, x, y, w, _title)
+    local t = Skin.size("stroke")
+    Shapes.fill(bb, x, y - t, w, t, Skin.c("ink"))
+end
+
 -- A window's title in a row w x h: the name in display capitals, ruler ticks up
 -- to its end.
 function Draw.title(bb, text, x, y, w, h, size)
@@ -78,5 +88,7 @@ function Draw.title(bb, text, x, y, w, h, size)
         Shapes.ticks(bb, x0, y + floor((h - th) / 2), x + w - x0, th, S(12), Skin.size("hair"), Skin.c("muted"))
     end
 end
+
+Skin.restyle(Draw, "ink/ui/solar/draw", { "title", "panel", "rule", "ruleHeight" })
 
 return Draw
