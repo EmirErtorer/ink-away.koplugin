@@ -22,6 +22,7 @@ local VerticalSpan = require("ui/widget/verticalspan")
 local _ = require("ink/l10n")
 local Accent = require("ink/accent")
 local Policy = require("ink/update/policy")
+local Skin = require("ink/ui/skin")
 local Updater = require("ink/update/updater")
 local ToggleRow = require("ink/ui/controls").ToggleRow
 
@@ -212,6 +213,10 @@ function InkAwayView:openUpdates()
             or _("a test build")) or _("a release")
         add(TextWidget:new{ text = T(_("Ink Away %1"), cur) .. (o and ("  ·  " .. kind) or ""),
             face = Font:getFace("cfont", 17), bold = true, fgcolor = LABEL, max_width = content_w })
+        local last = Updater.get("last")
+        local checked = self:sheetHint((last and T(_("Last checked %1."), os.date("%d %b, %H:%M", last)) or _("Not checked yet."))
+            .. " " .. _("On its own Ink Away looks once a day, when it opens on Wi-Fi; it never turns Wi-Fi on."), content_w, 13)
+        if Skin.stock() then add(checked) end   -- (after a control it would be that one's help)
         add(vspan(12))
         if Updater.installed then
             add(self:sheetHint(T(_("%1 is installed. Restart KOReader to use it."), Updater.installed), content_w, 15))
@@ -242,9 +247,7 @@ function InkAwayView:openUpdates()
         add(ToggleRow:new{ label = _("Tell me about prereleases"), is_on = Updater.preOn(), width = content_w, parent = menu,
             callback = function(on) Updater.set("pre", on) end })
         add(vspan(6))
-        local last = Updater.get("last")
-        add(self:sheetHint((last and T(_("Last checked %1."), os.date("%d %b, %H:%M", last)) or _("Not checked yet."))
-            .. " " .. _("On its own Ink Away looks once a day, when it opens on Wi-Fi; it never turns Wi-Fi on."), content_w, 13))
+        if not Skin.stock() then add(checked) end
         if not Updater.busy and not Updater.installed then
             add(vspan(10))
             add(self:actionButton(_("Check now"), content_w, function() self:checkUpdatesNow() end))

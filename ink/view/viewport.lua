@@ -634,5 +634,6 @@ end
 
 -- What another theme draws its own way.
 require("ink/ui/skin").variants(InkAwayView, "ink/ui/cyber/chrome", { "paintPanMap" })
+require("ink/ui/skin").stockVariants(InkAwayView, "ink/ui/stock/chrome", { "paintPanMap" })
 
 return InkAwayView

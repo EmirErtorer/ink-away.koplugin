@@ -17,7 +17,9 @@ GitHub runs `luacheck` and every suite that needs no KOReader build on each push
 (`.github/workflows/tests.yml`); the result is the Tests badge on the README.
 
 Most suites only need LuaJIT. They run the plugin against small stand-ins for
-KOReader's modules, which live in `tests/mock/`.
+KOReader's modules, which live in `tests/mock/`. `skin.lua` checks the themes and
+their colours, `stock.lua` how the KOReader theme turns a sheet into KOReader's own
+windows.
 
 ## Suites that need the KOReader emulator
 

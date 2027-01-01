@@ -71,6 +71,7 @@ function TopMenu:lines(model)
             if item then
                 item.keep_menu_open = true
                 item.help_text = p.help
+                item.menu_item_id = p.label or p.text   -- (coming back from its choices shows its page)
                 list[#list + 1] = item
             end
         end
@@ -112,8 +113,12 @@ function TopMenu:init()
         end }
     end
     self:fill()
-    self.menu = TouchMenu:new{ width = Screen:getWidth(), last_index = self:tabIndex(), tab_item_table = self.tables,
+    self.menu = TouchMenu:new{ is_fresh = false, width = Screen:getWidth(), last_index = self:tabIndex(), tab_item_table = self.tables,
         show_parent = self, close_callback = function() self:onClose() end }
+    -- (KOReader's menu lists its lines again after a callback, which may have closed it)
+    self.menu.updateItems = function(menu, ...)
+        if not self.gone then return TouchMenu.updateItems(menu, ...) end
+    end
     -- (without KOReader's full screen flash: the page under it has not changed)
     self.menu.onCloseWidget = function(menu)
         UIManager:setDirty(nil, "ui", menu.dimen)
@@ -152,6 +157,7 @@ TopMenu.onCloseMenu = TopMenu.onClose
 function TopMenu:onCloseWidget()
     self.gone = true
     if self.on_uncover then self.on_uncover() end
+    self:free()
     if self.on_closed then self.on_closed() end
 end
 

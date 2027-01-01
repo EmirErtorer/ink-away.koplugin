@@ -119,6 +119,14 @@ end
 -- A choice from a list, see InkAwayView:chooseFromList: buttons for a few, KOReader's
 -- list with pages for many.
 local FEW = 10
+
+-- Is it the one in use? It is dark in such a list. (Dark with an icon, it is the main
+-- thing to do instead.)
+local function chosen(it) return it.dark and not it.icon and true or false end
+
+-- What it is called, without a check mark of its own.
+local function name(it) return (it.label:gsub("^\u{2713} ", "")) end
+
 function Dialogs.chooseFromList(self, o)
     local field = o.field or "_list"
     self:closeSheet(field)
@@ -138,7 +146,8 @@ function Dialogs.chooseFromList(self, o)
     if #all > FEW then
         local list = {}
         for i, it in ipairs(all) do
-            list[i] = { text = it.label, bold = it.dark or nil, callback = pick(it) }
+            list[i] = { text = name(it), mandatory = chosen(it) and "\u{2713}" or nil, callback = pick(it) }
+            if chosen(it) then list.current = i end
         end
         local S = require("device").screen
         local menu
@@ -156,7 +165,7 @@ function Dialogs.chooseFromList(self, o)
         end) }
         if o.note or (#o.items == 0 and o.empty) then g[#g + 1] = self:sheetHint(#o.items == 0 and o.empty or o.note, 0) end
         for _i, it in ipairs(all) do
-            g[#g + 1] = Part:new{ kind = "button", text = it.label, on = it.dark and true or false, cb = pick(it) }
+            g[#g + 1] = Part:new{ kind = "button", text = name(it), on = chosen(it), cb = pick(it) }
         end
         return g
     end)
@@ -205,7 +214,7 @@ function Dialogs.showProgress(self, o)
         local now = os.time()   -- (an e-ink refresh a second at most)
         if self[field] and shown_at ~= now then
             shown_at = now
-            UIManager:setDirty(self[field], "ui")
+            UIManager:setDirty(self[field], "ui", bar.dimen)
         end
     end
     function handle.close()

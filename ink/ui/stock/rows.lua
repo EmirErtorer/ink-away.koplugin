@@ -101,7 +101,9 @@ function Rows.openChoices(part, change)
                 change(function() part.current = o[1]; part.onpick(o[1]) end)
             end } }
     end
-    dialog = ButtonDialog:new{ modal = true, title = part.label, title_align = "center", buttons = rows, width_factor = 0.7 }
+    dialog = ButtonDialog:new{ modal = true, title = part.label, title_align = "center", buttons = rows, width_factor = 0.7,
+        -- (without KOReader's flash: it would take the sheet under it along)
+        onCloseWidget = function(w) UIManager:setDirty(nil, "ui", w.movable.dimen) end }
     UIManager:show(dialog)
 end
 
@@ -178,10 +180,11 @@ local function pagerRow(part)
 end
 
 -- Is one of the plain buttons of the sheet marked as not the chosen one? Then its
--- filled buttons are the chosen of several, and not the main thing to do.
+-- filled buttons are the chosen of several, and not the main thing to do. (A tile is
+-- always one of several.)
 local function choosing(model)
     for _i, row in ipairs(model.rows) do
-        for _j, p in ipairs(row) do if p.kind == "button" and p.on == false then return true end end
+        for _j, p in ipairs(row) do if p.kind == "button" and p.on == false and not p.tile then return true end end
     end
     return false
 end
@@ -208,8 +211,9 @@ function Rows.make(model, sheet)
                 local fn = make[p.kind]
                 if fn then
                     local b = fn(p, sheet, pick)
-                    if p.help and not b.hold_callback then
-                        b.hold_callback = function() Rows.explain(p.help) end
+                    local help = p.help or not p.list and p.notes and table.concat(p.notes, "\n")
+                    if help and help ~= "" and not b.hold_callback then
+                        b.hold_callback = function() Rows.explain(help) end
                     end
                     row[#row + 1] = b
                 end

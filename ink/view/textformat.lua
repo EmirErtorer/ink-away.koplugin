@@ -941,4 +941,7 @@ function InkAwayView:textHoldAt(pos)
     return true
 end
 
+-- What the KOReader theme draws its own way.
+require("ink/ui/skin").stockVariants(InkAwayView, "ink/ui/stock/chrome", { "clipBubbleWidget" })
+
 return InkAwayView

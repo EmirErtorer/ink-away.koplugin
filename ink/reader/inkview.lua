@@ -1492,5 +1492,6 @@ function ReaderInkView:openSettings() self:openReaderSettings() end
 
 -- What another theme draws its own way.
 require("ink/ui/skin").variants(ReaderInkView, "ink/ui/cyber/chrome", { "drawBarTab" })
+require("ink/ui/skin").stockVariants(ReaderInkView, "ink/ui/stock/chrome", { "drawBarTab" })
 
 return ReaderInkView

@@ -43,7 +43,7 @@ function Sheets.tileIcon() return Part:new{ kind = "nothing", w = 0, h = 0 } end
 
 function Sheets.makeTile(_self, name, w, h, _size, sel, cb, label, sublabel, hold_cb)
     return button{ w = w, h = h, text = label, icon = name, notes = sublabel and { sublabel } or nil,
-        on = sel and true or false, cb = cb, hold = hold_cb }
+        tile = true, on = sel and true or false, cb = cb, hold = hold_cb }
 end
 
 function Sheets.actionTile(_self, icon, title, note, w, cb, hold_cb)
@@ -51,7 +51,7 @@ function Sheets.actionTile(_self, icon, title, note, w, cb, hold_cb)
 end
 
 function Sheets.paperTile(_self, _style, label, w, h, sel, cb)
-    return button{ w = w, h = h, text = label, on = sel and true or false, cb = cb }
+    return button{ w = w, h = h, text = label, tile = true, on = sel and true or false, cb = cb }
 end
 
 function Sheets.sheetTitle(_self, title, content_w, pill_label, pill_cb, _title_size, extra)
@@ -135,7 +135,7 @@ function Sheets.emptySlot() return Part:new{ kind = "nothing" } end
 
 function Sheets.brushWaveTile(_self, key, w, h, sel, cb, hold_cb)
     local st = require("ink/raster").STYLES[key]
-    return button{ w = w, h = h, text = st and st.label or key, on = sel and true or false, cb = cb, hold = hold_cb }
+    return button{ w = w, h = h, text = st and st.label or key, tile = true, on = sel and true or false, cb = cb, hold = hold_cb }
 end
 
 -- As many rows as KOReader's own lists show on a page.

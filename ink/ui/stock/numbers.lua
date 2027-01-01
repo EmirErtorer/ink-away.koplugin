@@ -106,7 +106,7 @@ function Numbers.window(part, title, change)
     -- modal, and has to go over this)
     o.onShow = function(spin)
         spin.modal = nil
-        return SpinWidget.onShow(spin)
+        if SpinWidget.onShow then return SpinWidget.onShow(spin) end
     end
     return SpinWidget:new(o)
 end
