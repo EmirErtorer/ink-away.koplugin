@@ -67,17 +67,17 @@ local function typeIn(part, title, change)
     dialog:onShowKeyboard()
 end
 
--- KOReader's number window for `part`, titled `title` (its label when not given);
--- change(fn) runs what sets the value, and shows it. nil when there are too many
--- named values for one: it is typed then.
-function Numbers.window(part, title, change)
+-- KOReader's number window for `part`, titled `title` (its label when not given),
+-- with `note` under the title; change(fn) runs what sets the value, and shows it.
+-- nil when there are too many named values for one: it is typed then.
+function Numbers.window(part, title, change, note)
     title = title or part.label
     change = change or function(fn) fn() end
     local unit = plainUnit(part)
     local count = math.floor((part.max - part.min) / part.step + 0.5) + 1
     if not unit and count > MOST then return nil end
     local SpinWidget = require("ui/widget/spinwidget")
-    local o = { modal = true, title_text = title, width_factor = 0.7, value_hold_step = math.max(1, math.floor(count / 10)) }
+    local o = { modal = true, title_text = title, info_text = note, width_factor = 0.7, value_hold_step = math.max(1, math.floor(count / 10)) }
     if unit then
         local whole = part.step == math.floor(part.step)
         o.value, o.value_min, o.value_max, o.value_step = part.value, part.min, part.max, part.step

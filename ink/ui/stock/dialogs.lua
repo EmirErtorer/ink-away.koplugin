@@ -178,7 +178,7 @@ function Dialogs.askNumber(self, o)
     local value = o.value
     local part = require("ink/ui/stock/controls").slider{ label = o.label or "", value = value, min = o.min, max = o.max,
         step = o.step, format = o.format, on_set = function(v) value = v end }
-    local spin = Numbers.window(part, both(o.title, o.note))
+    local spin = Numbers.window(part, o.title, nil, o.note)
     keep(self, field, spin, function() o.on_done(value) end)
 end
 
