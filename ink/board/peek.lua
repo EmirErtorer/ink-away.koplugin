@@ -94,7 +94,7 @@ function Peek.open(book, model, id, info)
                 local card = view and view.model:get(at)
                 if card then view:showItem(card, true) end
             end)
-        end, at == id or not it.src, nil, "board"), at ~= id and 8 or 12)
+        end, (at == id or not it.src) and "main" or nil, nil, "board"), at ~= id and 8 or 12)
         return g
     end)
     return host

@@ -98,41 +98,8 @@ function Cover:draw(bb, x, y, keeps)
     bb:blitFrom(front, fx, fy, 0, 0, fw, fh)
     keeps[#keeps + 1] = { fx, fy, fw, fh, 0 }
     self.face = { ox = fx, oy = fy, s = scale, w = fw, h = fh }
-    -- The parts, marked with their group: parts sharing a group are asked as one
-    -- question. Tap a part to take it away; hold it to move it to a group.
-    --
-    -- The number shown is the group's place among the groups (1..n), as the part
-    -- numbers were places, not ids: a group keeps its own id for what it knows, so
-    -- no id has to move when one is taken away.
-    local numbers = self:groupNumbers()
+    self:drawParts(bb, keeps)
     local group_count = self:groupCount()
-    for i, r in ipairs(self.rects) do
-        local s = self:toScreen(r)
-        Look.mask(bb, s.x, s.y, s.w, s.h, true, self.colour, keeps)
-        -- The number only says something when there is more than one group.
-        local gnum = numbers[tonumber(r.g)]
-        if group_count > 1 and gnum then
-            -- Same disc and glyph size as the numbered parts always had: the
-            -- radius is scaled for the screen, the font size is not (S() on the
-            -- point size would blow it up on a high-DPI screen).
-            local r_disc = S(9)
-            local cap = floor(min(s.w, s.h) / 2)
-            if cap < r_disc then r_disc = cap end
-            if r_disc >= S(5) then
-                -- At the part's top-left corner, as the part numbers were.
-                local cx = s.x + r_disc
-                local cy = s.y + r_disc
-                Look.disc(bb, cx, cy, r_disc, Look.WHITE)
-                Look.text(bb, tostring(gnum), cx, cy, 10, Look.BLACK, { align = "center" })
-            end
-        end
-        self:hit(s, function() self:remove(i) end, function() self:askGroup(i) end)
-    end
-    if self.drag then
-        local d = self.drag
-        local r = { x = min(d.x0, d.x1), y = min(d.y0, d.y1), w = abs(d.x1 - d.x0), h = abs(d.y1 - d.y0) }
-        Look.outline(bb, r.x, r.y, max(2, r.w), max(2, r.h), S(4), max(2, S(2)), Look.BLACK)
-    end
     -- the choices
     local by = y + sh - bar_h
     local seg_h = S(48)
@@ -143,9 +110,7 @@ function Cover:draw(bb, x, y, keeps)
         self:hit(Look.pill(bb, x + pad + (i - 1) * (half + S(8)), by, half, seg_h, m[2], on and "accent" or "outline",
             nil, 15, keeps), function() self.mode = m[1]; self:refresh() end)
     end
-    local note = self.mode == "one" and _("Each part is asked on its own; the others stay shown.")
-        or _("Every part stays hidden; one is asked at a time.")
-    Look.text(bb, note, x + sw / 2, by + seg_h + S(16), 12, Look.MUTED, { align = "center", max_w = sw - 2 * pad })
+    Look.text(bb, self:modeNote(), x + sw / 2, by + seg_h + S(16), 12, Look.MUTED, { align = "center", max_w = sw - 2 * pad })
     local bh = S(52)
     local yb = y + sh - bh - S(14)
     local gap = S(10)
@@ -157,21 +122,66 @@ function Cover:draw(bb, x, y, keeps)
             function() self:cancel() end)
         self:hit(Look.pill(bb, x + pad + w3 + gap, yb, w3, bh, _("Join into 1 question"), "outline", nil, 14),
             function() self:joinAll() end)
-        self:hit(Look.pill(bb, x + pad + 2 * (w3 + gap), yb, w3, bh,
-            string.format(_("Save %d questions"), group_count), "accent", nil, 14, keeps),
+        self:hit(Look.pill(bb, x + pad + 2 * (w3 + gap), yb, w3, bh, self:saveLabel(), "accent", nil, 14, keeps),
             function() self:save() end)
         return
     end
     local bw = floor((sw - 2 * pad - S(12)) / 2)
     self:hit(Look.pill(bb, x + pad, yb, bw, bh, _("Cancel"), "outline", nil, 16), function() self:cancel() end)
-    local save
-    if #self.rects == 0 then
-        save = _("Save")
-    else
-        save = _("Save as 1 question")
-    end
-    self:hit(Look.pill(bb, x + pad + bw + S(12), yb, bw, bh, save, "accent", nil, 16, keeps),
+    self:hit(Look.pill(bb, x + pad + bw + S(12), yb, bw, bh, self:saveLabel(), "accent", nil, 16, keeps),
         function() self:save() end)
+end
+
+-- What the mode chosen does.
+function Cover:modeNote()
+    return self.mode == "one" and _("Each part is asked on its own; the others stay shown.")
+        or _("Every part stays hidden; one is asked at a time.")
+end
+
+-- What Save says: how many questions the card then asks.
+function Cover:saveLabel()
+    if #self.rects == 0 then return _("Save") end
+    local n = self:groupCount()
+    return n > 1 and string.format(_("Save %d questions"), n) or _("Save as 1 question")
+end
+
+-- The parts, marked with their group: parts sharing a group are asked as one
+-- question. Tap a part to take it away; hold it to move it to a group. And the box
+-- being dragged.
+--
+-- The number shown is the group's place among the groups (1..n), as the part
+-- numbers were places, not ids: a group keeps its own id for what it knows, so
+-- no id has to move when one is taken away.
+function Cover:drawParts(bb, keeps)
+    local numbers = self:groupNumbers()
+    local many = self:groupCount() > 1
+    for i, r in ipairs(self.rects) do
+        local s = self:toScreen(r)
+        -- (the number only says something when there is more than one group)
+        self:paintPart(bb, s, many and numbers[tonumber(r.g)] or nil, keeps)
+        self:hit(s, function() self:remove(i) end, function() self:askGroup(i) end)
+    end
+    if self.drag then
+        local d = self.drag
+        local r = { x = min(d.x0, d.x1), y = min(d.y0, d.y1), w = abs(d.x1 - d.x0), h = abs(d.y1 - d.y0) }
+        Look.outline(bb, r.x, r.y, max(2, r.w), max(2, r.h), S(4), max(2, S(2)), Look.BLACK)
+    end
+end
+
+-- One part at the screen rect `s`, with its group's number, if any.
+function Cover:paintPart(bb, s, number, keeps)
+    Look.mask(bb, s.x, s.y, s.w, s.h, true, self.colour, keeps)
+    if not number then return end
+    -- Same disc and glyph size as the numbered parts always had: the
+    -- radius is scaled for the screen, the font size is not (S() on the
+    -- point size would blow it up on a high-DPI screen).
+    local r_disc = min(S(9), floor(min(s.w, s.h) / 2))
+    if r_disc < S(5) then return end
+    -- At the part's top-left corner, as the part numbers were.
+    local cx = s.x + r_disc
+    local cy = s.y + r_disc
+    Look.disc(bb, cx, cy, r_disc, Look.WHITE)
+    Look.text(bb, tostring(number), cx, cy, 10, Look.BLACK, { align = "center" })
 end
 
 -- What group `g` knows: its own state, the one every part of it shares. A part

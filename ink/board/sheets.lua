@@ -21,6 +21,7 @@ local InkGeom = require("ink/geom")
 local Model = require("ink/board/model")
 local Paint = require("ink/paint")
 local Rope = require("ink/board/rope")
+local Skin = require("ink/ui/skin")
 local Split = require("ink/reader/split")
 local Stickers = require("ink/stickers")
 local Storage = require("ink/storage")
@@ -169,7 +170,7 @@ function BoardView:itemMenuContent(w, gap)
         if it and it.k == "note" then notes[#notes + 1] = it end
     end
     if one and one.k == "quote" and one.src then
-        add(act(self:passageLabel(one), w, closing(function() self:goToPassage(one) end), true, "open"))
+        add(act(self:passageLabel(one), w, closing(function() self:goToPassage(one) end), "main", "open"))
     end
     if one then
         local near = m:neighbours(one.id)
@@ -207,7 +208,7 @@ function BoardView:itemMenuContent(w, gap)
         act(_("To front"), third, function() self:change{ front = ids } end),
         act(_("To back"), third, function() self:change{ back = ids } end) }, gap))
     add(row({ act("\u{2715} " .. _("Delete"), half, function() self:deleteSelected() end),
-        act(_("Done"), half, function() self:closeItemMenu() end, true) }, gap))
+        act(_("Done"), half, function() self:closeItemMenu() end, "main") }, gap))
     return g
 end
 
@@ -470,7 +471,7 @@ function BoardView:openAddSheet(at)
         local g = VerticalGroup:new{ align = "left",
             self:sheetTitle(_("Add to the board"), content_w, _("Close"), close), vspan(12) }
         local function act(label, icon, fn, dark) return self:actionButton(label, half, pick(fn), dark, nil, icon) end
-        table.insert(g, row({ act(_("Sticky note"), "sticker", function() self:addNote(at) end, true),
+        table.insert(g, row({ act(_("Sticky note"), "sticker", function() self:addNote(at) end, "main"),
             act(_("Typed note"), "text", function() self:addTyped(at) end) }, gap))
         table.insert(g, VerticalSpan:new{ width = gap })
         table.insert(g, row({ act(_("Title"), "rename", function() self:addTitle(at) end),
@@ -675,7 +676,12 @@ function BoardView:openHighlights()
             local p = list[i]
             table.insert(g, vspan(8))
             local note = p.there and _("On the board") or p.src.label
-            table.insert(g, self:listRow(picked[i] and "check" or "uncheck", (p.text:gsub("%s+", " ")), { note }, content_w, function()
+            local text = p.text:gsub("%s+", " ")
+            if Skin.stock() then   -- (a button's one line: no chapter, and the start of the words)
+                text = require("ink/ui/stock/plainlist").cut(text, 32)
+                note = note and note:match("^(.-)%s+\u{00B7}") or note
+            end
+            table.insert(g, self:listRow(picked[i] and "check" or "uncheck", text, { note }, content_w, function()
                 picked[i] = not picked[i] or nil
                 n = n + (picked[i] and 1 or -1)
                 self:rebuildSheet(field)
@@ -724,8 +730,8 @@ function BoardView:openBoardExport()
     self:showSheet(field, function()
         local g = VerticalGroup:new{ align = "left", self:sheetTitle(_("Export the board"), content_w, _("Cancel"), close) }
         local function add(w, space) table.insert(g, vspan(space or 10)); table.insert(g, w) end
-        add(self:segmentedRow({ { "pages", _("PDF pages") }, { "sheet", _("One large page") }, { "png", _("Picture") } },
-            o.fmt, content_w, function(v) o.fmt = v; self:rebuildSheet(field) end), 14)
+        local formats = self:segmentedRow({ { "pages", _("PDF pages") }, { "sheet", _("One large page") }, { "png", _("Picture") } },
+            o.fmt, content_w, function(v) o.fmt = v; self:rebuildSheet(field) end)
         local hint
         if o.fmt == "pages" then
             if not pages then pages = BoardExport.pageCount(self.model) end
@@ -740,7 +746,9 @@ function BoardView:openBoardExport()
             hint = string.format(_("A PNG of %d \u{00D7} %d pixels."), w, h)
             if z < 0.5 then hint = hint .. " " .. _("The board is large, so small words may be hard to read in it. A PDF keeps them clear.") end
         end
-        add(self:sheetHint(hint, content_w, 15), 8)
+        hint = self:sheetHint(hint, content_w, 15)
+        -- (KOReader's windows say things over their buttons)
+        if Skin.stock() then add(hint); add(formats) else add(formats, 14); add(hint, 8) end
         add(self:actionButton(o.fmt == "png" and _("Export PNG") or _("Export PDF"), content_w, function()
             close()
             local ext = o.fmt == "png" and "png" or "pdf"
@@ -751,7 +759,7 @@ function BoardView:openBoardExport()
                     o.name = Storage.stem(path)
                     self:writeBoard(path, o.fmt)
                 end }
-        end, true, nil, "export"), 16)
+        end, "main", nil, "export"), 16)
         add(self:actionButton(_("Send to phone or computer (Wi-Fi)\u{2026}"), content_w, function()
             close(); self:saveDocument(); self:openSend()
         end, nil, nil, "qr"))
@@ -791,7 +799,7 @@ function BoardView:openBoardSheet()
         local function add(w, space) table.insert(g, vspan(space or 10)); table.insert(g, w) end
         local function act(label, icon, fn, dark) return self:actionButton(label, half, function() close(); fn() end, dark, nil, icon) end
         add(self:sheetLabel(self:boardCount()), 4)
-        add(row({ act(_("Export\u{2026}"), "export", function() self:openBoardExport() end, true),
+        add(row({ act(_("Export\u{2026}"), "export", function() self:openBoardExport() end, "main"),
             act(_("Rename\u{2026}"), "rename", function() self:promptRename() end) }, gap), 12)
         if self.book then
             add(row({ act(_("Other boards\u{2026}"), "board", function() self:chooseBoard() end),
@@ -837,14 +845,16 @@ function BoardView:chooseBoard()
     self:flushPending()
     self:saveDocument()
     local info = self.book and self.book:notesInfo() or {}
+    local words = Skin.stock() and info.title   -- (no pin there: the book's name says it)
     local items = {}
     for _i, b in ipairs(BoardFile.list(self:libraryDir(), info.md5)) do
         if b.path ~= self.doc_path then
-            items[#items + 1] = { label = b.name, icon = b.mine and "pin" or "board", cb = function() self:useBoard(b.path) end }
+            local of = b.mine and words and " \u{00B7} " .. info.title or ""
+            items[#items + 1] = { label = b.name .. of, icon = b.mine and "pin" or "board", cb = function() self:useBoard(b.path) end }
         end
     end
     self:chooseFromList{ title = _("Boards"), items = items, empty = _("No other boards yet."),
-        note = info.title and string.format(_("A pin marks the boards of \u{201C}%s\u{201D}."), info.title) or nil,
+        note = info.title and not words and string.format(_("A pin marks the boards of \u{201C}%s\u{201D}."), info.title) or nil,
         footer = { { label = _("New board"), icon = "addcard", dark = true, cb = function() self:useBoard(nil) end } } }
 end
 

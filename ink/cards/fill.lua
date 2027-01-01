@@ -48,6 +48,7 @@ local function faceText(page, r)
     local t = table.concat(out):gsub("%s+", " "):gsub("^%s+", ""):gsub("%s+$", "")
     return t ~= "" and t or nil
 end
+Fill.faceText = faceText
 
 -- Remember the card just made with side `empty` left to fill.
 function Fill.remember(h, path, link, empty, quote)

@@ -46,8 +46,11 @@ function Sheets.makeTile(_self, name, w, h, _size, sel, cb, label, sublabel, hol
         tile = true, on = sel and true or false, cb = cb, hold = hold_cb }
 end
 
-function Sheets.actionTile(_self, icon, title, note, w, cb, hold_cb)
-    return button{ w = w, text = title, icon = icon, help = note, cb = cb, hold = hold_cb }
+-- `style` is "chosen" and "quiet" where one of several tiles is the one in use.
+function Sheets.actionTile(_self, icon, title, note, w, cb, hold_cb, _glyph, style)
+    local on
+    if style == "chosen" then on = true elseif style == "quiet" then on = false end
+    return button{ w = w, text = title, icon = icon, help = note, cb = cb, hold = hold_cb, on = on }
 end
 
 function Sheets.paperTile(_self, _style, label, w, h, sel, cb)
@@ -92,7 +95,13 @@ function Sheets.actionButton(_self, label, w, cb, dark, _size, icon)
     return button{ w = w, text = label, icon = icon, cb = cb, on = dark }
 end
 
+-- A line of a list; with the icon of a check box it is a line to tick.
+local TICKED = { check = true, uncheck = false }
 function Sheets.listRow(_self, icon, title, notes, w, cb, hold_cb)
+    if TICKED[icon] ~= nil then
+        if notes and #notes > 0 then title = title .. "  (" .. table.concat(notes, ", ") .. ")" end
+        return Part:new{ kind = "check", w = w, text = title, on = TICKED[icon], cb = cb }
+    end
     return button{ w = w, text = title, icon = icon, notes = notes, cb = cb, hold = hold_cb, list = true }
 end
 

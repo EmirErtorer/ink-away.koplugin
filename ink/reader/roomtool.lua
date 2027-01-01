@@ -346,10 +346,10 @@ function RoomTool:showSheet()
             view:sheetHint(self:describe(), content_w, 15) }
         local buttons
         if editing then
-            buttons = { view:actionButton(_("Save changes"), half, function() self:saveChange() end, self.plan ~= nil),
+            buttons = { view:actionButton(_("Save changes"), half, function() self:saveChange() end, self.plan and "main" or nil),
                         view:actionButton(_("Remove room"), half, function() self:askRemove() end) }
         elseif self.plan then
-            buttons = { view:actionButton(_("Make room"), half, function() self:make() end, true),
+            buttons = { view:actionButton(_("Make room"), half, function() self:make() end, "main"),
                         view:actionButton(_("Draw again"), half, function() self:drawAgain() end) }
         end
         if buttons then
@@ -359,7 +359,7 @@ function RoomTool:showSheet()
         return content
     end
     local sheet
-    view:showSheet(SHEET, build, {
+    view:showSheet(SHEET, build, { away = true,
         bottom_y = upper and (Screen:getHeight() - S(6)) or nil,
         top = not upper or nil,
         -- a tap beside the sheet closes it and lands nowhere: it is handed to the
@@ -438,7 +438,7 @@ function RoomTool:askRemove()
             HorizontalGroup:new{ align = "center",
                 view:actionButton(_("Delete it"), half, function() remove("delete") end),
                 HorizontalSpan:new{ width = gap },
-                view:actionButton(_("Let it follow the text"), half, function() remove("follow") end, true) } }
+                view:actionButton(_("Let it follow the text"), half, function() remove("follow") end, "main") } }
     end, { on_close = function() self:showSheet() end })
 end
 

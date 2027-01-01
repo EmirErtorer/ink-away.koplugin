@@ -391,8 +391,8 @@ end
 function DocPane:docSheetPlace()
     local r = self._doc_rect
     if not r then return nil end
-    if r.y > self.screen_h / 3 then return { top = true } end
-    return { bottom_y = self.screen_h - Screen:scaleBySize(8) }
+    if r.y > self.screen_h / 3 then return { away = true, top = true } end
+    return { away = true, bottom_y = self.screen_h - Screen:scaleBySize(8) }
 end
 
 function DocPane.into(Class)

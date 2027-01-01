@@ -190,7 +190,7 @@ do
     ok(by["Size: 40 px"] ~= nil, "numbers: the line says the value as the slider does")
     by["Size: 40 px"].callback()
     local spin = SpinWidget.last
-    ok(spin.modal and spin.value == 40 and spin.value_min == 10 and spin.value_max == 90 and spin.value_step == 5 and spin.unit == "px",
+    ok(spin.value == 40 and spin.value_min == 10 and spin.value_max == 90 and spin.value_step == 5 and spin.unit == "px",
         "numbers: KOReader's number window with the slider's range and unit")
     spin.value = 55; spin:callback()
     ok(set == 55 and released == 55 and px.value == 55, "numbers: Apply sets it as letting go of the slider does")

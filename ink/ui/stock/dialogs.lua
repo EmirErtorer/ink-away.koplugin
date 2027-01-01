@@ -130,8 +130,10 @@ local function name(it) return (it.label:gsub("^\u{2713} ", "")) end
 function Dialogs.chooseFromList(self, o)
     local field = o.field or "_list"
     self:closeSheet(field)
+    local picked
     local function pick(it)
         return function()
+            picked = true
             self:closeSheet(field)
             if o.on_back then o.on_back() end
             it.cb()
@@ -153,7 +155,11 @@ function Dialogs.chooseFromList(self, o)
         local menu
         menu = require("ui/widget/menu"):new{ title = o.title, item_table = list, is_popout = true, is_borderless = false,
             width = math.floor(S:getWidth() * 0.9), height = math.floor(S:getHeight() * 0.9),
-            close_callback = function() self:closeSheet(field); back() end }
+            close_callback = function()
+                if picked then return end   -- (KOReader's list calls this after a choice as well)
+                self:closeSheet(field)
+                back()
+            end }
         local box = require("ui/widget/container/centercontainer"):new{ dimen = S:getSize(), modal = true, menu }
         menu.show_parent = box
         return keep(self, field, box)

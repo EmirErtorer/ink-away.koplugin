@@ -12,6 +12,7 @@ local Controls = {}
 function Controls.toggle(o)
     o.width = o.width or 0   -- (code that lays switches side by side adds their widths)
     o.kind, o.text, o.on, o.cb = "check", o.label, o.is_on and true or false, o.callback
+    o.width = o.width or 0   -- (code that lays switches side by side adds their widths)
     return Part:new(o)
 end
 

@@ -90,13 +90,40 @@ end
 -- Drawing
 ------------------------------------------------------------------------------
 
+-- "8 to go, 3 done" (nil at the end). `left`: the session's left().
+function Review:howFar(left)
+    if self.state == "done" then return nil end
+    return string.format(_("%d to go"), left.all) .. "  \u{00B7}  " .. string.format(_("%d done"), self.session.done)
+end
+
+-- What the card asked is: new, still being learnt, or one to review; and an arrow
+-- both ways when it is asked the other way round.
+function Review:tagOf()
+    local it = self.item
+    local tag
+    if self.kind == "new" or it.state.st == "new" then tag = _("New")
+    elseif it.state.st == "learn" or it.state.st == "relearn" then tag = _("Learning")
+    else tag = _("Review") end
+    return it.rev and (tag .. " \u{21C4}") or tag
+end
+
+-- When the card would come back for each of the four answers, in short.
+function Review:comesBack()
+    local now = os.time()
+    local it = self.item
+    local due = FSRS.preview(it.state, now, FSRS.fuzzOf(it.doc.path .. "|" .. tostring(it.page.id) .. it.key))
+    local out = {}
+    for g = 1, 4 do out[g] = short((due[g] or now) - now) end
+    return out
+end
+
+-- The four answers.
+function Review.grades() return { _("Again"), _("Hard"), _("Good"), _("Easy") } end
+
 function Review:draw(bb, x, y, keeps)
     local sw, sh, pad = self.sw, self.sh, self.pad
     local left = self.session:left()
-    local sub
-    if self.state ~= "done" then
-        sub = string.format(_("%d to go"), left.all) .. "  \u{00B7}  " .. string.format(_("%d done"), self.session.done)
-    end
+    local sub = self:howFar(left)
     local acts = {}
     if self.state ~= "done" and #self.undos > 0 then
         acts[1] = { nil, function() self:undo() end, icon = "undo" }
@@ -132,11 +159,7 @@ function Review:draw(bb, x, y, keeps)
     -- groups existed
     local k1 = it.key:sub(1, 1)
     local cover = (k1 == "g" or k1 == "m") and it.group ~= nil
-    local tag
-    if self.kind == "new" or it.state.st == "new" then tag = _("New")
-    elseif it.state.st == "learn" or it.state.st == "relearn" then tag = _("Learning")
-    else tag = _("Review") end
-    if it.rev then tag = tag .. " \u{21C4}" end
+    local tag = self:tagOf()
     local src_label = self.host:cardsSourceLabel(it.src)
     local foot = { left = src_label and ("\u{2197} " .. src_label) or nil }
     local face_w = cw - S(24)
@@ -192,20 +215,22 @@ end
 -- together: the group is one question, not one question per part.
 function Review:drawMasks(bb, face, scale, keeps)
     local it = self.item
-    local c = it.colour
     local asked_g = it.group and it.group.g
     for _i, m in ipairs(it.masks or {}) do
         local mx, my = face.ox + floor(m.x * scale), face.oy + floor(m.y * scale)
         local mw, mh = max(6, floor(m.w * scale)), max(6, floor(m.h * scale))
         local asked = asked_g ~= nil and tostring(Deck.groupOf(m)) == tostring(asked_g)
-        if self.state == "front" then
-            if asked then Look.mask(bb, mx, my, mw, mh, true, c, keeps)
-            elseif it.mode == "all" then Look.mask(bb, mx, my, mw, mh, false, c) end
-        else
-            if asked then Look.maskFrame(bb, mx, my, mw, mh, c, keeps)
-            elseif it.mode == "all" then Look.mask(bb, mx, my, mw, mh, false, c) end
-        end
+        local how = asked and (self.state == "front" and "asked" or "answer") or it.mode == "all" and "hidden"
+        if how then self:paintMask(bb, mx, my, mw, mh, how, keeps) end
     end
+end
+
+-- One of them: "asked" (hidden, the one to answer), "answer" (that one shown, framed)
+-- or "hidden" (another one, not asked now).
+function Review:paintMask(bb, x, y, w, h, how, keeps)
+    local c = self.item.colour
+    if how == "answer" then Look.maskFrame(bb, x, y, w, h, c, keeps)
+    else Look.mask(bb, x, y, w, h, how == "asked", c, how == "asked" and keeps or nil) end
 end
 
 function Review:drawFrontBar(bb, x, y, h, keeps)
@@ -224,10 +249,8 @@ end
 -- Four answers, each with when the card would come back.
 function Review:drawGrades(bb, x, y, h, keeps)
     local pad = self.pad
-    local now = os.time()
-    local it = self.item
-    local due = FSRS.preview(it.state, now, FSRS.fuzzOf(it.doc.path .. "|" .. tostring(it.page.id) .. it.key))
-    local labels = { _("Again"), _("Hard"), _("Good"), _("Easy") }
+    local back = self:comesBack()
+    local labels = Review.grades()
     local gap = S(10)
     local bw = floor((self.sw - 2 * pad - 3 * gap) / 4)
     local bh = S(76)
@@ -245,7 +268,7 @@ function Review:drawGrades(bb, x, y, h, keeps)
         end
         local fg = g == 3 and Accent.get().text or Look.BLACK
         Look.text(bb, labels[g], bx + bw / 2, by + bh * 0.38, 17, fg, { align = "center", bold = true, max_w = bw - S(8) })
-        Look.text(bb, short((due[g] or now) - now), bx + bw / 2, by + bh * 0.72, 13,
+        Look.text(bb, back[g], bx + bw / 2, by + bh * 0.72, 13,
             g == 3 and fg or Look.MUTED, { align = "center", max_w = bw - S(8) })
         local dc = dots[g]
         if dc then
@@ -260,6 +283,29 @@ end
 ------------------------------------------------------------------------------
 -- The summary
 ------------------------------------------------------------------------------
+
+-- How it went: { number, what it counts } for the cards, those remembered and the time.
+function Review:results()
+    local done, secs = self.session.done, os.time() - self.started
+    return {
+        { tostring(done), done == 1 and _("card") or _("cards") },
+        { floor((done - self.session.again) / done * 100 + 0.5) .. "%", _("remembered") },
+        { string.format("%d:%02d", floor(secs / 60), secs % 60), _("minutes") },
+    }
+end
+
+-- The days in a row with a review, in words (nil without any).
+function Review.streakText()
+    local streak = Log.streak()
+    return streak > 0 and string.format(streak == 1 and _("%d day in a row") or _("%d days in a row"), streak) or nil
+end
+
+-- When the cards still being learnt come back, in words (nil without any).
+function Review:laterText()
+    if not self.comes_back then return nil end
+    return string.format(_("Cards you are still learning come back in %d min."),
+        max(1, floor((self.comes_back - os.time()) / 60 + 0.5)))
+end
 
 function Review:drawDone(bb, x, y, keeps)
     local sw, sh, pad = self.sw, self.sh, self.pad
@@ -285,13 +331,7 @@ function Review:drawDone(bb, x, y, keeps)
     ly = ly + S(44)
     -- the numbers, in three tiles
     if done > 0 then
-        local secs = os.time() - self.started
-        local kept = done > 0 and floor((done - self.session.again) / done * 100 + 0.5) or 0
-        local tiles = {
-            { tostring(done), done == 1 and _("card") or _("cards") },
-            { kept .. "%", _("remembered") },
-            { string.format("%d:%02d", floor(secs / 60), secs % 60), _("minutes") },
-        }
+        local tiles = self:results()
         local gap = S(12)
         local tw2 = floor((sw - 2 * pad - 2 * gap) / 3)
         local th2 = S(92)
@@ -302,18 +342,14 @@ function Review:drawDone(bb, x, y, keeps)
             Look.text(bb, t[2], bx + tw2 / 2, ly + th2 * 0.78, 13, Look.MUTED, { align = "center", max_w = tw2 - S(8) })
         end
         ly = ly + th2 + S(26)
-        local streak = Log.streak()
-        if streak > 0 then
-            Look.text(bb, string.format(streak == 1 and _("%d day in a row") or _("%d days in a row"), streak),
-                x + sw / 2, ly, 16, Look.BLACK, { align = "center" })
+        local streak = self:streakText()
+        if streak then
+            Look.text(bb, streak, x + sw / 2, ly, 16, Look.BLACK, { align = "center" })
             ly = ly + S(30)
         end
     end
-    if self.comes_back then
-        local mins = max(1, floor((self.comes_back - os.time()) / 60 + 0.5))
-        Look.text(bb, string.format(_("Cards you are still learning come back in %d min."), mins), x + sw / 2, ly, 15,
-            Look.MUTED, { align = "center", max_w = sw - 2 * pad })
-    end
+    local later = self:laterText()
+    if later then Look.text(bb, later, x + sw / 2, ly, 15, Look.MUTED, { align = "center", max_w = sw - 2 * pad }) end
     local bw = Look.pillWidth(_("Done"), 18, S(200))
     self:hit(Look.pill(bb, x + floor((sw - bw) / 2), y + sh - S(110), bw, S(56), _("Done"), "accent", nil, 18, keeps),
         function() self:close() end)
@@ -396,8 +432,8 @@ function Review:dropPad()
     if self._shot_bb then self._shot_bb:free(); self._shot_bb = nil end
 end
 
--- The pad's area: faint lines to write on, and a Clear pill.
-function Review:drawPad(bb, box)
+-- The pad's own picture, made for the area `box` it is written in.
+function Review:padFor(box)
     local p = self.wpad
     if not (p.bb and p.w == box.w and p.h == box.h) then
         if p.bb then p.bb:free() end
@@ -408,7 +444,33 @@ function Review:drawPad(bb, box)
         p.strokes = 0
     end
     p.x, p.y = box.x, box.y
+    self.pad_rect = { x = box.x, y = box.y, w = box.w, h = box.h }
+    return p
+end
+
+-- Rub out what was written on the pad.
+function Review:clearPad()
+    local p = self.wpad
+    if not (p and p.bb) then return end
+    p.bb:fill(Blitbuffer.COLOR_WHITE)
+    if p._mask then p._mask:fill(Blitbuffer.COLOR_BLACK) end
+    p.strokes = 0
+    self:refresh("ui")
+end
+
+-- The pad's area: faint lines to write on, and a Clear pill.
+function Review:drawPad(bb, box)
+    self:padFor(box)
     Look.paper(bb, box.x, box.y, box.w, box.h)
+    self:drawPadInk(bb, box)
+    local cw = Look.pillWidth(_("Clear"), 13, S(64))
+    self:hit(Look.pill(bb, box.x + box.w - cw - S(10), box.y + S(10), cw, S(30), _("Clear"), "grey", nil, 13),
+        function() self:clearPad() end)
+end
+
+-- Its lines and what was written over them.
+function Review:drawPadInk(bb, box)
+    local p = self.wpad
     local line = S(44)
     for ly = box.y + line, box.y + box.h - S(10), line do
         Look.rect(bb, box.x + S(16), ly, box.w - S(32), 1, Look.LINE)
@@ -419,14 +481,6 @@ function Review:drawPad(bb, box)
         Look.text(bb, _("Write your answer here, then show the answer."), box.x + box.w / 2, box.y + S(26), 13,
             Look.SOFT, { align = "center", max_w = box.w - S(40) })
     end
-    local cw = Look.pillWidth(_("Clear"), 13, S(64))
-    self:hit(Look.pill(bb, box.x + box.w - cw - S(10), box.y + S(10), cw, S(30), _("Clear"), "grey", nil, 13), function()
-        p.bb:fill(Blitbuffer.COLOR_WHITE)
-        if p._mask then p._mask:fill(Blitbuffer.COLOR_BLACK) end
-        p.strokes = 0
-        self:refresh("ui")
-    end)
-    self.pad_rect = { x = box.x, y = box.y, w = box.w, h = box.h }
 end
 
 -- Shown: what was written and the answer, side by side.
