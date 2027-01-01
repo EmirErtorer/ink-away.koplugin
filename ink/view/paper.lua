@@ -221,4 +221,7 @@ function InkAwayView:openPaperColour()
     self:showSheet("_paper_colour", build)
 end
 
+-- What the KOReader theme says in words.
+Skin.stockVariants(InkAwayView, "ink/ui/stock/paper", { "paperColourButton", "paperColourTile" })
+
 return InkAwayView

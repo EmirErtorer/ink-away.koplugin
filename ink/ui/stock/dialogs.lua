@@ -108,7 +108,7 @@ function Dialogs.promptText(self, o)
     local row = { { text = _("Cancel"), id = "close", callback = cancel } }
     if o.extra then row[#row + 1] = { text = o.extra.text, callback = function() finish(o.extra.callback) end } end
     row[#row + 1] = { text = o.ok_text, is_enter_default = not o.lines, callback = ok }
-    dialog = require("ui/widget/inputdialog"):new{ title = o.title, input = o.input or "", input_hint = o.hint,
+    dialog = require("ui/widget/inputdialog"):new{ modal = true, title = o.title, input = o.input or "", input_hint = o.hint,
         description = o.description, input_type = o.input_type, text_type = o.text_type, allow_newline = o.lines ~= nil,
         text_height = o.lines and require("device").screen:scaleBySize(28) * o.lines or nil, buttons = { row } }
     if o.toggle then switch(dialog, o.toggle, function(v) on = v end) end
@@ -168,8 +168,8 @@ function Dialogs.askNumber(self, o)
     self:closeSheet(field)
     local value = o.value
     local part = require("ink/ui/stock/controls").slider{ label = o.label or "", value = value, min = o.min, max = o.max,
-        step = o.step, format = o.format, on_set = function(v) value = v end }
-    local spin = Numbers.window(part, both(o.title, o.note))
+        step = o.step, format = o.format, help = o.note, on_set = function(v) value = v end }
+    local spin = Numbers.window(part, o.title)
     keep(self, field, spin, function() o.on_done(value) end)
 end
 
@@ -220,8 +220,8 @@ end
 -- Pick a file or a folder in KOReader's file list, see InkAwayView:browseFiles.
 function Dialogs.browseFiles(self, o)
     local start = (o.start and Storage.isDir(o.start)) and o.start or self:homeDir()
-    if not o.folders then return self:browseKoreaderFiles(start, o.on_pick, o.accept) end
-    UIManager:show(require("ui/widget/pathchooser"):new{ modal = self.modal, path = start, select_file = false,
+    if not o.folders then return self:browseKoreaderFiles(start, o.on_pick, o.accept, _("Files")) end
+    UIManager:show(require("ui/widget/pathchooser"):new{ modal = true, path = start, select_file = false,
         select_directory = true, onConfirm = function(dir)
             self:uncovered()
             o.on_pick(dir)

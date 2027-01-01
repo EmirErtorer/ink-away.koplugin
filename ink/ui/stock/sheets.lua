@@ -60,8 +60,9 @@ function Sheets.sheetTitle(_self, title, content_w, pill_label, pill_cb, _title_
         close = pill_cb, extra = extra }
 end
 
-function Sheets.sheetLabel(_self, text, bold)
-    return Part:new{ kind = "text", text = text, bold = bold }
+-- `heading`: it names the controls right under it, so it stays over them.
+function Sheets.sheetLabel(_self, text, bold, heading)
+    return Part:new{ kind = heading and "heading" or "text", text = text, bold = bold }
 end
 
 function Sheets.sheetHint(_self, text, width)
@@ -76,14 +77,18 @@ function Sheets.segmentedRow(_self, options, current, width, onpick)
     return Part:new{ kind = "choice", options = options, current = current, w = width, onpick = onpick }
 end
 
-function Sheets.outlinePicker(_self, current, width, onpick)
-    return Part:new{ kind = "choice", label = _("Outline"), w = width, current = current, onpick = onpick,
+-- (`open`: the sheet is about nothing else, so its choices show at once)
+function Sheets.outlinePicker(_self, current, width, onpick, open)
+    return Part:new{ kind = "choice", label = not open and _("Outline") or nil, w = width, current = current, onpick = onpick,
         options = { { "solid", _("Solid") }, { "dash", _("Dashes") }, { "dot", _("Dots") }, { "dashdot", _("Dashes and dots") } } }
 end
 
--- `dark` says it is the chosen one of several, or the main thing to do: only when
--- it is false for some of them is it a choice (see ink/ui/stock/rows.lua).
+-- `dark` is true for the chosen one of several and "main" for the main thing to do,
+-- which is never ticked. (A plain true is a choice only in a sheet where it is false
+-- for others, see ink/ui/stock/rows.lua.) The signs some labels have for an icon go.
 function Sheets.actionButton(_self, label, w, cb, dark, _size, icon)
+    label = label:gsub("^\u{1F50D}%s+", ""):gsub("%s+\u{21C4}$", "")
+    if dark == "main" then dark = nil end
     return button{ w = w, text = label, icon = icon, cb = cb, on = dark }
 end
 
@@ -123,7 +128,7 @@ function Sheets.swatchRowFor(_self, entries, current, onpick)
 end
 
 function Sheets.wheelTile(_self, w, h, cb)
-    return button{ w = w, h = h, text = _("More…"), cb = cb }
+    return button{ w = w, h = h, text = _("More…"), cb = cb, grid = "colours" }
 end
 
 function Sheets.emptySlot() return Part:new{ kind = "nothing" } end

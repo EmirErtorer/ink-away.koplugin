@@ -19,6 +19,7 @@ local FrameContainer = require("ink/ui/kit").FrameContainer
 local HorizontalGroup = require("ui/widget/horizontalgroup")
 local HorizontalSpan = require("ui/widget/horizontalspan")
 local ImageWidget = require("ui/widget/imagewidget")
+local Skin = require("ink/ui/skin")
 local Theme = require("ink/ui/theme")
 local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")
@@ -179,10 +180,12 @@ local function thumbBG(night)
     return (not night and Theme.dark()) and DARK_TILE_BG or TILE_BG
 end
 
-local function thumbFor(self, item, body, size)
+-- The preview of a sticker, size x size, on `bg` (the tile's grey when not given),
+-- kept until the sheet closes.
+function InkAwayView:stickerThumb(item, body, size, bg)
     self._stk_thumbs = self._stk_thumbs or {}
     local night = Theme.nightPreview()
-    local bg = thumbBG(night)
+    bg = bg or thumbBG(night)
     local tag = tostring(night) .. (bg == DARK_TILE_BG and "d" or "")
     local key
     if item.kind == "built" then
@@ -365,10 +368,9 @@ local CATEGORY_NAMES = function()
         mine = _("Mine") }
 end
 
--- One tile of the grid: the sticker's preview on a rounded tile, framed more
--- boldly when it is the last one used. A tap puts it on the page, a hold offers to
--- hide it (a built-in one) or delete it (the reader's own).
-function InkAwayView:stickerTile(item, body, w, h, chosen)
+-- What a tap and a hold on an item of the grid do: a tap puts a sticker on the page,
+-- a hold offers to hide it (a built-in one) or delete it (the reader's own).
+function InkAwayView:stickerTaps(item, body)
     local cb, hold
     local st = self._stk or {}
     if item.kind == "add" then
@@ -393,6 +395,20 @@ function InkAwayView:stickerTile(item, body, w, h, chosen)
         end
         hold = function() self:askRemoveSticker(item) end
     end
+    return cb, hold
+end
+
+-- What an item of the grid that is not a sticker says, but for the big +.
+function InkAwayView:stickerItemName(item)
+    if item.kind == "folder" then return item.name end
+    if item.kind == "up" then return "\u{2039} " .. (item.rel == "" and _("Mine") or Folders.label(item.rel)) end
+    if item.kind == "newfolder" then return "+ " .. _("Folder") end
+end
+
+-- One tile of the grid: the sticker's preview on a rounded tile, framed more
+-- boldly when it is the last one used.
+function InkAwayView:stickerTile(item, body, w, h, chosen)
+    local cb, hold = self:stickerTaps(item, body)
     local btn = Button:new{ text = "", width = w, height = h, bordersize = 0, radius = Screen:scaleBySize(14),
         background = TILE_BG, margin = 0, padding = 0, callback = cb, hold_callback = hold, show_parent = self }
     if item.kind == "add" then
@@ -405,9 +421,6 @@ function InkAwayView:stickerTile(item, body, w, h, chosen)
         local TextWidget = require("ink/ui/kit").TextWidget
         local Font = require("ui/font")
         local isz = math.floor(math.min(w, h) * 0.42)
-        local label = item.kind == "folder" and item.name
-            or item.kind == "up" and ("\u{2039} " .. (item.rel == "" and _("Mine") or Folders.label(item.rel)))
-            or ("+ " .. _("Folder"))
         local icon = item.kind ~= "up" and self:tileIcon("folder", isz) or nil
         if item.kind == "folder" and item.look then
             -- its colour and icon (see ink/folderlook.lua), on the tile's grey,
@@ -418,18 +431,18 @@ function InkAwayView:stickerTile(item, body, w, h, chosen)
                     image_disposable = false, fgcolor = Blitbuffer.COLOR_BLACK, original_in_nightmode = false })
             end
         end
-        local text = TextWidget:new{ text = label, face = Font:getFace("cfont", 15), bold = true,
+        local text = TextWidget:new{ text = self:stickerItemName(item), face = Font:getFace("cfont", 15), bold = true,
             max_width = w - Screen:scaleBySize(12), fgcolor = Blitbuffer.COLOR_BLACK }
         self:setButtonLabel(btn, icon and VerticalGroup:new{ align = "center", icon, vspan(4), text } or text)
     else
         local size = math.min(w, h) - Screen:scaleBySize(8)
-        local bb = thumbFor(self, item, body, size)
+        local bb = self:stickerThumb(item, body, size)
         if bb then
             -- kept (see ink/ui/theme.lua): KOReader already turns a picture for its
             -- night mode, so a light sheet over it must not turn it back to blue
             local img = ImageWidget:new{ image = bb, width = size, height = size,
                 image_disposable = false, fgcolor = Blitbuffer.COLOR_BLACK, original_in_nightmode = false }
-            -- in night mode as the page shows it there (drawn for that, see thumbFor)
+            -- in night mode as the page shows it there (drawn for that, see stickerThumb)
             self:setButtonLabel(btn, Theme.nightPreview() and img or Theme.keep(img))
         end
     end
@@ -602,15 +615,21 @@ function InkAwayView:openStickers(cat)
         local title = self:sheetTitle(_("Stickers"), content_w, _("Done"), close, nil,
             { { icon = "menu", cb = function() close(); self:openStickerOptions() end } })
         local order = { "notes", "bubbles", "marks", "tape", "fun", "mine" }
+        local function pick(c)
+            st.cat, st.page = c, 1
+            if c == "mine" then st.folder = nil end   -- (the tab is the top of Mine)
+            again()
+        end
         local tw = math.floor((content_w - (#order - 1) * gap) / #order)
         local tabs = HorizontalGroup:new{ align = "center" }
         for i, c in ipairs(order) do
             if i > 1 then tabs[#tabs + 1] = HorizontalSpan:new{ width = gap } end
-            tabs[#tabs + 1] = self:actionButton(names[c], tw, function()
-                st.cat, st.page = c, 1
-                if c == "mine" then st.folder = nil end   -- (the tab is the top of Mine)
-                again()
-            end, st.cat == c, "small")
+            tabs[#tabs + 1] = self:actionButton(names[c], tw, function() pick(c) end, st.cat == c, "small")
+        end
+        if Skin.stock() then
+            local kinds = {}
+            for i, c in ipairs(order) do kinds[i] = { c, names[c] } end
+            tabs = self:segmentedRow(kinds, st.cat, content_w, pick)
         end
         local colours = palette and self:stickerColourRow(palette, content_w, gap, again) or nil
         local hint = (st.cat == "notes") and self:sheetHint(
@@ -636,7 +655,9 @@ function InkAwayView:openStickers(cat)
 
         local g = VerticalGroup:new{ align = "left" }
         local function add(w) g[#g + 1] = w end
-        add(title); add(vspan(10)); add(tabs)
+        add(title); add(vspan(10))
+        if Skin.stock() then add(hint); hint = nil end   -- (said under the title)
+        add(tabs)
         if colours then add(vspan(12)); add(colours) end
         add(vspan(12))
         local last = self:getSetting("inkaway_sticker_last")
@@ -662,27 +683,28 @@ function InkAwayView:openStickers(cat)
         if hint then add(vspan(8)); add(hint) end
         if pages <= 1 then return g end   -- (one page: nothing to turn)
         -- (the reader's page turn buttons turn its pages too, as on every paged sheet: #79)
-        require("ink/ui/iconmenu").pager(function(d)
+        local function turn(d)
             local p = st.page + d
             if p >= 1 and p <= pages then st.page = p; again() end
-        end)
+        end
+        if Skin.stock() then
+            add(self:pagerRow(st.page - 1, pages, content_w, gap, turn))
+            return g
+        end
+        require("ink/ui/iconmenu").pager(turn)
         add(vspan(12))
         local TextWidget = require("ink/ui/kit").TextWidget
         local Font = require("ui/font")
         local mid = math.floor(content_w * 0.2)
         local side = math.floor((content_w - mid - 2 * gap) / 2)
         add(HorizontalGroup:new{ align = "center",
-            self:actionButton("\u{2039} " .. _("Prev"), side, function()
-                if st.page > 1 then st.page = st.page - 1; again() end
-            end),
+            self:actionButton("\u{2039} " .. _("Prev"), side, function() turn(-1) end),
             HorizontalSpan:new{ width = gap },
             require("ui/widget/container/centercontainer"):new{
                 dimen = require("ui/geometry"):new{ w = mid, h = footer_h },
                 TextWidget:new{ text = string.format("%d / %d", st.page, pages), face = Font:getFace("cfont", 16) } },
             HorizontalSpan:new{ width = gap },
-            self:actionButton(_("Next") .. " \u{203A}", side, function()
-                if st.page < pages then st.page = st.page + 1; again() end
-            end) })
+            self:actionButton(_("Next") .. " \u{203A}", side, function() turn(1) end) })
         return g
     end
     self:showSheet("_stickers", build, { on_closed = function() self:freeStickerThumbs() end })
@@ -726,5 +748,8 @@ function InkAwayView:openStickerOptions()
     end
     self:showSheet("_stk_options", build)
 end
+
+-- The grid in the windows of the KOReader theme.
+Skin.stockVariants(InkAwayView, "ink/ui/stock/stickers", { "stickerTile" })
 
 return InkAwayView

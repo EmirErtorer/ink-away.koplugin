@@ -837,6 +837,24 @@ function InkAwayView:selSetPin(on)
     self:transformSelection(function(op) op.pin = on and true or nil end)
 end
 
+-- The selection's "opacity" or "size" as a slider shows it: that of its first piece
+-- that has one, and what sets it for all.
+function InkAwayView:selectionValue(what)
+    local first
+    for _i, op in ipairs(self:selectionOps()) do
+        if (what == "size" and (op.kind == "ink" or op.kind == "shape")) or (what == "opacity" and styled(op)) then
+            first = op; break
+        end
+    end
+    if what == "size" then
+        return { label = _("Size"), value = math.floor((first and first.width or 4) + 0.5), min = 1, max = 60, step = 1,
+            format = function(v) return string.format("%d px", v) end, unit = "px",
+            on_set = function(v) self:selSetSize(v) end }
+    end
+    return { label = _("Opacity"), value = math.floor(((first and first.alpha) or 255) / 255 * 100 + 0.5),
+        min = 0, max = 100, step = 1, on_set = function(v) self:selSetOpacity(v) end }
+end
+
 -- Open the selection's menu beside it. `panel` shows the colour, opacity or
 -- size controls in its place.
 function InkAwayView:openSelectionMenu(panel)
@@ -848,6 +866,13 @@ function InkAwayView:openSelectionMenu(panel)
     local content_w = math.floor(math.min(Screen:getWidth(), Screen:getHeight()) * 0.62)
     local menu
     local function again(p) self:openSelectionMenu(p) end
+    -- the slider of "opacity" or "size" (KOReader's number window over the menu in its theme)
+    local function value(p)
+        if not Skin.stock() then return again(p) end
+        local o = self:selectionValue(p)
+        o.title, o.on_done = o.label, o.on_set
+        self:askNumber(o)
+    end
     -- a button of a row: made once the row knows how many share its width
     local function act(label, fn, dark)
         return { act = true, label = label, fn = fn, dark = dark }
@@ -897,31 +922,17 @@ function InkAwayView:openSelectionMenu(panel)
             end
             add(self:outlinePicker(current, content_w, function(v)
                     self:selSetDash((v ~= "solid") and v or nil); again("outline")
-                end))
+                end, true))
         elseif panel == "opacity" or panel == "size" then
-            local first
-            for _, op in ipairs(self:selectionOps()) do
-                if (panel == "size" and (op.kind == "ink" or op.kind == "shape")) or (panel == "opacity" and styled(op)) then
-                    first = op; break
-                end
-            end
-            if panel == "size" then
-                add(SliderRow:new{ label = _("Size"), value = math.floor((first and first.width or 4) + 0.5),
-                    min = 1, max = 60, width = content_w, parent = m,
-                    format = function(v) return string.format("%d px", v) end, unit = "px",
-                    on_set = function(v) self:selSetSize(v) end })
-            else
-                add(SliderRow:new{ label = _("Opacity"),
-                    value = math.floor(((first and first.alpha) or 255) / 255 * 100 + 0.5),
-                    width = content_w, parent = m,
-                    on_set = function(v) self:selSetOpacity(v) end })
-            end
+            local o = self:selectionValue(panel)
+            o.width, o.parent = content_w, m
+            add(SliderRow:new(o))
         else
             if self._card_pending then
                 -- (a card is being made: its question was taken, this can be its answer)
                 local half = math.floor((content_w - gap) / 2)
                 add(row({ self:actionButton(_("Use as the answer"), half, function() self:cardsUseSelectionAsAnswer() end,
-                              true, "small", "cards"),
+                              "main", "small", "cards"),
                           self:actionButton(_("Cancel card"), half, function()
                               self._card_pending = nil; again() end, false, "small") }))
             elseif not self.reader_mode then
@@ -933,7 +944,7 @@ function InkAwayView:openSelectionMenu(panel)
             end
             if self:selectionHasWriting() then
                 add(self:actionButton(_("Convert to text"), content_w, function()
-                    self:closeSelectionMenu(); self:convertSelectionToText() end, true, "small"))
+                    self:closeSelectionMenu(); self:convertSelectionToText() end, "main", "small"))
             end
             if k.n == 1 and k.text == 1 then   -- a text box alone: its words and their look
                 add(row({ act(_("Edit"), function() self:selEditText(false) end),
@@ -952,8 +963,8 @@ function InkAwayView:openSelectionMenu(panel)
             end
             if stylable then
                 local style = { act(_("Colour"), function() again("colour") end),
-                                act(_("Opacity"), function() again("opacity") end) }
-                if k.ink + k.shape > 0 then style[#style + 1] = act(_("Size"), function() again("size") end) end
+                                act(_("Opacity"), function() value("opacity") end) }
+                if k.ink + k.shape > 0 then style[#style + 1] = act(_("Size"), function() value("size") end) end
                 add(row(style))
             end
             -- (Outline shares a row with the link button where there is one, as
@@ -980,7 +991,7 @@ function InkAwayView:openSelectionMenu(panel)
                 local pinned = self:selectionPinned()
                 add(self:actionButton(pinned and _("Let it follow the text") or _("Pin to this page"), content_w, function()
                     self:selSetPin(not pinned); again()
-                end, pinned, "small"))
+                end, pinned and "main", "small"))
             end
             if self:canMakeRoom() then
                 add(self:actionButton(_("Make room"), content_w, function()
@@ -994,9 +1005,9 @@ function InkAwayView:openSelectionMenu(panel)
             add(row({ act(_("To front"), function() self:selToFront(); again() end),
                       act(_("To back"), function() self:selToBack(); again() end) }))
             add(row({ act("\u{2715} " .. _("Delete"), function() self:closeSelectionMenu(); self:selDelete() end),
-                      act(_("Done"), function() self:dropSelection() end, true) }))
+                      act(_("Done"), function() self:dropSelection() end, "main") }))
         end
-        if panel then add(row({ act(_("Back"), function() again() end, true) })) end
+        if panel then add(row({ act(_("Back"), function() again() end, "main") })) end
         return content
     end
     menu = IconMenu:new{

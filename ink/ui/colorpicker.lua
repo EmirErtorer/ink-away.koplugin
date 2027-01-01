@@ -62,14 +62,19 @@ local ColorPicker = InputContainer:extend{
     color = nil,     -- initial {r,g,b}
     on_pick = nil,   -- function(rgb) apply the colour
     on_save = nil,   -- function(rgb) save the colour, then apply; no Save button without it
+    numbers_w = Screen:scaleBySize(120),   -- kept for the colour's numbers, beside its preview
     modal = true,
     stop_events_propagation = true,
 }
 
-function ColorPicker:init()
+-- Start on the colour it was given.
+function ColorPicker:setColour()
     local c = self.color or { 0xD0, 0x00, 0x00 }
     self.h, self.s, self.v = rgb2hsv(c[1], c[2], c[3])
+end
 
+function ColorPicker:init()
+    self:setColour()
     local sw, sh = Screen:getWidth(), Screen:getHeight()
     self.pad = Screen:scaleBySize(16)
     self.title_h = Screen:scaleBySize(38)
@@ -199,20 +204,10 @@ local function fillColor(bb, x, y, w, h, r, g, b)
     Paint.fillRect(bb, x, y, w, h, Blitbuffer.ColorRGB32(r, g, b, 0xFF), true)
 end
 
-function ColorPicker:paintTo(bb, x, y)
-    local bx, by = self.box_x + x, self.box_y + y
-    bb:paintRect(bx, by, self.box_w, self.box_h, WHITE)
-    bb:paintBorder(bx, by, self.box_w, self.box_h, Size.border.window or 2, BLACK)
-
-    local title = TextWidget:new{ text = self.title or _("Custom colour"), face = Font:getFace("tfont", 20),
-        fgcolor = BLACK }
-    title:paintTo(bb, bx + self.pad, by + floor((self.title_h - title:getSize().h) / 2))
-    title:free()
-
-    -- the wheel and its selection marker
+-- Paint the wheel, the brightness slider and the preview of the colour with its numbers.
+function ColorPicker:paintColours(bb, x, y)
     local wx, wy, D = self:wheelRect()
-    wx, wy = wx + x, wy + y
-    bb:blitFrom(self.wheel_bb, wx, wy, 0, 0, D, D)
+    bb:blitFrom(self.wheel_bb, wx + x, wy + y, 0, 0, D, D)
 
     -- brightness slider: a gradient from black to the full colour
     local sx, cy, sw = self:sliderRect()
@@ -227,13 +222,52 @@ function ColorPicker:paintTo(bb, x, y)
     local pr = self:previewRect()
     local px, py = pr.x + x, pr.y + y
     local r, g, b = self:selectedRGB()
-    local sww = pr.w - Screen:scaleBySize(120)
+    local sww = pr.w - self.numbers_w
     fillColor(bb, px, py, sww, pr.h, r, g, b)
     bb:paintBorder(px, py, sww, pr.h, 1, BLACK)
     local txt = TextWidget:new{ text = string.format("R %d  G %d  B %d", r, g, b),
         face = Font:getFace("cfont", 16), fgcolor = BLACK }
     txt:paintTo(bb, px + sww + Screen:scaleBySize(8), py + floor((pr.h - txt:getSize().h) / 2))
     txt:free()
+end
+
+-- Keep the colours as they are where the screen or the panel is turned over for dark
+-- (see ink/ui/theme.lua), and paint the wheel's selection marker and the slider's
+-- knob over them; `dark`: the panel was turned over here.
+function ColorPicker:paintMarks(bb, x, y, dark)
+    local wx, wy, D = self:wheelRect()
+    wx, wy = wx + x, wy + y
+    local sx, cy, sw = self:sliderRect()
+    sx, cy = sx + x, cy + y
+    local th = Screen:scaleBySize(10)
+    if Theme.keepInverted() then
+        local pr = self:previewRect()
+        Theme.invertRounded(bb, wx, wy, D, D, floor(D / 2))
+        bb:invertRect(sx, cy - floor(th / 2), sw, th)
+        bb:invertRect(pr.x + x + 1, pr.y + y + 1, pr.w - self.numbers_w - 2, pr.h - 2)
+    end
+    local R = D / 2
+    local mx = wx + R + cos(self.h * 2 * pi) * self.s * R
+    local my = wy + R + sin(self.h * 2 * pi) * self.s * R
+    local mr = Screen:scaleBySize(7)
+    bb:paintBorder(floor(mx - mr), floor(my - mr), mr * 2, mr * 2, 2, BLACK)
+    bb:paintBorder(floor(mx - mr) + 2, floor(my - mr) + 2, mr * 2 - 4, mr * 2 - 4, 1, WHITE)
+    local kx = sx + floor(self.v * (sw - 1))
+    bb:paintBorder(kx - Screen:scaleBySize(4), cy - floor(th / 2) - 3, Screen:scaleBySize(8), th + 6, 2,
+        dark and WHITE or BLACK)
+end
+
+function ColorPicker:paintTo(bb, x, y)
+    local bx, by = self.box_x + x, self.box_y + y
+    bb:paintRect(bx, by, self.box_w, self.box_h, WHITE)
+    bb:paintBorder(bx, by, self.box_w, self.box_h, Size.border.window or 2, BLACK)
+
+    local title = TextWidget:new{ text = self.title or _("Custom colour"), face = Font:getFace("tfont", 20),
+        fgcolor = BLACK }
+    title:paintTo(bb, bx + self.pad, by + floor((self.title_h - title:getSize().h) / 2))
+    title:free()
+
+    self:paintColours(bb, x, y)
 
     -- buttons
     for _, e in ipairs(self:buttons()) do
@@ -248,22 +282,7 @@ function ColorPicker:paintTo(bb, x, y)
     -- dark (see ink/ui/theme.lua): the panel inverted, the colours kept
     local dark = Theme.invert()
     if dark then bb:invertRect(bx, by, self.box_w, self.box_h) end
-    if Theme.keepInverted() then
-        Theme.invertRounded(bb, wx, wy, D, D, floor(D / 2))
-        bb:invertRect(sx, cy - floor(th / 2), sw, th)
-        bb:invertRect(px + 1, py + 1, sww - 2, pr.h - 2)
-    end
-
-    -- the wheel's selection marker and the slider's knob, over the colours
-    local R = D / 2
-    local mx = wx + R + cos(self.h * 2 * pi) * self.s * R
-    local my = wy + R + sin(self.h * 2 * pi) * self.s * R
-    local mr = Screen:scaleBySize(7)
-    bb:paintBorder(floor(mx - mr), floor(my - mr), mr * 2, mr * 2, 2, BLACK)
-    bb:paintBorder(floor(mx - mr) + 2, floor(my - mr) + 2, mr * 2 - 4, mr * 2 - 4, 1, WHITE)
-    local kx = sx + floor(self.v * (sw - 1))
-    bb:paintBorder(kx - Screen:scaleBySize(4), cy - floor(th / 2) - 3, Screen:scaleBySize(8), th + 6, 2,
-        dark and WHITE or BLACK)
+    self:paintMarks(bb, x, y, dark)
 end
 
 function ColorPicker:refresh()
@@ -331,6 +350,8 @@ end
 ColorPicker.hsv2rgb = hsv2rgb
 
 -- What another theme draws its own way.
-require("ink/ui/skin").variants(ColorPicker, "ink/ui/cyber/windows", { "paintTo" }, "ColorPicker")
+local Skin = require("ink/ui/skin")
+Skin.variants(ColorPicker, "ink/ui/cyber/windows", { "paintTo" }, "ColorPicker")
+Skin.stockVariants(ColorPicker, "ink/ui/stock/colorwheel", { "new" })
 
 return ColorPicker

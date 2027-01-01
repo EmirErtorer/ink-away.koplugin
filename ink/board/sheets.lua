@@ -692,7 +692,7 @@ function BoardView:openHighlights()
             for i, p in ipairs(list) do if picked[i] then out[#out + 1] = p end end
             close()
             self:addPassages(out)
-        end, n > 0, nil, "board"))
+        end, n > 0 and "main", nil, "board"))
         return g
     end)
 end
