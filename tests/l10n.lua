@@ -414,6 +414,8 @@ do
         ["ink/penset.lua"] = true,
         ["ink/ui/brushmaker.lua"] = true,
         ["ink/ui/cyber/windows.lua"] = true,   -- (the brush maker's fields)
+        ["ink/ui/stock/brushmaker.lua"] = true,   -- (the fields of ink/ui/brushmaker.lua)
+        ["ink/ui/stock/guide.lua"] = true,   -- (the guide's own texts, as in ink/view/guide.lua)
         ["ink/view/gestures.lua"] = true,
         ["ink/view/guide.lua"] = true,
         ["ink/view/input.lua"] = true,

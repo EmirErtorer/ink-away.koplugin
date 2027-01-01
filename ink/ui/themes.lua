@@ -14,7 +14,7 @@ local Color = require("ink/ui/cyber/color")
 local Themes = {}
 
 -- The themes, in the order they are offered.
-Themes.LIST = { "classic", "cyber", "solar", "comic" }
+Themes.LIST = { "classic", "koreader", "cyber", "solar", "comic" }
 
 -- A palette from its colours in the order of the roles.
 local function pal(bg, ink, muted, line, soft, accent, accent2)

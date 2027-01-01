@@ -25,6 +25,7 @@ local Accent = require("ink/accent")
 local InkGeom = require("ink/geom")
 local Paint = require("ink/paint")
 local Palette = require("ink/palette")
+local Skin = require("ink/ui/skin")
 local Text = require("ink/text")
 local Turn = require("ink/turn")
 
@@ -90,7 +91,7 @@ function InkAwayView:openTextFont(on_done)
             preview_font = path,
             callback = function() pick(path) end }
     end
-    if require("ink/ui/skin").themed() then   -- (that theme's own list)
+    if Skin.themed() then   -- (that theme's own list)
         local list = {}
         for i, it in ipairs(items) do
             local name = it.text:gsub("^\u{2713} ", "")
@@ -105,6 +106,16 @@ function InkAwayView:openTextFont(on_done)
     local area = { x = v.area_x, y = v.area_y, w = v.area_w, h = v.area_h }
     local FontMenu = require("ink/ui/fontmenu")
     local menu
+    if Skin.stock() then   -- (as KOReader's own lists: the whole screen, plain, gone once one is picked)
+        for _i, it in ipairs(items) do
+            local use = it.callback
+            it.callback = function() UIManager:close(menu); self:uncovered(); use() end
+        end
+        menu = FontMenu:new{ modal = true, title = _("Note font"), item_table = items, is_popout = false,
+            is_borderless = true, width = Screen:getWidth(), height = Screen:getHeight(),
+            close_callback = function() UIManager:close(menu); self:uncovered() end }
+        return UIManager:show(menu)
+    end
     menu = FontMenu:new{
         modal = self.modal,
         title = _("Note font"),
@@ -714,6 +725,7 @@ function InkAwayView:openTextFormatMenu()
                     saved and function() self:textForgetColour("mark", rgb); again() end or nil, swh)
             end
             markTile({ 255, 255, 255 }, nil)   -- none
+            if Skin.stock() then list[1].text = _("Off") end
             if colour then
                 markTile(Palette.HIGHLIGHTS[1].rgb, true)   -- the default: also how older highlights show
                 for i = 2, #Palette.HIGHLIGHTS do
@@ -928,5 +940,8 @@ function InkAwayView:textHoldAt(pos)
     self:showClipBubble(pos.x, pos.y)
     return true
 end
+
+-- What the KOReader theme draws its own way.
+require("ink/ui/skin").stockVariants(InkAwayView, "ink/ui/stock/chrome", { "clipBubbleWidget" })
 
 return InkAwayView

@@ -231,6 +231,74 @@ end
 -- The sheet
 ------------------------------------------------------------------------------
 
+-- Is this saved pen offered here? The smudge needs the page under the ink, which a
+-- book's ink does not keep, so over a book its saved pens are left out.
+function InkAwayView:penOffered(p) return not (self.reader_mode and p.style == "smudge") end
+
+-- The saved pens drawn as tiles, the one in hand framed, and + after them (always
+-- there: with the case full it says how to make room rather than vanish). `o` has
+-- take(i), hold(i) and add().
+function InkAwayView:savedPens(content_w, gap, o)
+    local case, zoom = self:penset(), self:penZoom()
+    local per = (content_w >= Screen:scaleBySize(7 * 52)) and 7 or 6
+    local fw = math.floor((content_w - (per - 1) * gap) / per)
+    local fh = Screen:scaleBySize(34)
+    local inner = fw - Screen:scaleBySize(6)
+    local favs = {}
+    for i, p in ipairs(case.favs) do
+        if self:penOffered(p) then
+            -- thin enough to read as a stroke: the strip below shows the real size
+            local bb = self:cachedPenSample(p, inner, fh, math.min(p.width * zoom, math.floor(fh * 0.4)))
+            favs[#favs + 1] = frame(self:imageTile(bb, inner, fh, function() o.take(i) end, function() o.hold(i) end),
+                case.sel == i)
+        end
+    end
+    favs[#favs + 1] = frame(Button:new{ text = "+", text_font_size = 20, text_font_bold = true,
+        width = inner, height = fh, bordersize = 0, radius = Screen:scaleBySize(10),
+        background = TILE_BG, margin = 0, padding = 0, show_parent = self, callback = o.add }, false)
+    return rows(favs, per, gap)
+end
+
+-- The pen in hand, its real size on screen, and its kind: a tap runs choose().
+-- Also gives the function that shows it again after a change.
+function InkAwayView:penInHand(menu, content_w, gap, choose)
+    local case, zoom = self:penset(), self:penZoom()
+    local name_w = math.floor(content_w * 0.34)
+    local strip_w = content_w - name_w - gap - 2 * Screen:scaleBySize(3)
+    local strip = Strip:new{ w = strip_w, h = Screen:scaleBySize(46), on_tap = choose }
+    local function preview()
+        -- at its real size on screen; a pen too wide for the strip is shown
+        -- smaller (with a note), so it never fills it edge to edge
+        local real = math.max(1, case.cur.width * zoom)
+        local fit = math.max(1, math.floor(strip.h * 0.55))
+        local shown = math.min(real, fit)
+        strip.note = shown < real and string.format(_("shown at %d%%"), math.floor(shown / real * 100 + 0.5)) or nil
+        strip:setImage(PenSample.render(case.cur, strip.w, strip.h, shown, self:colorScreen(),
+            Theme.nightPreview() and self:colorScreen()))
+    end
+    preview()
+    self._pen_strip = strip
+    local label = Penset.display(case.cur, _)
+    return HorizontalGroup:new{ align = "center",
+        FrameContainer:new{ bordersize = Screen:scaleBySize(1), color = HAIRLINE, radius = Screen:scaleBySize(10),
+            padding = Screen:scaleBySize(2), margin = 0, background = WHITE, strip },
+        HorizontalSpan:new{ width = gap },
+        self:actionButton(label .. "  \u{203A}", name_w, choose) }, function()
+            preview()
+            if strip.dimen then UIManager:setDirty(menu, "fast", strip.dimen) end
+        end
+end
+
+-- A kind of pen to choose: `pen` drawn on a tile w wide, `label` under it.
+function InkAwayView:penKindTile(pen, label, w, selected, cb, hold_cb)
+    local h, inner = Screen:scaleBySize(34), w - Screen:scaleBySize(6)
+    local bb = self:cachedPenSample(pen, inner, h, math.min(pen.width, math.floor(h * 0.45)))
+    return VerticalGroup:new{ align = "center", frame(self:imageTile(bb, inner, h, cb, hold_cb), selected), caption(label, w) }
+end
+
+-- The kinds of a group, laid out.
+function InkAwayView:penKindRows(tiles, per, gap) return rows(tiles, per, gap) end
+
 -- The Pen sheet, kept small: your saved pens; the pen in hand drawn at its real
 -- size with its name (a tap there chooses another kind of pen); its size and
 -- opacity; one row of colours; and the pressure switch for pens that use it.
@@ -244,7 +312,6 @@ function InkAwayView:openPenSettings()
     local build = function(menu)
         local case = self:penset()
         local cur = case.cur
-        local zoom = self:penZoom()
         local pxmm = self:pxPerMM()
         local smudge = cur.style == "smudge"
         local content = VerticalGroup:new{ align = "left" }
@@ -255,70 +322,24 @@ function InkAwayView:openPenSettings()
 
         -- Your pens, at their real size and colour: a tap takes one up, a hold
         -- moves, copies or removes it, + makes a new one
-        local per = (content_w >= Screen:scaleBySize(7 * 52)) and 7 or 6
-        local fw = math.floor((content_w - (per - 1) * gap) / per)
-        local fh = Screen:scaleBySize(34)
-        local inner = fw - Screen:scaleBySize(6)
-        local favs = {}
-        for i, p in ipairs(case.favs) do
-          -- the smudge needs the page under the ink, which a book's ink does not
-          -- keep, so over a book its saved pens are left out
-          if not (self.reader_mode and p.style == "smudge") then
-            -- thin enough to read as a stroke: the strip below shows the real size
-            local bb = self:cachedPenSample(p, inner, fh, math.min(p.width * zoom, math.floor(fh * 0.4)))
-            favs[#favs + 1] = frame(self:imageTile(bb, inner, fh,
-                function() self:selectPen(i); again() end,
-                function() self:editSavedPen(i) end), case.sel == i)
-          end
-        end
-        -- + is always there, after the last pen; with the case full it says how
-        -- to make room rather than vanish
-        favs[#favs + 1] = frame(Button:new{ text = "+", text_font_size = 20, text_font_bold = true,
-            width = inner, height = fh, bordersize = 0, radius = Screen:scaleBySize(10),
-            background = TILE_BG, margin = 0, padding = 0, show_parent = self,
-            callback = function()
+        add(self:savedPens(content_w, gap, { take = function(i) self:selectPen(i); again() end,
+            hold = function(i) self:editSavedPen(i) end,
+            add = function()
                 if #case.favs >= Penset.FAV_CAP then
                     self:tell(string.format(
                         _("You have %d pens, as many as the menu holds. Hold one and Remove it to make room."), Penset.FAV_CAP))
                     return
                 end
                 closeSelf(); self:openPenTypes(true)
-            end }, false)
-        add(rows(favs, per, gap))
+            end }))
         if not case.sel then
             add(vspan(4))
             add(self:sheetHint(_("The pen in hand is not one of your pens: + keeps it as a new one."), content_w))
         end
         add(vspan(12))
 
-        -- the pen in hand, its real size on screen, and its kind: tap to change
-        local name_w = math.floor(content_w * 0.34)
-        local strip_w = content_w - name_w - gap - 2 * Screen:scaleBySize(3)
-        local strip_h = Screen:scaleBySize(46)
-        local strip = Strip:new{ w = strip_w, h = strip_h,
-            on_tap = function() closeSelf(); self:openPenTypes() end }
-        local function preview()
-            -- at its real size on screen; a pen too wide for the strip is shown
-            -- smaller (with a note), so it never fills it edge to edge
-            local real = math.max(1, case.cur.width * zoom)
-            local fit = math.max(1, math.floor(strip.h * 0.55))
-            local shown = math.min(real, fit)
-            strip.note = shown < real and string.format(_("shown at %d%%"), math.floor(shown / real * 100 + 0.5)) or nil
-            strip:setImage(PenSample.render(case.cur, strip.w, strip.h, shown, self:colorScreen(),
-                Theme.nightPreview() and self:colorScreen()))
-        end
-        preview()
-        self._pen_strip = strip
-        local label = Penset.display(cur, _)
-        add(HorizontalGroup:new{ align = "center",
-            FrameContainer:new{ bordersize = Screen:scaleBySize(1), color = HAIRLINE, radius = Screen:scaleBySize(10),
-                padding = Screen:scaleBySize(2), margin = 0, background = WHITE, strip },
-            HorizontalSpan:new{ width = gap },
-            self:actionButton(label .. "  \u{203A}", name_w, function() closeSelf(); self:openPenTypes() end) })
-        local function showPreview()
-            preview()
-            if strip.dimen then UIManager:setDirty(menu, "fast", strip.dimen) end
-        end
+        local hand, showPreview = self:penInHand(menu, content_w, gap, function() closeSelf(); self:openPenTypes() end)
+        add(hand)
 
         add(vspan(10))
         add(SliderRow:new{ label = _("Size"), value = cur.width, min = 1, max = Penset.maxWidth(cur.style),
@@ -382,38 +403,31 @@ function InkAwayView:openPenTypes(adding)
         end
         local cols = 5
         local kw = math.floor((content_w - (cols - 1) * gap) / cols)
-        local kh = Screen:scaleBySize(34)
         local function kindTile(style, label, hold_cb)
             local p = case.types[style] or Penset.default(style, case.opts)
-            local shown = { style = style, width = p.width, alpha = p.alpha, color = p.color }
-            local bb = self:cachedPenSample(shown, kw - Screen:scaleBySize(6), kh,
-                math.min(p.width, math.floor(kh * 0.45)))
-            local tile = frame(self:imageTile(bb, kw - Screen:scaleBySize(6), kh,
-                function()
+            return self:penKindTile({ style = style, width = p.width, alpha = p.alpha, color = p.color }, label, kw,
+                not adding and cur.style == style, function()
                     closeSelf()
                     if adding then self:addPen(style) else self:setPenKind(style) end
                     self:openPenSettings()
-                end, hold_cb),
-                not adding and cur.style == style)
-            return VerticalGroup:new{ align = "center", tile, caption(label, kw) }
+                end, hold_cb)
         end
         for _i, g in ipairs(Penset.GROUPS) do
             add(vspan(10))
-            add(self:sheetLabel(_(g.label)))
+            add(self:sheetLabel(_(g.label), nil, true))
             add(vspan(6))
             local tiles = {}
             for _j, style in ipairs(g.types) do
-                -- the smudge needs the page under the ink, which a book's ink does not keep
-                if not (self.reader_mode and style == "smudge") then
+                if self:penOffered({ style = style }) then
                     tiles[#tiles + 1] = kindTile(style, _(Penset.LABELS[style]))
                 end
             end
-            add(rows(tiles, cols, gap))
+            add(self:penKindRows(tiles, cols, gap))
         end
         local mine = Brushes.userList(function(k) return self:getSetting(k) end)
         if #mine > 0 then
             add(vspan(10))
-            add(self:sheetLabel(_("Your brushes")))
+            add(self:sheetLabel(_("Your brushes"), nil, true))
             add(vspan(6))
             local tiles = {}
             for _i, b in ipairs(mine) do
@@ -422,7 +436,7 @@ function InkAwayView:openPenTypes(adding)
                     tiles[#tiles + 1] = kindTile(key, b.name, function() self:confirmDeleteBrush(key, b.name) end)
                 end
             end
-            add(rows(tiles, cols, gap))
+            add(self:penKindRows(tiles, cols, gap))
         end
         if #mine < PEN_CUSTOM_CAP then
             add(vspan(14))
@@ -631,6 +645,8 @@ function InkAwayView:openPenInput()
 end
 
 -- What another theme draws its own way.
-require("ink/ui/skin").variants(InkAwayView, "ink/ui/cyber/chrome", { "paintPenMark" })
+local Skin = require("ink/ui/skin")
+Skin.variants(InkAwayView, "ink/ui/cyber/chrome", { "paintPenMark" })
+Skin.stockVariants(InkAwayView, "ink/ui/stock/pens", { "savedPens", "penInHand", "penKindTile", "penKindRows" })
 
 return InkAwayView

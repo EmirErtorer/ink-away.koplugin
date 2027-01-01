@@ -116,12 +116,14 @@ end
 -- hangs from the toolbar unless opts.bottom_y pins its bottom edge there, or
 -- from the top always with opts.top (clear of the keyboard); opts.on_close runs
 -- when a tap outside it or Back closes it, opts.on_closed however it closes;
--- with opts.keep_open a tap outside leaves it open.
+-- with opts.keep_open a tap outside leaves it open. (opts.away: it is put there to
+-- leave what it is about in sight, so the KOReader theme does too.)
 function InkAwayView:showSheet(field, build, opts)
     opts = opts or {}
     -- every field a sheet was shown in, so closing the view closes them all
     self._sheet_fields = self._sheet_fields or {}
     self._sheet_fields[field] = true
+    if Skin.stock() then return require("ink/ui/stock/open").sheet(self, field, build, opts) end
     local bottom_y = not opts.top and (opts.bottom_y or self:sheetBottomY()) or nil
     self[field] = IconMenu:new{ build = build, flash = not self:colourPanel(),
         -- (at the top over a book whose toolbar is along the bottom: from the very top)
@@ -844,11 +846,16 @@ function InkAwayView:showNotice(text, timeout)
     end
 end
 
--- What another theme draws its own way.
+-- What the KOReader theme shows in KOReader's own windows, and
+-- what another theme draws its own way.
 Skin.variants(InkAwayView, "ink/ui/cyber/sheets", { "swatchRowFor", "accentButton", "tileIcon", "makeTile", "actionTile",
     "paperTile", "sheetTitle", "sheetLabel", "labelledRow", "outlinePicker", "sheetHint", "actionButton", "listRow",
     "navRow", "pagerRow",
     "segmentedRow", "tabBar", "colourTileButton", "swatchTile", "wheelTile", "emptySlot", "brushWaveTile", "renderBrushWave",
     "showNotice" })
+Skin.stockVariants(InkAwayView, "ink/ui/stock/sheets", { "setButtonLabel", "swatchRowFor", "accentButton", "tileIcon", "makeTile",
+    "actionTile", "paperTile", "sheetTitle", "sheetLabel", "labelledRow", "outlinePicker", "sheetHint", "actionButton",
+    "listRow", "navRow", "listRowsFit", "pagerRow", "openActionSheet", "segmentedRow", "tabBar", "colourTileButton",
+    "swatchTile", "wheelTile", "emptySlot", "brushWaveTile", "showNotice" })
 
 return InkAwayView

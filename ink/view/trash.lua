@@ -252,4 +252,7 @@ function InkAwayView:confirmForget(it, title)
         on_cancel = function() self:openTrash() end }
 end
 
+-- The KOReader theme has the trash in KOReader's own list.
+require("ink/ui/skin").stockVariants(InkAwayView, "ink/ui/stock/lists", { "openTrash" })
+
 return InkAwayView

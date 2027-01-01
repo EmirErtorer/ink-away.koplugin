@@ -28,6 +28,7 @@ local Library = require("ink/library")
 local Notebook = require("ink/notebook")
 local Palette = require("ink/palette")
 local Project = require("ink/project")
+local Skin = require("ink/ui/skin")
 local Storage = require("ink/storage")
 local Theme = require("ink/ui/theme")
 local ThumbGrid = require("ink/ui/thumbgrid")
@@ -141,7 +142,8 @@ function InkAwayView:openLibrary(dir, over_grid)
     local start = 1
     local items = self:libraryItems(dir)
     for i, it in ipairs(items) do if it.selected then start = i end end
-    self._library = ThumbGrid:new{
+    local grid
+    local o = {
         title = self:libraryTitle(dir),
         items = items,
         start = start,
@@ -169,22 +171,25 @@ function InkAwayView:openLibrary(dir, over_grid)
         end,
         on_pick = function(it) self:libraryPick(it) end,
         on_hold = function(it) self:libraryItemMenu(it) end,
+        on_close = function()
+            if self._library == grid then self._library = nil end
+            -- its Close (or Back) leaves Ink Away: back to the book or the file browser
+            -- it was opened from, as the canvas's own close does
+            local leave = grid.closed_by_button
+            if leave then UIManager:nextTick(function() self:exitCanvas() end) end
+        end,
     }
-    local grid = self._library
-    grid.on_close = function()
-        if self._library == grid then self._library = nil end
-        -- its Close (or Back) leaves Ink Away: back to the book or the file browser
-        -- it was opened from, as the canvas's own close does
-        local leave = grid.closed_by_button
-        if leave then UIManager:nextTick(function() self:exitCanvas() end) end
-    end
-    UIManager:show(self._library)
+    if Skin.stock() then require("ink/ui/stock/library").dress(self, o) end
+    grid = ThumbGrid:new(o)
+    self._library = grid
+    UIManager:show(grid)
 end
 
 -- Show folder `dir` in the open library.
 function InkAwayView:libraryGo(dir)
     local lib = self._library
     if not lib then return self:openLibrary(dir) end
+    lib.came_from = self._lib_dir   -- (the KOReader theme shows the folder left)
     self._lib_dir = dir
     for _i, act in ipairs(lib.actions or {}) do   -- (Cards: named outside Flashcards)
         if act.icon == self:iconPath("cards") then act.labelled = not self:inDeckFolder(dir) end
@@ -296,6 +301,8 @@ function InkAwayView:libraryMenu()
             add(self:sheetHint(hint, content_w))
         end
         add(self:sheetTitle(self:libraryTitle(self._lib_dir or self:libraryDir()), content_w, _("Close"), closeSelf))
+        local stock = Skin.stock() and require("ink/ui/stock/library")
+        if stock then stock.menuTop(self, add, content_w, closeSelf) end
         option(_("Phone or computer (Wi-Fi)\u{2026}"),
             _("Send your notebooks and drawings to a phone or computer, or add PDFs and pictures from one, with a QR code."),
             function() self:openSend() end, true, "qr")
@@ -318,17 +325,23 @@ function InkAwayView:libraryMenu()
                 self:refreshLibrary()
                 self:rebuildSheet(field)
             end))
-        add(VerticalSpan:new{ width = S(16) })
-        add(self:sheetLabel(_("Notebooks and drawings show"), true))
-        add(VerticalSpan:new{ width = S(6) })
-        add(self:segmentedRow({ { true, _("Covers and frames") }, { false, _("Their pages") } },
-            self:libraryCovers(), content_w, function(v)
-                self:setSetting(COVERS_SETTING, v)
-                self:refreshLibrary()
-                self:rebuildSheet(field)
-            end))
-        add(VerticalSpan:new{ width = S(4) })
-        add(self:sheetHint(_("Hold a notebook to choose its cover, or a drawing to put it in a frame."), content_w))
+        if stock then
+            add(stock.coversSwitch(self, menu, content_w, function() self:refreshLibrary(); self:rebuildSheet(field) end))
+            add(stock.coversHint(self, content_w))
+        end
+        if not stock or stock.covers(self) then
+            add(VerticalSpan:new{ width = S(16) })
+            add(self:sheetLabel(_("Notebooks and drawings show"), true))
+            add(VerticalSpan:new{ width = S(6) })
+            add(self:segmentedRow({ { true, _("Covers and frames") }, { false, _("Their pages") } },
+                self:libraryCovers(), content_w, function(v)
+                    self:setSetting(COVERS_SETTING, v)
+                    self:refreshLibrary()
+                    self:rebuildSheet(field)
+                end))
+            add(VerticalSpan:new{ width = S(4) })
+            add(self:sheetHint(_("Hold a notebook to choose its cover, or a drawing to put it in a frame."), content_w))
+        end
         option(_("Trash\u{2026}"), string.format(_("Deleted notebooks, drawings, pictures and folders wait here for %d days."),
             require("ink/trash").KEEP_DAYS), function() self:openTrash() end, nil, "trash")
         return content
@@ -618,6 +631,7 @@ function InkAwayView:chooseLibraryFolder(moving, on_pick)
         items = {},
         folder_icon = self:iconPath("folder"),
         folder_tile = self.folderTile,
+        look = function() return "list" end,   -- (in the KOReader theme)
         flash_open = false,   -- it opens over the library
         close_label = _("Cancel"),
         empty_text = _("No folders here."),
@@ -666,17 +680,21 @@ function InkAwayView:folderLookSheet(it)
     local per_row = 6
     local cell = math.floor((content_w - (per_row - 1) * gap) / per_row)
     local bg = Theme.invert() and 0x00 or 0xFF
-    local function swatch(key)
-        local look = it.look or {}
+    local function pick(key)
+        self:setFolderLook(it, function(l) l.color = key end)
+        self:rebuildSheet("_folder_look")
+    end
+    local function swatch(c)
+        local look, key = it.look or {}, c.key
         local selected = look.color == key
+        if Skin.stock() then
+            return self:swatchTile(c.rgb, selected, cell, function() pick(key) end, function() self:showNotice(c.name) end)
+        end
         local inner = cell - S(8)
         local bb = FolderLook.tile({ color = key, icon = look.icon }, inner - S(6), bg)
         local b = Button:new{ text = "", width = inner, height = inner, bordersize = 0,
             background = Blitbuffer.COLOR_WHITE, radius = S(11), margin = 0, padding = 0,
-            callback = function()
-                self:setFolderLook(it, function(l) l.color = key end)
-                self:rebuildSheet("_folder_look")
-            end, show_parent = self }
+            callback = function() pick(key) end, show_parent = self }
         if bb then
             self:setButtonLabel(b, ImageWidget:new{ image = bb, width = bb:getWidth(), height = bb:getHeight(),
                 image_disposable = false, fgcolor = Blitbuffer.COLOR_BLACK })
@@ -694,7 +712,7 @@ function InkAwayView:folderLookSheet(it)
             local hg = HorizontalGroup:new{ align = "center" }
             for i = 1, per_row do
                 if i > 1 then table.insert(hg, HorizontalSpan:new{ width = gap }) end
-                table.insert(hg, swatch(FolderLook.COLORS[r * per_row + i].key))
+                table.insert(hg, swatch(FolderLook.COLORS[r * per_row + i]))
             end
             add(hg)
             add(VerticalSpan:new{ width = S(8) })
@@ -747,7 +765,7 @@ function InkAwayView:chooseFolderIcon(it)
         close_label = _("Cancel"),
         empty_text = _("No icons found."),
         render = function(ic, w, h)
-            return FolderLook.iconPreview(ic.path, math.floor(math.min(w, h) * 0.7), 0xE6)
+            return FolderLook.iconPreview(ic.path, math.floor(math.min(w, h) * 0.7), Skin.stock() and 0xFF or 0xE6)
         end,
         on_pick = function(ic)
             self:setFolderLook(it, function(l) l.icon = ic.id end)

@@ -13,6 +13,7 @@ local MovableContainer = require("ui/widget/container/movablecontainer")
 local Size = require("ui/size")
 local UIManager = require("ui/uimanager")
 local FrameContainer = require("ink/ui/kit").FrameContainer
+local Skin = require("ink/ui/skin")
 local Theme = require("ink/ui/theme")
 
 local Screen = Device.screen
@@ -100,6 +101,12 @@ end
 -- the widget holding it where it is in a focus layout when tapped. A sheet has
 -- none: nowhere, so the field just takes the tap (its arrows and keys are its own).
 function IconMenu:getFocusableWidgetXY() return nil end
+
+-- (in the KOReader theme a menu is a window of KOReader)
+function IconMenu:new(o)
+    if Skin.stock() then return require("ink/ui/stock/window"):new(o) end
+    return InputContainer.new(self, o)
+end
 
 function IconMenu:init()
     if self.build then self.frame = framed(self); self:fitFrame() end

@@ -32,6 +32,7 @@ local Http = require("ink/share/http")
 local Notebook = require("ink/notebook")
 local Project = require("ink/project")
 local SafeData = require("ink/share/safedata")
+local Skin = require("ink/ui/skin")
 local Storage = require("ink/storage")
 local ToggleRow = require("ink/ui/controls").ToggleRow
 
@@ -449,7 +450,7 @@ function InkAwayView:showArrivals()
         for k = 1, math.min(#list, 4) do
             local a = list[k]
             add(self:actionButton(#list == 1 and _("Open") or string.format(_("Open %s"), a.name), content_w,
-                function() self:openArrived(a) end, k == 1))
+                function() self:openArrived(a) end, k == 1 and "main"))
             add(VerticalSpan:new{ width = S(8) })
         end
         if #list > 4 then
@@ -464,7 +465,8 @@ function InkAwayView:showArrivals()
             parent = self._arrived_dialog,
             callback = function(on) self:setSetting("inkaway_send_ask_open", not on) end })
         add(VerticalSpan:new{ width = S(4) })
-        add(para(_("Either way they stay in Library › Imported. To be asked again, turn on \"Ask to open notebooks that arrive\" in Phone or computer (Wi-Fi)."), 13))
+        local stay = _("Either way they stay in Library › Imported. To be asked again, turn on \"Ask to open notebooks that arrive\" in Phone or computer (Wi-Fi).")
+        add(Skin.stock() and self:sheetHint(stay, content_w) or para(stay, 13))
         return content
     end
     self:showSheet("_arrived_dialog", build)

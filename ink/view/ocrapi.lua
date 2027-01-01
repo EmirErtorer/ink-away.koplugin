@@ -63,7 +63,7 @@ function InkAwayView:addOcrApiRows(add, menu, width)
                     self:setSetting(SETTING, config)
                     self:openTextSettings()
                 end }
-        end, value == "" and missing))
+        end, value == "" and "main" or nil))
     end
 end
 

@@ -719,7 +719,9 @@ function ThumbGrid:onCloseWidget()
     if self.on_close then self.on_close() end
 end
 
--- What another theme draws its own way.
+-- The KOReader theme shows KOReader's own list window instead, and what another
+-- theme draws its own way.
+Skin.stockVariants(ThumbGrid, "ink/ui/stock/grid", { "new" })
 Skin.variants(ThumbGrid, "ink/ui/cyber/thumbgrid", { "thumbRoom", "paintCrumbs", "paintTo" })
 
 return ThumbGrid

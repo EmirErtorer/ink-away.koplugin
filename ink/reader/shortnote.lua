@@ -36,6 +36,7 @@ local Canvas = require("ink/canvas")
 local InkAwayView = require("ink/view")
 local Look = require("ink/cards/look")
 local Place = require("ink/reader/place")
+local Skin = require("ink/ui/skin")
 local Theme = require("ink/ui/theme")
 local VBar = require("ink/reader/vbar")
 
@@ -100,6 +101,9 @@ function ShortNote:sizeLimits()
     return min(widest, S(48) * 6 + S(16)), S(44) + self:gripSize() + S(68), widest
 end
 
+-- How tall it is until it was dragged.
+function ShortNote:usualHeight() return max(floor(self.screen_h * 0.2), S(150)) + self:gripSize() end
+
 -- The size it opens in: the one it was last dragged to (kept as shares of the
 -- screen), else as wide as the text and a little over a fifth of the screen tall.
 function ShortNote:wantedSize()
@@ -108,7 +112,7 @@ function ShortNote:wantedSize()
     local kept = self:getSetting(ShortNote.SIZE)
     if type(kept) ~= "table" then kept = {} end
     local w = tonumber(kept.w) and floor(kept.w * W + 0.5) or widest
-    local h = tonumber(kept.h) and floor(kept.h * H + 0.5) or max(floor(H * 0.2), S(150)) + self:gripSize()
+    local h = tonumber(kept.h) and floor(kept.h * H + 0.5) or self:usualHeight()
     return max(min_w, min(widest, w)), max(min_h, min(floor(H * 0.9), h))
 end
 
@@ -307,7 +311,7 @@ function ShortNote:paintTo(bb, x, y)
     local p = self._outline
     if not p then return end
     -- where it would be, while it is dragged
-    Kit.edge(bb, x + p.x, y + p.y, p.w, p.h, max(2, S(3)), Blitbuffer.COLOR_BLACK, S(12), "mark")
+    Kit.edge(bb, x + p.x, y + p.y, p.w, p.h, max(2, S(3)), Blitbuffer.COLOR_BLACK, Skin.stock() and 0 or S(12), "mark")
 end
 
 -- The grip: a bar in the middle, and a corner at each end.
@@ -547,5 +551,9 @@ function ShortNote:free()
     if self.behind_bb then self.behind_bb:free(); self.behind_bb = nil end
     InkAwayView.free(self)
 end
+
+-- KOReader's title bar and buttons, in its theme.
+Skin.stockVariants(ShortNote, "ink/ui/stock/shortnote", { "sizeLimits", "usualHeight", "layoutPanel",
+    "updateToolbarActive", "paintSurround" })
 
 return ShortNote

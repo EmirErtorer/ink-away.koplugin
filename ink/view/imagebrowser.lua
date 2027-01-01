@@ -145,6 +145,47 @@ function InkAwayView:onImageBrowserClose()
     UIManager:setDirty("all", "ui")   -- repaint the whole screen so nothing lingers
 end
 
+-- What the browser sheet is made of, `content_w` wide: its title, the search button,
+-- the source selector and the two toggles as widgets, and what is said about them.
+function InkAwayView:imageBrowserControls(menu, content_w)
+    local st = self._image_browser or {}
+    local c = {}
+    c.title = self:sheetTitle(_("Browse images"), content_w, _("Done"),
+        function() self:onImageBrowserClose() end)
+    local q_label = (st.query and st.query ~= "") and st.query or _("Search\u{2026}")
+    c.search = self:actionButton("\u{1F50D}  " .. q_label, content_w,
+        function() self:imageBrowserSearchPrompt(false) end)
+    -- Source selector: two keyless catalogues, tap to switch and search again.
+    -- Web search engines need in-page JavaScript, which a plain HTTP client cannot
+    -- run.
+    local SOURCE_LABEL = { openverse = _("Openverse"), commons = _("Wikimedia") }
+    c.source = self:actionButton(
+        string.format(_("Source: %s"), SOURCE_LABEL[st.provider] or _("Openverse")) .. "   \u{21C4}", content_w,
+        function()
+            st.provider = (st.provider == "commons") and "openverse" or "commons"
+            self:setSetting("inkaway_img_source", st.provider)
+            st.page = 1
+            self:imageBrowserFetch()
+        end)
+    c.source_note = _("Wikimedia is faster. Openverse has a wider variety.")
+    c.png = ToggleRow:new{ label = _("Transparent PNG only"), is_on = st.png_only, width = content_w, parent = menu,
+        callback = function(on) st.png_only = on; self:setSetting("inkaway_img_png_only", on); st.page = 1; self:imageBrowserFetch() end }
+    c.png_note = _("Truly transparent pictures are scarce here. Add any image, then switch on Erase pictures in the Eraser settings to wipe its background away.")
+    c.full = ToggleRow:new{ label = _("Full resolution"), is_on = st.full_res, width = content_w, parent = menu,
+        callback = function(on) st.full_res = on; self._img_full_res = on end }
+    -- which catalogue these results came from and the page number
+    local FRIENDLY = { commons = "Wikimedia Commons", openverse = "Openverse" }
+    local parts = {}
+    if #st.results > 0 and st.provider and FRIENDLY[st.provider] then
+        parts[#parts + 1] = string.format(_("via %s"), FRIENDLY[st.provider])
+    end
+    if (st.page and st.page > 1) or st.has_next then
+        parts[#parts + 1] = string.format(_("Page %d"), st.page or 1)
+    end
+    if #parts > 0 then c.caption = table.concat(parts, "   \u{00B7}   ") end
+    return c
+end
+
 -- Build the browser sheet: title, search bar, source selector, the PNG and full
 -- resolution toggles, the thumbnail grid and a Prev/Next footer.
 function InkAwayView:imageBrowserBuild(menu)
@@ -154,30 +195,11 @@ function InkAwayView:imageBrowserBuild(menu)
 
     -- Build and measure the fixed parts first, so the grid gets exactly the height
     -- left and the whole sheet (footer included) fits on any screen.
-    local title = self:sheetTitle(_("Browse images"), content_w, _("Done"),
-        function() self:onImageBrowserClose() end)
-    local q_label = (st.query and st.query ~= "") and st.query or _("Search\u{2026}")
-    local search = self:actionButton("\u{1F50D}  " .. q_label, content_w,
-        function() self:imageBrowserSearchPrompt(false) end)
-    -- Source selector: two keyless catalogues, tap to switch and search again.
-    -- Web search engines need in-page JavaScript, which a plain HTTP client cannot
-    -- run.
-    local SOURCE_LABEL = { openverse = _("Openverse"), commons = _("Wikimedia") }
-    local src = self:actionButton(
-        string.format(_("Source: %s"), SOURCE_LABEL[st.provider] or _("Openverse")) .. "   \u{21C4}", content_w,
-        function()
-            st.provider = (st.provider == "commons") and "openverse" or "commons"
-            self:setSetting("inkaway_img_source", st.provider)
-            st.page = 1
-            self:imageBrowserFetch()
-        end)
-    local tog1 = ToggleRow:new{ label = _("Transparent PNG only"), is_on = st.png_only, width = content_w, parent = menu,
-        callback = function(on) st.png_only = on; self:setSetting("inkaway_img_png_only", on); st.page = 1; self:imageBrowserFetch() end }
-    local tog2 = ToggleRow:new{ label = _("Full resolution"), is_on = st.full_res, width = content_w, parent = menu,
-        callback = function(on) st.full_res = on; self._img_full_res = on end }
+    local c = self:imageBrowserControls(menu, content_w)
+    local title, search, src, tog1, tog2 = c.title, c.search, c.source, c.png, c.full
     -- a small grey hint on how the two sources differ
     local src_hint = TextBoxWidget:new{
-        text = _("Wikimedia is faster. Openverse has a wider variety."),
+        text = c.source_note,
         face = Font:getFace("cfont", 13), width = content_w, alignment = "center", fgcolor = GREY }
     -- a framed tip: transparent PNGs are scarce, so point to erasing backgrounds
     -- with Erase pictures
@@ -190,7 +212,7 @@ function InkAwayView:imageBrowserBuild(menu)
         TextWidget:new{ text = _("Tip"), face = Font:getFace("cfont", 14), bold = true, fgcolor = ACCENT },
         VerticalSpan:new{ width = Screen:scaleBySize(3) },
         TextBoxWidget:new{
-            text = _("Truly transparent pictures are scarce here. Add any image, then switch on Erase pictures in the Eraser settings to wipe its background away."),
+            text = c.png_note,
             face = Font:getFace("cfont", 13), width = tip_text_w, alignment = "left", fgcolor = GREY },
     }
     local tip = FrameContainer:new{
@@ -204,21 +226,8 @@ function InkAwayView:imageBrowserBuild(menu)
         self:actionButton("\u{2039} " .. _("Prev"), btnW, function() self:imageBrowserGo(-1) end),
         HorizontalSpan:new{ width = gap },
         self:actionButton(_("Next") .. " \u{203A}", btnW, function() self:imageBrowserGo(1) end) }
-    -- A caption under the grid: which catalogue these results came from and the
-    -- page number.
-    local FRIENDLY = { commons = "Wikimedia Commons", openverse = "Openverse" }
-    local caption
-    do
-        local parts = {}
-        if #st.results > 0 and st.provider and FRIENDLY[st.provider] then
-            parts[#parts + 1] = string.format(_("via %s"), FRIENDLY[st.provider])
-        end
-        if (st.page and st.page > 1) or st.has_next then
-            parts[#parts + 1] = string.format(_("Page %d"), st.page or 1)
-        end
-        if #parts > 0 then caption = table.concat(parts, "   \u{00B7}   ") end
-    end
-    local page_w = caption and TextWidget:new{ text = caption,
+    -- a caption under the grid
+    local page_w = c.caption and TextWidget:new{ text = c.caption,
         face = Font:getFace("cfont", 13), fgcolor = GREY } or nil
 
     local top_h = title:getSize().h + Screen:scaleBySize(12)
@@ -260,10 +269,10 @@ function InkAwayView:imageBrowserBuild(menu)
         local i = 1
         while i <= n do
             local row = HorizontalGroup:new{ align = "center" }
-            for c = 1, cols do
+            for col = 1, cols do
                 if i <= n then
                     row[#row + 1] = self:imageBrowserCell(st, i, cell_w, cell_h)
-                    if c < cols and i < n then row[#row + 1] = HorizontalSpan:new{ width = gap } end
+                    if col < cols and i < n then row[#row + 1] = HorizontalSpan:new{ width = gap } end
                     i = i + 1
                 end
             end
@@ -278,19 +287,21 @@ function InkAwayView:imageBrowserBuild(menu)
     return content
 end
 
+-- A tap on result `index`: ask to add the image. Guarded: a bad result or a network
+-- hiccup shows a message rather than raising an error through KOReader.
+function InkAwayView:imageBrowserTap(index)
+    local ok, err = xpcall(function() self:imageBrowserAdd(index) end, debug.traceback)
+    if not ok then
+        logger.warn("Ink Away: adding an online image failed: " .. tostring(err))
+        self:tell(_("Something went wrong adding that image. Please try another."))
+    end
+end
+
 -- One grid cell: a rounded tile holding the thumbnail. Tap and long-press both
 -- ask to add the image.
 function InkAwayView:imageBrowserCell(st, index, cell_w, cell_h)
     local TILE = TILE_BG
-    -- guarded: a bad result or a network hiccup shows a message rather than
-    -- raising an error through KOReader
-    local add = function()
-        local ok, err = xpcall(function() self:imageBrowserAdd(index) end, debug.traceback)
-        if not ok then
-            logger.warn("Ink Away: adding an online image failed: " .. tostring(err))
-            self:tell(_("Something went wrong adding that image. Please try another."))
-        end
-    end
+    local add = function() self:imageBrowserTap(index) end
     local b = Button:new{ text = "", width = cell_w, height = cell_h, bordersize = 0,
         radius = Screen:scaleBySize(12), background = TILE, margin = 0, padding = 0,
         callback = add, hold_callback = add, show_parent = self }
@@ -433,5 +444,8 @@ function InkAwayView:imageBrowserDownloadAndInsert(r)
         self:insertImage(path)
     end)
 end
+
+-- The sheet in the KOReader theme.
+require("ink/ui/skin").stockVariants(InkAwayView, "ink/ui/stock/imagebrowser", { "imageBrowserBuild" })
 
 return InkAwayView

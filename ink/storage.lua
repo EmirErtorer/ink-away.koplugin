@@ -134,6 +134,23 @@ function Storage.list(dir)
     return out
 end
 
+-- How many folders and how many files that wanted(name) accepts folder `dir` holds,
+-- without the hidden ones. Such a file is told by its name alone, so a full folder is
+-- counted quickly.
+function Storage.tally(dir, wanted)
+    local folders, files = 0, 0
+    local fs = getLfs()
+    local ok, iter, state = pcall(fs and fs.dir or error, dir)
+    if not ok then return folders, files end
+    for name in iter, state do
+        if name:sub(1, 1) ~= "." then
+            if wanted(name) then files = files + 1
+            elseif fs.attributes(Storage.join(dir, name), "mode") == "directory" then folders = folders + 1 end
+        end
+    end
+    return folders, files
+end
+
 -- The size of the file at `p` in bytes, or nil.
 function Storage.size(p)
     local fs = getLfs()

@@ -19,6 +19,7 @@ local _ = require("ink/l10n")
 local Actions = require("ink/actions")
 local InkGeom = require("ink/geom")
 local Penset = require("ink/penset")
+local Skin = require("ink/ui/skin")
 
 local Screen = Device.screen
 
@@ -307,12 +308,19 @@ function InkAwayView:openGestureSettings()
         local pill_w = math.floor(content_w * 0.48)
         local label_w = content_w - pill_w - gap
         local function row(t)
+            if Skin.stock() then   -- (one line that says both)
+                return self:actionButton(_(t.label) .. ": " .. self:actionLabel(b[t.id]), content_w,
+                    function() self:chooseGestureAction(t) end)
+            end
             local label = TextWidget:new{ text = _(t.label), face = Font:getFace("cfont", 17), max_width = label_w }
             local pill = self:actionButton(self:actionLabel(b[t.id]), pill_w,
                 function() self:chooseGestureAction(t) end, false, "small")
             return HorizontalGroup:new{ align = "center",
                 LeftContainer:new{ dimen = GeomUI:new{ w = label_w, h = pill:getSize().h }, label },
                 HorizontalSpan:new{ width = gap }, pill }
+        end
+        local function notesOf(t, tell)
+            for _i, n in ipairs(self.reader_mode and {} or Actions.notes(b, t.id)) do tell(n) end
         end
         local pen_started, keys_started = false, false
         for _i, t in ipairs(self:availableTriggers()) do
@@ -329,11 +337,12 @@ function InkAwayView:openGestureSettings()
             end
             add(vspan((t.pen or t.key) and 6 or 8))
             add(row(t))
+            if Skin.stock() then notesOf(t, function(n) add(self:sheetHint(_(n), content_w)) end) end
         end
         self:addPageKeyRows(add, content_w, menu)
         local notes = {}
-        for _i, t in ipairs(self.reader_mode and {} or self:availableTriggers()) do
-            for _j, n in ipairs(Actions.notes(b, t.id)) do notes[n] = true end
+        if not Skin.stock() then
+            for _i, t in ipairs(self:availableTriggers()) do notesOf(t, function(n) notes[n] = true end) end
         end
         for n in pairs(notes) do
             add(vspan(6))

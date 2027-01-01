@@ -448,4 +448,8 @@ function InkAwayView:confirmReplace(path, fn)
         ok_text = _("Replace"), on_ok = fn }
 end
 
+-- (KOReader's own dialogs in its theme)
+require("ink/ui/skin").stockVariants(InkAwayView, "ink/ui/stock/dialogs", { "tell", "ask", "promptText", "chooseFromList",
+    "askNumber", "showProgress", "browseFiles" })
+
 return InkAwayView

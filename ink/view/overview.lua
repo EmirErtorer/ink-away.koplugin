@@ -26,6 +26,7 @@ local Notebook = require("ink/notebook")
 local Paint = require("ink/paint")
 local Palette = require("ink/palette")
 local Project = require("ink/project")
+local Skin = require("ink/ui/skin")
 local Storage = require("ink/storage")
 local ThumbGrid = require("ink/ui/thumbgrid")
 
@@ -201,8 +202,7 @@ function InkAwayView:openOverview()
     local items = self:overviewItems()
     local start = 1
     for i, it in ipairs(items) do if it.selected then start = i end end
-    local grid
-    grid = ThumbGrid:new{
+    local o = {
         title = self:overviewTitle(),
         items = items,
         start = start,
@@ -231,8 +231,9 @@ function InkAwayView:openOverview()
         },
         on_close = function() self:closeOverviewDocs(); self._ov, self._overview = nil, nil end,
     }
-    self._overview = grid
-    UIManager:show(grid)
+    if Skin.stock() then require("ink/ui/stock/overview").dress(self, o) end
+    self._overview = ThumbGrid:new(o)
+    UIManager:show(self._overview)
 end
 
 function InkAwayView:overviewEmptyText()
@@ -289,17 +290,18 @@ end
 function InkAwayView:refreshOverview(top)
     local ov, grid = self._ov, self._overview
     if not (ov and grid) then return end
+    if self._ov_list then return require("ink/ui/stock/overview").refreshList(self) end
     if ov.path then ov.last[ov.dir] = ov.path end
     local tabs = self:overviewTabs(ov.dir, ov.path)
     if top then grid.gpage = 0 end
+    grid.on_back = self:overviewUp()
+    grid.empty_text = self:overviewEmptyText()
+    grid.actions = self:overviewActions()   -- (the star pill is dark while filtering)
     grid:setItems(self:overviewItems(), self:overviewTitle(), tabs)
     if top then
         grid.tpage = 0
         grid:showSelectedTab()
     end
-    grid.on_back = self:overviewUp()
-    grid.empty_text = self:overviewEmptyText()
-    grid.actions = self:overviewActions()   -- (the star pill is dark while filtering)
 end
 
 function InkAwayView:overviewToggleStarred()
@@ -1004,5 +1006,8 @@ function InkAwayView:overviewDeleteTab(it)
         self:refreshOverview(true)
     end)
 end
+
+-- The KOReader theme names the notebook in the title, and goes up to the list of them.
+Skin.stockVariants(InkAwayView, "ink/ui/stock/overview", { "overviewTitle", "overviewUp" })
 
 return InkAwayView

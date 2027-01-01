@@ -25,6 +25,7 @@ local VerticalSpan = require("ui/widget/verticalspan")
 local logger = require("logger")
 local _ = require("ink/l10n")
 local Palette = require("ink/reader/hlpalette")
+local Skin = require("ink/ui/skin")
 
 local Screen = Device.screen
 
@@ -82,7 +83,8 @@ local function entryRgb(entry, custom)
     return { r, g, b }
 end
 
--- An entry's name, for a screen that shows no colours.
+-- An entry's name, for a screen that shows no colours (and for the KOReader theme,
+-- whose own colour list has names).
 function HLColour:highlightColourLabel(entry)
     local hex = Palette.hex(entry)
     if hex then return hex end
@@ -92,6 +94,12 @@ function HLColour:highlightColourLabel(entry)
         if ok and type(s) == "string" and s ~= "" then return s end
     end
     return entry:sub(1, 1):upper() .. entry:sub(2)
+end
+
+-- The same with what it means to the person before it, if they gave it a label.
+function HLColour:highlightColourWords(entry, label)
+    local name = self:highlightColourLabel(entry)
+    return label and (label .. " \u{00B7} " .. name) or name
 end
 
 -- Give `items` (annotation items) the palette entry `entry`, as one undo step.
@@ -215,6 +223,7 @@ function HLColour:openHighlightColours(items, colours)
     self:closeSheet(FIELD)
     if not colours then return self:openHighlightBar(items) end
     local colour = self:colorScreen()
+    local named = Skin.stock()
     local content_w, gap, col = self:sheetWidth(5)
     local function close() self:closeSheet(FIELD) end
     local function again() self:rebuildSheet(FIELD) end
@@ -238,33 +247,36 @@ function HLColour:openHighlightColours(items, colours)
         if colour then
             local swh = math.min(col, Screen:scaleBySize(44))
             local tiles = {}
+            local help = self:sheetHint(_("The next highlight takes the colour you pick. Hold a colour to take it off this list; the wheel adds colours of your own."), content_w, 14)
+            local per = named and 2 or 5
+            if named then add(help) end   -- (KOReader's windows say things over their buttons)
             for _i, entry in ipairs(list) do
                 local rgb = entryRgb(entry, custom)
                 if rgb then
                     local tile = self:swatchTile(rgb, allIn(items, entry, custom), col,
                         function() pick(entry) end, function() forget(entry) end, swh)
+                    if named then tile.text = self:highlightColourWords(entry, Palette.label(get, entry)) end
                     -- (with labels: each under its colour, the row kept even)
-                    if labelled then tile = self:labelledTile(tile, Palette.label(get, entry), col) end
+                    if labelled and not named then tile = self:labelledTile(tile, Palette.label(get, entry), col) end
                     tiles[#tiles + 1] = tile
                 end
             end
             -- the wheel, as the last tile (where the reader keeps colours of one's own)
             if Palette.canKeepOwn(custom) then
                 local wheel = self:wheelTile(col, swh, function() close(); self:openHighlightWheel(items) end)
-                if labelled then wheel = self:labelledTile(wheel, nil, col) end
+                if labelled and not named then wheel = self:labelledTile(wheel, nil, col) end
                 tiles[#tiles + 1] = wheel
             end
-            for i = 1, #tiles, 5 do
+            for i = 1, #tiles, per do
                 local row = HorizontalGroup:new{ align = "top" }
-                for j = i, math.min(i + 4, #tiles) do
+                for j = i, math.min(i + per - 1, #tiles) do
                     if j > i then table.insert(row, HorizontalSpan:new{ width = gap }) end
                     table.insert(row, tiles[j])
                 end
                 if i > 1 then add(vspan(8)) end
                 add(row)
             end
-            add(vspan(10))
-            add(self:sheetHint(_("The next highlight takes the colour you pick. Hold a colour to take it off this list; the wheel adds colours of your own."), content_w, 14))
+            if not named then add(vspan(10)); add(help) end
         else
             -- a screen with no colours shows them as shades: the names say which is which
             local half = math.floor((content_w - gap) / 2)
@@ -273,8 +285,7 @@ function HLColour:openHighlightColours(items, colours)
                 for j = i, math.min(i + 1, #list) do
                     if j > i then table.insert(row, HorizontalSpan:new{ width = gap }) end
                     local entry = list[j]
-                    local name, label = self:highlightColourLabel(entry), Palette.label(get, entry)
-                    table.insert(row, self:actionButton(label and (label .. " \u{00B7} " .. name) or name, half,
+                    table.insert(row, self:actionButton(self:highlightColourWords(entry, Palette.label(get, entry)), half,
                         function() pick(entry) end, allIn(items, entry, custom), "small"))
                 end
                 if i > 1 then add(vspan(8)) end
@@ -325,7 +336,9 @@ function HLColour:openHighlightBar(items)
         local each = math.floor((content_w - (n - 1) * gap - (rgb and (sw + gap) or 0)) / n)
         local row = HorizontalGroup:new{ align = "center" }
         if rgb then
-            table.insert(row, self:swatchTile(rgb, false, sw, openColours, nil, sw))
+            local swatch = self:swatchTile(rgb, false, sw, openColours, nil, sw)
+            if Skin.stock() then swatch.text = _("Colour") end   -- (its buttons all say what they are)
+            table.insert(row, swatch)
         else
             table.insert(row, self:actionButton(_("Colour"), each, openColours, nil, "small"))
         end
@@ -369,9 +382,9 @@ function HLColour:awayFrom(item)
     if y0 and (y0 + y1) / 2 < H / 2 then
         -- (above the reader's status bar, so the page number stays in sight)
         local foot = self.pageNumberRect and self:pageNumberRect()
-        return { bottom_y = self:sheetBottomY() or ((foot and foot.y or H) - Screen:scaleBySize(8)) }
+        return { away = true, bottom_y = self:sheetBottomY() or ((foot and foot.y or H) - Screen:scaleBySize(8)) }
     end
-    return { top = true }
+    return { away = true, top = true }
 end
 
 -- Where highlight `item` is on the screen: the middle of its first and last
@@ -410,7 +423,7 @@ function HLColour:openHighlightEnds(item)
         table.insert(g, HorizontalGroup:new{ align = "center",
             self:actionButton(_("Colour"), half, function() close(); self:openHighlightColours({ item }, true) end, nil, "small"),
             HorizontalSpan:new{ width = gap },
-            self:actionButton(_("Done"), half, close, true, "small") })
+            self:actionButton(_("Done"), half, close, "main", "small") })
         return g
     end
     self:showSheet(ENDS_FIELD, build, self:awayFrom(item))
@@ -486,8 +499,13 @@ function HLColour:openHighlightLabels(items)
             add(vspan(gap))
             local label = Palette.label(get, entry)
             local text = label or _("Add a label")
-            if colour then
-                local rgb = entryRgb(entry, custom)
+            local rgb = colour and entryRgb(entry, custom)
+            local named = self:highlightColourLabel(entry) .. " \u{00B7} " .. text
+            if rgb and Skin.stock() then
+                local tile = self:swatchTile(rgb, false, content_w, function() ask(entry) end)
+                tile.text = named
+                add(tile)
+            elseif colour then
                 local row = HorizontalGroup:new{ align = "center" }
                 if rgb then
                     table.insert(row, self:swatchTile(rgb, false, sw, function() ask(entry) end, nil, sw))
@@ -497,8 +515,7 @@ function HLColour:openHighlightLabels(items)
                 add(row)
             else
                 -- (no colours on the screen: the colour's name says which it is)
-                add(self:actionButton(self:highlightColourLabel(entry) .. " \u{00B7} " .. text, content_w,
-                    function() ask(entry) end, label ~= nil))
+                add(self:actionButton(named, content_w, function() ask(entry) end, label and "main" or nil))
             end
         end
         return g

@@ -287,6 +287,8 @@ end
 BrushMaker.fields = Brushes.FIELDS
 
 -- What another theme draws its own way.
-require("ink/ui/skin").variants(BrushMaker, "ink/ui/cyber/windows", { "paintTo" }, "BrushMaker")
+local Skin = require("ink/ui/skin")
+Skin.variants(BrushMaker, "ink/ui/cyber/windows", { "paintTo" }, "BrushMaker")
+Skin.stockVariants(BrushMaker, "ink/ui/stock/brushmaker", { "new" })
 
 return BrushMaker

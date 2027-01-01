@@ -12,6 +12,7 @@ local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
 local _ = require("ink/l10n")
+local Skin = require("ink/ui/skin")
 local ImageProc = require("ink/imageproc")
 local Library = require("ink/library")
 local Clips = require("ink/clips")
@@ -486,6 +487,7 @@ end
 -- one on the page.
 function InkAwayView:chooseSentPicture()
     local dir = self:importedImagesDir()
+    if Skin.stock() then return self:pickImageFile(function(path) self:insertImage(path) end, dir) end
     local _f, _d, pics = Library.list(dir or "", nil, "recent")
     local items = {}
     for _i, p in ipairs(pics or {}) do

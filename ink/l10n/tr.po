@@ -14,10 +14,12 @@ msgstr ""
 msgid " px"
 msgstr " px"
 
+#: ink/ui/stock/lists.lua
 #: ink/view/search.lua
 msgid " · names and text inside pages"
 msgstr " · sayfalardaki adlar ve metin"
 
+#: ink/ui/stock/lists.lua
 #: ink/view/search.lua
 msgid " · names only"
 msgstr " · yalnızca adlar"
@@ -147,11 +149,13 @@ msgid "%1, %2"
 msgstr "%1, %2"
 
 #: ink/annot/browser.lua
+#: ink/ui/stock/annotations.lua
 #, lua-format
 msgid "%d annotations"
 msgstr "%d not"
 
 #: ink/cards/ui/home.lua
+#: ink/ui/stock/cards_home.lua
 #: ink/view/cards.lua
 #, lua-format
 msgid "%d cards"
@@ -185,6 +189,7 @@ msgid "%d done"
 msgstr "%d bitti"
 
 #: ink/cards/ui/home.lua
+#: ink/ui/stock/cards_home.lua
 #, lua-format
 msgid "%d due"
 msgstr "%d sırada"
@@ -284,6 +289,7 @@ msgstr "%d duraklatıldı"
 msgid "%d pictures"
 msgstr "%d resim"
 
+#: ink/ui/stock/lists.lua
 #: ink/view/search.lua
 #, lua-format
 msgid "%d results"
@@ -341,6 +347,7 @@ msgstr "%s, sayfa %d"
 
 #: ink/annot/browser.lua
 #: ink/reader/book.lua
+#: ink/ui/stock/annotations.lua
 msgid "(Handwritten note)"
 msgstr "(El yazısı not)"
 
@@ -357,10 +364,12 @@ msgid "+ in the pen menu asks for its kind (Fineliner, Gel pen, Ballpoint, Fount
 msgstr "Kalem menüsündeki + önce türünü sorar (İnce uçlu kalem, Jel kalem, Tükenmez kalem, Dolma kalem, Kurşun kalem, Keçeli kalem, Vurgulayıcı…), sonra boyutunu ve rengini."
 
 #: ink/annot/browser.lua
+#: ink/ui/stock/annotations.lua
 msgid "1 annotation"
 msgstr "1 not"
 
 #: ink/cards/ui/home.lua
+#: ink/ui/stock/cards_home.lua
 #: ink/view/cards.lua
 msgid "1 card"
 msgstr "1 kart"
@@ -405,6 +414,7 @@ msgstr "1 sayfa…"
 msgid "1 picture"
 msgstr "1 resim"
 
+#: ink/ui/stock/lists.lua
 #: ink/view/search.lua
 msgid "1 result"
 msgstr "1 sonuç"
@@ -673,6 +683,7 @@ msgid "Acrylic"
 msgstr "Akrilik"
 
 #: ink/board/sheets.lua
+#: ink/ui/stock/stickers.lua
 #: ink/view/imagebrowser.lua
 msgid "Add"
 msgstr "Ekle"
@@ -760,15 +771,18 @@ msgstr "Hizalama"
 
 #: ink/annot/browser.lua
 #: ink/cards/ui/deckview.lua
+#: ink/ui/stock/annotations.lua
 #: ink/view/export.lua
 msgid "All"
 msgstr "Tümü"
 
 #: ink/annot/browser.lua
+#: ink/ui/stock/annotations.lua
 msgid "All annotations"
 msgstr "Tüm notlar"
 
 #: ink/annot/browser.lua
+#: ink/ui/stock/annotations.lua
 msgid "All books"
 msgstr "Tüm kitaplar"
 
@@ -777,18 +791,22 @@ msgid "All caught up"
 msgstr "Hepsi tamam"
 
 #: ink/annot/browser.lua
+#: ink/ui/stock/annotations.lua
 msgid "All chapters"
 msgstr "Tüm bölümler"
 
 #: ink/cards/ui/home.lua
+#: ink/ui/stock/cards_home.lua
 msgid "All decks"
 msgstr "Tüm desteler"
 
 #: ink/cards/ui/review.lua
+#: ink/ui/stock/cards_review.lua
 msgid "All done for now"
 msgstr "Şimdilik bu kadar"
 
 #: ink/cards/ui/deckview.lua
+#: ink/ui/stock/cards_deckview.lua
 msgid "All done today"
 msgstr "Bugünlük bu kadar"
 
@@ -801,6 +819,7 @@ msgid "All of this book's annotations will be deleted now. They wait in Ink Away
 msgstr "Bu kitabın tüm notları şimdi silinecek. Geri isterseniz 30 gün boyunca Ink Away'in çöp kutusunda beklerler."
 
 #: ink/annot/browser.lua
+#: ink/ui/stock/annotations.lua
 msgid "All pens"
 msgstr "Tüm kalemler"
 
@@ -867,6 +886,7 @@ msgstr "Kitabı not al"
 #: ink/annot/browser.lua
 #: ink/launcher.lua
 #: ink/ui/solar/flowers.lua
+#: ink/ui/stock/annotations.lua
 msgid "Annotations"
 msgstr "Notlar"
 
@@ -887,6 +907,7 @@ msgid "Another document, or another place in this one, beside the book. Its sett
 msgstr "Kitabın yanında başka bir belge ya da bu kitabın başka bir yeri. Bölünmüş ekran ayarlarından notlarını da yanında gösterebilirsin."
 
 #: ink/reader/notesview.lua
+#: ink/ui/stock/lists.lua
 #: ink/view/links.lua
 msgid "Another notebook…"
 msgstr "Başka bir defter…"
@@ -947,6 +968,10 @@ msgstr "Alan: tüm sayfa (seçmek için dokunun)"
 msgid "Arrived: %s"
 msgstr "Gelen: %s"
 
+#: ink/ui/stock/words.lua
+msgid "Arrow"
+msgstr "Ok"
+
 #: ink/view/pagekeys.lua
 msgid "Arrow keys turn pages"
 msgstr "Ok tuşları sayfa çevirir"
@@ -989,6 +1014,7 @@ msgid "Ask to open notebooks that arrive"
 msgstr "Gelen defterleri açmak için sor"
 
 #: ink/cards/ui/deckview.lua
+#: ink/ui/stock/cards_deckview.lua
 msgid "Asked both ways"
 msgstr "İki yönlü soruluyor"
 
@@ -1015,6 +1041,7 @@ msgstr "Otomatik eşitleme okuyucuyu yavaşlatabilir ve pil harcayabilir. “Şi
 #: ink/cards/fill.lua
 #: ink/reader/roomtool.lua
 #: ink/ui/cyber/chrome.lua
+#: ink/ui/stock/chrome.lua
 #: ink/view/gestures.lua
 #: ink/view/guide.lua
 #: ink/view/menus.lua
@@ -1104,6 +1131,7 @@ msgstr "Pembe"
 #: ink/board/sheets.lua
 #: ink/board/view.lua
 #: ink/launcher.lua
+#: ink/ui/stock/library.lua
 #: ink/view/cards.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
@@ -1137,6 +1165,7 @@ msgid "Bold"
 msgstr "Koyu"
 
 #: ink/annot/browser.lua
+#: ink/ui/stock/annotations.lua
 #: ink/view/cards.lua
 msgid "Book"
 msgstr "Kitap"
@@ -1171,6 +1200,7 @@ msgid "Book notes"
 msgstr "Kitap notları"
 
 #: ink/annot/browser.lua
+#: ink/ui/stock/annotations.lua
 msgid "Book order"
 msgstr "Kitap sırası"
 
@@ -1192,6 +1222,7 @@ msgstr "Yer imi kaldırıldı"
 
 #: ink/annot/browser.lua
 #: ink/guide.lua
+#: ink/ui/stock/annotations.lua
 msgid "Books"
 msgstr "Kitaplar"
 
@@ -1286,6 +1317,11 @@ msgstr "Kaligrafi"
 #: ink/ui/brushmaker.lua
 #: ink/ui/colorpicker.lua
 #: ink/ui/cyber/windows.lua
+#: ink/ui/stock/brushmaker.lua
+#: ink/ui/stock/cards_cover.lua
+#: ink/ui/stock/colorwheel.lua
+#: ink/ui/stock/dialogs.lua
+#: ink/ui/stock/numbers.lua
 #: ink/view/cards.lua
 #: ink/view/dialogs.lua
 #: ink/view/export.lua
@@ -1324,11 +1360,13 @@ msgid "Card"
 msgstr "Kart"
 
 #: ink/cards/fill.lua
+#: ink/ui/stock/cards_deckview.lua
 #, lua-format
 msgid "Card %d"
 msgstr "Kart %d"
 
 #: ink/cards/ui/deckview.lua
+#: ink/ui/stock/cards_deckview.lua
 #, lua-format
 msgid "Card %d of %d"
 msgstr "Kart %d / %d"
@@ -1361,6 +1399,9 @@ msgstr "Kart önizlemesi"
 #: ink/cards/ui/home.lua
 #: ink/guide.lua
 #: ink/ui/solar/flowers.lua
+#: ink/ui/stock/cards_deckview.lua
+#: ink/ui/stock/cards_home.lua
+#: ink/ui/stock/library.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/notebook.lua
@@ -1434,6 +1475,7 @@ msgid "Changes are waiting to be sent."
 msgstr "Değişiklikler gönderilmeyi bekliyor."
 
 #: ink/annot/browser.lua
+#: ink/ui/stock/annotations.lua
 msgid "Chapter"
 msgstr "Bölüm"
 
@@ -1491,6 +1533,7 @@ msgstr "Yapılacaklar listeleri"
 msgid "Cherry"
 msgstr "Vişne"
 
+#: ink/ui/stock/lists.lua
 #: ink/view/links.lua
 msgid "Choose a notebook"
 msgstr "Bir defter seçin"
@@ -1521,6 +1564,7 @@ msgid "Classic"
 msgstr "Klasik"
 
 #: ink/cards/ui/review.lua
+#: ink/ui/stock/cards_review.lua
 msgid "Clear"
 msgstr "Temizle"
 
@@ -1554,6 +1598,13 @@ msgstr "Zaten bir sayfada olan kırpıntılar orada kalır."
 #: ink/ui/cyber/thumbgrid.lua
 #: ink/ui/cyber/windows.lua
 #: ink/ui/pentestscreen.lua
+#: ink/ui/stock/annotations.lua
+#: ink/ui/stock/dialogs.lua
+#: ink/ui/stock/guide.lua
+#: ink/ui/stock/lists.lua
+#: ink/ui/stock/overview.lua
+#: ink/ui/stock/sheets.lua
+#: ink/ui/stock/words.lua
 #: ink/ui/thumbgrid.lua
 #: ink/view/dialogs.lua
 #: ink/view/guide.lua
@@ -1595,6 +1646,7 @@ msgstr "Koleksiyonlar"
 
 #: ink/coverpicker.lua
 #: ink/reader/hlcolour.lua
+#: ink/ui/stock/annotations.lua
 #: ink/view/selection.lua
 #: ink/view/textformat.lua
 msgid "Colour"
@@ -1636,6 +1688,7 @@ msgid "Comic"
 msgstr "Çizgi roman"
 
 #: ink/cards/ui/deckview.lua
+#: ink/ui/stock/cards_deckview.lua
 msgid "Coming up"
 msgstr "Yaklaşanlar"
 
@@ -1726,6 +1779,7 @@ msgstr "“%s” içine kopyalandı"
 
 #: ink/annot/browser.lua
 #: ink/reader/capture.lua
+#: ink/ui/stock/annotations.lua
 #: ink/view/selection.lua
 #: ink/view/textformat.lua
 msgid "Copy"
@@ -1795,6 +1849,8 @@ msgid "Could not delete the page.\n"
 msgstr "Sayfa silinemedi.\n"
 
 #: ink/cards/ui/cover.lua
+#: ink/ui/stock/cards_cover.lua
+#: ink/ui/stock/cards_deckview.lua
 msgid "Could not draw this card."
 msgstr "Bu kart çizilemedi."
 
@@ -1827,6 +1883,7 @@ msgid "Could not open that PDF."
 msgstr "Bu PDF açılamadı."
 
 #: ink/cards/ui/deckview.lua
+#: ink/ui/stock/cards_deckview.lua
 #: ink/view/cards.lua
 msgid "Could not open that deck."
 msgstr "Bu deste açılamadı."
@@ -2002,8 +2059,21 @@ msgstr "Oluştur"
 
 #: ink/ui/brushmaker.lua
 #: ink/ui/cyber/windows.lua
+#: ink/ui/stock/brushmaker.lua
 msgid "Create brush"
 msgstr "Fırça oluştur"
+
+#: ink/ui/stock/words.lua
+msgid "Curve"
+msgstr "Eğri"
+
+#: ink/ui/stock/words.lua
+msgid "Curved arrow"
+msgstr "Eğri ok"
+
+#: ink/ui/stock/words.lua
+msgid "Curved double arrow"
+msgstr "Çift yönlü eğri ok"
 
 #: ink/palette.lua
 #: ink/view/look.lua
@@ -2012,6 +2082,7 @@ msgstr "Özel"
 
 #: ink/ui/colorpicker.lua
 #: ink/ui/cyber/windows.lua
+#: ink/ui/stock/colorwheel.lua
 msgid "Custom colour"
 msgstr "Özel renk"
 
@@ -2058,6 +2129,14 @@ msgstr "Koyu gri"
 msgid "Dark turns Ink Away's toolbars and menus dark; the page stays as it is. System follows KOReader's night mode."
 msgstr "Koyu, Ink Away'in araç çubuklarını ve menülerini koyu yapar; sayfa olduğu gibi kalır. Sistem, KOReader'ın gece moduna uyar."
 
+#: ink/ui/stock/sheets.lua
+msgid "Dashes"
+msgstr "Kesik çizgi"
+
+#: ink/ui/stock/sheets.lua
+msgid "Dashes and dots"
+msgstr "Kesik çizgi ve nokta"
+
 #: ink/view/textformat.lua
 msgid "Date"
 msgstr "Tarih"
@@ -2068,6 +2147,7 @@ msgstr "Gün"
 
 #: ink/cards/ui/deckview.lua
 #: ink/cards/ui/home.lua
+#: ink/ui/stock/cards_deckview.lua
 msgid "Deck"
 msgstr "Deste"
 
@@ -2132,6 +2212,7 @@ msgstr "Yine de sil…"
 msgid "Delete deck…"
 msgstr "Desteyi sil…"
 
+#: ink/ui/stock/lists.lua
 #: ink/view/trash.lua
 msgid "Delete for good"
 msgstr "Kalıcı olarak sil"
@@ -2149,6 +2230,7 @@ msgid "Delete page"
 msgstr "Sayfayı sil"
 
 #: ink/annot/browser.lua
+#: ink/ui/stock/annotations.lua
 msgid "Delete the annotation"
 msgstr "Notu sil"
 
@@ -2217,6 +2299,7 @@ msgstr "Kalıcı olarak silindi"
 msgid "Deleted notebooks, drawings, pictures and folders wait here for %d days."
 msgstr "Silinen defterler, çizimler, resimler ve klasörler burada %d gün bekler."
 
+#: ink/ui/stock/lists.lua
 #: ink/view/trash.lua
 #, lua-format
 msgid "Deleted things stay here for %d days."
@@ -2289,6 +2372,8 @@ msgstr "Bunu bir daha gösterme"
 #: ink/reader/inkview.lua
 #: ink/reader/roomsui.lua
 #: ink/ui/cyber/sheets.lua
+#: ink/ui/stock/cards_review.lua
+#: ink/ui/stock/sheets.lua
 #: ink/view/dialogs.lua
 #: ink/view/document.lua
 #: ink/view/gestures.lua
@@ -2313,6 +2398,7 @@ msgstr "Bunu bir daha gösterme"
 msgid "Done"
 msgstr "Tamam"
 
+#: ink/ui/stock/sheets.lua
 #: ink/view/settings.lua
 msgid "Dots"
 msgstr "Noktalar"
@@ -2324,6 +2410,10 @@ msgstr "Noktalar her temasın nereye düştüğünü gösterir: kalem için siya
 #: ink/view/notebook.lua
 msgid "Dotted"
 msgstr "Noktalı"
+
+#: ink/ui/stock/words.lua
+msgid "Double arrow"
+msgstr "Çift yönlü ok"
 
 #: ink/launcher.lua
 #, lua-format
@@ -2343,6 +2433,7 @@ msgid "Downloading image…"
 msgstr "Resim indiriliyor…"
 
 #: ink/cards/ui/deckview.lua
+#: ink/ui/stock/cards_deckview.lua
 msgid "Draft"
 msgstr "Taslak"
 
@@ -2351,6 +2442,7 @@ msgid "Drag a box around the part to export. A single tap keeps the whole page."
 msgstr "Dışa aktarılacak bölümün çevresine bir kutu çizin. Tek bir dokunuş tüm sayfayı korur."
 
 #: ink/cards/ui/cover.lua
+#: ink/ui/stock/cards_cover.lua
 msgid "Drag over what to hide. Tap a part to take it away."
 msgstr "Gizlenecek yerin üzerinden sürükleyin. Kaldırmak için bir parçaya dokunun."
 
@@ -2402,6 +2494,7 @@ msgstr "Bir fotoğrafın veya ekran görüntüsünün üstüne çizin; çizimini
 msgid "Draw with Boox's pen layer"
 msgstr "Boox'un kalem katmanıyla çiz"
 
+#: ink/ui/stock/library.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/share.lua
@@ -2449,6 +2542,7 @@ msgstr "Dropbox ya da Google Drive, Kitaplık’taki bulut düğmesinden: defter
 
 #: ink/cards/ui/deckview.lua
 #: ink/cards/ui/home.lua
+#: ink/ui/stock/cards_home.lua
 msgid "Due"
 msgstr "Sırada"
 
@@ -2522,19 +2616,27 @@ msgstr "Son eşitlemeden beri hem bu okuyucuda hem başka bir okuyucuda düzenle
 msgid "Either way they stay in Library › Imported. To be asked again, turn on \"Ask to open notebooks that arrive\" in Phone or computer (Wi-Fi)."
 msgstr "Her iki durumda da Kitaplık › Alınanlar'da kalırlar. Yeniden sorulması için Telefon veya bilgisayar (Wi-Fi) bölümünde \"Gelen defterleri açmak için sor\"u açın."
 
+#: ink/ui/stock/words.lua
+msgid "Ellipse"
+msgstr "Elips"
+
 #: ink/framecover.lua
 msgid "Emerald and gold"
 msgstr "Zümrüt ve altın"
 
 #: ink/cards/ui/home.lua
+#: ink/ui/stock/cards_home.lua
+#: ink/ui/stock/lists.lua
 #: ink/view/trash.lua
 msgid "Empty"
 msgstr "Boş"
 
+#: ink/ui/stock/lists.lua
 #: ink/view/trash.lua
 msgid "Empty the trash"
 msgstr "Çöp kutusunu boşalt"
 
+#: ink/ui/stock/lists.lua
 #: ink/view/trash.lua
 msgid "Empty the trash?"
 msgstr "Çöp kutusu boşaltılsın mı?"
@@ -2580,6 +2682,7 @@ msgid "Erase with the pen's eraser end"
 msgstr "Kalemin silgi ucuyla sil"
 
 #: ink/actions.lua
+#: ink/ui/stock/shortnote.lua
 #: ink/view/menus.lua
 msgid "Eraser"
 msgstr "Silgi"
@@ -2628,6 +2731,7 @@ msgstr "Her şey tek sayfaya sığıyor."
 msgid "Everything in black and white, drawings as ink outlines: clearer on screens without colour, with less ghosting."
 msgstr "Her şey siyah beyaz, çizimler mürekkep hatları olarak: renksiz ekranlarda daha net, daha az gölgelenme."
 
+#: ink/ui/stock/lists.lua
 #: ink/view/trash.lua
 msgid "Everything in it is deleted for good."
 msgstr "İçindeki her şey kalıcı olarak silinir."
@@ -2840,6 +2944,7 @@ msgstr "Dosya, Dışa aktar: saydam veya beyaz, tüm sayfa veya seçtiğiniz bir
 msgid "File, Layers splits a drawing into layers. The strip at the right adds one or picks where you draw; tap that one for its menu and its opacity."
 msgstr "Dosya, Katmanlar çizimi katmanlara böler. Sağdaki şerit bir katman ekler veya nereye çizeceğinizi seçer; menüsü ve saydamsızlığı için o katmana dokunun."
 
+#: ink/ui/stock/dialogs.lua
 #: ink/view/settings.lua
 msgid "Files"
 msgstr "Dosyalar"
@@ -2954,6 +3059,8 @@ msgstr "Yüzen Çerçeve"
 #: ink/ui/comic/thumbgrid.lua
 #: ink/ui/cyber/thumbgrid.lua
 #: ink/ui/solar/thumbgrid.lua
+#: ink/ui/stock/overview.lua
+#: ink/ui/stock/words.lua
 #: ink/view/library.lua
 #: ink/view/links.lua
 #: ink/view/overview.lua
@@ -3222,6 +3329,7 @@ msgid "Go to page…"
 msgstr "Sayfaya git…"
 
 #: ink/annot/browser.lua
+#: ink/ui/stock/annotations.lua
 msgid "Go to the annotation"
 msgstr "Nota git"
 
@@ -3274,6 +3382,7 @@ msgid "Grid: %s"
 msgstr "Izgara: %s"
 
 #: ink/reader/inkview.lua
+#: ink/ui/stock/cards_home.lua
 #: ink/view/guide.lua
 #: ink/view/settings.lua
 msgid "Guide"
@@ -3302,6 +3411,7 @@ msgstr "El yazısı"
 #: ink/guide.lua
 #: ink/reader/hlcolour.lua
 #: ink/reader/hlnotes.lua
+#: ink/ui/stock/shortnote.lua
 msgid "Handwritten note"
 msgstr "El yazısı not"
 
@@ -3334,6 +3444,7 @@ msgid "Hide"
 msgstr "Gizle"
 
 #: ink/cards/ui/cover.lua
+#: ink/ui/stock/cards_cover.lua
 msgid "Hide all, ask one"
 msgstr "Hepsini gizle, birini sor"
 
@@ -3342,6 +3453,7 @@ msgid "Hide or show the toolbar"
 msgstr "Araç çubuğunu gizle veya göster"
 
 #: ink/cards/ui/cover.lua
+#: ink/ui/stock/cards_cover.lua
 msgid "Hide parts"
 msgstr "Parçaları gizle"
 
@@ -3372,6 +3484,7 @@ msgstr "Vurgu rengi"
 
 #: ink/reader/notesview.lua
 #: ink/reader/shortnote.lua
+#: ink/ui/stock/shortnote.lua
 msgid "Highlight menu"
 msgstr "Vurgu menüsü"
 
@@ -3469,6 +3582,7 @@ msgid "Hold the previous or next arrow."
 msgstr "Önceki veya sonraki okunu basılı tutun."
 
 #: ink/cards/ui/cover.lua
+#: ink/ui/stock/cards_cover.lua
 msgid "Hold to group. Parts with the same number are one question."
 msgstr "Gruplamak için basılı tutun. Aynı numaralı parçalar tek sorudur."
 
@@ -3705,6 +3819,7 @@ msgid "Ink only: just your ink. Opens at once."
 msgstr "Yalnız mürekkep: sadece mürekkebin. Hemen açılır."
 
 #: ink/annot/browser.lua
+#: ink/ui/stock/annotations.lua
 msgid "Ink over the book"
 msgstr "Kitabın üzerinde mürekkep"
 
@@ -3842,6 +3957,7 @@ msgid "Ivory and silver"
 msgstr "Fildişi ve gümüş"
 
 #: ink/cards/ui/cover.lua
+#: ink/ui/stock/cards_cover.lua
 msgid "Join into 1 question"
 msgstr "1 soruda birleştir"
 
@@ -3878,6 +3994,7 @@ msgstr "İki orijinali de sakla"
 msgid "Keep colours in night mode"
 msgstr "Gece modunda renkleri koru"
 
+#: ink/ui/stock/lists.lua
 #: ink/view/trash.lua
 msgid "Keep deleted things in the trash"
 msgstr "Silinenleri çöp kutusunda tut"
@@ -3886,6 +4003,7 @@ msgstr "Silinenleri çöp kutusunda tut"
 msgid "Keep for (days)"
 msgstr "Saklama süresi (gün)"
 
+#: ink/ui/stock/dialogs.lua
 #: ink/view/dialogs.lua
 msgid "Keep going"
 msgstr "Devam et"
@@ -3920,6 +4038,7 @@ msgstr "Siz çizerken devam eder. Ink Away kapanınca veya %d dakika kimse izlem
 msgid "Key"
 msgstr "Anahtar"
 
+#: ink/ui/stock/pens.lua
 #: ink/view/pencase.lua
 msgid "Kind of pen"
 msgstr "Kalem türü"
@@ -4079,6 +4198,7 @@ msgstr "Bir boşluğun yalnızca paragrafta değil, herhangi bir satırda başla
 #: ink/launcher.lua
 #: ink/reader/notesview.lua
 #: ink/ui/solar/flowers.lua
+#: ink/ui/stock/overview.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
@@ -4132,6 +4252,10 @@ msgstr "Zambaklı emaye"
 msgid "Lime"
 msgstr "Limon yeşili"
 
+#: ink/ui/stock/words.lua
+msgid "Line"
+msgstr "Çizgi"
+
 #: ink/view/menus.lua
 msgid "Line / arrow / curve"
 msgstr "Çizgi / ok / eğri"
@@ -4161,6 +4285,7 @@ msgstr "Çizgiler"
 msgid "Lines, curves, arrows, boxes, ellipses and triangles, filled or outlined."
 msgstr "Çizgiler, eğriler, oklar, kutular, elipsler ve üçgenler; dolu veya içi boş."
 
+#: ink/ui/stock/lists.lua
 #: ink/view/links.lua
 msgid "Link to a page"
 msgstr "Bir sayfaya bağlantı"
@@ -4247,6 +4372,7 @@ msgstr "Eklemek için bir resme uzun basın."
 msgid "Look at the conflicts"
 msgstr "Çakışmalara bak"
 
+#: ink/ui/stock/lists.lua
 #: ink/view/search.lua
 msgid "Look inside pages too"
 msgstr "Sayfaların içine de bak"
@@ -4402,6 +4528,7 @@ msgid "Meeting notes"
 msgstr "Toplantı notları"
 
 #: ink/cards/ui/cover.lua
+#: ink/ui/stock/cards_cover.lua
 msgid "Memory goes with the group: a moved part takes the new group's."
 msgstr "Bellek grupla gider: taşınan parça yeni grubunkini alır."
 
@@ -4465,6 +4592,7 @@ msgstr "Aylık"
 
 #: ink/cards/ui/base.lua
 #: ink/ui/thumbgrid.lua
+#: ink/view/settings.lua
 msgid "More"
 msgstr "Daha fazla"
 
@@ -4481,6 +4609,7 @@ msgid "More settings…"
 msgstr "Diğer ayarlar…"
 
 #: ink/cards/ui/home.lua
+#: ink/ui/stock/sheets.lua
 msgid "More…"
 msgstr "Daha fazla…"
 
@@ -4652,6 +4781,7 @@ msgstr "Neon"
 
 #: ink/cards/ui/deckview.lua
 #: ink/cards/ui/review.lua
+#: ink/ui/stock/library.lua
 #: ink/view/library.lua
 msgid "New"
 msgstr "Yeni"
@@ -4673,6 +4803,7 @@ msgid "New cards a day…"
 msgstr "Günde yeni kart…"
 
 #: ink/cards/ui/home.lua
+#: ink/ui/stock/cards_home.lua
 #: ink/view/cards.lua
 msgid "New deck"
 msgstr "Yeni deste"
@@ -4722,10 +4853,12 @@ msgstr "Yeni defter…"
 msgid "New page from template"
 msgstr "Şablondan yeni sayfa"
 
+#: ink/ui/stock/pens.lua
 #: ink/view/pencase.lua
 msgid "New pen"
 msgstr "Yeni kalem"
 
+#: ink/ui/stock/lists.lua
 #: ink/view/search.lua
 msgid "New search"
 msgstr "Yeni arama"
@@ -4740,6 +4873,7 @@ msgid "Newer version needed"
 msgstr "Daha yeni bir sürüm gerekli"
 
 #: ink/annot/browser.lua
+#: ink/ui/stock/annotations.lua
 #: ink/view/library.lua
 msgid "Newest first"
 msgstr "Önce en yeni"
@@ -4749,6 +4883,7 @@ msgid "Newsprint"
 msgstr "Gazete kâğıdı"
 
 #: ink/reader/cardsbook.lua
+#: ink/ui/stock/imagebrowser.lua
 #: ink/view/imagebrowser.lua
 #: ink/view/stickers.lua
 #: ink/view/sync.lua
@@ -4780,6 +4915,7 @@ msgid "No annotations in this book yet. Write on its pages with Ink Away's pen, 
 msgstr "Bu kitapta henüz not yok. Sayfalarına Ink Away'in kalemiyle yaz, burada görünsünler."
 
 #: ink/annot/browser.lua
+#: ink/ui/stock/annotations.lua
 msgid "No annotations match."
 msgstr "Eşleşen not yok."
 
@@ -4796,6 +4932,7 @@ msgid "No card was made."
 msgstr "Kart yapılmadı."
 
 #: ink/cards/ui/deckview.lua
+#: ink/ui/stock/cards_deckview.lua
 msgid "No cards here."
 msgstr "Burada kart yok."
 
@@ -4820,6 +4957,7 @@ msgid "No connection"
 msgstr "Bağlantı yok"
 
 #: ink/cards/ui/home.lua
+#: ink/ui/stock/cards_home.lua
 msgid "No decks here."
 msgstr "Burada deste yok."
 
@@ -4832,6 +4970,7 @@ msgid "No files or folders here."
 msgstr "Burada dosya veya klasör yok."
 
 #: ink/cards/ui/home.lua
+#: ink/ui/stock/cards_home.lua
 msgid "No flashcards yet"
 msgstr "Henüz bilgi kartı yok"
 
@@ -4875,6 +5014,7 @@ msgstr "Not almaya gerek yok: kalemin yan düğmesini (Vurgulayıcı olarak ayar
 msgid "No notebooks here yet."
 msgstr "Burada henüz defter yok."
 
+#: ink/ui/stock/lists.lua
 #: ink/view/links.lua
 msgid "No notebooks here."
 msgstr "Burada defter yok."
@@ -5012,6 +5152,8 @@ msgid "Note font"
 msgstr "Not yazı tipi"
 
 #: ink/reader/notesview.lua
+#: ink/ui/stock/library.lua
+#: ink/ui/stock/overview.lua
 #: ink/view/cards.lua
 #: ink/view/document.lua
 #: ink/view/library.lua
@@ -5032,6 +5174,7 @@ msgstr "Defter kâğıdı"
 
 #: ink/bookshelf.lua
 #: ink/guide.lua
+#: ink/ui/stock/overview.lua
 #: ink/view/overview.lua
 #: ink/view/settings.lua
 msgid "Notebooks"
@@ -5091,6 +5234,7 @@ msgstr "Hiçbir şey"
 msgid "Nothing due today"
 msgstr "Bugün sırada kart yok"
 
+#: ink/ui/stock/lists.lua
 #: ink/view/search.lua
 msgid "Nothing found."
 msgstr "Hiçbir şey bulunamadı."
@@ -5125,6 +5269,7 @@ msgid "Nothing is due. Study all goes through every card anyway."
 msgstr "Sırada kart yok. Hepsini çalış yine de her kartın üzerinden geçer."
 
 #: ink/cards/ui/home.lua
+#: ink/ui/stock/cards_home.lua
 msgid "Nothing is due. Well done!"
 msgstr "Sırada kart yok. Aferin!"
 
@@ -5154,6 +5299,7 @@ msgid "Nothing to redo."
 msgstr "Yinelenecek bir şey yok."
 
 #: ink/cards/ui/review.lua
+#: ink/ui/stock/cards_review.lua
 msgid "Nothing to review"
 msgstr "Tekrar edilecek bir şey yok"
 
@@ -5190,6 +5336,8 @@ msgstr "Şimdi %d. sayfa"
 msgid "Now pages %d–%d"
 msgstr "Şimdi %d–%d. sayfalar"
 
+#: ink/ui/stock/dialogs.lua
+#: ink/ui/stock/numbers.lua
 #: ink/view/dialogs.lua
 msgid "OK"
 msgstr "Tamam"
@@ -5201,6 +5349,7 @@ msgstr "Meşe"
 #: ink/ui/cyber/controls.lua
 #: ink/view/settings.lua
 #: ink/view/sync.lua
+#: ink/view/textformat.lua
 #: main.lua
 msgid "Off"
 msgstr "Kapalı"
@@ -5218,6 +5367,7 @@ msgid "Off: each stroke shows once the pen lifts, which keeps drawing quickest."
 msgstr "Kapalı: her çizgi kalem kalkınca görünür, böylece çizim en hızlı hâlinde kalır."
 
 #: ink/annot/browser.lua
+#: ink/ui/stock/annotations.lua
 msgid "Oldest first"
 msgstr "Önce en eski"
 
@@ -5251,6 +5401,7 @@ msgid "One PNG per page, in a folder of its own."
 msgstr "Her sayfa için bir PNG, kendi klasöründe."
 
 #: ink/cards/ui/cover.lua
+#: ink/ui/stock/cards_cover.lua
 msgid "One at a time"
 msgstr "Teker teker"
 
@@ -5318,6 +5469,7 @@ msgid "Open as Ink Away notebook"
 msgstr "Ink Away defteri olarak aç"
 
 #: ink/reader/shortnote.lua
+#: ink/ui/stock/shortnote.lua
 msgid "Open as full page"
 msgstr "Tam sayfa olarak aç"
 
@@ -5346,6 +5498,7 @@ msgid "Open the book"
 msgstr "Kitabı aç"
 
 #: ink/annot/browser.lua
+#: ink/ui/stock/annotations.lua
 msgid "Open the handwritten note"
 msgstr "El yazısı notu aç"
 
@@ -5382,6 +5535,10 @@ msgstr "Ink Away'in hızlı menüsünü her ekrandan açar. KOReader menüsü bi
 msgid "Openverse"
 msgstr "Openverse"
 
+#: ink/ui/stock/words.lua
+msgid "Options"
+msgstr "Seçenekler"
+
 #: ink/view/textformat.lua
 msgid "Or turn the box to any angle with the ring above it."
 msgstr "Ya da kutuyu üstündeki halkayla istediğiniz açıya çevirin."
@@ -5394,6 +5551,7 @@ msgid "Orange"
 msgstr "Turuncu"
 
 #: ink/annot/browser.lua
+#: ink/ui/stock/annotations.lua
 #: ink/view/library.lua
 msgid "Order"
 msgstr "Sıra"
@@ -5411,6 +5569,7 @@ msgid "Other boards…"
 msgstr "Diğer panolar…"
 
 #: ink/ui/cyber/sheets.lua
+#: ink/ui/stock/sheets.lua
 #: ink/view/selection.lua
 #: ink/view/sheetkit.lua
 msgid "Outline"
@@ -5475,6 +5634,8 @@ msgid "Page"
 msgstr "Sayfa"
 
 #: ink/reader/roomsui.lua
+#: ink/ui/stock/lists.lua
+#: ink/ui/stock/overview.lua
 #: ink/view/imagebrowser.lua
 #: ink/view/links.lua
 #: ink/view/notebook.lua
@@ -5668,6 +5829,7 @@ msgstr "İple birbirine bağlı alıntılar ve notlar"
 msgid "Password or app password"
 msgstr "Parola ya da uygulama parolası"
 
+#: ink/ui/stock/chrome.lua
 #: ink/view/lasso.lua
 #: ink/view/notebook.lua
 #: ink/view/textformat.lua
@@ -5712,6 +5874,7 @@ msgstr "Tavus kuşlu emaye"
 msgid "Pearl and shell"
 msgstr "İnci ve deniz kabuğu"
 
+#: ink/ui/stock/shortnote.lua
 #: ink/view/pencase.lua
 #: ink/view/toolbar.lua
 msgid "Pen"
@@ -5803,6 +5966,7 @@ msgid "Pick up where you left off"
 msgstr "Kaldığınız yerden devam edin"
 
 #: ink/board/sheets.lua
+#: ink/ui/stock/library.lua
 #: ink/view/share.lua
 msgid "Picture"
 msgstr "Resim"
@@ -5897,6 +6061,7 @@ msgid "Prerelease"
 msgstr "Ön sürüm"
 
 #: ink/cards/ui/base.lua
+#: ink/ui/stock/imagebrowser.lua
 #: ink/ui/thumbgrid.lua
 #: ink/view/imagebrowser.lua
 #: ink/view/stickers.lua
@@ -5934,6 +6099,7 @@ msgstr "Mor"
 msgid "Put [square brackets] round each word or phrase to hide. Each one is a gap on the card."
 msgstr "Gizlenecek her sözcüğü ya da ifadeyi [köşeli parantez] içine alın. Her biri kartta bir boşluk olur."
 
+#: ink/ui/stock/lists.lua
 #: ink/view/trash.lua
 msgid "Put back"
 msgstr "Geri koy"
@@ -6023,6 +6189,10 @@ msgstr "%s alınıyor: %s / %s"
 #: ink/view/document.lua
 msgid "Recovered"
 msgstr "Kurtarıldı"
+
+#: ink/ui/stock/words.lua
+msgid "Rectangle"
+msgstr "Dikdörtgen"
 
 #: ink/annot/browser.lua
 #: ink/folderlook.lua
@@ -6157,6 +6327,7 @@ msgid "Reset colours"
 msgstr "Renkleri sıfırla"
 
 #: ink/annot/browser.lua
+#: ink/ui/stock/annotations.lua
 msgid "Reset filters"
 msgstr "Filtreleri sıfırla"
 
@@ -6175,16 +6346,19 @@ msgstr "Sürdür"
 
 #: ink/cards/ui/review.lua
 #: ink/guide.lua
+#: ink/ui/stock/cards_review.lua
 #: ink/view/cards.lua
 msgid "Review"
 msgstr "Tekrar"
 
 #: ink/cards/ui/deckview.lua
+#: ink/ui/stock/cards_deckview.lua
 #, lua-format
 msgid "Review %d"
 msgstr "%d tekrar et"
 
 #: ink/cards/ui/home.lua
+#: ink/ui/stock/cards_home.lua
 msgid "Review all"
 msgstr "Hepsini tekrar et"
 
@@ -6255,6 +6429,7 @@ msgstr "Zımpara kâğıdı"
 #: ink/reader/hlcolour.lua
 #: ink/ui/brushmaker.lua
 #: ink/ui/colorpicker.lua
+#: ink/ui/stock/colorwheel.lua
 #: ink/view/export.lua
 #: ink/view/notebook.lua
 #: ink/view/ocrapi.lua
@@ -6281,6 +6456,7 @@ msgstr "Şablon olarak kaydet…"
 
 #: ink/ui/brushmaker.lua
 #: ink/ui/cyber/windows.lua
+#: ink/ui/stock/brushmaker.lua
 msgid "Save brush"
 msgstr "Fırçayı kaydet"
 
@@ -6399,6 +6575,10 @@ msgstr "Ekran kırpıntıları"
 
 #: ink/annot/browser.lua
 #: ink/guide.lua
+#: ink/ui/stock/annotations.lua
+#: ink/ui/stock/imagebrowser.lua
+#: ink/ui/stock/library.lua
+#: ink/ui/stock/overview.lua
 #: ink/view/imagebrowser.lua
 #: ink/view/library.lua
 #: ink/view/overview.lua
@@ -6478,6 +6658,10 @@ msgstr "Tümünü seç"
 #: ink/guide.lua
 msgid "Select and edit"
 msgstr "Seç ve düzenle"
+
+#: ink/ui/stock/overview.lua
+msgid "Select pages"
+msgstr "Sayfa seç"
 
 #: ink/guide.lua
 msgid "Select something and pick Pin to this page: it stays on that page when the font changes, instead of following the text."
@@ -6612,6 +6796,7 @@ msgstr "Şekiller, metin ve resimler"
 msgid "Sharp ink when zoomed in"
 msgstr "Yakınlaştırınca keskin mürekkep"
 
+#: ink/ui/stock/annotations.lua
 #: ink/view/layers.lua
 msgid "Show"
 msgstr "Göster"
@@ -6622,13 +6807,19 @@ msgid "Show all stickers (%d hidden)"
 msgstr "Tüm çıkartmaları göster (%d gizli)"
 
 #: ink/cards/ui/review.lua
+#: ink/ui/stock/cards_review.lua
 msgid "Show answer"
 msgstr "Cevabı göster"
+
+#: ink/ui/stock/library.lua
+msgid "Show covers"
+msgstr "Kapakları göster"
 
 #: ink/reader/inkview.lua
 msgid "Show ink while reading"
 msgstr "Okurken mürekkebi göster"
 
+#: ink/ui/stock/guide.lua
 #: ink/view/guide.lua
 msgid "Show me"
 msgstr "Bana göster"
@@ -6726,6 +6917,10 @@ msgstr "Arduvaz"
 msgid "Slower than ordinary rooms: when a room needs a line without a mark yet, the book is loaded again, which takes a while in a big book."
 msgstr "Normal boşluklardan yavaştır: bir boşluk henüz işareti olmayan bir satıra ihtiyaç duyduğunda kitap yeniden yüklenir, bu da büyük bir kitapta biraz zaman alır."
 
+#: ink/ui/stock/library.lua
+msgid "Small pictures of your notebooks, drawings and pages. Lists open faster without them."
+msgstr "Defterlerinizin, çizimlerinizin ve sayfalarınızın küçük resimleri. Bunlar olmadan listeler daha hızlı açılır."
+
 #: ink/reader/notesview.lua
 msgid "Small window"
 msgstr "Küçük pencere"
@@ -6766,6 +6961,10 @@ msgstr "Yumuşak kenar"
 #: ink/view/look.lua
 msgid "Solar"
 msgstr "Solar"
+
+#: ink/ui/stock/sheets.lua
+msgid "Solid"
+msgstr "Düz"
 
 #: ink/annot/browser.lua
 msgid "Some books have ink not listed yet. Open them once to list it."
@@ -6867,6 +7066,7 @@ msgstr "Yıldız"
 msgid "Star removed"
 msgstr "Yıldız kaldırıldı"
 
+#: ink/ui/stock/overview.lua
 #: ink/view/overview.lua
 msgid "Starred pages"
 msgstr "Yıldızlı sayfalar"
@@ -6952,6 +7152,7 @@ msgstr "Hâlâ deneniyor. Avuç içi reddi açıkken Tükenmez, Dolma, Kaligrafi
 msgid "Stipple"
 msgstr "Nokta dokusu"
 
+#: ink/ui/stock/dialogs.lua
 #: ink/view/dialogs.lua
 #: ink/view/share.lua
 #: ink/view/sync.lua
@@ -6975,11 +7176,13 @@ msgstr "Dışa aktarma durdurulsun mu? Şimdiye kadar kaydedilen resimler siline
 msgid "Stop live"
 msgstr "Canlıyı durdur"
 
+#: ink/ui/stock/dialogs.lua
 #: ink/view/dialogs.lua
 msgid "Stop now?"
 msgstr "Şimdi durdurulsun mu?"
 
 #: ink/cards/ui/review.lua
+#: ink/ui/stock/cards_review.lua
 msgid "Stop writing"
 msgstr "Yazmayı bitir"
 
@@ -7029,15 +7232,18 @@ msgid "Struggling"
 msgstr "Zorlananlar"
 
 #: ink/cards/ui/home.lua
+#: ink/ui/stock/cards_home.lua
 #: ink/view/cards.lua
 msgid "Study ahead"
 msgstr "Önden çalış"
 
 #: ink/cards/ui/deckview.lua
 #: ink/guide.lua
+#: ink/ui/stock/cards_deckview.lua
 msgid "Study all"
 msgstr "Hepsini çalış"
 
+#: ink/ui/stock/words.lua
 #: ink/view/settings.lua
 msgid "Support"
 msgstr "Destek"
@@ -7058,6 +7264,11 @@ msgstr "Kaydırma: %1"
 #: ink/view/settings.lua
 msgid "Symmetry"
 msgstr "Simetri"
+
+#: ink/ui/stock/words.lua
+#: ink/view/settings.lua
+msgid "Sync"
+msgstr "Eşitle"
 
 #: ink/view/sync.lua
 msgid "Sync automatically"
@@ -7199,6 +7410,7 @@ msgid "Tap to open; hold for rename, move, cover or frame, export or delete. + N
 msgstr "Açmak için dokun; yeniden adlandırma, taşıma, kapak ya da çerçeve, dışa aktarma, silme için basılı tut. + Yeni çizim, defter, pano, deste ya da klasör yapar."
 
 #: ink/cards/ui/review.lua
+#: ink/ui/stock/cards_review.lua
 msgid "Tap to see the answer"
 msgstr "Cevabı görmek için dokunun"
 
@@ -7237,6 +7449,7 @@ msgstr "Terminal"
 #: ink/guide.lua
 #: ink/ui/cyber/windows.lua
 #: ink/ui/pentestscreen.lua
+#: ink/ui/stock/chrome.lua
 #: ink/view/pencase.lua
 msgid "Test pen and touch"
 msgstr "Kalem ve dokunmayı sına"
@@ -7685,6 +7898,7 @@ msgstr "Metin kutunun soluna kayar."
 msgid "The text moves to the right of the box."
 msgstr "Metin kutunun sağına kayar."
 
+#: ink/ui/stock/lists.lua
 #: ink/view/trash.lua
 msgid "The trash is empty."
 msgstr "Çöp kutusu boş."
@@ -7804,6 +8018,7 @@ msgid "Thirds"
 msgstr "Üçte bir"
 
 #: ink/annot/browser.lua
+#: ink/ui/stock/annotations.lua
 msgid "This book"
 msgstr "Bu kitap"
 
@@ -8003,6 +8218,7 @@ msgid "To write on the book beside its notes, put the notes on the right or at t
 msgstr "Kitaba notlarının yanında yazmak için notları sağa ya da alta al (Bölünmüş ekran ayarları)."
 
 #: ink/cards/ui/deckview.lua
+#: ink/ui/stock/cards_deckview.lua
 msgid "Today"
 msgstr "Bugün"
 
@@ -8069,6 +8285,7 @@ msgid "Transparent PNG only"
 msgstr "Yalnızca saydam PNG"
 
 #: ink/guide.lua
+#: ink/ui/stock/lists.lua
 #: ink/view/trash.lua
 msgid "Trash"
 msgstr "Çöp kutusu"
@@ -8076,6 +8293,10 @@ msgstr "Çöp kutusu"
 #: ink/view/library.lua
 msgid "Trash…"
 msgstr "Çöp kutusu…"
+
+#: ink/ui/stock/words.lua
+msgid "Triangle"
+msgstr "Üçgen"
 
 #: ink/view/imagebrowser.lua
 msgid "Truly transparent pictures are scarce here. Add any image, then switch on Erase pictures in the Eraser settings to wipe its background away."
@@ -8201,6 +8422,10 @@ msgstr "Sayfa numarası yazın…"
 msgid "Type a size"
 msgstr "Boyut yazın"
 
+#: ink/ui/stock/numbers.lua
+msgid "Type a value"
+msgstr "Değer yazın"
+
 #: ink/board/sheets.lua
 msgid "Type on it"
 msgstr "Üstüne yaz (klavye)"
@@ -8241,6 +8466,9 @@ msgid "Underline the words while highlighting"
 msgstr "Vurgularken kelimelerin altını çiz"
 
 #: ink/actions.lua
+#: ink/ui/stock/cards_cover.lua
+#: ink/ui/stock/cards_review.lua
+#: ink/ui/stock/shortnote.lua
 #: ink/view/toolbar.lua
 msgid "Undo"
 msgstr "Geri al"
@@ -8287,6 +8515,7 @@ msgid "Updates"
 msgstr "Güncellemeler"
 
 #: ink/ui/colorpicker.lua
+#: ink/ui/stock/colorwheel.lua
 msgid "Use"
 msgstr "Kullan"
 
@@ -8429,6 +8658,7 @@ msgstr "Sayfa ekrandan geniş yakınlaştırılmışsa yana kaydırmalar sayfay�
 msgid "When the reader goes to sleep"
 msgstr "Okuyucu uykuya geçtiğinde"
 
+#: ink/ui/stock/lists.lua
 #: ink/view/trash.lua
 msgid "When this is off, what you delete is gone at once."
 msgstr "Bu kapalıyken sildiğin her şey hemen gider."
@@ -8492,6 +8722,7 @@ msgid "With a double tap also set, a single two-finger tap waits a moment for a 
 msgstr "Çift dokunma da ayarlıysa, tek bir iki parmakla dokunma ikincisi için bir an bekler."
 
 #: ink/annot/browser.lua
+#: ink/ui/stock/annotations.lua
 msgid "With a note"
 msgstr "Notlu olanlar"
 
@@ -8520,6 +8751,7 @@ msgstr "Kitabın sözcükleri ya da bir bölüm"
 msgid "Write"
 msgstr "Yaz"
 
+#: ink/ui/stock/cards_deckview.lua
 #: ink/view/cards.lua
 msgid "Write a new card"
 msgstr "Yeni bir kart yaz"
@@ -8542,6 +8774,7 @@ msgid "Write and draw on this page"
 msgstr "Bu sayfada yazın ve çizin"
 
 #: ink/cards/ui/review.lua
+#: ink/ui/stock/cards_review.lua
 msgid "Write first"
 msgstr "Önce yaz"
 
@@ -8584,6 +8817,7 @@ msgid "Writing on the book. Same button: back to notes."
 msgstr "Kitaba yazıyorsun. Aynı düğme: notlara dön."
 
 #: ink/annot/browser.lua
+#: ink/ui/stock/annotations.lua
 msgid "Written with"
 msgstr "Yazıldığı kalem"
 
@@ -8833,6 +9067,7 @@ msgid "off"
 msgstr "Kapalı"
 
 #: ink/annot/browser.lua
+#: ink/ui/stock/annotations.lua
 #, lua-format
 msgid "p. %d"
 msgstr "s. %d"

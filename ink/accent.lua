@@ -125,7 +125,7 @@ end
 -- colour screen that colour, or Ink Away green; on a grey screen always black.
 function Accent.apply(saved, colour_screen)
     Skin.refresh()
-    Accent.set(colour_screen and (saved or Accent.SIGNATURE) or nil)
+    Accent.set(colour_screen and not Skin.stock() and (saved or Accent.SIGNATURE) or nil)
 end
 
 -- The accent in use: { fill, text, note, custom, chromatic, rgb, key }.
@@ -159,7 +159,7 @@ function Accent.paintRounded(bb, x, y, w, h, r)
     if Skin.themed() then return require("ink/ui/cyber/widgets").paintShape(bb, x, y, w, h, "chip_on") end
     local a = Accent.get()
     if not a.chromatic then
-        bb:paintRoundedRect(x, y, w, h, a.fill, r)
+        bb:paintRoundedRect(x, y, w, h, a.fill, Skin.stock() and 0 or r)   -- (square, as KOReader turns things over)
         return
     end
     bb:alphablitFrom(Accent.shape(w, h, r), x, y, 0, 0, w, h)

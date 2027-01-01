@@ -309,7 +309,16 @@ function SliderRow:paintTo(bb, x, y)
     InputContainer.paintTo(self, bb, x, y)
 end
 
--- (another theme draws them its own way)
+-- (another theme draws them its own way, and in KOReader's they are parts of one of
+-- its windows)
+function ToggleRow:new(o)
+    if Skin.stock() then return require("ink/ui/stock/controls").toggle(o or {}) end
+    return InputContainer.new(self, o)
+end
+function SliderRow:new(o)
+    if Skin.stock() then return require("ink/ui/stock/controls").slider(o or {}) end
+    return InputContainer.new(self, o)
+end
 Skin.variants(ToggleRow, "ink/ui/cyber/controls", { "_sizes", "_switch" }, "Toggle")
 Skin.variants(SliderRow, "ink/ui/cyber/controls", { "_build", "_apply" }, "Slider")
 
