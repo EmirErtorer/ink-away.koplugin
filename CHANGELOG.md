@@ -8,6 +8,10 @@ versions marked *Prerelease* were test builds.
 
 ## [Unreleased]
 
+## [4.9.0] - 2027-01-01
+
+Four new themes, a backup copy of every notebook, handwritten notes in a small window beside their highlight, a richer annotations browser, looking up words while annotating, and a pen that keeps up in books again.
+
 ### Added
 
 - Themes: Theme, the first tab of Settings (and a row of its own in a book's settings),
@@ -24,6 +28,9 @@ versions marked *Prerelease* were test builds.
     dots of screentone, bursts, and folders that are comic covers. It has six colour
     schemes (Pop by default, and Manga, all ink and paper, on a grey screen) or two
     colours of your own, light or dark.
+  - KOReader uses KOReader's own menus, windows and lists everywhere, for slower readers
+    and for one look across the whole reader. The library is a plain list, with small
+    covers when Show covers is on.
 - A handwritten note on a highlight is written in a small window right beside it,
   the page still in sight: a pen, the eraser, undo and the highlight's menu. A tap
   outside closes it, a tap on the highlight opens it again. Hold the grip along
@@ -1968,7 +1975,8 @@ First stable version.
 
 The first public release.
 
-[Unreleased]: https://github.com/EmirErtorer/ink-away.koplugin/compare/v4.8.0...HEAD
+[Unreleased]: https://github.com/EmirErtorer/ink-away.koplugin/compare/v4.9.0...HEAD
+[4.9.0]: https://github.com/EmirErtorer/ink-away.koplugin/compare/v4.8.0...v4.9.0
 [4.8.0]: https://github.com/EmirErtorer/ink-away.koplugin/compare/v4.7.0...v4.8.0
 [4.7.0]: https://github.com/EmirErtorer/ink-away.koplugin/compare/v4.6.0...v4.7.0
 [4.6.0]: https://github.com/EmirErtorer/ink-away.koplugin/compare/v4.5.4...v4.6.0
