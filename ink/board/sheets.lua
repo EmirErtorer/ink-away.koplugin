@@ -676,7 +676,12 @@ function BoardView:openHighlights()
             local p = list[i]
             table.insert(g, vspan(8))
             local note = p.there and _("On the board") or p.src.label
-            table.insert(g, self:listRow(picked[i] and "check" or "uncheck", (p.text:gsub("%s+", " ")), { note }, content_w, function()
+            local text = p.text:gsub("%s+", " ")
+            if Skin.stock() then   -- (a button's one line: no chapter, and the start of the words)
+                text = require("ink/ui/stock/plainlist").cut(text, 32)
+                note = note and note:match("^(.-)%s+\u{00B7}") or note
+            end
+            table.insert(g, self:listRow(picked[i] and "check" or "uncheck", text, { note }, content_w, function()
                 picked[i] = not picked[i] or nil
                 n = n + (picked[i] and 1 or -1)
                 self:rebuildSheet(field)

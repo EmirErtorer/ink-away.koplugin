@@ -102,11 +102,12 @@ function PlainList.menu(title, rows)
     UIManager:show(dialog)
 end
 
--- The part of `text` a line has room for: a passage can be pages long.
-local MOST = 300
-function PlainList.cut(text)
-    if #text <= MOST then return text end
-    return (text:sub(1, MOST):gsub("[\192-\255][\128-\191]*$", "")) .. "\u{2026}"
+-- The part of `text` a line has room for, `most` bytes of it: a passage can be pages
+-- long.
+function PlainList.cut(text, most)
+    most = most or 300
+    if #text <= most then return text end
+    return (text:sub(1, most):gsub("[\192-\255][\128-\191]*$", "")) .. "\u{2026}"
 end
 
 return PlainList

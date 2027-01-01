@@ -346,7 +346,7 @@ function Stock:peekParts()
     say(self:peekText(e))
     say(self:typedNote(e) and ("\u{270E} " .. PlainList.cut(self:typedNote(e), 600)))
     if not passage then
-        local h = max(S(80), min(floor(self.sh * 0.35), 2 * self:inkHeight(e, w)))
+        local h = max(S(80), min(floor(self.sh * 0.28), 2 * self:inkHeight(e, w)))
         local ok, bb = pcall(Preview.render, e.src, e, w, h, self:cropsShown(), Theme.dark())
         if ok and bb then g[#g + 1] = picture(bb) end
     end
@@ -361,7 +361,7 @@ function Stock:peekParts()
             say(e.hand.m or _("(Handwritten note)"))
         end
     end
-    g[#g + 1] = host:actionButton(_("Go to the annotation"), 0, function() self:goTo(e) end, true)
+    g[#g + 1] = host:actionButton(_("Go to the annotation"), 0, function() self:goTo(e) end, "main")
     if e.hand then g[#g + 1] = host:actionButton(_("Open the handwritten note"), 0, function() self:goTo(e, true) end) end
     if passage then g[#g + 1] = host:actionButton(_("Copy"), 0, function() self:copyPassage(e) end) end
     if not e.kohl then
