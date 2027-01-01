@@ -33,7 +33,7 @@ function Pens.savedPens(self, _content_w, _gap, o)
     for i, p in ipairs(self:penset().favs) do
         if self:penOffered(p) then
             local take, hold = function() o.take(i) end, function() o.hold(i) end
-            list[#list + 1] = Part:new{ kind = "button", grid = true, cb = take, hold = hold,
+            list[#list + 1] = Part:new{ kind = "button", grid = true, tile = true, cb = take, hold = hold,
                 text = Penset.display(p, _) .. " " .. Penset.mmText(p.width, pxmm),
                 on = self:penset().sel == i, tint = p.style ~= "smudge" and (p.color or { 0, 0, 0 }) or nil }
         end
@@ -50,7 +50,7 @@ end
 
 -- A kind of pen to choose.
 function Pens.penKindTile(_self, _pen, label, _w, selected, cb, hold)
-    return Part:new{ kind = "button", grid = true, text = label, on = selected and true or false, cb = cb, hold = hold }
+    return Part:new{ kind = "button", grid = true, tile = true, text = label, on = selected and true or false, cb = cb, hold = hold }
 end
 
 -- The kinds of a group side by side.

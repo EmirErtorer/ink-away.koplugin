@@ -123,7 +123,7 @@ function make.button(part, _sheet, choosing)
         return b
     end
     if b.text == "" and part.icon then b.text = Words.of(part.icon) end
-    if choosing and part.on ~= nil then b.checked_func = function() return part.on end end
+    if (part.tile or choosing) and part.on ~= nil then b.checked_func = function() return part.on end end
     if part.enabled == false then b.enabled = false end
     return b
 end
