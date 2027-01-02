@@ -19,7 +19,7 @@ The full reference. The [README](../README.md) has the short version.
 | **Pen case** | Up to 20 saved pens, each shown at its real size, with a floating strip of your first ones. |
 | **Pen pressure** | On the Kindle Scribe and Kobo readers with a stylus the line can follow how hard you press. It is a Beta, turned on in Pen and input. |
 | **Hold to straighten** | Hold the pen still at the end of a stroke and a rough line, box, ellipse or triangle snaps clean. Writing is left alone. |
-| **Shapes** | Lines, curves, single and double arrows, rectangles, ellipses and triangles, filled or outlined, snapped to the grid or to 45°. A paint bucket fills an area in one tap. |
+| **Shapes** | Lines, curves, single and double arrows, rectangles, ellipses and triangles, filled or outlined (solid, dashed, dotted or dash-dot), snapped to the grid or to 45°. A paint bucket fills an area in one tap. |
 | **Eraser** | Clears ink back to transparent, or removes whole strokes. It leaves pictures alone unless you ask, and can spare text too. |
 | **Text** | Text boxes in any installed font, with bold, italic, underline, sizes, alignment, line spacing, lists and checklists you tick with a tap, snapped to a notebook's lines. On colour screens, coloured text and highlights in yellow, orange, blue, green, pink or your own colours. Turn a box to any angle, or stand it on end for a book's margin. A Bluetooth or USB keyboard that KOReader has set up types into it too. |
 | **Pictures** | From a file or found online (Wikimedia or Openverse), then moved, resized, turned and cut out of their background. A picture can also sit behind a drawing to trace over. |
@@ -57,7 +57,7 @@ Sketch, ink and colour each on a layer of its own, as in a desktop or tablet dra
 
 | | |
 |---|---|
-| **Lasso** | Loop writing, shapes, pictures and text, then move, resize, turn, flip, recolour, change opacity or size, duplicate or delete them, or cut, copy and paste to any page of any notebook or drawing. With Pan, a touch picks a shape or picture. |
+| **Lasso** | Loop writing, shapes, pictures and text, then move, resize, turn, flip, recolour, change opacity, size or shape outline, move to front or to back, duplicate or delete them, or cut, copy and paste to any page of any notebook or drawing. For a text box picked alone, Edit and Format open it directly. With Pan, a touch picks a shape or picture. |
 | **Convert to text** | Lassoed handwriting is read on the device (English letters and digits), shown to check and fix, then becomes a text box with Convert, or stays as it is with Cancel. One undo brings the writing back. It can also use an online service, below. |
 | **Undo and redo** | From the toolbar, or with two fingers (see Gestures). |
 
@@ -87,7 +87,8 @@ reads depends on the service, the model and the handwriting.
 
 | | |
 |---|---|
-| **Notebooks** | As many pages as you like, each with a title, a star and its own paper. Insert, duplicate and move pages, or save one as a template to start new pages from. |
+| **Notebooks** | As many pages as you like, each with a title, a star and its own paper. Turning past the last non-blank page adds a new page on the same paper. Insert, duplicate and move pages, or save one as a template to start new pages from. |
+| **Larger pages** | Make a notebook's pages or a drawing 1, 1.5, 2 or 3 times as wide or tall (up to six screens) in Settings › Page, or per page from the page menu. |
 | **Papers and planners** | Blank, lined, grid, dotted, isometric, margin ruled and Cornell, plus handwriting practice, checklist, two columns, storyboard, music, daily, weekly, week columns, monthly, meeting notes and a habit tracker. You set the line spacing and strength, and drawings can use any of them as a guide. |
 | **Paper colours** | Twelve papers on colour screens, from cream and legal pad to kraft, blueprint and chalkboard, and white or black on grey ones. Black ink and text turn white on a dark paper, and exports come out on the same paper. |
 | **Annotate PDFs** | Open any PDF as a notebook and write on its pages, or long-press one in KOReader's file browser and pick Open as Ink Away notebook. |
@@ -100,13 +101,15 @@ reads depends on the service, the model and the handwriting.
 |---|---|
 | **Any book** | EPUB, MOBI, FB2, PDF, DjVu, CBZ and every other format KOReader opens. Pen, eraser, shapes, text and pictures work right on the page. |
 | **Ink follows the text** | On a reflowing book each stroke is anchored to the words beside it, so it stays with them when you change the font size, margins or orientation. On PDFs and comics it keeps its place on the page. |
-| **Smart highlighter** | A highlighter stroke over text becomes KOReader's own highlight in the pen's colour and shows in your highlights list. Strokes that wobble or run into the margin still snap; over empty space it stays ink. Run it into the page's bottom corner and it goes on over the page turn. The eraser takes highlights away like ink. |
-| **Change a highlight** | Tap one for its colours, with Labels to say what each colour means to you; its start and end move a word at a time. The pen's side button highlights while you read, without opening the annotation mode. |
-| **Handwritten notes on highlights** | Select words and pick Handwritten note, next to Add note: a small window to write in, kept as a page of the book's notes. |
+| **Smart highlighter** | A highlighter stroke over text becomes KOReader's own highlight in the last colour you picked and shows in your highlights list. Dragging back over words takes them off again, strokes that wobble or run into the margin still snap, and over empty space it stays ink. Run it into the page's bottom corner and it goes on over the page turn. Underline the words while highlighting can be turned off in settings. The eraser takes highlights away like ink. |
+| **Change a highlight** | Tap one for a small bar away from the text: its colour (with Labels to say what each colour means to you), Handwritten note, Remove highlight, and moving its start and end a word at a time. The pen's side button highlights while you read, without opening the annotation mode. |
+| **Handwritten notes on highlights** | Select words and pick Handwritten note, next to Add note: a resizable small window opens right beside the highlight to write in (Open as full page gives it a page in the book's notes, and Write a note after highlighting can open it automatically under every new highlight). |
+| **Annotations browser** | Browse everything written, drawn and stuck on a book's pages, plus KOReader highlights, as cards or a list. Filter by kind, pen colour, words or notes, sort by book order or time, tap a card to inspect it up close (with its handwritten note), or jump straight to its page. Outside a book, Books and All annotations cover every annotated book on the reader. |
+| **Look up words while annotating** | Hold a finger on a word while annotating to open the dictionary, or drag over more words for KOReader's selection menu (can be turned off in Book ink settings). |
 | **Bookmarks** | Tap the page's top right corner with the toolbar open, or long-press the page number, to add or remove the dog-ear. |
 | **Book notes** | A notebook for each book with a page for each chapter, in a window over the page that expands to full screen. |
 | **Toolbar** | On any side of the screen, and it folds away. It can also fit in the book's margin, clear of the text. |
-| **Quick menu** | Ink Away's icon in KOReader's top menu bar: annotate the book, its notes, the Board, Cards, copy part of the page, the library and cloud sync. |
+| **Quick menu** | Ink Away's icon in KOReader's top menu bar: annotate the book, its notes, its annotations, the Board, Cards, copy part of the page, the library and cloud sync. |
 | **Kept with the book** | Annotations live beside the book's own KOReader data and follow it when it is moved or renamed. Deleting them puts them in Ink Away's trash for 30 days. |
 
 <details>
@@ -124,10 +127,10 @@ reads depends on the service, the model and the handwriting.
 
 | | |
 |---|---|
-| **Split screen** | Under Book notes in Ink Away's menu: the book's notes, or any notebook of the library, beside or under the book, which lays itself out in the rest. Hold the line between them to resize. Its gear sets the toolbar side, and Notes side puts the notes on the left for left-handed writers. |
+| **Split screen** | Under Book notes in Ink Away's menu: the book's notes, any notebook of the library, another document (or another place in this book), or both a document and your notes, beside or under the book. You can also write and highlight on the book itself while its notes stay open beside it. Hold the line between panes to resize; its gear sets Book position (top, left or right) and Toolbar position (including Across the screen when showing both). |
 | **Make room** | Hold the Lasso button for Make room, then draw a box: the text moves out of it and the font stays the same, to make space for a sticker, a picture or a note. On exact lines too. |
 | **Pin to this page** | Anything you select over a reflowing book can stay at the same spot on the same page when the font changes, instead of following the text. |
-| **Screen clips** | Copy a part of the page as a picture (Image, Clip the page, or a two-finger swipe while reading) and paste it into a notebook. |
+| **Screen clips** | Copy a part of the page as a picture (Image, Clip the page, or a two-finger swipe while reading) to paste into a notebook, or send it straight into a deck with Make card or Cover-up card. |
 | **Two pages side by side** | For a PDF, CBZ or other fixed-page book, always or only in landscape, with ink on both pages. |
 
 <a href="../assets/screenshots/make-room.gif"><img src="../assets/screenshots/make-room.gif" alt="Make room" width="50%"></a><br><sub>Make room: draw a box and the text moves out of it.</sub>
@@ -171,11 +174,11 @@ Handwritten cards to learn by heart, each asked again just before you would forg
 | | |
 |---|---|
 | **Make a card** | Lasso writing and pick Make card, then lasso its answer, on the same page or any other, or leave it for later. Or write straight into a deck, a notebook on flashcard paper: the question on the top half, the answer below. |
-| **Cover-up card** | Lasso a diagram and pick Cover-up card, then drag a box over each label: each one is asked on its own. |
-| **From a book** | Select words and pick Flashcard: the passage as the question, as the answer, or with words hidden (put [square brackets] round them). A card on the Board can become one too. |
+| **Cover-up card** | Lasso a diagram (or clip part of a book page) and pick Cover-up card, then drag a box over each label: each one is asked on its own, or hold a box to group parts together (or Join into 1 question) so related labels are asked together. |
+| **From a book** | Select words and pick Flashcard: the passage as the question, as the answer, or with words hidden (put [square brackets] round them). A card on the Board or a screen clip can become one too. |
 | **One side now, one later** | A card made with one side gets the other from anything you select later: the next card menu offers Answer to (or Question for) that card, and Add to a card lists every card still missing a side. |
 | **Cards** | Opened from the library, an open deck's page bar, the quick menu, a book's Ink Away menu or a gesture: what is due today, your streak, and your decks as stacks in their own colour, grouped by folder. Each deck shows its cards, how well you know them and the week ahead. |
-| **Review** | Each card is a ticket with its answer face down. Write first lets you answer by hand before you look; then say how well you knew it. Undo, Study ahead, and Study all for every card of a deck. |
+| **Review** | Each card is a ticket with its answer face down. Write first lets you answer by hand before you look (on cover-up cards too); then say how well you knew it. Undo, Study ahead, and Study all for every card of a deck. |
 | **Kept as notebooks** | Decks live in Library › Flashcards and sync, move and go to the trash like any notebook. Every card leads back to the page, passage or board it came from. |
 
 <a href="../assets/screenshots/flashcards-review.gif"><img src="../assets/screenshots/flashcards-review.gif" alt="Reviewing cards" width="50%"></a><br><sub>Write first: answer by hand, then turn the card and compare.</sub>
@@ -258,8 +261,9 @@ With the [Bookshelf](https://github.com/AndyHazz/bookshelf.koplugin) plugin inst
 | **Editable PDF** | For a PDF notebook or a PDF you annotate while reading: a copy of the original with your ink and highlights added as real annotations. The text stays selectable, the file stays about the size it was, and any PDF viewer can edit or remove them. Whatever a PDF annotation can't hold (text boxes, pictures, fills) is listed first. You choose to leave it out, or to keep those pages' ink as a small picture over just those pages, while every other page stays editable. |
 | **A book as a PDF** | In the annotation mode, Export (in Book ink settings, or Tools, Ink Away) saves an EPUB, MOBI or any other book as a fixed PDF, laid out as you read it now, with your pen strokes, shapes, placed pictures and highlights exactly where they are on the screen, in the colours you chose. Each page carries its text under the picture, so the PDF can be searched, selected and copied in any PDF viewer. Or save the pages with ink as PNGs, one file each in a folder, or only your ink on white pages. A progress bar shows the way, and Stop ends the export and deletes what it wrote. |
 | **Bookshelf ornament** | With the Bookshelf plugin installed, save a drawing straight into its ornaments. |
-| **Cloud sync** | Dropbox or Google Drive, from the cloud button in the library: notebooks and drawings, book notes, annotations and settings, each part on or off, synced when you choose. A version is kept before anything is replaced. |
+| **Cloud sync** | Dropbox, Google Drive, a WebDAV server (Nextcloud, ownCloud, a NAS or any WebDAV server) or a Git repository (GitHub, Codeberg or another Gitea or Forgejo server), from the cloud button in the library: notebooks and drawings, book notes, annotations and settings, each part on or off, synced when you choose. A local backup is kept before anything is replaced, and Dropbox, Google Drive and Git keep earlier versions. |
 | **Phone or computer (Wi-Fi)** | Scan a QR code on the reader with any phone or computer on the same Wi-Fi to download your notebooks and drawings as PDF, PNG or Ink Away files in its browser, or to send PDFs (they become notebooks) and pictures (made smaller on the phone if you like) to Library › Imported. Nothing to install, no account, and nothing leaves your home network. |
+| **Live on a computer (Wi-Fi)** | From File or Export, open a live view of the page you are drawing in a browser on the same Wi-Fi (for a video call, a class or a recording), with PNG download, video recording, timelapse and optional "Show strokes as you draw". |
 
 ## Pen, screen and colour
 
@@ -290,7 +294,7 @@ With the [Bookshelf](https://github.com/AndyHazz/bookshelf.koplugin) plugin inst
 | Two-finger swipe left or right | Turn a notebook's page |
 | Long two-finger swipe up | Open Browse in a notebook, or the Library from a drawing |
 | Long two-finger swipe down | Refresh the screen, clearing ghosting and anything a quick refresh missed |
-| Page turn buttons | Turn a notebook's page, or the book's in annotation mode |
+| Page turn buttons & page turners | Turn a notebook's page, or the book's in annotation mode (reader buttons, Bluetooth page turners, keyboards and camera remotes via page, arrow or volume keys and KOReader's "Turn pages" action) |
 | Pinch | Zoom |
 | Two-finger drag | Move around the page |
 | Hold Prev or Next | Jump to the first or last page |
@@ -306,8 +310,6 @@ With palm rejection on, **Finger on the page** in the pen settings decides what 
 
 ## Getting started in detail
 
-<summary><b>Getting started</b></summary>
-
 1. **To draw or take notes, swipe up the right edge** in KOReader's file browser. The first time, Ink Away opens on a blank drawing; File, New notebook gives you lined, grid or planner pages instead.
 2. **To write on a book, open it and swipe down the right edge.** The toolbar comes up and you write right on the page. Close with ✕ and your ink stays with the book.
 3. **If your reader uses the right edge for its light,** these are two finger swipes instead: from the bottom right corner toward the top left to open Ink Away, and from the top right toward the bottom left on a book.
@@ -321,10 +323,8 @@ With palm rejection on, **Finger on the page** in the pen settings decides what 
 
 - Palm rejection needs KOReader 2026.07+.
 - Drawings and notebooks are kept in an "ink away" folder and saved automatically; exported PNGs and PDFs go to "ink away/exports" unless you pick another folder. Work from older versions' "drawing projects" and "notebook projects" folders moves into the "ink away" folder on the first start.
+- Saves replace the file only once written in full, and an earlier backup copy (`Name.inkaway.old`) is kept beside each notebook, drawing and board (can be turned off in Settings, Files).
 - Settings → "When Ink Away opens" picks what you see first: the last document, the library, or Notebooks (the notebook browser on your last notebook, for note-taking).
-
-## How it's made
-
 
 
 ## More screenshots
